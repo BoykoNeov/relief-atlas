@@ -1,0 +1,45 @@
+# Data source manifest.
+#
+# One entry per source file. `fetch.py` reads this file.
+#   access: download  -> fetched into data/raw/<path>; skipped when present with matching sha256
+#   access: remote    -> never downloaded whole; read in windows via GDAL /vsicurl/<url>
+#
+# `sha256` is our own checksum, computed locally after the first download.
+# `server_md5` is the provider's ETag where it is a plain MD5, used as an integrity check.
+# Licence terms and attribution text live in docs/licensing.md.
+
+sources:
+
+  gmba_v2_standard:
+    name: GMBA Mountain Inventory v2.0, standard extent, all layers (overlapping hierarchy)
+    licence: CC BY 4.0
+    version: "2.0"
+    access: download
+    url: https://data.earthenv.org/mountains/standard/GMBA_Inventory_v2.0_standard.zip
+    info: https://www.earthenv.org/mountains
+    path: gmba/GMBA_Inventory_v2.0_standard.zip
+    extract: true
+    bytes: 185781797
+    last_modified: 2022-02-08T16:43:08Z
+    server_md5: a7787bccb019908eae392c35c4fe085f
+    sha256: 3d67de8143beba5ce427cb2c3041194079fe070b371ac0a2bce91f3bc62d9d27
+    fetched: 2026-09-26
+
+  ne2_50m_lc_sr:
+    name: Natural Earth II, 1:50m, land cover + shaded relief, no water
+    licence: Public domain
+    version: "2.0.0"
+    access: remote
+    # Pinned to a commit of the GitHub mirror so the file cannot change under us.
+    url: https://raw.githubusercontent.com/nvkelso/natural-earth-raster/f04832c819e7a203d159dffe93cd9245332d6b33/50m_rasters/NE2_50M_LC_SR/NE2_50M_LC_SR.tif
+    format: GeoTIFF, uncompressed, 10800 x 5400, 3 x uint8, EPSG:4326, one-row strips
+    bytes: 175045242
+
+  ne2_hr_lc_sr:
+    name: Natural Earth II, 1:10m (high res), land cover + shaded relief, no water
+    licence: Public domain
+    version: "2.0.0"
+    access: remote
+    url: https://raw.githubusercontent.com/nvkelso/natural-earth-raster/f04832c819e7a203d159dffe93cd9245332d6b33/10m_rasters/NE2_HR_LC_SR/NE2_HR_LC_SR.tif
+    format: GeoTIFF, uncompressed, 3 x uint8, EPSG:4326
+    bytes: 699968572

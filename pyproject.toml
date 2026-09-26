@@ -1,0 +1,24 @@
+[project]
+name = "relief-atlas-pipeline"
+version = "0.1.0"
+description = "Data pipeline for Relief Atlas"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geopandas",
+    "pyogrio",
+    "pyproj",
+    "pillow",
+    "pyyaml",
+    "rasterio",
+    "requests",
+    "shapely",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

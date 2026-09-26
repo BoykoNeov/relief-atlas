@@ -1,0 +1,135 @@
+# CLAUDE.md — Relief Atlas
+
+Educational app for exploring and learning **physical geography**: mountain systems and their sub-ranges, rivers and river systems, plateaus, basins, deserts. The niche: existing quiz apps (Seterra, JetPunk, Sporcle) focus on countries and cover physical features shallowly. We go deep and hierarchical, on a beautiful natural-color relief map.
+
+Design reference: the canvas mockup at https://claude.ai/artifact/RAYho7gGts8gkoHkZfkNdT (screens: Explore Africa, Explore Atlas Mountains, and a phone quiz screen that is now obsolete — the app is desktop-only). Visual inspiration: Raven Maps' Africa wall map (land-cover colors + shaded relief). **Never trace or use Raven's map as data — it is copyrighted.** Use it only as a style reference.
+
+## Product pillars
+
+1. **Hierarchical drill-down.** Continent → mountain system → range → sub-range, with a breadcrumb. Same for river systems (main stem → tributaries).
+2. **Natural-color relief map.** Land colored by what covers it (forest, savanna, grassland, shrubland, desert), shaded by elevation. This look is core to the product, not decoration.
+3. **Learning, not trivia.** Quiz modes backed by spaced repetition. Difficulty tiers come from an importance score.
+4. **Real, attributable data.** Every feature traces back to an open source with an ID. No invented facts.
+
+## MVP scope (first milestone)
+
+- One region end to end: **North-west Africa / Atlas Mountains** (already prototyped), then all of Africa at continent level.
+- Explore mode: map + side panel, click a feature, see its facts, sub-features and breadcrumb.
+- Quiz mode: "Click the X" on unlabeled outlines, "Name the highlighted feature". Progress per set.
+- **Desktop web browsers only.** No phone or tablet layouts, no touch-specific design. Native apps are not planned.
+- **Private, single-user app.** Only the owner uses it; it is not published or distributed. This is what allows HydroSHEDS v1 for river gap-filling (see ADR 0006). Making the app public requires re-checking `docs/licensing.md` first.
+
+Out of scope: phone and tablet support. Out of scope for MVP: accounts/sync, 3D terrain, teacher mode, offline, languages other than English (but keep multilingual names in the data model from day one).
+
+## Tech stack
+
+- **Data pipeline:** Python 3.12 with `rasterio`, `geopandas`, `shapely`, `pyproj`, `Pillow`; GDAL CLI; `tippecanoe` for vector tiles; `pmtiles` CLI.
+  Environment: `uv sync` (Python 3.12 pinned in `pyproject.toml`; the `rasterio`/`pyogrio` wheels bundle GDAL, so the GDAL CLI is optional). Fetch sources with `uv run python pipeline/sources/fetch.py`.
+- **Tiles:** PMTiles files (one raster basemap, one vector features file), served statically. No tile server. Tiles are in Web Mercator (the only tiling MapLibre reads).
+- **Frontend:** React + Vite + TypeScript, MapLibre GL JS. Single-page static app, no server. See `docs/decisions/0005-frontend-react-vite.md`.
+- **Projection:** MapLibre globe (vertical perspective) at continent zooms, switching to Web Mercator when zoomed in. MapLibre supports no other projection. See `docs/decisions/0002-map-engine-and-projection.md`.
+- **Fonts on the map:** EB Garamond must be converted to MapLibre glyph files (SDF `.pbf`) in the pipeline; it cannot be loaded as a web font by the map.
+- **Feature data at runtime:** a compact JSON/SQLite index of features (id, names, type, parent, stats) separate from geometry tiles.
+
+## Repository layout (target)
+
+```
+pipeline/           Python data pipeline
+  sources/          download + checksum scripts (no data committed)
+  raster/           basemap rendering (natural color + relief)
+  features/         conflation, hierarchy, stats, label lines
+  build/            tiling (tippecanoe, pmtiles)
+data/               gitignored; raw/ interim/ out/
+app/                frontend
+docs/               decisions (ADRs), data notes, licensing
+```
+
+Large data never goes in git. Scripts must be re-runnable and idempotent; record source URLs, versions and checksums in `pipeline/sources/manifest.yaml`.
+
+## Data sources
+
+| Need | Source | Notes | License |
+|---|---|---|---|
+| Natural-color relief (overview zooms) | Natural Earth II rasters (`NE2_50M_LC_SR`, `NE2_HR_LC_SR`) | Use the **no-water** variants and paint water ourselves. Mirrored on GitHub at `nvkelso/natural-earth-raster`; files are uncompressed GeoTIFFs, so read windows via GDAL `/vsicurl/` instead of downloading whole files. | Public domain |
+| Physical feature polygons + names (non-mountain features) | Natural Earth `ne_10m_geography_regions_polys`, `_points`, `_elevation_points` | Has 30+ language name fields and `WIKIDATAID`. Coarse but consistent. **Not used for mountain outlines** (see GMBA row). | Public domain |
+| Rivers, lakes, coast, borders | Natural Earth 10m/50m | **Main river source.** Named, with Wikidata IDs, so no name matching needed. Coarse at deep zoom. Has Moulouya, Sebou, Oum Er Rbia, Sous; lacks the Drâa, Ziz and Chelif. Tributary/mouth relations come from Wikidata. | Public domain |
+| Mountain outlines + hierarchy (all levels) | GMBA Mountain Inventory v2.0 | 8,327 polygons (parents have their own, equal to the union of their children; ADR 0003), up to 10 hierarchy levels, multilingual names, `GMBA_V2_ID`, Wikidata ID where one exists. Range borders follow rivers (method choice, not always textbook). **Sole source of mountain geometry at every level.** | CC BY 4.0 |
+| River gap-fill | HydroRIVERS / HydroSHEDS v1 | Not the basis. Only for rivers Natural Earth lacks, via the gap-fill rule in ADR 0006: one entry per river in `pipeline/features/river_gapfill.yaml`, traced upstream from a hand-picked mouth segment, checked by eye once. Starting list: Drâa, Ziz, Chelif. Allowed only because the app is private. | Custom WWF licence |
+| Names, tributary/mouth relations, importance | Wikidata | `P403` (mouth), `P974` (tributary), sitelink count. | CC0 |
+| Point features with type codes (plateaus, plains, valleys) + named peaks | GeoNames | Points only; rich alternate names. Main peak source (~400 peaks with stated heights in Morocco alone; thousands more named). See ADR 0007. | CC BY 4.0 |
+| Detailed land cover (own basemap, later) | ESA WorldCover 10 m | For zooms where NE II goes soft. ESA CCI 300 m is **not** used (custom licence, commercial use needs approval). | CC BY 4.0 |
+| Elevation (hillshade, later) | Copernicus DEM GLO-30/90 | Multi-directional hillshade. Free incl. commercial; attribution + liability notice required. | Copernicus DEM licence |
+
+Every source's terms and required attribution text live in `docs/licensing.md`. A source not listed there is not used. OSM (ODbL) is share-alike for derived databases — avoid it unless we accept that.
+
+**Feature IDs:** every feature has our own stable internal ID. The Wikidata QID is an optional attribute and the preferred join key *when present*, never the primary key. Each record also carries its source IDs (`ne_id`, `gmba_id`, `hyriv_id`, `geonames_id`, `wikidata`). See `docs/decisions/0004-feature-ids.md`.
+
+## Known data issues (handle explicitly, never silently)
+
+- Natural Earth lists **Toubkal at 4,165 m**; most sources give 4,167 m.
+- Natural Earth's Atlas Mountains polygon **includes the Rif**; many sources treat the Rif as separate. We use GMBA outlines; mention the Natural Earth grouping only in a footnote.
+- Mixing outline sources breaks drill-down: the mockup's six sub-ranges sum to ~330,000 km² while its Natural Earth parent reads 680,300 km². Parent and children must come from the same source (GMBA).
+- "Highest point" facts need a named summit from Wikidata/GeoNames matched into the polygon, with provenance. This differs from the DEM maximum. Decided: "highest point" = highest named peak inside the outline with a stated height (ADR 0007).
+- Natural Earth tags the Negev as `REGION = Africa`.
+- Plateaus, plains and basins have **no agreed boundaries**. Show them as approximate (soft edges, tolerant hit-testing), and say so in the UI.
+- Areas computed from generalized polygons are approximate. Label them "mapped area".
+- Contested names (e.g. seas, disputed regions) need a written naming policy in `docs/naming.md` before they appear in quizzes.
+
+When sources disagree, store all values with provenance and pick a display value by a documented rule. Surface notable disagreements in the UI footnote (as the Atlas mockup does).
+
+## Basemap rendering recipe (validated in the mockup, adapted for MapLibre)
+
+The mockup rendered one Lambert Azimuthal Equal-Area picture per view. The app instead uses one continuous tile set (see ADR 0002), so steps 1 and 4 changed; the colour steps carry over.
+
+1. Read the NE II no-water raster; warp to **Web Mercator** (EPSG:3857) and cut into raster tiles, cubic resampling. (Mockup views used Lambert: Africa `lat_0=2 lon_0=17`, Atlas `lat_0=32 lon_0=-1` — keep for static previews only.)
+2. Color grade the focus land: saturation ×1.22, contrast ×1.10; shift greens toward olive (where G > R, blend 75% toward `rgb*[1.0,0.97,0.80] + [14,4,0]`); warm pale deserts by blending up to 18% toward `#E9CDA6` for luminance above 170.
+3. **Ocean** flat `#E8F0F2`. **Lakes** `#9EC6DA`. Coastline: soft hairline from a blurred land-mask edge, `#6E8F9C` at 35%.
+4. **Neighbouring land** (outside the focus region) is no longer baked into the raster. At runtime, draw a pale semi-opaque fill over "land minus focus region" to wash it out. This approximates the mockup's grey relief (`clip(228 + (L − 205) × 0.45, 170, 245)`) but is not identical.
+5. Rasterize masks at 3× supersampling for anti-aliased edges. Render at 2× for retina.
+6. Rivers, borders and labels are **vector layers on top**, never baked into the raster.
+
+The mockup script parameters live in the mockup history; port them into `pipeline/raster/` as a config per region.
+
+## Cartographic label style
+
+Serif: **EB Garamond**. UI sans: **Instrument Sans**.
+
+| Class | Use | Style |
+|---|---|---|
+| r1 | Very large regions (SAHARA) | 26px caps, letter-spacing 0.95em, `#6E5439`, 85% opacity |
+| r2 | Ranges, deserts, plateaus | 12px caps, 0.30em, weight 600, `#4A3826`, light halo |
+| r3 | Minor features | 12px italic, `#4A3826`, halo |
+| w1 | Oceans, seas | 15px italic caps, 0.70em, `#3A7AA3` |
+| w2 | Gulfs, channels | 13px italic, `#3A7AA3` |
+| w3 | Rivers, lakes | 11px italic, `#2F6D96`, halo |
+| country | Country names | 11px caps, 0.50em, `#3C3A36` |
+| neighbour | Outside focus region | 11px caps, 0.45em, `#8C8C89` |
+| selected | Highlighted feature | 13px caps, 0.30em, `#173F5A`, white halo |
+
+Halo: `rgba(252,248,238,0.6)`, 2.6px. Elongated features get labels **along their main axis** (minimum rotated rectangle long axis); large ranges later need proper curved label lines computed from polygon centerlines.
+
+Feature outlines: stroke `#1E5476` 1.1px, selected 2.2px with fill `rgba(30,84,118,0.20)`. Rivers `#3F84B0`, width `max(0.45, 1.5 − 0.11 × scalerank)`. Borders dashed `rgba(70,52,36,0.5)`.
+
+## UI tokens
+
+```
+ground  #F3F5F2   ink     #1D2B2F   muted  #52636A
+line    #D3DBD7   accent  #1E5476   ocean  #E8F0F2
+legend: forest #8FBD74  savanna #C1D188  grassland #E8DEAB  shrubland #DBC5A4  desert #EDD6B5
+```
+
+Layout: map left, 440px side panel right (desktop only). Breadcrumb at the top of the panel. Small features get a tolerant click area so they stay easy to hit. Correct/incorrect feedback must not rely on red/green alone — use icon + text, blue/orange if color is needed.
+
+## Importance score (difficulty tiers)
+
+Default: Wikidata sitelink count (number of language Wikipedias), optionally blended with Wikipedia pageviews and feature area/prominence. Tier 1 = features a school atlas would label; tier 3 = specialist. Features with no Wikidata ID (common for deep GMBA sub-ranges, plateaus, basins) fall back to hierarchy depth and mapped area. Keep the formula in one function with tests.
+
+## Working conventions for Claude Code
+
+- Before writing pipeline code, check `pipeline/sources/manifest.yaml` for what is already downloaded; don't re-download large files.
+- Prefer windowed/range reads over full downloads for big rasters.
+- Every new data source → add to the table above, the manifest, and `docs/licensing.md` in the same change.
+- Never hard-code facts (heights, lengths) in UI code. They come from the feature index with provenance.
+- Pipeline steps get a small smoke test on one region (Atlas) that runs in under a minute.
+- Visual changes to the basemap: render a before/after PNG of the Atlas and Africa views and include them in the PR description.
+- Ask before: changing the frontend framework or map engine, adding a paid or non-open data source, adding OSM-derived data, adding any source not cleared in `docs/licensing.md`.

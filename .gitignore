@@ -1,0 +1,12 @@
+# Large data never goes in git (see CLAUDE.md)
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+node_modules/
+app/dist/
