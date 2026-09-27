@@ -27,7 +27,7 @@ The dump readme says: "This work is licensed under a Creative Commons Attributio
 Map attribution short form: "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0)", with a link to geonames.org on the credits screen.
 
 ### Natural Earth and Wikidata for plains, plateaus and deserts
-Natural Earth region polygons (public domain) give the outlines; Wikidata (CC0) the named points, names and stated figures (ADR 0008). Neither requires attribution; we credit them anyway.
+Natural Earth region polygons and playas (dry and salt lakes; public domain) give the outlines; Wikidata (CC0) the named points, names and stated figures (ADR 0008). Neither requires attribution; we credit them anyway.
 
 Map attribution short form: "Plains, plateaus, deserts: Natural Earth, Wikidata".
 

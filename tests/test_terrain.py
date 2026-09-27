@@ -82,10 +82,21 @@ def test_atlas_terrain(atlas):
     for name in ("Rharb", "Mitidja", "Tadla", "Hautes Plaines", "Meseta Marocaine"):
         assert not by_name[name]["outline"], name
         assert by_name[name]["parent"] is None
-    assert by_name["Chott el Djerid"]["type"] == "chott"
+    # Salt lakes: outlined where Natural Earth's playas layer has them. Chott ech Chergui is a lake on
+    # Wikidata, so its type comes from the Natural Earth class. Unnamed playas are left out.
+    for name in ("Chott el Djerid", "Chott el Fejej", "Shatt al Gharsah", "Chott Ech Chergui"):
+        assert by_name[name]["outline"] and by_name[name]["type"] == "chott", name
+        assert by_name[name]["outline_source"] == "ne_10m_playas", name
+    assert by_name["Grand Erg Oriental"]["outline_source"] == "ne_10m_regions_polys"
+    assert all(f["name"] and isinstance(f["name"], str) for f in index["features"])
+    # Natural Earth's "Chott Melrhir" outline covers only the Merouane corner: dropped, with a note.
+    for name in ("Chott Melrhir", "Chott Merouane", "Chott el Guettar", "Chott Tigri"):
+        assert not by_name[name]["outline"] and by_name[name]["outline_source"] is None, name
+    assert "Chott Merouane" in by_name["Chott Melrhir"]["note"]
+    assert "salt lake" in by_name["Chott Merouane"]["note"]
+    assert "zh" not in by_name["Chott el Fejej"]["names"]  # Natural Earth gives it Djerid's name
     # Below sea level is a fact, not a missing value.
     assert by_name["Chott Melrhir"]["facts"]["elevation_m"][0]["value"] == -35
-    assert "salt lake" in by_name["Chott Melrhir"]["note"]
     # No mountain range comes from here: GMBA is the only mountain source (ADR 0003).
     assert {f["type"] for f in index["features"]} <= set(terrain.NE_CLASSES.values()) | {
         t for _, t in terrain.TYPE_ORDER}

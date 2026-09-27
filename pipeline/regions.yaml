@@ -34,6 +34,7 @@ regions:
       hydrorivers: hydrorivers_af
     terrain:
       natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
       wikidata: wikidata_terrain
     basemap:
       min_zoom: 3

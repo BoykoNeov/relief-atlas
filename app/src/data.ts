@@ -127,6 +127,8 @@ export interface Terrain {
   children: string[];
   /** True: a soft Natural Earth outline is drawn. False: only its name, at `label`. */
   outline: boolean;
+  /** Manifest ID of the outline's layer (OUTLINE_SOURCES), null without an outline. */
+  outline_source: string | null;
   /** A background region: labelled large, no click area of its own. */
   background: boolean;
   label: [number, number];
@@ -246,6 +248,12 @@ export function peakName(p: Peak): string {
 export function peakHeight(p: Peak): Fact<number> | undefined {
   return p.facts.height_m?.[0];
 }
+
+/** Credit for each terrain outline layer (pipeline/sources/manifest.yaml IDs). */
+export const OUTLINE_SOURCES: Record<string, string> = {
+  ne_10m_regions_polys: "Natural Earth 1:10m geography regions",
+  ne_10m_playas: "Natural Earth 1:10m playas",
+};
 
 export const SOURCE_NAMES: Record<string, string> = {
   wikidata: "Wikidata",

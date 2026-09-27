@@ -2,12 +2,14 @@
 # One entry per decision, keyed on Natural Earth's NE_ID (`ne_id`) or a Wikidata ID (`wikidata`).
 # Each says why, so it can be re-checked.
 #
-#   drop:  not a terrain feature we draw.
+#   drop:  not a terrain feature we draw. A dropped outline whose feature is still shown as a named
+#          point names that point's Wikidata ID under `point`, and its `public_note` is shown there.
 #   type:  the source's class is wrong. `public_note` is shown in the app.
 #   same:  a Wikidata point that is the same feature as a Natural Earth outline: merged into it
 #          (its names and sitelinks count for the outline, and it keeps its internal ID).
 #   name:  the source's name is misspelt. The first letter is always capitalised, so lower-case
-#          labels ("plaine de Mornag") need no entry.
+#          labels ("plaine de Mornag") need no entry. `drop_langs` leaves out Natural Earth's name in
+#          those languages (other names only; the display name is unchanged without `name`).
 
 drop:
   - ne_id: 1159104343
@@ -28,6 +30,21 @@ drop:
     why: >
       The Sahara within Algeria's borders (French "Sahara algérien"), a political division, not a
       landform. The Sahara itself is drawn.
+    checked: 2026-09-27
+  - ne_id: 1159111311
+    name: Chott Melrhir (Natural Earth playas)
+    point: Q584255
+    why: >
+      Natural Earth's outline (831 km², 5.9-6.4 E, 33.9-34.2 N) covers only the south-west corner of
+      the Melrhir basin. Wikidata's point for Chott Melrhir (Q584255, 6.26 E 34.24 N, stated area
+      5,515 km²) lies 15 km outside it, and Wikidata's Chott Merouane point (Q23802352, 6.06 E
+      33.97 N, 3,337 km²) lies inside it. An elevation check (Copernicus GLO-90 from the ADR 0008
+      trial, not in the pipeline): the ground below sea level around both points is one basin of
+      about 7,500 km², 5.8-7.2 E, 33.8-34.7 N, nine times the outline. The outline is neither lake's
+      shore, so both stay named points.
+    public_note: >
+      Natural Earth has an outline under this name, but it covers only the south-west corner of the
+      basin, around Chott Merouane, so it is not drawn.
     checked: 2026-09-27
 
 type:
@@ -70,4 +87,12 @@ name:
     why: >
       Natural Earth spells it "Jabal Nafüsah" (a u with diaeresis, which Arabic transliteration never
       uses; likely a mangled ū). No Wikidata ID to take a label from.
+    checked: 2026-09-27
+  - ne_id: 1159110987
+    drop_langs: [zh]
+    why: >
+      Natural Earth's Chinese name for Chott el Fejej (Natural Earth playas) is 杰里德盐湖, "Jerid salt
+      lake", nearly the same as its name for Chott el Djerid (杰里德大盐湖, "Jerid great salt lake").
+      Both sources keep Fejej, the eastern arm, apart from Djerid; Wikidata (Q5105409) has no Chinese
+      label to check this one against.
     checked: 2026-09-27

@@ -144,6 +144,21 @@ sources:
     sha256: cb7b9db200284ed1551f20eacc7f3333e9b5f311c19f7cb2670694529f688682
     fetched: 2026-09-27
 
+  # Salt lakes (chotts) are not in the lakes layer; this dry-lake layer outlines five of them (ADR 0008).
+  ne_10m_playas:
+    name: Natural Earth 1:10m playas (dry and salt lakes; chott outlines)
+    licence: Public domain
+    access: download
+    version: "5.0.0"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_playas.zip
+    path: natural_earth/ne_10m_playas.zip
+    extract: true
+    bytes: 101634
+    last_modified: 2021-12-08T00:46:46Z
+    server_md5: 6ce44ff08fd82cc8ce39f8c6f2ce6562
+    sha256: 74e366d0042ecfa742bf787475a78442b44ae554dfcd3366cfa35254959e873c
+    fetched: 2026-09-27
+
   # Not used yet: inside the Atlas extent it holds only three capes (checked 2026-09-27, ADR 0008).
   ne_10m_regions_points:
     name: Natural Earth 1:10m geography regions, points (named terrain features without an outline)
@@ -270,6 +285,6 @@ sources:
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # plain, lowland, plateau, desert, erg, hamada, chott
     countries: [Q1028, Q262, Q948, Q1016, Q6250, Q1025, Q912]                # Morocco, Algeria, Tunisia, Libya, Western Sahara, Mauritania, Mali
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 535896
-    sha256: dca48db4e936004b06e62dcd8695da2104862368295c9c7a8433ca9fb7541039
+    bytes: 536497
+    sha256: 45f076c56070289d6f6a2d1a877412f9f740632b814d41fc6cde8a5254e5df22
     fetched: 2026-09-27

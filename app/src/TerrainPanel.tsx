@@ -1,4 +1,4 @@
-import { SOURCE_NAMES, TERRAIN_KINDS, terrainAncestry, type Fact, type Region, type Terrain } from "./data";
+import { OUTLINE_SOURCES, SOURCE_NAMES, TERRAIN_KINDS, terrainAncestry, type Fact, type Region, type Terrain } from "./data";
 
 interface Props {
   region: Region;
@@ -139,7 +139,9 @@ export function TerrainPanel({ region, terrain: t, onPick }: Props) {
           </p>
         ))}
         <p>{t.note}</p>
-        {t.outline ? "Outline from Natural Earth 1:10m geography regions (public domain). " : "Location from Wikidata. "}
+        {t.outline_source
+          ? `Outline from ${OUTLINE_SOURCES[t.outline_source] ?? t.outline_source} (public domain). `
+          : "Location from Wikidata. "}
         {t.source_ids.wikidata && (
           <>
             Names and stated figures from Wikidata{" "}
