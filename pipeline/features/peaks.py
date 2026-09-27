@@ -1,9 +1,10 @@
 """Named peaks for a region, and each range's highest point (ADR 0007).
 
 Sources, as listed under `peaks` in pipeline/regions.yaml:
-  GeoNames country dumps   points with feature code PK (peak) or MT (mountain); stated height
+  GeoNames country dumps   points with feature code PK (peak), MT (mountain) or VLC (volcano); stated height
                            (`elevation`) and a model height (`dem`)
-  Wikidata snapshot        items that are a mountain or summit; stated height, sitelinks, labels
+  Wikidata snapshot        items that are a mountain or summit (and, for Africa, a volcano); stated
+                           height, sitelinks, labels
   Natural Earth            elevation points, the few peaks shown on overview maps
 
 One peak can be in all three. Records are merged into one peak when:
@@ -17,7 +18,9 @@ Only peaks inside the region's mountain outlines are kept (the region's map exte
 beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
 a stated height. Model heights are stored but not used for it.
 
-Writes data/out/<region>/peaks.json. Needs data/out/<region>/mountains.geojson (gmba.py) first.
+Writes data/out/<region>/peaks.json. Needs the outlines from gmba.py first: the full GMBA outlines
+(data/interim/<region>/mountains_full.geojson) where the map's are simplified, so a peak near a
+range border is counted in the range GMBA puts it in.
 
 Usage:
     uv run python -m pipeline.features.peaks atlas
@@ -42,7 +45,7 @@ import pyogrio
 import shapely
 import yaml
 
-from pipeline.config import OUT, RAW, load_region
+from pipeline.config import INTERIM, OUT, RAW, load_region
 from pipeline.features.ids import ID_FILE, assign_linked
 
 MANIFEST = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
@@ -52,8 +55,12 @@ LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
 GEONAMES_COLS = ["geonameid", "name", "asciiname", "alternatenames", "lat", "lon", "fclass", "fcode",
                  "cc", "cc2", "admin1", "admin2", "admin3", "admin4", "population", "elevation", "dem",
                  "timezone", "modified"]
-PEAK_CODES = {"PK", "MT"}  # ADR 0007; MTS (range) and HLL (hill) are not peaks
-KIND = {"PK": "peak", "MT": "mountain", "Q8502": "mountain", "Q207326": "summit"}
+# ADR 0007; MTS (range) and HLL (hill) are not peaks. VLC (volcano) added in ADR 0009: Kilimanjaro,
+# Mount Cameroon and Teide are volcanoes in GeoNames, and their Wikidata items link to those records.
+PEAK_CODES = {"PK", "MT", "VLC"}
+VOLCANO_CLASSES = ["Q8072", "Q169358", "Q212057", "Q1330974", "Q1325302"]  # manifest wikidata_peaks_africa
+KIND = {"PK": "peak", "MT": "mountain", "VLC": "volcano", "Q8502": "mountain", "Q207326": "summit",
+        **{q: "volcano" for q in VOLCANO_CLASSES}}
 NO_DEM = -9999  # GeoNames: no model value
 
 # Heights, in the order the display rule prefers them (ADR 0007).
@@ -385,8 +392,12 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     cfg = region["peaks"]
     src = manifest()
     gn_srcs = [src[s] for s in cfg["geonames"]]
-    outlines = gpd.read_file(OUT / region["id"] / "mountains.geojson").set_index("id")
-    root = outlines.loc[outlines["level"].idxmin(), "geometry"]
+    full = INTERIM / region["id"] / "mountains_full.geojson"
+    outlines = gpd.read_file(full if full.exists() else OUT / region["id"] / "mountains.geojson").set_index("id")
+    with (OUT / region["id"] / "mountains.json").open(encoding="utf-8") as f:
+        parent = {m["id"]: m["parent"] for m in json.load(f)["features"]}
+    # The region's top ranges (one, or Africa and the island groups): their union is the area peaks are kept in.
+    root = shapely.union_all(outlines.loc[[i for i in outlines.index if parent[i] not in outlines.index]].geometry.values)
 
     gn = read_geonames(gn_srcs)
     wd = read_wikidata(src[cfg["wikidata"]])
@@ -466,6 +477,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
                         "fetched": str(src[s].get("fetched"))}
                     for s in [*cfg["geonames"], cfg["wikidata"], cfg["natural_earth"]]},
         "stats": stats | {"peaks": len(peaks)},
+        **({"note": " ".join(cfg["note"].split())} if cfg.get("note") else {}),
         "ranges": ranges,
         "peaks": peaks,
     }

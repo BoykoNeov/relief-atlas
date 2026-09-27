@@ -25,6 +25,14 @@ addProtocol("pmtiles", new Protocol().tile);
 
 const OUTLINE = "#1E5476";
 const OCEAN = "#E8F0F2";
+// Land outside the region's focus (CLAUDE.md, basemap recipe step 4): solid where the basemap has
+// no tiles, and a pale wash over the basemap's relief inside its extent. The colour is the middle of
+// the mockup's grey relief (228 + (L - 205) x 0.45 for typical L).
+const NEIGHBOUR = "#E4E3DF";
+const NEIGHBOUR_WASH = 0.82;
+// Globe (vertical perspective) when zoomed out, Web Mercator from GLOBE_TO zoomed in (ADR 0002).
+const GLOBE_FROM = 3;
+const GLOBE_TO = 5;
 const PADDING = 48; // px around a framed feature
 // Subdivision fills: see-through so the relief shows; with a range selected, its siblings fade.
 const FILL_OPACITY = 0.4;
@@ -65,8 +73,12 @@ const idIn = (ids: string[]): FilterSpecification => ["in", ["get", "id"], ["lit
 
 function style(region: Region): StyleSpecification {
   const id = region.index.region;
+  const focus = region.land && region.neighbours;
   return {
     version: 8,
+    ...(focus && {
+      projection: { type: ["interpolate", ["linear"], ["zoom"], GLOBE_FROM, "vertical-perspective", GLOBE_TO, "mercator"] },
+    }),
     sources: {
       // 512 px images on the 256 px grid (pipeline/raster/basemap.yaml): tileSize must be 256.
       basemap: { type: "raster", url: `pmtiles://${location.origin}/${id}/basemap.pmtiles`, tileSize: 256 },
@@ -74,10 +86,19 @@ function style(region: Region): StyleSpecification {
       peaks: { type: "geojson", data: region.peakPoints },
       rivers: { type: "geojson", data: region.riverLines },
       terrain: { type: "geojson", data: region.terrainOutlines },
+      ...(focus && {
+        land: { type: "geojson" as const, data: region.land! },
+        neighbours: { type: "geojson" as const, data: region.neighbours! },
+      }),
     },
     layers: [
       { id: "ocean", type: "background", paint: { "background-color": OCEAN } },
+      ...(focus ? [{ id: "land", type: "fill" as const, source: "land", paint: { "fill-color": NEIGHBOUR } }] : []),
       { id: "basemap", type: "raster", source: "basemap" },
+      ...(focus
+        ? [{ id: "neighbours", type: "fill" as const, source: "neighbours",
+            paint: { "fill-color": NEIGHBOUR, "fill-opacity": NEIGHBOUR_WASH, "fill-antialias": false } }]
+        : []),
       // Background regions (the Sahara) get neither an edge nor a click area.
       {
         id: "terrain-edge",
@@ -102,13 +123,14 @@ function style(region: Region): StyleSpecification {
       { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)" } },
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
-      // Every river at every zoom: there are few, and Natural Earth's own min_zoom (7+) is beyond
-      // the basemap's zooms. The hit layer is a wide invisible line, so rivers are easy to click.
+      // Rivers from the zoom the pipeline gives them (min_zoom; 0 in the Atlas, where every river is
+      // drawn at every zoom). The hit layer is a wide invisible line, so rivers are easy to click.
       // A light edge under each river keeps it apart from blue range fills and outlines.
       {
         id: "rivers-casing",
         type: "line",
         source: "rivers",
+        filter: riversAt(0),
         layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": RIVER_CASING, "line-width": riverWidth(1, 1.6) },
       },
@@ -116,6 +138,7 @@ function style(region: Region): StyleSpecification {
         id: "rivers",
         type: "line",
         source: "rivers",
+        filter: riversAt(0),
         layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": RIVER, "line-width": riverWidth(1) },
       },
@@ -127,7 +150,7 @@ function style(region: Region): StyleSpecification {
         layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": RIVER_SELECTED, "line-width": riverWidth(2) },
       },
-      { id: "rivers-hit", type: "line", source: "rivers", paint: { "line-color": RIVER, "line-width": 12, "line-opacity": 0 } },
+      { id: "rivers-hit", type: "line", source: "rivers", filter: riversAt(0), paint: { "line-color": RIVER, "line-width": 12, "line-opacity": 0 } },
       // Icons only: text would need glyph files. Density comes from the pipeline's min_zoom
       // (pipeline/features/peaks.py), so icons may overlap and never flicker.
       {
@@ -145,6 +168,12 @@ function style(region: Region): StyleSpecification {
 function peaksAt(zoom: number): FilterSpecification {
   return ["<=", ["get", "min_zoom"], Math.floor(zoom * 2) / 2];
 }
+
+/** Rivers the pipeline allows at this zoom. */
+function riversAt(zoom: number): FilterSpecification {
+  return ["<=", ["get", "min_zoom"], zoom];
+}
+const RIVER_LAYERS = ["rivers-casing", "rivers", "rivers-hit"];
 
 /** A small triangle with a light halo, drawn at 2x for sharp edges. */
 function peakIcon(): ImageData {
@@ -185,8 +214,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       // Open framed on the top group, as drill-down frames each level (see below).
       bounds: region.bounds.get(region.index.root),
       fitBoundsOptions: { padding: PADDING },
-      // Outside the region extent there is no basemap. This also limits zooming out.
-      maxBounds: region.index.bbox,
+      // Outside the region extent there is no basemap. This also limits zooming out. A region with
+      // focus land draws the land around it, so it can be seen whole on the globe.
+      ...(!region.land && { maxBounds: region.index.bbox }),
       renderWorldCopies: false,
       attributionControl: { customAttribution: ATTRIBUTION, compact: false },
     });
@@ -200,7 +230,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     let step = -1;
     const thin = () => {
       const z = Math.floor(map.getZoom() * 2) / 2;
-      if (z !== step && map.getLayer("peaks")) map.setFilter("peaks", peaksAt((step = z)));
+      if (z === step || !map.getLayer("peaks")) return;
+      map.setFilter("peaks", peaksAt((step = z)));
+      for (const layer of RIVER_LAYERS) map.setFilter(layer, riversAt(z));
     };
     map.on("load", thin);
     map.on("zoom", thin);

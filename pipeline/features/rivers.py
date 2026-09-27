@@ -2,7 +2,7 @@
 
 Sources, as listed under `rivers` in pipeline/regions.yaml:
   Natural Earth rivers  the basis: named lines with a Wikidata ID. Every river touching the
-                        region extent is drawn. One river can be several rows (Tajo and Tejo,
+                        region extent (its focus land, if it has one: focus.py) is drawn. One river can be several rows (Tajo and Tejo,
                         a lake centreline across a reservoir); rows are grouped by Wikidata ID.
   HydroRIVERS           only for the rivers in river_gapfill.yaml, traced from a hand-picked mouth
                         segment (see that file). Entries not yet `checked` are left out.
@@ -34,6 +34,7 @@ from shapely.geometry import mapping
 from shapely.ops import linemerge, nearest_points
 
 from pipeline.config import OUT, REGIONS, load_region
+from pipeline.features.focus import focus
 from pipeline.features.ids import ID_FILE, assign_linked
 from pipeline.features.peaks import file_sha256, manifest, raw_file
 
@@ -43,8 +44,10 @@ GEOD = Geod(ellps="WGS84")
 
 NE_CLASSES = {"River", "Lake Centerline", "River (Intermittent)", "Lake Centerline (Intermittent)"}
 # Map line width comes from a scale rank (CLAUDE.md: max(0.45, 1.5 - 0.11 x rank)). Natural Earth
-# ranks its Maghreb rivers 8-9; gap-filled rivers are of the same class, so they get 9.
+# ranks its Maghreb rivers 8-9; gap-filled rivers are of the same class, so they get 9, and the
+# min_zoom Natural Earth gives its rank-9 rivers (Moulouya: 7.1).
 GAPFILL_RANK = 9
+GAPFILL_MIN_ZOOM = 7.1
 # Douglas-Peucker tolerance for traced HydroRIVERS lines: 0.005 deg gives a mean point spacing of
 # 3.4 km, the same as Natural Earth's Maghreb rivers (measured 2026-09-27), so the two look alike.
 SIMPLIFY_DEG = 0.005
@@ -100,16 +103,27 @@ def read_hydrorivers(src: dict, bbox) -> gpd.GeoDataFrame:
     return pyogrio.read_dataframe(shp, bbox=tuple(bbox)).set_index("HYRIV_ID", drop=False)
 
 
-def wanted_qids() -> list[str]:
-    """Every river the Wikidata snapshot must cover: Natural Earth rivers with a Wikidata ID in
-    any region's extent, and the gap-fill list. Called by pipeline/sources/wikidata.py."""
+def in_region(src: dict, region: dict) -> gpd.GeoDataFrame:
+    """Natural Earth river rows touching the region: its focus land if it has one, else its bbox."""
+    ne = read_natural_earth(src, region["bbox"])
+    land = focus(region)
+    if land is None:
+        return ne
+    shapely.prepare(land)
+    return ne[shapely.intersects(land, ne.geometry.values)]
+
+
+def wanted_qids(snapshot: str) -> list[str]:
+    """Every river the Wikidata snapshot `snapshot` (manifest ID) must cover: Natural Earth rivers
+    with a Wikidata ID in the extent of each region using it, and the gap-fill list. Called by
+    pipeline/sources/wikidata.py."""
     with REGIONS.open(encoding="utf-8") as f:
         regions = yaml.safe_load(f)["regions"]
     src = manifest()
     qids = {e["wikidata"] for e in read_gapfill()}
-    for r in regions.values():
-        if "rivers" in r:
-            ne = read_natural_earth(src[r["rivers"]["natural_earth"]], r["bbox"])
+    for name, r in regions.items():
+        if r.get("rivers", {}).get("wikidata") == snapshot:
+            ne = in_region(src[r["rivers"]["natural_earth"]], {"id": name, **r})
             qids |= {q for q in ne["wikidataid"] if isinstance(q, str) and q}
     return sorted(qids, key=lambda q: int(q[1:]))
 
@@ -250,6 +264,7 @@ def natural_earth_rivers(ne: gpd.GeoDataFrame) -> list[dict]:
             "ne_ids": [int(r.ne_id) for r in rows],
             "geometry": geom,
             "rank": int(min(r.scalerank for r in rows)),
+            "ne_min_zoom": float(min(r.min_zoom for r in rows)),
             "ne_name": next((r.name_en for r in rows if isinstance(r.name_en, str) and r.name_en), rows[0].name),
             "names": {lang: v.strip() for lang in LANGS for r in rows
                       if isinstance(v := getattr(r, f"name_{lang}", None), str) and v.strip()},
@@ -274,6 +289,7 @@ def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> 
             "hyriv": {"mouth": e["mouth"], "segments": len(path)},
             "geometry": line.simplify(SIMPLIFY_DEG, preserve_topology=True),
             "rank": GAPFILL_RANK,
+            "ne_min_zoom": GAPFILL_MIN_ZOOM,
             "ne_name": e["name"],
             "names": {},
             "provenance": "hydrorivers",
@@ -295,7 +311,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
 
     # Whole rivers: every row of a river that touches the extent, also rows outside it.
     ne = read_natural_earth(ne_src)
-    touching = set(read_natural_earth(ne_src, region["bbox"])["ne_id"])
+    touching = set(in_region(ne_src, region)["ne_id"])
     qids = set(ne.loc[ne["ne_id"].isin(touching), "wikidataid"].dropna()) - {""}
     rivers = natural_earth_rivers(ne[ne["ne_id"].isin(touching) | ne["wikidataid"].isin(qids)])
     ne_all = set(ne["wikidataid"].dropna()) - {""}
@@ -330,6 +346,12 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         it = items.get(q) or others.get(q) or {}
         return {"wikidata": q, "name": label(it), **({"id": by_qid[q]["id"]} if q in by_qid else {})}
 
+    # First map zoom a river is drawn at: Natural Earth's min_zoom, shifted (regions.yaml); without
+    # a shift every river is drawn at every zoom.
+    shift = cfg.get("zoom_shift")
+    for r in rivers:
+        r["min_zoom"] = 0.0 if shift is None else round(max(0.0, r["ne_min_zoom"] - shift), 1)
+
     index, features = [], []
     for r in sorted(rivers, key=lambda r: r["id"]):
         it = items.get(r["wikidata"], {"qid": r["wikidata"], "length_km": [], "basin_km2": [], "labels": {},
@@ -354,6 +376,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
             "children": sorted(p["id"] for p in rivers if p["parent"] == r["id"]),
             "geometry_source": r["provenance"],
             "rank": r["rank"],
+            "min_zoom": r["min_zoom"],
             "facts": facts,
             "mouth": [ref(q) for q in it["mouth"]],
             "tributaries": [ref(q) for q in tribs[:TOP_TRIBUTARIES]],
@@ -366,7 +389,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
             **({"checked": r["checked"], "checked_by": r["checked_by"]} if "checked" in r else {}),
             **({"note": r["note"]} if r.get("note") else {}),
         })
-        features.append({"type": "Feature", "properties": {"id": r["id"], "rank": r["rank"]},
+        features.append({"type": "Feature", "properties": {"id": r["id"], "rank": r["rank"], "min_zoom": r["min_zoom"]},
                          "geometry": mapping(geom)})
 
     sources = [cfg["natural_earth"], cfg["wikidata"]] + ([cfg["hydrorivers"]] if traced else [])
@@ -379,6 +402,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         "sources": {s: {"manifest_id": s, "sha256": file_sha256(raw_file(src[s])),
                         "fetched": str(src[s].get("fetched"))} for s in sources},
         "attribution": {"hydrosheds": HYDROSHEDS_STATEMENT, "hydrorivers": HYDRORIVERS_CITATION} if traced else {},
+        **({"note": " ".join(cfg["note"].split())} if cfg.get("note") else {}),
         "stats": {"rivers": len(index), "natural_earth": len(index) - len(traced),
                   "hydrorivers": len(traced), "unchecked": unchecked},
         "rivers": index,

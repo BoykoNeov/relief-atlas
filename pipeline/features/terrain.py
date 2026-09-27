@@ -3,7 +3,7 @@
 Sources, as listed under `terrain` in pipeline/regions.yaml:
   Natural Earth regions  soft outlines: its Desert, Plateau, Plain, Basin, Depression and Lowland
                          polygons that lie mostly inside the region extent (at least MIN_INSIDE of
-                         their area). Mountain outlines come from GMBA only (ADR 0003), so Range/mtn
+                         their area; the extent is the region's focus land if it has one, focus.py). Mountain outlines come from GMBA only (ADR 0003), so Range/mtn
                          is never read. Reviewed fixes of its classes and names live in
                          terrain_overrides.yaml.
   Natural Earth playas   salt lake (chott) outlines, by the same rule. The chotts are not in its
@@ -11,7 +11,8 @@ Sources, as listed under `terrain` in pipeline/regions.yaml:
                          nothing to call them or check them against.
   Wikidata snapshot      everything else, as named points: items of the snapshot's classes whose
                          coordinate lies in the extent and that have at least MIN_SITELINKS Wikipedia
-                         articles (below that they are mostly bot imports from GeoNames). Also the
+                         articles (below that they are mostly bot imports from GeoNames). With focus
+                         land, the coordinate must also lie on it (within FOCUS_REACH_DEG). Also the
                          names, stated area and elevation of the outlined features.
 
 These two layers are the only outline sources. No outline is drawn for a point feature; one is
@@ -46,6 +47,7 @@ from shapely.geometry import box, mapping
 
 from pipeline.config import OUT, REGIONS, load_region
 from pipeline.features.display import label_point
+from pipeline.features.focus import focus
 from pipeline.features.gmba import EQUAL_AREA
 from pipeline.features.ids import ID_FILE, assign_linked
 from pipeline.features.peaks import file_sha256, manifest, min_zooms, raw_file
@@ -62,6 +64,7 @@ NE_LAYERS = ("natural_earth", "playas")
 TYPE_ORDER = [("Q1335003", "chott"), ("Q319120", "erg"), ("Q757301", "hamada"), ("Q75520", "plateau"),
               ("Q160091", "plain"), ("Q193071", "plain"), ("Q8514", "desert")]
 MIN_INSIDE = 0.25    # share of an outline's area inside the extent for it to be drawn
+FOCUS_REACH_DEG = 0.1  # a point feature this close to the focus land counts as on it (coastal plains)
 MIN_SITELINKS = 2    # Wikipedia articles a point feature needs (1 is usually a GeoNames bot import)
 BACKGROUND = {"Q6583"}  # Sahara: a region label, not a click target
 SIMPLIFY_DEG = 0.01  # outlines are approximate; ~1 km is below what the map shows at zoom 6
@@ -85,16 +88,17 @@ def text(v) -> str | None:
     return v if isinstance(v, str) and v else None
 
 
-def read_natural_earth(src: dict, bbox, source: str) -> gpd.GeoDataFrame:
-    """Terrain polygons touching `bbox`, with the share of their area inside it and their `source`
-    (manifest ID). Field names are upper-cased: the playas layer spells them in lower case."""
+def read_natural_earth(src: dict, bbox, source: str, extent=None) -> gpd.GeoDataFrame:
+    """Terrain polygons touching `bbox`, with the share of their area inside `extent` (default: the
+    bbox) and their `source` (manifest ID). Field names are upper-cased: the playas layer spells
+    them in lower case."""
     ne = pyogrio.read_dataframe(ne_path(src), bbox=tuple(bbox), encoding="utf-8")
     ne = ne.rename(columns={c: c.upper() for c in ne.columns if c != "geometry"})
     named = ne["NAME"].map(text).notna() | ne["WIKIDATAID"].map(text).notna()
     ne = ne[ne["FEATURECLA"].isin(NE_CLASSES) & named].reset_index(drop=True)
     ne["source"] = source
     ea = ne.geometry.to_crs(EQUAL_AREA)
-    inside = gpd.GeoSeries(ne.geometry.intersection(box(*bbox)), crs=ne.crs).to_crs(EQUAL_AREA)
+    inside = gpd.GeoSeries(ne.geometry.intersection(box(*bbox) if extent is None else extent), crs=ne.crs).to_crs(EQUAL_AREA)
     ne["area_km2"] = ea.area / 1e6
     ne["inside"] = inside.area / ea.area
     return ne
@@ -121,20 +125,22 @@ def ne_key(row) -> tuple[str, str]:
 def outlined(region: dict, sources: dict, overrides: dict) -> gpd.GeoDataFrame:
     """Every outline the region draws, from each of its NE_LAYERS."""
     ids = [region["terrain"][k] for k in NE_LAYERS if k in region["terrain"]]
-    ne = gpd.pd.concat([read_natural_earth(sources[i], region["bbox"], i) for i in ids], ignore_index=True)
+    land = focus(region)
+    ne = gpd.pd.concat([read_natural_earth(sources[i], region["bbox"], i, land) for i in ids], ignore_index=True)
     dropped = [ne_key(r) in overrides["drop"] for r in ne.itertuples()]
     keep = (ne["inside"] >= MIN_INSIDE) & ~gpd.pd.Series(dropped, index=ne.index)
     return ne[keep].reset_index(drop=True)
 
 
-def wanted_qids() -> list[str]:
-    """Wikidata IDs of every outline any region draws. Called by pipeline/sources/wikidata.py."""
+def wanted_qids(snapshot: str) -> list[str]:
+    """Wikidata IDs of every outline drawn by the regions using the snapshot `snapshot` (manifest
+    ID). Called by pipeline/sources/wikidata.py."""
     with REGIONS.open(encoding="utf-8") as f:
         regions = yaml.safe_load(f)["regions"]
     src, overrides = manifest(), read_overrides()
     qids = set()
     for name, r in regions.items():
-        if "terrain" in r:
+        if r.get("terrain", {}).get("wikidata") == snapshot:
             ne = outlined({"id": name, **r}, src, overrides)
             qids |= {q for q in ne["WIKIDATAID"] if isinstance(q, str) and q}
     return sorted(qids, key=lambda q: int(q[1:]))
@@ -194,6 +200,9 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     items = {it["qid"]: it for it in snap["items"]}
     others = snap.get("others", {})
     bbox = region["bbox"]
+    land = focus(region)
+    if land is not None:
+        shapely.prepare(land)
 
     ne = outlined(region, src, overrides)
     missing = [q for q in ne["WIKIDATAID"] if isinstance(q, str) and q and q not in items]
@@ -245,6 +254,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         kind = fix["type"] if fix else wikidata_type(it)
         coord = it["coords"][0]
         if not kind or not in_bbox(coord, bbox):
+            continue
+        if land is not None and not shapely.dwithin(land, shapely.Point(coord), FOCUS_REACH_DEG):
             continue
         feats.append({
             "keys": keys, "wikidata": q, "ne_id": None, "geonames": (it.get("geonames") or [None])[0],

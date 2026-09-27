@@ -26,6 +26,7 @@ USER_AGENT = "ReliefAtlas/0.1 (private educational app)"
 ENTITY = "http://www.wikidata.org/entity/"
 LABEL_BATCH = 300
 PAUSE_S = 1.0  # between queries, to be polite to the public endpoint
+RETRIES = 6
 
 ITEMS = """
 SELECT ?item ?coord ?h ?geonames ?sitelinks WHERE {{
@@ -87,12 +88,22 @@ BATCH = 300
 
 
 def query(sparql: str) -> list[dict]:
-    r = requests.get(ENDPOINT, params={"query": sparql, "format": "json"},
-                     headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"},
-                     timeout=90)
-    r.raise_for_status()
-    time.sleep(PAUSE_S)
-    return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
+    """Run one query. When the endpoint says it is busy (429, or a 5xx), wait as long as it asks
+    (Retry-After), else a growing pause, and try again, up to RETRIES times."""
+    for attempt in range(RETRIES + 1):
+        r = requests.get(ENDPOINT, params={"query": sparql, "format": "json"},
+                         headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"},
+                         timeout=90)
+        if (r.status_code == 429 or r.status_code >= 500) and attempt < RETRIES:
+            wait = r.headers.get("Retry-After", "")
+            wait_s = int(wait) if wait.isdigit() else 30 * (attempt + 1)
+            print(f"  endpoint busy (HTTP {r.status_code}), waiting {wait_s} s")
+            time.sleep(wait_s)
+            continue
+        r.raise_for_status()
+        time.sleep(PAUSE_S)
+        return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
+    raise AssertionError("unreachable")
 
 
 def qid(uri: str) -> str:
@@ -184,7 +195,7 @@ def fetch_terrain(src: dict, dest: Path) -> None:
             rows = query(TERRAIN_ITEMS.format(cls=cls, country=country))
             print(f"  {cls} in {country}: {len(rows)} rows")
             found |= {qid(r["item"]) for r in rows}
-    outlined = wanted_qids()
+    outlined = wanted_qids(src["id"])
     qids = sorted(found | set(outlined), key=lambda q: int(q[1:]))
     items = {q: {"qid": q, **{k: [] for k, *_ in TERRAIN_PROPS}} for q in qids}
     for key, prop, path, rank, scale in TERRAIN_PROPS:
@@ -258,7 +269,7 @@ def fetch_rivers(src: dict, dest: Path) -> None:
     """
     from pipeline.features.rivers import wanted_qids  # here: fetch.py runs without geopandas otherwise
 
-    rivers = wanted_qids()
+    rivers = wanted_qids(src["id"])
     blank = lambda q: {"qid": q, **{k: [] for k, *_ in RIVER_PROPS}, "flows_in": []}  # noqa: E731
     items = {q: blank(q) for q in rivers}
     statements(rivers, items)

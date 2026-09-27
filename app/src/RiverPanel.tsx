@@ -138,6 +138,7 @@ export function RiverPanel({ region, river: r, onPick }: Props) {
           </p>
         )}
         {r.note && <p>{r.note}</p>}
+        {region.rivers.note && <p>{region.rivers.note}</p>}
         {traced ? (
           <>
             <p>

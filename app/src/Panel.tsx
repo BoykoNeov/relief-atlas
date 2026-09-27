@@ -34,6 +34,7 @@ export function Panel({ region, selected, onPick }: Props) {
   if (terrain) return <TerrainPanel region={region} terrain={terrain} onPick={onPick} />;
   const f = region.byId.get(selected);
   if (!f) return <aside className="panel" />;
+  const isRegion = f.type === "region";
   const chain = ancestry(region.byId, f.id);
   const area = mappedArea(f);
   const children = f.children.map((c) => region.byId.get(c)).filter((c): c is Feature => !!c);
@@ -65,7 +66,7 @@ export function Panel({ region, selected, onPick }: Props) {
 
       <h1>{displayName(f)}</h1>
       <p className="kind">
-        {f.gmba_kind}
+        {isRegion ? "All mountain ranges on this map" : f.gmba_kind}
         {f.support === "unnamed" && " · area not covered by a named sub-range"}
       </p>
 
@@ -105,7 +106,9 @@ export function Panel({ region, selected, onPick }: Props) {
 
       {children.length > 0 && (
         <section>
-          <h2>Sub-ranges ({children.length})</h2>
+          <h2>
+            {isRegion ? "Mountain groups" : "Sub-ranges"} ({children.length})
+          </h2>
           <ul className="children">
             {children.map((c) => {
               const a = mappedArea(c);
@@ -174,10 +177,17 @@ export function Panel({ region, selected, onPick }: Props) {
           <p>
             Peaks from GeoNames (CC BY 4.0), Wikidata and Natural Earth. The highest point is the highest named
             peak inside the outline with a published height, not the highest cell of an elevation model.
+            {region.peaks.note && <> {region.peaks.note}</>}
           </p>
         )}
-        Outline from GMBA Mountain Inventory v2 (ID {f.source_ids.gmba}). GMBA draws range borders along
-        rivers and valleys, which can differ from textbook maps. Mapped area is computed from the outline.
+        {isRegion ? (
+          f.note
+        ) : (
+          <>
+            Outline from GMBA Mountain Inventory v2 (ID {f.source_ids.gmba}). GMBA draws range borders along
+            rivers and valleys, which can differ from textbook maps. Mapped area is computed from the outline.
+          </>
+        )}
         {f.source_ids.wikidata && (
           <>
             {" "}

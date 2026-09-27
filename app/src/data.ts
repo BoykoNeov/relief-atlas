@@ -1,7 +1,9 @@
 // Feature index written by pipeline/features/gmba.py (data/out/<region>/mountains.json),
 // peaks written by pipeline/features/peaks.py (data/out/<region>/peaks.json), rivers written by
 // pipeline/features/rivers.py (data/out/<region>/rivers.json + rivers.geojson), and plains,
-// plateaus and deserts written by pipeline/features/terrain.py (terrain.json + terrain.geojson).
+// plateaus and deserts written by pipeline/features/terrain.py (terrain.json + terrain.geojson), and
+// for a region with focus land, the land around it from pipeline/features/focus.py (land.geojson,
+// neighbours.geojson).
 
 import type { FeatureCollection, Geometry } from "geojson";
 
@@ -15,6 +17,7 @@ export interface Fact<T> {
 
 export interface Feature {
   id: string;
+  /** "mountain_range", or "region" for the entry grouping several top ranges (no outline, no source). */
   type: string;
   name: string | null;
   names: Record<string, string>;
@@ -28,7 +31,9 @@ export interface Feature {
   children_complete: boolean;
   countries: string[];
   facts: { mapped_area_km2?: Fact<number>[] };
-  source_ids: { gmba: number; wikidata: string | null };
+  source_ids: { gmba: number | null; wikidata: string | null };
+  /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`). */
+  note?: string;
   /** Map fill colour and label point (pipeline/features/display.py); only for ranges in the region. */
   display?: { fill: string; label: [number, number] | null };
 }
@@ -69,6 +74,8 @@ export interface RangePeaks {
 
 export interface PeakIndex {
   region: string;
+  /** What is not checked yet in this region's peaks, for the panel. */
+  note?: string;
   ranges: Record<string, RangePeaks>;
   peaks: Peak[];
 }
@@ -91,6 +98,8 @@ export interface River {
   /** Where the line comes from (ADR 0006). */
   geometry_source: "natural_earth" | "hydrorivers";
   rank: number;
+  /** First map zoom the river is drawn at (0: always). */
+  min_zoom: number;
   /** length_km: Wikidata stated length(s) first, then the drawn line's length (source "computed"). */
   facts: { length_km: Fact<number>[]; basin_km2?: Fact<number>[] };
   mouth: RiverRef[];
@@ -109,6 +118,8 @@ export interface River {
 
 export interface RiverIndex {
   region: string;
+  /** What is not checked yet in this region's rivers, for the panel. */
+  note?: string;
   /** Statements the sources require; `hydrosheds` is present when gap-filled rivers are drawn. */
   attribution: { hydrosheds?: string; hydrorivers?: string };
   rivers: River[];
@@ -163,12 +174,17 @@ export interface Region {
   terrain: TerrainIndex;
   terrainById: Map<string, Terrain>;
   terrainOutlines: FeatureCollection;
+  /** All land, coarse, and the land in the extent outside the region's focus; null for a region
+   * without focus land (its extent is all it shows). */
+  land: FeatureCollection | null;
+  neighbours: FeatureCollection | null;
 }
 
-export const REGION = "atlas";
+/** The region shown: `?region=atlas` in the address, else all of Africa. */
+export const REGION = new URLSearchParams(location.search).get("region") ?? "africa";
 
 export async function loadRegion(region: string): Promise<Region> {
-  const [index, outlines, peaks, rivers, riverLines, terrain, terrainOutlines] = await Promise.all([
+  const [index, outlines, peaks, rivers, riverLines, terrain, terrainOutlines, land, neighbours] = await Promise.all([
     fetchJson<RegionIndex>(`/${region}/mountains.json`),
     fetchJson<FeatureCollection>(`/${region}/mountains.geojson`),
     fetchJson<PeakIndex>(`/${region}/peaks.json`),
@@ -176,6 +192,8 @@ export async function loadRegion(region: string): Promise<Region> {
     fetchJson<FeatureCollection>(`/${region}/rivers.geojson`),
     fetchJson<TerrainIndex>(`/${region}/terrain.json`),
     fetchJson<FeatureCollection>(`/${region}/terrain.geojson`),
+    fetchOptional<FeatureCollection>(`/${region}/land.geojson`),
+    fetchOptional<FeatureCollection>(`/${region}/neighbours.geojson`),
   ]);
   const byId = new Map(index.features.map((f) => [f.id, f]));
   const bounds = new Map<string, Bbox>();
@@ -195,9 +213,16 @@ export async function loadRegion(region: string): Promise<Region> {
   const riverById = new Map(rivers.rivers.map((r) => [r.id, r]));
   for (const f of terrainOutlines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
   const terrainById = new Map(terrain.features.map((t) => [t.id, t]));
+  // An entry without an outline (the region's top entry) spans its children.
+  for (const f of index.features) {
+    if (bounds.has(f.id)) continue;
+    const parts = f.children.map((c) => bounds.get(c)).filter((b): b is Bbox => !!b);
+    if (parts.length) bounds.set(f.id, parts.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]),
+      Math.max(a[2], b[2]), Math.max(a[3], b[3])]));
+  }
   return {
     index, byId, outlines, bounds, peaks, peakById, peakPoints, rivers, riverById, riverLines,
-    terrain, terrainById, terrainOutlines,
+    terrain, terrainById, terrainOutlines, land, neighbours,
   };
 }
 
@@ -205,6 +230,18 @@ async function fetchJson<T>(url: string): Promise<T> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status} (run the pipeline for this region first)`);
   return r.json() as Promise<T>;
+}
+
+/** A file only some regions have. The dev server answers a missing file with the app's own page,
+ * so anything that is not JSON counts as missing. */
+async function fetchOptional<T>(url: string): Promise<T | null> {
+  const r = await fetch(url);
+  if (!r.ok) return null;
+  try {
+    return (await r.json()) as T;
+  } catch {
+    return null;
+  }
 }
 
 function geometryBounds(g: Geometry): Bbox {

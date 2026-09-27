@@ -5,9 +5,18 @@ Writes, for one region from pipeline/regions.yaml:
                                        map fill colour and label point (display.py)
   data/out/<region>/mountains.geojson  outlines (EPSG:4326) with fill colour, joined to the index by `id`
 
-The region's root range and everything below it are extracted. The root's ancestors are
-added to the index (not to the outlines), so the breadcrumb reaches the continent.
-Fails if the hierarchy check (gmba_check.py) finds a problem inside the region.
+The region's top ranges (`gmba_root`, one or several) and everything below them are extracted.
+Their ancestors are added to the index (not to the outlines), so the breadcrumb reaches the
+continent. With several top ranges (Africa and the island groups GMBA files under the oceans), the
+index also gets a top entry for the region itself, with no outline and no source: it only groups
+them for the drill-down. Fails if the hierarchy check (gmba_check.py) finds a problem inside the region.
+
+With `mountains: simplify_deg` set in the region (a tolerance per hierarchy level), the outlines
+are simplified level by level. The ranges of one level never overlap, so each level is simplified
+as one coverage (shapely.coverage_simplify): neighbours keep one shared border, with no gaps or
+overlaps between siblings. Upper levels are only drawn zoomed out, so they take a coarser
+tolerance. Areas and label points always come from the full GMBA outlines, and the check runs on
+those too; the full outlines are also written to data/interim for peaks.py.
 
 Usage:
     uv run python -m pipeline.features.gmba atlas
@@ -26,7 +35,7 @@ import pyogrio
 import shapely
 import yaml
 
-from pipeline.config import OUT, RAW, load_region
+from pipeline.config import INTERIM, OUT, RAW, load_region
 from pipeline.features import display, gmba_check
 from pipeline.features.ids import ID_FILE, assign_ids
 
@@ -36,6 +45,7 @@ EQUAL_AREA = "EPSG:6933"
 SEP = " > "
 LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
 SUPPORT = {"Support polygon - unnamed": "unnamed", "Support polygon - named": "named"}
+SIMPLE_GRID_DEG = 1e-4  # simplified outlines are rounded to this (~11 m)
 
 
 def read_attributes(shp: Path = SHP) -> pd.DataFrame:
@@ -62,14 +72,40 @@ def polygons_only(geom):
     return shapely.union_all(parts) if len(parts) > 1 else parts[0]
 
 
-def subtree(attrs: pd.DataFrame, root: int) -> pd.DataFrame:
-    """The root range and every range below it (exact ID match on the ancestor path)."""
-    return attrs[attrs["path"].map(lambda p: root in p)]
+def roots(region: dict) -> list[int]:
+    """The region's top GMBA ranges: `gmba_root` is one ID or a list."""
+    r = region["gmba_root"]
+    return [int(g) for g in (r if isinstance(r, list) else [r])]
 
 
-def ancestors(attrs: pd.DataFrame, root: int) -> pd.DataFrame:
-    path = attrs.loc[attrs["gmba_id"] == root, "path"].iloc[0]
-    return attrs[attrs["gmba_id"].isin(path[:-1])]
+def subtree(attrs: pd.DataFrame, root: int | list[int]) -> pd.DataFrame:
+    """The root range(s) and every range below them (exact ID match on the ancestor path)."""
+    tops = set(root) if isinstance(root, list) else {root}
+    return attrs[attrs["path"].map(lambda p: not tops.isdisjoint(p))]
+
+
+def ancestors(attrs: pd.DataFrame, root: int | list[int]) -> pd.DataFrame:
+    above: set[int] = set()
+    for r in root if isinstance(root, list) else [root]:
+        above |= set(attrs.loc[attrs["gmba_id"] == r, "path"].iloc[0][:-1])
+    return attrs[attrs["gmba_id"].isin(above)]
+
+
+def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: list[float]) -> dict[int, object]:
+    """Outlines simplified one hierarchy level at a time, each level as one coverage.
+
+    `tolerances[i]` (degrees) applies to level i + 1; the last one to every deeper level.
+    """
+    out = {}
+    for level, ids in inside.groupby("Hier_Lvl")["gmba_id"]:
+        # Neighbours' shared borders match to within a fraction of a millimetre, not exactly; on
+        # a 1e-6 degree grid (~0.1 m) they coincide, as coverage_simplify needs.
+        geoms = shapely.set_precision(outlines.loc[list(ids)].geometry.values, 1e-6)
+        if not shapely.coverage_is_valid(geoms):
+            raise ValueError(f"GMBA level {level} outlines overlap; cannot simplify them as one coverage")
+        tol = tolerances[min(int(level), len(tolerances)) - 1]
+        out |= dict(zip(ids, shapely.set_precision(shapely.coverage_simplify(geoms, tol), SIMPLE_GRID_DEG)))
+    return out
 
 
 def qid(url) -> str | None:
@@ -82,10 +118,10 @@ def text(v) -> str | None:
 
 def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict, gpd.GeoDataFrame]:
     """Return (index, outlines) for a region. Assigns internal IDs in `id_file`."""
-    root = region["gmba_root"]
+    tops = roots(region)
     attrs = read_attributes(shp)
-    inside = subtree(attrs, root)
-    above = ancestors(attrs, root)
+    inside = subtree(attrs, tops)
+    above = ancestors(attrs, tops)
     rows = pd.concat([above, inside])
 
     problems = gmba_check.check_attributes(attrs, only=set(inside["gmba_id"]))
@@ -109,7 +145,7 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
 
     geoms = outlines.geometry.to_dict()
     unnamed = {g for g, kind in zip(inside["gmba_id"], inside["Feature"]) if SUPPORT.get(kind) == "unnamed"}
-    groups = [[root]] + [by_size(children[g]) for g in inside["gmba_id"] if children[g]]
+    groups = [by_size(tops)] + [by_size(children[g]) for g in inside["gmba_id"] if children[g]]
     fill = display.sibling_colours(groups, geoms, unnamed)
 
     features = []
@@ -146,15 +182,34 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
                 "label": None if g in unnamed else display.label_point(geoms[g]),
             }
 
+    # Several top ranges get a top entry for the region: no outline, no source, only a grouping.
+    root = internal[tops[0]]
+    if len(tops) > 1:
+        root = region["id"]
+        for f in features:
+            if f["source_ids"]["gmba"] in tops:
+                f["parent"] = root
+        features.insert(0, {
+            "id": root, "type": "region", "name": region.get("top_name", region["name"]), "names": {},
+            "local_names": None, "gmba_kind": None, "support": None, "level": 0, "parent": None,
+            "children": [internal[g] for g in by_size(tops)], "in_region": True, "children_complete": True,
+            "countries": [], "facts": {}, "source_ids": {"gmba": None, "wikidata": None},
+            "note": " ".join(region.get("top_note", "").split()),
+        })
+
     index = {
         "region": region["id"],
         "name": region["name"],
         "bbox": region["bbox"],
-        "root": internal[root],
+        "root": root,
         "sources": {"gmba": source_info()},
         "features": features,
     }
     names = rows.set_index("gmba_id")
+    tolerance = region.get("mountains", {}).get("simplify_deg")
+    if isinstance(tolerance, (int, float)):
+        tolerance = [tolerance]
+    drawn = simplified(inside, outlines, tolerance) if tolerance else geoms
     geo = gpd.GeoDataFrame(
         {
             "id": [internal[g] for g in outlines.index],
@@ -163,9 +218,11 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "name": [text(names.at[g, "MapName"]) for g in outlines.index],
             "fill": [fill[g] for g in outlines.index],
         },
-        geometry=outlines.geometry.values,
+        geometry=[drawn[g] for g in outlines.index],
         crs="EPSG:4326",
     ).sort_values(["level", "gmba_id"])
+    if tolerance:  # kept for peaks.py; write() puts them in data/interim
+        geo["full_geometry"] = [geoms[g] for g in geo["gmba_id"]]
     return index, geo
 
 
@@ -176,15 +233,24 @@ def source_info() -> dict:
     return {"manifest_id": MANIFEST_ID, "version": src["version"], "sha256": src["sha256"]}
 
 
-def write(index: dict, geo: gpd.GeoDataFrame, out_dir: Path) -> None:
+def write(index: dict, geo: gpd.GeoDataFrame, out_dir: Path, interim_dir: Path | None = None) -> None:
+    """The index and the map's outlines to `out_dir`. Where the map's outlines are simplified, the
+    full ones go to `interim_dir` as mountains_full.geojson (peaks.py counts peaks in ranges with them)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     with (out_dir / "mountains.json").open("w", encoding="utf-8", newline="\n") as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    target = out_dir / "mountains.geojson"
-    target.unlink(missing_ok=True)
-    pyogrio.write_dataframe(geo, target, driver="GeoJSON",
-                            layer_options={"RFC7946": "YES", "COORDINATE_PRECISION": 6})
+    outputs = [(geo.drop(columns="full_geometry", errors="ignore"), out_dir / "mountains.geojson")]
+    if interim_dir is not None:
+        (interim_dir / "mountains_full.geojson").unlink(missing_ok=True)
+        if "full_geometry" in geo:
+            interim_dir.mkdir(parents=True, exist_ok=True)
+            full = geo.drop(columns="geometry").set_geometry("full_geometry", crs="EPSG:4326").rename_geometry("geometry")
+            outputs.append((full, interim_dir / "mountains_full.geojson"))
+    for data, target in outputs:
+        target.unlink(missing_ok=True)
+        pyogrio.write_dataframe(data, target, driver="GeoJSON",
+                                layer_options={"RFC7946": "YES", "COORDINATE_PRECISION": 6})
 
 
 def main() -> int:
@@ -194,8 +260,8 @@ def main() -> int:
     region = load_region(args.region)
     index, geo = build(region)
     out_dir = OUT / region["id"]
-    write(index, geo, out_dir)
-    n_in = sum(f["in_region"] for f in index["features"])
+    write(index, geo, out_dir, INTERIM / region["id"])
+    n_in = sum(f["in_region"] and f["type"] == "mountain_range" for f in index["features"])
     print(f"{region['id']}: {n_in} ranges + {len(index['features']) - n_in} ancestors -> {out_dir}")
     return 0
 

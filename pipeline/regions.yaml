@@ -1,8 +1,18 @@
 # Regions the pipeline builds. Every step (features, basemap, app) reads its region from here,
 # so a region is defined in one place only.
 #
-#   gmba_root: GMBA_V2_ID of the top mountain group in the region. Every range below it is
-#              extracted; its ancestors are kept too, for the breadcrumb.
+#   gmba_root: GMBA_V2_ID of the top mountain group in the region, or a list of them. Every range
+#              below them is extracted; their ancestors are kept too, for the breadcrumb. With a
+#              list, `top_name` names the entry that groups them in the drill-down, and
+#              `top_note` says in the panel what it groups.
+#   mountains: optional `simplify_deg`: simplification tolerance per hierarchy level (level 1
+#              first, the last value for all deeper levels), so a continent's worth of GMBA
+#              outlines stays small enough for the app (gmba.py). Size each to about a pixel at
+#              the zoom that level is first drawn at (1 px = 360 / (512 x 2^zoom) degrees).
+#   focus:     optional. The land the region is about (pipeline/features/focus.py): Natural Earth
+#              countries on `continent`, plus the land under the `islands` GMBA ranges. Rivers and
+#              terrain outlines are then chosen by this land instead of the bbox, and the land
+#              outside it is washed out on the map. Without it, the bbox decides.
 #   bbox:      [west, south, east, north] in degrees (EPSG:4326). Map extent for basemap tiles;
 #              the app cannot pan outside it. It must be much larger than the ranges: the app
 #              opens framed on the top group, and at desktop window shapes that view reaches well
@@ -10,9 +20,12 @@
 #              to 2560x1300 browser windows), not by eye.
 #   peaks:     manifest IDs of the peak sources (pipeline/features/peaks.py): GeoNames country
 #              dumps covering the ranges, the Wikidata snapshot, Natural Earth elevation points.
+#              Optional `note` (here and under `rivers`): what is not checked yet, shown in the panel.
 #   rivers:    manifest IDs of the river sources (pipeline/features/rivers.py): Natural Earth
 #              rivers (the basis), the Wikidata snapshot, HydroRIVERS for the gap-fill list
 #              (pipeline/features/river_gapfill.yaml, ADR 0006). Every river in the extent is drawn.
+#              Optional `zoom_shift`: a river is drawn from map zoom (Natural Earth min_zoom -
+#              zoom_shift), so small rivers wait until zoomed in; without it, every river at every zoom.
 #   terrain:   manifest IDs of the terrain sources (pipeline/features/terrain.py, ADR 0008): Natural
 #              Earth region polygons (soft outlines) and the Wikidata snapshot (named points, facts).
 #   basemap:   zoom range of the raster tiles, plus any override of pipeline/raster/basemap.yaml.
@@ -38,4 +51,56 @@ regions:
       wikidata: wikidata_terrain
     basemap:
       min_zoom: 3
+      max_zoom: 6
+
+  # All of Africa, one map (ADR 0009). Stage 1: every source at continent scale, no new hand
+  # review yet; the Atlas region's reviewed fixes (overrides, gap-fill rivers) apply here too.
+  africa:
+    name: Africa
+    top_name: Africa and nearby islands
+    top_note: >
+      Groups the mountains of Africa with the island groups near it. The mountain inventory used
+      here (GMBA v2) files the Canary Islands, Madeira, Cape Verde, the Comoros, the Mascarenes, the
+      Seychelles and Socotra under the Atlantic and Indian Oceans rather than under Africa.
+    # Africa, plus the islands GMBA files under the oceans: Canary Islands, Madeira, Cape Verde,
+    # Comoro Islands, Mascarene Islands, Seychelles, Socotra Archipelago.
+    gmba_root: [12154, 14267, 11592, 14268, 14286, 13020, 14291, 18876]
+    mountains:
+      # Levels 1-2 are drawn with all of Africa in view (zoom ~2, 1 px = 0.18 deg), level 3 at
+      # zoom ~3-4, level 4 at ~4-5, deeper ones at ~5-6 (1 px = 0.011 deg at zoom 6).
+      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]
+    focus:
+      countries: ne_10m_admin_0_countries
+      continent: Africa
+      islands: [14267, 11592, 14268, 14286, 13020, 14291, 18876]
+    bbox: [-30.0, -40.0, 64.0, 42.0]   # ranges span -25.4..57.8, -34.6..37.3
+    peaks:
+      geonames: [geonames_ma, geonames_dz, geonames_tn, geonames_es, geonames_ao, geonames_bf, geonames_bi,
+                 geonames_bj, geonames_bw, geonames_cd, geonames_cf, geonames_cg, geonames_ci, geonames_cm,
+                 geonames_cv, geonames_dj, geonames_eg, geonames_eh, geonames_er, geonames_et, geonames_ga,
+                 geonames_gh, geonames_gm, geonames_gn, geonames_gq, geonames_gw, geonames_ke, geonames_km,
+                 geonames_lr, geonames_ls, geonames_ly, geonames_mg, geonames_ml, geonames_mr, geonames_mu,
+                 geonames_mw, geonames_mz, geonames_na, geonames_ne, geonames_ng, geonames_pt, geonames_re,
+                 geonames_rw, geonames_sc, geonames_sd, geonames_sl, geonames_sn, geonames_so, geonames_ss,
+                 geonames_st, geonames_sz, geonames_td, geonames_tg, geonames_tz, geonames_ug, geonames_ye,
+                 geonames_yt, geonames_za, geonames_zm, geonames_zw]
+      wikidata: wikidata_peaks_africa
+      natural_earth: ne_10m_elevation_points
+      note: >
+        Outside north-west Africa, peaks listed twice by the sources (a massif next to its own
+        summit, one peak under two spellings) have not been checked by hand yet.
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers_africa
+      hydrorivers: hydrorivers_af
+      zoom_shift: 2
+      note: >
+        Rivers come from Natural Earth's small-scale map. Only in north-west Africa have rivers it
+        lacks been added (traced from HydroRIVERS); elsewhere some well-known rivers are still missing.
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
+      wikidata: wikidata_terrain_africa
+    basemap:
+      min_zoom: 1
       max_zoom: 6

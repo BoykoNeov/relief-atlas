@@ -229,6 +229,735 @@ sources:
     sha256: f5f48c784a6dbe59bd919c056a88871e5582119f972c1ff779a4b7bf0f20c448
     fetched: 2026-09-27
 
+  # The rest of Africa (region africa), same terms. Morocco, Algeria, Tunisia and Spain are above.
+  geonames_ao:
+    name: GeoNames country dump, Angola
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AO.zip
+    extract: true
+    bytes: 1708436
+    sha256: 7a6dd35d85e289b9ea7152e292ee8c6b5edee6864da8e52ed3297cfcf0356ddd
+    fetched: 2026-09-27
+
+  geonames_bf:
+    name: GeoNames country dump, Burkina Faso
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BF.zip
+    extract: true
+    bytes: 330419
+    sha256: cb639a1228057cc06f98e1c68be7247b50a1461e25c31fa3c8196ddcc3d3f998
+    fetched: 2026-09-27
+
+  geonames_bi:
+    name: GeoNames country dump, Burundi
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BI.zip
+    extract: true
+    bytes: 331141
+    sha256: 6c69c4a624c331652980ffc58ff4319e3fbe8fd3eb730943e119ad435f465e95
+    fetched: 2026-09-27
+
+  geonames_bj:
+    name: GeoNames country dump, Benin
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BJ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BJ.zip
+    extract: true
+    bytes: 166519
+    sha256: 47df618cd3a03982d38733190aa2fe2347d57e31c055d52b914d6e5bc91552a7
+    fetched: 2026-09-27
+
+  geonames_bw:
+    name: GeoNames country dump, Botswana
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BW.zip
+    extract: true
+    bytes: 117314
+    sha256: 897c86177b7efebc2456d67d48653a4b6ec722a27b70b1a2c06096742d3ae338
+    fetched: 2026-09-27
+
+  geonames_cd:
+    name: GeoNames country dump, Democratic Republic of the Congo
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CD.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CD.zip
+    extract: true
+    bytes: 1583340
+    sha256: edb53ad62d99212d1c09e7c2e7317db973702c2cfd94504e13770a7a508f66a9
+    fetched: 2026-09-27
+
+  geonames_cf:
+    name: GeoNames country dump, Central African Republic
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CF.zip
+    extract: true
+    bytes: 366448
+    sha256: 4a45662512bbfe45b22c3ad1129d95446b6fe3054666b707b1c4f52188a62efb
+    fetched: 2026-09-27
+
+  geonames_cg:
+    name: GeoNames country dump, Republic of the Congo
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CG.zip
+    extract: true
+    bytes: 259809
+    sha256: a67de44d3b73e954cc9ff1035844558347161478d21ee1ff0dc0d83718e13dd6
+    fetched: 2026-09-27
+
+  geonames_ci:
+    name: GeoNames country dump, Ivory Coast
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CI.zip
+    extract: true
+    bytes: 545362
+    sha256: 1674bf7ec2698362bb3a1e2b384b82ce38d1e6a6f787c6af3f950131f7d0b2da
+    fetched: 2026-09-27
+
+  geonames_cm:
+    name: GeoNames country dump, Cameroon
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CM.zip
+    extract: true
+    bytes: 575361
+    sha256: 84785ffa4f8312db9d9a00f2261584b9bfbf3aac376582c003797ce53391c59f
+    fetched: 2026-09-27
+
+  geonames_cv:
+    name: GeoNames country dump, Cape Verde
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CV.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CV.zip
+    extract: true
+    bytes: 214869
+    sha256: 2ade9612525781fad3b2a4e1c3de30f737319c5fa462563c7a2a60c7fc6b1264
+    fetched: 2026-09-27
+
+  geonames_dj:
+    name: GeoNames country dump, Djibouti
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/DJ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/DJ.zip
+    extract: true
+    bytes: 171819
+    sha256: 2fad44e0a8213520496ba9921a285da1de7c3f6575c6b06a0300a0903cc51acb
+    fetched: 2026-09-27
+
+  geonames_eg:
+    name: GeoNames country dump, Egypt
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/EG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/EG.zip
+    extract: true
+    bytes: 1858996
+    sha256: f69a1843330ad80ec72aac486b201e5c5fdb15203608cbc8ac0057d82cad3c28
+    fetched: 2026-09-27
+
+  geonames_eh:
+    name: GeoNames country dump, Western Sahara
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/EH.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/EH.zip
+    extract: true
+    bytes: 70065
+    sha256: 241d032ca055fa36ff515e8204f9e5a8ae3437b32a76d463aa151878692d4808
+    fetched: 2026-09-27
+
+  geonames_er:
+    name: GeoNames country dump, Eritrea
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ER.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ER.zip
+    extract: true
+    bytes: 197180
+    sha256: de341a0db4773a4c8c27d3b46acde45ec1d63e0e72209ab5a6cf0af54856577b
+    fetched: 2026-09-27
+
+  geonames_et:
+    name: GeoNames country dump, Ethiopia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ET.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ET.zip
+    extract: true
+    bytes: 598217
+    sha256: 9c9a642b5f371acc3e5e9f6547f6cdab44183181d55350dfad8e60face00df14
+    fetched: 2026-09-27
+
+  geonames_ga:
+    name: GeoNames country dump, Gabon
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GA.zip
+    extract: true
+    bytes: 171316
+    sha256: 8b3efb61bb7965f5e31fef9de7fafa481b0cc0d869433257874e2c6417237218
+    fetched: 2026-09-27
+
+  geonames_gh:
+    name: GeoNames country dump, Ghana
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GH.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GH.zip
+    extract: true
+    bytes: 605601
+    sha256: 279d3b644921b3a7f0234d8194d5367a10d39d935e31b91f12fd9b684ea518fb
+    fetched: 2026-09-27
+
+  geonames_gm:
+    name: GeoNames country dump, The Gambia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GM.zip
+    extract: true
+    bytes: 66656
+    sha256: c1767c1b8c421574c8a485a95e263dc20ca5d6962e4bcbd362fec0e2200bc79f
+    fetched: 2026-09-27
+
+  geonames_gn:
+    name: GeoNames country dump, Guinea
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GN.zip
+    extract: true
+    bytes: 259254
+    sha256: 9302c2c5c4753599a5821b1296add407bdff8744c7b030893792a5ed5ec50e3b
+    fetched: 2026-09-27
+
+  geonames_gq:
+    name: GeoNames country dump, Equatorial Guinea
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GQ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GQ.zip
+    extract: true
+    bytes: 113650
+    sha256: 3b7a1d5bfe12bc5506c59e89f585b5b4b55faad611bd94ca4e0c50617959cfb3
+    fetched: 2026-09-27
+
+  geonames_gw:
+    name: GeoNames country dump, Guinea-Bissau
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GW.zip
+    extract: true
+    bytes: 148080
+    sha256: c875767cb5092eaecaa13688693022107d36c34e46203d400fe9ca9ba9a6d7e7
+    fetched: 2026-09-27
+
+  geonames_ke:
+    name: GeoNames country dump, Kenya
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KE.zip
+    extract: true
+    bytes: 859668
+    sha256: b2e6a2dde6b1c3af4ba42a2f74930256202f293a2a3a29459303a756408d30e6
+    fetched: 2026-09-27
+
+  geonames_km:
+    name: GeoNames country dump, Comoros
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KM.zip
+    extract: true
+    bytes: 38388
+    sha256: b472e831d05e4a1b37456fe1751357434bbd8ccb1c3ae7a3ffdcfe44a32511fa
+    fetched: 2026-09-27
+
+  geonames_lr:
+    name: GeoNames country dump, Liberia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LR.zip
+    extract: true
+    bytes: 250121
+    sha256: 9962ce7323cd2ed15ca10af6d6a7ddd232d8bfac280931b23cc9ab38f7139f0e
+    fetched: 2026-09-27
+
+  geonames_ls:
+    name: GeoNames country dump, Lesotho
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LS.zip
+    extract: true
+    bytes: 51548
+    sha256: 8e825e38b5754cd29577258f6688bcc8a702c627f3112366a0418f8276a335ba
+    fetched: 2026-09-27
+
+  geonames_ly:
+    name: GeoNames country dump, Libya
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LY.zip
+    extract: true
+    bytes: 973808
+    sha256: 1f906be7900cf66411da08db1e0336d0ecd606587c3a1fc7f8657cd8ad1237b9
+    fetched: 2026-09-27
+
+  geonames_mg:
+    name: GeoNames country dump, Madagascar
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MG.zip
+    extract: true
+    bytes: 1383075
+    sha256: 217e81dc456084503a8e3d987ba08dbe0a5dabc3b47f8340beaa56a2e4b23b4d
+    fetched: 2026-09-27
+
+  geonames_ml:
+    name: GeoNames country dump, Mali
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ML.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ML.zip
+    extract: true
+    bytes: 684413
+    sha256: 79eb864ace6b693f0ad8c49aaf129a4f81f120f9f2407d1d62486b5671cbd7c2
+    fetched: 2026-09-27
+
+  geonames_mr:
+    name: GeoNames country dump, Mauritania
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MR.zip
+    extract: true
+    bytes: 556105
+    sha256: b994a028532b0da41832bb0469bb908e066fb9429e4919d0f19fe50b8fdff6c5
+    fetched: 2026-09-27
+
+  geonames_mu:
+    name: GeoNames country dump, Mauritius
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MU.zip
+    extract: true
+    bytes: 64125
+    sha256: cd085344db9be415a6275f1cd42973d99707c19b5899f15c87761859aa81962b
+    fetched: 2026-09-27
+
+  geonames_mw:
+    name: GeoNames country dump, Malawi
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MW.zip
+    extract: true
+    bytes: 343489
+    sha256: 43d4c672ddf3d92b49255f05233f56261ec8f440aa0d06ad05640a5db478222a
+    fetched: 2026-09-27
+
+  geonames_mz:
+    name: GeoNames country dump, Mozambique
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MZ.zip
+    extract: true
+    bytes: 1216082
+    sha256: ae99a4af999ac933467e2589d2b6c9b0cd92a5e27cf70f7ad1290bf14930f2a3
+    fetched: 2026-09-27
+
+  geonames_na:
+    name: GeoNames country dump, Namibia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NA.zip
+    extract: true
+    bytes: 360361
+    sha256: ff37402bba1ed497a558f265384b2862d1561de8f8fe2a97ddde2bca6361da7e
+    fetched: 2026-09-27
+
+  geonames_ne:
+    name: GeoNames country dump, Niger
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NE.zip
+    extract: true
+    bytes: 641140
+    sha256: 68b0daeb5b25743cd5f233fce8d56fed51eb5521a5bfa4bb09a04e5be170f5fe
+    fetched: 2026-09-27
+
+  geonames_ng:
+    name: GeoNames country dump, Nigeria
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NG.zip
+    extract: true
+    bytes: 1957750
+    sha256: 536d4222afe23a868eb7d33cf33b69975b21d2e0fe597ad53a1ea278558d7a54
+    fetched: 2026-09-27
+
+  geonames_pt:
+    name: GeoNames country dump, Portugal (for Madeira)
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PT.zip
+    extract: true
+    bytes: 1166322
+    sha256: 16db78e69e1e4be281b61575f0576bd365e5e73946e0b536facc86647e6a86ed
+    fetched: 2026-09-27
+
+  geonames_re:
+    name: GeoNames country dump, Réunion
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/RE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/RE.zip
+    extract: true
+    bytes: 68388
+    sha256: b306962061323844e690f89557e682e6ea3254824b981984c05b9b6076d458bd
+    fetched: 2026-09-27
+
+  geonames_rw:
+    name: GeoNames country dump, Rwanda
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/RW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/RW.zip
+    extract: true
+    bytes: 487348
+    sha256: 8634787379925153fb02ed66fc4a7bdd904f6a3c9c86091b3179530c3153558b
+    fetched: 2026-09-27
+
+  geonames_sc:
+    name: GeoNames country dump, Seychelles
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SC.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SC.zip
+    extract: true
+    bytes: 33761
+    sha256: bd3711c387ae8daabe10e52c1967f263aa2305e37890e0859d09c09c5bd17ab6
+    fetched: 2026-09-27
+
+  geonames_sd:
+    name: GeoNames country dump, Sudan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SD.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SD.zip
+    extract: true
+    bytes: 804612
+    sha256: 05513171ab5ef7f44b9fdbdb4aefbab17536fccb1127b8d049a594d13054a813
+    fetched: 2026-09-27
+
+  geonames_sl:
+    name: GeoNames country dump, Sierra Leone
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SL.zip
+    extract: true
+    bytes: 387090
+    sha256: d3a4f252064c1bb08f152514d239fdd5fbb457955ddb95ae3ba35f8dccbff6ce
+    fetched: 2026-09-27
+
+  geonames_sn:
+    name: GeoNames country dump, Senegal
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SN.zip
+    extract: true
+    bytes: 414088
+    sha256: 32be94fefd1e1f7da3c1e7391931f3b0baa248b11b26b1be258326e476187d17
+    fetched: 2026-09-27
+
+  geonames_so:
+    name: GeoNames country dump, Somalia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SO.zip
+    extract: true
+    bytes: 490546
+    sha256: 0d2f49244340b6f7cdec51cae6bf2711ba78b57d316c91b439e62c396b0e362b
+    fetched: 2026-09-27
+
+  geonames_ss:
+    name: GeoNames country dump, South Sudan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SS.zip
+    extract: true
+    bytes: 324535
+    sha256: d8580717be17aad55a40775cd1a1060e47faa71849f4e2092da764cebd612082
+    fetched: 2026-09-27
+
+  geonames_st:
+    name: GeoNames country dump, São Tomé and Príncipe
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ST.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ST.zip
+    extract: true
+    bytes: 46143
+    sha256: 6cc9dd8137a1dd6da189a00efe7d3d60c60d3c66ae7fa16e17e2e49046904ee0
+    fetched: 2026-09-27
+
+  geonames_sz:
+    name: GeoNames country dump, Eswatini
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SZ.zip
+    extract: true
+    bytes: 58762
+    sha256: afff6473085847bea2a57d51992515b58012943ca501ec50b271d754011bfc20
+    fetched: 2026-09-27
+
+  geonames_td:
+    name: GeoNames country dump, Chad
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TD.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TD.zip
+    extract: true
+    bytes: 606479
+    sha256: d7a56516c9c91350feb9a90cba961a5370259dd3cc940668506ac15a3b67396f
+    fetched: 2026-09-27
+
+  geonames_tg:
+    name: GeoNames country dump, Togo
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TG.zip
+    extract: true
+    bytes: 135320
+    sha256: 8c2822eb7422c7d2fe30ed086356e462eb97618a54b8979411eedf27668f44a2
+    fetched: 2026-09-27
+
+  geonames_tz:
+    name: GeoNames country dump, Tanzania
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TZ.zip
+    extract: true
+    bytes: 531716
+    sha256: e14eaad3c2bc72103780aa57cfb5f0299498577b1c29137c3864bbd9f37e4490
+    fetched: 2026-09-27
+
+  geonames_ug:
+    name: GeoNames country dump, Uganda
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/UG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/UG.zip
+    extract: true
+    bytes: 735570
+    sha256: 78f7b183bffdb0573061ecab29af58769bd0615b683bc69ad3949202a61a00b2
+    fetched: 2026-09-27
+
+  geonames_ye:
+    name: GeoNames country dump, Yemen (for Socotra)
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/YE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/YE.zip
+    extract: true
+    bytes: 3810009
+    sha256: 69ee5e26c2e0d6afec5e9d6f1972a4679d5faa4415002328941b831050ece233
+    fetched: 2026-09-27
+
+  geonames_yt:
+    name: GeoNames country dump, Mayotte
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/YT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/YT.zip
+    extract: true
+    bytes: 26227
+    sha256: 0d09fbe33a34ea44eff65c1da8a0ecffbe96a6d219396585cf8dabc6da1452a3
+    fetched: 2026-09-27
+
+  geonames_za:
+    name: GeoNames country dump, South Africa
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ZA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ZA.zip
+    extract: true
+    bytes: 2694932
+    sha256: 5d0a2d3ad8ca85d84f18db08c7714c7f6e035e3c3e86c4dfc9a5b9c50ce1adf8
+    fetched: 2026-09-27
+
+  geonames_zm:
+    name: GeoNames country dump, Zambia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ZM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ZM.zip
+    extract: true
+    bytes: 672520
+    sha256: 10fdfd3894a4fd4683b1be661dc86c9918af8109fddda6bf0dbbb1e3d37f6b6c
+    fetched: 2026-09-27
+
+  geonames_zw:
+    name: GeoNames country dump, Zimbabwe
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ZW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ZW.zip
+    extract: true
+    bytes: 650562
+    sha256: bbd05f255f2f0c21f0436160ec3437fa09bc3028785b67247fd62afe52d99a22
+    fetched: 2026-09-27
+
   # Wikidata peaks (ADR 0007), a SPARQL snapshot written by pipeline/sources/wikidata.py.
   # Items whose "instance of" (P31) is one of `classes` and whose country (P17) is one of
   # `countries`, with coordinates, best-rank elevation (P2044, normalised to metres), GeoNames ID
@@ -287,4 +1016,60 @@ sources:
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
     bytes: 536497
     sha256: 45f076c56070289d6f6a2d1a877412f9f740632b814d41fc6cde8a5254e5df22
+    fetched: 2026-09-27
+
+  # Region africa (ADR 0009). Same queries as the three Atlas snapshots above, over all of Africa,
+  # kept in their own files so the Atlas build keeps its snapshots. Countries: the 55 African
+  # countries and territories GeoNames has a dump for, plus Spain (Canaries), Portugal (Madeira),
+  # Yemen (Socotra) and France (Wikidata files Réunion's and Mayotte's peaks under France). Found
+  # by their ISO 3166-1 codes (P297) on 2026-09-27, not recalled.
+  wikidata_peaks_africa:
+    name: Wikidata mountains, summits and volcanoes in Africa and its islands
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_peaks
+    path: wikidata/africa/peaks.json
+    # mountain, summit, volcano, stratovolcano, shield volcano, active volcano, dormant volcano
+    # (read off Mount Cameroon, Emi Koussi, Teide and Kilimanjaro on 2026-09-27)
+    classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302]
+    countries: &africa_countries [Q262, Q916, Q962, Q963, Q965, Q967, Q1011, Q1009, Q929, Q657, Q970, Q971,
+                Q974, Q1008, Q977, Q79, Q983, Q986, Q1050, Q115, Q1000, Q1005, Q117, Q1006, Q1007, Q114,
+                Q1013, Q1014, Q1016, Q1019, Q1020, Q912, Q1025, Q1027, Q17063, Q1028, Q1029, Q1030,
+                Q1032, Q1033, Q17070, Q1037, Q1039, Q1041, Q1042, Q1044, Q1045, Q258, Q958, Q1049,
+                Q924, Q945, Q948, Q1036, Q6250, Q953, Q954, Q29, Q45, Q805, Q142]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+
+  wikidata_rivers_africa:
+    name: Wikidata rivers drawn on the Africa map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/africa/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+
+  wikidata_terrain_africa:
+    name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Africa and its islands
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_terrain
+    path: wikidata/africa/terrain.json
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
+    countries: *africa_countries
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+
+  # Which land is Africa (region africa, ADR 0009): its countries' outlines (CONTINENT = Africa)
+  # select the rivers and terrain outlines drawn, and the land outside them is washed out on the map.
+  ne_10m_admin_0_countries:
+    name: Natural Earth 1:10m admin 0 countries (Africa's land, for the focus area)
+    licence: Public domain
+    access: download
+    version: "5.1.1"
+    url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip
+    path: natural_earth/ne_10m_admin_0_countries.zip
+    extract: true
+    bytes: 4930492
+    sha256: ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6
     fetched: 2026-09-27

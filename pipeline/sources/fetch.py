@@ -136,7 +136,7 @@ def fetch_query(src_id: str, src: dict) -> bool:
         if ok:
             print("  present, skipping query")
         return ok
-    getattr(wikidata, src["query"])(src, path)
+    getattr(wikidata, src["query"])({"id": src_id, **src}, path)
     return verify(src_id, src, path, fresh=True)
 
 
