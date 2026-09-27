@@ -4,6 +4,7 @@ import {
   Map as MapLibre,
   Marker,
   NavigationControl,
+  Popup,
   setWorkerUrl,
   type FilterSpecification,
   type ExpressionSpecification,
@@ -16,7 +17,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // pass its URL explicitly.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
-import { displayName, type Region } from "./data";
+import { displayName, peakHeight, peakName, type Region } from "./data";
 
 // Set once per page, not per map.
 if (import.meta.env.PROD) setWorkerUrl(workerUrl);
@@ -30,7 +31,10 @@ const FILL_OPACITY = 0.4;
 const FILL_SELECTED = 0.55;
 const FILL_FADED = 0.22;
 const ATTRIBUTION =
-  "Natural Earth II (public domain) · Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0)";
+  "Natural Earth II (public domain) · Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0) · " +
+  "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0)";
+const PEAK_INK = "#4A3826";
+const PEAK_HALO = "rgba(252,248,238,0.9)";
 
 interface Props {
   region: Region;
@@ -50,6 +54,7 @@ function style(region: Region): StyleSpecification {
       // 512 px images on the 256 px grid (pipeline/raster/basemap.yaml): tileSize must be 256.
       basemap: { type: "raster", url: `pmtiles://${location.origin}/${id}/basemap.pmtiles`, tileSize: 256 },
       ranges: { type: "geojson", data: region.outlines },
+      peaks: { type: "geojson", data: region.peakPoints },
     },
     layers: [
       { id: "ocean", type: "background", paint: { "background-color": OCEAN } },
@@ -61,8 +66,42 @@ function style(region: Region): StyleSpecification {
       { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)" } },
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
+      // Icons only: text would need glyph files. Density comes from the pipeline's min_zoom
+      // (pipeline/features/peaks.py), so icons may overlap and never flicker.
+      {
+        id: "peaks",
+        type: "symbol",
+        source: "peaks",
+        filter: peaksAt(0),
+        layout: { "icon-image": "peak", "icon-allow-overlap": true, "icon-ignore-placement": true },
+      },
     ],
   };
+}
+
+/** Peaks the pipeline allows at this zoom (steps of 0.5, as min_zoom is computed). */
+function peaksAt(zoom: number): FilterSpecification {
+  return ["<=", ["get", "min_zoom"], Math.floor(zoom * 2) / 2];
+}
+
+/** A small triangle with a light halo, drawn at 2x for sharp edges. */
+function peakIcon(): ImageData {
+  const size = 22;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d")!;
+  g.beginPath();
+  g.moveTo(size / 2, 3);
+  g.lineTo(size - 4, size - 5);
+  g.lineTo(4, size - 5);
+  g.closePath();
+  g.lineJoin = "round";
+  g.lineWidth = 3;
+  g.strokeStyle = PEAK_HALO;
+  g.stroke();
+  g.fillStyle = PEAK_INK;
+  g.fill();
+  return g.getImageData(0, 0, size, size);
 }
 
 export function MapView({ region, current, selected, colour, onPick }: Props) {
@@ -88,6 +127,24 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
     if (import.meta.env.DEV) Object.assign(window, { __map: map }); // for debugging in the console
     map.addControl(new NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => setReady(true));
+    map.on("styleimagemissing", (e) => {
+      if (e.id === "peak") map.addImage("peak", peakIcon(), { pixelRatio: 2 });
+    });
+    let step = -1;
+    const thin = () => {
+      const z = Math.floor(map.getZoom() * 2) / 2;
+      if (z !== step && map.getLayer("peaks")) map.setFilter("peaks", peaksAt((step = z)));
+    };
+    map.on("load", thin);
+    map.on("zoom", thin);
+    const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 8, className: "peak-tip" });
+    map.on("mousemove", "peaks", (e: MapLayerMouseEvent) => {
+      const p = region.peakById.get(String(e.features?.[0]?.properties?.id));
+      if (!p) return;
+      const h = peakHeight(p);
+      tip.setLngLat(p.coord).setText(h ? `${peakName(p)} · ${h.value.toLocaleString("en-GB")} m` : peakName(p)).addTo(map);
+    });
+    map.on("mouseleave", "peaks", () => tip.remove());
     map.on("click", "ranges-hit", (e: MapLayerMouseEvent) => {
       const id = e.features?.[0]?.properties?.id;
       if (id) pick.current(String(id));
@@ -137,6 +194,22 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
     });
     return () => markers.forEach((m) => m.remove());
   }, [ready, region, current, selected, colour]);
+
+  // The selected range's highest point, labelled (HTML, like the range labels).
+  useEffect(() => {
+    const map = mapRef.current;
+    const id = region.peaks.ranges[selected]?.highest_point;
+    const p = id ? region.peakById.get(id) : undefined;
+    if (!map || !ready || !p) return;
+    const h = peakHeight(p);
+    const el = document.createElement("div");
+    el.className = "peak-label";
+    el.textContent = h ? `${peakName(p)} ${h.value.toLocaleString("en-GB")} m` : peakName(p);
+    const marker = new Marker({ element: el, anchor: "left", offset: [7, 0] }).setLngLat(p.coord).addTo(map);
+    return () => {
+      marker.remove();
+    };
+  }, [ready, region, selected]);
 
   // Frame the current feature when it changes.
   useEffect(() => {
