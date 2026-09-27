@@ -1,0 +1,14 @@
+# Regions the pipeline builds. Every step (features, basemap, app) reads its region from here,
+# so a region is defined in one place only.
+#
+#   gmba_root: GMBA_V2_ID of the top mountain group in the region. Every range below it is
+#              extracted; its ancestors are kept too, for the breadcrumb.
+#   bbox:      [west, south, east, north] in degrees (EPSG:4326). Map extent for basemap tiles
+#              and the app's initial view. Wider than the ranges, to show surrounding land and sea.
+
+regions:
+
+  atlas:
+    name: North-west Africa / Atlas Mountains
+    gmba_root: 19041   # Maghreb Mountains: Atlas Mountains + Rif
+    bbox: [-14.0, 26.0, 12.0, 39.0]

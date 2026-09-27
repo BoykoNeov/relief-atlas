@@ -1,0 +1,189 @@
+"""Extract a region's mountain ranges from GMBA Mountain Inventory v2 (ADR 0003).
+
+Writes, for one region from pipeline/regions.yaml:
+  data/out/<region>/mountains.json     feature index: names, hierarchy, areas, source IDs
+  data/out/<region>/mountains.geojson  outlines (EPSG:4326), joined to the index by `id`
+
+The region's root range and everything below it are extracted. The root's ancestors are
+added to the index (not to the outlines), so the breadcrumb reaches the continent.
+Fails if the hierarchy check (gmba_check.py) finds a problem inside the region.
+
+Usage:
+    uv run python -m pipeline.features.gmba atlas
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import geopandas as gpd
+import pandas as pd
+import pyogrio
+import shapely
+import yaml
+
+from pipeline.config import OUT, RAW, load_region
+from pipeline.features import gmba_check
+from pipeline.features.ids import ID_FILE, assign_ids
+
+SHP = RAW / "gmba" / "GMBA_Inventory_v2.0_standard" / "GMBA_Inventory_v2.0_standard.shp"
+MANIFEST_ID = "gmba_v2_standard"
+EQUAL_AREA = "EPSG:6933"
+SEP = " > "
+LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
+SUPPORT = {"Support polygon - unnamed": "unnamed", "Support polygon - named": "named"}
+
+
+def read_attributes(shp: Path = SHP) -> pd.DataFrame:
+    """All GMBA records without geometry, with `gmba_id`, `path` and `parent_id` added."""
+    a = pyogrio.read_dataframe(shp, encoding="utf-8", read_geometry=False)
+    a["gmba_id"] = a["GMBA_V2_ID"].astype(int)
+    a["path"] = a["Path_ID"].map(lambda s: [int(x) for x in s.split(SEP)])
+    a["parent_id"] = a["path"].map(lambda p: p[-2] if len(p) > 1 else None).astype("Int64")
+    return a
+
+
+def read_outlines(ids=None, shp: Path = SHP) -> gpd.GeoDataFrame:
+    """Outlines for the given GMBA IDs (all if None), repaired and reduced to polygons only."""
+    where = None if ids is None else f"GMBA_V2_ID IN ({','.join(str(int(i)) for i in ids)})"
+    g = pyogrio.read_dataframe(shp, encoding="utf-8", where=where, columns=["GMBA_V2_ID"])
+    g["gmba_id"] = g.pop("GMBA_V2_ID").astype(int)
+    g["geometry"] = [polygons_only(shapely.make_valid(geom)) for geom in g.geometry]
+    return g.set_index("gmba_id", drop=False)
+
+
+def polygons_only(geom):
+    """make_valid can return a collection with stray lines or points; keep the polygon parts."""
+    parts = [p for p in shapely.get_parts(geom) if p.geom_type in ("Polygon", "MultiPolygon")]
+    return shapely.union_all(parts) if len(parts) > 1 else parts[0]
+
+
+def subtree(attrs: pd.DataFrame, root: int) -> pd.DataFrame:
+    """The root range and every range below it (exact ID match on the ancestor path)."""
+    return attrs[attrs["path"].map(lambda p: root in p)]
+
+
+def ancestors(attrs: pd.DataFrame, root: int) -> pd.DataFrame:
+    path = attrs.loc[attrs["gmba_id"] == root, "path"].iloc[0]
+    return attrs[attrs["gmba_id"].isin(path[:-1])]
+
+
+def qid(url) -> str | None:
+    return url.rstrip("/").rsplit("/", 1)[-1] if isinstance(url, str) and url else None
+
+
+def text(v) -> str | None:
+    return v.strip() if isinstance(v, str) and v.strip() else None
+
+
+def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict, gpd.GeoDataFrame]:
+    """Return (index, outlines) for a region. Assigns internal IDs in `id_file`."""
+    root = region["gmba_root"]
+    attrs = read_attributes(shp)
+    inside = subtree(attrs, root)
+    above = ancestors(attrs, root)
+    rows = pd.concat([above, inside])
+
+    problems = gmba_check.check_attributes(attrs, only=set(inside["gmba_id"]))
+    outlines = read_outlines(inside["gmba_id"], shp)
+    problems += gmba_check.check_geometry(inside, outlines)
+    if problems:
+        raise ValueError("hierarchy check failed:\n  " + "\n  ".join(problems))
+
+    area = outlines.to_crs(EQUAL_AREA).area / 1e6
+    ids = assign_ids("gmba", rows["gmba_id"], id_file)
+    internal = {g: ids[str(g)] for g in rows["gmba_id"]}
+    in_region = set(inside["gmba_id"])
+
+    children: dict[int, list[int]] = {g: [] for g in rows["gmba_id"]}
+    for g, parent in zip(rows["gmba_id"], rows["parent_id"]):
+        if pd.notna(parent) and int(parent) in children:
+            children[int(parent)].append(g)
+
+    def by_size(gs):
+        return sorted(gs, key=lambda g: (-area.get(g, 0.0), g))
+
+    features = []
+    for r in rows.sort_values(["Hier_Lvl", "gmba_id"]).itertuples():
+        g = r.gmba_id
+        facts = {}
+        if g in in_region:
+            facts["mapped_area_km2"] = [
+                {"value": round(float(area[g]), 1), "source": "computed",
+                 "note": f"GMBA v2 outline, equal-area {EQUAL_AREA}"},
+                {"value": round(float(r.Area), 1), "source": "gmba_v2", "note": "GMBA Area field"},
+            ]
+        features.append({
+            "id": internal[g],
+            "type": "mountain_range",
+            "name": text(r.MapName),
+            "names": {lang: n for lang in LANGS if (n := text(getattr(r, f"Name_{lang.upper()}")))},
+            "local_names": text(r.LocalNames),
+            "gmba_kind": text(r.Feature),
+            "support": SUPPORT.get(r.Feature),
+            "level": int(r.Hier_Lvl),
+            "parent": internal.get(int(r.parent_id)) if pd.notna(r.parent_id) else None,
+            "children": [internal[c] for c in by_size(children[g])],
+            "in_region": g in in_region,
+            # Ancestors list only the children that lie in this region.
+            "children_complete": g in in_region,
+            "countries": [c.strip() for c in r.CountryISO.split(",")] if text(r.CountryISO) else [],
+            "facts": facts,
+            "source_ids": {"gmba": int(g), "wikidata": qid(r.WikiDataUR)},
+        })
+
+    index = {
+        "region": region["id"],
+        "sources": {"gmba": source_info()},
+        "features": features,
+    }
+    names = rows.set_index("gmba_id")
+    geo = gpd.GeoDataFrame(
+        {
+            "id": [internal[g] for g in outlines.index],
+            "gmba_id": outlines.index.astype(int),
+            "level": [int(names.at[g, "Hier_Lvl"]) for g in outlines.index],
+            "name": [text(names.at[g, "MapName"]) for g in outlines.index],
+        },
+        geometry=outlines.geometry.values,
+        crs="EPSG:4326",
+    ).sort_values(["level", "gmba_id"])
+    return index, geo
+
+
+def source_info() -> dict:
+    manifest = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
+    with manifest.open(encoding="utf-8") as f:
+        src = yaml.safe_load(f)["sources"][MANIFEST_ID]
+    return {"manifest_id": MANIFEST_ID, "version": src["version"], "sha256": src["sha256"]}
+
+
+def write(index: dict, geo: gpd.GeoDataFrame, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with (out_dir / "mountains.json").open("w", encoding="utf-8", newline="\n") as f:
+        json.dump(index, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    target = out_dir / "mountains.geojson"
+    target.unlink(missing_ok=True)
+    pyogrio.write_dataframe(geo, target, driver="GeoJSON",
+                            layer_options={"RFC7946": "YES", "COORDINATE_PRECISION": 6})
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("region")
+    args = ap.parse_args()
+    region = load_region(args.region)
+    index, geo = build(region)
+    out_dir = OUT / region["id"]
+    write(index, geo, out_dir)
+    n_in = sum(f["in_region"] for f in index["features"])
+    print(f"{region['id']}: {n_in} ranges + {len(index['features']) - n_in} ancestors -> {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

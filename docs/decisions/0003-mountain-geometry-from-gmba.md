@@ -30,7 +30,7 @@ Checked against the downloaded file `GMBA_Inventory_v2.0_standard.shp` (the "all
 
 **Rule applied:** use GMBA's own parent polygons. Both branches of the original rule give the same outline here, so drill-down never jumps.
 
-**Pipeline check (not yet written; to go in `pipeline/features/`, with an Atlas-only smoke test):** after `make_valid`, flag any child with more than 1e-6 of its area outside its parent, and any `Basic` feature that has children. The largest value found in Africa is 3e-12. The analysis above was done with one-off scripts, not with this check.
+**Pipeline check (`pipeline/features/gmba_check.py`, written 2026-09-27; tests in `tests/test_gmba.py`):** after `make_valid`, flag any child with more than 1e-6 of its area outside its parent, and any `Basic` feature that has children. It also checks that each ancestor path is consistent (ends with the feature's own ID, parent exists one level up). The region build (`pipeline/features/gmba.py`) runs it and stops on any problem. First run, 2026-09-27: attribute rules worldwide, 0 problems apart from the known De Long Mountains record; geometry rule worldwide (8,318 children, about 6 minutes), 0 problems, largest outside share 4.7e-12; Atlas region 5.3e-13.
 
 ### Attribute fields (as shipped; shapefile names are cut at 10 characters)
 
