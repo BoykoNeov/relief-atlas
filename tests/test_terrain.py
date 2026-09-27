@@ -83,6 +83,9 @@ def test_atlas_terrain(atlas):
         assert not by_name[name]["outline"], name
         assert by_name[name]["parent"] is None
     assert by_name["Chott el Djerid"]["type"] == "chott"
+    # Below sea level is a fact, not a missing value.
+    assert by_name["Chott Melrhir"]["facts"]["elevation_m"][0]["value"] == -35
+    assert "salt lake" in by_name["Chott Melrhir"]["note"]
     # No mountain range comes from here: GMBA is the only mountain source (ADR 0003).
     assert {f["type"] for f in index["features"]} <= set(terrain.NE_CLASSES.values()) | {
         t for _, t in terrain.TYPE_ORDER}

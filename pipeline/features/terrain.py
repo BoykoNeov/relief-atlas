@@ -17,8 +17,8 @@ found that only plains enclosed by mountains get a real edge, so these stay poin
 The type shown comes from Wikidata's classes (the most specific one, TYPE_ORDER), else Natural
 Earth's class, unless terrain_overrides.yaml says otherwise.
 
-The Sahara is a background region: it has no click area of its own and is the parent of the
-outlined features whose label point lies inside it.
+The Sahara is a background region: it has no click area of its own and is the parent of every
+feature, outlined or not, whose label point lies inside its outline.
 
 Writes data/out/<region>/terrain.json (index) and terrain.geojson (outlines, joined by `id`).
 
@@ -157,9 +157,11 @@ def in_bbox(coord, bbox) -> bool:
 
 
 def facts(it: dict) -> dict:
+    """Stated area and elevation. Chotts lie below sea level (Chott Melrhir -35 m), so a negative
+    elevation is kept; only 0, Wikidata's usual placeholder, is left out. An area must be positive."""
     out = {}
-    for key in ("area_km2", "elevation_m"):
-        vals = [v for v in it.get(key) or [] if v > 0]
+    for key, ok in (("area_km2", lambda v: v > 0), ("elevation_m", lambda v: v != 0)):
+        vals = [v for v in it.get(key) or [] if ok(v)]
         if vals:
             out[key] = [{"value": round(v), "source": "wikidata", "note": "stated"} for v in vals]
     return out
@@ -258,6 +260,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
                         "boundaries.")
             if f["inside"] < 1:
                 note.append(f"About {round(100 * f['inside'])}% of it lies inside this map.")
+        elif f["type"] == "chott":
+            note.append("Shown by location only: no outline of this salt lake in the sources used so far.")
         else:
             note.append("No agreed boundary and no open outline exists, so only its location is shown.")
         if f["type_fix"]:

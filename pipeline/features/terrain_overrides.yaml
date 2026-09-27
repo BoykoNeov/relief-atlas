@@ -38,7 +38,7 @@ type:
       Natural Earth classes it as a Plain. Jabal Nafusah is the high northern edge of the Tripolitanian
       plateau, rising as an escarpment above the Jafara plain; calling it a plain inverts it.
       The polygon has no Wikidata ID in Natural Earth.
-    public_note: Natural Earth classes this as a plain; it is the escarpment and plateau above the Jafara plain.
+    public_note: Natural Earth classes this as a plain; it is an escarpment and plateau.
     checked: 2026-09-27
   - ne_id: 1730072791
     name: Tassili-n-Ajjer
