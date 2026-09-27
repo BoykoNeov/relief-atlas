@@ -1,0 +1,70 @@
+import { useEffect, useRef, useState } from "react";
+import { ancestry, displayName, type Region } from "./data";
+
+interface Props {
+  region: Region;
+  current: string; // its sub-ranges are the ones drawn on the map
+  selected: string;
+  colour: boolean;
+  onPick: (id: string) => void;
+  onColour: (on: boolean) => void;
+}
+
+/** Every range in the region as an indented, foldable list. */
+export function Tree({ region, current, selected, colour, onPick, onColour }: Props) {
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const list = useRef<HTMLUListElement>(null);
+
+  // Unfold the path to the selected range, and the range itself, whether it was picked here or on the map.
+  useEffect(() => {
+    setOpen((prev) => new Set([...prev, ...ancestry(region.byId, selected).map((a) => a.id)]));
+  }, [region, selected]);
+
+  useEffect(() => {
+    list.current?.querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+  }, [selected, open]);
+
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  const node = (id: string) => {
+    const f = region.byId.get(id);
+    if (!f?.in_region) return null;
+    const isOpen = open.has(id);
+    const onMap = colour && f.parent === current;
+    return (
+      <li key={id}>
+        <div className={id === selected ? "row selected" : "row"}>
+          {f.children.length > 0 ? (
+            <button className="fold" onClick={() => toggle(id)} aria-expanded={isOpen}
+              aria-label={`${isOpen ? "Collapse" : "Expand"} ${displayName(f)}`}>
+              {isOpen ? "▾" : "▸"}
+            </button>
+          ) : (
+            <span className="fold" />
+          )}
+          <button className="name" onClick={() => onPick(id)}>
+            {onMap && <span className="swatch" style={{ background: f.display?.fill }} />}
+            {displayName(f)}
+          </button>
+        </div>
+        {isOpen && f.children.length > 0 && <ul>{f.children.map(node)}</ul>}
+      </li>
+    );
+  };
+
+  return (
+    <nav className="tree" aria-label="Mountain ranges">
+      <h2>Mountain ranges</h2>
+      <label className="switch">
+        <input type="checkbox" checked={colour} onChange={(e) => onColour(e.target.checked)} />
+        Colour and label subdivisions
+      </label>
+      <ul ref={list}>{node(region.index.root)}</ul>
+    </nav>
+  );
+}

@@ -26,6 +26,8 @@ export interface Feature {
   countries: string[];
   facts: { mapped_area_km2?: Fact<number>[] };
   source_ids: { gmba: number; wikidata: string | null };
+  /** Map fill colour and label point (pipeline/features/display.py); only for ranges in the region. */
+  display?: { fill: string; label: [number, number] | null };
 }
 
 export interface RegionIndex {

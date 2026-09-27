@@ -159,3 +159,116 @@ h2 {
 .error {
   padding: 24px;
 }
+
+.tree {
+  width: 280px;
+  flex: none;
+  overflow-y: auto;
+  padding: 8px 12px 32px;
+  border-right: 1px solid var(--line);
+  background: var(--ground);
+}
+
+.tree h2 {
+  margin: 14px 4px 6px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 4px 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.switch input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree ul ul {
+  padding-left: 14px;
+}
+
+.tree .row {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.tree .row:hover {
+  background: rgba(30, 84, 118, 0.06);
+}
+
+.tree .row.selected {
+  background: rgba(30, 84, 118, 0.12);
+  font-weight: 600;
+}
+
+.tree button {
+  all: unset;
+  cursor: pointer;
+}
+
+.tree .fold {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tree .name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 4px 3px 0;
+}
+
+.tree .name:focus-visible,
+.tree .fold:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* Range labels on the map (class r2; selected as in CLAUDE.md). */
+/* No `all: unset` here: it would also drop MapLibre's `position: absolute` on the marker. */
+.map-label {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  max-width: 180px;
+  text-align: center;
+  font: 600 12px/1.25 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #4a3826;
+  text-shadow:
+    0 0 2.6px rgba(252, 248, 238, 0.95),
+    0 0 2.6px rgba(252, 248, 238, 0.95),
+    0 0 5px rgba(252, 248, 238, 0.6);
+}
+
+.map-label.selected {
+  font-size: 13px;
+  color: #173f5a;
+  text-shadow:
+    0 0 2.6px #fff,
+    0 0 2.6px #fff,
+    0 0 5px #fff;
+}

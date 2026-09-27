@@ -1,8 +1,9 @@
 """Extract a region's mountain ranges from GMBA Mountain Inventory v2 (ADR 0003).
 
 Writes, for one region from pipeline/regions.yaml:
-  data/out/<region>/mountains.json     feature index: names, hierarchy, areas, source IDs
-  data/out/<region>/mountains.geojson  outlines (EPSG:4326), joined to the index by `id`
+  data/out/<region>/mountains.json     feature index: names, hierarchy, areas, source IDs,
+                                       map fill colour and label point (display.py)
+  data/out/<region>/mountains.geojson  outlines (EPSG:4326) with fill colour, joined to the index by `id`
 
 The region's root range and everything below it are extracted. The root's ancestors are
 added to the index (not to the outlines), so the breadcrumb reaches the continent.
@@ -26,7 +27,7 @@ import shapely
 import yaml
 
 from pipeline.config import OUT, RAW, load_region
-from pipeline.features import gmba_check
+from pipeline.features import display, gmba_check
 from pipeline.features.ids import ID_FILE, assign_ids
 
 SHP = RAW / "gmba" / "GMBA_Inventory_v2.0_standard" / "GMBA_Inventory_v2.0_standard.shp"
@@ -106,6 +107,11 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     def by_size(gs):
         return sorted(gs, key=lambda g: (-area.get(g, 0.0), g))
 
+    geoms = outlines.geometry.to_dict()
+    unnamed = {g for g, kind in zip(inside["gmba_id"], inside["Feature"]) if SUPPORT.get(kind) == "unnamed"}
+    groups = [[root]] + [by_size(children[g]) for g in inside["gmba_id"] if children[g]]
+    fill = display.sibling_colours(groups, geoms, unnamed)
+
     features = []
     for r in rows.sort_values(["Hier_Lvl", "gmba_id"]).itertuples():
         g = r.gmba_id
@@ -134,6 +140,11 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "facts": facts,
             "source_ids": {"gmba": int(g), "wikidata": qid(r.WikiDataUR)},
         })
+        if g in in_region:
+            features[-1]["display"] = {
+                "fill": fill[g],
+                "label": None if g in unnamed else display.label_point(geoms[g]),
+            }
 
     index = {
         "region": region["id"],
@@ -150,6 +161,7 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "gmba_id": outlines.index.astype(int),
             "level": [int(names.at[g, "Hier_Lvl"]) for g in outlines.index],
             "name": [text(names.at[g, "MapName"]) for g in outlines.index],
+            "fill": [fill[g] for g in outlines.index],
         },
         geometry=outlines.geometry.values,
         crs="EPSG:4326",

@@ -7,9 +7,10 @@ import shutil
 
 import pyogrio
 import pytest
+import shapely
 
 from pipeline.config import load_region
-from pipeline.features import gmba, gmba_check
+from pipeline.features import display, gmba, gmba_check
 from pipeline.features.ids import ID_FILE, assign_ids, read_ids
 
 needs_gmba = pytest.mark.skipif(not gmba.SHP.exists(), reason="GMBA not downloaded (pipeline/sources/fetch.py)")
@@ -100,3 +101,34 @@ def test_atlas_outputs(atlas, tmp_path):
     text = (tmp_path / "mountains.json").read_text(encoding="utf-8")
     assert "Aurès Mountains" in text
     assert json.loads(text)["region"] == "atlas"
+
+
+def test_sibling_colours_keep_touching_ranges_apart():
+    # A row of five unit squares; each touches only its neighbours. Square 9 is unnamed filler.
+    geoms = {i: shapely.box(i, 0, i + 1, 1) for i in range(5)} | {9: shapely.box(0, 5, 1, 6)}
+    fill = display.sibling_colours([[0, 1, 2, 3, 4, 9]], geoms, unnamed={9})
+    assert fill[9] == display.UNNAMED
+    for a, b in zip(range(4), range(1, 5)):
+        assert fill[a] != fill[b]
+        assert frozenset((fill[a], fill[b])) not in display.CONFUSABLE
+    assert len({fill[i] for i in range(5)}) == 5  # spread over the palette, not two alternating colours
+
+
+@needs_gmba
+def test_atlas_display_hints(atlas):
+    index, geo, _ = atlas
+    feats = {f["id"]: f for f in index["features"]}
+    outline = dict(zip(geo["id"], geo.geometry))
+    for f in feats.values():
+        if not f["in_region"]:
+            assert "display" not in f
+            continue
+        assert (f["display"]["label"] is None) == (f["support"] == "unnamed")
+        if f["display"]["label"]:
+            assert outline[f["id"]].contains(shapely.Point(f["display"]["label"]))
+        kids = f["children"]
+        for i, a in enumerate(kids):
+            for b in kids[i + 1:]:
+                if shapely.dwithin(outline[a], outline[b], display.TOUCH_DEG):
+                    assert feats[a]["display"]["fill"] != feats[b]["display"]["fill"], (a, b)
+    assert list(geo["fill"]) == [feats[i]["display"]["fill"] for i in geo["id"]]

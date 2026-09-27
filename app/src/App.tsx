@@ -2,12 +2,14 @@ import { useCallback, useEffect, useState } from "react";
 import { loadRegion, REGION, type Region } from "./data";
 import { MapView } from "./MapView";
 import { Panel } from "./Panel";
+import { Tree } from "./Tree";
 
 export function App() {
   const [region, setRegion] = useState<Region | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [current, setCurrent] = useState("");
   const [selected, setSelected] = useState("");
+  const [colour, setColour] = useState(true);
 
   useEffect(() => {
     // Only the latest load counts (StrictMode runs this effect twice in dev).
@@ -41,7 +43,8 @@ export function App() {
   if (!region) return <p className="loading">Loading…</p>;
   return (
     <div className="app">
-      <MapView region={region} current={current} selected={selected} onPick={pick} />
+      <Tree region={region} current={current} selected={selected} colour={colour} onPick={pick} onColour={setColour} />
+      <MapView region={region} current={current} selected={selected} colour={colour} onPick={pick} />
       <Panel region={region} selected={selected} onPick={pick} />
     </div>
   );
