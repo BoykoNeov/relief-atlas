@@ -1039,6 +1039,9 @@ sources:
                 Q1032, Q1033, Q17070, Q1037, Q1039, Q1041, Q1042, Q1044, Q1045, Q258, Q958, Q1049,
                 Q924, Q945, Q948, Q1036, Q6250, Q953, Q954, Q29, Q45, Q805, Q142]
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 16308834
+    sha256: 14a6ed034b2af20bfe2e068df8a5306c9c68586f6be94cc16d39ec7604147ec3
+    fetched: 2026-09-27
 
   wikidata_rivers_africa:
     name: Wikidata rivers drawn on the Africa map, and their tributaries
@@ -1048,6 +1051,9 @@ sources:
     query: fetch_rivers
     path: wikidata/africa/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 862068
+    sha256: d9162900cf989d6c27640a20a99e9caba3a7e666157376de087908d5867e6841
+    fetched: 2026-09-27
 
   wikidata_terrain_africa:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Africa and its islands
@@ -1059,6 +1065,9 @@ sources:
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *africa_countries
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 1248171
+    sha256: 61a4e9296183a0f87dac2f7b4e6492cea2cc439b58dcb2036e1daee25c696991
+    fetched: 2026-09-27
 
   # Which land is Africa (region africa, ADR 0009): its countries' outlines (CONTINENT = Africa)
   # select the rivers and terrain outlines drawn, and the land outside them is washed out on the map.

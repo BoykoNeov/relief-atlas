@@ -89,11 +89,20 @@ BATCH = 300
 
 def query(sparql: str) -> list[dict]:
     """Run one query. When the endpoint says it is busy (429, or a 5xx), wait as long as it asks
-    (Retry-After), else a growing pause, and try again, up to RETRIES times."""
+    (Retry-After), else a growing pause, and try again, up to RETRIES times. A dropped connection
+    or a timeout is retried the same way."""
     for attempt in range(RETRIES + 1):
-        r = requests.get(ENDPOINT, params={"query": sparql, "format": "json"},
-                         headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"},
-                         timeout=90)
+        try:
+            r = requests.get(ENDPOINT, params={"query": sparql, "format": "json"},
+                             headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"},
+                             timeout=90)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if attempt == RETRIES:
+                raise
+            wait_s = 30 * (attempt + 1)
+            print(f"  connection failed ({type(e).__name__}), waiting {wait_s} s")
+            time.sleep(wait_s)
+            continue
         if (r.status_code == 429 or r.status_code >= 500) and attempt < RETRIES:
             wait = r.headers.get("Retry-After", "")
             wait_s = int(wait) if wait.isdigit() else 30 * (attempt + 1)

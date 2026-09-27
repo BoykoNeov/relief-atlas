@@ -132,6 +132,34 @@ def outlined(region: dict, sources: dict, overrides: dict) -> gpd.GeoDataFrame:
     return ne[keep].reset_index(drop=True)
 
 
+def one_per_item(ne: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """One row per Wikidata item. Natural Earth sometimes outlines one item in several parts of one
+    layer (Makgadikgadi Pans: Sua Pan and Ntwetwe Pan in the playas layer); they become one row whose
+    NE_IDS lists every part. An item outlined in both layers needs a reviewed choice (a `drop` entry
+    in terrain_overrides.yaml), so it stops the build. Rows without a Wikidata ID stay as they are."""
+    ne = ne.copy()
+    ne["NE_IDS"] = [[int(i)] for i in ne["NE_ID"]]
+    q = ne["WIKIDATAID"].map(text)
+    rows = [r for _, r in ne[q.isna()].iterrows()]
+    for qid, part in ne[q.notna()].groupby(q[q.notna()], sort=False):
+        if len(part) == 1:
+            rows.append(part.iloc[0])
+            continue
+        layers = sorted(set(part["source"]))
+        if len(layers) > 1:
+            raise ValueError(f"{qid} ({part['NAME'].iloc[0]}) is outlined in {layers}: NE_IDs "
+                             f"{sorted(int(i) for i in part['NE_ID'])}. Keep one layer's outline: add a "
+                             f"`drop` entry to terrain_overrides.yaml for the other.")
+        part = part.sort_values("NE_ID")
+        r = part.iloc[0].copy()
+        r["geometry"] = shapely.union_all(part.geometry.values)
+        r["NE_IDS"] = [int(i) for i in part["NE_ID"]]
+        r["area_km2"] = part["area_km2"].sum()
+        r["inside"] = (part["inside"] * part["area_km2"]).sum() / r["area_km2"]
+        rows.append(r)
+    return gpd.GeoDataFrame(rows, crs=ne.crs).reset_index(drop=True)
+
+
 def wanted_qids(snapshot: str) -> list[str]:
     """Wikidata IDs of every outline drawn by the regions using the snapshot `snapshot` (manifest
     ID). Called by pipeline/sources/wikidata.py."""
@@ -204,7 +232,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     if land is not None:
         shapely.prepare(land)
 
-    ne = outlined(region, src, overrides)
+    ne = one_per_item(outlined(region, src, overrides))
     missing = [q for q in ne["WIKIDATAID"] if isinstance(q, str) and q and q not in items]
     if missing:
         raise ValueError(f"Wikidata snapshot lacks {missing}: delete {raw_file(src[cfg['wikidata']])} and run "
@@ -216,7 +244,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         q = text(row.WIKIDATAID)
         it = items.get(q, {}) if q else {}
         ne_id = int(row.NE_ID)
-        keys = [("wikidata", q)] * bool(q) + [("natural_earth", str(ne_id))]
+        keys = [("wikidata", q)] * bool(q) + [("natural_earth", str(i)) for i in row.NE_IDS]
         also = items.get(same.get(ne_id), {})
         if also:  # a reviewed duplicate: its names fill gaps, its sitelinks count
             keys.append(("wikidata", also["qid"]))
@@ -334,6 +362,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         "sources": {s: {"manifest_id": s, "sha256": file_sha256(raw_file(src[s])),
                         "fetched": str(src[s].get("fetched"))}
                     for s in [cfg[k] for k in NE_LAYERS if k in cfg] + [cfg["wikidata"]]},
+        **({"note": " ".join(cfg["note"].split())} if cfg.get("note") else {}),
         "stats": {"features": len(index), "outlined": len(features),
                   "points": len(index) - len(features)},
         "features": index,
@@ -346,7 +375,7 @@ def write(index: dict, out_dir: Path) -> None:
     geo = index.pop("_geojson")
     for name, data in (("terrain.json", index), ("terrain.geojson", geo)):
         with (out_dir / name).open("w", encoding="utf-8", newline="\n") as f:
-            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
             f.write("\n")
 
 

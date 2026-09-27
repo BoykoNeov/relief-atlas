@@ -238,7 +238,7 @@ def write(index: dict, geo: gpd.GeoDataFrame, out_dir: Path, interim_dir: Path |
     full ones go to `interim_dir` as mountains_full.geojson (peaks.py counts peaks in ranges with them)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     with (out_dir / "mountains.json").open("w", encoding="utf-8", newline="\n") as f:
-        json.dump(index, f, ensure_ascii=False, indent=1)
+        json.dump(index, f, ensure_ascii=False, indent=1, allow_nan=False)
         f.write("\n")
     outputs = [(geo.drop(columns="full_geometry", errors="ignore"), out_dir / "mountains.geojson")]
     if interim_dir is not None:

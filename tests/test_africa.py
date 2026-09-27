@@ -13,6 +13,7 @@ import shapely
 
 from pipeline.config import load_region
 from pipeline.features import gmba, rivers, terrain
+from pipeline.features.ids import assign_linked, read_ids
 from pipeline.features.peaks import raw_file
 
 SOURCES = rivers.manifest()
@@ -83,5 +84,22 @@ def test_every_region_names_known_sources():
         region = load_region(name)
         rivers_cfg = {k: v for k, v in region["rivers"].items() if k not in ("zoom_shift", "note")}
         ids = [*region["peaks"]["geonames"], region["peaks"]["wikidata"], region["peaks"]["natural_earth"],
-               *rivers_cfg.values(), *region["terrain"].values()]
+               *rivers_cfg.values(), *(v for k, v in region["terrain"].items() if k != "note")]
         assert set(ids) <= set(SOURCES), f"{name}: unknown sources {set(ids) - set(SOURCES)}"
+
+
+def test_one_source_id_cannot_become_two_features(tmp_path):
+    # Makgadikgadi Pans: three Natural Earth outlines, one Wikidata item. As three features they
+    # would give the item three internal IDs.
+    path = tmp_path / "ids.csv"
+    with pytest.raises(ValueError, match="two features"):
+        assign_linked([[("wikidata", "Q533041"), ("natural_earth", "1")],
+                       [("wikidata", "Q533041"), ("natural_earth", "2")]], path)
+    assert not path.exists()
+
+
+def test_id_file_with_two_ids_for_one_source_id_is_refused(tmp_path):
+    path = tmp_path / "ids.csv"
+    path.write_text("id,source,source_id\nf000001,wikidata,Q1\nf000002,wikidata,Q1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="two IDs"):
+        read_ids(path)

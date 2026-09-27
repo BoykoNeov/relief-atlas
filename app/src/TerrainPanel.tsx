@@ -139,6 +139,7 @@ export function TerrainPanel({ region, terrain: t, onPick }: Props) {
           </p>
         ))}
         <p>{t.note}</p>
+        {region.terrain.note && <p>{region.terrain.note}</p>}
         {t.outline_source
           ? `Outline from ${OUTLINE_SOURCES[t.outline_source] ?? t.outline_source} (public domain). `
           : "Location from Wikidata. "}

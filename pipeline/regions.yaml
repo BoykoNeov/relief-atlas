@@ -20,7 +20,8 @@
 #              to 2560x1300 browser windows), not by eye.
 #   peaks:     manifest IDs of the peak sources (pipeline/features/peaks.py): GeoNames country
 #              dumps covering the ranges, the Wikidata snapshot, Natural Earth elevation points.
-#              Optional `note` (here and under `rivers`): what is not checked yet, shown in the panel.
+#              Optional `note` (here and under `rivers` and `terrain`): what is not checked yet, shown
+#              in the panel.
 #   rivers:    manifest IDs of the river sources (pipeline/features/rivers.py): Natural Earth
 #              rivers (the basis), the Wikidata snapshot, HydroRIVERS for the gap-fill list
 #              (pipeline/features/river_gapfill.yaml, ADR 0006). Every river in the extent is drawn.
@@ -101,6 +102,10 @@ regions:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_africa
+      note: >
+        Outside north-west Africa, the kinds of plains, plateaus and deserts and features listed
+        twice by the sources (under two spellings, or as an outline and a point) have not been
+        checked by hand yet.
     basemap:
       min_zoom: 1
       max_zoom: 6

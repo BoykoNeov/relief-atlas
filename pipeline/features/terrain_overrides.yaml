@@ -46,6 +46,32 @@ drop:
       Natural Earth has an outline under this name, but it covers only the south-west corner of the
       basin, around Chott Merouane, so it is not drawn.
     checked: 2026-09-27
+  - ne_id: 1730070763
+    name: Etosha Pan (Natural Earth regions, class Desert)
+    why: >
+      Natural Earth outlines Etosha Pan (Wikidata Q280231, class salt pan) twice: a rough outline
+      drawn around it in the regions layer, classed Desert (7,294 km²), and the pan's shore in the
+      playas layer (3,443 km², 15.9-16.9 E). English Wikipedia gives the pan 4,800 km² and 120 km
+      long; the playas outline is nearer on both, follows the salt flat, and is the salt pan's class.
+      The playas outline is drawn.
+    checked: 2026-09-27
+  - ne_id: 1159102625
+    name: Makgadikgadi Pan (Natural Earth regions, class Desert)
+    why: >
+      Natural Earth outlines Makgadikgadi Pans (Wikidata Q533041, class salt pan) as a rough outline
+      drawn around it in the regions layer, classed Desert (21,729 km²), and as two pans in the playas
+      layer, Ntwetwe (2,741 km²) and Sua (2,572 km²). English Wikipedia gives the pans 16,000 km² in
+      all, the largest single pan about 4,900 km². By area alone the regions outline is nearer, but
+      drawn next to the playas (2026-09-27) it takes in the land around and between the pans, which
+      is not salt flat. The two playas outlines, the shores of the two largest pans, are drawn as one
+      feature; the smaller pans (Nxai and others) are left out.
+    checked: 2026-09-27
+  - wikidata: Q4689425
+    name: Afram Plains North Constituency
+    why: >
+      An electoral constituency of Ghana's parliament (Wikidata also classes it as a plain, Q160091).
+      Not a landform.
+    checked: 2026-09-27
 
 type:
   - ne_id: 1730072127

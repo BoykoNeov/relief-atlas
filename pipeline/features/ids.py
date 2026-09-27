@@ -20,10 +20,16 @@ WIDTH = 6
 
 
 def read_ids(path: Path = ID_FILE) -> dict[tuple[str, str], str]:
+    """{(source, source_id): internal ID}. Fails when the file gives one source ID two internal IDs."""
     if not path.exists():
         return {}
+    out: dict[tuple[str, str], str] = {}
     with path.open(encoding="utf-8", newline="") as f:
-        return {(r["source"], r["source_id"]): r["id"] for r in csv.DictReader(f)}
+        for r in csv.DictReader(f):
+            k = (r["source"], r["source_id"])
+            if out.setdefault(k, r["id"]) != r["id"]:
+                raise ValueError(f"{path.name}: {k} has two IDs, {out[k]} and {r['id']}")
+    return out
 
 
 def _number(internal_id: str) -> int:
@@ -52,6 +58,11 @@ def assign_linked(groups: list[list[tuple[str, str]]], path: Path = ID_FILE,
     """
     known = read_ids(path)
     groups = [[(s, str(i)) for s, i in g] for g in groups]
+    owner: dict[tuple[str, str], list] = {}
+    for g in groups:
+        for k in set(g):
+            if owner.setdefault(k, g) is not g:
+                raise ValueError(f"{k} is in two features, {owner[k]} and {g}: one source ID must be one feature")
     resolved: list[str | None] = []
     for g in groups:
         found = {known[k] for k in g if k in known}

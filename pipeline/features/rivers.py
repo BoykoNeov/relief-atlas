@@ -314,6 +314,10 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     touching = set(in_region(ne_src, region)["ne_id"])
     qids = set(ne.loc[ne["ne_id"].isin(touching), "wikidataid"].dropna()) - {""}
     rivers = natural_earth_rivers(ne[ne["ne_id"].isin(touching) | ne["wikidataid"].isin(qids)])
+    # A line with no name in any language and no Wikidata item can't be labelled, looked up or
+    # asked about, so it is left out (eight in Africa; ADR 0009).
+    unnamed = [r for r in rivers if not r["wikidata"] and not isinstance(r["ne_name"], str) and not r["names"]]
+    rivers = [r for r in rivers if not any(r is u for u in unnamed)]
     ne_all = set(ne["wikidataid"].dropna()) - {""}
     net = Network(read_hydrorivers(hr_src, region["bbox"]))
     traced, unchecked = gapfill_rivers(read_gapfill(gapfill_file), net, ne_all)
@@ -404,7 +408,8 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         "attribution": {"hydrosheds": HYDROSHEDS_STATEMENT, "hydrorivers": HYDRORIVERS_CITATION} if traced else {},
         **({"note": " ".join(cfg["note"].split())} if cfg.get("note") else {}),
         "stats": {"rivers": len(index), "natural_earth": len(index) - len(traced),
-                  "hydrorivers": len(traced), "unchecked": unchecked},
+                  "hydrorivers": len(traced), "unchecked": unchecked,
+                  "unnamed_left_out": [n for u in unnamed for n in u["ne_ids"]]},
         "rivers": index,
         "_geojson": {"type": "FeatureCollection", "features": features},
     }
@@ -415,7 +420,7 @@ def write(index: dict, out_dir: Path) -> None:
     geo = index.pop("_geojson")
     for name, data in (("rivers.json", index), ("rivers.geojson", geo)):
         with (out_dir / name).open("w", encoding="utf-8", newline="\n") as f:
-            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
             f.write("\n")
 
 
@@ -431,6 +436,8 @@ def main() -> int:
     s = index["stats"]
     print(f"{region['id']}: {s['rivers']} rivers ({s['natural_earth']} Natural Earth, "
           f"{s['hydrorivers']} gap-filled) -> {out_dir / 'rivers.json'}")
+    if s["unnamed_left_out"]:
+        print(f"  left out, no name: Natural Earth lines {s['unnamed_left_out']}")
     if s["unchecked"]:
         print(f"  left out, not yet checked: {', '.join(s['unchecked'])}")
     if args.preview:

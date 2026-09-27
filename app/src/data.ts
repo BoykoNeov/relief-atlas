@@ -156,6 +156,8 @@ export interface Terrain {
 
 export interface TerrainIndex {
   region: string;
+  /** What is not checked yet in this region's terrain, for the panel. */
+  note?: string;
   features: Terrain[];
 }
 
@@ -278,7 +280,9 @@ export function mappedArea(f: Feature): Fact<number> | undefined {
 }
 
 export function peakName(p: Peak): string {
-  return p.name ?? `Unnamed peak (GeoNames ${p.source_ids.geonames})`;
+  const { geonames, wikidata } = p.source_ids;
+  const ref = geonames ? `GeoNames ${geonames}` : wikidata ? `Wikidata ${wikidata}` : "no source name";
+  return p.name ?? `Unnamed peak (${ref})`;
 }
 
 /** Height as displayed: the first stated height in display order. */

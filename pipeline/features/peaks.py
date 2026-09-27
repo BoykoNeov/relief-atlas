@@ -280,7 +280,8 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict) -> dict:
             if isinstance(v, str) and v.strip():
                 names.setdefault(lang, v.strip())
     name = (w["labels"].get("en") if w else None) or (g["name"] if g is not None else None) \
-        or names.get("en") or (n.name if n is not None else None) or next(iter(names.values()), None)
+        or names.get("en") or (n.name if n is not None and isinstance(n.name, str) else None) \
+        or next(iter(names.values()), None)
 
     heights, rejected = [], []
     for it in sorted(w_items, key=lambda it: it["qid"]):
@@ -486,7 +487,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
 def write(index: dict, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     with (out_dir / "peaks.json").open("w", encoding="utf-8", newline="\n") as f:
-        json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(index, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         f.write("\n")
 
 
