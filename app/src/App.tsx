@@ -10,6 +10,7 @@ export function App() {
   const [current, setCurrent] = useState("");
   const [selected, setSelected] = useState("");
   const [colour, setColour] = useState(true);
+  const [zoom, setZoom] = useState(true); // move the map to each newly picked feature
 
   useEffect(() => {
     // Only the latest load counts (StrictMode runs this effect twice in dev).
@@ -48,8 +49,9 @@ export function App() {
   if (!region) return <p className="loading">Loading…</p>;
   return (
     <div className="app">
-      <Tree region={region} current={current} selected={selected} colour={colour} onPick={pick} onColour={setColour} />
-      <MapView region={region} current={current} selected={selected} colour={colour} onPick={pick} />
+      <Tree region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
+        onColour={setColour} onZoom={setZoom} />
+      <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick} />
       <Panel region={region} selected={selected} onPick={pick} />
     </div>
   );

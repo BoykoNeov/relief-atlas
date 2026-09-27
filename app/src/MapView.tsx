@@ -57,6 +57,7 @@ interface Props {
   current: string; // feature whose children are drawn and clickable
   selected: string; // feature shown in the panel
   colour: boolean; // colour and label the drawn sub-ranges
+  zoom: boolean; // frame each newly picked feature; off leaves the view where the user put it
   onPick: (id: string) => void;
 }
 
@@ -165,11 +166,15 @@ function peakIcon(): ImageData {
   return g.getImageData(0, 0, size, size);
 }
 
-export function MapView({ region, current, selected, colour, onPick }: Props) {
+export function MapView({ region, current, selected, colour, zoom, onPick }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibre | null>(null);
   const pick = useRef(onPick);
   pick.current = onPick;
+  // Read by the framing effects below, not a dependency of them: flipping the switch alone does
+  // not move the map, only the next pick does.
+  const framing = useRef(zoom);
+  framing.current = zoom;
   const [ready, setReady] = useState(false);
   const [zoomStep, setZoomStep] = useState(0); // zoom rounded down to 0.5, for label density
 
@@ -348,7 +353,7 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
   useEffect(() => {
     const map = mapRef.current;
     const t = region.terrainById.get(selected);
-    if (!map || !ready || !t) return;
+    if (!map || !ready || !t || !framing.current) return;
     const b = t.outline ? region.bounds.get(t.id) : undefined;
     if (b) map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
     else map.easeTo({ center: t.label, zoom: Math.max(map.getZoom(), t.min_zoom ?? 0), duration: 1200 });
@@ -358,7 +363,7 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
   useEffect(() => {
     const map = mapRef.current;
     const b = region.riverById.has(selected) ? region.bounds.get(selected) : undefined;
-    if (!map || !ready || !b) return;
+    if (!map || !ready || !b || !framing.current) return;
     map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }, [ready, region, selected]);
 
@@ -366,7 +371,7 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
   useEffect(() => {
     const map = mapRef.current;
     const b = region.bounds.get(current);
-    if (!map || !ready || !b) return;
+    if (!map || !ready || !b || !framing.current) return;
     map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }, [ready, region, current]);
 

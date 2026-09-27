@@ -203,6 +203,10 @@ h2 {
   cursor: pointer;
 }
 
+.switch:has(+ .switch) {
+  margin-bottom: 6px;
+}
+
 .switch input {
   accent-color: var(--accent);
   margin: 0;

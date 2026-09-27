@@ -6,14 +6,16 @@ interface Props {
   current: string; // its sub-ranges are the ones drawn on the map
   selected: string;
   colour: boolean;
+  zoom: boolean;
   onPick: (id: string) => void;
   onColour: (on: boolean) => void;
+  onZoom: (on: boolean) => void;
 }
 
 /** Every range in the region as an indented, foldable list; below it every river, with the drawn
  * rivers that flow into it nested underneath; then plains, plateaus and deserts, with the ones
  * inside the Sahara nested under it. */
-export function Tree({ region, current, selected, colour, onPick, onColour }: Props) {
+export function Tree({ region, current, selected, colour, zoom, onPick, onColour, onZoom }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const list = useRef<HTMLUListElement>(null);
 
@@ -135,6 +137,10 @@ export function Tree({ region, current, selected, colour, onPick, onColour }: Pr
       <label className="switch">
         <input type="checkbox" checked={colour} onChange={(e) => onColour(e.target.checked)} />
         Colour and label subdivisions
+      </label>
+      <label className="switch">
+        <input type="checkbox" checked={zoom} onChange={(e) => onZoom(e.target.checked)} />
+        Zoom to selected feature
       </label>
       <ul ref={list}>
         {node(region.index.root)}
