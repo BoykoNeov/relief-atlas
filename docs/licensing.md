@@ -11,7 +11,7 @@ Checked 2026-09-26. "Checked" = read from the provider's own licence text or pag
 | Natural Earth (vector + NE II rasters) | Cleared | Public domain | Not re-checked |
 | GMBA Mountain Inventory v2.0 | Cleared | CC BY 4.0 | LICENSE file in github.com/GMBA-biodiversity/Inventory (read directly) |
 | Wikidata | Cleared | CC0 | Not re-checked |
-| GeoNames | Cleared | CC BY 4.0 | Not re-checked |
+| GeoNames | Cleared | CC BY 4.0 | download.geonames.org/export/dump/readme.txt and geonames.org/export "Terms and conditions" (read directly, 2026-09-27) |
 | ESA WorldCover 10 m | Cleared | CC BY 4.0 | ESA WorldCover download/data pages (via search, 2026-09-26) — read the exact citation text from esa-worldcover.org before release |
 | Copernicus DEM GLO-30 / GLO-90 | Cleared, with conditions | Copernicus DEM licence (free, incl. commercial; reproduce, distribute, modify) | Licence PDF "Licence for Copernicus DEM instance COP-DEM-GLO-30-F" |
 | HydroSHEDS v1 / HydroRIVERS | Cleared for private use only | Custom WWF licence | HydroSHEDS Technical Documentation v1.4, Appendix A |
@@ -20,6 +20,11 @@ Checked 2026-09-26. "Checked" = read from the provider's own licence text or pag
 | OpenStreetMap | Not used | ODbL (share-alike) | Ask before adding |
 
 ## Notes per source
+
+### GeoNames — CC BY 4.0
+The dump readme says: "This work is licensed under a Creative Commons Attribution 4.0 License". The terms page asks to "give credit to GeoNames when using data or web services with a link or another reference to GeoNames". Data is provided "as is", without warranty of accuracy.
+
+Map attribution short form: "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0)", with a link to geonames.org on the credits screen.
 
 ### GMBA Mountain Inventory v2.0 — CC BY 4.0
 Attribution — both must be cited (wording from earthenv.org/mountains, confirmed 2026-09-26 at download):

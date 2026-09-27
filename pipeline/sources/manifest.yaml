@@ -85,3 +85,89 @@ sources:
     url: https://raw.githubusercontent.com/nvkelso/natural-earth-raster/f04832c819e7a203d159dffe93cd9245332d6b33/10m_rasters/NE2_HR_LC_SR/NE2_HR_LC_SR.tif
     format: GeoTIFF, uncompressed, 3 x uint8, EPSG:4326
     bytes: 699968572
+
+  ne_10m_elevation_points:
+    name: Natural Earth 1:10m geography regions, elevation points (named peaks for overview zooms)
+    licence: Public domain
+    access: download
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_geography_regions_elevation_points.zip
+    path: natural_earth/ne_10m_geography_regions_elevation_points.zip
+    extract: true
+    server_md5: 7abc60e80278d70a2dcfe68d3cd20487
+    last_modified: 2021-12-08T00:46:47Z
+    bytes: 240144
+    sha256: c7465b5df43045c3b639ab26ce61128273c2391b597074077a55f06fe63e1c99
+    fetched: 2026-09-27
+
+  # GeoNames country dumps (ADR 0007). Rewritten upstream every day, so these are snapshots:
+  # `sha256` and `fetched` describe the copy the pipeline was last built from.
+  # Columns: download.geonames.org/export/dump/readme.txt. Peaks: feature class T, codes PK and MT.
+  geonames_ma:
+    name: GeoNames country dump, Morocco
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MA.zip
+    extract: true
+    bytes: 4201007
+    sha256: 66e156a8a3d03bdd38008b1d901a5aab4e3deb938ab1598849a9877b97e32e5e
+    fetched: 2026-09-27
+
+  geonames_dz:
+    name: GeoNames country dump, Algeria
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/DZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/DZ.zip
+    extract: true
+    bytes: 1779641
+    sha256: c7e4c0d68032c2c393e9ca425e6ac85cfa0ec3f8335dd0a8586dda0977921cce
+    fetched: 2026-09-27
+
+  geonames_tn:
+    name: GeoNames country dump, Tunisia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TN.zip
+    extract: true
+    bytes: 903951
+    sha256: 1c5031abc5690ebdfc1f7f3109abcd17a78cb6618524da90385b14755966840d
+    fetched: 2026-09-27
+
+  geonames_es:
+    name: GeoNames country dump, Spain (for Ceuta and Melilla, inside the Rif outlines)
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ES.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ES.zip
+    extract: true
+    bytes: 3333267
+    sha256: f5f48c784a6dbe59bd919c056a88871e5582119f972c1ff779a4b7bf0f20c448
+    fetched: 2026-09-27
+
+  # Wikidata peaks (ADR 0007), a SPARQL snapshot written by pipeline/sources/wikidata.py.
+  # Items whose "instance of" (P31) is one of `classes` and whose country (P17) is one of
+  # `countries`, with coordinates, best-rank elevation (P2044, normalised to metres), GeoNames ID
+  # (P1566), sitelink count, and labels. The query text is saved inside the snapshot file.
+  # Items without a country statement are missed; GeoNames covers those.
+  wikidata_peaks:
+    name: Wikidata mountains and summits in the Atlas countries
+    licence: CC0
+    access: query
+    query: fetch_peaks
+    path: wikidata/peaks.json
+    classes: [Q8502, Q207326]              # mountain, summit
+    countries: [Q1028, Q262, Q948, Q29]    # Morocco, Algeria, Tunisia, Spain
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 6937800
+    sha256: 1e5e0541cf7f369bfaa5139ff75cfb2061ba80eb928aee2bacb0836fd7d0357c
+    fetched: 2026-09-27

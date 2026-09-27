@@ -8,6 +8,8 @@
 #              opens framed on the top group, and at desktop window shapes that view reaches well
 #              beyond the ranges, mostly north and south. Size it by measuring the views (1280x680
 #              to 2560x1300 browser windows), not by eye.
+#   peaks:     manifest IDs of the peak sources (pipeline/features/peaks.py): GeoNames country
+#              dumps covering the ranges, the Wikidata snapshot, Natural Earth elevation points.
 #   basemap:   zoom range of the raster tiles, plus any override of pipeline/raster/basemap.yaml.
 #              NE II HR has about 1.85 km pixels: its detail matches zoom ~5.4 on the 256 px grid.
 
@@ -17,6 +19,10 @@ regions:
     name: North-west Africa / Atlas Mountains
     gmba_root: 19041   # Maghreb Mountains: Atlas Mountains + Rif
     bbox: [-14.0, 22.0, 13.0, 42.0]   # ranges span -10.9..10.8, 28.0..37.3; views need -12.3..12.2, 22.5..42.0
+    peaks:
+      geonames: [geonames_ma, geonames_dz, geonames_tn, geonames_es]
+      wikidata: wikidata_peaks
+      natural_earth: ne_10m_elevation_points
     basemap:
       min_zoom: 3
       max_zoom: 6

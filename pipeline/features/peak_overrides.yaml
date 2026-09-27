@@ -1,0 +1,34 @@
+# Hand-checked corrections to peak matching (pipeline/features/peaks.py), for duplicates and
+# mistakes the matching rules miss. Keys are <source>:<id> with source geonames, wikidata or ne.
+# Every entry says why, and was checked by eye against the sources (2026-09-27 snapshots).
+
+# Records that are one peak. Merged in addition to the automatic rules.
+same_peak:
+  - keys: [geonames:2476470, wikidata:Q117076100]
+    why: >-
+      Ras Timedouine (GeoNames, 2,305 m) is the summit of Akouker (Wikidata, 2,305 m) in the
+      Djurdjura; the two points are 2 km apart with the same height.
+  - keys: [wikidata:Q23812169, wikidata:Q3572154]
+    why: >-
+      Gouraya Mountain above Béjaïa: two Wikidata items 13 m apart (672 m and 660 m); the second
+      has only an Arabic label, so the name rule cannot match it.
+  - keys: [geonames:10950319, wikidata:Q2479152]
+    why: >-
+      Wikidata's Ouanoukrim is the massif and carries the height of its highest summit,
+      Timesguida n'Ouanoukrim (GeoNames, 4,089 m, 2 km away). Shown as one peak, not two
+      entries with the same height.
+  - keys: [geonames:2469817, wikidata:Q12204826]
+    why: >-
+      Jebel Khechem el Kelb (GeoNames) and Djebel Khcham El Kalb (Wikidata) in Tunisia: two
+      spellings, both 1,303 m, 1.6 km apart (beyond the 1 km the similar-name rule allows).
+  - keys: [geonames:2589026, wikidata:Q3032844]
+    why: >-
+      Khoumet Oum Saad (GeoNames) is the summit of Djebel Ousselat (Wikidata) in Tunisia: both
+      895 m, 155 m apart.
+
+# Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
+not_a_peak:
+  - key: wikidata:Q1232107
+    why: >-
+      Jbel Saghro, the massif (a GMBA range of its own). Its height, 2,712 m, is that of its
+      summit Amalou n'Mansour (wikidata:Q19286540), 500 m away, which stays.

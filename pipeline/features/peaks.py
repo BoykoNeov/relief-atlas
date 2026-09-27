@@ -1,0 +1,488 @@
+"""Named peaks for a region, and each range's highest point (ADR 0007).
+
+Sources, as listed under `peaks` in pipeline/regions.yaml:
+  GeoNames country dumps   points with feature code PK (peak) or MT (mountain); stated height
+                           (`elevation`) and a model height (`dem`)
+  Wikidata snapshot        items that are a mountain or summit; stated height, sitelinks, labels
+  Natural Earth            elevation points, the few peaks shown on overview maps
+
+One peak can be in all three. Records are merged into one peak when:
+  1. a Wikidata item names the GeoNames record (P1566), or Natural Earth names the Wikidata item;
+  2. a record without a GeoNames ID lies near another peak with the same name (see `same_name`);
+  3. peak_overrides.yaml says they are the same peak (duplicates the rules miss, checked by eye).
+Wikidata items whose GeoNames record is a hill, ridge or whole range are not peaks: GeoNames'
+type codes are finer than Wikidata's "mountain", which bots applied to all of them.
+
+Only peaks inside the region's mountain outlines are kept (the region's map extent reaches far
+beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
+a stated height. Model heights are stored but not used for it.
+
+Writes data/out/<region>/peaks.json. Needs data/out/<region>/mountains.geojson (gmba.py) first.
+
+Usage:
+    uv run python -m pipeline.features.peaks atlas
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import hashlib
+import json
+import math
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import pyogrio
+import shapely
+import yaml
+
+from pipeline.config import OUT, RAW, load_region
+from pipeline.features.ids import ID_FILE, assign_linked
+
+MANIFEST = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
+OVERRIDES = Path(__file__).with_name("peak_overrides.yaml")
+LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
+
+GEONAMES_COLS = ["geonameid", "name", "asciiname", "alternatenames", "lat", "lon", "fclass", "fcode",
+                 "cc", "cc2", "admin1", "admin2", "admin3", "admin4", "population", "elevation", "dem",
+                 "timezone", "modified"]
+PEAK_CODES = {"PK", "MT"}  # ADR 0007; MTS (range) and HLL (hill) are not peaks
+KIND = {"PK": "peak", "MT": "mountain", "Q8502": "mountain", "Q207326": "summit"}
+NO_DEM = -9999  # GeoNames: no model value
+
+# Heights, in the order the display rule prefers them (ADR 0007).
+HEIGHT_SOURCES = ["wikidata", "geonames", "natural_earth"]
+# A stated height below this is a placeholder or unit mistake, and is rejected: GeoNames uses 0 for
+# "unknown", and one Wikidata item says 2.498 m (km entered as m).
+MIN_HEIGHT_M = 10
+
+# Name matching for records without a GeoNames ID.
+SAME_NAME_M = 3000       # same name after normalising, within this distance
+SIMILAR_NAME_M = 1000    # or a similar name (spelling variant), within this distance
+SIMILAR_RATIO = 0.75
+GENERIC = {"jbel", "jebel", "djebel", "djbel", "jabal", "djabal", "adrar", "ighil", "mont", "monte",
+           "mount", "koudiat", "kef", "mountain", "peak", "pic", "sommet", "tizi"}
+
+# Map density: a peak appears at the first zoom where no more important peak is closer than
+# SPACING_PX. Zooms are MapLibre's (512 px world at zoom 0).
+ZOOM_MIN, ZOOM_MAX, ZOOM_STEP = 3.0, 13.0, 0.5
+SPACING_PX = 36
+WORLD_PX = 512
+EARTH_M = 2 * math.pi * 6378137
+TOP_PEAKS = 5  # highest peaks listed per range
+
+
+# --- reading -------------------------------------------------------------------------------------
+
+def manifest() -> dict:
+    with MANIFEST.open(encoding="utf-8") as f:
+        return yaml.safe_load(f)["sources"]
+
+
+def raw_file(src: dict) -> Path:
+    return RAW / src["path"]
+
+
+def read_geonames(sources: list[dict]) -> pd.DataFrame:
+    """Terrain features (class T) from the GeoNames country dumps, indexed by geonameid."""
+    frames = []
+    for src in sources:
+        z = raw_file(src)
+        txt = z.with_suffix("") / (z.stem + ".txt")
+        g = pd.read_csv(txt, sep="\t", header=None, names=GEONAMES_COLS, dtype=str,
+                        keep_default_na=False, quoting=3, encoding="utf-8")
+        frames.append(g[g["fclass"] == "T"])
+    g = pd.concat(frames).drop_duplicates("geonameid").set_index("geonameid")
+    g["lon"] = g["lon"].astype(float)
+    g["lat"] = g["lat"].astype(float)
+    g["elevation"] = pd.to_numeric(g["elevation"], errors="coerce")
+    g["dem"] = pd.to_numeric(g["dem"], errors="coerce").replace(NO_DEM, np.nan)
+    return g
+
+
+def read_wikidata(src: dict) -> list[dict]:
+    with raw_file(src).open(encoding="utf-8") as f:
+        return json.load(f)["items"]
+
+
+def read_natural_earth(src: dict, bbox) -> gpd.GeoDataFrame:
+    z = raw_file(src)
+    ne = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), bbox=tuple(bbox))
+    return ne[ne["featurecla"] == "mountain"]
+
+
+def read_overrides(path: Path = OVERRIDES) -> dict:
+    with path.open(encoding="utf-8") as f:
+        o = yaml.safe_load(f) or {}
+    key = lambda s: tuple(s.split(":", 1))  # noqa: E731
+    return {
+        "same_peak": [[key(k) for k in e["keys"]] for e in o.get("same_peak") or []],
+        "not_a_peak": {key(e["key"]) for e in o.get("not_a_peak") or []},
+    }
+
+
+# --- matching ------------------------------------------------------------------------------------
+
+def normalise(name: str | None) -> str:
+    """Lower case, no accents or apostrophes, without generic words like Jbel or Adrar."""
+    if not name:
+        return ""
+    s = unicodedata.normalize("NFKD", name)
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    s = re.sub(r"[’'`ʼ\-_.,()]", " ", s)
+    words = [w for w in s.split() if w not in GENERIC]
+    return " ".join(words)
+
+
+def same_name(a: str, b: str, distance_m: float) -> bool:
+    if not a or not b:
+        return False
+    if a == b:
+        return distance_m <= SAME_NAME_M
+    return distance_m <= SIMILAR_NAME_M and difflib.SequenceMatcher(None, a, b).ratio() >= SIMILAR_RATIO
+
+
+def distance_m(a, b) -> float:
+    """Great-circle distance between (lon, lat) points, in metres."""
+    lon1, lat1, lon2, lat2 = map(math.radians, (*a, *b))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * 6371008.8 * math.asin(math.sqrt(h))
+
+
+class Groups:
+    """Union-find over (source, id) keys."""
+
+    def __init__(self):
+        self.parent: dict[tuple, tuple] = {}
+
+    def add(self, k):
+        self.parent.setdefault(k, k)
+
+    def find(self, k):
+        while self.parent[k] != k:
+            self.parent[k] = self.parent[self.parent[k]]
+            k = self.parent[k]
+        return k
+
+    def union(self, a, b):
+        if a in self.parent and b in self.parent:
+            self.parent[self.find(a)] = self.find(b)
+
+    def groups(self) -> list[list[tuple]]:
+        out: dict[tuple, list] = {}
+        for k in self.parent:
+            out.setdefault(self.find(k), []).append(k)
+        return list(out.values())
+
+
+def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dict) -> tuple[list[dict], dict]:
+    """Merge the three sources into peak records. Returns (peaks, stats)."""
+    peaks_gn = gn[gn["fcode"].isin(PEAK_CODES)]
+    wd_by = {it["qid"]: it for it in wd}
+    ne_by = {int(r.ne_id): r for r in ne.itertuples()}
+    stats = {"wikidata_not_peak": 0}
+
+    skip = overrides["not_a_peak"]
+    uf = Groups()
+    for g in peaks_gn.index:
+        if ("geonames", g) not in skip:
+            uf.add(("geonames", g))
+    for q, it in wd_by.items():
+        linked = [g for g in it["geonames"] if g in gn.index]
+        if linked and not any(g in peaks_gn.index for g in linked):
+            stats["wikidata_not_peak"] += 1  # GeoNames says hill, ridge, range...
+            continue
+        if ("wikidata", q) in skip:
+            continue
+        uf.add(("wikidata", q))
+        for g in linked:
+            uf.union(("wikidata", q), ("geonames", g))
+    for n, r in ne_by.items():
+        if ("ne", str(n)) in skip:
+            continue
+        uf.add(("ne", str(n)))
+        if isinstance(r.wikidataid, str):
+            uf.union(("ne", str(n)), ("wikidata", r.wikidataid))
+    for keys in overrides["same_peak"]:
+        for a, b in zip(keys, keys[1:]):
+            if a not in uf.parent or b not in uf.parent:
+                raise ValueError(f"peak_overrides.yaml: {a} or {b} not found in the sources")
+            uf.union(a, b)
+
+    def record(keys):
+        return describe(keys, peaks_gn, wd_by, ne_by)
+
+    recs = [record(k) for k in uf.groups()]
+
+    # Rule 2: a record without a GeoNames ID joins a nearby record with the same name.
+    lonely = [r for r in recs if not r["source_ids"]["geonames"]]
+    if lonely:
+        pts = gpd.GeoSeries([shapely.Point(r["coord"]) for r in recs], crs="EPSG:4326").to_crs("EPSG:3857")
+        tree = shapely.STRtree(pts.values)
+        pos = {id(r): i for i, r in enumerate(recs)}
+        for r in lonely:
+            i = pos[id(r)]
+            reach = SAME_NAME_M / math.cos(math.radians(r["coord"][1]))  # Mercator stretches distances
+            for j in tree.query(pts.values[i], predicate="dwithin", distance=reach):
+                o = recs[j]
+                if j == i or o is r:
+                    continue
+                d = distance_m(r["coord"], o["coord"])
+                if any(same_name(a, b, d) for a in r["match_names"] for b in o["match_names"]):
+                    uf.union(r["keys"][0], o["keys"][0])
+        recs = [record(k) for k in uf.groups()]
+    return recs, stats
+
+
+def key_order(k):
+    return (["geonames", "wikidata", "ne"].index(k[0]), k[1])
+
+
+def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict) -> dict:
+    """One peak record from its merged source keys."""
+    keys = sorted(keys, key=key_order)
+    g_rows = gn.loc[[k[1] for k in keys if k[0] == "geonames"]]
+    w_items = [wd[k[1]] for k in keys if k[0] == "wikidata"]
+    n_rows = [ne[int(k[1])] for k in keys if k[0] == "ne"]
+
+    # Primary record per source: GeoNames with a stated height first; Wikidata with most sitelinks.
+    g = g_rows.sort_values("elevation", ascending=False, na_position="last").iloc[0] if len(g_rows) else None
+    w = max(w_items, key=lambda it: (it["sitelinks"], -int(it["qid"][1:]))) if w_items else None
+    n = n_rows[0] if n_rows else None
+
+    if g is not None:
+        coord = [float(g["lon"]), float(g["lat"])]
+    elif w is not None:
+        coord = w["coords"][0]
+    else:
+        coord = [float(n.geometry.x), float(n.geometry.y)]
+
+    names: dict[str, str] = {}
+    for it in w_items:
+        for lang, label in it["labels"].items():
+            names.setdefault(lang, label)
+    if n is not None:
+        for lang in LANGS:
+            v = getattr(n, f"name_{lang}", None)
+            if isinstance(v, str) and v.strip():
+                names.setdefault(lang, v.strip())
+    name = (w["labels"].get("en") if w else None) or (g["name"] if g is not None else None) \
+        or names.get("en") or (n.name if n is not None else None) or next(iter(names.values()), None)
+
+    heights, rejected = [], []
+    for it in sorted(w_items, key=lambda it: it["qid"]):
+        for v in sorted(set(it["heights_m"]), reverse=True):
+            note = f"{it['qid']}, P2044 elevation above sea level"
+            if v >= MIN_HEIGHT_M:
+                heights.append({"value": round(v), "source": "wikidata", "note": note})
+            else:
+                rejected.append({"value": v, "source": "wikidata", "note": note})
+    for gid, r in g_rows.iterrows():
+        if pd.notna(r["elevation"]):
+            h = {"value": int(r["elevation"]), "source": "geonames", "note": f"GeoNames {gid}, elevation"}
+            (heights if h["value"] >= MIN_HEIGHT_M else rejected).append(h)
+    for r in n_rows:
+        if pd.notna(r.elevation):
+            h = {"value": round(float(r.elevation)), "source": "natural_earth",
+                 "note": f"Natural Earth elevation point {int(r.ne_id)}"}
+            (heights if h["value"] >= MIN_HEIGHT_M else rejected).append(h)
+    heights.sort(key=lambda h: HEIGHT_SOURCES.index(h["source"]))  # stable: Wikidata highest first
+
+    model = None
+    if g is not None and pd.notna(g["dem"]):
+        model = {"value": int(g["dem"]), "source": "geonames_dem",
+                 "note": "GeoNames dem: SRTM3 or GTOPO30 average around the point, not the summit"}
+
+    match_names = {normalise(x) for x in [name, *(names.values()), *(g_rows["name"])] if x} - {""}
+    return {
+        "keys": keys,
+        "name": name,
+        "names": names,
+        "kind": KIND.get(g["fcode"] if g is not None else (w["classes"][0] if w else ""), "mountain"),
+        "coord": [round(coord[0], 5), round(coord[1], 5)],
+        "heights": heights,
+        "rejected_heights": rejected,
+        "model_height": model,
+        "sitelinks": max((it["sitelinks"] for it in w_items), default=0),
+        "source_ids": {
+            "geonames": int(g.name) if g is not None else None,
+            "wikidata": w["qid"] if w else None,
+            "ne": int(n.ne_id) if n is not None else None,
+        },
+        "match_names": match_names,
+    }
+
+
+# --- importance and map density -------------------------------------------------------------------
+
+def importance(peak: dict) -> float:
+    """How prominent a peak is, for map density and later difficulty tiers.
+
+    Sitelinks (number of Wikipedias with an article) dominate; height and having a stated height
+    break ties among the many peaks with one or no sitelink. Most single sitelinks are bot-made
+    Cebuano/Swedish articles copied from GeoNames, so they count for little.
+    """
+    h = peak["heights"][0]["value"] if peak["heights"] else 0
+    return round(2.0 * math.log2(1 + peak["sitelinks"]) + h / 1000 + (1.0 if peak["heights"] else 0.0), 3)
+
+
+def min_zooms(coords: list, scores: list[float]) -> list[float]:
+    """First zoom at which each point is shown, so shown points stay SPACING_PX apart.
+
+    Zoom by zoom, points not yet shown are tried from most to least important; one is shown
+    when no point already shown at this zoom is closer than SPACING_PX. A point shown at one
+    zoom stays shown when zooming in. Points still crowded at ZOOM_MAX appear there anyway.
+    """
+    merc = gpd.GeoSeries([shapely.Point(c) for c in coords], crs="EPSG:4326").to_crs("EPSG:3857")
+    xy = np.column_stack([merc.x, merc.y])
+    order = sorted(range(len(coords)), key=lambda i: (-scores[i], i))
+    result = [ZOOM_MAX] * len(coords)
+    shown: list[int] = []
+    for z in np.arange(ZOOM_MIN, ZOOM_MAX + ZOOM_STEP / 2, ZOOM_STEP):
+        cell = SPACING_PX * EARTH_M / (WORLD_PX * 2 ** z)  # spacing in Mercator metres
+        grid: dict[tuple[int, int], list[int]] = {}
+
+        def put(i):
+            grid.setdefault((int(xy[i, 0] // cell), int(xy[i, 1] // cell)), []).append(i)
+
+        for i in shown:
+            put(i)
+        for i in order:
+            if result[i] < ZOOM_MAX or i in grid.get((int(xy[i, 0] // cell), int(xy[i, 1] // cell)), ()):
+                continue
+            cx, cy = int(xy[i, 0] // cell), int(xy[i, 1] // cell)
+            near = (j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ()))
+            if all(math.hypot(*(xy[j] - xy[i])) >= cell for j in near):
+                result[i] = float(z)
+                shown.append(i)
+                put(i)
+    return result
+
+
+# --- build ---------------------------------------------------------------------------------------
+
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while chunk := f.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDES) -> dict:
+    cfg = region["peaks"]
+    src = manifest()
+    gn_srcs = [src[s] for s in cfg["geonames"]]
+    outlines = gpd.read_file(OUT / region["id"] / "mountains.geojson").set_index("id")
+    root = outlines.loc[outlines["level"].idxmin(), "geometry"]
+
+    gn = read_geonames(gn_srcs)
+    wd = read_wikidata(src[cfg["wikidata"]])
+    ne = read_natural_earth(src[cfg["natural_earth"]], region["bbox"])
+    recs, stats = merge(gn, wd, ne, read_overrides(overrides_file))
+
+    pts = gpd.GeoSeries([shapely.Point(r["coord"]) for r in recs], crs="EPSG:4326")
+    inside = pts.within(root).values
+    recs = [r for r, k in zip(recs, inside) if k]
+    pts = pts[inside].reset_index(drop=True)
+
+    ids = assign_linked([[(s if s != "ne" else "natural_earth", i) for s, i in r["keys"]] for r in recs], id_file)
+    for r, i in zip(recs, ids):
+        r["id"] = i
+
+    # Which ranges contain each peak; the deepest one is its range.
+    hits = gpd.sjoin(gpd.GeoDataFrame(geometry=pts), outlines[["level", "geometry"]].reset_index(),
+                     predicate="within")
+    contain: dict[int, list[tuple[int, str]]] = {}
+    for p, rid, lvl in zip(hits.index, hits["id"], hits["level"]):
+        contain.setdefault(p, []).append((lvl, rid))
+
+    scores = [importance(r) for r in recs]
+    zooms = min_zooms([r["coord"] for r in recs], scores)
+
+    peaks = []
+    for n, r in enumerate(recs):
+        ranges = [rid for _, rid in sorted(contain.get(n, []))]
+        peaks.append({
+            "id": r["id"],
+            "type": "peak",
+            "name": r["name"],
+            "names": r["names"],
+            "kind": r["kind"],
+            "coord": r["coord"],
+            "range": ranges[-1] if ranges else None,
+            "facts": {
+                **({"height_m": r["heights"]} if r["heights"] else {}),
+                **({"model_height_m": [r["model_height"]]} if r["model_height"] else {}),
+            },
+            "rejected": [{"fact": "height_m", **h, "reason": f"below {MIN_HEIGHT_M} m: placeholder or unit mistake"}
+                         for h in r["rejected_heights"]],
+            "sitelinks": r["sitelinks"],
+            "importance": scores[n],
+            "min_zoom": zooms[n],
+            "source_ids": r["source_ids"],
+            "_ranges": ranges,
+        })
+    peaks.sort(key=lambda p: p["id"])
+
+    by_range: dict[str, list[dict]] = {rid: [] for rid in outlines.index}
+    for p in peaks:
+        for rid in p.pop("_ranges"):
+            by_range[rid].append(p)
+    ranges = {}
+    for rid in sorted(by_range):
+        stated = sorted((p for p in by_range[rid] if "height_m" in p["facts"]),
+                        key=lambda p: (-p["facts"]["height_m"][0]["value"], -p["sitelinks"], p["id"]))
+        top = [p["id"] for p in stated[:TOP_PEAKS]]
+        ranges[rid] = {
+            "peaks": len(by_range[rid]),
+            "peaks_with_height": len(stated),
+            "highest_point": top[0] if top else None,
+            "highest_peaks": top,
+        }
+
+    return {
+        "region": region["id"],
+        "rule": {
+            "highest_point": "highest peak inside the outline with a stated height (ADR 0007)",
+            "height_order": HEIGHT_SOURCES,
+        },
+        "sources": {s: {"manifest_id": s, "sha256": file_sha256(raw_file(src[s])),
+                        "fetched": str(src[s].get("fetched"))}
+                    for s in [*cfg["geonames"], cfg["wikidata"], cfg["natural_earth"]]},
+        "stats": stats | {"peaks": len(peaks)},
+        "ranges": ranges,
+        "peaks": peaks,
+    }
+
+
+def write(index: dict, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with (out_dir / "peaks.json").open("w", encoding="utf-8", newline="\n") as f:
+        json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("region")
+    args = ap.parse_args()
+    region = load_region(args.region)
+    index = build(region)
+    out_dir = OUT / region["id"]
+    write(index, out_dir)
+    s = index["stats"]
+    with_h = sum("height_m" in p["facts"] for p in index["peaks"])
+    print(f"{region['id']}: {s['peaks']} peaks ({with_h} with a stated height) -> {out_dir / 'peaks.json'}")
+    print(f"  skipped {s['wikidata_not_peak']} Wikidata items that GeoNames types as hill, ridge or range")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
