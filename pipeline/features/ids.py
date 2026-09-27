@@ -35,7 +35,8 @@ def _sort_key(key: tuple[str, str]) -> tuple:
     return (source, int(source_id)) if source_id.isdigit() else (source, float("inf"), source_id)
 
 
-def assign_linked(groups: list[list[tuple[str, str]]], path: Path = ID_FILE) -> list[str]:
+def assign_linked(groups: list[list[tuple[str, str]]], path: Path = ID_FILE,
+                  may_merge: frozenset = frozenset()) -> list[str]:
     """Internal IDs for features known under several source IDs (e.g. one peak in GeoNames and Wikidata).
 
     Each group lists one feature's (source, source_id) keys, preferred key first. A group reuses
@@ -44,6 +45,10 @@ def assign_linked(groups: list[list[tuple[str, str]]], path: Path = ID_FILE) -> 
     found under only one of them. Fails when a group's keys already point to two different IDs
     (two features merged) or two groups resolve to the same ID (one feature split): both would
     silently move quiz progress, so they need a decision.
+
+    `may_merge`: keys that a reviewed decision (e.g. peak_overrides.yaml) joined on purpose. A
+    group containing one of them may merge IDs: it keeps the lowest, and the others stay in the
+    file, unused, so the result is the same on every run.
     """
     known = read_ids(path)
     groups = [[(s, str(i)) for s, i in g] for g in groups]
@@ -51,7 +56,9 @@ def assign_linked(groups: list[list[tuple[str, str]]], path: Path = ID_FILE) -> 
     for g in groups:
         found = {known[k] for k in g if k in known}
         if len(found) > 1:
-            raise ValueError(f"keys {g} already have different IDs {sorted(found)}: features merged")
+            if not may_merge.intersection(g):
+                raise ValueError(f"keys {g} already have different IDs {sorted(found)}: features merged")
+            found = {min(found, key=_number)}
         resolved.append(found.pop() if found else None)
     seen: dict[str, list] = {}
     for g, i in zip(groups, resolved):

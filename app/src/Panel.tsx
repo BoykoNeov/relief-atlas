@@ -35,7 +35,12 @@ export function Panel({ region, selected, onPick }: Props) {
   const peakInfo = region.peaks.ranges[f.id];
   const top = (peakInfo?.highest_peaks ?? []).map((id) => region.peakById.get(id)).filter((p): p is Peak => !!p);
   const highest = top[0];
-  const disagree = highest ? heightDisagreement(highest) : [];
+  // Every shown height whose sources disagree gets a numbered note (ADR 0007).
+  const noted = top.filter((p) => heightDisagreement(p).length > 0);
+  const mark = (p: Peak) => {
+    const n = noted.indexOf(p) + 1;
+    return n > 0 && <sup className="fn">{n}</sup>;
+  };
 
   return (
     <aside className="panel">
@@ -72,7 +77,7 @@ export function Panel({ region, selected, onPick }: Props) {
               {highest ? (
                 <>
                   {peakName(highest)}, {metres(peakHeight(highest)!.value)}
-                  {disagree.length > 0 && <sup className="fn">1</sup>}
+                  {mark(highest)}
                 </>
               ) : (
                 <span className="muted">No named peak with a published height inside this outline</span>
@@ -118,7 +123,10 @@ export function Panel({ region, selected, onPick }: Props) {
             {top.map((p) => (
               <li key={p.id}>
                 <span>{peakName(p)}</span>
-                <span className="num">{metres(peakHeight(p)!.value)}</span>
+                <span className="num">
+                  {metres(peakHeight(p)!.value)}
+                  {mark(p)}
+                </span>
               </li>
             ))}
           </ul>
@@ -146,13 +154,16 @@ export function Panel({ region, selected, onPick }: Props) {
       )}
 
       <footer className="note">
-        {highest && disagree.length > 0 && (
-          <p>
-            <sup>1</sup> {peakName(highest)}: {metres(peakHeight(highest)!.value)} from{" "}
-            {SOURCE_NAMES[peakHeight(highest)!.source]}; sources differ:{" "}
-            {disagree.map((h) => `${SOURCE_NAMES[h.source] ?? h.source} ${metres(h.value)}`).join(", ")}.
+        {noted.map((p, i) => (
+          <p key={p.id}>
+            <sup>{i + 1}</sup> {peakName(p)}: {metres(peakHeight(p)!.value)} from {SOURCE_NAMES[peakHeight(p)!.source]};
+            sources differ:{" "}
+            {heightDisagreement(p)
+              .map((h) => `${SOURCE_NAMES[h.source] ?? h.source} ${metres(h.value)}`)
+              .join(", ")}
+            .
           </p>
-        )}
+        ))}
         {peakInfo && (
           <p>
             Peaks from GeoNames (CC BY 4.0), Wikidata and Natural Earth. The highest point is the highest named

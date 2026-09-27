@@ -45,6 +45,10 @@ def test_linked_ids_survive_new_and_lost_links(tmp_path):
         assign_linked([[("geonames", "5"), ("wikidata", "Q2")]], path)
     with pytest.raises(ValueError, match="split"):
         assign_linked([[("geonames", "5")], [("wikidata", "Q9")]], path)
+    # A reviewed merge (peak_overrides.yaml) keeps the lower ID, the same way on every run.
+    for _ in range(2):
+        assert assign_linked([[("geonames", "5"), ("wikidata", "Q2")]], path,
+                             may_merge=frozenset({("wikidata", "Q2")})) == ["f000001"]
 
 
 def test_importance_orders_famous_before_obscure():

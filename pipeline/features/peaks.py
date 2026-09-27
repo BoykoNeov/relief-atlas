@@ -385,14 +385,17 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     gn = read_geonames(gn_srcs)
     wd = read_wikidata(src[cfg["wikidata"]])
     ne = read_natural_earth(src[cfg["natural_earth"]], region["bbox"])
-    recs, stats = merge(gn, wd, ne, read_overrides(overrides_file))
+    overrides = read_overrides(overrides_file)
+    recs, stats = merge(gn, wd, ne, overrides)
 
     pts = gpd.GeoSeries([shapely.Point(r["coord"]) for r in recs], crs="EPSG:4326")
     inside = pts.within(root).values
     recs = [r for r, k in zip(recs, inside) if k]
     pts = pts[inside].reset_index(drop=True)
 
-    ids = assign_linked([[(s if s != "ne" else "natural_earth", i) for s, i in r["keys"]] for r in recs], id_file)
+    id_key = lambda k: ("natural_earth" if k[0] == "ne" else k[0], k[1])  # noqa: E731
+    reviewed = frozenset(id_key(k) for keys in overrides["same_peak"] for k in keys)
+    ids = assign_linked([[id_key(k) for k in r["keys"]] for r in recs], id_file, may_merge=reviewed)
     for r, i in zip(recs, ids):
         r["id"] = i
 

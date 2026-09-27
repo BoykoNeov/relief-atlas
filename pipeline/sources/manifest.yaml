@@ -163,6 +163,7 @@ sources:
     name: Wikidata mountains and summits in the Atlas countries
     licence: CC0
     access: query
+    snapshot: true
     query: fetch_peaks
     path: wikidata/peaks.json
     classes: [Q8502, Q207326]              # mountain, summit

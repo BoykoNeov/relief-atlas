@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -96,8 +97,11 @@ def verify(src_id: str, src: dict, path: Path, fresh: bool = False) -> bool:
     return not problems
 
 
-def extract(path: Path) -> None:
+def extract(path: Path, fresh: bool = False) -> None:
+    """Unpack next to the zip. A freshly downloaded zip replaces what was unpacked before."""
     target = path.with_suffix("")
+    if fresh and target.is_dir():
+        shutil.rmtree(target)
     if target.is_dir() and any(target.iterdir()):
         print(f"  already extracted: {target.relative_to(ROOT)}")
         return
@@ -109,16 +113,18 @@ def extract(path: Path) -> None:
 def fetch(src_id: str, src: dict) -> bool:
     path = RAW / src["path"]
     print(f"{src_id}: {path.relative_to(ROOT)}")
+    fresh = False
     if path.exists() and src.get("sha256") and verify(src_id, src, path):
         print("  present, checksum ok, skipping download")
     else:
+        fresh = True
         if path.exists():
             print("  present but unverified, re-downloading")
         download(src["url"], path)
         if not verify(src_id, src, path, fresh=True):
             return False
     if src.get("extract"):
-        extract(path)
+        extract(path, fresh)
     return True
 
 
