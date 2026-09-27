@@ -32,20 +32,22 @@ rivers:
     mouth: 10101070
     checked: 2026-09-27
     checked_by: claude
-    source: [-6.7597, 30.9122]   # El Mansour Eddahbi dam, where the Dadès and the Ouarzazate meet
+    source: [-6.7597, 30.9122]   # where the Dadès and a branch from the west meet
     note: >-
-      Above the dam the larger branch is the Ouarzazate river (7,493 km² against the Dadès's
-      7,459 km²), so the Drâa must stop at its source point. Wikidata's 1,100 km counts the Dadès.
+      At its source point two branches of almost equal size meet (7,493 and 7,459 km² upstream);
+      following the larger would lead west instead of up the Dadès (the other one, drawn
+      separately), so the Drâa stops there. Its drawn 910 km plus the Dadès's 186 km make about
+      1,100 km, Wikidata's stated length.
 
   - wikidata: Q1156988
     name: Dadès
-    mouth: 10056221   # joins the Ouarzazate river in El Mansour Eddahbi reservoir (start of the Drâa)
+    mouth: 10056221   # the smaller branch at the Drâa's source point (7,459 km²)
     checked: 2026-09-27
     checked_by: claude
     flows_into: Q486636
     note: >-
-      Wikidata's mouth is El Mansour Eddahbi reservoir, which is where the Drâa begins; nested
-      under the Drâa.
+      Wikidata gives its mouth as El Mansour Ad Dahbi Reservoir, not the Drâa. Its line ends at
+      the Drâa's source point, so it is nested under the Drâa. Traced 200 km; Wikidata says 201 km.
 
   - wikidata: Q340043
     name: Medjerda
@@ -54,7 +56,8 @@ rivers:
     checked_by: claude
     source: [7.6032, 36.2229]
     note: >-
-      Following the larger branch leads up the Mellègue instead, and misses the source by 45 km.
+      Following the larger branch upstream turns off at Wikidata's point for the Oued Mellègue
+      (10,716 km² upstream against 2,579 km² for the Medjerda) and misses the source by 45 km.
 
   - wikidata: Q772214
     name: Chelif
@@ -63,9 +66,9 @@ rivers:
     checked_by: claude
     source_not_used: [1.5639, 35.4276]
     note: >-
-      Wikidata's source point lies on the Nahr Ouassel, 81 km from the larger-branch trace. That
-      trace follows the Oued Touil up into the Saharan Atlas (659 km), which is the course that
-      Wikidata's own 725 km length and most descriptions of the Chelif count.
+      Wikidata's source point lies on a western branch, 81 km from the larger-branch trace. Traced
+      from that point the Chelif measures 538 km; along the larger branch, which rises in the
+      Saharan Atlas, 659 km. Wikidata's stated length is 725 km, so the larger branch is used.
 
   - wikidata: Q2371903
     name: Tensift
@@ -81,13 +84,15 @@ rivers:
 
   - wikidata: Q207053
     name: Ziz
-    mouth: 10061647   # last segment before the Rheris joins; below that the river is the Oued Daoura
+    mouth: 10061647   # last segment before a large branch joins from the west
     checked: 2026-09-27
     checked_by: claude
     source: [-4.7694, 32.4785]
     note: >-
-      The Ziz does not reach the sea. Wikidata gives its mouth as the Oued Daoura, which begins
-      where the Ziz and the Rheris meet (upstream area jumps from about 14,000 to 39,000 km²).
+      The Ziz does not reach the sea; Wikidata gives its mouth as the Oued Daoura. The line stops
+      where a large branch joins (upstream area jumps from about 14,000 to 39,000 km²), taken as the
+      start of the Daoura. That is about 140 km north of Wikidata's mouth point. Traced 342 km;
+      Wikidata says 282 km.
 
   - wikidata: Q52598
     name: Loukkos
@@ -101,7 +106,10 @@ rivers:
     mouth: 10000402
     checked: 2026-09-27
     checked_by: claude
-    source: [7.3111, 36.4433]   # Medjez Amar, where the Bou Hamdane and the Cherf meet
+    source: [7.3111, 36.4433]
+    note: >-
+      Stops at Wikidata's source point (107 km drawn); Wikidata's 225 km counts a headwater stream
+      above it. Following the larger branch past the source point would draw 212 km.
 
   - wikidata: Q39755
     name: Massa
@@ -115,8 +123,7 @@ rivers:
     checked: 2026-09-27
     checked_by: claude
     note: >-
-      Below its meeting with the Oued Endja the river is also called Oued el Kebir; Wikidata
-      gives the Rhumel's mouth as the Mediterranean, so the line runs to the sea.
+      Wikidata gives the Rhumel's mouth as the Mediterranean, so the line runs to the sea.
 
   - wikidata: Q3054242
     name: Ouergha
