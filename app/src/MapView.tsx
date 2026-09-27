@@ -359,7 +359,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     else map.easeTo({ center: t.label, zoom: Math.max(map.getZoom(), t.min_zoom ?? 0), duration: 1200 });
   }, [ready, region, selected]);
 
-  // Frame a river when it is selected. Ranges are framed by `current` below.
+  // Frame a river when it is selected.
   useEffect(() => {
     const map = mapRef.current;
     const b = region.riverById.has(selected) ? region.bounds.get(selected) : undefined;
@@ -367,13 +367,14 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }, [ready, region, selected]);
 
-  // Frame the current feature when it changes.
+  // Frame a range when it is selected: one with sub-ranges is also the one drilled into, and one
+  // without is framed on its own while its siblings stay drawn.
   useEffect(() => {
     const map = mapRef.current;
-    const b = region.bounds.get(current);
+    const b = region.byId.has(selected) ? region.bounds.get(selected) : undefined;
     if (!map || !ready || !b || !framing.current) return;
     map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
-  }, [ready, region, current]);
+  }, [ready, region, selected]);
 
   return <div ref={container} className="map" />;
 }
