@@ -1,0 +1,326 @@
+"""Plains, plateaus, deserts, ergs, hamadas and chotts for a region (ADR 0008).
+
+Sources, as listed under `terrain` in pipeline/regions.yaml:
+  Natural Earth regions  soft outlines, the only ones used: its Desert, Plateau, Plain, Basin,
+                         Depression and Lowland polygons that lie mostly inside the region extent
+                         (at least MIN_INSIDE of their area). Mountain outlines come from GMBA only
+                         (ADR 0003), so Range/mtn is never read. Reviewed fixes of its classes and
+                         names live in terrain_overrides.yaml.
+  Wikidata snapshot      everything else, as named points: items of the snapshot's classes whose
+                         coordinate lies in the extent and that have at least MIN_SITELINKS Wikipedia
+                         articles (below that they are mostly bot imports from GeoNames). Also the
+                         names, stated area and elevation of the outlined features.
+
+No outline is drawn for a point feature. A trial of outlines grown from elevation data (2026-09-27)
+found that only plains enclosed by mountains get a real edge, so these stay points (ADR 0008).
+
+The type shown comes from Wikidata's classes (the most specific one, TYPE_ORDER), else Natural
+Earth's class, unless terrain_overrides.yaml says otherwise.
+
+The Sahara is a background region: it has no click area of its own and is the parent of the
+outlined features whose label point lies inside it.
+
+Writes data/out/<region>/terrain.json (index) and terrain.geojson (outlines, joined by `id`).
+
+Usage:
+    uv run python -m pipeline.features.terrain atlas
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import geopandas as gpd
+import pyogrio
+import shapely
+import yaml
+from shapely.geometry import box, mapping
+
+from pipeline.config import OUT, REGIONS, load_region
+from pipeline.features.display import label_point
+from pipeline.features.gmba import EQUAL_AREA
+from pipeline.features.ids import ID_FILE, assign_linked
+from pipeline.features.peaks import file_sha256, manifest, min_zooms, raw_file
+
+OVERRIDES = Path(__file__).with_name("terrain_overrides.yaml")
+LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
+
+NE_CLASSES = {"Desert": "desert", "Plateau": "plateau", "Plain": "plain", "Basin": "basin",
+              "Depression": "depression", "Lowland": "plain"}
+# Wikidata classes (the snapshot's `classes`) to our types, most specific first: Hamada du Draa is
+# desert + plateau + hamada, so it is a hamada; Grand Erg Occidental is desert + erg, so an erg.
+TYPE_ORDER = [("Q1335003", "chott"), ("Q319120", "erg"), ("Q757301", "hamada"), ("Q75520", "plateau"),
+              ("Q160091", "plain"), ("Q193071", "plain"), ("Q8514", "desert")]
+MIN_INSIDE = 0.25    # share of an outline's area inside the extent for it to be drawn
+MIN_SITELINKS = 2    # Wikipedia articles a point feature needs (1 is usually a GeoNames bot import)
+BACKGROUND = {"Q6583"}  # Sahara: a region label, not a click target
+SIMPLIFY_DEG = 0.01  # outlines are approximate; ~1 km is below what the map shows at zoom 6
+COORD_DIGITS = 5
+# Labels are wider than peak icons, so they need more room before the next one is shown.
+LABEL_SPACING_PX = 120
+# Earliest zoom by sitelinks, so a little-known feature in an empty stretch of desert does not get a
+# label at continent zoom just because nothing is near it. (sitelinks at least, zoom)
+ZOOM_FLOOR = [(20, 3.0), (10, 4.0), (5, 5.0), (0, 6.0)]
+
+
+# --- reading -------------------------------------------------------------------------------------
+
+def ne_path(src: dict) -> Path:
+    z = raw_file(src)
+    return z.with_suffix("") / (z.stem + ".shp")
+
+
+def read_natural_earth(src: dict, bbox) -> gpd.GeoDataFrame:
+    """Terrain polygons touching `bbox`, with the share of their area inside it."""
+    ne = pyogrio.read_dataframe(ne_path(src), bbox=tuple(bbox), encoding="utf-8")
+    ne = ne[ne["FEATURECLA"].isin(NE_CLASSES)].reset_index(drop=True)
+    ea = ne.geometry.to_crs(EQUAL_AREA)
+    inside = gpd.GeoSeries(ne.geometry.intersection(box(*bbox)), crs=ne.crs).to_crs(EQUAL_AREA)
+    ne["area_km2"] = ea.area / 1e6
+    ne["inside"] = inside.area / ea.area
+    return ne
+
+
+def override_key(e: dict) -> tuple[str, str]:
+    return ("natural_earth", str(e["ne_id"])) if "ne_id" in e else ("wikidata", e["wikidata"])
+
+
+def read_overrides(path: Path = OVERRIDES) -> dict:
+    """{section: {key: entry}}, keys as in feature_ids.csv; `same` is keyed on its Wikidata ID."""
+    with path.open(encoding="utf-8") as f:
+        o = yaml.safe_load(f) or {}
+    out = {s: {override_key(e): e for e in o.get(s) or []} for s in ("drop", "type", "name")}
+    out["same"] = {e["wikidata"]: e for e in o.get("same") or []}
+    return out
+
+
+def ne_key(row) -> tuple[str, str]:
+    return ("natural_earth", str(int(row.NE_ID)))
+
+
+def outlined(region: dict, src: dict, overrides: dict) -> gpd.GeoDataFrame:
+    ne = read_natural_earth(src, region["bbox"])
+    dropped = [ne_key(r) in overrides["drop"] for r in ne.itertuples()]
+    keep = (ne["inside"] >= MIN_INSIDE) & ~gpd.pd.Series(dropped, index=ne.index)
+    return ne[keep].reset_index(drop=True)
+
+
+def wanted_qids() -> list[str]:
+    """Wikidata IDs of every outline any region draws. Called by pipeline/sources/wikidata.py."""
+    with REGIONS.open(encoding="utf-8") as f:
+        regions = yaml.safe_load(f)["regions"]
+    src, overrides = manifest(), read_overrides()
+    qids = set()
+    for name, r in regions.items():
+        if "terrain" in r:
+            ne = outlined({"id": name, **r}, src[r["terrain"]["natural_earth"]], overrides)
+            qids |= {q for q in ne["WIKIDATAID"] if isinstance(q, str) and q}
+    return sorted(qids, key=lambda q: int(q[1:]))
+
+
+def read_wikidata(src: dict) -> dict:
+    with raw_file(src).open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+# --- building ------------------------------------------------------------------------------------
+
+def label(it: dict | None) -> str | None:
+    labels = (it or {}).get("labels") or {}
+    return labels.get("en") or labels.get("fr")
+
+
+def capitalised(name: str | None) -> str | None:
+    """Wikidata's French labels start in lower case ("plaine de Mornag"); map names do not."""
+    return name[:1].upper() + name[1:] if name else name
+
+
+def fixed(overrides: dict, section: str, keys: list) -> dict | None:
+    return next((overrides[section][k] for k in keys if k in overrides[section]), None)
+
+
+def zoom_floor(sitelinks: int) -> float:
+    return next(z for n, z in ZOOM_FLOOR if sitelinks >= n)
+
+
+def wikidata_type(it: dict) -> str | None:
+    classes = set(it.get("instance_of") or [])
+    return next((t for q, t in TYPE_ORDER if q in classes), None)
+
+
+def in_bbox(coord, bbox) -> bool:
+    w, s, e, n = bbox
+    return w <= coord[0] <= e and s <= coord[1] <= n
+
+
+def facts(it: dict) -> dict:
+    out = {}
+    for key in ("area_km2", "elevation_m"):
+        vals = [v for v in it.get(key) or [] if v > 0]
+        if vals:
+            out[key] = [{"value": round(v), "source": "wikidata", "note": "stated"} for v in vals]
+    return out
+
+
+def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDES) -> dict:
+    cfg = region["terrain"]
+    src = manifest()
+    overrides = read_overrides(overrides_file)
+    snap = read_wikidata(src[cfg["wikidata"]])
+    items = {it["qid"]: it for it in snap["items"]}
+    others = snap.get("others", {})
+    bbox = region["bbox"]
+
+    ne = outlined(region, src[cfg["natural_earth"]], overrides)
+    missing = [q for q in ne["WIKIDATAID"] if isinstance(q, str) and q and q not in items]
+    if missing:
+        raise ValueError(f"Wikidata snapshot lacks {missing}: delete {raw_file(src[cfg['wikidata']])} and run "
+                         f"pipeline/sources/fetch.py {cfg['wikidata']}")
+
+    same = {e["ne_id"]: q for q, e in overrides["same"].items()}
+    feats = []
+    for row in ne.itertuples():
+        q = row.WIKIDATAID if isinstance(row.WIKIDATAID, str) and row.WIKIDATAID else None
+        it = items.get(q, {}) if q else {}
+        ne_id = int(row.NE_ID)
+        keys = [("wikidata", q)] * bool(q) + [("natural_earth", str(ne_id))]
+        also = items.get(same.get(ne_id), {})
+        if also:  # a reviewed duplicate: its names fill gaps, its sitelinks count
+            keys.append(("wikidata", also["qid"]))
+            it = {**it, "labels": {**also.get("labels", {}), **it.get("labels", {})},
+                  "sitelinks": max(it.get("sitelinks", 0), also.get("sitelinks", 0))}
+        fix = fixed(overrides, "type", keys)
+        rename = fixed(overrides, "name", keys)
+        kind = fix["type"] if fix else wikidata_type(it) or NE_CLASSES[row.FEATURECLA]
+        geom = shapely.set_precision(row.geometry.simplify(SIMPLIFY_DEG, preserve_topology=True), 10 ** -COORD_DIGITS)
+        names = {lang: getattr(row, f"NAME_{lang.upper()}") for lang in LANGS
+                 if isinstance(getattr(row, f"NAME_{lang.upper()}", None), str)}
+        feats.append({
+            "keys": keys,
+            "wikidata": q, "ne_id": ne_id, "geonames": (it.get("geonames") or [None])[0],
+            "type": kind, "name": rename["name"] if rename else capitalised(label(it) or row.NAME_EN or row.NAME),
+            "names": {**names, **(it.get("labels") or {})},
+            "outline": geom, "background": q in BACKGROUND,
+            # Label inside the part of the outline on the map (only ~27% of the Sahara is).
+            "label": label_point(geom.intersection(box(*bbox))),
+            "facts": {"mapped_area_km2": [{"value": round(row.area_km2), "source": "computed",
+                                           "note": f"whole Natural Earth outline, equal-area {EQUAL_AREA}"}],
+                      **facts(it)},
+            "inside": round(float(row.inside), 2),
+            "it": it, "type_fix": fix,
+        })
+    drawn = {k[1] for f in feats for k in f["keys"] if k[0] == "wikidata"}
+
+    for q, it in items.items():
+        keys = [("wikidata", q)]
+        if (q in drawn or q in overrides["same"] or fixed(overrides, "drop", keys)
+                or it.get("sitelinks", 0) < MIN_SITELINKS or not it.get("coords")):
+            continue
+        fix = fixed(overrides, "type", keys)
+        rename = fixed(overrides, "name", keys)
+        kind = fix["type"] if fix else wikidata_type(it)
+        coord = it["coords"][0]
+        if not kind or not in_bbox(coord, bbox):
+            continue
+        feats.append({
+            "keys": keys, "wikidata": q, "ne_id": None, "geonames": (it.get("geonames") or [None])[0],
+            "type": kind, "name": rename["name"] if rename else capitalised(label(it)),
+            "names": dict(it.get("labels") or {}),
+            "outline": None, "background": False, "label": [round(c, COORD_DIGITS) for c in coord],
+            "facts": facts(it), "it": it, "type_fix": fix,
+        })
+    feats = [f for f in feats if f["name"]]
+
+    for f, i in zip(feats, assign_linked([f["keys"] for f in feats], id_file)):
+        f["id"] = i
+    # Parent: a background region whose outline contains the feature's label point.
+    for f in feats:
+        f["parent"] = next((b["id"] for b in feats if b["background"] and b is not f
+                            and b["outline"].contains(shapely.Point(f["label"]))), None)
+    fg = [f for f in feats if not f["background"]]
+    sitelinks = [f["it"].get("sitelinks", 0) for f in fg]
+    zooms = min_zooms([f["label"] for f in fg], sitelinks, LABEL_SPACING_PX, [zoom_floor(n) for n in sitelinks])
+    for f, z in zip(fg, zooms):
+        f["min_zoom"] = z
+
+    def country(q: str) -> str:
+        return label(others.get(q)) or q
+
+    index, features = [], []
+    for f in sorted(feats, key=lambda f: f["id"]):
+        it = f["it"]
+        note = []
+        if f["outline"] is not None:
+            note.append("Approximate extent: Natural Earth outline. Plateaus, plains and deserts have no agreed "
+                        "boundaries.")
+            if f["inside"] < 1:
+                note.append(f"About {round(100 * f['inside'])}% of it lies inside this map.")
+        else:
+            note.append("No agreed boundary and no open outline exists, so only its location is shown.")
+        if f["type_fix"]:
+            note.append(f["type_fix"]["public_note"])
+        index.append({
+            "id": f["id"],
+            "type": f["type"],
+            "name": f["name"],
+            "names": {lang: f["names"][lang] for lang in LANGS if lang in f["names"]},
+            "parent": f["parent"],
+            "children": sorted(c["id"] for c in feats if c["parent"] == f["id"]),
+            "outline": f["outline"] is not None,
+            "background": f["background"],
+            "label": f["label"],
+            "min_zoom": f.get("min_zoom"),
+            "facts": f["facts"],
+            "countries": [country(q) for q in it.get("countries") or []],
+            "sitelinks": it.get("sitelinks", 0),
+            "source_ids": {"wikidata": f["wikidata"], "ne": f["ne_id"], "geonames": f["geonames"]},
+            "note": " ".join(note),
+        })
+        if f["outline"] is not None:
+            features.append({"type": "Feature", "properties": {"id": f["id"], "background": f["background"]},
+                             "geometry": mapping(f["outline"])})
+
+    return {
+        "region": region["id"],
+        "rule": {
+            "outlines": f"Natural Earth region polygons with at least {MIN_INSIDE:.0%} of their area in the extent",
+            "points": f"Wikidata items of the snapshot's classes in the extent, at least {MIN_SITELINKS} sitelinks",
+            "type": "most specific Wikidata class, else Natural Earth's class; terrain_overrides.yaml wins",
+        },
+        "sources": {s: {"manifest_id": s, "sha256": file_sha256(raw_file(src[s])),
+                        "fetched": str(src[s].get("fetched"))} for s in (cfg["natural_earth"], cfg["wikidata"])},
+        "stats": {"features": len(index), "outlined": len(features),
+                  "points": len(index) - len(features)},
+        "features": index,
+        "_geojson": {"type": "FeatureCollection", "features": features},
+    }
+
+
+def write(index: dict, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    geo = index.pop("_geojson")
+    for name, data in (("terrain.json", index), ("terrain.geojson", geo)):
+        with (out_dir / name).open("w", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("region")
+    args = ap.parse_args()
+    region = load_region(args.region)
+    index = build(region)
+    out_dir = OUT / region["id"]
+    write(index, out_dir)
+    s = index["stats"]
+    print(f"{region['id']}: {s['features']} terrain features ({s['outlined']} outlined, {s['points']} points) "
+          f"-> {out_dir / 'terrain.json'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -28,10 +28,10 @@ export function App() {
   }, []);
 
   // A range with sub-ranges is drilled into; a leaf is selected while its siblings stay drawn.
-  // A river is selected without changing the ranges drawn.
+  // A river, plain, plateau or desert is selected without changing the ranges drawn.
   const pick = useCallback(
     (id: string) => {
-      if (region?.riverById.has(id)) {
+      if (region?.riverById.has(id) || region?.terrainById.has(id)) {
         setSelected(id);
         return;
       }

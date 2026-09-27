@@ -17,7 +17,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // pass its URL explicitly.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
-import { displayName, peakHeight, peakName, type Region } from "./data";
+import { displayName, peakHeight, peakName, terrainLabelClass, type Region } from "./data";
 
 // Set once per page, not per map.
 if (import.meta.env.PROD) setWorkerUrl(workerUrl);
@@ -33,12 +33,15 @@ const FILL_FADED = 0.22;
 const ATTRIBUTION =
   "Natural Earth II (public domain) · Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0) · " +
   "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0) · Rivers: Natural Earth, Wikidata, " +
-  "HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)";
+  "HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022) · Plains, plateaus, deserts: Natural Earth, Wikidata";
 const PEAK_INK = "#4A3826";
 const PEAK_HALO = "rgba(252,248,238,0.9)";
 const RIVER = "#3F84B0";
 const RIVER_SELECTED = "#173F5A";
 const RIVER_CASING = "rgba(252,248,238,0.75)";
+// Plains, plateaus and deserts have no agreed boundaries (CLAUDE.md): their Natural Earth outlines
+// are drawn as a blurred edge, never a crisp line.
+const TERRAIN_EDGE = "#7a5a36";
 // Width from the scale rank (CLAUDE.md: max(0.45, 1.5 - 0.11 x rank)). That formula was drawn on
 // the mockup's 2x image; on screen it gives half-pixel lines that vanish into the relief and the
 // range fills, so it is scaled up (1.6x at zoom 4, 2.6x at zoom 8) with a floor of 1.2 / 1.8 px.
@@ -69,10 +72,28 @@ function style(region: Region): StyleSpecification {
       ranges: { type: "geojson", data: region.outlines },
       peaks: { type: "geojson", data: region.peakPoints },
       rivers: { type: "geojson", data: region.riverLines },
+      terrain: { type: "geojson", data: region.terrainOutlines },
     },
     layers: [
       { id: "ocean", type: "background", paint: { "background-color": OCEAN } },
       { id: "basemap", type: "raster", source: "basemap" },
+      // Background regions (the Sahara) get neither an edge nor a click area.
+      {
+        id: "terrain-edge",
+        type: "line",
+        source: "terrain",
+        filter: ["!", ["get", "background"]],
+        paint: { "line-color": TERRAIN_EDGE, "line-width": 5, "line-blur": 5, "line-opacity": 0.35 },
+      },
+      { id: "terrain-hit", type: "fill", source: "terrain", filter: ["!", ["get", "background"]], paint: { "fill-color": OUTLINE, "fill-opacity": 0 } },
+      { id: "terrain-selected-fill", type: "fill", source: "terrain", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.12)" } },
+      {
+        id: "terrain-selected-edge",
+        type: "line",
+        source: "terrain",
+        filter: idIn([]),
+        paint: { "line-color": OUTLINE, "line-width": 6, "line-blur": 5, "line-opacity": 0.6 },
+      },
       // Parents equal the union of their children, so only the current level is drawn and hit-tested.
       // Colours are chosen by the pipeline (pipeline/features/display.py).
       { id: "ranges-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": ["get", "fill"], "fill-opacity": FILL_OPACITY } },
@@ -150,6 +171,7 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
   const pick = useRef(onPick);
   pick.current = onPick;
   const [ready, setReady] = useState(false);
+  const [zoomStep, setZoomStep] = useState(0); // zoom rounded down to 0.5, for label density
 
   useEffect(() => {
     const map = new MapLibre({
@@ -177,6 +199,13 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
     };
     map.on("load", thin);
     map.on("zoom", thin);
+    const step2 = () => setZoomStep(Math.floor(map.getZoom() * 2) / 2);
+    map.on("load", step2);
+    map.on("zoom", step2);
+    // A click on a river picks the river, not the range or plain under it; a range beats a terrain
+    // outline, as ranges are what the drill-down draws.
+    const riverAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["rivers-hit"] })[0];
+    const rangeAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["ranges-hit"] })[0];
     const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 8, className: "peak-tip" });
     map.on("mousemove", "peaks", (e: MapLayerMouseEvent) => {
       const p = region.peakById.get(String(e.features?.[0]?.properties?.id));
@@ -190,8 +219,11 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
       if (r) tip.setLngLat(e.lngLat).setText(r.name).addTo(map);
     });
     map.on("mouseleave", "rivers-hit", () => tip.remove());
-    // A click on a river picks the river, not the range under it.
-    const riverAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["rivers-hit"] })[0];
+    map.on("mousemove", "terrain-hit", (e: MapLayerMouseEvent) => {
+      const t = region.terrainById.get(String(e.features?.[0]?.properties?.id));
+      if (t && !riverAt(e)) tip.setLngLat(e.lngLat).setText(t.name).addTo(map);
+    });
+    map.on("mouseleave", "terrain-hit", () => tip.remove());
     map.on("click", "rivers-hit", (e: MapLayerMouseEvent) => {
       const id = e.features?.[0]?.properties?.id;
       if (id) pick.current(String(id));
@@ -200,7 +232,11 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
       const id = e.features?.[0]?.properties?.id;
       if (id && !riverAt(e)) pick.current(String(id));
     });
-    for (const layer of ["ranges-hit", "rivers-hit"]) {
+    map.on("click", "terrain-hit", (e: MapLayerMouseEvent) => {
+      const id = e.features?.[0]?.properties?.id;
+      if (id && !riverAt(e) && !rangeAt(e)) pick.current(String(id));
+    });
+    for (const layer of ["ranges-hit", "rivers-hit", "terrain-hit"]) {
       map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
     }
@@ -217,6 +253,10 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
     const shown = region.byId.get(current)?.children ?? [];
     const leaf = selected !== current && region.byId.has(selected) ? [selected] : [];
     map.setFilter("river-selected", idIn(region.riverById.has(selected) ? [selected] : []));
+    const terrain = region.terrainById.get(selected);
+    const outlined = terrain?.outline && !terrain.background ? [selected] : [];
+    map.setFilter("terrain-selected-fill", idIn(outlined));
+    map.setFilter("terrain-selected-edge", idIn(outlined));
     map.setFilter("ranges-hit", idIn(shown));
     map.setFilter("ranges-line", idIn(shown));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
@@ -277,6 +317,41 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
     return () => {
       marker.remove();
     };
+  }, [ready, region, selected]);
+
+  // Names of plains, plateaus and deserts (HTML, like the range labels), thinned by zoom as the
+  // pipeline decided (min_zoom). The selected one is always shown. They are the click target of
+  // features without an outline, so they get a padded hit area (styles.css).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const markers = region.terrain.features.flatMap((t) => {
+      const shown = t.id === selected || t.background || (t.min_zoom !== null && t.min_zoom <= zoomStep);
+      if (!shown) return [];
+      const el = document.createElement(t.background ? "div" : "button");
+      el.className = `terrain-label ${terrainLabelClass(t)}${t.id === selected && !t.background ? " selected" : ""}`;
+      el.textContent = t.name;
+      if (!t.background) {
+        el.title = t.name;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pick.current(t.id);
+        });
+      }
+      return [new Marker({ element: el }).setLngLat(t.label).addTo(map)];
+    });
+    return () => markers.forEach((m) => m.remove());
+  }, [ready, region, selected, zoomStep]);
+
+  // Frame a plain, plateau or desert when it is selected: its outline, or its point at a zoom
+  // where its name is shown.
+  useEffect(() => {
+    const map = mapRef.current;
+    const t = region.terrainById.get(selected);
+    if (!map || !ready || !t) return;
+    const b = t.outline ? region.bounds.get(t.id) : undefined;
+    if (b) map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
+    else map.easeTo({ center: t.label, zoom: Math.max(map.getZoom(), t.min_zoom ?? 0), duration: 1200 });
   }, [ready, region, selected]);
 
   // Frame a river when it is selected. Ranges are framed by `current` below.

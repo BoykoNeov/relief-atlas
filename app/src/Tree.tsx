@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ancestry, displayName, riverAncestry, type Region } from "./data";
+import { ancestry, displayName, riverAncestry, terrainAncestry, type Region } from "./data";
 
 interface Props {
   region: Region;
@@ -11,14 +11,19 @@ interface Props {
 }
 
 /** Every range in the region as an indented, foldable list; below it every river, with the drawn
- * rivers that flow into it nested underneath. */
+ * rivers that flow into it nested underneath; then plains, plateaus and deserts, with the ones
+ * inside the Sahara nested under it. */
 export function Tree({ region, current, selected, colour, onPick, onColour }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const list = useRef<HTMLUListElement>(null);
 
   // Unfold the path to the selected range, and the range itself, whether it was picked here or on the map.
   useEffect(() => {
-    const path = region.riverById.has(selected) ? riverAncestry(region.riverById, selected) : ancestry(region.byId, selected);
+    const path = region.riverById.has(selected)
+      ? riverAncestry(region.riverById, selected)
+      : region.terrainById.has(selected)
+        ? terrainAncestry(region.terrainById, selected)
+        : ancestry(region.byId, selected);
     setOpen((prev) => new Set([...prev, ...path.map((a) => a.id)]));
   }, [region, selected]);
 
@@ -89,13 +94,43 @@ export function Tree({ region, current, selected, colour, onPick, onColour }: Pr
       </li>
     );
   };
+  const terrainNode = (id: string) => {
+    const t = region.terrainById.get(id);
+    if (!t) return null;
+    const isOpen = open.has(id);
+    return (
+      <li key={id}>
+        <div className={id === selected ? "row selected" : "row"}>
+          {t.children.length > 0 ? (
+            <button className="fold" onClick={() => toggle(id)} aria-expanded={isOpen}
+              aria-label={`${isOpen ? "Collapse" : "Expand"} ${t.name}`}>
+              {isOpen ? "▾" : "▸"}
+            </button>
+          ) : (
+            <span className="fold" />
+          )}
+          <button className="name" onClick={() => onPick(id)}>
+            <span className={t.outline ? "terrain-swatch" : "terrain-swatch point"} />
+            {t.name}
+          </button>
+        </div>
+        {isOpen && t.children.length > 0 && <ul>{byName(t.children).map(terrainNode)}</ul>}
+      </li>
+    );
+  };
+  const byName = (ids: string[]) =>
+    [...ids].sort((a, b) => region.terrainById.get(a)!.name.localeCompare(region.terrainById.get(b)!.name, "en"));
+  const topTerrain = byName(
+    region.terrain.features.filter((t) => !t.parent || !region.terrainById.has(t.parent)).map((t) => t.id),
+  );
+
   const topRivers = region.rivers.rivers
     .filter((r) => !r.parent || !region.riverById.has(r.parent))
     .sort((a, b) => a.name.localeCompare(b.name, "en"))
     .map((r) => r.id);
 
   return (
-    <nav className="tree" aria-label="Mountain ranges and rivers">
+    <nav className="tree" aria-label="Mountain ranges, rivers, plains, plateaus and deserts">
       <h2>Mountain ranges</h2>
       <label className="switch">
         <input type="checkbox" checked={colour} onChange={(e) => onColour(e.target.checked)} />
@@ -106,6 +141,10 @@ export function Tree({ region, current, selected, colour, onPick, onColour }: Pr
         <li className="group">
           <h2>Rivers</h2>
           <ul className="flat">{topRivers.map(riverNode)}</ul>
+        </li>
+        <li className="group">
+          <h2>Plains, plateaus, deserts</h2>
+          <ul className="flat">{topTerrain.map(terrainNode)}</ul>
         </li>
       </ul>
     </nav>

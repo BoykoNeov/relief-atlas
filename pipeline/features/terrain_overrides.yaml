@@ -1,0 +1,73 @@
+# Reviewed fixes to the terrain features (pipeline/features/terrain.py, ADR 0008).
+# One entry per decision, keyed on Natural Earth's NE_ID (`ne_id`) or a Wikidata ID (`wikidata`).
+# Each says why, so it can be re-checked.
+#
+#   drop:  not a terrain feature we draw.
+#   type:  the source's class is wrong. `public_note` is shown in the app.
+#   same:  a Wikidata point that is the same feature as a Natural Earth outline: merged into it
+#          (its names and sitelinks count for the outline, and it keeps its internal ID).
+#   name:  the source's name is misspelt. The first letter is always capitalised, so lower-case
+#          labels ("plaine de Mornag") need no entry.
+
+drop:
+  - ne_id: 1159104343
+    name: PENÍNSULA IBÉRICA
+    why: >
+      Natural Earth classes the whole Iberian Peninsula as a Plateau. A peninsula is not a plateau
+      (Wikidata Q12837: peninsula), and the polygon would cover all of Spain and Portugal on the map.
+    checked: 2026-09-27
+  - wikidata: Q26399
+    name: Hoggar Mountains
+    why: >
+      Wikidata classes it as a plateau as well as a mountain range and massif. Mountains come from
+      GMBA only (ADR 0003); the Ahaggar is a GMBA range outside the Maghreb Mountains, so it is added
+      with the mountains when the region grows, not here as a plateau point.
+    checked: 2026-09-27
+  - wikidata: Q2338833
+    name: Algerian Desert
+    why: >
+      The Sahara within Algeria's borders (French "Sahara algérien"), a political division, not a
+      landform. The Sahara itself is drawn.
+    checked: 2026-09-27
+
+type:
+  - ne_id: 1730072127
+    name: Jabal Nafusah
+    type: plateau
+    why: >
+      Natural Earth classes it as a Plain. Jabal Nafusah is the high northern edge of the Tripolitanian
+      plateau, rising as an escarpment above the Jafara plain; calling it a plain inverts it.
+      The polygon has no Wikidata ID in Natural Earth.
+    public_note: Natural Earth classes this as a plain; it is the escarpment and plateau above the Jafara plain.
+    checked: 2026-09-27
+  - ne_id: 1730072791
+    name: Tassili-n-Ajjer
+    type: plateau
+    why: >
+      Natural Earth classes it as a Desert; Wikidata (Q190048) as a mountain range and archaeological site,
+      neither of which is a terrain type we draw. Tassili n'Ajjer is a sandstone plateau (the name means
+      "plateau of the rivers"). It is outside GMBA's Maghreb Mountains, so it is not drawn as a range.
+    public_note: Natural Earth classes this as a desert; it is a sandstone plateau.
+    checked: 2026-09-27
+
+same:
+  - wikidata: Q16670408
+    ne_id: 1159103271
+    name: plateau du Tinrhert / Hamada de Tinrhert
+    why: >
+      Natural Earth links its Hamada de Tinrhert outline to Q23782559 ("Hamada de Tinrhert", desert).
+      Q16670408 ("plateau du Tinrhert", French only) has the same coordinate (29.0 N, 9.0 E) and
+      describes the same rocky plateau; without this entry it is drawn as a second label beside it.
+    checked: 2026-09-27
+
+name:
+  - wikidata: Q80121566
+    name: Fadnoun Plateau
+    why: English label is misspelt "Fadnoun-Plareau"; German "Fadnoun-Plateau", French "Plateau Fadnoun".
+    checked: 2026-09-27
+  - ne_id: 1730072127
+    name: Jabal Nafusah
+    why: >
+      Natural Earth spells it "Jabal Nafüsah" (a u with diaeresis, which Arabic transliteration never
+      uses; likely a mangled ū). No Wikidata ID to take a label from.
+    checked: 2026-09-27

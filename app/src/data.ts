@@ -1,6 +1,7 @@
 // Feature index written by pipeline/features/gmba.py (data/out/<region>/mountains.json),
-// peaks written by pipeline/features/peaks.py (data/out/<region>/peaks.json), and rivers
-// written by pipeline/features/rivers.py (data/out/<region>/rivers.json + rivers.geojson).
+// peaks written by pipeline/features/peaks.py (data/out/<region>/peaks.json), rivers written by
+// pipeline/features/rivers.py (data/out/<region>/rivers.json + rivers.geojson), and plains,
+// plateaus and deserts written by pipeline/features/terrain.py (terrain.json + terrain.geojson).
 
 import type { FeatureCollection, Geometry } from "geojson";
 
@@ -113,6 +114,38 @@ export interface RiverIndex {
   rivers: River[];
 }
 
+export type TerrainType = "desert" | "erg" | "hamada" | "plateau" | "plain" | "chott" | "basin" | "depression";
+
+/** A plain, plateau, desert, erg, hamada or chott (ADR 0008). */
+export interface Terrain {
+  id: string;
+  type: TerrainType;
+  name: string;
+  names: Record<string, string>;
+  /** Background region containing it (the Sahara), and what it contains. */
+  parent: string | null;
+  children: string[];
+  /** True: a soft Natural Earth outline is drawn. False: only its name, at `label`. */
+  outline: boolean;
+  /** A background region: labelled large, no click area of its own. */
+  background: boolean;
+  label: [number, number];
+  /** First map zoom at which its name is shown; null for background regions. */
+  min_zoom: number | null;
+  /** mapped_area_km2: from the whole outline (source "computed"); the rest as stated in Wikidata. */
+  facts: { mapped_area_km2?: Fact<number>[]; area_km2?: Fact<number>[]; elevation_m?: Fact<number>[] };
+  countries: string[];
+  sitelinks: number;
+  source_ids: { wikidata: string | null; ne: number | null; geonames: string | null };
+  /** Plain-language note for the panel: approximate extent, source fixes. */
+  note: string;
+}
+
+export interface TerrainIndex {
+  region: string;
+  features: Terrain[];
+}
+
 export interface Region {
   index: RegionIndex;
   byId: Map<string, Feature>;
@@ -125,17 +158,22 @@ export interface Region {
   rivers: RiverIndex;
   riverById: Map<string, River>;
   riverLines: FeatureCollection;
+  terrain: TerrainIndex;
+  terrainById: Map<string, Terrain>;
+  terrainOutlines: FeatureCollection;
 }
 
 export const REGION = "atlas";
 
 export async function loadRegion(region: string): Promise<Region> {
-  const [index, outlines, peaks, rivers, riverLines] = await Promise.all([
+  const [index, outlines, peaks, rivers, riverLines, terrain, terrainOutlines] = await Promise.all([
     fetchJson<RegionIndex>(`/${region}/mountains.json`),
     fetchJson<FeatureCollection>(`/${region}/mountains.geojson`),
     fetchJson<PeakIndex>(`/${region}/peaks.json`),
     fetchJson<RiverIndex>(`/${region}/rivers.json`),
     fetchJson<FeatureCollection>(`/${region}/rivers.geojson`),
+    fetchJson<TerrainIndex>(`/${region}/terrain.json`),
+    fetchJson<FeatureCollection>(`/${region}/terrain.geojson`),
   ]);
   const byId = new Map(index.features.map((f) => [f.id, f]));
   const bounds = new Map<string, Bbox>();
@@ -153,7 +191,12 @@ export async function loadRegion(region: string): Promise<Region> {
   };
   for (const f of riverLines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
   const riverById = new Map(rivers.rivers.map((r) => [r.id, r]));
-  return { index, byId, outlines, bounds, peaks, peakById, peakPoints, rivers, riverById, riverLines };
+  for (const f of terrainOutlines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
+  const terrainById = new Map(terrain.features.map((t) => [t.id, t]));
+  return {
+    index, byId, outlines, bounds, peaks, peakById, peakPoints, rivers, riverById, riverLines,
+    terrain, terrainById, terrainOutlines,
+  };
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -229,5 +272,30 @@ export function mappedLength(r: River): Fact<number> | undefined {
 export function riverAncestry(byId: Map<string, River>, id: string): River[] {
   const chain: River[] = [];
   for (let r = byId.get(id); r && !chain.includes(r); r = r.parent ? byId.get(r.parent) : undefined) chain.unshift(r);
+  return chain;
+}
+
+export const TERRAIN_KINDS: Record<TerrainType, string> = {
+  desert: "desert",
+  erg: "erg (sand sea)",
+  hamada: "hamada (rocky desert plateau)",
+  plateau: "plateau",
+  plain: "plain",
+  chott: "chott (salt lake)",
+  basin: "basin",
+  depression: "depression",
+};
+
+/** Label class (CLAUDE.md label table): r1 for background regions, w3 for salt lakes, r2 for
+ * features a school atlas would label (10+ Wikipedias), r3 for the rest. */
+export function terrainLabelClass(t: Terrain): "r1" | "r2" | "r3" | "w3" {
+  if (t.background) return "r1";
+  if (t.type === "chott") return "w3";
+  return t.sitelinks >= 10 ? "r2" : "r3";
+}
+
+export function terrainAncestry(byId: Map<string, Terrain>, id: string): Terrain[] {
+  const chain: Terrain[] = [];
+  for (let t = byId.get(id); t && !chain.includes(t); t = t.parent ? byId.get(t.parent) : undefined) chain.unshift(t);
   return chain;
 }

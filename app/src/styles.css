@@ -360,3 +360,81 @@ h2 {
 .more {
   margin: 6px 2px 0;
 }
+
+/* Names of plains, plateaus and deserts, by label class (CLAUDE.md): r1 very large regions,
+   r2 well-known features, r3 minor ones, w3 salt lakes. Features without an outline are clicked
+   by their name, so the button is padded into a tolerant hit area. */
+.terrain-label {
+  background: none;
+  border: 0;
+  padding: 6px 8px;
+  cursor: pointer;
+  max-width: 200px;
+  text-align: center;
+  color: #4a3826;
+  text-shadow:
+    0 0 2.6px rgba(252, 248, 238, 0.95),
+    0 0 2.6px rgba(252, 248, 238, 0.95),
+    0 0 5px rgba(252, 248, 238, 0.6);
+}
+
+.terrain-label:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.terrain-label.r1 {
+  pointer-events: none;
+  max-width: none;
+  white-space: nowrap;
+  font: 500 26px/1 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.95em;
+  color: #6e5439;
+  opacity: 0.85;
+}
+
+.terrain-label.r2 {
+  font: 600 12px/1.25 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+
+.terrain-label.r3 {
+  font: italic 500 12px/1.25 var(--serif);
+}
+
+.terrain-label.w3 {
+  font: italic 500 11px/1.25 var(--serif);
+  color: #2f6d96;
+}
+
+.terrain-label.selected {
+  font: 600 13px/1.25 var(--serif);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #173f5a;
+  text-shadow:
+    0 0 2.6px #fff,
+    0 0 2.6px #fff,
+    0 0 5px #fff;
+}
+
+.terrain-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(122, 90, 54, 0.18);
+  box-shadow: 0 0 3px 1px rgba(122, 90, 54, 0.45);
+}
+
+/* No outline: a dot for its location. */
+.terrain-swatch.point {
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: #7a5a36;
+  box-shadow: none;
+}

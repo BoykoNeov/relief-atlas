@@ -11,6 +11,7 @@ import {
   type Region,
 } from "./data";
 import { RiverPanel } from "./RiverPanel";
+import { TerrainPanel } from "./TerrainPanel";
 
 interface Props {
   region: Region;
@@ -29,6 +30,8 @@ const count = (v: number) => v.toLocaleString("en-GB");
 export function Panel({ region, selected, onPick }: Props) {
   const river = region.riverById.get(selected);
   if (river) return <RiverPanel region={region} river={river} onPick={onPick} />;
+  const terrain = region.terrainById.get(selected);
+  if (terrain) return <TerrainPanel region={region} terrain={terrain} onPick={onPick} />;
   const f = region.byId.get(selected);
   if (!f) return <aside className="panel" />;
   const chain = ancestry(region.byId, f.id);

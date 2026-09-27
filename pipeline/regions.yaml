@@ -13,6 +13,8 @@
 #   rivers:    manifest IDs of the river sources (pipeline/features/rivers.py): Natural Earth
 #              rivers (the basis), the Wikidata snapshot, HydroRIVERS for the gap-fill list
 #              (pipeline/features/river_gapfill.yaml, ADR 0006). Every river in the extent is drawn.
+#   terrain:   manifest IDs of the terrain sources (pipeline/features/terrain.py, ADR 0008): Natural
+#              Earth region polygons (soft outlines) and the Wikidata snapshot (named points, facts).
 #   basemap:   zoom range of the raster tiles, plus any override of pipeline/raster/basemap.yaml.
 #              NE II HR has about 1.85 km pixels: its detail matches zoom ~5.4 on the 256 px grid.
 
@@ -30,6 +32,9 @@ regions:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers
       hydrorivers: hydrorivers_af
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      wikidata: wikidata_terrain
     basemap:
       min_zoom: 3
       max_zoom: 6

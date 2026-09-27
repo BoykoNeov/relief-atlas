@@ -332,8 +332,12 @@ def importance(peak: dict) -> float:
     return round(2.0 * math.log2(1 + peak["sitelinks"]) + h / 1000 + (1.0 if peak["heights"] else 0.0), 3)
 
 
-def min_zooms(coords: list, scores: list[float]) -> list[float]:
-    """First zoom at which each point is shown, so shown points stay SPACING_PX apart.
+def min_zooms(coords: list, scores: list[float], spacing_px: float = SPACING_PX,
+              floors: list[float] | None = None) -> list[float]:
+    """First zoom at which each point is shown, so shown points stay `spacing_px` apart.
+
+    `floors`: per point, the earliest zoom it may take. A point below its floor is not placed, so
+    it cannot take the room of a more important point that is placed later.
 
     Zoom by zoom, points not yet shown are tried from most to least important; one is shown
     when no point already shown at this zoom is closer than SPACING_PX. A point shown at one
@@ -345,7 +349,7 @@ def min_zooms(coords: list, scores: list[float]) -> list[float]:
     result = [ZOOM_MAX] * len(coords)
     shown: list[int] = []
     for z in np.arange(ZOOM_MIN, ZOOM_MAX + ZOOM_STEP / 2, ZOOM_STEP):
-        cell = SPACING_PX * EARTH_M / (WORLD_PX * 2 ** z)  # spacing in Mercator metres
+        cell = spacing_px * EARTH_M / (WORLD_PX * 2 ** z)  # spacing in Mercator metres
         grid: dict[tuple[int, int], list[int]] = {}
 
         def put(i):
@@ -355,6 +359,8 @@ def min_zooms(coords: list, scores: list[float]) -> list[float]:
             put(i)
         for i in order:
             if result[i] < ZOOM_MAX or i in grid.get((int(xy[i, 0] // cell), int(xy[i, 1] // cell)), ()):
+                continue
+            if floors is not None and z < floors[i]:
                 continue
             cx, cy = int(xy[i, 0] // cell), int(xy[i, 1] // cell)
             near = (j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ()))

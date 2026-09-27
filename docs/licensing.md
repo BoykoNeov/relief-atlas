@@ -26,6 +26,11 @@ The dump readme says: "This work is licensed under a Creative Commons Attributio
 
 Map attribution short form: "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0)", with a link to geonames.org on the credits screen.
 
+### Natural Earth and Wikidata for plains, plateaus and deserts
+Natural Earth region polygons (public domain) give the outlines; Wikidata (CC0) the named points, names and stated figures (ADR 0008). Neither requires attribution; we credit them anyway.
+
+Map attribution short form: "Plains, plateaus, deserts: Natural Earth, Wikidata".
+
 ### GMBA Mountain Inventory v2.0 — CC BY 4.0
 Attribution — both must be cited (wording from earthenv.org/mountains, confirmed 2026-09-26 at download):
 - Paper: Snethlage, M.A., et al. (2022) "A hierarchical inventory of the world's mountains for global comparative mountain science", *Scientific Data* 9, 149. https://doi.org/10.1038/s41597-022-01256-y

@@ -1,6 +1,7 @@
 """Wikidata snapshots: run the SPARQL queries described in manifest.yaml, save the answers.
 
-Peaks (`fetch_peaks`, ADR 0007) and rivers (`fetch_rivers`, ADR 0006).
+Peaks (`fetch_peaks`, ADR 0007), rivers (`fetch_rivers`, ADR 0006) and terrain features
+(`fetch_terrain`, ADR 0008: plains, plateaus, deserts).
 
 Wikidata changes all the time, so the query results are a dated snapshot kept in data/raw/.
 fetch.py calls `fetch_peaks` only when the snapshot file is missing.
@@ -143,6 +144,80 @@ def fetch_peaks(src: dict, dest: Path) -> None:
         "queries": {"items": ITEMS.strip(), "labels": LABELS.strip()},
         "parameters": {k: src[k] for k in ("countries", "classes", "label_languages")},
         "items": sorted(items.values(), key=lambda it: int(it["qid"][1:])),
+    }
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_suffix(dest.suffix + ".part")
+    with part.open("w", encoding="utf-8", newline="\n") as f:
+        json.dump(snapshot, f, ensure_ascii=False, indent=0)
+        f.write("\n")
+    part.replace(dest)
+
+
+TERRAIN_ITEMS = """
+SELECT ?item ?coord WHERE {{
+  ?item wdt:P31 wd:{cls} ; wdt:P17 wd:{country} ; wdt:P625 ?coord .
+}}
+"""
+TERRAIN_PROPS = [
+    ("instance_of", "P31", "ps:P31", BEST, None),
+    ("countries", "P17", "ps:P17", BEST, None),
+    ("coords", "P625", "ps:P625", BEST, None),
+    ("area_km2", "P2046", "psn:P2046/wikibase:quantityAmount", BEST, 1e-6),
+    ("elevation_m", "P2044", "psn:P2044/wikibase:quantityAmount", BEST, 1.0),
+    ("geonames", "P1566", "ps:P1566", BEST, None),
+]
+
+
+def fetch_terrain(src: dict, dest: Path) -> None:
+    """Plains, plateaus, deserts, ergs, hamadas and chotts (ADR 0008).
+
+    Items of `classes` in `countries` with a coordinate, plus every Natural Earth region polygon
+    a region draws (pipeline.features.terrain.wanted_qids), whatever its class. Per item: classes,
+    countries, coordinates, stated area and elevation, GeoNames ID, sitelinks, labels; sitelinks
+    and labels also for the classes and countries they point to.
+    """
+    from pipeline.features.terrain import wanted_qids  # here: fetch.py runs without geopandas otherwise
+
+    found: set[str] = set()
+    for country in src["countries"]:
+        for cls in src["classes"]:
+            rows = query(TERRAIN_ITEMS.format(cls=cls, country=country))
+            print(f"  {cls} in {country}: {len(rows)} rows")
+            found |= {qid(r["item"]) for r in rows}
+    outlined = wanted_qids()
+    qids = sorted(found | set(outlined), key=lambda q: int(q[1:]))
+    items = {q: {"qid": q, **{k: [] for k, *_ in TERRAIN_PROPS}} for q in qids}
+    for key, prop, path, rank, scale in TERRAIN_PROPS:
+        for vals in batches(qids):
+            for r in query(STATEMENTS.format(items=vals, prop=prop, path=path, rank=rank)):
+                v = value(r["value"], scale)
+                if v not in items[qid(r["item"])][key]:
+                    items[qid(r["item"])][key].append(v)
+
+    named = sorted({q for it in items.values() for k in ("instance_of", "countries") for q in it[k]} | set(items),
+                   key=lambda q: int(q[1:]))
+    sitelinks, labels = {}, {}
+    langs = " ".join(f'"{lang}"' for lang in src["label_languages"])
+    for vals in batches(named):
+        for r in query(SITELINKS.format(items=vals)):
+            sitelinks[qid(r["item"])] = int(r["sitelinks"])
+        for r in query(LABELS.format(items=vals, langs=langs)):
+            labels.setdefault(qid(r["item"]), {})[r["lang"]] = r["label"]
+    for q, it in items.items():
+        it["sitelinks"] = sitelinks.get(q, 0)
+        it["labels"] = labels.get(q, {})
+    others = {q: {"sitelinks": sitelinks.get(q, 0), "labels": labels.get(q, {})} for q in named if q not in items}
+    print(f"  {len(found)} items by class, {len(outlined)} outlined by Natural Earth, {len(items)} in all")
+
+    snapshot = {
+        "fetched": dt.date.today().isoformat(),
+        "endpoint": ENDPOINT,
+        "queries": {"items": TERRAIN_ITEMS.strip(), "statements": STATEMENTS.strip(),
+                    "sitelinks": SITELINKS.strip(), "labels": LABELS.strip()},
+        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages")}
+                      | {"outlined": outlined, "properties": {k: p for k, p, *_ in TERRAIN_PROPS}},
+        "items": list(items.values()),
+        "others": others,
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_suffix(dest.suffix + ".part")
