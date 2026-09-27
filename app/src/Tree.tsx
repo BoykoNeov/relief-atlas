@@ -133,14 +133,15 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onColour
 
   return (
     <nav className="tree" aria-label="Mountain ranges, rivers, plains, plateaus and deserts">
+      {/* Applies to every kind of feature, so it sits above the first heading. */}
+      <label className="switch">
+        <input type="checkbox" checked={zoom} onChange={(e) => onZoom(e.target.checked)} />
+        Zoom to selected feature
+      </label>
       <h2>Mountain ranges</h2>
       <label className="switch">
         <input type="checkbox" checked={colour} onChange={(e) => onColour(e.target.checked)} />
         Colour and label subdivisions
-      </label>
-      <label className="switch">
-        <input type="checkbox" checked={zoom} onChange={(e) => onZoom(e.target.checked)} />
-        Zoom to selected feature
       </label>
       <ul ref={list}>
         {node(region.index.root)}
