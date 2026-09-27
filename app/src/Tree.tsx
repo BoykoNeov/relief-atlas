@@ -20,8 +20,14 @@ export function Tree({ region, current, selected, colour, onPick, onColour }: Pr
     setOpen((prev) => new Set([...prev, ...ancestry(region.byId, selected).map((a) => a.id)]));
   }, [region, selected]);
 
+  // Scroll to a newly selected row once it exists (it appears after its path unfolds), but not
+  // when a branch is folded by hand: the row under the cursor must not slide away.
+  const scrolledTo = useRef("");
   useEffect(() => {
-    list.current?.querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+    const row = list.current?.querySelector(".selected");
+    if (!row || scrolledTo.current === selected) return;
+    row.scrollIntoView({ block: "nearest" });
+    scrolledTo.current = selected;
   }, [selected, open]);
 
   const toggle = (id: string) =>
