@@ -137,6 +137,9 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
 
     index = {
         "region": region["id"],
+        "name": region["name"],
+        "bbox": region["bbox"],
+        "root": internal[root],
         "sources": {"gmba": source_info()},
         "features": features,
     }

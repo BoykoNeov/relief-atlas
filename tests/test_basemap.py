@@ -49,7 +49,7 @@ def test_desert_warming_ramps_up_to_max_weight():
 def test_tile_maths():
     assert bm.tile_range((-180, -85, 180, 85), 0) == (0, 0, 0, 0)
     assert bm.lonlat_to_tile(0, 0, 1) == (1.0, 1.0)
-    x0, y0, x1, y1 = bm.tile_range(REGION["bbox"], 6)
+    x0, y0, x1, y1 = bm.tile_range((-14.0, 26.0, 12.0, 39.0), 6)
     assert (x0, x1, y0, y1) == (29, 34, 24, 27)  # y counts from the north
 
 
@@ -86,4 +86,4 @@ def test_atlas_low_zoom_render(tmp_path):
         assert np.abs(colour(-12, 30)[:3] - ocean).max() <= 4        # Atlantic off Morocco
         assert np.abs(colour(0, 28)[:3] - ocean).max() > 20          # Sahara
         assert colour(0, 28)[3] == 255
-        assert colour(12.5, 30)[3] == 0                              # east of the bbox
+        assert colour(REGION["bbox"][2] + 0.3, 30)[3] == 0           # just east of the bbox
