@@ -1,0 +1,420 @@
+"""Rivers for a region (ADR 0006): Natural Earth lines, gap-filled from HydroRIVERS, facts from Wikidata.
+
+Sources, as listed under `rivers` in pipeline/regions.yaml:
+  Natural Earth rivers  the basis: named lines with a Wikidata ID. Every river touching the
+                        region extent is drawn. One river can be several rows (Tajo and Tejo,
+                        a lake centreline across a reservoir); rows are grouped by Wikidata ID.
+  HydroRIVERS           only for the rivers in river_gapfill.yaml, traced from a hand-picked mouth
+                        segment (see that file). Entries not yet `checked` are left out.
+  Wikidata snapshot     stated length, basin area, mouth, tributaries, countries, names.
+
+Lengths: Natural Earth lines are generalised and run short (Moulouya: 447 km drawn, 520 km
+stated), so the length shown is Wikidata's; the drawn line's geodesic length is kept as
+"mapped length" and shown when Wikidata has none.
+
+Writes data/out/<region>/rivers.json (index) and rivers.geojson (lines, joined by `id`).
+
+Usage:
+    uv run python -m pipeline.features.rivers atlas [--preview W:/temp/claude/rivers]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import geopandas as gpd
+import pyogrio
+import shapely
+import yaml
+from pyproj import Geod
+from shapely.geometry import mapping
+from shapely.ops import linemerge, nearest_points
+
+from pipeline.config import OUT, REGIONS, load_region
+from pipeline.features.ids import ID_FILE, assign_linked
+from pipeline.features.peaks import file_sha256, manifest, raw_file
+
+GAPFILL = Path(__file__).with_name("river_gapfill.yaml")
+LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
+GEOD = Geod(ellps="WGS84")
+
+NE_CLASSES = {"River", "Lake Centerline", "River (Intermittent)", "Lake Centerline (Intermittent)"}
+# Map line width comes from a scale rank (CLAUDE.md: max(0.45, 1.5 - 0.11 x rank)). Natural Earth
+# ranks its Maghreb rivers 8-9; gap-filled rivers are of the same class, so they get 9.
+GAPFILL_RANK = 9
+# Douglas-Peucker tolerance for traced HydroRIVERS lines: 0.005 deg gives a mean point spacing of
+# 3.4 km, the same as Natural Earth's Maghreb rivers (measured 2026-09-27), so the two look alike.
+SIMPLIFY_DEG = 0.005
+SOURCE_REACH_KM = 5   # a recorded source point must lie this close to a segment of the basin
+SNAP_KM = 10          # a tributary's end is joined to the drawn river it flows into, if this close
+COORD_DIGITS = 5
+TOP_TRIBUTARIES = 12  # listed in the index per river; the rest are counted
+
+# HydroSHEDS licence, Exhibit B (Technical Documentation v1.4, p. 29): must be shown with any
+# product using the data. Carried in rivers.json so the app shows it next to gap-filled rivers.
+HYDROSHEDS_STATEMENT = (
+    "This product Relief Atlas incorporates data from the HydroSHEDS version 1 database which is "
+    "© World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not "
+    "evaluated the data as altered and incorporated within Relief Atlas, and therefore gives no "
+    "warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. "
+    "Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights "
+    "of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), "
+    "WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are "
+    "used under license. The HydroSHEDS v1 database and more information are available at "
+    "https://www.hydrosheds.org."
+)
+HYDRORIVERS_CITATION = (
+    "Lehner, B., Grill G. (2013): Global river hydrography and network routing: baseline data and new "
+    "approaches to study the world's large river systems. Hydrological Processes, 27(15): 2171-2186."
+)
+
+
+# --- reading -------------------------------------------------------------------------------------
+
+def read_gapfill(path: Path = GAPFILL) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return (yaml.safe_load(f) or {}).get("rivers") or []
+
+
+def ne_path(src: dict) -> Path:
+    z = raw_file(src)
+    return z.with_suffix("") / (z.stem + ".shp")
+
+
+def read_natural_earth(src: dict, bbox=None) -> gpd.GeoDataFrame:
+    ne = pyogrio.read_dataframe(ne_path(src), bbox=tuple(bbox) if bbox else None, encoding="utf-8")
+    return ne[ne["featurecla"].isin(NE_CLASSES)].reset_index(drop=True)
+
+
+def read_wikidata(src: dict) -> dict:
+    with raw_file(src).open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def read_hydrorivers(src: dict, bbox) -> gpd.GeoDataFrame:
+    z = raw_file(src)
+    shp = next(z.with_suffix("").rglob("HydroRIVERS_*.shp"))
+    return pyogrio.read_dataframe(shp, bbox=tuple(bbox)).set_index("HYRIV_ID", drop=False)
+
+
+def wanted_qids() -> list[str]:
+    """Every river the Wikidata snapshot must cover: Natural Earth rivers with a Wikidata ID in
+    any region's extent, and the gap-fill list. Called by pipeline/sources/wikidata.py."""
+    with REGIONS.open(encoding="utf-8") as f:
+        regions = yaml.safe_load(f)["regions"]
+    src = manifest()
+    qids = {e["wikidata"] for e in read_gapfill()}
+    for r in regions.values():
+        if "rivers" in r:
+            ne = read_natural_earth(src[r["rivers"]["natural_earth"]], r["bbox"])
+            qids |= {q for q in ne["wikidataid"] if isinstance(q, str) and q}
+    return sorted(qids, key=lambda q: int(q[1:]))
+
+
+# --- geometry ------------------------------------------------------------------------------------
+
+def length_km(geom) -> float:
+    return sum(GEOD.geometry_length(part) for part in getattr(geom, "geoms", [geom])) / 1000
+
+
+def distance_km(geom, pt) -> float:
+    """Geodesic distance from a point to the nearest point of a line (short distances)."""
+    near = nearest_points(geom, shapely.Point(pt))[0]
+    return GEOD.inv(near.x, near.y, *pt)[2] / 1000
+
+
+def round_coords(geom):
+    return shapely.set_precision(geom, 10 ** -COORD_DIGITS)
+
+
+def label_point(geom) -> list[float]:
+    """Middle of the longest part, where a label along the river reads best."""
+    part = max(getattr(geom, "geoms", [geom]), key=lambda g: g.length)
+    p = part.interpolate(0.5, normalized=True)
+    return [round(p.x, COORD_DIGITS), round(p.y, COORD_DIGITS)]
+
+
+# --- HydroRIVERS tracing -------------------------------------------------------------------------
+
+class Network:
+    """HydroRIVERS segments as a tree: every segment has one downstream neighbour (NEXT_DOWN)."""
+
+    def __init__(self, segs: gpd.GeoDataFrame):
+        self.segs = segs
+        self.upland = segs["UPLAND_SKM"].to_dict()
+        self.down = segs["NEXT_DOWN"].to_dict()
+        self.up: dict[int, list[int]] = {}
+        for i, d in self.down.items():
+            self.up.setdefault(d, []).append(i)
+
+    def upstream(self, mouth: int) -> list[int]:
+        """Mouth first, then at each fork the branch with the larger upstream area."""
+        path = [mouth]
+        while self.up.get(path[-1]):
+            path.append(max(self.up[path[-1]], key=lambda i: (self.upland[i], -i)))
+        return path
+
+    def basin(self, mouth: int) -> set[int]:
+        seen, todo = set(), [mouth]
+        while todo:
+            i = todo.pop()
+            seen.add(i)
+            todo.extend(self.up.get(i, []))
+        return seen
+
+    def from_source(self, mouth: int, source) -> list[int]:
+        """Path from the segment nearest `source` (inside the mouth's basin) down to the mouth, mouth first."""
+        basin = sorted(self.basin(mouth))
+        geoms = self.segs.loc[basin, "geometry"]
+        # Candidates by distance in degrees first, then the nearest few measured properly.
+        planar = shapely.distance(geoms.values, shapely.Point(source))
+        nearest = geoms.index[planar.argsort()[:10]]
+        start = min(nearest, key=lambda i: (distance_km(geoms[i], source), i))
+        d = distance_km(geoms[start], source)
+        if d > SOURCE_REACH_KM:
+            raise ValueError(f"source {source} is {d:.1f} km from the nearest segment of basin {mouth}")
+        path = [start]
+        while path[-1] != mouth:
+            path.append(self.down[path[-1]])
+        return path[::-1]
+
+    def line(self, path: list[int]):
+        """One line from mouth-first segment IDs, drawn from source to mouth."""
+        merged = linemerge([self.segs.at[i, "geometry"] for i in path])
+        if merged.geom_type != "LineString":
+            raise ValueError(f"segments {path[0]}..{path[-1]} do not form one line")
+        mouth_end = self.segs.at[path[0], "geometry"].coords[-1]
+        if shapely.Point(merged.coords[0]).distance(shapely.Point(mouth_end)) < 1e-9:
+            merged = shapely.reverse(merged)
+        return merged
+
+
+def trace(entry: dict, net: Network) -> list[int]:
+    if entry["mouth"] not in net.upland:
+        raise ValueError(f"{entry['name']}: mouth segment {entry['mouth']} not in HydroRIVERS")
+    if entry.get("source"):
+        return net.from_source(entry["mouth"], entry["source"])
+    return net.upstream(entry["mouth"])
+
+
+def snap_to(line, target):
+    """Extend a line's downstream end to the nearest point of `target` if it stops short."""
+    end = shapely.Point(line.coords[-1])
+    to = nearest_points(target, end)[0]
+    d = GEOD.inv(end.x, end.y, to.x, to.y)[2] / 1000
+    if 0 < d <= SNAP_KM:
+        return shapely.LineString([*line.coords, (to.x, to.y)])
+    return line
+
+
+# --- Wikidata facts ------------------------------------------------------------------------------
+
+def label(item: dict | None) -> str | None:
+    if not item:
+        return None
+    labels = item.get("labels") or {}
+    return labels.get("en") or next(iter(labels.values()), None)
+
+
+def wikidata_facts(it: dict) -> dict:
+    q = it["qid"]
+    facts = {}
+    if it["length_km"]:
+        facts["length_km"] = [{"value": round(v), "source": "wikidata", "note": f"{q}, P2043 length"}
+                              for v in sorted(set(it["length_km"]), reverse=True)]
+    if it["basin_km2"]:
+        facts["basin_km2"] = [{"value": round(v), "source": "wikidata", "note": f"{q}, P2053 drainage basin area"}
+                              for v in sorted(set(it["basin_km2"]), reverse=True)]
+    return facts
+
+
+# --- build ---------------------------------------------------------------------------------------
+
+def natural_earth_rivers(ne: gpd.GeoDataFrame) -> list[dict]:
+    """Rows grouped into rivers: by Wikidata ID, else by name and Natural Earth river number."""
+    groups: dict[tuple, list] = {}
+    for r in ne.itertuples():
+        q = r.wikidataid if isinstance(r.wikidataid, str) and r.wikidataid else None
+        groups.setdefault(("wikidata", q) if q else ("ne", r.name, r.rivernum), []).append(r)
+    out = []
+    for key, rows in groups.items():
+        rows.sort(key=lambda r: int(r.ne_id))
+        geom = shapely.unary_union([r.geometry for r in rows])
+        if geom.geom_type == "MultiLineString":
+            geom = linemerge(geom)
+        out.append({
+            "wikidata": key[1] if key[0] == "wikidata" else None,
+            "ne_ids": [int(r.ne_id) for r in rows],
+            "geometry": geom,
+            "rank": int(min(r.scalerank for r in rows)),
+            "ne_name": next((r.name_en for r in rows if isinstance(r.name_en, str) and r.name_en), rows[0].name),
+            "names": {lang: v.strip() for lang in LANGS for r in rows
+                      if isinstance(v := getattr(r, f"name_{lang}", None), str) and v.strip()},
+            "provenance": "natural_earth",
+        })
+    return out
+
+
+def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> tuple[list, list]:
+    """Traced rivers for the checked entries; (rivers, unchecked entry names)."""
+    out, unchecked = [], []
+    for e in entries:
+        if e["wikidata"] in ne_all_qids:
+            raise ValueError(f"river_gapfill.yaml: {e['name']} ({e['wikidata']}) is in Natural Earth; remove it")
+        path = trace(e, net)
+        if not e.get("checked"):
+            unchecked.append(e["name"])
+            continue
+        line = net.line(path)
+        out.append({
+            "wikidata": e["wikidata"],
+            "hyriv": {"mouth": e["mouth"], "segments": len(path)},
+            "geometry": line.simplify(SIMPLIFY_DEG, preserve_topology=True),
+            "rank": GAPFILL_RANK,
+            "ne_name": e["name"],
+            "names": {},
+            "provenance": "hydrorivers",
+            "checked": str(e["checked"]),
+            "checked_by": e.get("checked_by"),
+            "flows_into": e.get("flows_into"),
+            "note": " ".join(e["note"].split()) if e.get("note") else None,
+        })
+    return out, unchecked
+
+
+def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -> dict:
+    cfg = region["rivers"]
+    src = manifest()
+    ne_src, wd_src, hr_src = src[cfg["natural_earth"]], src[cfg["wikidata"]], src[cfg["hydrorivers"]]
+    wd = read_wikidata(wd_src)
+    items = {it["qid"]: it for it in wd["items"]}
+    others = wd["others"]
+
+    # Whole rivers: every row of a river that touches the extent, also rows outside it.
+    ne = read_natural_earth(ne_src)
+    touching = set(read_natural_earth(ne_src, region["bbox"])["ne_id"])
+    qids = set(ne.loc[ne["ne_id"].isin(touching), "wikidataid"].dropna()) - {""}
+    rivers = natural_earth_rivers(ne[ne["ne_id"].isin(touching) | ne["wikidataid"].isin(qids)])
+    ne_all = set(ne["wikidataid"].dropna()) - {""}
+    net = Network(read_hydrorivers(hr_src, region["bbox"]))
+    traced, unchecked = gapfill_rivers(read_gapfill(gapfill_file), net, ne_all)
+    rivers += traced
+
+    missing = [r["wikidata"] for r in rivers if r["wikidata"] and r["wikidata"] not in items]
+    if missing:
+        raise ValueError(f"Wikidata snapshot lacks {missing}: delete {raw_file(wd_src)} and run "
+                         f"pipeline/sources/fetch.py {cfg['wikidata']}")
+
+    keys = [[("wikidata", r["wikidata"])] * bool(r["wikidata"])
+            + [("natural_earth", str(n)) for n in r.get("ne_ids", [])]
+            + ([("hydrorivers", str(r["hyriv"]["mouth"]))] if "hyriv" in r else []) for r in rivers]
+    for r, i in zip(rivers, assign_linked(keys, id_file)):
+        r["id"] = i
+    by_qid = {r["wikidata"]: r for r in rivers if r["wikidata"]}
+
+    # Which drawn river each one flows into: `flows_into` from the gap-fill list, its Wikidata
+    # mouth, or a drawn river listing it as a tributary. Tributaries' downstream ends are joined to that river's line.
+    for r in rivers:
+        it = items.get(r["wikidata"], {})
+        parents = [by_qid[q] for q in [r.get("flows_into"), *it.get("mouth", [])] if q in by_qid]
+        parents += [p for p in rivers if r["wikidata"] and r["wikidata"] in items.get(p["wikidata"], {}).get("tributaries", [])
+                    and p not in parents and p is not r]
+        r["parent"] = parents[0]["id"] if parents else None
+        if parents and r["provenance"] == "hydrorivers":
+            r["geometry"] = snap_to(r["geometry"], parents[0]["geometry"])
+
+    def ref(q: str) -> dict:
+        it = items.get(q) or others.get(q) or {}
+        return {"wikidata": q, "name": label(it), **({"id": by_qid[q]["id"]} if q in by_qid else {})}
+
+    index, features = [], []
+    for r in sorted(rivers, key=lambda r: r["id"]):
+        it = items.get(r["wikidata"], {"qid": r["wikidata"], "length_km": [], "basin_km2": [], "labels": {},
+                                         "sitelinks": 0, "mouth": [], "tributaries": [], "flows_in": [],
+                                         "countries": []})
+        geom = round_coords(r["geometry"])
+        mapped = {"value": round(length_km(r["geometry"])), "source": "computed",
+                  "note": "geodesic length of the drawn line"
+                          + (" (HydroRIVERS, traced)" if r["provenance"] == "hydrorivers" else " (Natural Earth)")}
+        facts = wikidata_facts(it) if r["wikidata"] else {}
+        facts.setdefault("length_km", []).append(mapped)
+        nested = {p["wikidata"] for p in rivers if p["parent"] == r["id"] and p["wikidata"]}
+        tribs = sorted(set(it["tributaries"]) | set(it["flows_in"]) | nested,
+                       key=lambda q: (q not in by_qid, -(items.get(q) or {}).get("sitelinks", 0), int(q[1:])))
+        names = {**r["names"], **(it.get("labels") or {})}
+        index.append({
+            "id": r["id"],
+            "type": "river",
+            "name": label(it) or r["ne_name"],
+            "names": {lang: names[lang] for lang in LANGS if lang in names},
+            "parent": r["parent"],
+            "children": sorted(p["id"] for p in rivers if p["parent"] == r["id"]),
+            "geometry_source": r["provenance"],
+            "rank": r["rank"],
+            "facts": facts,
+            "mouth": [ref(q) for q in it["mouth"]],
+            "tributaries": [ref(q) for q in tribs[:TOP_TRIBUTARIES]],
+            "tributaries_total": len(tribs),
+            "countries": [label(others.get(q)) or q for q in it["countries"]],
+            "sitelinks": it["sitelinks"],
+            "label": label_point(geom),
+            "source_ids": {"wikidata": r["wikidata"], "ne": r.get("ne_ids", []),
+                           "hyriv": r["hyriv"]["mouth"] if "hyriv" in r else None},
+            **({"checked": r["checked"], "checked_by": r["checked_by"]} if "checked" in r else {}),
+            **({"note": r["note"]} if r.get("note") else {}),
+        })
+        features.append({"type": "Feature", "properties": {"id": r["id"], "rank": r["rank"]},
+                         "geometry": mapping(geom)})
+
+    sources = [cfg["natural_earth"], cfg["wikidata"]] + ([cfg["hydrorivers"]] if traced else [])
+    return {
+        "region": region["id"],
+        "rule": {
+            "length": "Wikidata stated length; the drawn line's geodesic length as 'mapped length' otherwise",
+            "gapfill": "HydroRIVERS, only rivers in river_gapfill.yaml marked checked (ADR 0006)",
+        },
+        "sources": {s: {"manifest_id": s, "sha256": file_sha256(raw_file(src[s])),
+                        "fetched": str(src[s].get("fetched"))} for s in sources},
+        "attribution": {"hydrosheds": HYDROSHEDS_STATEMENT, "hydrorivers": HYDRORIVERS_CITATION} if traced else {},
+        "stats": {"rivers": len(index), "natural_earth": len(index) - len(traced),
+                  "hydrorivers": len(traced), "unchecked": unchecked},
+        "rivers": index,
+        "_geojson": {"type": "FeatureCollection", "features": features},
+    }
+
+
+def write(index: dict, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    geo = index.pop("_geojson")
+    for name, data in (("rivers.json", index), ("rivers.geojson", geo)):
+        with (out_dir / name).open("w", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("region")
+    ap.add_argument("--preview", type=Path, help="also draw every gap-fill trace, checked or not, as PNGs here")
+    args = ap.parse_args()
+    region = load_region(args.region)
+    index = build(region)
+    out_dir = OUT / region["id"]
+    write(index, out_dir)
+    s = index["stats"]
+    print(f"{region['id']}: {s['rivers']} rivers ({s['natural_earth']} Natural Earth, "
+          f"{s['hydrorivers']} gap-filled) -> {out_dir / 'rivers.json'}")
+    if s["unchecked"]:
+        print(f"  left out, not yet checked: {', '.join(s['unchecked'])}")
+    if args.preview:
+        from pipeline.features.river_preview import render
+        for p in render(region, args.preview):
+            print(f"  preview: {p}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

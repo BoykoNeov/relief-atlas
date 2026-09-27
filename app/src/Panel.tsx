@@ -10,6 +10,7 @@ import {
   type Peak,
   type Region,
 } from "./data";
+import { RiverPanel } from "./RiverPanel";
 
 interface Props {
   region: Region;
@@ -26,6 +27,8 @@ const metres = (v: number) => `${v.toLocaleString("en-GB")} m`;
 const count = (v: number) => v.toLocaleString("en-GB");
 
 export function Panel({ region, selected, onPick }: Props) {
+  const river = region.riverById.get(selected);
+  if (river) return <RiverPanel region={region} river={river} onPick={onPick} />;
   const f = region.byId.get(selected);
   if (!f) return <aside className="panel" />;
   const chain = ancestry(region.byId, f.id);

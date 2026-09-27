@@ -14,7 +14,7 @@ Checked 2026-09-26. "Checked" = read from the provider's own licence text or pag
 | GeoNames | Cleared | CC BY 4.0 | download.geonames.org/export/dump/readme.txt and geonames.org/export "Terms and conditions" (read directly, 2026-09-27) |
 | ESA WorldCover 10 m | Cleared | CC BY 4.0 | ESA WorldCover download/data pages (via search, 2026-09-26) — read the exact citation text from esa-worldcover.org before release |
 | Copernicus DEM GLO-30 / GLO-90 | Cleared, with conditions | Copernicus DEM licence (free, incl. commercial; reproduce, distribute, modify) | Licence PDF "Licence for Copernicus DEM instance COP-DEM-GLO-30-F" |
-| HydroSHEDS v1 / HydroRIVERS | Cleared for private use only | Custom WWF licence | HydroSHEDS Technical Documentation v1.4, Appendix A |
+| HydroSHEDS v1 / HydroRIVERS | Cleared for private use only | Custom WWF licence | HydroSHEDS Technical Documentation v1.4, Appendix A (read directly, 2026-09-27); HydroRIVERS Technical Documentation v1.0 §4 |
 | HydroSHEDS v2 | Not yet available for Africa | CC BY 4.0 | hydrosheds.org/products/hydrosheds-v2 (Americas only as of 2026-09) |
 | ESA CCI Land Cover 300 m | **Not used** | Custom ESA CCI licence | Search summary of CDS licence page; commercial promotion needs prior approval |
 | OpenStreetMap | Not used | ODbL (share-alike) | Ask before adding |
@@ -46,7 +46,15 @@ The product pages say "freely available for scientific, educational and commerci
 - The licensee must protect against unauthorised copying and distribution (2.1.3). A public static vector-tile file is trivially extractable.
 - The licensee indemnifies WWF (5.2), and a long copyright statement is required (Exhibit B).
 
-These clauses restrict distribution. A private app used only by its owner distributes nothing, so we use v1. Still show the Exhibit B copyright statement on the credits screen. If the app ever becomes public, this row flips to blocked: ask the HydroSHEDS team for written permission, or switch to HydroSHEDS v2 (CC BY 4.0) once it covers Africa. This is our reading of the licence text, not legal advice.
+These clauses restrict distribution. A private app used only by its owner distributes nothing, so we use v1. Still show the Exhibit B copyright statement on the credits screen.
+
+Exhibit B (p. 29), with our product name filled in. The app shows it in the panel of every gap-filled river (text in `pipeline/features/rivers.py`, carried in `rivers.json`) until a credits screen exists:
+
+> This product Relief Atlas incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within Relief Atlas, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org.
+
+HydroRIVERS citation (its Technical Documentation v1.0, §4.2): Lehner, B., Grill G. (2013): Global river hydrography and network routing: baseline data and new approaches to study the world's large river systems. Hydrological Processes, 27(15): 2171–2186.
+
+Map attribution short form: "Rivers: Natural Earth, Wikidata, HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)". If the app ever becomes public, this row flips to blocked: ask the HydroSHEDS team for written permission, or switch to HydroSHEDS v2 (CC BY 4.0) once it covers Africa. This is our reading of the licence text, not legal advice.
 
 ### ESA CCI Land Cover — why it is not used
 Its licence covers educational and scientific use, and commercial promotion needs prior approval from the project. WorldCover (CC BY 4.0) covers the same need.

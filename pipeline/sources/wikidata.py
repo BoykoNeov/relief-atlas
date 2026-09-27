@@ -1,4 +1,6 @@
-"""Wikidata peaks snapshot: run the SPARQL queries described in manifest.yaml, save the answers.
+"""Wikidata snapshots: run the SPARQL queries described in manifest.yaml, save the answers.
+
+Peaks (`fetch_peaks`, ADR 0007) and rivers (`fetch_rivers`, ADR 0006).
 
 Wikidata changes all the time, so the query results are a dated snapshot kept in data/raw/.
 fetch.py calls `fetch_peaks` only when the snapshot file is missing.
@@ -40,6 +42,47 @@ SELECT ?item ?lang ?label WHERE {{
   ?item rdfs:label ?label . FILTER(LANG(?label) = ?lang)
 }}
 """
+
+
+# Rivers: one query per property, over a list of items. A single query with all properties as
+# OPTIONALs multiplies rows (mouths x countries x tributaries).
+STATEMENTS = """
+SELECT ?item ?value ?part WHERE {{
+  VALUES ?item {{ {items} }}
+  ?item p:{prop} ?st . ?st {path} ?value .
+  {rank}
+  OPTIONAL {{ ?st pq:P518 ?part . }}
+}}
+"""
+BEST = "?st a wikibase:BestRank ."
+NOT_DEPRECATED = "FILTER NOT EXISTS { ?st wikibase:rank wikibase:DeprecatedRank . }"
+SITELINKS = """
+SELECT ?item ?sitelinks WHERE {{
+  VALUES ?item {{ {items} }}
+  ?item wikibase:sitelinks ?sitelinks .
+}}
+"""
+FLOWS_INTO = """
+SELECT ?item ?value WHERE {{
+  VALUES ?value {{ {items} }}
+  ?item wdt:P403 ?value .
+}}
+"""
+# (key, property, value path, rank filter, scale). psn: values are normalised to SI units
+# (metres, square metres), so lengths entered in miles come back in metres.
+RIVER_PROPS = [
+    ("length_km", "P2043", "psn:P2043/wikibase:quantityAmount", BEST, 1e-3),
+    ("basin_km2", "P2053", "psn:P2053/wikibase:quantityAmount", BEST, 1e-6),
+    ("mouth", "P403", "ps:P403", BEST, None),
+    ("tributaries", "P974", "ps:P974", BEST, None),
+    ("countries", "P17", "ps:P17", BEST, None),
+    ("origin", "P885", "ps:P885", BEST, None),
+    ("instance_of", "P31", "ps:P31", BEST, None),
+    # Rivers often carry two coordinates, qualified "applies to part" (P518) source or mouth,
+    # and one may be preferred over the other, so every non-deprecated value is kept.
+    ("coords", "P625", "ps:P625", NOT_DEPRECATED, None),
+]
+BATCH = 300
 
 
 def query(sparql: str) -> list[dict]:
@@ -100,6 +143,84 @@ def fetch_peaks(src: dict, dest: Path) -> None:
         "queries": {"items": ITEMS.strip(), "labels": LABELS.strip()},
         "parameters": {k: src[k] for k in ("countries", "classes", "label_languages")},
         "items": sorted(items.values(), key=lambda it: int(it["qid"][1:])),
+    }
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_suffix(dest.suffix + ".part")
+    with part.open("w", encoding="utf-8", newline="\n") as f:
+        json.dump(snapshot, f, ensure_ascii=False, indent=0)
+        f.write("\n")
+    part.replace(dest)
+
+
+def batches(qids: list[str]):
+    for i in range(0, len(qids), BATCH):
+        yield " ".join(f"wd:{q}" for q in qids[i:i + BATCH])
+
+
+def value(raw: str, scale: float | None):
+    if scale is not None:
+        return round(float(raw) * scale, 3)
+    return qid(raw) if raw.startswith(ENTITY) else point(raw) if raw.startswith("Point(") else raw
+
+
+def statements(qids: list[str], items: dict) -> None:
+    """Add the RIVER_PROPS statements of `qids` to `items`."""
+    for key, prop, path, rank, scale in RIVER_PROPS:
+        for vals in batches(qids):
+            for r in query(STATEMENTS.format(items=vals, prop=prop, path=path, rank=rank)):
+                v = value(r["value"], scale)
+                if key == "coords":
+                    v = {"coord": v, "part": qid(r["part"]) if "part" in r else None}
+                if v not in items[qid(r["item"])][key]:
+                    items[qid(r["item"])][key].append(v)
+
+
+def fetch_rivers(src: dict, dest: Path) -> None:
+    """Rivers drawn on the map (pipeline.features.rivers.wanted_qids), and their tributaries.
+
+    Full statements for both; sitelinks and labels also for the mouths, countries and origins
+    they point to, so the app can name them.
+    """
+    from pipeline.features.rivers import wanted_qids  # here: fetch.py runs without geopandas otherwise
+
+    rivers = wanted_qids()
+    blank = lambda q: {"qid": q, **{k: [] for k, *_ in RIVER_PROPS}, "flows_in": []}  # noqa: E731
+    items = {q: blank(q) for q in rivers}
+    statements(rivers, items)
+    for vals in batches(rivers):
+        for r in query(FLOWS_INTO.format(items=vals)):
+            items[qid(r["value"])]["flows_in"].append(qid(r["item"]))
+    tribs = sorted({t for q in rivers for t in items[q]["tributaries"] + items[q]["flows_in"]} - set(items),
+                   key=lambda q: int(q[1:]))
+    items |= {q: blank(q) for q in tribs}
+    statements(tribs, items)
+    print(f"  {len(rivers)} rivers, {len(tribs)} more tributaries")
+
+    named = sorted({q for it in items.values() for k in ("mouth", "countries", "origin", "instance_of")
+                    for q in it[k]} | set(items), key=lambda q: int(q[1:]))
+    sitelinks, labels = {}, {}
+    langs = " ".join(f'"{lang}"' for lang in src["label_languages"])
+    for vals in batches(named):
+        for r in query(SITELINKS.format(items=vals)):
+            sitelinks[qid(r["item"])] = int(r["sitelinks"])
+        for r in query(LABELS.format(items=vals, langs=langs)):
+            labels.setdefault(qid(r["item"]), {})[r["lang"]] = r["label"]
+    for q, it in items.items():
+        it["sitelinks"] = sitelinks.get(q, 0)
+        it["labels"] = labels.get(q, {})
+        for k in ("flows_in", "tributaries"):
+            it[k].sort(key=lambda t: int(t[1:]))
+    others = {q: {"sitelinks": sitelinks.get(q, 0), "labels": labels.get(q, {})} for q in named if q not in items}
+
+    snapshot = {
+        "fetched": dt.date.today().isoformat(),
+        "endpoint": ENDPOINT,
+        "queries": {"statements": STATEMENTS.strip(), "flows_into": FLOWS_INTO.strip(),
+                    "sitelinks": SITELINKS.strip(), "labels": LABELS.strip()},
+        "parameters": {"rivers": rivers, "properties": {k: p for k, p, *_ in RIVER_PROPS},
+                       "label_languages": src["label_languages"]},
+        "items": sorted(items.values(), key=lambda it: int(it["qid"][1:])),
+        "others": dict(sorted(others.items(), key=lambda kv: int(kv[0][1:]))),
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_suffix(dest.suffix + ".part")

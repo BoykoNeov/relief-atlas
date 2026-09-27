@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ancestry, displayName, type Region } from "./data";
+import { ancestry, displayName, riverAncestry, type Region } from "./data";
 
 interface Props {
   region: Region;
@@ -10,14 +10,16 @@ interface Props {
   onColour: (on: boolean) => void;
 }
 
-/** Every range in the region as an indented, foldable list. */
+/** Every range in the region as an indented, foldable list; below it every river, with the drawn
+ * rivers that flow into it nested underneath. */
 export function Tree({ region, current, selected, colour, onPick, onColour }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const list = useRef<HTMLUListElement>(null);
 
   // Unfold the path to the selected range, and the range itself, whether it was picked here or on the map.
   useEffect(() => {
-    setOpen((prev) => new Set([...prev, ...ancestry(region.byId, selected).map((a) => a.id)]));
+    const path = region.riverById.has(selected) ? riverAncestry(region.riverById, selected) : ancestry(region.byId, selected);
+    setOpen((prev) => new Set([...prev, ...path.map((a) => a.id)]));
   }, [region, selected]);
 
   // Scroll to a newly selected row once it exists (it appears after its path unfolds), but not
@@ -63,14 +65,49 @@ export function Tree({ region, current, selected, colour, onPick, onColour }: Pr
     );
   };
 
+  const riverNode = (id: string) => {
+    const r = region.riverById.get(id);
+    if (!r) return null;
+    const isOpen = open.has(id);
+    return (
+      <li key={id}>
+        <div className={id === selected ? "row selected" : "row"}>
+          {r.children.length > 0 ? (
+            <button className="fold" onClick={() => toggle(id)} aria-expanded={isOpen}
+              aria-label={`${isOpen ? "Collapse" : "Expand"} ${r.name}`}>
+              {isOpen ? "▾" : "▸"}
+            </button>
+          ) : (
+            <span className="fold" />
+          )}
+          <button className="name" onClick={() => onPick(id)}>
+            <span className="river-swatch" />
+            {r.name}
+          </button>
+        </div>
+        {isOpen && r.children.length > 0 && <ul>{r.children.map(riverNode)}</ul>}
+      </li>
+    );
+  };
+  const topRivers = region.rivers.rivers
+    .filter((r) => !r.parent || !region.riverById.has(r.parent))
+    .sort((a, b) => a.name.localeCompare(b.name, "en"))
+    .map((r) => r.id);
+
   return (
-    <nav className="tree" aria-label="Mountain ranges">
+    <nav className="tree" aria-label="Mountain ranges and rivers">
       <h2>Mountain ranges</h2>
       <label className="switch">
         <input type="checkbox" checked={colour} onChange={(e) => onColour(e.target.checked)} />
         Colour and label subdivisions
       </label>
-      <ul ref={list}>{node(region.index.root)}</ul>
+      <ul ref={list}>
+        {node(region.index.root)}
+        <li className="group">
+          <h2>Rivers</h2>
+          <ul className="flat">{topRivers.map(riverNode)}</ul>
+        </li>
+      </ul>
     </nav>
   );
 }

@@ -67,6 +67,37 @@ sources:
     sha256: 0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a
     fetched: 2026-09-27
 
+  ne_10m_rivers:
+    name: Natural Earth 1:10m rivers and lake centrelines (river basis, ADR 0006)
+    licence: Public domain
+    access: download
+    version: "5.0.0"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip
+    path: natural_earth/ne_10m_rivers_lake_centerlines.zip
+    extract: true
+    bytes: 2079507
+    last_modified: 2021-12-08T00:46:46Z
+    server_md5: 686e256cbb714e63ab7728aeda7a269d
+    sha256: ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38
+    fetched: 2026-09-27
+
+  # Gap-fill only (ADR 0006): rivers Natural Earth lacks, one reviewed entry each in
+  # pipeline/features/river_gapfill.yaml. Private use only (docs/licensing.md).
+  # Fields: HydroRIVERS Technical Documentation v1.0 (HYRIV_ID, NEXT_DOWN, UPLAND_SKM, ...).
+  hydrorivers_af:
+    name: HydroRIVERS v1.0, Africa, shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_af_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_af_shp.zip
+    extract: true
+    bytes: 107873468
+    last_modified: 2026-08-30T18:51:01Z
+    sha256: 63cc615134d8812b73f27ee9dfd9d790c520af96bc609dfc97bcd47811fec125
+    fetched: 2026-09-27
+
   ne2_50m_lc_sr:
     name: Natural Earth II, 1:50m, land cover + shaded relief, no water
     licence: Public domain
@@ -171,4 +202,23 @@ sources:
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
     bytes: 6937800
     sha256: 1e5e0541cf7f369bfaa5139ff75cfb2061ba80eb928aee2bacb0836fd7d0357c
+    fetched: 2026-09-27
+
+  # Wikidata rivers (ADR 0006), a SPARQL snapshot written by pipeline/sources/wikidata.py.
+  # Items: every river drawn on a region's map (Natural Earth rivers with a Wikidata ID inside the
+  # region extent, plus pipeline/features/river_gapfill.yaml), and their tributaries (P974, or
+  # items whose mouth P403 is the river). Per item: length (P2043) and basin area (P2053)
+  # normalised to SI units, mouth, tributaries, countries, origin (P885), coordinates with their
+  # "applies to part" qualifier, sitelinks, labels. The list of rivers and the query text are
+  # saved inside the snapshot. A river added to a region needs a new snapshot: delete the file.
+  wikidata_rivers:
+    name: Wikidata rivers drawn on the map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 213331
+    sha256: 9526a65cd9cdb75ed6b339f258cda6953ffd0de55b8e132dce1d2240db152af1
     fetched: 2026-09-27

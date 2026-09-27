@@ -1,0 +1,125 @@
+# Rivers filled in from HydroRIVERS because Natural Earth lacks them (ADR 0006).
+#
+# One entry per river. A river qualifies when we want to show or quiz it, it has a Wikidata
+# item, and Natural Earth does not have it. Nothing else from HydroRIVERS is used.
+#
+#   wikidata: the river's Wikidata item
+#   name:     for reading this file; the app takes the name from Wikidata
+#   mouth:    HYRIV_ID of the segment where the river ends (picked by hand): its sea outlet, or
+#             the last segment before it joins the river it flows into
+#   source:   [lon, lat] where the river starts, from Wikidata (P625 qualified "river source").
+#             With a source, the river is the path downstream from the segment nearest this point
+#             (within the mouth's basin, at most 5 km away) to the mouth. Without one, the trace
+#             goes upstream from the mouth, taking the branch with the larger upstream area at
+#             every fork. See ADR 0006, implementation notes.
+#   flows_into: Wikidata ID of the drawn river it joins, when Wikidata's mouth is something else
+#             (a reservoir on that river, say); used to nest it under that river
+#   source_not_used: a Wikidata source point we deliberately do not use, with the reason in `note`
+#   checked:  date the traced line was checked by eye; unchecked entries are left out of the app
+#             (preview images: `python -m pipeline.features.rivers <region> --preview DIR`)
+#   checked_by: who checked it. The owner chose (2026-09-27) that Claude checks each preview
+#             against Wikidata's source and mouth points and the relief, and the owner reviews
+#             the overview image afterwards.
+#   note:     anything a later reader needs to know
+#
+# Mouth segments were picked on 2026-09-27 by listing the HydroRIVERS segments near Wikidata's
+# mouth point (or the confluence) and taking the one with the largest upstream area.
+
+rivers:
+
+  - wikidata: Q486636
+    name: Drâa
+    mouth: 10101070
+    checked: 2026-09-27
+    checked_by: claude
+    source: [-6.7597, 30.9122]   # El Mansour Eddahbi dam, where the Dadès and the Ouarzazate meet
+    note: >-
+      Above the dam the larger branch is the Ouarzazate river (7,493 km² against the Dadès's
+      7,459 km²), so the Drâa must stop at its source point. Wikidata's 1,100 km counts the Dadès.
+
+  - wikidata: Q1156988
+    name: Dadès
+    mouth: 10056221   # joins the Ouarzazate river in El Mansour Eddahbi reservoir (start of the Drâa)
+    checked: 2026-09-27
+    checked_by: claude
+    flows_into: Q486636
+    note: >-
+      Wikidata's mouth is El Mansour Eddahbi reservoir, which is where the Drâa begins; nested
+      under the Drâa.
+
+  - wikidata: Q340043
+    name: Medjerda
+    mouth: 10000075
+    checked: 2026-09-27
+    checked_by: claude
+    source: [7.6032, 36.2229]
+    note: >-
+      Following the larger branch leads up the Mellègue instead, and misses the source by 45 km.
+
+  - wikidata: Q772214
+    name: Chelif
+    mouth: 10004022
+    checked: 2026-09-27
+    checked_by: claude
+    source_not_used: [1.5639, 35.4276]
+    note: >-
+      Wikidata's source point lies on the Nahr Ouassel, 81 km from the larger-branch trace. That
+      trace follows the Oued Touil up into the Saharan Atlas (659 km), which is the course that
+      Wikidata's own 725 km length and most descriptions of the Chelif count.
+
+  - wikidata: Q2371903
+    name: Tensift
+    mouth: 10039346
+    checked: 2026-09-27
+    checked_by: claude
+
+  - wikidata: Q3051558
+    name: Ourika
+    mouth: 10044576   # last segment before the Tensift, south-east of Marrakesh
+    checked: 2026-09-27
+    checked_by: claude
+
+  - wikidata: Q207053
+    name: Ziz
+    mouth: 10061647   # last segment before the Rheris joins; below that the river is the Oued Daoura
+    checked: 2026-09-27
+    checked_by: claude
+    source: [-4.7694, 32.4785]
+    note: >-
+      The Ziz does not reach the sea. Wikidata gives its mouth as the Oued Daoura, which begins
+      where the Ziz and the Rheris meet (upstream area jumps from about 14,000 to 39,000 km²).
+
+  - wikidata: Q52598
+    name: Loukkos
+    mouth: 10009216
+    checked: 2026-09-27
+    checked_by: claude
+    source: [-5.3794, 35.0243]
+
+  - wikidata: Q3480994
+    name: Seybouse
+    mouth: 10000402
+    checked: 2026-09-27
+    checked_by: claude
+    source: [7.3111, 36.4433]   # Medjez Amar, where the Bou Hamdane and the Cherf meet
+
+  - wikidata: Q39755
+    name: Massa
+    mouth: 10073608
+    checked: 2026-09-27
+    checked_by: claude
+
+  - wikidata: Q2148305
+    name: Rhumel
+    mouth: 10000322
+    checked: 2026-09-27
+    checked_by: claude
+    note: >-
+      Below its meeting with the Oued Endja the river is also called Oued el Kebir; Wikidata
+      gives the Rhumel's mouth as the Mediterranean, so the line runs to the sea.
+
+  - wikidata: Q3054242
+    name: Ouergha
+    mouth: 10015594   # last segment before the Sebou, at Wikidata's point (-5.766, 34.422)
+    checked: 2026-09-27
+    checked_by: claude

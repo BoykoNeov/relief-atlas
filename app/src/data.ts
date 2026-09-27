@@ -1,5 +1,6 @@
 // Feature index written by pipeline/features/gmba.py (data/out/<region>/mountains.json),
-// and peaks written by pipeline/features/peaks.py (data/out/<region>/peaks.json).
+// peaks written by pipeline/features/peaks.py (data/out/<region>/peaks.json), and rivers
+// written by pipeline/features/rivers.py (data/out/<region>/rivers.json + rivers.geojson).
 
 import type { FeatureCollection, Geometry } from "geojson";
 
@@ -71,23 +72,70 @@ export interface PeakIndex {
   peaks: Peak[];
 }
 
+/** A river or feature it points to (mouth, tributary); `id` only when it is drawn on the map. */
+export interface RiverRef {
+  wikidata: string;
+  name: string | null;
+  id?: string;
+}
+
+export interface River {
+  id: string;
+  type: "river";
+  name: string;
+  names: Record<string, string>;
+  /** Drawn river it flows into, and drawn rivers that flow into it. */
+  parent: string | null;
+  children: string[];
+  /** Where the line comes from (ADR 0006). */
+  geometry_source: "natural_earth" | "hydrorivers";
+  rank: number;
+  /** length_km: Wikidata stated length(s) first, then the drawn line's length (source "computed"). */
+  facts: { length_km: Fact<number>[]; basin_km2?: Fact<number>[] };
+  mouth: RiverRef[];
+  /** The best-known tributaries in Wikidata, drawn ones first; `tributaries_total` counts all. */
+  tributaries: RiverRef[];
+  tributaries_total: number;
+  countries: string[];
+  sitelinks: number;
+  /** Where the selected river's label goes. */
+  label: [number, number];
+  source_ids: { wikidata: string | null; ne: number[]; hyriv: number | null };
+  checked?: string;
+  checked_by?: string;
+  note?: string;
+}
+
+export interface RiverIndex {
+  region: string;
+  /** Statements the sources require; `hydrosheds` is present when gap-filled rivers are drawn. */
+  attribution: { hydrosheds?: string; hydrorivers?: string };
+  rivers: River[];
+}
+
 export interface Region {
   index: RegionIndex;
   byId: Map<string, Feature>;
   outlines: FeatureCollection;
+  /** Extent of every range outline and river line, by ID. */
   bounds: Map<string, Bbox>;
   peaks: PeakIndex;
   peakById: Map<string, Peak>;
   peakPoints: FeatureCollection;
+  rivers: RiverIndex;
+  riverById: Map<string, River>;
+  riverLines: FeatureCollection;
 }
 
 export const REGION = "atlas";
 
 export async function loadRegion(region: string): Promise<Region> {
-  const [index, outlines, peaks] = await Promise.all([
+  const [index, outlines, peaks, rivers, riverLines] = await Promise.all([
     fetchJson<RegionIndex>(`/${region}/mountains.json`),
     fetchJson<FeatureCollection>(`/${region}/mountains.geojson`),
     fetchJson<PeakIndex>(`/${region}/peaks.json`),
+    fetchJson<RiverIndex>(`/${region}/rivers.json`),
+    fetchJson<FeatureCollection>(`/${region}/rivers.geojson`),
   ]);
   const byId = new Map(index.features.map((f) => [f.id, f]));
   const bounds = new Map<string, Bbox>();
@@ -103,7 +151,9 @@ export async function loadRegion(region: string): Promise<Region> {
       properties: { id: p.id, min_zoom: p.min_zoom, importance: p.importance },
     })),
   };
-  return { index, byId, outlines, bounds, peaks, peakById, peakPoints };
+  for (const f of riverLines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
+  const riverById = new Map(rivers.rivers.map((r) => [r.id, r]));
+  return { index, byId, outlines, bounds, peaks, peakById, peakPoints, rivers, riverById, riverLines };
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -164,4 +214,20 @@ export const SOURCE_NAMES: Record<string, string> = {
 export function heightDisagreement(p: Peak): Fact<number>[] {
   const shown = peakHeight(p);
   return shown ? (p.facts.height_m ?? []).filter((h) => h.value !== shown.value) : [];
+}
+
+/** Length as displayed: Wikidata's stated length, else the drawn line's ("mapped length"). */
+export function riverLength(r: River): Fact<number> {
+  return r.facts.length_km[0];
+}
+
+export function mappedLength(r: River): Fact<number> | undefined {
+  return r.facts.length_km.find((l) => l.source === "computed");
+}
+
+/** Rivers from the top down to `id`, following the rivers they flow into. */
+export function riverAncestry(byId: Map<string, River>, id: string): River[] {
+  const chain: River[] = [];
+  for (let r = byId.get(id); r && !chain.includes(r); r = r.parent ? byId.get(r.parent) : undefined) chain.unshift(r);
+  return chain;
 }

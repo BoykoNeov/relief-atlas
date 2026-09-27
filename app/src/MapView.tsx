@@ -32,9 +32,22 @@ const FILL_SELECTED = 0.55;
 const FILL_FADED = 0.22;
 const ATTRIBUTION =
   "Natural Earth II (public domain) · Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0) · " +
-  "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0)";
+  "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0) · Rivers: Natural Earth, Wikidata, " +
+  "HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)";
 const PEAK_INK = "#4A3826";
 const PEAK_HALO = "rgba(252,248,238,0.9)";
+const RIVER = "#3F84B0";
+const RIVER_SELECTED = "#173F5A";
+const RIVER_CASING = "rgba(252,248,238,0.75)";
+// Width from the scale rank (CLAUDE.md: max(0.45, 1.5 - 0.11 x rank)). That formula was drawn on
+// the mockup's 2x image; on screen it gives half-pixel lines that vanish into the relief and the
+// range fills, so it is scaled up (1.6x at zoom 4, 2.6x at zoom 8) with a floor of 1.2 / 1.8 px.
+const riverWidth = (factor: number, extra = 0): ExpressionSpecification => {
+  const base: ExpressionSpecification = ["max", 0.45, ["-", 1.5, ["*", 0.11, ["get", "rank"]]]];
+  const at = (scale: number, floor: number): ExpressionSpecification =>
+    ["+", extra, ["*", factor, ["max", floor, ["*", scale, base]]]];
+  return ["interpolate", ["linear"], ["zoom"], 4, at(1.6, 1.2), 8, at(2.6, 1.8)];
+};
 
 interface Props {
   region: Region;
@@ -55,6 +68,7 @@ function style(region: Region): StyleSpecification {
       basemap: { type: "raster", url: `pmtiles://${location.origin}/${id}/basemap.pmtiles`, tileSize: 256 },
       ranges: { type: "geojson", data: region.outlines },
       peaks: { type: "geojson", data: region.peakPoints },
+      rivers: { type: "geojson", data: region.riverLines },
     },
     layers: [
       { id: "ocean", type: "background", paint: { "background-color": OCEAN } },
@@ -66,6 +80,32 @@ function style(region: Region): StyleSpecification {
       { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)" } },
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
+      // Every river at every zoom: there are few, and Natural Earth's own min_zoom (7+) is beyond
+      // the basemap's zooms. The hit layer is a wide invisible line, so rivers are easy to click.
+      // A light edge under each river keeps it apart from blue range fills and outlines.
+      {
+        id: "rivers-casing",
+        type: "line",
+        source: "rivers",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": RIVER_CASING, "line-width": riverWidth(1, 1.6) },
+      },
+      {
+        id: "rivers",
+        type: "line",
+        source: "rivers",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": RIVER, "line-width": riverWidth(1) },
+      },
+      {
+        id: "river-selected",
+        type: "line",
+        source: "rivers",
+        filter: idIn([]),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": RIVER_SELECTED, "line-width": riverWidth(2) },
+      },
+      { id: "rivers-hit", type: "line", source: "rivers", paint: { "line-color": RIVER, "line-width": 12, "line-opacity": 0 } },
       // Icons only: text would need glyph files. Density comes from the pipeline's min_zoom
       // (pipeline/features/peaks.py), so icons may overlap and never flicker.
       {
@@ -145,12 +185,25 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
       tip.setLngLat(p.coord).setText(h ? `${peakName(p)} · ${h.value.toLocaleString("en-GB")} m` : peakName(p)).addTo(map);
     });
     map.on("mouseleave", "peaks", () => tip.remove());
-    map.on("click", "ranges-hit", (e: MapLayerMouseEvent) => {
+    map.on("mousemove", "rivers-hit", (e: MapLayerMouseEvent) => {
+      const r = region.riverById.get(String(e.features?.[0]?.properties?.id));
+      if (r) tip.setLngLat(e.lngLat).setText(r.name).addTo(map);
+    });
+    map.on("mouseleave", "rivers-hit", () => tip.remove());
+    // A click on a river picks the river, not the range under it.
+    const riverAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["rivers-hit"] })[0];
+    map.on("click", "rivers-hit", (e: MapLayerMouseEvent) => {
       const id = e.features?.[0]?.properties?.id;
       if (id) pick.current(String(id));
     });
-    map.on("mouseenter", "ranges-hit", () => (map.getCanvas().style.cursor = "pointer"));
-    map.on("mouseleave", "ranges-hit", () => (map.getCanvas().style.cursor = ""));
+    map.on("click", "ranges-hit", (e: MapLayerMouseEvent) => {
+      const id = e.features?.[0]?.properties?.id;
+      if (id && !riverAt(e)) pick.current(String(id));
+    });
+    for (const layer of ["ranges-hit", "rivers-hit"]) {
+      map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
+    }
     return () => {
       setReady(false);
       map.remove();
@@ -162,7 +215,8 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
     const map = mapRef.current;
     if (!map || !ready) return;
     const shown = region.byId.get(current)?.children ?? [];
-    const leaf = selected !== current ? [selected] : [];
+    const leaf = selected !== current && region.byId.has(selected) ? [selected] : [];
+    map.setFilter("river-selected", idIn(region.riverById.has(selected) ? [selected] : []));
     map.setFilter("ranges-hit", idIn(shown));
     map.setFilter("ranges-line", idIn(shown));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
@@ -209,6 +263,28 @@ export function MapView({ region, current, selected, colour, onPick }: Props) {
     return () => {
       marker.remove();
     };
+  }, [ready, region, selected]);
+
+  // The selected river's name, at the middle of its line (HTML, like the range labels).
+  useEffect(() => {
+    const map = mapRef.current;
+    const r = region.riverById.get(selected);
+    if (!map || !ready || !r) return;
+    const el = document.createElement("div");
+    el.className = "river-label";
+    el.textContent = r.name;
+    const marker = new Marker({ element: el, anchor: "bottom", offset: [0, -6] }).setLngLat(r.label).addTo(map);
+    return () => {
+      marker.remove();
+    };
+  }, [ready, region, selected]);
+
+  // Frame a river when it is selected. Ranges are framed by `current` below.
+  useEffect(() => {
+    const map = mapRef.current;
+    const b = region.riverById.has(selected) ? region.bounds.get(selected) : undefined;
+    if (!map || !ready || !b) return;
+    map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }, [ready, region, selected]);
 
   // Frame the current feature when it changes.

@@ -28,8 +28,13 @@ export function App() {
   }, []);
 
   // A range with sub-ranges is drilled into; a leaf is selected while its siblings stay drawn.
+  // A river is selected without changing the ranges drawn.
   const pick = useCallback(
     (id: string) => {
+      if (region?.riverById.has(id)) {
+        setSelected(id);
+        return;
+      }
       const f = region?.byId.get(id);
       if (!f || !f.in_region) return;
       if (f.children.length > 0) setCurrent(id);

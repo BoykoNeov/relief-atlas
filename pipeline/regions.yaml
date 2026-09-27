@@ -10,6 +10,9 @@
 #              to 2560x1300 browser windows), not by eye.
 #   peaks:     manifest IDs of the peak sources (pipeline/features/peaks.py): GeoNames country
 #              dumps covering the ranges, the Wikidata snapshot, Natural Earth elevation points.
+#   rivers:    manifest IDs of the river sources (pipeline/features/rivers.py): Natural Earth
+#              rivers (the basis), the Wikidata snapshot, HydroRIVERS for the gap-fill list
+#              (pipeline/features/river_gapfill.yaml, ADR 0006). Every river in the extent is drawn.
 #   basemap:   zoom range of the raster tiles, plus any override of pipeline/raster/basemap.yaml.
 #              NE II HR has about 1.85 km pixels: its detail matches zoom ~5.4 on the 256 px grid.
 
@@ -23,6 +26,10 @@ regions:
       geonames: [geonames_ma, geonames_dz, geonames_tn, geonames_es]
       wikidata: wikidata_peaks
       natural_earth: ne_10m_elevation_points
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers
+      hydrorivers: hydrorivers_af
     basemap:
       min_zoom: 3
       max_zoom: 6
