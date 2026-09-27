@@ -25,6 +25,48 @@ sources:
     sha256: 3d67de8143beba5ce427cb2c3041194079fe070b371ac0a2bce91f3bc62d9d27
     fetched: 2026-09-26
 
+  ne_10m_land:
+    name: Natural Earth 1:10m land polygons (basemap land mask)
+    licence: Public domain
+    access: download
+    version: "5.1.1"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip
+    path: natural_earth/ne_10m_land.zip
+    extract: true
+    bytes: 3269070
+    last_modified: 2022-05-13T05:21:35Z
+    server_md5: be3001f37196d2894e17aacd13ff2cc2
+    sha256: e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc
+    fetched: 2026-09-27
+
+  ne_10m_minor_islands:
+    name: Natural Earth 1:10m minor islands (not in the land layer; basemap land mask)
+    licence: Public domain
+    access: download
+    version: "4.1.0"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_minor_islands.zip
+    path: natural_earth/ne_10m_minor_islands.zip
+    extract: true
+    bytes: 314932
+    last_modified: 2021-09-04T05:51:36Z
+    server_md5: c314fd7d2894b4a8aa7401618eb2a83b
+    sha256: 47c0b3ce26df7b4dbabdbb251023918cb2f5c83462a426288f1f253da7284db2
+    fetched: 2026-09-27
+
+  ne_10m_lakes:
+    name: Natural Earth 1:10m lakes and reservoirs
+    licence: Public domain
+    access: download
+    version: "5.0.0"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip
+    path: natural_earth/ne_10m_lakes.zip
+    extract: true
+    bytes: 2349685
+    last_modified: 2021-12-08T00:46:46Z
+    server_md5: 06c430248e291f69d856f4d7f9967968
+    sha256: 0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a
+    fetched: 2026-09-27
+
   ne2_50m_lc_sr:
     name: Natural Earth II, 1:50m, land cover + shaded relief, no water
     licence: Public domain

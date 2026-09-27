@@ -25,7 +25,7 @@ Out of scope: phone and tablet support. Out of scope for MVP: accounts/sync, 3D 
 
 - **Data pipeline:** Python 3.12 with `rasterio`, `geopandas`, `shapely`, `pyproj`, `Pillow`; GDAL CLI; `tippecanoe` for vector tiles; `pmtiles` CLI.
   Environment: `uv sync` (Python 3.12 pinned in `pyproject.toml`; the `rasterio`/`pyogrio` wheels bundle GDAL, so the GDAL CLI is optional). Fetch sources with `uv run python pipeline/sources/fetch.py`.
-  Regions are defined once in `pipeline/regions.yaml`. Build a region's mountain data with `uv run python -m pipeline.features.gmba atlas` (writes `data/out/<region>/mountains.json` + `.geojson`). Internal IDs live in `pipeline/features/feature_ids.csv`, which is committed and append-only. Tests: `uv run pytest`.
+  Regions are defined once in `pipeline/regions.yaml`. Build a region's mountain data with `uv run python -m pipeline.features.gmba atlas` (writes `data/out/<region>/mountains.json` + `.geojson`). Internal IDs live in `pipeline/features/feature_ids.csv`, which is committed and append-only. Basemap tiles: `uv run python -m pipeline.raster.basemap atlas [--preview DIR]` (writes `data/out/<region>/basemap.pmtiles`; recipe in `pipeline/raster/basemap.yaml`). Tests: `uv run pytest`.
 - **Tiles:** PMTiles files (one raster basemap, one vector features file), served statically. No tile server. Tiles are in Web Mercator (the only tiling MapLibre reads).
 - **Frontend:** React + Vite + TypeScript, MapLibre GL JS. Single-page static app, no server. See `docs/decisions/0005-frontend-react-vite.md`.
 - **Projection:** MapLibre globe (vertical perspective) at continent zooms, switching to Web Mercator when zoomed in. MapLibre supports no other projection. See `docs/decisions/0002-map-engine-and-projection.md`.
@@ -83,7 +83,7 @@ When sources disagree, store all values with provenance and pick a display value
 The mockup rendered one Lambert Azimuthal Equal-Area picture per view. The app instead uses one continuous tile set (see ADR 0002), so steps 1 and 4 changed; the colour steps carry over.
 
 1. Read the NE II no-water raster; warp to **Web Mercator** (EPSG:3857) and cut into raster tiles, cubic resampling. (Mockup views used Lambert: Africa `lat_0=2 lon_0=17`, Atlas `lat_0=32 lon_0=-1` — keep for static previews only.)
-2. Color grade the focus land: saturation ×1.22, contrast ×1.10; shift greens toward olive (where G > R, blend 75% toward `rgb*[1.0,0.97,0.80] + [14,4,0]`); warm pale deserts by blending up to 18% toward `#E9CDA6` for luminance above 170.
+2. Color grade the focus land: saturation ×1.22, contrast ×1.10; shift greens toward olive (where G > R, blend 75% toward `rgb*[1.0,0.97,0.80] + [14,4,0]`; the 75% is reached gradually over G − R = 0…6, not switched on at once — see `pipeline/raster/basemap.yaml`); warm pale deserts by blending up to 18% toward `#E9CDA6` for luminance above 170.
 3. **Ocean** flat `#E8F0F2`. **Lakes** `#9EC6DA`. Coastline: soft hairline from a blurred land-mask edge, `#6E8F9C` at 35%.
 4. **Neighbouring land** (outside the focus region) is no longer baked into the raster. At runtime, draw a pale semi-opaque fill over "land minus focus region" to wash it out. This approximates the mockup's grey relief (`clip(228 + (L − 205) × 0.45, 170, 245)`) but is not identical.
 5. Rasterize masks at 3× supersampling for anti-aliased edges. Render at 2× for retina.

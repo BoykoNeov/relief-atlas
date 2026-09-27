@@ -5,6 +5,8 @@
 #              extracted; its ancestors are kept too, for the breadcrumb.
 #   bbox:      [west, south, east, north] in degrees (EPSG:4326). Map extent for basemap tiles
 #              and the app's initial view. Wider than the ranges, to show surrounding land and sea.
+#   basemap:   zoom range of the raster tiles, plus any override of pipeline/raster/basemap.yaml.
+#              NE II HR has about 1.85 km pixels: its detail matches zoom ~5.4 on the 256 px grid.
 
 regions:
 
@@ -12,3 +14,6 @@ regions:
     name: North-west Africa / Atlas Mountains
     gmba_root: 19041   # Maghreb Mountains: Atlas Mountains + Rif
     bbox: [-14.0, 26.0, 12.0, 39.0]
+    basemap:
+      min_zoom: 3
+      max_zoom: 6

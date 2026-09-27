@@ -1,0 +1,43 @@
+# Natural-colour basemap recipe (CLAUDE.md, "Basemap rendering recipe"). Shared by all regions;
+# a region can override any key under `basemap:` in pipeline/regions.yaml.
+
+source: ne2_hr_lc_sr        # manifest id of the Natural Earth II raster (no-water variant)
+source_pad_deg: 0.5         # read this much beyond the region bbox, so resampling has neighbours
+
+# Tiles: 512 px images on the standard 256 px XYZ grid ("render at 2x for retina").
+# The MapLibre raster source must declare tileSize: 256 to match.
+tile_px: 512
+grid_px: 256
+webp_quality: 90
+
+# Colour grading, applied once to the whole region before any warping or tiling, so tiles and
+# zoom levels cannot drift apart.
+saturation: 1.22            # like PIL ImageEnhance.Color: grey + f * (rgb - grey)
+contrast: 1.10              # like PIL ImageEnhance.Contrast, but the pivot is the mean
+                            # luminance of land pixels in the region, computed once (logged)
+olive:                      # where G > R, blend toward rgb * multiply + add
+  weight: 0.75
+  multiply: [1.0, 0.97, 0.80]
+  add: [14, 4, 0]
+  ramp: 6                   # weight rises linearly over G - R in 0..6 instead of switching at
+                            # G > R (0 = hard switch). The hard switch drops blue ~28 levels in
+                            # one step and left hard-edged yellow blotches in the Middle Atlas.
+desert:                     # warm pale deserts; "up to 18%" read as a linear ramp from 0 at
+  colour: "#E9CDA6"         # luminance 170 to 18% at luminance 255
+  max_weight: 0.18
+  from_luminance: 170
+
+# Water and coast.
+ocean: "#E8F0F2"
+lake: "#9EC6DA"
+coast:                      # soft hairline from the blurred land-mask edge
+  colour: "#6E8F9C"
+  opacity: 0.35
+  blur_px: 0.8
+supersample: 3              # masks are rasterized at 3x and averaged down, for smooth edges
+
+# NE II "no water" paints the sea near-white. Source pixels at or above this on all three
+# bands are treated as sea and replaced by nearby land colour before resampling, so the
+# white cannot bleed into coastal land.
+source_sea_min: 250
+fill_search_px: 20

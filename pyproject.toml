@@ -12,6 +12,7 @@ dependencies = [
     "rasterio",
     "requests",
     "shapely",
+    "pmtiles>=3.8.1",
 ]
 
 [dependency-groups]
