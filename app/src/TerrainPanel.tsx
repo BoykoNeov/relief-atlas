@@ -164,8 +164,8 @@ export function TerrainPanel({ region, terrain: t, onPick }: Props) {
         <p>{t.note}</p>
         {range && (
           <p>
-            The mountain inventory used for ranges (GMBA) also outlines {displayName(range)}, usually only the rugged
-            part of the {TERRAIN_KINDS[t.type]}, so the two areas differ.
+            The mountain inventory used for ranges (GMBA) has a range for the same feature, {displayName(range)}. Its
+            outline is drawn by different rules and can differ widely from this one, in size and in place.
           </p>
         )}
         {region.terrain.note && <p>{region.terrain.note}</p>}
