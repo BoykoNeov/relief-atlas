@@ -103,11 +103,27 @@ The owner asked for the terrain items listed under Terrain above, and for a way 
 
 The two items are fetched because an outline names them, whatever their class; the Asia terrain snapshot was taken again for them. Against the previous one it gains only those two items and the label of the peneplain class; three items list their classes in another order.
 
-**Result:** 328 terrain features in Asia (5 fewer), 64 outlined, 30 linked to a GMBA range. The Kazakh Uplands' label now appears from zoom 3, and the label spacing moves its neighbours: Betpak-Dala and the Turgay Plateau from zoom 3 to 4, Kyzyl Kum from 4 to 5.5, the Kazakh semi-desert and Kazakh Steppe from 4 to 4.5; Aral Karakum, the Turan Depression and the Golodnaya Steppe appear earlier. Kyzyl Kum (73 sitelinks) moving later shows a weakness of the label spacing (`min_zooms`), not of the data: labels are placed one zoom at a time and stay placed, so at zoom 3.5, where the Karakum Desert still blocks Kyzyl Kum, the less-known Aral Karakum (32) fits and is placed, and from zoom 4 it and the Turan Depression (47) block Kyzyl Kum until 5.5. Not changed; a rule that reserves room for a better-known label blocked only for now would fix it. The Atlas and Africa are unchanged (rebuilt and compared byte for byte).
+**Result:** 328 terrain features in Asia (5 fewer), 64 outlined, 30 linked to a GMBA range. The Kazakh Uplands' label now appears from zoom 3, and the label spacing moves its neighbours: Betpak-Dala and the Turgay Plateau from zoom 3 to 4, Kyzyl Kum from 4 to 5.5, the Kazakh semi-desert and Kazakh Steppe from 4 to 4.5; Aral Karakum, the Turan Depression and the Golodnaya Steppe appear earlier. Kyzyl Kum (73 sitelinks) moving later shows a weakness of the label spacing (`min_zooms`), not of the data: labels are placed one zoom at a time and stay placed, so at zoom 3.5, where the Karakum Desert still blocks Kyzyl Kum, the less-known Aral Karakum (32) fits and is placed, and from zoom 4 it and the Turan Depression (47) block Kyzyl Kum until 5.5. Not changed; a rule that reserves room for a better-known label blocked only for now would fix it (done in stage 5). The Atlas and Africa are unchanged (rebuilt and compared byte for byte).
 
 **Peak names.** `peak_overrides.yaml` has a `name` section: one entry per peak, keyed on any of its source IDs, giving the name to show. It is applied after matching, so it cannot change which records merge. The name must be one the peak's own records give (a GeoNames name or alternate name, a Wikidata label, a Natural Earth name), or the build stops: an entry picks a name, it never makes one up. The build prints a note when the name rule already gives that name, so the entry can go. One entry: Mount Hermon (GeoNames 169612's name) for "Mount Hermon Summit". Only that peak changed in Asia; the Atlas and Africa are unchanged.
 
 **Found, not fixed: Mount Hermon's own Wikidata item is missing.** Mount Hermon (Q215471, 65 sitelinks, linked to GeoNames 169612) is not in the Asia peak snapshot. The query matches an item's best-ranked country (`wdt:P17`), and Hermon's is "Israeli-occupied territories" (Q575187; Syria at normal rank, Lebanon deprecated), which is not in the country list. So Hermon counts as a one-article peak and first appears at zoom 10. Other peaks in disputed places are likely missed the same way. Matching every non-deprecated country (`p:P17/ps:P17`) and taking the peak snapshots again would fix it; the name entry would then print that it is no longer needed.
+
+## Stage 5: label spacing, a terrain review, overlapping labels (2026-09-29)
+
+The owner asked for three of the open items: Kyzyl Kum's late label, a wider review of terrain classes and duplicates, and the overlapping group labels.
+
+**Label spacing holds room for a label blocked only for now.** Terrain labels are placed zoom by zoom, better-known first (`min_zooms`). Now a label that is crowded out at one zoom but would fit at the next keeps its room at that zoom: a less-known label near it waits. A label crowded out for longer holds nothing, so one blocked label does not empty the map around it. Tried first and not kept: holding room for every crowded label. It also brought Kyzyl Kum to zoom 4 but held back well-known labels behind blocked ones (Dasht-e Lut from 3 to 4) and showed 20 labels at zoom 3 in Asia instead of 26.
+
+Kyzyl Kum now appears at zoom 4 (was 5.5), the Thar Desert at 4 (5.5), the Negev at 5.5 (7), the Yunnan-Guizhou Plateau at 3.5 (4.5). The price is a little fewer labels at middle zooms, since a held room stays empty for one step, and some less-known labels coming later, each behind a better-known neighbour: the Sichuan Basin (30 sitelinks) from 3 to 4.5 behind the Yunnan-Guizhou Plateau (39), Aral Karakum from 3.5 to 5. Labels shown at zooms 3 / 4 / 5 / 6:
+
+| | before | after |
+|---|---|---|
+| Asia | 26 / 63 / 123 / 210 | 22 / 60 / 119 / 201 |
+| Africa | 11 / 33 / 64 / 126 | 9 / 32 / 63 / 124 |
+| Atlas | 2 / 6 / 18 / 33 | 1 / 6 / 17 / 32 |
+
+53 labels moved in Asia, 23 in Africa, 9 in the Atlas. In Africa and the Atlas the Grand Erg Occidental (25) now shows from zoom 3.5 (was 5) and Erg Chebbi (23) from 5 (was 3). Peaks and rivers use the same spacing without the rule, and are unchanged: with thousands of peaks, and a peak's rank not the same measure as its earliest zoom, the rule was not tried there.
 
 ## Consequences
 

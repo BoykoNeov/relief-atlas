@@ -339,7 +339,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
                             and b["outline"].contains(shapely.Point(f["label"]))), None)
     fg = [f for f in feats if not f["background"]]
     sitelinks = [f["it"].get("sitelinks", 0) for f in fg]
-    zooms = min_zooms([f["label"] for f in fg], sitelinks, LABEL_SPACING_PX, [zoom_floor(n) for n in sitelinks])
+    zooms = min_zooms([f["label"] for f in fg], sitelinks, LABEL_SPACING_PX, [zoom_floor(n) for n in sitelinks],
+                      hold=True)
     for f, z in zip(fg, zooms):
         f["min_zoom"] = z
 

@@ -41,6 +41,20 @@ def test_zoom_floor_keeps_a_minor_point_from_blocking_a_major_one():
     assert all(z >= f for z, f in zip(zooms, floors))
 
 
+def test_hold_keeps_room_for_a_point_crowded_only_for_now():
+    # Karakum, Kyzyl Kum, Turan Depression, Aral Karakum (Asia, ADR 0010 stage 5). Karakum crowds
+    # Kyzyl Kum out at zoom 3.5 only; without holding its room, Aral Karakum takes it there, and it
+    # and the Turan Depression keep Kyzyl Kum off the map until zoom 5.5.
+    coords = [[58.46, 40.64], [63.41, 43.75], [63.3, 42.32], [63.02, 46.69]]
+    scores = [91, 73, 47, 32]
+    floors = [terrain.zoom_floor(s) for s in scores]
+    loose = peaks.min_zooms(coords, scores, terrain.LABEL_SPACING_PX, floors)
+    held = peaks.min_zooms(coords, scores, terrain.LABEL_SPACING_PX, floors, hold=True)
+    assert loose[1] > loose[3]
+    assert held[1] < held[2] and held[1] < held[3]
+    assert held[1] <= 4.0
+
+
 @pytest.fixture(scope="module")
 def atlas(tmp_path_factory):
     id_file = tmp_path_factory.mktemp("ids") / "feature_ids.csv"

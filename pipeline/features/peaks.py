@@ -385,11 +385,17 @@ def importance(peak: dict) -> float:
 
 
 def min_zooms(coords: list, scores: list[float], spacing_px: float = SPACING_PX,
-              floors: list[float] | None = None) -> list[float]:
+              floors: list[float] | None = None, hold: bool = False) -> list[float]:
     """First zoom at which each point is shown, so shown points stay `spacing_px` apart.
 
     `floors`: per point, the earliest zoom it may take. A point below its floor is not placed, so
     it cannot take the room of a more important point that is placed later.
+
+    `hold`: a point past its floor, crowded out at this zoom but not at the next, keeps its room at
+    this zoom, so a less important point near it cannot take it. Without it, the less important
+    neighbour fills the gap one step before the crowding lets up, then crowds the better-known
+    point out for several zooms more (Kyzyl Kum, ADR 0010 stage 5). A point crowded for longer
+    holds nothing, so one blocked point does not empty the map around it.
 
     Zoom by zoom, points not yet shown are tried from most to least important; one is shown
     when no point already shown at this zoom is closer than SPACING_PX. A point shown at one
@@ -409,17 +415,22 @@ def min_zooms(coords: list, scores: list[float], spacing_px: float = SPACING_PX,
 
         for i in shown:
             put(i)
+        held: set[int] = set()
         for i in order:
             if result[i] < ZOOM_MAX or i in grid.get((int(xy[i, 0] // cell), int(xy[i, 1] // cell)), ()):
                 continue
             if floors is not None and z < floors[i]:
                 continue
             cx, cy = int(xy[i, 0] // cell), int(xy[i, 1] // cell)
-            near = (j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ()))
+            near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((cx + dx, cy + dy), ())]
             if all(math.hypot(*(xy[j] - xy[i])) >= cell for j in near):
                 result[i] = float(z)
                 shown.append(i)
                 put(i)
+            elif hold and all(math.hypot(*(xy[j] - xy[i])) >= cell / 2 ** ZOOM_STEP
+                              for j in near if j not in held):
+                held.add(i)
+                put(i)  # the grid is rebuilt at each zoom, so it holds the room at this zoom only
     return result
 
 
