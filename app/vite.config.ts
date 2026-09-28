@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { REGION } from "./src/region";
+import { REGION } from "./src/region.ts";
 
 const OUT = fileURLToPath(new URL("../data/out", import.meta.url));
 
