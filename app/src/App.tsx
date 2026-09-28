@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { loadRegion, REGION, type Region } from "./data";
+import { loadRegion, type Region } from "./data";
+import { REGION } from "./region";
 import { MapView } from "./MapView";
 import { Panel } from "./Panel";
 import { Tree } from "./Tree";

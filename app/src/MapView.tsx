@@ -123,8 +123,8 @@ function style(region: Region): StyleSpecification {
       { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)" } },
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
-      // Rivers from the zoom the pipeline gives them (min_zoom; 0 in the Atlas, where every river is
-      // drawn at every zoom). The hit layer is a wide invisible line, so rivers are easy to click.
+      // Rivers from the zoom the pipeline gives them (min_zoom; 0 for every river in a region without
+      // `zoom_shift`). The hit layer is a wide invisible line, so rivers are easy to click.
       // A light edge under each river keeps it apart from blue range fills and outlines.
       {
         id: "rivers-casing",

@@ -34,6 +34,9 @@
 
 regions:
 
+  # Test region, not shown by the app (retired from it 2026-09-28, ADR 0009): the Africa map holds
+  # everything it has except ten European rivers. Small enough to build in about a minute, so the
+  # pipeline's tests run on it, and some read its outputs in data/out/atlas: do not delete them.
   atlas:
     name: North-west Africa / Atlas Mountains
     gmba_root: 19041   # Maghreb Mountains: Atlas Mountains + Rif

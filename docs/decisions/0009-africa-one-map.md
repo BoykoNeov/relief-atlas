@@ -15,7 +15,7 @@ The owner's decisions (2026-09-27):
 
 ## Decision
 
-**Region `africa`** in `pipeline/regions.yaml`, built by the same steps as the Atlas. The app shows it by default; `?region=atlas` shows the Atlas.
+**Region `africa`** in `pipeline/regions.yaml`, built by the same steps as the Atlas. The app shows it by default; `?region=atlas` shows the Atlas (until 2026-09-28, see "The Atlas leaves the app").
 
 **Top ranges.** GMBA puts Africa (`12154`) at level 1, with Madagascar, Bioko and São Tomé inside it. It files the Canary Islands (`14267`), Madeira (`11592`) and Cape Verde (`14268`) under Atlantic Ocean > Mid Atlantic Islands > Macaronesian Islands, and the Comoro Islands (`14286`), Mascarene Islands (`13020`), Seychelles (`14291`) and Socotra Archipelago (`18876`) under Indian Ocean. The Azores (Macaronesian, but European), Saint Helena, Ascension and Tristan da Cunha are left out. `gmba_root` takes a list. With several top ranges, the index gets a top entry for the region ("Africa and nearby islands", ID `africa`): no outline, no source, no internal feature ID, a note saying what it groups. It is a navigation node, not a feature, so it never enters `feature_ids.csv` or a quiz.
 
@@ -117,10 +117,18 @@ Result: 93 entries, 94 fewer peaks in Africa (26,119) and 37 fewer in the Atlas 
 - `peaks.json` for Africa is 11 MB, loaded whole at start (about 1.3 s from the local dev server, cached). Fine for a private app; split it by range or zoom if it grows.
 - Range and terrain labels are HTML markers without collision handling (CLAUDE.md), so at continent zoom some overlap (Madeira and Erg Chebbi, Danakil Desert and Socotra). MapLibre glyph labels would fix this.
 
+## The Atlas leaves the app (2026-09-28)
+
+Checked by internal ID against the builds of stage 3: every range (57), peak (10,887) and terrain feature (48) of the Atlas region is in the Africa map. Of its 26 rivers, the ten European ones (Ebro, Tagus, Douro, Tiber and others) are not, by design (stage 1). The other differences are also by choice: the Africa map simplifies GMBA outlines from level 3 down and draws small rivers only when zoomed in.
+
+The owner's choice: the Atlas is hidden from the app but kept in the pipeline as its test region. The pipeline's tests build it in about a minute, where Africa would take much longer (26,119 peaks against 10,887), and some tests read its outputs in `data/out/atlas`, so they stay. Its three Wikidata snapshots stay too.
+- The app always shows Africa. The region is named once, in `app/src/region.ts`; `?region=` is no longer read.
+- `vite build` copies only that region's outputs into `app/dist` (the whole of `data/out` before). The dev server still serves all of `data/out`, but the app asks only for Africa's files.
+- The ten European rivers can no longer be seen in the app.
+
 ## Next stages (not decided, listed so they are not forgotten)
 
 - Peaks: two records of one peak under unrelated names and without stated heights are not caught by the stage-3 review (it needs a similar name, a shared height or a record outside GeoNames). A DEM snapping step (ADR 0007) would show which points share a summit.
 - Rivers: rivers with fewer than 20 sitelinks; the Ruvyironza; the Forcados and other delta channels, which HydroRIVERS lacks.
 - Terrain points: whether the sitelink rule should count only Wikipedias other than Cebuano (see stage 2). It would drop many small points on both maps.
 - Terrain points whose Wikidata item is a region more than a landform (Kordofan, Kaokoveld) are kept as Wikidata classes them.
-- When the Africa map covers everything the Atlas map shows, retire the Atlas region. As of stage 2 it holds everything the Atlas shows except rivers outside Africa.

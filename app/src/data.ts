@@ -186,9 +186,6 @@ export interface Region {
   neighbours: FeatureCollection | null;
 }
 
-/** The region shown: `?region=atlas` in the address, else all of Africa. */
-export const REGION = new URLSearchParams(location.search).get("region") ?? "africa";
-
 export async function loadRegion(region: string): Promise<Region> {
   const [index, outlines, peaks, rivers, riverLines, terrain, terrainOutlines, land, neighbours] = await Promise.all([
     fetchJson<RegionIndex>(`/${region}/mountains.json`),
