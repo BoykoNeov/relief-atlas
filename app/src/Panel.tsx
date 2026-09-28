@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   ancestry,
   displayName,
@@ -6,6 +7,7 @@ import {
   peakHeight,
   peakName,
   SOURCE_NAMES,
+  TERRAIN_KINDS,
   type Feature,
   type Peak,
   type Region,
@@ -39,6 +41,7 @@ export function Panel({ region, selected, onPick }: Props) {
   const area = mappedArea(f);
   const children = f.children.map((c) => region.byId.get(c)).filter((c): c is Feature => !!c);
   const otherNames = Object.entries(f.names).filter(([lang, n]) => lang !== "en" && n !== f.name);
+  const alsoTerrain = region.terrainByRange.get(f.id) ?? [];
   const peakInfo = region.peaks.ranges[f.id];
   const top = (peakInfo?.highest_peaks ?? []).map((id) => region.peakById.get(id)).filter((p): p is Peak => !!p);
   const highest = top[0];
@@ -96,6 +99,17 @@ export function Panel({ region, selected, onPick }: Props) {
             </dd>
           </>
         )}
+        {alsoTerrain.map((t) => (
+          <Fragment key={t.id}>
+            <dt>Also a {TERRAIN_KINDS[t.type]}</dt>
+            <dd>
+              <button className="link" onClick={() => onPick(t.id)}>
+                {t.name}
+              </button>
+              <span className="muted"> · {t.outline ? "approximate extent" : "location only"}</span>
+            </dd>
+          </Fragment>
+        ))}
         {f.countries.length > 0 && (
           <>
             <dt>Countries</dt>

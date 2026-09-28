@@ -1,0 +1,124 @@
+"""The hand review of the Africa map outside the north-west (ADR 0009, stage 2): peak heights where
+merged records disagree, reviewed fixes that apply only where their records exist, Natural Earth
+river fixes, and plateaus linked to the GMBA ranges that outline them. Synthetic data where
+possible; the checks against real files skip when the data is not there."""
+
+from __future__ import annotations
+
+import json
+import shutil
+
+import geopandas as gpd
+import pandas as pd
+import pytest
+
+from pipeline.config import OUT, load_region
+from pipeline.features import peaks, rivers, terrain
+from pipeline.features.ids import ID_FILE
+
+AFRICA = load_region("africa")
+SOURCES = rivers.manifest()
+
+
+def geonames(rows: dict) -> pd.DataFrame:
+    """GeoNames peak records: {geonameid: elevation}."""
+    return pd.DataFrame(
+        [{"geonameid": g, "name": f"gn{g}", "lon": 0.0, "lat": 0.0, "elevation": h, "dem": float("nan"),
+          "fcode": "MT"} for g, h in rows.items()]
+    ).set_index("geonameid")
+
+
+def item(qid: str, height: float, sitelinks: int, geonames_ids=()) -> dict:
+    return {"qid": qid, "labels": {"en": qid}, "heights_m": [height], "sitelinks": sitelinks,
+            "coords": [[0.0, 0.0]], "classes": ["Q8502"], "geonames": list(geonames_ids)}
+
+
+def test_merged_heights_most_agreed_first_then_best_known_item():
+    # Mount Speke: the main item says 4,890 m, a bot item 4,990 m, one GeoNames record each. A tie,
+    # so the best-known item (most sitelinks) decides; its QID sorting later must not matter.
+    gn = geonames({"205425": 4890, "226220": 4990})
+    wd = {"Q838875": item("Q838875", 4890, 17), "Q31395867": item("Q31395867", 4990, 1)}
+    keys = [("geonames", "205425"), ("geonames", "226220"), ("wikidata", "Q838875"), ("wikidata", "Q31395867")]
+    rec = peaks.describe(keys, gn, wd, {})
+    assert [(h["source"], h["value"]) for h in rec["heights"]] == [
+        ("wikidata", 4890), ("wikidata", 4990), ("geonames", 4890), ("geonames", 4990)]
+    # Zerhoun: the better-known item says 1,025 m, the other item and GeoNames 1,118 m. Agreement wins.
+    gn = geonames({"2526033": 1118})
+    wd = {"Q8069401": item("Q8069401", 1025, 9), "Q19286550": item("Q19286550", 1118, 2)}
+    keys = [("geonames", "2526033"), ("wikidata", "Q8069401"), ("wikidata", "Q19286550")]
+    assert peaks.describe(keys, gn, wd, {})["heights"][0] == {
+        "value": 1118, "source": "wikidata", "note": "Q19286550, P2044 elevation above sea level"}
+
+
+def test_peak_merges_apply_only_where_their_records_are():
+    gn = geonames({"1": 1000, "2": 1000})
+    wd = [item("Q5", 1000, 3, ["1"])]
+    ne = gpd.GeoDataFrame({"ne_id": [], "wikidataid": []}, geometry=[], crs="EPSG:4326")
+    elsewhere = {"same_peak": [[("geonames", "157976"), ("wikidata", "Q7296")]], "not_a_peak": set()}
+    recs, _ = peaks.merge(gn, wd, ne, elsewhere)  # Kilimanjaro's records are not in this region: skipped
+    assert len(recs) == 2
+    here = {"same_peak": [[("geonames", "2"), ("wikidata", "Q5")]], "not_a_peak": set()}
+    assert len(peaks.merge(gn, wd, ne, here)[0]) == 1
+    typo = {"same_peak": [[("geonames", "2"), ("wikidata", "Q55")]], "not_a_peak": set()}
+    with pytest.raises(ValueError, match="not found"):
+        peaks.merge(gn, wd, ne, typo)
+
+
+@pytest.mark.skipif(not rivers.ne_path(SOURCES["ne_10m_rivers"]).exists(), reason="Natural Earth rivers not fetched")
+def test_natural_earth_river_fixes_are_applied_on_read():
+    ne = rivers.read_natural_earth(SOURCES["ne_10m_rivers"], AFRICA["bbox"]).set_index("ne_id")
+    assert not {1159113913, 1159113931, 1159113967} & set(ne.index)  # the Suez and Ismailiya canals
+    assert ne.at[1159118697, "wikidataid"] == "Q320649"   # a piece of the Kunene joins the Cunene
+    assert ne.at[1159127295, "wikidataid"] == "Q913801"   # Lukenie, not a one-article namesake
+    assert ne.at[1159110017, "wikidataid"] == "Q4771055"  # "Cess" is the Cestos
+    assert not isinstance(ne.at[1159127801, "wikidataid"], str)  # Lua: its item was a stream 700 km away
+
+
+needs_africa = pytest.mark.skipif(
+    not all(terrain.raw_file(SOURCES[s]).exists() for k, s in AFRICA["terrain"].items() if k != "note")
+    or not (OUT / "africa" / "mountains.json").exists(),
+    reason="Africa terrain sources not fetched or GMBA step not run",
+)
+
+
+@pytest.fixture(scope="module")
+def africa_terrain(tmp_path_factory):
+    id_file = tmp_path_factory.mktemp("ids") / "feature_ids.csv"
+    shutil.copy(ID_FILE, id_file)
+    before = id_file.read_bytes()
+    index = terrain.build(AFRICA, id_file=id_file)
+    return index, id_file.read_bytes() == before
+
+
+@needs_africa
+def test_africa_terrain_ids_already_committed(africa_terrain):
+    assert africa_terrain[1], "Africa build added IDs: run `python -m pipeline.features.terrain africa` and commit feature_ids.csv"
+
+
+@needs_africa
+def test_africa_terrain_review(africa_terrain):
+    index, _ = africa_terrain
+    feats = index["features"]
+    named = lambda n: [f for f in feats if f["name"] == n]  # noqa: E731
+    # One feature per landform: outline and point merged, a redirect followed.
+    for name in ("Libyan Plateau", "Great Karoo", "Masai Steppe"):  # Wikidata's spelling wins
+        assert len(named(name)) == 1, name
+    assert not named("Maasai Steppe")
+    calanshio = named("Calanshio Sand Sea")
+    assert len(calanshio) == 1 and calanshio[0]["outline"] and calanshio[0]["type"] == "erg"
+    assert named("Sahel")[0]["source_ids"]["wikidata"] == "Q66065"
+    # Not landforms we draw.
+    for name in ("Sinai Peninsula", "Kebira Crater", "Achada Santo António"):
+        assert not named(name), name
+    assert named("Giza Plateau")[0]["type"] == "plateau"
+    assert named("Azande Plateau")
+
+    # Plateaus that GMBA also outlines are linked to that range, by Wikidata ID or a reviewed entry.
+    with (OUT / "africa" / "mountains.json").open(encoding="utf-8") as f:
+        ranges = {m["id"]: m for m in json.load(f)["features"]}
+    assert all(f["range"] in ranges for f in feats if f["range"])
+    assert ranges[named("Fouta Djallon")[0]["range"]]["source_ids"]["gmba"] == 11339
+    assert ranges[named("Tagant")[0]["range"]]["source_ids"]["gmba"] == 19784
+    assert named("Karoo")[0]["range"] == named("Great Karoo")[0]["range"]
+    assert not named("Sahara")[0]["range"]
+    assert index["stats"]["also_ranges"] >= 25

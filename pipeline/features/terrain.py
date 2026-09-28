@@ -26,6 +26,11 @@ Earth's class, unless terrain_overrides.yaml says otherwise.
 The Sahara is a background region: it has no click area of its own and is the parent of every
 feature, outlined or not, whose label point lies inside its outline.
 
+Some plateaus are also GMBA mountain ranges (Fouta Djallon, Jos Plateau): GMBA outlines the rugged
+part, Natural Earth or Wikidata the whole plateau. Both are kept (the owner's choice, 2026-09-28) and
+linked: `range` is the GMBA range with the same Wikidata ID, or the one terrain_overrides.yaml names.
+So the region's mountains.json (pipeline/features/gmba.py) must be built first.
+
 Writes data/out/<region>/terrain.json (index) and terrain.geojson (outlines, joined by `id`).
 
 Usage:
@@ -112,7 +117,7 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
     """{section: {key: entry}}, keys as in feature_ids.csv; `same` is keyed on its Wikidata ID."""
     with path.open(encoding="utf-8") as f:
         o = yaml.safe_load(f) or {}
-    out = {s: {override_key(e): e for e in o.get(s) or []} for s in ("drop", "type", "name")}
+    out = {s: {override_key(e): e for e in o.get(s) or []} for s in ("drop", "type", "name", "wikidata", "range")}
     out["same"] = {e["wikidata"]: e for e in o.get("same") or []}
     out["point_notes"] = {e["point"]: e["public_note"].strip() for e in o.get("drop") or [] if "point" in e}
     return out
@@ -127,6 +132,9 @@ def outlined(region: dict, sources: dict, overrides: dict) -> gpd.GeoDataFrame:
     ids = [region["terrain"][k] for k in NE_LAYERS if k in region["terrain"]]
     land = focus(region)
     ne = gpd.pd.concat([read_natural_earth(sources[i], region["bbox"], i, land) for i in ids], ignore_index=True)
+    # Reviewed corrections of Natural Earth's Wikidata links.
+    fixes = [overrides["wikidata"].get(ne_key(r)) for r in ne.itertuples()]
+    ne["WIKIDATAID"] = [f["wikidata"] if f else q for f, q in zip(fixes, ne["WIKIDATAID"])]
     dropped = [ne_key(r) in overrides["drop"] for r in ne.itertuples()]
     keep = (ne["inside"] >= MIN_INSIDE) & ~gpd.pd.Series(dropped, index=ne.index)
     return ne[keep].reset_index(drop=True)
@@ -191,6 +199,18 @@ def capitalised(name: str | None) -> str | None:
     return name[:1].upper() + name[1:] if name else name
 
 
+def ranges_by(region: dict) -> tuple[dict, dict]:
+    """The region's GMBA ranges by Wikidata ID and by GMBA ID: {source ID: internal ID}."""
+    path = OUT / region["id"] / "mountains.json"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing: run `python -m pipeline.features.gmba {region['id']}` first")
+    with path.open(encoding="utf-8") as f:
+        feats = [x for x in json.load(f)["features"] if x.get("in_region") and x["type"] == "mountain_range"]
+    by_wd = {x["source_ids"]["wikidata"]: x["id"] for x in feats if x["source_ids"].get("wikidata")}
+    by_gmba = {x["source_ids"]["gmba"]: x["id"] for x in feats if x["source_ids"].get("gmba")}
+    return by_wd, by_gmba
+
+
 def fixed(overrides: dict, section: str, keys: list) -> dict | None:
     return next((overrides[section][k] for k in keys if k in overrides[section]), None)
 
@@ -237,6 +257,14 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     if missing:
         raise ValueError(f"Wikidata snapshot lacks {missing}: delete {raw_file(src[cfg['wikidata']])} and run "
                          f"pipeline/sources/fetch.py {cfg['wikidata']}")
+    # An item with neither a class nor a label is almost always a redirect to another item (the
+    # query does not follow redirects): Natural Earth's Libyan Plateau pointed at one.
+    blank = [q for q in ne["WIKIDATAID"] if isinstance(q, str) and q
+             and not items[q].get("instance_of") and not items[q].get("labels")]
+    if blank:
+        raise ValueError(f"Wikidata items {blank} have no class and no label, likely redirects: add a `wikidata` "
+                         f"entry to terrain_overrides.yaml naming the item they redirect to")
+    range_by_wd, range_by_gmba = ranges_by(region)
 
     same = {e["ne_id"]: q for q, e in overrides["same"].items()}
     feats = []
@@ -246,7 +274,10 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         ne_id = int(row.NE_ID)
         keys = [("wikidata", q)] * bool(q) + [("natural_earth", str(i)) for i in row.NE_IDS]
         also = items.get(same.get(ne_id), {})
-        if also:  # a reviewed duplicate: its names fill gaps, its sitelinks count
+        if also and not q:  # a reviewed match for an outline without a Wikidata item: it is that item
+            q, it = also["qid"], also
+            keys.insert(0, ("wikidata", q))
+        elif also:  # a reviewed duplicate: its names fill gaps, its sitelinks count
             keys.append(("wikidata", also["qid"]))
             it = {**it, "labels": {**also.get("labels", {}), **it.get("labels", {})},
                   "sitelinks": max(it.get("sitelinks", 0), also.get("sitelinks", 0))}
@@ -295,7 +326,18 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         })
     feats = [f for f in feats if f["name"]]
 
-    for f, i in zip(feats, assign_linked([f["keys"] for f in feats], id_file)):
+    for f in feats:
+        link = fixed(overrides, "range", f["keys"])
+        wds = [k[1] for k in f["keys"] if k[0] == "wikidata"]
+        f["range"] = (range_by_gmba.get(link["gmba"]) if link
+                      else next((range_by_wd[q] for q in wds if q in range_by_wd), None))
+        if link and not f["range"]:
+            raise ValueError(f"terrain_overrides.yaml links {f['name']} to GMBA {link['gmba']}, not a range of this region")
+
+    # Reviewed merges (`same`, corrected Wikidata links) may join features that had IDs of their own.
+    reviewed = frozenset({("wikidata", q) for q in overrides["same"]}
+                         | {("wikidata", e["wikidata"]) for e in overrides["wikidata"].values()})
+    for f, i in zip(feats, assign_linked([f["keys"] for f in feats], id_file, may_merge=reviewed)):
         f["id"] = i
     # Parent: a background region whose outline contains the feature's label point.
     for f in feats:
@@ -345,6 +387,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "countries": [country(q) for q in it.get("countries") or []],
             "sitelinks": it.get("sitelinks", 0),
             "source_ids": {"wikidata": f["wikidata"], "ne": f["ne_id"], "geonames": f["geonames"]},
+            "range": f["range"],
             "note": " ".join(note),
         })
         if f["outline"] is not None:
@@ -364,7 +407,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
                     for s in [cfg[k] for k in NE_LAYERS if k in cfg] + [cfg["wikidata"]]},
         **({"note": " ".join(cfg["note"].split())} if cfg.get("note") else {}),
         "stats": {"features": len(index), "outlined": len(features),
-                  "points": len(index) - len(features)},
+                  "points": len(index) - len(features), "also_ranges": sum(bool(f["range"]) for f in index)},
         "features": index,
         "_geojson": {"type": "FeatureCollection", "features": features},
     }

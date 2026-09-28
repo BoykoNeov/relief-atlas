@@ -17,7 +17,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // pass its URL explicitly.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
-import { displayName, peakHeight, peakName, terrainLabelClass, type Region } from "./data";
+import { displayName, peakHeight, peakName, terrainLabelClass, type Region, type Terrain } from "./data";
 
 // Set once per page, not per map.
 if (import.meta.env.PROD) setWorkerUrl(workerUrl);
@@ -176,6 +176,12 @@ function riversAt(zoom: number): FilterSpecification {
 const RIVER_LAYERS = ["rivers-casing", "rivers", "rivers-hit"];
 
 /** A small triangle with a light halo, drawn at 2x for sharp edges. */
+/** Whether a plain, plateau or desert has its name on the map: always when selected or a background
+ * region, else from the zoom the pipeline chose (min_zoom). */
+function terrainLabelShown(t: Terrain, selected: string, zoomStep: number): boolean {
+  return t.id === selected || t.background || (t.min_zoom !== null && t.min_zoom <= zoomStep);
+}
+
 function peakIcon(): ImageData {
   const size = 22;
   const c = document.createElement("canvas");
@@ -306,7 +312,8 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   }, [ready, region, current, selected, colour]);
 
   // Labels for the coloured sub-ranges, as HTML on the map: MapLibre's own text needs glyph files
-  // for EB Garamond, which the pipeline does not build yet. No collision handling.
+  // for EB Garamond, which the pipeline does not build yet. No collision handling. A range that is
+  // also a plateau (Terrain.range) is left unlabelled while the plateau's own label is shown.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !colour) return;
@@ -314,6 +321,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       const f = region.byId.get(id);
       const at = f?.display?.label;
       if (!f || !at) return [];
+      if ((region.terrainByRange.get(id) ?? []).some((t) => terrainLabelShown(t, selected, zoomStep))) return [];
       const el = document.createElement("button");
       el.className = id === selected ? "map-label selected" : "map-label";
       el.textContent = displayName(f);
@@ -324,7 +332,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       return [new Marker({ element: el }).setLngLat(at).addTo(map)];
     });
     return () => markers.forEach((m) => m.remove());
-  }, [ready, region, current, selected, colour]);
+  }, [ready, region, current, selected, colour, zoomStep]);
 
   // The selected range's highest point, labelled (HTML, like the range labels).
   useEffect(() => {
@@ -363,8 +371,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const map = mapRef.current;
     if (!map || !ready) return;
     const markers = region.terrain.features.flatMap((t) => {
-      const shown = t.id === selected || t.background || (t.min_zoom !== null && t.min_zoom <= zoomStep);
-      if (!shown) return [];
+      if (!terrainLabelShown(t, selected, zoomStep)) return [];
       const el = document.createElement(t.background ? "div" : "button");
       el.className = `terrain-label ${terrainLabelClass(t)}${t.id === selected && !t.background ? " selected" : ""}`;
       el.textContent = t.name;

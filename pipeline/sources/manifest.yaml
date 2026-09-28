@@ -1051,9 +1051,9 @@ sources:
     query: fetch_rivers
     path: wikidata/africa/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 862068
-    sha256: d9162900cf989d6c27640a20a99e9caba3a7e666157376de087908d5867e6841
-    fetched: 2026-09-27
+    bytes: 896592
+    sha256: 2a4b8a700ee77e1e5fa5bd7d1a182cac612815a353c358af6414d0bb9cf23e79
+    fetched: 2026-09-28
 
   wikidata_terrain_africa:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Africa and its islands
@@ -1065,9 +1065,9 @@ sources:
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *africa_countries
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1248171
-    sha256: 61a4e9296183a0f87dac2f7b4e6492cea2cc439b58dcb2036e1daee25c696991
-    fetched: 2026-09-27
+    bytes: 1248473
+    sha256: 7017552e7071d62fd1359b07883e3569141036865f509274d043fe5c8c50acf2
+    fetched: 2026-09-28
 
   # Which land is Africa (region africa, ADR 0009): its countries' outlines (CONTINENT = Africa)
   # select the rivers and terrain outlines drawn, and the land outside them is washed out on the map.

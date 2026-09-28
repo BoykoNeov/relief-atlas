@@ -1,0 +1,66 @@
+# Reviewed fixes to Natural Earth's river lines (pipeline/features/rivers.py). One entry per
+# decision, keyed on Natural Earth's NE_ID (`ne_id`), each with its reason, so it can be re-checked.
+# Rivers Natural Earth lacks are added in river_gapfill.yaml instead (ADR 0006).
+#
+#   wikidata: Natural Earth links the line to the wrong Wikidata item, or to none: `wikidata` is the
+#             right one (the line then joins that river), or null for a line whose item is wrong
+#             and has no right one (it is drawn under Natural Earth's own name).
+#   drop:     not a river.
+
+wikidata:
+  - ne_id: 1159118697
+    name: Kunene (a 34 km piece)
+    wikidata: Q320649
+    why: >
+      Natural Earth links this piece of the Cunene/Kunene main stem (on the Angola-Namibia border
+      stretch, 14.6 E, 17.2 S) to Q21412709, an unnamed "river in Angola" (one Cebuano bot article, its
+      point 180 km east). The rest of the river is linked to Q320649, so the piece was drawn as a
+      second river, "Kunene River", beside "Cunene River".
+    checked: 2026-09-28
+  - ne_id: 1159119787
+    name: Bandama (a 184 km piece)
+    wikidata: Q789969
+    why: >
+      Natural Earth links this middle stretch of the Bandama (7.5 N, 5.7 W, through Lake Kossou) to
+      Q23199583, a one-article "watercourse in the Ivory Coast". The lower river is Q789969 (38
+      sitelinks, stated length 1,050 km, against 257 km drawn under it before this fix).
+    checked: 2026-09-28
+  - ne_id: 1159127295
+    name: Lukenie
+    wikidata: Q913801
+    why: >
+      Natural Earth's "Lukenie" (869 km, DR Congo) is linked to Q22600931 "Lukeni", a one-article
+      watercourse whose point lies 200 km west of the line. Q913801 is the Lukenie River (24
+      sitelinks), which flows into the Fimi, as the line does.
+    checked: 2026-09-28
+  - ne_id: 1159110017
+    name: Cestos
+    wikidata: Q4771055
+    why: >
+      Natural Earth's "Cess" line (Liberia, 322 km) has no Wikidata ID. It is the Cestos River
+      (Q4771055, 14 sitelinks), whose mouth point (5.45 N, 9.57 W, at the town of River Cess) is the
+      line's sea end.
+    checked: 2026-09-28
+  - ne_id: 1159127801
+    name: Lua
+    wikidata: null
+    why: >
+      Natural Earth's Lua (a tributary of the Ubangi near 3.6 N, 19.3 E) is linked to Q22590875, a
+      "stream in Democratic Republic of the Congo" 700 km south-west, which Wikidata labels in no
+      language (the app showed it as "Lua Tributary"). No Wikidata item for this Lua was found
+      (2026-09-28), so it is drawn under Natural Earth's name.
+    checked: 2026-09-28
+
+drop:
+  - ne_id: 1159113913
+    name: Suez Canal
+    why: A canal, not a river. Natural Earth draws it in its rivers layer.
+    checked: 2026-09-28
+  - ne_id: 1159113931
+    name: Suez Canal (second part)
+    why: A canal, not a river.
+    checked: 2026-09-28
+  - ne_id: 1159113967
+    name: Ismailiya Canal
+    why: The canal carrying Nile water from Cairo to Ismailia; not a river.
+    checked: 2026-09-28

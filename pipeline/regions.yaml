@@ -89,23 +89,25 @@ regions:
       natural_earth: ne_10m_elevation_points
       note: >
         Outside north-west Africa, peaks listed twice by the sources (a massif next to its own
-        summit, one peak under two spellings) have not been checked by hand yet.
+        summit, one peak under two spellings) were checked by hand only among each range's five
+        highest; lesser peaks may still appear twice.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_africa
       hydrorivers: hydrorivers_af
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map. Only in north-west Africa have rivers it
-        lacks been added (traced from HydroRIVERS); elsewhere some well-known rivers are still missing.
+        Rivers come from Natural Earth's small-scale map. Rivers it lacks were traced from HydroRIVERS:
+        in north-west Africa, and elsewhere those with 25 or more Wikipedia articles, so smaller
+        well-known rivers may still be missing.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_africa
       note: >
-        Outside north-west Africa, the kinds of plains, plateaus and deserts and features listed
-        twice by the sources (under two spellings, or as an outline and a point) have not been
-        checked by hand yet.
+        Plains, plateaus and deserts across Africa were checked by hand for features listed twice and
+        for wrong kinds. Small features known to Wikidata mainly through GeoNames (many of Réunion's
+        "plaines", for example) are shown as the sources list them.
     basemap:
       min_zoom: 1
       max_zoom: 6

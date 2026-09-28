@@ -1,4 +1,14 @@
-import { OUTLINE_SOURCES, SOURCE_NAMES, TERRAIN_KINDS, terrainAncestry, type Fact, type Region, type Terrain } from "./data";
+import {
+  displayName,
+  mappedArea,
+  OUTLINE_SOURCES,
+  SOURCE_NAMES,
+  TERRAIN_KINDS,
+  terrainAncestry,
+  type Fact,
+  type Region,
+  type Terrain,
+} from "./data";
 
 interface Props {
   region: Region;
@@ -22,6 +32,8 @@ export function TerrainPanel({ region, terrain: t, onPick }: Props) {
   const children = t.children.map((c) => region.terrainById.get(c)).filter((c): c is Terrain => !!c)
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
   const otherNames = Object.entries(t.names).filter(([lang, n]) => lang !== "en" && n !== t.name);
+  const range = t.range ? region.byId.get(t.range) : undefined;
+  const rangeArea = range && mappedArea(range);
 
   // Numbered notes: a stated area next to a mapped one, and elevations the sources give differently.
   const notes: { key: string; text: string }[] = [];
@@ -94,6 +106,17 @@ export function TerrainPanel({ region, terrain: t, onPick }: Props) {
             </dd>
           </>
         )}
+        {range && (
+          <>
+            <dt>Mountain range</dt>
+            <dd>
+              <button className="link" onClick={() => onPick(range.id)}>
+                {displayName(range)}
+              </button>
+              {rangeArea && <span className="muted"> · {km2(Math.round(rangeArea.value))} in the mountain inventory</span>}
+            </dd>
+          </>
+        )}
         {t.countries.length > 0 && (
           <>
             <dt>Countries</dt>
@@ -139,6 +162,12 @@ export function TerrainPanel({ region, terrain: t, onPick }: Props) {
           </p>
         ))}
         <p>{t.note}</p>
+        {range && (
+          <p>
+            The mountain inventory used for ranges (GMBA) also outlines {displayName(range)}, usually only the rugged
+            part of the {TERRAIN_KINDS[t.type]}, so the two areas differ.
+          </p>
+        )}
         {region.terrain.note && <p>{region.terrain.note}</p>}
         {t.outline_source
           ? `Outline from ${OUTLINE_SOURCES[t.outline_source] ?? t.outline_source} (public domain). `

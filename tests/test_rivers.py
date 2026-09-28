@@ -89,7 +89,8 @@ def test_atlas_rivers(atlas):
     # Tajo and Tejo (and a lake centreline) are one river under one Wikidata ID.
     assert len(by_q["Q14294"]["source_ids"]["ne"]) == 3
     # Every checked gap-fill entry is drawn, from HydroRIVERS, with its provenance.
-    entries = rivers.read_gapfill()
+    entries = rivers.gapfill_in(REGION, SOURCES)
+    assert len(entries) == 12  # the Atlas's; the rest of Africa's are outside its extent
     for e in entries:
         r = by_q[e["wikidata"]]
         assert r["geometry_source"] == "hydrorivers" and r["source_ids"]["hyriv"] == e["mouth"]
@@ -108,7 +109,7 @@ def test_atlas_rivers(atlas):
 
 @needs_data
 def test_atlas_unchecked_rivers_are_left_out(tmp_path):
-    entries = [{k: v for k, v in e.items() if k != "checked"} for e in rivers.read_gapfill()]
+    entries = [{k: v for k, v in e.items() if k != "checked"} for e in rivers.gapfill_in(REGION, SOURCES)]
     gapfill = tmp_path / "gapfill.yaml"
     gapfill.write_text(yaml.safe_dump({"rivers": entries}, allow_unicode=True), encoding="utf-8")
     id_file = tmp_path / "ids.csv"

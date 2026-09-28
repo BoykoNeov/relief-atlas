@@ -150,6 +150,8 @@ export interface Terrain {
   countries: string[];
   sitelinks: number;
   source_ids: { wikidata: string | null; ne: number | null; geonames: string | null };
+  /** GMBA range that is the same feature (a plateau GMBA also outlines, as its rugged part), or null. */
+  range: string | null;
   /** Plain-language note for the panel: approximate extent, source fixes. */
   note: string;
 }
@@ -175,6 +177,8 @@ export interface Region {
   riverLines: FeatureCollection;
   terrain: TerrainIndex;
   terrainById: Map<string, Terrain>;
+  /** Terrain features linked to each GMBA range (Terrain.range), by range ID. */
+  terrainByRange: Map<string, Terrain[]>;
   terrainOutlines: FeatureCollection;
   /** All land, coarse, and the land in the extent outside the region's focus; null for a region
    * without focus land (its extent is all it shows). */
@@ -215,6 +219,10 @@ export async function loadRegion(region: string): Promise<Region> {
   const riverById = new Map(rivers.rivers.map((r) => [r.id, r]));
   for (const f of terrainOutlines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
   const terrainById = new Map(terrain.features.map((t) => [t.id, t]));
+  const terrainByRange = new Map<string, Terrain[]>();
+  for (const t of terrain.features) {
+    if (t.range) terrainByRange.set(t.range, [...(terrainByRange.get(t.range) ?? []), t]);
+  }
   // An entry without an outline (the region's top entry) spans its children.
   for (const f of index.features) {
     if (bounds.has(f.id)) continue;
@@ -224,7 +232,7 @@ export async function loadRegion(region: string): Promise<Region> {
   }
   return {
     index, byId, outlines, bounds, peaks, peakById, peakPoints, rivers, riverById, riverLines,
-    terrain, terrainById, terrainOutlines, land, neighbours,
+    terrain, terrainById, terrainByRange, terrainOutlines, land, neighbours,
   };
 }
 

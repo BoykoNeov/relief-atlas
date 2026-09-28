@@ -6,7 +6,13 @@
 #          point names that point's Wikidata ID under `point`, and its `public_note` is shown there.
 #   type:  the source's class is wrong. `public_note` is shown in the app.
 #   same:  a Wikidata point that is the same feature as a Natural Earth outline: merged into it
-#          (its names and sitelinks count for the outline, and it keeps its internal ID).
+#          (its names and sitelinks count for the outline, and it keeps its internal ID). An outline
+#          without a Wikidata ID of its own takes the item: its class and facts too.
+#   wikidata: Natural Earth links the outline to the wrong Wikidata item (or to a redirect);
+#          `wikidata` is the right one. Keyed on `ne_id`.
+#   range: the GMBA range (`gmba`: its GMBA_V2_ID) that is the same feature as this plateau, where
+#          the two share no Wikidata ID. Both are kept and linked (terrain.py); a range with the same
+#          Wikidata ID is linked without an entry.
 #   name:  the source's name is misspelt. The first letter is always capitalised, so lower-case
 #          labels ("plaine de Mornag") need no entry. `drop_langs` leaves out Natural Earth's name in
 #          those languages (other names only; the display name is unchanged without `name`).
@@ -72,6 +78,25 @@ drop:
       An electoral constituency of Ghana's parliament (Wikidata also classes it as a plain, Q160091).
       Not a landform.
     checked: 2026-09-27
+  - wikidata: Q36755
+    name: Sinai Peninsula
+    why: >
+      Wikidata classes the peninsula as a desert as well. A peninsula is not a desert (compare the
+      Iberian Peninsula above), and its point would sit next to the Sinai Desert (Q1931586), which is
+      drawn. GMBA has the peninsula's mountains as a range of its own.
+    checked: 2026-09-28
+  - wikidata: Q28448578
+    name: Achada Santo António
+    why: >
+      A district of Praia, Cape Verde, built on an "achada" (the local word for a small plateau);
+      Wikidata classes it as a plateau and a city district. A neighbourhood, not a landform to show.
+    checked: 2026-09-28
+  - wikidata: Q1737677
+    name: Kebira Crater
+    why: >
+      A circular feature near the Gilf Kebir, proposed (2006) as an impact crater; Wikidata classes it
+      as a desert. It is neither a desert nor a type we draw, and its origin is not agreed.
+    checked: 2026-09-28
 
 type:
   - ne_id: 1730072127
@@ -92,6 +117,33 @@ type:
       "plateau of the rivers"). It is outside GMBA's Maghreb Mountains, so it is not drawn as a range.
     public_note: Natural Earth classes this as a desert; it is a sandstone plateau.
     checked: 2026-09-27
+    # 2026-09-28: the Africa region draws GMBA's Tassili n'Ajjer range as well (the rugged part,
+    # 15,841 km² against Natural Earth's 124,313 km²); the two are linked by their Wikidata ID.
+  - wikidata: Q3613336
+    name: Giza Plateau
+    type: plateau
+    why: >
+      Wikidata classes it as a plain and an archaeological site. It is the limestone plateau above the
+      Nile valley that carries the pyramids; its labels in every language say plateau.
+    public_note: Wikidata classes this as a plain; it is a limestone plateau.
+    checked: 2026-09-28
+  - wikidata: Q4778813
+    name: Aoukar Depression
+    type: depression
+    why: >
+      Wikidata classes it as a depression, an erg and a nature reserve; of our types erg is the most
+      specific, which hides that it is a basin. Natural Earth classes its outline Depression. Dunes fill
+      the floor of a depression, so depression is shown.
+    public_note: Wikidata also classes this as an erg; dunes cover the floor of the depression.
+    checked: 2026-09-28
+  - wikidata: Q23934661
+    name: Jabal at Tīh
+    type: plateau
+    why: >
+      Wikidata classes it as a plain (a GeoNames import). Jabal at-Tih is the limestone plateau of
+      central Sinai, ending in a south-facing escarpment.
+    public_note: Wikidata classes this as a plain; it is the limestone plateau of central Sinai.
+    checked: 2026-09-28
 
 same:
   - wikidata: Q16670408
@@ -102,8 +154,111 @@ same:
       Q16670408 ("plateau du Tinrhert", French only) has the same coordinate (29.0 N, 9.0 E) and
       describes the same rocky plateau; without this entry it is drawn as a second label beside it.
     checked: 2026-09-27
+  - wikidata: Q41308
+    ne_id: 1730072795
+    name: Calanshio Sand Sea
+    why: >
+      Natural Earth's outline "Sarïr Kalanshiyu ar Ramli al Kabi" (English name Calanshio Sand Sea,
+      class Desert) has no Wikidata ID; Wikidata's Calanshio Sand Sea (erg, 11 Wikipedias) lies inside
+      it. The outline takes the item, so it is drawn once, as an erg. Calansho Desert (Q27489506,
+      "desert in eastern Libya", 1.5 degrees west of the outline's label) is left as it is: the gravel
+      plain (sarir) beside the sand sea.
+    checked: 2026-09-28
+  - wikidata: Q49597215
+    ne_id: 1730072123
+    name: Maasai Steppe
+    why: >
+      Natural Earth's Maasai Steppe outline has no Wikidata ID; Wikidata's Masai Steppe (plain in
+      Tanzania) is the same plain, its point inside the outline.
+    checked: 2026-09-28
+  - wikidata: Q31917951
+    ne_id: 1730071943
+    name: Great Karoo
+    why: >
+      Natural Earth's Great Karoo outline ("Great Karroo") has no Wikidata ID; Wikidata's Great Karoo
+      (a GeoNames import with an English article) is the same region. Karoo (Q916997), the larger
+      whole, is a separate Natural Earth outline and stays.
+    checked: 2026-09-28
+  - wikidata: Q9355794
+    ne_id: 1730072787
+    name: Tassili oua-n-Ahaggar
+    why: >
+      Natural Earth's outline has no Wikidata ID and the class Desert. Wikidata has the plateau twice,
+      Q9355794 (Tassili of Hoggar, Polish Wikipedia) and Q23827312 (Cebuano bot article), both classed
+      plateau at the same point (20.44 N, 4.71 E), inside the outline. The first is taken: it gives the
+      outline names and its class, plateau.
+    checked: 2026-09-28
+
+wikidata:
+  - ne_id: 1159104207
+    name: Sahel
+    wikidata: Q66065
+    why: >
+      Natural Earth links its Sahel outline to Q23945221, a small plain in Eritrea (13 m elevation, one
+      Cebuano bot article). Q66065 is the Sahel belt (115 sitelinks). Its class, geographic region, is
+      none of ours, so Natural Earth's class Plain stays.
+    checked: 2026-09-28
+  - ne_id: 1159103219
+    name: Libyan Plateau
+    wikidata: Q19886593
+    why: >
+      Natural Earth links it to Q27489229, which now redirects to Q19886593 (Libyan Plateau). The
+      snapshot query does not follow redirects, so the outline got no names or class from Wikidata, and
+      Q19886593 was drawn a second time as a point beside it.
+    checked: 2026-09-28
+
+range:
+  - ne_id: 1730071943
+    name: Great Karoo
+    gmba: 19751
+    why: >
+      GMBA's Great Karoo (level 4, Wikidata ID of the whole Karoo) is scattered hill groups, 1,500 km² in
+      all, spread over 18.8-25.2 E, 27.3-32.4 S, across the Karoo; Natural Earth's Great Karoo outline
+      has no Wikidata ID to link them by.
+    checked: 2026-09-28
+  - ne_id: 1730072935
+    name: Huíla Plateau
+    gmba: 19941
+    why: GMBA's Huila Plateau has no Wikidata ID; same name, 1 degree from Natural Earth's label point.
+    checked: 2026-09-28
+  - wikidata: Q27733507
+    name: Assaba Massif
+    gmba: 19785
+    why: GMBA's Assaba Massif has no Wikidata ID; same name, 0.5 degree from Wikidata's point.
+    checked: 2026-09-28
+  - wikidata: Q8073720
+    name: Zomba Massif
+    gmba: 18175
+    why: >
+      GMBA's Zomba Plateau is linked to Q27765398 (Zomba Plateau), Wikidata's point is Q8073720 (Zomba
+      Massif): two items for one massif, and the point lies inside GMBA's outline.
+    checked: 2026-09-28
+  - wikidata: Q843903
+    name: Tagant
+    gmba: 19784
+    why: >
+      GMBA's Tagant Massif is linked to Q7675161; the Tagant plateau is Q843903. The massif is the
+      plateau's rugged part.
+    checked: 2026-09-28
+  - wikidata: Q1108926
+    name: Katanga Plateau
+    gmba: 19945
+    why: GMBA's High Plateaux of Katanga has no Wikidata ID; it lies within Natural Earth's Katanga Plateau outline.
+    checked: 2026-09-28
 
 name:
+  - wikidata: Q12077124
+    name: Azande Plateau
+    why: >
+      Wikidata's English label is "Azande", which is also the people; its Russian article is
+      "Азанде (плоскогорье)", the plateau on the Nile-Congo watershed.
+    checked: 2026-09-28
+  - ne_id: 1730070769
+    name: Jabal as Sawda
+    why: >
+      Natural Earth spells it "Jabal as Sawdä’" (a with diaeresis for a long a, as in its "Nafüsah").
+      No Wikidata ID: Wikidata's only Jabal as Sawda in Libya is a hill, 50 km from the outline's label.
+    checked: 2026-09-28
   - wikidata: Q80121566
     name: Fadnoun Plateau
     why: English label is misspelt "Fadnoun-Plareau"; German "Fadnoun-Plateau", French "Plateau Fadnoun".

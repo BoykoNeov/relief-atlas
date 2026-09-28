@@ -49,6 +49,8 @@ def render(region: dict, out_dir: Path) -> list[Path]:
 
     traces = []
     for e in rv.read_gapfill():
+        if e["mouth"] not in net.upland:
+            continue  # another region's river
         path = rv.trace(e, net)
         full = net.line(path)
         traces.append({

@@ -15,6 +15,7 @@
 #   flows_into: Wikidata ID of the drawn river it joins, when Wikidata's mouth is something else
 #             (a reservoir on that river, say); used to nest it under that river
 #   source_not_used: a Wikidata source point we deliberately do not use, with the reason in `note`
+#   rank:     scale rank for line width and first zoom, when not the default 9 (rivers.py)
 #   checked:  date the traced line was checked by eye; unchecked entries are left out of the app
 #             (preview images: `python -m pipeline.features.rivers <region> --preview DIR`)
 #   checked_by: who checked it. The owner chose (2026-09-27) that Claude checks each preview
@@ -129,4 +130,194 @@ rivers:
     name: Ouergha
     mouth: 10015594   # last segment before the Sebou, at Wikidata's point (-5.766, 34.422)
     checked: 2026-09-27
+    checked_by: claude
+
+  # Africa outside the north-west (2026-09-28). The list: Wikidata rivers in African countries with
+  # at least 25 sitelinks that Natural Earth does not draw (a query of 2026-09-28; valleys and wadis
+  # it returned left out). Mouth segments picked as above; where HydroRIVERS carries a river on
+  # through a lake or lagoon (Mara, Tano), the segment nearest Wikidata's mouth point. Left out:
+  # the Rurubu (Ruvubu, Q1499639), whose trace lies on Natural Earth's upper Kagera, and its
+  # headstream the Ruvyironza (Q1878289), whose Wikidata points are not marked source or mouth and
+  # the one near its head drains to Lake Tanganyika. Traced lines follow HydroRIVERS' bends, so
+  # they run longer than a stated length measured on a smoother line (Komati: 663 km drawn, 480 km
+  # stated); the length shown is Wikidata's.
+
+  - wikidata: Q530479
+    name: Mara
+    mouth: 11037782   # at Lake Victoria's shore, 0.2 km from Wikidata's mouth point
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q803634
+    name: Bahr el Ghazal
+    mouth: 10651259   # last segment before the Bahr el Jebel joins (Lake No)
+    rank: 6           # a main arm of the Nile, as Natural Earth ranks the Bahr el Zeraf
+    source: [28.6083, 4.5558]
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      Wikidata's source point is the head of the Jur (Sue), so the line includes the Jur: drawn 947
+      km, while Wikidata's 716 km counts the Bahr el Ghazal below it.
+
+  - wikidata: Q268624
+    name: Mono
+    mouth: 10799001
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1143836
+    name: Fish River
+    mouth: 11489100   # last segment before the Orange
+    source: [17.1343, -24.2308]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q627944
+    name: Cavalla
+    mouth: 10878253
+    source: [-8.5007, 7.5881]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q255093
+    name: Casamance
+    mouth: 10536863   # HydroRIVERS ends it in the estuary, 40 km inside Wikidata's mouth point
+    source: [-14.3209, 13.1616]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1141201
+    name: Cross River
+    mouth: 10863651
+    source: [9.2203, 5.8555]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1130009
+    name: Great Fish River
+    mouth: 11524662
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2083328
+    name: Red Volta
+    mouth: 10607933   # last segment before the White Volta
+    source: [-1.9854, 12.1244]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1508817
+    name: Athi-Galana-Sabaki
+    mouth: 11084040
+    source: [36.821, -1.3832]
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      Traced from Wikidata's source point in Nairobi: drawn 579 km. Wikidata's 390 km appears to count
+      only the Galana-Sabaki below the Tsavo confluence.
+
+  - wikidata: Q1455877
+    name: Swakop
+    mouth: 11431046
+    source: [17.2597, -21.8417]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1405842
+    name: Wouri
+    mouth: 10886323
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      Wikidata's Wouri (160 km) starts where the Nkam and the Makombé meet; the larger branch
+      continues up the Nkam, usually counted as the upper Wouri (drawn 252 km).
+
+  - wikidata: Q1432995
+    name: Kuiseb
+    mouth: 11437360
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q995969
+    name: Falémé
+    mouth: 10469001   # last segment before the Senegal
+    source: [-10.8734, 11.8591]
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      Drawn 583 km; Wikidata says 400 km, English Wikipedia 625 km.
+
+  - wikidata: Q739892
+    name: Mékrou
+    mouth: 10542354   # last segment before the Niger
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q472715
+    name: Tano
+    mouth: 10852468   # where it enters the Aby lagoon, 1.9 km from Wikidata's mouth point
+    source: [-1.9112, 7.6307]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1635625
+    name: Komati
+    mouth: 11468314
+    source: [30.1291, -26.2669]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q978191
+    name: Olifants (Limpopo)
+    mouth: 11450030   # last segment before the Limpopo
+    source: [29.8298, -26.3425]
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      Drawn 779 km along HydroRIVERS' bends; Wikidata says 560 km. The course (north past Witbank,
+      east through the Kruger park) matches.
+
+  - wikidata: Q904992
+    name: Breede
+    mouth: 11527397
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2699957
+    name: Bemarivo
+    mouth: 11271812
+    source: [49.1677, -14.1962]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2445908
+    name: Cacheu
+    mouth: 10545790   # HydroRIVERS ends it in the estuary
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1390033
+    name: Sankarani
+    mouth: 10555854   # last segment before the Niger
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q808239
+    name: Barka
+    mouth: 10358589
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2503121
+    name: Moa
+    mouth: 10765964
+    source: [-9.5588, 9.0181]
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1178464
+    name: Dawa
+    mouth: 10884715   # last segment before the Genale, where the two form the Jubba
+    source: [38.4941, 5.46]
+    checked: 2026-09-28
     checked_by: claude

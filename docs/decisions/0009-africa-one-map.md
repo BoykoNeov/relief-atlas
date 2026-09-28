@@ -45,10 +45,43 @@ The owner's decisions (2026-09-27):
 
 **Globe.** The map is a globe (vertical perspective) up to zoom 3 and Web Mercator from zoom 5, blended between (ADR 0002). Only regions with focus land get it; the Atlas stays flat and bounded.
 
+## Stage 2: hand review outside the north-west (2026-09-28)
+
+The owner asked for the Africa map at the Atlas's level of detail. First a check of what "covers the Atlas" means: every range, peak and terrain feature of the Atlas region is in the Africa build under the same internal ID. Only ten European rivers (Ebro, Tagus, Douro and others) are not, by design: Africa draws rivers touching African land. Within the Atlas's area the Africa map differs by choice in two ways: rivers are thinned by zoom (the Sebou appears from zoom 5), and GMBA outlines from level 3 down are simplified. So the gap was the hand review the rest of Africa had not had.
+
+**Plateaus that are also mountain ranges: both kept, linked (owner's choice).** About 30 highlands are in GMBA as ranges and in Natural Earth or Wikidata as plateaus: Fouta Djallon, Jos, Adamawa, Bié, Karoo, Tassili n'Ajjer, Ennedi, Nyika and more. The two outlines differ a lot: GMBA outlines the rugged part (Fouta Djallon 23,600 km², the Karoo's scattered hills 1,500 km²), Natural Earth the whole plateau (110,000 km², 185,000 km²). The Atlas dropped the Hoggar's plateau point for its range, but that point had no outline to lose. Offered three ways (drop the plateau, drop the range, keep both), the owner chose to keep both and link them. `terrain.json` gives each plateau its GMBA range (`range`): the range with the same Wikidata ID, or one named by a reviewed `range` entry in `terrain_overrides.yaml` where the two have no ID in common (Great Karoo, Huíla, Assaba, Zomba, Tagant, Katanga). 28 are linked. Each panel links to the other, and the map leaves a range unlabelled while its plateau's label is shown, so no name appears twice. The terrain step now reads the region's `mountains.json`, so it runs after the GMBA step. Not linked, as different features: Roggeveld (plateau) and the Roggeveld Mountains, the Udi-Nsukka Plateau and the Nsukka-Udi Escarpment, the Loita Plains and Hills, the Danakil Desert and Alps.
+
+**Terrain.** Reviewed entries in `terrain_overrides.yaml`:
+- Dropped as not landforms we draw: the Sinai Peninsula (classed desert; a peninsula, like Iberia), Achada Santo António (a district of Praia), Kebira Crater (a proposed impact crater classed desert).
+- Classes fixed: Giza Plateau (plain → plateau), Jabal at Tīh (plain → plateau), Aoukar (erg → depression).
+- Natural Earth outlines with no Wikidata ID matched to the Wikidata point for the same feature (`same`): Calanshio Sand Sea (now an erg), Masai Steppe, Great Karoo, Tassili oua-n-Ahaggar (Wikidata's "Tassili of Hoggar", now a plateau). An outline without a Wikidata ID now takes the matched item whole, class and facts too.
+- Wrong Wikidata links corrected (new `wikidata` section): the Sahel pointed at a small plain in Eritrea (now Q66065, 115 sitelinks), and the Libyan Plateau at a redirect, so its item was drawn a second time as a point. The build now stops when an outlined item has neither a class nor a label, the sign of a redirect.
+- Names: Azande → Azande Plateau (the English label is also the people's name); Natural Earth's "Jabal as Sawdä’" → Jabal as Sawda.
+
+Result: 173 features (54 outlined, 119 points), 7 fewer than the first build. The Atlas's terrain is unchanged.
+
+Found and left as it is: the "at least 2 sitelinks" rule for terrain points counts Wikimedia Commons and Cebuano Wikipedia, whose articles a bot made from GeoNames. So a point with one real article passes (many of Réunion's "plaines", South African and Zambian farm-scale plains). The Atlas's reviewed points include six such items (Plaine de Mornag, Fadnoun Plateau and others), so tightening the rule changes both maps; it is left to the owner (next stages).
+
+**Peaks.** Reviewed: pairs in which one record is among a range's five highest peaks, within 3 km and 40 m of height (or 1.5 km without a height), and every Natural Earth elevation point that matched no other record. 30 `same_peak` entries outside the north-west, plus Mount Lekst, missed in the Atlas review. A massif listed next to its own summit is merged, as Ouanoukrim was: Kilimanjaro was four records (massif, Uhuru Peak, Kibo and an unnamed summit item) and is now one, named Mount Kilimanjaro; likewise Mount Kenya with Batian, Mount Cameroon with Fako, Montagne d'Ambre with its summit. Mount Stanley and Margherita Peak became one peak, shown as Margherita Peak, the summit's name. Separate named summits on one mountain (Mount Kenya's Nelion and Point Lenana, the Rwenzori's many peaks) stay. Result: 26,213 peaks (34 fewer), 4,348 with a stated height.
+- Reviewed merges apply only in regions that have their records: an entry whose records are all missing is skipped (the Atlas has no Kilimanjaro); one with only some missing still stops the build, as a likely typo.
+- Displayed height where merged Wikidata items disagree: the value most records agree on, then the best-known item's (most sitelinks). Before, the item whose ID sorted first as text won, so Mount Speke would have shown 4,990 m from a bot item instead of 4,890 m. In the Atlas this moves Gouraya from 672 to 660 m (one record each; the better-known item says 660 m); Zerhoun keeps 1,118 m (two records against one). The other values stay as footnotes.
+
+**Rivers.** Natural Earth's own lines first, in a new `river_overrides.yaml`, applied as the lines are read:
+- Dropped: the Suez and Ismailiya canals, drawn in its rivers layer.
+- Relinked: a 34 km piece of the Kunene and a 184 km piece of the Bandama were linked to one-article duplicate items and drawn as second rivers beside the real ones; "Lukeni" is the Lukenie River (Q913801), "Cess" the Cestos (Q4771055). The Lua's link pointed at a stream 700 km away and is removed (no item for this Lua was found); it is drawn under Natural Earth's name.
+
+Then the gap-fill (ADR 0006), with the list chosen by rule instead of memory: Wikidata rivers in African countries with 25 or more sitelinks that no line on the map carries (a query of 2026-09-28; valleys and wadis it returned left out). 27 rivers. Mouth segments picked as for the Atlas; where HydroRIVERS runs a river on through a lake or lagoon, the segment nearest Wikidata's mouth point (Mara at Lake Victoria, Tano at the Aby lagoon). Every trace was checked against its image, and 25 are drawn: Mara, Bahr el Ghazal, Mono, Fish (Namibia), Cavalla, Casamance, Cross, Great Fish, Red Volta, Athi-Galana-Sabaki, Swakop, Wouri, Kuiseb, Falémé, Mékrou, Tano, Komati, Olifants (Limpopo), Breede, Bemarivo, Cacheu, Sankarani, Barka, Moa, Dawa. Left out: the Ruvubu, whose trace lies on Natural Earth's upper Kagera, and its headstream the Ruvyironza, whose Wikidata points are unmarked and the one near its head drains to Lake Tanganyika. Traced lines follow HydroRIVERS' bends and often run longer than the stated length (Komati: 663 km drawn, 480 km stated). Where the difference comes from a choice (Wikidata's source point on the Jur makes the Bahr el Ghazal 947 km against 716 km; the Wouri's larger branch continues up the Nkam), the entry says so. The length shown is Wikidata's.
+- A gap-fill entry now applies only to the region its mouth segment lies in, including which rivers a region's Wikidata snapshot covers, so the Atlas's snapshot does not grow.
+- Gap-filled rivers keep rank 9 and Natural Earth's first zoom for it, except the Bahr el Ghazal: a main arm of the Nile, it gets rank 6 like the Bahr el Zeraf (`rank` in the entry; each rank takes the first zoom Natural Earth gives it).
+
+Result: 201 rivers, 164 from Natural Earth and 37 traced. The Atlas's rivers are unchanged.
+
+**Snapshots.** The Africa terrain and river snapshots were re-fetched on 2026-09-28 (the Sahel's and the new rivers' items), checksums in the manifest.
+
 ## Consequences
 
 - New regions and stages add their review files entry by entry, as the Atlas did: `peak_overrides.yaml`, `river_gapfill.yaml`, `terrain_overrides.yaml` apply to every region that contains the feature.
-- The notes shown in the panel for unreviewed peaks and rivers live in `regions.yaml` (`peaks.note`, `rivers.note`) and must be narrowed as stages add review.
+- The notes shown in the panel for unreviewed peaks, rivers and terrain live in `regions.yaml` (`peaks.note`, `rivers.note`, `terrain.note`) and must be narrowed as stages add review. Narrowed after stage 2.
 - Upper-level outlines look coarse when zoomed in past the zoom they are drawn for. That is by design: drilling down draws the next level, which is finer.
 - Deep zooms (7+) have no basemap tiles of their own yet; MapLibre stretches the zoom-6 tiles.
 - `peaks.json` for Africa is 11 MB, loaded whole at start (about 1.3 s from the local dev server, cached). Fine for a private app; split it by range or zoom if it grows.
@@ -56,7 +89,8 @@ The owner's decisions (2026-09-27):
 
 ## Next stages (not decided, listed so they are not forgotten)
 
-- Review duplicate peaks and the highest points of the main ranges (Kilimanjaro, Mount Kenya, Rwenzori, Ras Dashen, Drakensberg, Emi Koussi) against Wikidata.
-- Gap-fill rivers Natural Earth lacks in the rest of Africa, one reviewed entry each.
-- Review terrain classes and duplicates across Africa, as `terrain_overrides.yaml` did for the north-west. Seen in the first build: Libyan Plateau twice, Calanshio Sand Sea / Calansho Desert, Masai / Maasai Steppe, Great Karoo twice and Karoo, the Sinai Peninsula classed as a desert, Kebira Crater as a desert, Réunion's many small "plaines".
-- When the Africa map covers everything the Atlas map shows, retire the Atlas region.
+- Peaks: duplicates below each range's five highest are not reviewed.
+- Rivers: well-known rivers with fewer than 25 sitelinks (about 35 with 20-24: Lulua, Baro, Nyong, Bahr al-Arab and others), and the Ruvyironza.
+- Terrain points: whether the sitelink rule should count only Wikipedias other than Cebuano (see stage 2). It would drop many small points on both maps.
+- Terrain points whose Wikidata item is a region more than a landform (Kordofan, Kaokoveld) are kept as Wikidata classes them.
+- When the Africa map covers everything the Atlas map shows, retire the Atlas region. As of stage 2 it holds everything the Atlas shows except rivers outside Africa.
