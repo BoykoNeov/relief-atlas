@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 import shapely
 
-from pipeline.config import bbox_parts, bbox_shape, in_bbox, load_region, read_in_bbox
+from pipeline.config import OUT, bbox_parts, bbox_shape, in_bbox, load_region, read_in_bbox
 from pipeline.features import gmba, rivers, terrain
 from pipeline.features.peaks import raw_file
 from pipeline.raster import basemap
@@ -242,3 +242,35 @@ def test_asia_rivers_stage2(tmp_path):
     # A traced tributary nests under the river it joins.
     by_id = {r["id"]: r for r in index["rivers"]}
     assert by_id[by_qid["Q8515"]["parent"]]["source_ids"]["wikidata"] == "Q7348"   # Kabul -> Indus
+
+
+needs_asia_terrain = pytest.mark.skipif(
+    not fetched("ne_10m_regions_polys", "ne_10m_playas", "wikidata_terrain_asia")
+    or not (OUT / "asia" / "mountains.json").exists(),
+    reason="Asia terrain sources not fetched or GMBA step not run",
+)
+
+
+@needs_asia_terrain
+def test_asia_terrain_stage4(tmp_path):
+    import shutil
+
+    from pipeline.features.ids import ID_FILE
+
+    id_file = tmp_path / "feature_ids.csv"
+    shutil.copy(ID_FILE, id_file)
+    before = id_file.read_bytes()
+    index = terrain.build(ASIA, id_file=id_file)
+    assert id_file.read_bytes() == before, "Asia build added IDs: run `python -m pipeline.features.terrain asia` and commit feature_ids.csv"
+    ne_ids = {f["source_ids"]["ne"] for f in index["features"]}
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    # Siberian highlands Natural Earth outlines as plateaus are GMBA's ranges only.
+    assert not ne_ids & {1730071991, 1730072981, 1730073599}   # Kolyma, "Stanovoy Range", Aldan
+    # The Kazakh Uplands take their Wikidata item, which links them to GMBA's range of that item.
+    uplands = by_qid["Q45869"]
+    assert uplands["id"] == "f165408" and uplands["type"] == "plateau" and uplands["range"] == "f029119"
+    # Ulken-Karoy's two arms are one lake, under the lower of their two old IDs.
+    lake = by_qid["Q11878046"]
+    assert lake["id"] == "f165403" and lake["type"] == "chott" and lake["outline"]
+    assert not [f for f in index["features"] if f["id"] == "f165404"]
+    assert "Q1519076" not in by_qid   # Sardarapat Memorial

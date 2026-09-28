@@ -8,8 +8,10 @@
 #   same:  a Wikidata point that is the same feature as a Natural Earth outline: merged into it
 #          (its names and sitelinks count for the outline, and it keeps its internal ID). An outline
 #          without a Wikidata ID of its own takes the item: its class and facts too.
-#   wikidata: Natural Earth links the outline to the wrong Wikidata item (or to a redirect);
-#          `wikidata` is the right one. Keyed on `ne_id`.
+#   wikidata: Natural Earth links the outline to the wrong Wikidata item (or to a redirect), or to
+#          none where one exists; `wikidata` is the right one. Keyed on `ne_id`. The item is fetched
+#          whatever its class, so this also serves items of classes the snapshot does not query.
+#          Outlines of one layer linked to one item are drawn as one feature.
 #   range: the GMBA range (`gmba`: its GMBA_V2_ID) that is the same feature as this plateau, where
 #          the two share no Wikidata ID. Both are kept and linked (terrain.py); a range with the same
 #          Wikidata ID is linked without an entry.
@@ -82,6 +84,37 @@ drop:
       Salt Desert. The regions outline is drawn, as a desert; the shape is the same either way.
       Asia map (ADR 0010).
     checked: 2026-09-28
+  # Asia, stage 4 (ADR 0010): Natural Earth outlines three Siberian highlands as plateaus, with no
+  # Wikidata ID. Wikidata classes each as a mountain range, and GMBA draws each as a range with its
+  # sub-ranges; mountains come from GMBA only (ADR 0003, as the Hoggar above). Linking them instead
+  # (as the Kazakh Uplands under `wikidata`) would label a plateau "Kolyma Mountains" over the range
+  # and hide the range's own label.
+  - ne_id: 1730071991
+    name: Kolyma Mountains (Natural Earth regions, class Plateau)
+    why: >
+      Natural Earth's outline (96,833 km², 146.2-153.6 E, 60.0-62.7 N; Russian name Колымское нагорье)
+      is the Kolyma Mountains, Wikidata Q1245603, class mountain range (32 sitelinks). 69% of it lies
+      on GMBA's Kolyma Mountains (GMBA 11496, 330,029 km², linked to the same item), most of the rest
+      on the Chersky Range next to it.
+    checked: 2026-09-29
+  - ne_id: 1730072981
+    name: Stanovoy Range (Natural Earth regions, class Plateau)
+    why: >
+      Natural Earth's English name is wrong: its Russian, German and French names are Становое
+      нагорье, Stanowoihochland, Hauts plateaux de Stanovoï, the Stanovoy Highlands (Wikidata Q175306,
+      mountain range and upland), north-east of Lake Baikal. The Stanovoy Range (Q214284) lies farther
+      east: GMBA's outline of it (120.9-135.1 E) begins 320 km from this one. The outline (198,644 km², 108.3-116.4 E,
+      53.7-59.9 N) spans three GMBA groups: the Stanovoy Highlands (35% of it), the Patom Highlands
+      (26%) and the Northern Baikal Mountains (20%), so it is no one range to link to.
+    checked: 2026-09-29
+  - ne_id: 1730073599
+    name: Aldan Highlands (Natural Earth regions, class Plateau)
+    why: >
+      Natural Earth's outline (55,693 km², 126.6-131.9 E, 56.8-59.1 N; Russian name Алданское нагорье)
+      is the Aldan Highlands, Wikidata Q1479585, classed mountain range and upland ("горная страна",
+      29 sitelinks). 72% of it lies on GMBA's Aldan Mountains (GMBA 11117, 96,201 km², linked to the
+      same item), which is larger than Natural Earth's outline.
+    checked: 2026-09-29
   - wikidata: Q4689425
     name: Afram Plains North Constituency
     why: >
@@ -107,6 +140,13 @@ drop:
       A circular feature near the Gilf Kebir, proposed (2006) as an impact crater; Wikidata classes it
       as a desert. It is neither a desert nor a type we draw, and its origin is not agreed.
     checked: 2026-09-28
+  - wikidata: Q1519076
+    name: Sardarapat Memorial
+    why: >
+      The memorial complex at the site of the Battle of Sardarabad (1918), in Armenia. Wikidata classes
+      it as a plain as well as a memorial and an Armenian Genocide memorial, likely because it stands
+      on the Ararat plain. A monument, not a landform. Asia map (ADR 0010, stage 4).
+    checked: 2026-09-29
 
 type:
   - ne_id: 1730072127
@@ -216,6 +256,35 @@ wikidata:
       snapshot query does not follow redirects, so the outline got no names or class from Wikidata, and
       Q19886593 was drawn a second time as a point beside it.
     checked: 2026-09-28
+  - ne_id: 1730072971
+    name: Kazakh Uplands
+    wikidata: Q45869
+    why: >
+      Natural Earth's outline (271,971 km², 69.2-78.4 E, 46.3-50.7 N, class Plateau; Russian name
+      Казахский мелкосопочник) has no Wikidata ID. Q45869 is the Kazakh Uplands (Казахский
+      мелкосопочник, Saryarka; 40 sitelinks), classed peneplain and WWF ecoregion, none of our types,
+      so Natural Earth's class Plateau stays. GMBA's Kazakh Uplands (GMBA 19859) is linked to the same
+      item but outlines only its hill groups (Karkaraly, Kokshetau and others, 2,113 km², about 1% of
+      the upland), so both are kept and linked by the item, as the African plateaus (ADR 0009).
+    checked: 2026-09-29
+  - ne_id: 1159111965
+    name: Ülken Qaraoy Köli (western part)
+    wikidata: Q11878046
+    why: >
+      Natural Earth's playas layer outlines Ülken Qaraoy Köli (Big Karoy, North Kazakhstan) twice with
+      the same name and no Wikidata ID: 113 km² at 71.83-72.07 E and 84 km² at 72.02-72.17 E, 1.6 km
+      apart. Russian Wikipedia gives one salt lake 67.7 km long, 11.9 km wide, 305.5 km², with an
+      island in its middle; the two outlines are its arms on either side of the island. Wikidata's
+      Ulken-Karoy (Q11878046, salt lake, 10 sitelinks) has two coordinates, one inside the western
+      outline. Both outlines take the item, so the lake is drawn as one feature. Kishi-Karoy (Small
+      Karoy, Q12029250), which shares the depression, lies 34 km west of the western outline and is not
+      outlined.
+    checked: 2026-09-29
+  - ne_id: 1159111981
+    name: Ülken Qaraoy Köli (eastern part)
+    wikidata: Q11878046
+    why: The eastern arm of the same lake; see the entry above.
+    checked: 2026-09-29
 
 range:
   - ne_id: 1730071943

@@ -185,8 +185,8 @@ regions:
       playas: ne_10m_playas
       wikidata: wikidata_terrain_asia
       note: >
-        Plains, plateaus and deserts in Asia are shown as the sources list them: not yet checked by hand
-        for features listed twice or of the wrong kind.
+        Plains, plateaus and deserts in Asia are shown mostly as the sources list them: only a few
+        features listed twice or of the wrong kind have been checked by hand so far.
     basemap:
       min_zoom: 1
       max_zoom: 6

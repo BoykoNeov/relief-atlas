@@ -1,5 +1,5 @@
 # Hand-checked corrections to peak matching (pipeline/features/peaks.py), for duplicates and
-# mistakes the matching rules miss. Keys are <source>:<id> with source geonames, wikidata or ne.
+# mistakes the matching rules miss, and names the name rule gets wrong (`name`, at the end). Keys are <source>:<id> with source geonames, wikidata or ne.
 # Every entry says why, and was checked by eye against the sources (2026-09-27 snapshots).
 
 # Records that are one peak. Merged in addition to the automatic rules.
@@ -1125,3 +1125,18 @@ not_a_peak:
   - key: wikidata:Q28798527
     why: >-
       The Wikidata item of GeoNames 1810007 (Guancen Mountains, the range).
+
+# Display names set by hand, where the name rule (the English label of the peak's best-known
+# Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
+# of its records. The name must be one the peak's own records give (a GeoNames name or alternate
+# name, a Wikidata label, a Natural Earth name), or the build stops; the entry picks, never invents.
+# The build prints a note when the rule already gives the name, so the entry can be removed.
+name:
+  - key: geonames:169612
+    name: Mount Hermon
+    why: >-
+      After the merge above, the only Wikidata item in Mount Hermon's group is Q131619088, "Mount
+      Hermon Summit" (one article), whose English label the rule shows. The mountain's own item,
+      Mount Hermon (Q215471, 65 articles, linked to GeoNames 169612), is not in the Asia snapshot:
+      its best-ranked country is "Israeli-occupied territories" (Q575187), which the query's country
+      list does not have. "Mount Hermon" is GeoNames 169612's name.

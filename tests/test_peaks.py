@@ -51,6 +51,40 @@ def test_linked_ids_survive_new_and_lost_links(tmp_path):
                              may_merge=frozenset({("wikidata", "Q2")})) == ["f000001"]
 
 
+def test_set_name_picks_only_a_name_the_sources_give(capsys):
+    import pandas as pd
+
+    gn = pd.DataFrame({"name": ["Mount Hermon"], "asciiname": ["Mount Hermon"], "alternatenames": ["Hermon,Jabal ash Shaykh"]},
+                      index=pd.Index(["169612"], name="geonameid"))
+    rec = lambda: {"keys": [("geonames", "169612"), ("wikidata", "Q131619088")],  # noqa: E731
+                   "name": "Mount Hermon Summit", "names": {"en": "Mount Hermon Summit", "ru": "гора Хермон"}}
+    r = rec()
+    peaks.set_name(r, {("geonames", "169612"): "Mount Hermon"}, gn)
+    assert r["name"] == "Mount Hermon" and r["names"]["en"] == "Mount Hermon Summit"
+    for given in ("Jabal ash Shaykh", "гора Хермон"):   # a GeoNames alternate name, a Wikidata label
+        r = rec()
+        peaks.set_name(r, {("wikidata", "Q131619088"): given}, gn)
+        assert r["name"] == given
+    r = rec()
+    peaks.set_name(r, {("geonames", "999"): "Other"}, gn)   # an entry for another peak
+    assert r["name"] == "Mount Hermon Summit"
+    with pytest.raises(ValueError, match="not a name its sources give"):
+        peaks.set_name(rec(), {("geonames", "169612"): "Hermon Mountain"}, gn)
+    with pytest.raises(ValueError, match="several"):
+        peaks.set_name(rec(), {("geonames", "169612"): "Mount Hermon", ("wikidata", "Q131619088"): "Hermon"}, gn)
+    peaks.set_name(rec(), {("geonames", "169612"): "Mount Hermon Summit"}, gn)
+    assert "no longer needed" in capsys.readouterr().out
+
+
+def test_name_overrides_read_one_per_key(tmp_path):
+    path = tmp_path / "o.yaml"
+    path.write_text("name:\n  - {key: 'geonames:1', name: A}\n", encoding="utf-8")
+    assert peaks.read_overrides(path)["name"] == {("geonames", "1"): "A"}
+    path.write_text("name:\n  - {key: 'geonames:1', name: A}\n  - {key: 'geonames:1', name: B}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="two `name` entries"):
+        peaks.read_overrides(path)
+
+
 def test_importance_orders_famous_before_obscure():
     famous = {"sitelinks": 53, "heights": [{"value": 4167}]}
     tall = {"sitelinks": 1, "heights": [{"value": 3000}]}

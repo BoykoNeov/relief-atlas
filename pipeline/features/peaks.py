@@ -13,6 +13,8 @@ One peak can be in all three. Records are merged into one peak when:
   3. peak_overrides.yaml says they are the same peak (duplicates the rules miss, checked by eye).
 Wikidata items whose GeoNames record is a hill, ridge or whole range are not peaks: GeoNames'
 type codes are finer than Wikidata's "mountain", which bots applied to all of them.
+A peak's name is the English label of its best-known Wikidata item, else GeoNames' name, unless
+peak_overrides.yaml sets another of its sources' names (`set_name`).
 
 Only peaks inside the region's mountain outlines are kept (the region's map extent reaches far
 beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
@@ -132,9 +134,15 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
     with path.open(encoding="utf-8") as f:
         o = yaml.safe_load(f) or {}
     key = lambda s: tuple(s.split(":", 1))  # noqa: E731
+    names: dict[tuple, str] = {}
+    for e in o.get("name") or []:
+        if key(e["key"]) in names:
+            raise ValueError(f"peak_overrides.yaml: two `name` entries for {e['key']}")
+        names[key(e["key"])] = e["name"]
     return {
         "same_peak": [[key(k) for k in e["keys"]] for e in o.get("same_peak") or []],
         "not_a_peak": {key(e["key"]) for e in o.get("not_a_peak") or []},
+        "name": names,
     }
 
 
@@ -251,7 +259,31 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
                 if any(same_name(a, b, d) for a in r["match_names"] for b in o["match_names"]):
                     uf.union(r["keys"][0], o["keys"][0])
         recs = [record(k) for k in uf.groups()]
+    for r in recs:
+        set_name(r, overrides.get("name", {}), peaks_gn)
     return recs, stats
+
+
+def set_name(rec: dict, names: dict, gn: pd.DataFrame) -> None:
+    """A reviewed display name (peak_overrides.yaml `name`), set after matching so it cannot change
+    which records merge. It must be a name one of the peak's own records gives (GeoNames name or
+    alternate name, a Wikidata label, Natural Earth's names): the entry picks a name, it never
+    makes one up."""
+    hits = [(k, names[k]) for k in rec["keys"] if k in names]
+    if not hits:
+        return
+    if len(hits) > 1:
+        raise ValueError(f"peak_overrides.yaml: several `name` entries for one peak: {hits}")
+    k, name = hits[0]
+    given = set(rec["names"].values())
+    for gid in (i for s, i in rec["keys"] if s == "geonames"):
+        g = gn.loc[gid]
+        given |= {g["name"], g["asciiname"], *g["alternatenames"].split(",")}
+    if name not in given:
+        raise ValueError(f"peak_overrides.yaml: {name!r} (for {k[0]}:{k[1]}) is not a name its sources give")
+    if name == rec["name"]:
+        print(f"  note: peak_overrides.yaml `name` for {k[0]}:{k[1]} is no longer needed ({name!r})")
+    rec["name"] = name
 
 
 def key_order(k):
