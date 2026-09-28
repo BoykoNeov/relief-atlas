@@ -18,6 +18,8 @@
 #   name:  the source's name is misspelt. The first letter is always capitalised, so lower-case
 #          labels ("plaine de Mornag") need no entry. `drop_langs` leaves out Natural Earth's name in
 #          those languages (other names only; the display name is unchanged without `name`).
+#   coord: Wikidata's point for a named point is in the wrong place; `coord` ([lon, lat]) is where the
+#          label goes, from the source named in `why`. `public_note` is shown in the app.
 
 drop:
   - ne_id: 1159104343
@@ -147,6 +149,65 @@ drop:
       it as a plain as well as a memorial and an Armenian Genocide memorial, likely because it stands
       on the Ararat plain. A monument, not a landform. Asia map (ADR 0010, stage 4).
     checked: 2026-09-29
+  # Asia, stage 5 (ADR 0010): a wider review of classes and duplicates.
+  - ne_id: 1159111001
+    name: Lut Desert (Natural Earth playas)
+    why: >
+      A salt flat (3,171 km², 57.9-58.8 E, 30.2-31.3 N) that lies wholly inside Natural Earth's
+      Dasht-e Lut outline (Q767128, drawn). Its only name is "Lut Desert", which is what Dasht-e Lut
+      means, so the map would show two Lut Deserts, one inside the other. No source names the flat
+      itself.
+    checked: 2026-09-29
+  - ne_id: 1159111941
+    name: Terkhiin Tsagaan Lake (Natural Earth playas)
+    why: >
+      Natural Earth's name is wrong. Terkhiin Tsagaan Lake (Wikidata Q2667673) is a freshwater lake
+      in Arkhangai, at 99.7 E 48.2 N (English Wikipedia); this playa outline (602 km²) lies at
+      94.7-95.7 E, 46.1-46.3 N, in Govi-Altai, 400 km away. What the outline is could not be told
+      from the sources, so it is not drawn.
+    checked: 2026-09-29
+  - wikidata: Q6028913
+    name: Taşeli Platosu
+    why: >
+      A second item for the Taşeli plateau (Q4561854, drawn): the same coordinate to the metre
+      (32.627 E, 36.496 N), Turkish Wikipedia and a Cebuano bot article only.
+    checked: 2026-09-29
+  - wikidata: Q55703380
+    name: Eldaris Dablobi
+    why: >
+      "Eldaris Dablobi" is Georgian for the Eldari lowland (Q12864103, "plain in Georgia", drawn),
+      7.9 km away. Azerbaijani and Cebuano Wikipedia only.
+    checked: 2026-09-29
+  - wikidata: Q104841350
+    name: Phanaroea
+    why: >
+      The ancient name of the Erbaa plain: English Wikipedia begins "The Phanaroea plain, the modern
+      Erbaa Plain (Erbaa Ovası)", and counts the Niksar plain to the east as part of it. Both are
+      drawn under their modern names (Q49590321, 1.6 km away, and Q49599064).
+    checked: 2026-09-29
+  - wikidata: Q646625
+    name: Sayhad
+    why: >
+      The medieval Arab geographers' name for the sand desert of northern Yemen now called Ramlat
+      al-Sab'atayn (Q11294590, drawn, 26 km away); English Wikipedia's Ramlat al-Sab'atayn says it
+      "includes part of what was known to medieval Arab geographers as the Sayhad". One desert, two
+      labels.
+    checked: 2026-09-29
+  - wikidata: Q11641630
+    name: Dōzen Plain
+    why: >
+      Its only coordinate (133.167 E, 33.9 N) is the Niihama Plain's (Q953644) to the digit, but
+      Japanese Wikipedia describes a different plain: the fan of the Nakayama River in the former
+      Shūsō district, told apart from the Saijō plain. No source gives its own location, so it is
+      not drawn rather than drawn on top of its neighbour.
+    checked: 2026-09-29
+  - wikidata: Q4939992
+    name: Bolor-Tagh
+    why: >
+      Wikidata classes it as a plateau only; English Wikipedia: "an old name for the longitudinal
+      range in eastern Pamir Mountains", with Kongur Tagh and Muztagh Ata. A mountain range under an
+      old name; mountains come from GMBA only (ADR 0003), which draws Kongur Shan.
+    checked: 2026-09-29
 
 type:
   - ne_id: 1730072127
@@ -194,6 +255,35 @@ type:
       central Sinai, ending in a south-facing escarpment.
     public_note: Wikidata classes this as a plain; it is the limestone plateau of central Sinai.
     checked: 2026-09-28
+  - wikidata: Q31076166
+    name: Ḩismá Desert
+    type: desert
+    why: >
+      Wikidata classes it as a plain and a desert (a GeoNames import); the plain is the more specific
+      of our classes, so it was shown as a plain. Its label says desert, and the Hisma is the sandstone
+      desert of north-western Saudi Arabia.
+    public_note: Wikidata also classes this as a plain; it is a sandstone desert.
+    checked: 2026-09-29
+  - wikidata: Q4378931
+    name: Ob Plateau
+    type: plateau
+    why: >
+      Wikidata classes it as a plain; its description ("plateau in Siberia, Russia") and its labels
+      (Приобское плато, 鄂畢高原) say plateau.
+    public_note: Wikidata classes this as a plain; its name and description say plateau.
+    checked: 2026-09-29
+  - ne_id: 1159104245
+    name: Punjab
+    type: plain
+    why: >
+      Natural Earth classes its Punjab outline (159,877 km², 71.3-76.6 E, 29.2-33.0 N) as a Desert.
+      The Punjab is the alluvial plain of the Indus's five eastern tributaries, farmed and irrigated;
+      Wikidata (Q169132) classes it only as a region, none of our types. Its outline ends where
+      Natural Earth's Indo-Gangetic Plain begins (76.6 E) and overlaps the Thar Desert by 16%. Kept
+      as a plain, owner's choice (2026-09-29); dropping it as a region, like the Algerian Desert, was
+      the other option.
+    public_note: Natural Earth classes this as a desert; it is the plain of the Indus's five eastern tributaries.
+    checked: 2026-09-29
 
 same:
   - wikidata: Q16670408
@@ -238,6 +328,14 @@ same:
       plateau at the same point (20.44 N, 4.71 E), inside the outline. The first is taken: it gives the
       outline names and its class, plateau.
     checked: 2026-09-28
+  - wikidata: Q1127195
+    ne_id: 1730072137
+    name: Tihāmah
+    why: >
+      Natural Earth's Tihāmah outline (class Plain, 65,254 km², 39.4-43.4 E, 14.3-21.5 N, the Red Sea
+      coastal plain) has no Wikidata ID; Wikidata's Tihamah (coastal plain, 44 sitelinks) is the same
+      plain and was drawn a second time as a point beside it. Asia map (ADR 0010, stage 5).
+    checked: 2026-09-29
 
 wikidata:
   - ne_id: 1159104207
@@ -284,6 +382,15 @@ wikidata:
     name: Ülken Qaraoy Köli (eastern part)
     wikidata: Q11878046
     why: The eastern arm of the same lake; see the entry above.
+    checked: 2026-09-29
+  - ne_id: 1159104203
+    name: Manchurian Plain
+    wikidata: Q1206587
+    why: >
+      Natural Earth links its Manchurian Plain outline (275,020 km², 119.5-127.9 E, 40.7-49.1 N) to
+      Q28809720, a Cebuano bot item. Its own Russian and German names (Маньчжурская равнина,
+      Nordostchinesische Ebene) are those of Q1206587, the Northeast China Plain (27 sitelinks), which
+      was drawn a second time as a point inside it. Asia map (ADR 0010, stage 5).
     checked: 2026-09-29
 
 range:
@@ -356,3 +463,17 @@ name:
       Both sources keep Fejej, the eastern arm, apart from Djerid; Wikidata (Q5105409) has no Chinese
       label to check this one against.
     checked: 2026-09-27
+
+coord:
+  - wikidata: Q973450
+    name: Kumtag Desert
+    coord: [92.2, 39.8]
+    why: >
+      Wikidata's only point (90.267 E, 42.7 N) is by Shanshan near Turpan, where a small dune field of
+      the same name lies (Q11062849, Kumtag Shamo, drawn there). The Kumtag Desert of Gansu and
+      Xinjiang lies south-east of Lop Nur; English Wikipedia places it at 92.2 E, 39.8 N, 400 km from
+      Wikidata's point. Asia map (ADR 0010, stage 5).
+    public_note: >
+      Wikidata places this desert at the Kumtag dunes by Shanshan, 400 km to the north-west; the label
+      uses English Wikipedia's location.
+    checked: 2026-09-29

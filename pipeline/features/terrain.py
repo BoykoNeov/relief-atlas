@@ -116,7 +116,7 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
     """{section: {key: entry}}, keys as in feature_ids.csv; `same` is keyed on its Wikidata ID."""
     with path.open(encoding="utf-8") as f:
         o = yaml.safe_load(f) or {}
-    out = {s: {override_key(e): e for e in o.get(s) or []} for s in ("drop", "type", "name", "wikidata", "range")}
+    out = {s: {override_key(e): e for e in o.get(s) or []} for s in ("drop", "type", "name", "wikidata", "range", "coord")}
     out["same"] = {e["wikidata"]: e for e in o.get("same") or []}
     out["point_notes"] = {e["point"]: e["public_note"].strip() for e in o.get("drop") or [] if "point" in e}
     return out
@@ -305,7 +305,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         fix = fixed(overrides, "type", keys)
         rename = fixed(overrides, "name", keys)
         kind = fix["type"] if fix else wikidata_type(it)
-        coord = it["coords"][0]
+        moved = fixed(overrides, "coord", keys)
+        coord = moved["coord"] if moved else it["coords"][0]
         if not kind or not in_bbox(*coord, bbox):
             continue
         if land is not None and not shapely.dwithin(land, shapely.Point(coord), FOCUS_REACH_DEG):
@@ -316,7 +317,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "names": dict(it.get("labels") or {}),
             "outline": None, "outline_source": None, "background": False,
             "label": [round(c, COORD_DIGITS) for c in coord],
-            "facts": facts(it), "it": it, "type_fix": fix,
+            "facts": facts(it), "it": it, "type_fix": fix, "coord_fix": moved,
         })
     feats = [f for f in feats if f["name"]]
 
@@ -366,6 +367,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             note.append("No agreed boundary and no open outline exists, so only its location is shown.")
         if f["type_fix"]:
             note.append(f["type_fix"]["public_note"])
+        if f.get("coord_fix"):
+            note.append(f["coord_fix"]["public_note"].strip())
         index.append({
             "id": f["id"],
             "type": f["type"],

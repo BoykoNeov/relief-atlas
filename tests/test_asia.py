@@ -252,7 +252,7 @@ needs_asia_terrain = pytest.mark.skipif(
 
 
 @needs_asia_terrain
-def test_asia_terrain_stage4(tmp_path):
+def test_asia_terrain_reviewed_fixes(tmp_path):
     import shutil
 
     from pipeline.features.ids import ID_FILE
@@ -274,3 +274,12 @@ def test_asia_terrain_stage4(tmp_path):
     assert lake["id"] == "f165403" and lake["type"] == "chott" and lake["outline"]
     assert not [f for f in index["features"] if f["id"] == "f165404"]
     assert "Q1519076" not in by_qid   # Sardarapat Memorial
+    # Stage 5: duplicates, a wrong name, an old name for a range.
+    assert not by_qid.keys() & {"Q6028913", "Q55703380", "Q104841350", "Q646625", "Q11641630", "Q4939992"}
+    assert not ne_ids & {1159111001, 1159111941}   # "Lut Desert" inside Dasht-e Lut; "Terkhiin Tsagaan Lake"
+    # Outlines that take the item drawn beside them as a point.
+    assert by_qid["Q1206587"]["outline"] and by_qid["Q1206587"]["source_ids"]["ne"] == 1159104203
+    assert by_qid["Q1127195"]["outline"] and by_qid["Q1127195"]["source_ids"]["ne"] == 1730072137
+    assert by_qid["Q169132"]["type"] == "plain" and by_qid["Q4378931"]["type"] == "plateau"
+    # Kumtag Desert's label at English Wikipedia's point, not at the Shanshan dunes.
+    assert by_qid["Q973450"]["label"] == [92.2, 39.8]

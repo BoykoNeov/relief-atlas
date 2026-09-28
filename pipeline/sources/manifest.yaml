@@ -1874,7 +1874,7 @@ sources:
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *asia_countries
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1038402
-    sha256: b4f0b92de80ba71fd5da23c91b0310d8b462089553cde5277a5ed184f29cfdf4
+    bytes: 1038401
+    sha256: 5c11dee031dd2f2db08cee02ea5740c6d573bc168a740b82a4fdfc33bcb98be0
     fetched: 2026-09-29
 
