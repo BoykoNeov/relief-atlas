@@ -15,6 +15,8 @@
 #   flows_into: Wikidata ID of the drawn river it joins, when Wikidata's mouth is something else
 #             (a reservoir on that river, say); used to nest it under that river
 #   source_not_used: a Wikidata source point we deliberately do not use, with the reason in `note`
+#   source_by_hand: true when `source` is not Wikidata's but a point picked by hand where Wikidata has
+#             none that fits (the reason in `note`)
 #   rank:     scale rank for line width and first zoom, when not the default 9 (rivers.py)
 #   checked:  date the traced line was checked by eye; unchecked entries are left out of the app
 #             (preview images: `python -m pipeline.features.rivers <region> --preview DIR`)
@@ -321,3 +323,271 @@ rivers:
     source: [38.4941, 5.46]
     checked: 2026-09-28
     checked_by: claude
+
+  # Stage 3 (2026-09-28): Wikidata rivers in African countries with 20 to 24 sitelinks that no line on
+  # the map carries (the same query as above, run on 2026-09-28): 38, of which 35 are here. Left out:
+  # Wadi Hammamat (a valley); the Forcados, a channel of the Niger delta, which HydroRIVERS (a tree of
+  # rivers joining, without side channels) does not have; the Ruki, which Natural Earth draws but
+  # linked to the Tshuapa (fixed in river_overrides.yaml). The Corubal's trace ran along Natural
+  # Earth's line named Géba for 465 km: that line is the Corubal (relinked in river_overrides.yaml),
+  # and the Geba, 37 sitelinks, is traced here instead. Every trace was also measured against the
+  # lines already drawn (within 3 km, the last 5 km left out); none else overlaps.
+
+  - wikidata: Q855203
+    name: Bia
+    mouth: 10846545   # 1.0 km from Wikidata's mouth point, where it enters the Aby lagoon
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2573357
+    name: Nyong
+    mouth: 10907094
+    checked: 2026-09-28
+    checked_by: claude
+    source: [13.4915, 3.9504]
+
+  - wikidata: Q3086717
+    name: Ntem (Campo)
+    mouth: 10930333
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q3470706
+    name: Sambirano
+    mouth: 11263062
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q4785721
+    name: Sofia
+    mouth: 11296721
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q600795
+    name: Mayo Kébbi
+    mouth: 10660785   # last segment before the Benue
+    checked: 2026-09-28
+    checked_by: claude
+    source: [15.1687, 9.8979]
+    source_by_hand: true
+    note: >-
+      Wikidata has no source point. Following the larger branch upstream runs on past Lake Fianga
+      (the Toubouri lakes, where the Mayo Kébbi begins) into the Logone's flood plain, 432 km in all
+      against Wikidata's 238 km. The line starts at the lake instead (picked by hand): 246 km.
+
+  - wikidata: Q1329322
+    name: Mano
+    mouth: 10768177
+    checked: 2026-09-28
+    checked_by: claude
+    source: [-9.628, 8.473]
+
+  - wikidata: Q1474323
+    name: Mareb (Gash)
+    mouth: 10429271   # 5 km from Wikidata's mouth point, in the Gash delta near Kassala
+    checked: 2026-09-28
+    checked_by: claude
+    source: [38.8642, 15.2274]
+    note: >-
+      HydroRIVERS carries the Gash on to the Atbara; the line stops at Wikidata's mouth point in its
+      inland delta near Kassala. Drawn along HydroRIVERS' bends: 585 km against Wikidata's 440 km.
+
+  - wikidata: Q1487426
+    name: Lulua
+    mouth: 11120588   # last segment before the Kasai
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1852253
+    name: Tinkisso
+    mouth: 10578566   # last segment before the Niger
+    checked: 2026-09-28
+    checked_by: claude
+    source: [-11.5148, 10.5965]
+    note: >-
+      Drawn 513 km from Wikidata's source point to its mouth point; Wikidata's 268 km is about the
+      straight distance between the two.
+
+  - wikidata: Q201520
+    name: Geba
+    mouth: 10557099   # HydroRIVERS ends it in the estuary, 70 km inside Wikidata's mouth point
+    checked: 2026-09-28
+    checked_by: claude
+    source: [-13.6516, 12.623]
+    note: >-
+      Natural Earth's line named Géba is the Corubal (river_overrides.yaml), so the Geba itself is
+      traced. Drawn 252 km; Wikidata's 545 km runs on through the estuary past Bissau to the sea.
+
+  - wikidata: Q2467572
+    name: Konkouré
+    mouth: 10633048   # HydroRIVERS ends it in the estuary, 17 km inside Wikidata's mouth point
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [-12.9958, 10.4489]
+    note: >-
+      Wikidata's source point lies halfway down the river, on the larger-branch trace: from it the
+      Konkouré would measure 153 km against Wikidata's 303 km. The larger branch (329 km) is used.
+
+  - wikidata: Q2602162
+    name: Komo
+    mouth: 10986826
+    checked: 2026-09-28
+    checked_by: claude
+    source: [10.7679, 1.0627]
+
+  - wikidata: Q2634215
+    name: Lulonga
+    mouth: 10974724   # last segment before the Congo
+    checked: 2026-09-28
+    checked_by: claude
+    source: [19.8063, 1.2317]   # where the Lopori and the Maringa meet
+
+  - wikidata: Q2978967
+    name: Chiloango
+    mouth: 11124019
+    checked: 2026-09-28
+    checked_by: claude
+    source: [13.1075, -4.5953]
+
+  - wikidata: Q126268
+    name: Umgeni
+    mouth: 11502743
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q153506
+    name: Bahr al-Arab
+    mouth: 10669817   # last segment before the Bahr el Ghazal
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q557411
+    name: Ankobra
+    mouth: 10860282
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q808543
+    name: Baro
+    mouth: 10698947   # last segment before the Pibor joins, where the Sobat begins
+    checked: 2026-09-28
+    checked_by: claude
+    source: [34.9606, 8.2414]
+
+  - wikidata: Q859372
+    name: Shashe
+    mouth: 11423968   # last segment before the Limpopo
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1159397
+    name: Dande
+    mouth: 11176735
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2411899
+    name: Sota
+    mouth: 10561074   # last segment before the Niger
+    checked: 2026-09-28
+    checked_by: claude
+    source: [3.525, 10.5988]
+
+  - wikidata: Q2604961
+    name: Dinder
+    mouth: 10489447   # last segment before the Blue Nile
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      Drawn 717 km along HydroRIVERS' meanders; Wikidata says 480 km.
+
+  - wikidata: Q3179104
+    name: Kalambo
+    mouth: 11178888
+    checked: 2026-09-28
+    checked_by: claude
+    source: [31.4148, -8.2368]
+
+  - wikidata: Q1233042
+    name: Nairobi River
+    mouth: 11027457   # last segment before the Athi
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1757939
+    name: Ewaso Ng'iro
+    mouth: 10962457   # last segment before a larger dry channel joins from the north
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [36.5628, -0.4026]
+    note: >-
+      Wikidata's source point lies just across the divide, in Lake Naivasha's basin (16.7 km from
+      the nearest segment of the Ewaso's). Its mouth is the Jubba, but the Ewaso ends in the Lorian
+      Swamp and the dry Lag Dera runs on to the Jubba only in wet years; at the Jubba, HydroRIVERS'
+      larger branch leads north instead. So the line is traced up from the point where a larger dry
+      channel joins, 42 km above Wikidata's point for the swamp: it runs from the Aberdares past
+      Archers Post, 489 km.
+
+  - wikidata: Q1782820
+    name: Tsavo
+    mouth: 11079427   # last segment before the Athi
+    checked: 2026-09-28
+    checked_by: claude
+    source: [37.5804, -2.9953]
+
+  - wikidata: Q2305746
+    name: Kerio
+    mouth: 10912084   # last segment before the Turkwel joins, at Lake Turkana
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2915185
+    name: Nzoia
+    mouth: 10990387   # 0.8 km from Wikidata's mouth point at Lake Victoria
+    checked: 2026-09-28
+    checked_by: claude
+    source: [35.2902, 0.9164]
+
+  - wikidata: Q499035
+    name: Osun
+    mouth: 10785763   # at Wikidata's mouth point, where it meets the Lagos lagoon's inflow
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [5.2667, 8.3333]
+    note: >-
+      Wikidata's source point lies in the Niger's basin, 42 km from the Osun's. The larger branch
+      rises in Ekiti and passes Osogbo (1.6 km), the Osun's best-known town.
+
+  - wikidata: Q505366
+    name: Nyabarongo
+    mouth: 11061993   # 2.2 km from Wikidata's mouth point, where the Kagera begins
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q855412
+    name: Buzi
+    mouth: 11389373
+    checked: 2026-09-28
+    checked_by: claude
+    source: [32.7159, -20.124]
+
+  - wikidata: Q890723
+    name: Mbuluzi
+    mouth: 11470805
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q940142
+    name: Saloum
+    mouth: 10489092   # HydroRIVERS ends it in the delta, 25 km inside Wikidata's mouth point
+    checked: 2026-09-28
+    checked_by: claude
+    source: [-13.8714, 14.4109]
+
+  - wikidata: Q3744127
+    name: Aba
+    mouth: 10863337   # last segment before the Imo
+    checked: 2026-09-28
+    checked_by: claude
+    source: [7.35, 5.1667]

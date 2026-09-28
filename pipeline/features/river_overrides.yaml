@@ -5,6 +5,8 @@
 #   wikidata: Natural Earth links the line to the wrong Wikidata item, or to none: `wikidata` is the
 #             right one (the line then joins that river), or null for a line whose item is wrong
 #             and has no right one (it is drawn under Natural Earth's own name).
+#             `moved_from`: the item whose feature the line was part of before the fix; the line
+#             then gets its river's own feature ID instead of claiming that feature's (Ruki).
 #   drop:     not a river.
 
 wikidata:
@@ -49,6 +51,30 @@ wikidata:
       "stream in Democratic Republic of the Congo" 700 km south-west, which Wikidata labels in no
       language (the app showed it as "Lua Tributary"). No Wikidata item for this Lua was found
       (2026-09-28), so it is drawn under Natural Earth's name.
+    checked: 2026-09-28
+
+  - ne_id: 1159121631
+    name: Corubal (Natural Earth's "Géba")
+    wikidata: Q2411947
+    moved_from: Q201520
+    why: >
+      Natural Earth's "Géba" line (454 km, linked to the Geba, Q201520) is the Corubal: it rises in
+      the Fouta Djallon (13.2 W, 11.1 N), passes 1.8 km from Xitole on the Corubal and 46 km from
+      Bafatá, the Geba's town, and ends where the Corubal meets the Geba estuary. A HydroRIVERS
+      trace of the Corubal ran along it for 465 of 679 km. The Geba itself, which rises in Senegal
+      and passes Bafatá, is added in river_gapfill.yaml.
+    checked: 2026-09-28
+
+  - ne_id: 1159118079
+    name: Ruki
+    wikidata: Q3453117
+    moved_from: Q2635327
+    why: >
+      Natural Earth links its "Ruki" line (99 km, from Mbandaka at the Congo up to 18.95 E, 0.22 S)
+      to the Tshuapa (Q2635327), as it does the Busira and Tshuapa lines above it, so the Ruki was not
+      drawn under its own name. Q3453117 is the Ruki River (20 sitelinks, 105 km, mouth at Mbandaka).
+      Wikidata counts the Tshuapa down to the Congo too (1,300 km), so the Tshuapa's stated length
+      still includes the Ruki.
     checked: 2026-09-28
 
 drop:

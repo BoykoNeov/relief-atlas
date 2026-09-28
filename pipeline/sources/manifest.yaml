@@ -1051,8 +1051,8 @@ sources:
     query: fetch_rivers
     path: wikidata/africa/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 896592
-    sha256: 2a4b8a700ee77e1e5fa5bd7d1a182cac612815a353c358af6414d0bb9cf23e79
+    bytes: 923617
+    sha256: 6e1901c5bd7a9bc5685e6715e02e4c65c8bb7de05e5157cd1b55a0d4fba140bb
     fetched: 2026-09-28
 
   wikidata_terrain_africa:

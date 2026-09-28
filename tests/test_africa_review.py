@@ -1,6 +1,6 @@
 """The hand review of the Africa map outside the north-west (ADR 0009, stage 2): peak heights where
 merged records disagree, reviewed fixes that apply only where their records exist, Natural Earth
-river fixes, and plateaus linked to the GMBA ranges that outline them. Synthetic data where
+river fixes, and plateaus linked to the GMBA ranges that outline them; stage 3's rivers and relinked lines. Synthetic data where
 possible; the checks against real files skip when the data is not there."""
 
 from __future__ import annotations
@@ -72,6 +72,36 @@ def test_natural_earth_river_fixes_are_applied_on_read():
     assert ne.at[1159127295, "wikidataid"] == "Q913801"   # Lukenie, not a one-article namesake
     assert ne.at[1159110017, "wikidataid"] == "Q4771055"  # "Cess" is the Cestos
     assert not isinstance(ne.at[1159127801, "wikidataid"], str)  # Lua: its item was a stream 700 km away
+    assert ne.at[1159118079, "wikidataid"] == "Q3453117"  # Ruki, not the Tshuapa (stage 3)
+    assert ne.at[1159121631, "wikidataid"] == "Q2411947"  # "Géba" is the Corubal (stage 3)
+
+
+needs_africa_rivers = pytest.mark.skipif(
+    not all(rivers.raw_file(SOURCES[s]).exists() for k, s in AFRICA["rivers"].items() if k not in ("note", "zoom_shift")),
+    reason="Africa river sources not fetched",
+)
+
+
+@needs_africa_rivers
+def test_africa_rivers_stage3(tmp_path):
+    id_file = tmp_path / "feature_ids.csv"
+    shutil.copy(ID_FILE, id_file)
+    before = id_file.read_bytes()
+    index = rivers.build(AFRICA, id_file=id_file)
+    assert id_file.read_bytes() == before, "Africa build added IDs: run `python -m pipeline.features.rivers africa` and commit feature_ids.csv"
+    by_qid = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
+    # A line moved off another river's feature (`moved_from`) gets its own river's ID; the river it
+    # left keeps the old one.
+    assert by_qid["Q3453117"]["source_ids"]["ne"] == [1159118079]          # Ruki
+    assert 1159118079 not in by_qid["Q2635327"]["source_ids"]["ne"]        # Tshuapa
+    assert by_qid["Q201520"]["id"] == "f027122"                            # Geba keeps its ID, now traced
+    assert by_qid["Q201520"]["geometry_source"] == "hydrorivers"
+    assert by_qid["Q2411947"]["source_ids"]["ne"] == [1159121631]          # Corubal: Natural Earth's line
+    assert by_qid["Q2411947"]["id"] != "f027122"
+    # Stage 3 gap-fill: 35 rivers with 20 to 24 sitelinks, all checked and drawn.
+    for q in ("Q1487426", "Q808543", "Q2573357", "Q153506", "Q1757939", "Q600795", "Q505366", "Q1233042"):
+        assert by_qid[q]["geometry_source"] == "hydrorivers", q
+    assert index["stats"]["hydrorivers"] == 72 and not index["stats"]["unchecked"]
 
 
 needs_africa = pytest.mark.skipif(

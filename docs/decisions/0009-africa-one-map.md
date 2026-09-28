@@ -78,6 +78,32 @@ Result: 201 rivers, 164 from Natural Earth and 37 traced. The Atlas's rivers are
 
 **Snapshots.** The Africa terrain and river snapshots were re-fetched on 2026-09-28 (the Sahel's and the new rivers' items), checksums in the manifest.
 
+## Stage 3: smaller rivers, lesser peaks (2026-09-28)
+
+The owner asked for the next two items on the list below: well-known rivers with fewer than 25 Wikipedia articles, and duplicate peaks below each range's five highest.
+
+**Rivers.** The same query as stage 2, taken down to 20 sitelinks: 38 Wikidata rivers in African countries with 20 to 24 that no line on the map carries. Wadi Hammamat is a valley. The Forcados is a channel of the Niger delta, which HydroRIVERS, a tree of rivers joining without side channels, does not have. The Ruki is drawn by Natural Earth but linked to the Tshuapa. Every other trace was also measured against the lines already drawn (within 3 km, leaving out its last 5 km), since a trace can lie on a line under another ID, as the Ruvubu's did. One did: the Corubal ran along Natural Earth's "Géba" for 465 of 679 km. That line is the Corubal. It rises in the Fouta Djallon, passes 1.8 km from Xitole on the Corubal, and passes 46 km from Bafatá, the Geba's town. So the line is relinked to the Corubal, and the Geba (37 sitelinks, not on the map at all before) is traced from HydroRIVERS. The Nyabarongo and the Nairobi River, which looked likely to repeat the Kagera and the Athi, do not overlap them.
+
+35 traces were checked against their images and are drawn: Bia, Nyong, Ntem, Sambirano, Sofia, Mayo Kébbi, Mano, Mareb (Gash), Lulua, Tinkisso, Geba, Konkouré, Komo, Lulonga, Chiloango, Umgeni, Bahr al-Arab, Ankobra, Baro, Shashe, Dande, Sota, Dinder, Kalambo, Nairobi River, Ewaso Ng'iro, Tsavo, Kerio, Nzoia, Osun, Nyabarongo, Buzi, Mbuluzi, Saloum, Aba. Cases decided one by one (each entry says why):
+- Where the chosen segment ran past Wikidata's mouth point (Bia into the Aby lagoon, Nyabarongo), the segment nearest that point is the mouth, as for the Mara and Tano.
+- Wikidata source points not used: the Konkouré's lies halfway down the river (153 km from it against 303 km stated), the Osun's in the Niger's basin, the Ewaso Ng'iro's just across the divide in Lake Naivasha's basin.
+- The Ewaso Ng'iro ends in the Lorian Swamp; Wikidata's mouth is the Jubba, reached by the dry Lag Dera in wet years, and at the Jubba HydroRIVERS' larger branch leads north instead. The line is traced up from where a larger dry channel joins, 42 km above the swamp: from the Aberdares past Archers Post, 489 km.
+- The Mayo Kébbi has no Wikidata source point, and the larger branch runs on past Lake Fianga into the Logone's flood plain (432 km against 238 km stated). Its line starts at the lake, a point picked by hand (246 km). The new `source_by_hand` field in `river_gapfill.yaml` marks such a point.
+- Lines longer than the stated length because HydroRIVERS follows every bend (Dinder 717 km against 480 km, Mareb 585 km against 440 km), or because Wikidata's figure is about the straight distance (Tinkisso 513 km against 268 km) or includes an estuary (Geba), say so in their entries. The length shown is Wikidata's.
+
+**Relinked lines and IDs.** Moving a Natural Earth line from one river's feature to another is a split in the ID file: the line's key already points at the first river's ID. A relink entry now says where the line came from (`moved_from`); its Natural Earth key then no longer claims that ID. The Ruki gets an ID of its own and the Tshuapa keeps its ID. The Geba keeps f027122, the ID its feature had when Natural Earth's line carried its name, and the Corubal gets a new one. A first build before this fix recorded the Corubal under f027122; the ID file was restored and rebuilt, as in stage 2. Wikidata counts the Tshuapa down to the Congo (1,300 km), so its stated length still includes the Ruki.
+
+Result: 237 rivers, 165 from Natural Earth and 72 traced. The Atlas's rivers are unchanged. The Africa river snapshot was re-fetched (manifest updated).
+
+**Peaks.** 1,146 pairs lie within 5 km of each other and are close, similar in name or similar in height. That is too many to read, and most are real neighbours: GeoNames often puts several named summits at one point (Mount Kenya's Nelion, Point Lenana and a dozen more; Réunion; Madeira), and the Ethiopian highlands have long runs of separately named hills at similar heights. The pairs actually read (261), all of Africa including the Atlas:
+- names matching at a similarity of 0.85 or more, within 1.5 km, or within 3 km with heights within 40 m. Words for mountain or peak (Jebel, Kef, Piton, Thaba, Amba, Terara, Hosséré…) are dropped for this in the review script only; the build's matching rules are unchanged, since changing them would change automatic merges on both maps;
+- every pair within 100 m;
+- pairs within 500 m, or within 3 km and 40 m of height, of which one record is not in GeoNames (a name in another language).
+
+Merged, one reviewed entry per peak in `peak_overrides.yaml`: one name listed twice within 1.5 km, two spellings of one name, a mountain listed next to its own summit (Kef Touro beside Jebel Touro, Glen Gyle Peak beside Glen Gyle Mountain), and one mountain under names in two languages (Phofung and Mont-aux-Sources, Jabal al Ḩalāl and Mount Helal, Ale Bagu and Āmaytolī Terara). Kept apart: heights differing by more than 40 m (Katandaganya and Gatandaganya), qualified names (Laer- and Hoër-Steenbergpiek), and different names at one point. Also read: similar names 1.5 to 5 km apart where one record is among a range's five highest, which neither review's limits reached (Bauhit and Mount Bwahit, Mont Ouchongui and Mont Choungui). Two stage-2 misses were merged: Glen Gyle and Hoërkop. Not settled, left apart: Liebenstein and Regenstein (Auas Mountains, both 2,302 m, 150 m apart). Also left apart: Lake Ngozi, a crater lake Wikidata classes as a mountain; merged with GeoNames' Ngozi, the peak would take the lake's name. The review used names, kinds, heights and distances only, no imagery.
+
+Result: 98 entries, 99 fewer peaks in Africa (26,114) and 37 fewer in the Atlas region (10,887), where no range's list of highest peaks changed. In Africa 15 ranges' lists changed, all by a merged peak taking the lower of its IDs; the peaks that entered those lists have no unreviewed close pairs. Merges keep the lower internal ID, as before.
+
 ## Consequences
 
 - New regions and stages add their review files entry by entry, as the Atlas did: `peak_overrides.yaml`, `river_gapfill.yaml`, `terrain_overrides.yaml` apply to every region that contains the feature.
@@ -89,8 +115,8 @@ Result: 201 rivers, 164 from Natural Earth and 37 traced. The Atlas's rivers are
 
 ## Next stages (not decided, listed so they are not forgotten)
 
-- Peaks: duplicates below each range's five highest are not reviewed.
-- Rivers: well-known rivers with fewer than 25 sitelinks (about 35 with 20-24: Lulua, Baro, Nyong, Bahr al-Arab and others), and the Ruvyironza.
+- Peaks: two records of one peak under unrelated names and without stated heights are not caught by the stage-3 review (it needs a similar name, a shared height or a record outside GeoNames). A DEM snapping step (ADR 0007) would show which points share a summit.
+- Rivers: rivers with fewer than 20 sitelinks; the Ruvyironza; the Forcados and other delta channels, which HydroRIVERS lacks.
 - Terrain points: whether the sitelink rule should count only Wikipedias other than Cebuano (see stage 2). It would drop many small points on both maps.
 - Terrain points whose Wikidata item is a region more than a landform (Kordofan, Kaokoveld) are kept as Wikidata classes them.
 - When the Africa map covers everything the Atlas map shows, retire the Atlas region. As of stage 2 it holds everything the Atlas shows except rivers outside Africa.

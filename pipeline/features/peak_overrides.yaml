@@ -136,6 +136,368 @@ same_peak:
   - keys: [geonames:6760045, geonames:2225864]
     why: Hosséré Moumpou and Hoséré Moumpou, two spellings in GeoNames, 1.4 km apart.
 
+  # All of Africa, below each range's five highest (2026-09-28). Reviewed: pairs within 5 km whose
+  # names match after dropping words for mountain or peak (Jebel, Kef, Piton, Thaba, Amba, Terara...,
+  # in the review script only; the matching rules are unchanged) at a similarity of 0.85 or more,
+  # within 1.5 km (or 3 km with heights within 40 m); every pair within 100 m; pairs within 500 m of
+  # which one record is not in GeoNames; and pairs within 3 km and 40 m of height of which one is not
+  # in GeoNames. 261 pairs, read one by one against names, kinds, heights and distances (no imagery).
+  # Merged: one name listed twice within 1.5 km, two spellings of one name, a mountain listed next to
+  # its own summit (Kef/Ras X beside Djebel X), one mountain under names in two languages. Kept apart:
+  # heights differing by more than 40 m (Katandaganya and Gatandaganya, 252 m; the two Quilengas, 59 m),
+  # names that differ by more than spelling (Laer- and Hoër-Steenbergpiek, Piton de Plate and Le Plat),
+  # and different names at one point, which GeoNames often gives several summits (Mount Kenya's
+  # Nelion, Point Lenana and others; Réunion; Madeira). Not settled and left apart: Liebenstein and
+  # Regenstein (Auas Mountains, both 2,302 m, 150 m apart), Baqayaley and Baqayaale (Golis
+  # Mountains, 2.3 km, 643 m and 609 m), Ādo Ālē Terara and the Assab volcanic field.
+  - keys: [geonames:12123367, geonames:954009]
+    why: >-
+      Phofung (Sesotho) and Mont-aux-Sources (French): one mountain, 70 m apart (3,215 m and 3,282 m;
+      the second is the usual height).
+  - keys: [geonames:2538195, geonames:2538386]
+    why: >-
+      Jebel Rhat and Jebel Rat (Central High Atlas): two spellings of one name, 220 m apart; only one
+      has a height, 3,190 m.
+  - keys: [geonames:2531318, geonames:2588518]
+    why: >-
+      Jbel Tajoujga (Central High Atlas): one name listed twice, 210 m apart; only one has a height,
+      3,113 m.
+  - keys: [geonames:931922, geonames:939524]
+    why: >-
+      Windsor Castle (Lesotho Highlands (nn)): one name listed twice, 10 m apart; only one has a
+      height, 2,957 m.
+  - keys: [geonames:201376, geonames:429609]
+    why: >-
+      Twinyoni (Central Plateau): one name listed twice, 460 m apart; only one has a height, 2,659 m.
+  - keys: [geonames:935359, geonames:935360]
+    why: >-
+      Piton Ramond and Pic Ramond (Piton de la Fournaise): one name with and without a word for
+      mountain or peak, at one point, both 2,193 m.
+  - keys: [geonames:345455, geonames:6659775]
+    why: >-
+      Adda Bart and Adda Bort (Central Plateau): two spellings of one name, 50 m apart; only one has a
+      height, 1,748 m.
+  - keys: [geonames:936131, geonames:936133]
+    why: >-
+      Piton de Bébour and Bebour (Piton des Neiges): two spellings of one name, 1.3 km apart; only one
+      has a height, 1,473 m.
+  - keys: [geonames:1048176, geonames:1087269]
+    why: >-
+      Monte Chussito (Angonia Highlands): one name listed twice, 1.3 km apart; only one has a height,
+      1,471 m.
+  - keys: [geonames:1040147, geonames:1087243]
+    why: >-
+      Monte Massalo (Angonia Highlands): one name listed twice, 900 m apart; only one has a height,
+      1,454 m.
+  - keys: [geonames:1095693, wikidata:Q55623936]
+    why: >-
+      Morumbala (GeoNames) and Mount Morrumbala (Wikidata), both 1,172 m, 1.1 km apart.
+  - keys: [geonames:329693, geonames:6731633]
+    why: >-
+      Rasseitao and Rasseyta (Danakil Alps): two spellings of one name, 70 m apart; only one has a
+      height, 1,083 m.
+  - keys: [geonames:344113, wikidata:Q1189160]
+    why: >-
+      Ale Bagu (Wikidata, 17 sitelinks) and Āmaytolī Terara (GeoNames, a volcano), both 1,031 m, 300 m
+      apart: one volcano under two names.
+  - keys: [geonames:6413313, wikidata:Q5517914]
+    why: >-
+      Galala Mountain (Wikidata, the Northern Galala plateau, 1,005 m) and Jabal al Jalālah al
+      Baḩarīyah (GeoNames, "Northern Galala", 696 m) at one point: one name in two transliterations.
+      696 m stays as a footnote.
+  - keys: [geonames:355925, geonames:442871, wikidata:Q2898932]
+    why: >-
+      Jabal al Ḩalāl (two GeoNames records, 320 m apart) and Mount Helal (Wikidata), all 910 m: one
+      mountain.
+  - keys: [geonames:13407475, geonames:7450272]
+    why: >-
+      Kef Chengoura and Kef Changoura (Ouarsenis Range): two spellings of one name, 1.4 km apart; only
+      one has a height, 792 m.
+  - keys: [geonames:1044915, wikidata:Q92290462]
+    why: >-
+      Iocola (GeoNames, Portuguese spelling, 695 m) and Mount Yoloko (Wikidata, 670 m), 90 m apart:
+      one name in two spellings.
+  - keys: [geonames:7442580, geonames:7442598]
+    why: >-
+      Koudiet en Nouidra and Koudiet en Nouider (Atlas Blidéen): two spellings of one name, 1.7 km
+      apart (622 m and 627 m).
+  - keys: [geonames:51175, geonames:51176]
+    why: >-
+      Tri-Khiil (Ogo Mountains (nn)): one name listed twice, 760 m apart; only one has a height, 620
+      m.
+  - keys: [geonames:2495054, geonames:2570596]
+    why: >-
+      Djebel el Hadjar and Djebel el Hadijar (Monts de la Medjerda): two spellings of one name, 1.1 km
+      apart; only one has a height, 562 m.
+  - keys: [geonames:3374806, wikidata:Q5017950]
+    why: >-
+      Tope de Caixa and Caixa (Cape Verde (nn)): two spellings of one name, 20 m apart, both 535 m.
+  - keys: [geonames:2498161, geonames:2585502]
+    why: >-
+      El Hadoura (Monts de la Medjerda): one name listed twice, 650 m apart; only one has a height,
+      503 m.
+  - keys: [geonames:2464490, geonames:2586095]
+    why: >-
+      Jebel Touro and Kef Touro (Monts de la Medjerda): a mountain and its summit, 990 m apart; only
+      one has a height, 486 m.
+  - keys: [geonames:2465026, geonames:2582952]
+    why: >-
+      Sfaiet es Senane and Sfaïet es Senane (Monts de la Medjerda): two spellings of one name, 1.0 km
+      apart.
+  - keys: [geonames:2466934, geonames:2582643]
+    why: >-
+      Djebel ech Chitane and Jebel ech Chitane (Monts de la Medjerda): one name with and without a
+      word for mountain or peak, 390 m apart.
+  - keys: [geonames:2470711, geonames:2582974]
+    why: >-
+      Kef el Hadj Salah and Kef el Haj Salah (Monts de la Medjerda): two spellings of one name, 1.0 km
+      apart.
+  - keys: [geonames:2475276, geonames:2475277]
+    why: >-
+      Kef Tourba and Djebel Tourba (Titteri): a mountain and its summit, 1.1 km apart.
+  - keys: [geonames:2476902, geonames:7493220]
+    why: >-
+      Djebel Tiabine and Ettiabine (Ouarsenis Range): two spellings of one name, 1.5 km apart.
+  - keys: [geonames:2486151, geonames:2575391]
+    why: >-
+      Koudiet el Nkar (Babor Mountains): one name listed twice, 380 m apart.
+  - keys: [geonames:2491011, geonames:2572927]
+    why: >-
+      Djebel Chibouba and Kef Chibouba (Dahra Range): a mountain and its summit, 370 m apart.
+  - keys: [geonames:2491019, geonames:2573348]
+    why: >-
+      Djebel Ouergou (Dahra Range): one name listed twice, 340 m apart.
+  - keys: [geonames:2494223, geonames:2494226]
+    why: >-
+      Kef el Harch and Djebel el Harch (Monts de la Medjerda): a mountain and its summit, 300 m apart.
+  - keys: [geonames:2503617, geonames:2576341]
+    why: >-
+      Djebel el Borma and Ras el Borma (Monts de Constantine): a mountain and its summit, 1.0 km
+      apart.
+  - keys: [geonames:2505085, geonames:2572524]
+    why: >-
+      Djebel Guelmam el Hallouf (Dahra Range): one name listed twice, 10 m apart.
+  - keys: [geonames:2525896, geonames:2525897]
+    why: >-
+      Adrar Zouggar (Anti-Atlas Range (nn)): one name listed twice, 1.1 km apart.
+  - keys: [geonames:2530714, geonames:2530715]
+    why: >-
+      Tameksout (Eastern High Atlas): one name listed twice, 1.2 km apart.
+  - keys: [geonames:2534680, geonames:2534681]
+    why: >-
+      Jebel Sidi Habib and Jbel Sidi Habib (Rif): one name with and without a word for mountain or
+      peak, 960 m apart.
+  - keys: [geonames:2547759, geonames:2547760]
+    why: >-
+      Jebel Hayane (Middle Atlas): one name listed twice, 1.1 km apart.
+  - keys: [geonames:2548147, geonames:2548148]
+    why: >-
+      Jbel el Halloukh and Jebel Hallouka (Middle Atlas): two spellings of one name, 120 m apart.
+  - keys: [geonames:11650385, geonames:2548411]
+    why: >-
+      Jebel Haba and Jbel Hba (Eastern High Atlas): two spellings of one name, 300 m apart.
+  - keys: [geonames:2554448, geonames:2571077]
+    why: >-
+      Bou Kouali and Jbel Bou Kouali (Western Tell Atlas (nn)): one name with and without a word for
+      mountain or peak, 890 m apart.
+  - keys: [geonames:2554598, wikidata:Q27519501]
+    why: >-
+      Jebel Bou Itcherafine and Jebel Bou Icherafine (Eastern High Atlas): two spellings of one name,
+      1.2 km apart.
+  - keys: [geonames:11707320, geonames:2554703]
+    why: >-
+      Bou Ihakar and Bou Ihaqqar (Middle Atlas): two spellings of one name, 1.1 km apart.
+  - keys: [geonames:2572462, geonames:2573333]
+    why: >-
+      Djebel Boudjiher and Kef Boudjiber (Dahra Range): two spellings of one name, 1.3 km apart.
+  - keys: [geonames:2579708, geonames:2579713]
+    why: >-
+      Koudiat M'taa el Krerba and Koudiat M'taa Krerba (Beni-Chougrane Mountains): two spellings of
+      one name, 960 m apart.
+  - keys: [geonames:2583627, geonames:2583628]
+    why: >-
+      Kef Dzira and Kef Zira (Monts de la Medjerda): two spellings of one name, 380 m apart.
+  - keys: [geonames:10920917, geonames:10920920]
+    why: >-
+      Tidarguiy and Tidarguy (Anti-Atlas Range (nn)): two spellings of one name, 1.1 km apart.
+  - keys: [geonames:10946306, geonames:10946348]
+    why: >-
+      Koudiat Aoua and Aoua (Western High Atlas): one name with and without a word for mountain or
+      peak, 1.0 km apart.
+  - keys: [geonames:10956699, geonames:10956860]
+    why: >-
+      Ikouchchal (Anti-Atlas Range (nn)): one name listed twice, 1.4 km apart.
+  - keys: [geonames:11735828, geonames:11735831]
+    why: >-
+      Koudyat Bou Jerid (Rif): one name listed twice, 1.3 km apart.
+  - keys: [geonames:73500, geonames:76673]
+    why: >-
+      Qārat Lawn and Jabal Cimali on Socotra: both carry the Arabic label قارة لون and lie at one
+      point.
+  - keys: [geonames:222943, geonames:414931]
+    why: >-
+      Hâbâlé Yar and H̱âbâlé Yare (Arrei Mountains): two spellings of one name, 770 m apart.
+  - keys: [geonames:336304, geonames:341909]
+    why: >-
+      Monte Gobigià and Bobigia (Southwest Ethiopian Highlands (nn)): two spellings of one name, at
+      one point.
+  - keys: [geonames:347704, geonames:6412861]
+    why: >-
+      Jabal aţ Ţarr and Jabal aţ Ţurr (Sinai Peninsula): two spellings of one name, 390 m apart.
+  - keys: [geonames:923521, geonames:923522]
+    why: >-
+      Ulumba Hill and Ulumba (Zomba Plateau): a mountain and its summit, at one point.
+  - keys: [geonames:927311, geonames:927313]
+    why: >-
+      Malosa Mountain and Malosa (Zomba Plateau): a mountain and its summit, 880 m apart.
+  - keys: [geonames:931831, geonames:931832]
+    why: >-
+      Bangwa Hill and Bangwa (Vipama Hills): one name with and without a word for mountain or peak, at
+      one point.
+  - keys: [geonames:13108418, geonames:934976]
+    why: >-
+      Mdimba and Mdzimba (Mdimba): two spellings of one name, 1.3 km apart.
+  - keys: [geonames:13116375, geonames:935034]
+    why: >-
+      Lupohlo Kop and Luphohlo (Mdimba): two spellings of one name, 1.0 km apart.
+  - keys: [geonames:1044173, geonames:935056]
+    why: >-
+      Krogh (Lebombo Mountains): one name listed twice, 1.3 km apart.
+  - keys: [geonames:939636, geonames:939637]
+    why: >-
+      Wilson's Peak and Wilsons Peak (Lesotho Highlands (nn)): two spellings of one name, 740 m apart.
+  - keys: [geonames:1020089, geonames:964064]
+    why: >-
+      Ben Pringle (Eastern Cape Hills): one name listed twice, 1.3 km apart.
+  - keys: [geonames:986531, geonames:986532]
+    why: >-
+      Ku-Gqebenya and KuGqebenya (Eastern Cape Hills): two spellings of one name, 1.4 km apart.
+  - keys: [geonames:997632, geonames:997633]
+    why: >-
+      Hartbeesvleisberg and Hartbeesvleiberg (Neweveldberge): two spellings of one name, 310 m apart.
+  - keys: [geonames:2230964, geonames:2340299]
+    why: >-
+      Hoséré Goungel and Hosséré Goungel (Mambilla Plateau): two spellings of one name, at one point.
+  - keys: [geonames:2319176, geonames:2319177]
+    why: >-
+      Wanur Hill (Gotel Mountains): one name listed twice, 1.4 km apart.
+  - keys: [geonames:2403733, geonames:2566454]
+    why: >-
+      Sugar Loaf (Lion Mountains): one name listed twice, 670 m apart.
+  - keys: [geonames:3359912, geonames:3359913]
+    why: >-
+      Vlakkenberg (Table Mountain): one name listed twice, 510 m apart.
+  - keys: [geonames:3361417, geonames:3361424]
+    why: >-
+      Sneeukop and Sneelkop (Cederberg): two spellings of one name, 1.1 km apart.
+  - keys: [geonames:3365118, geonames:3366213]
+    why: >-
+      Koufonteinberg and Kanfonteinberg (Kamiesberge): two spellings of one name, 520 m apart.
+  - keys: [geonames:3370267, geonames:3370268]
+    why: >-
+      Bakenkop (Kamiesberge): one name listed twice, 940 m apart.
+  - keys: [geonames:13233808, geonames:3374896]
+    why: >-
+      Pico Araújo and Monte Araujo (Cape Verde (nn)): two spellings of one name, 670 m apart.
+  - keys: [geonames:12223164, geonames:12223165]
+    why: >-
+      Pálue (Serra de Chela): one name listed twice, 40 m apart.
+  - keys: [geonames:12497129, geonames:12497168]
+    why: >-
+      Mukussum and Mukusum (Shebshi Mountains): two spellings of one name, 570 m apart.
+  - keys: [geonames:13096356, geonames:13096361]
+    why: >-
+      Bulembu (Makhonjwa Mountains): one name listed twice, 70 m apart.
+  - keys: [geonames:13139297, geonames:13139330]
+    why: >-
+      Monte da Ponta Estreita and Ponta Estreita (Cape Verde (nn)): two spellings of one name, 1.0 km
+      apart.
+  - keys: [geonames:13139323, geonames:13139324]
+    why: >-
+      Taboleiro and Monte Taboleiro (Cape Verde (nn)): a mountain and its summit, 180 m apart.
+  - keys: [geonames:13139356, geonames:13139367]
+    why: >-
+      Passo De Pau and Monte Passo de Pau (Cape Verde (nn)): a mountain and its summit, 1.1 km apart.
+  - keys: [geonames:13459431, geonames:13459451]
+    why: >-
+      Volta and Monte Volta (Serra Malagueta): a mountain and its summit, 170 m apart.
+  - keys: [geonames:13490826, geonames:13490852]
+    why: >-
+      Monte Piorno (Cape Verde (nn)): one name listed twice, 520 m apart.
+  - keys: [wikidata:Q1716480, wikidata:Q2554505]
+    why: >-
+      Amba Wehni and Wehni, 180 m apart: amba is the Ethiopian word for a flat-topped mountain.
+  - keys: [geonames:2554176, geonames:2554635]
+    why: >-
+      Jebel Bou Ourilliassene and Jebel Bou Irhilassene (Eastern High Atlas): two spellings of one
+      name, at one point.
+  - keys: [geonames:332023, geonames:332186]
+    why: >-
+      Lich’ma and Lechema (Choke Mountains): two spellings of one name, at one point.
+  - keys: [geonames:13137453, geonames:13137528]
+    why: >-
+      Piquinho Cidrão ("little peak of Cidrão") and Cidrão, 20 m apart: the mountain and its summit.
+  - keys: [geonames:2472747, wikidata:Q12204799]
+    why: >-
+      Jebel Bellouta (GeoNames) and a Wikidata item labelled only in Arabic, جبل بلوطة (Jebel
+      Bellouta), 140 m apart.
+  - keys: [geonames:2474606, wikidata:Q135625425]
+    why: >-
+      Djebel Zendal (GeoNames) and Djebel Zendel (a Wikidata item without a label in the app's
+      languages), 300 m apart.
+  - keys: [geonames:191844, wikidata:Q27196498]
+    why: >-
+      Kiima Kimwe in GeoNames and in Wikidata (whose label is in no language the app shows), 190 m
+      apart.
+  - keys: [geonames:2510734, wikidata:Q5395381]
+    why: >-
+      Taborno (GeoNames) and Roque de Taborno (Wikidata), the rock above the village of Taborno, 420 m
+      apart.
+
+  # Pairs with one of a range's five highest peaks and similar names 1.5 to 5 km apart, which
+  # neither review's distance limits caught, plus two mountain-and-summit pairs the stage-2 review
+  # saw and missed (Glen Gyle, Hoërkop). Kept apart: different heights (Tahat and Tahart, Jebel
+  # Uweinat and a 1,812 m summit item 4 km away), qualified names (Middelberg-Noord, -Suid and -Wes;
+  # Klein- and Groot-Winterhoekpiek), and Lake Ngozi, a crater lake Wikidata classes as a mountain
+  # (2,622 m), 3.1 km from GeoNames' Ngozi: merged, the peak would be named after the lake.
+  - keys: [geonames:342633, wikidata:Q6919937]
+    why: >-
+      Bauhit (GeoNames, no height) and Mount Bwahit (Wikidata, 4,437 m), Semien Mountains: two
+      spellings of one name, 3.0 km apart.
+  - keys: [geonames:2425533, wikidata:Q3049274]
+    why: >-
+      Ehi Soni (GeoNames) and Ehi Sunni (Wikidata, 2,820 m), Tibesti: two spellings of one name,
+      1.7 km apart.
+  - keys: [geonames:1001647, geonames:1001648]
+    why: >-
+      Glen Gyle Peak (2,362 m) and Glen Gyle Mountain, Witteberge: a mountain and its summit, 700 m
+      apart. Missed in the stage-2 review.
+  - keys: [geonames:157786, wikidata:Q3196490]
+    why: >-
+      Kiejo (GeoNames) and Kyejo (Wikidata, 2,175 m), Rungwe Mountains: two spellings of one name,
+      1.8 km apart.
+  - keys: [geonames:1060064, wikidata:Q3294585]
+    why: >-
+      Marojezy (GeoNames) and Marojejy (Wikidata, 2,132 m, labelled only in Russian and Malagasy):
+      two spellings of the massif's name, 1.7 km apart.
+  - keys: [geonames:996096, geonames:996164]
+    why: >-
+      Hoërkop (1,623 m) and Hoëkop, Kamdebooberge: two spellings, 800 m apart. Missed in the
+      stage-2 review.
+  - keys: [geonames:2280437, wikidata:Q3322154]
+    why: >-
+      Mont Tonkoui in GeoNames (no height) and Wikidata (1,189 m), Toura Mountains, 4.2 km apart:
+      the well-known summit above Man, one record placed on its flank.
+  - keys: [geonames:2332835, geonames:6760488]
+    why: >-
+      Dutse Kwandiri (1,133 m) listed twice, 1.7 km apart, Nwumo Range.
+  - keys: [geonames:921720, geonames:1090450]
+    why: >-
+      Mont Ouchongui and Mont Choungui (593 m), Mayotte: two spellings of one name, 1.9 km apart.
+  - keys: [geonames:3369608, geonames:3369636]
+    why: >-
+      Boskop (485 m) and Boschkop, Kleinrivierberge: two spellings of one name, 1.5 km apart.
+
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
   - key: wikidata:Q1232107

@@ -88,9 +88,10 @@ regions:
       wikidata: wikidata_peaks_africa
       natural_earth: ne_10m_elevation_points
       note: >
-        Outside north-west Africa, peaks listed twice by the sources (a massif next to its own
-        summit, one peak under two spellings) were checked by hand only among each range's five
-        highest; lesser peaks may still appear twice.
+        Peaks listed twice by the sources (a massif next to its own summit, one peak under two
+        spellings or two languages) were checked by hand where the records lie close together or
+        share a name. Two records with different names and no stated heights were kept apart, so a
+        peak known under two unrelated names may still appear twice.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_africa
@@ -98,8 +99,8 @@ regions:
       zoom_shift: 2
       note: >
         Rivers come from Natural Earth's small-scale map. Rivers it lacks were traced from HydroRIVERS:
-        in north-west Africa, and elsewhere those with 25 or more Wikipedia articles, so smaller
-        well-known rivers may still be missing.
+        in north-west Africa, and elsewhere those with 20 or more Wikipedia articles, so smaller
+        rivers may still be missing.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas

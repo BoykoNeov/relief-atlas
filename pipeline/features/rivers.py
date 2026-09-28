@@ -358,8 +358,11 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         raise ValueError(f"Wikidata snapshot lacks {missing}: delete {raw_file(wd_src)} and run "
                          f"pipeline/sources/fetch.py {cfg['wikidata']}")
 
+    # A line moved off another river's feature (`moved_from`) keeps no claim to that feature's ID
+    # through its Natural Earth key; the feature it now belongs to is found by its Wikidata ID (Ruki).
+    moved = {n for n, e in read_overrides()["wikidata"].items() if e.get("moved_from")}
     keys = [[("wikidata", r["wikidata"])] * bool(r["wikidata"])
-            + [("natural_earth", str(n)) for n in r.get("ne_ids", [])]
+            + [("natural_earth", str(n)) for n in r.get("ne_ids", []) if int(n) not in moved]
             + ([("hydrorivers", str(r["hyriv"]["mouth"]))] if "hyriv" in r else []) for r in rivers]
     # A relinked line joins the river it belongs to, which may merge two IDs (Kunene, Bandama).
     reviewed = frozenset(("wikidata", e["wikidata"]) for e in read_overrides()["wikidata"].values() if e["wikidata"])
