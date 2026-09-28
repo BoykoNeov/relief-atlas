@@ -1,5 +1,5 @@
 import { cpSync } from "node:fs";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -7,7 +7,8 @@ import { REGIONS } from "./src/region.ts";
 
 const OUT = fileURLToPath(new URL("../data/out", import.meta.url));
 
-/** `vite build` copies only the shown regions' outputs into dist/ (the Atlas's stay out). */
+/** `vite build` copies only the shown regions' outputs into dist/ (the Atlas's stay out), without
+ *  peaks.json: the app loads the slim peaks_map.json (ADR 0010). */
 function copyRegion(): Plugin {
   let outDir = "";
   return {
@@ -17,7 +18,8 @@ function copyRegion(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     writeBundle() {
-      for (const { id } of REGIONS) cpSync(resolve(OUT, id), resolve(outDir, id), { recursive: true });
+      for (const { id } of REGIONS)
+        cpSync(resolve(OUT, id), resolve(outDir, id), { recursive: true, filter: (src) => basename(src) !== "peaks.json" });
     },
   };
 }
