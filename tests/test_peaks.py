@@ -137,6 +137,8 @@ def test_atlas_overrides_and_filters(atlas):
     qids = {p["source_ids"]["wikidata"] for p in index["peaks"]}
     assert "Q1232107" not in qids  # Jbel Saghro massif: not a peak (peak_overrides.yaml)
     assert "Q19286540" in qids     # its summit, Amalou n'Mansour
+    lekst = [p for p in index["peaks"] if p["source_ids"]["geonames"] == 2543355]
+    assert len(lekst) == 1 and lekst[0]["source_ids"]["ne"] == 1159105361  # Natural Earth's "Jebel Lkst"
     for p in index["peaks"]:
         for h in p["facts"].get("height_m", []):
             assert h["value"] >= peaks.MIN_HEIGHT_M

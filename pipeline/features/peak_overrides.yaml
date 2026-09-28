@@ -25,6 +25,116 @@ same_peak:
     why: >-
       Khoumet Oum Saad (GeoNames) is the summit of Djebel Ousselat (Wikidata) in Tunisia: both
       895 m, 155 m apart.
+  - keys: [geonames:2543355, ne:1159105361]
+    why: >-
+      Mount Lekst (GeoNames, Anti-Atlas) and Natural Earth's "Jebel Lkst": both 2,359 m, 5.7 km
+      apart. Missed in the Atlas review (2026-09-28).
+
+  # Africa outside the north-west (2026-09-28). Reviewed: pairs in which one record is among the
+  # five highest peaks of a range, within 3 km and 40 m of height (or with no height and 1.5 km),
+  # and every Natural Earth elevation point that matched no other record. Pairs of distinct named
+  # summits on one mountain (Mount Kenya's Nelion and Point Lenana, the Rwenzori's many peaks) stay.
+  # A massif listed next to its own summit is merged, as Ouanoukrim above; the merged peak takes
+  # the name of its best-known Wikidata item (Mount Kilimanjaro, Mount Kenya).
+  - keys: [wikidata:Q7296, geonames:157976, wikidata:Q1394606, wikidata:Q2355929]
+    why: >-
+      Kilimanjaro, 5,895 m, four times: the massif (Q7296, with GeoNames 157452), Uhuru Peak (its
+      summit, GeoNames 157976 / Q20727403, 1.4 km away), Kibo (the summit cone, Q1394606) and an
+      unnamed Dutch-Wikipedia item for the summit (Q2355929), all within 1.4 km and at one height.
+  - keys: [geonames:154498, wikidata:Q6164636]
+    why: >-
+      Mawenzi (GeoNames, 5,148 m) and "Volcán Mawenzi" (Wikidata, Spanish label only, no height),
+      1 km apart: Kilimanjaro's second summit.
+  - keys: [wikidata:Q172070, geonames:200519]
+    why: >-
+      Mount Kenya (the massif, 5,199 m) and Batian (its summit, 5,199 m), 200 m apart. Nelion and
+      Point Lenana, lower summits with their own names, stay.
+  - keys: [geonames:207258, geonames:209547]
+    why: >-
+      Mount Stanley (GeoNames and Natural Earth, 5,109 m) and Margherita Peak (its summit,
+      5,109 m), 300 m apart. Shown as Margherita Peak, the name of the summit. Albert Peak,
+      a lower summit of Mount Stanley, stays.
+  - keys: [geonames:205425, geonames:226220]
+    why: >-
+      Mount Speke twice, 500 m apart: GeoNames 205425 / Q838875 (4,890 m, 17 sitelinks) and
+      GeoNames 226220 / Q31395867 (4,990 m, a Cebuano bot article). 4,890 m is the usual height.
+  - keys: [geonames:7303199, geonames:7909183]
+    why: >-
+      Mount Emin twice, 600 m apart: 4,792 m (GeoNames 7303199 / Q5858254) and 4,798 m
+      (GeoNames 7909183 / Q31567866).
+  - keys: [wikidata:Q732838, geonames:448235]
+    why: >-
+      Mount Elgon twice, 1.3 km apart: the massif (Q732838, 4,321 m, the height of its summit
+      Wagagai) and GeoNames 448235 / Q31530178 (3,340 m, a Cebuano bot article). The lower height is
+      kept as a footnoted disagreement.
+  - keys: [geonames:225999, geonames:178479]
+    why: >-
+      Wagagai, Mount Elgon's summit, in the Ugandan (225999, 4,234 m) and Kenyan (178479, no
+      height) GeoNames dumps, 3.4 km apart on the border.
+  - keys: [wikidata:Q6923490, geonames:189482]
+    why: >-
+      Mount Satima (Wikidata and Natural Earth) and Oldoinyo Lesatima (GeoNames, its Maa name),
+      the Aberdares' summit: both 4,001 m, 3.5 km apart.
+  - keys: [geonames:330342, ne:1159105281]
+    why: Gara Muleta in GeoNames and Natural Earth, both 3,405 m, 3.9 km apart.
+  - keys: [geonames:232882, wikidata:Q3321899]
+    why: >-
+      Kadam (GeoNames 232882) and Mount Kadam (Wikidata), both 3,063 m, 4.6 km apart; the second
+      has no GeoNames ID, but lies beyond the 3 km the same-name rule allows.
+  - keys: [geonames:370431, ne:1159105211]
+    why: >-
+      Jabal Marrah (GeoNames, 3,042 m) and Natural Earth's "Marrah Mountains" point (3,042 m),
+      3.9 km apart: Natural Earth names the summit after the range.
+  - keys: [wikidata:Q257441, ne:1159105237]
+    why: >-
+      Emi Koussi in Wikidata (3,445 m; GeoNames 3,415 m) and Natural Earth (3,415 m), 8.3 km
+      apart: Natural Earth's point sits on the caldera's east side. 3,415 m stays as a footnote.
+  - keys: [wikidata:Q499108, ne:1159107871]
+    why: Pico do Fogo in Wikidata and Natural Earth, both 2,829 m, 6.4 km apart.
+  - keys: [wikidata:Q527548, ne:1159106927]
+    why: Mount Karthala (Wikidata) and Natural Earth's "Kartala", both 2,361 m, 2.2 km apart.
+  - keys: [wikidata:Q190562, geonames:2231712]
+    why: >-
+      Mount Cameroon (Wikidata 4,095 m, GeoNames 2233386 and Natural Earth 4,040 m) and Fako
+      (GeoNames 2231712, 4,095 m; Wikidata Q23675692, 3,976 m, a Cebuano bot article), 400 m
+      apart: Fako is the name of Mount Cameroon's summit. The other heights stay as footnotes.
+  - keys: [geonames:188943, geonames:188944]
+    why: Mount Longonot (peak) and Longonot (mountain), two GeoNames records at one point.
+  - keys: [wikidata:Q3290107, geonames:2228569]
+    why: Mount Manengouba (volcano, 2,411 m) and "Massif du Manengouba" (no height), 200 m apart.
+  - keys: [wikidata:Q60739890, geonames:344152, geonames:9883855]
+    why: >-
+      Aluto volcano three times: Q60739890 (Aluto, English Wikipedia, 2,365 m), GeoNames 344152 /
+      Q125156 (Alutu, German, French and Russian Wikipedias, 2,335 m, 2.6 km away) and GeoNames
+      9883855 / Q24032618 (a volcano, 2,335 m, 200 m from the second).
+  - keys: [wikidata:Q1623810, geonames:12727410]
+    why: Hohenstein, the Erongo's summit, in Wikidata and GeoNames, both 2,319 m, 100 m apart.
+  - keys: [geonames:12730441, wikidata:Q1703500]
+    why: Omatako (GeoNames) and Omatako Mountains (Wikidata), both 2,286 m, at one point.
+  - keys: [wikidata:Q6944658, geonames:903010]
+    why: Mwanda Peak (Wikidata) and Mwanda Hill (GeoNames), both 2,148 m, at one point.
+  - keys: [wikidata:Q4055186, geonames:345705]
+    why: Abul Kasim (Wikidata) and Ābol K'asīm Terara (GeoNames, "Mount Abol Kasim"), at one point.
+  - keys: [wikidata:Q458606, geonames:1079905]
+    why: >-
+      Ambre-Bobaomby (Montagne d'Ambre, the massif) and Tampon Ambohitra (its summit), both 1,475 m,
+      100 m apart.
+  - keys: [wikidata:Q3321752, geonames:1090450]
+    why: Mont Choungui (French) and Mlima Choungui (Shimaore), Mayotte, at one point.
+  - keys: [wikidata:Q3322262, geonames:934595]
+    why: Montagne Cocotte and Mont Cocotte, Mauritius, both 771 m, 1 km apart.
+  - keys: [geonames:3353221, geonames:3355703]
+    why: >-
+      Schroffenstein and Lord Hill, the Great Karas Mountains' summit: two GeoNames records at one
+      point, both 2,202 m.
+  - keys: [wikidata:Q2124779, geonames:3357076]
+    why: Spitzkoppe (Wikidata) and Grosse Spitzkuppe (GeoNames), both 1,728 m, 2.7 km apart.
+  - keys: [geonames:1088355, wikidata:Q130353026]
+    why: >-
+      Mepalue (GeoNames, 1,776 m) is the summit of Mount Ribáuè (Wikidata, the massif, no height),
+      200 m away.
+  - keys: [geonames:6760045, geonames:2225864]
+    why: Hosséré Moumpou and Hoséré Moumpou, two spellings in GeoNames, 1.4 km apart.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:

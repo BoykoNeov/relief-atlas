@@ -36,6 +36,7 @@ import math
 import re
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 import geopandas as gpd
@@ -217,9 +218,12 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
         if isinstance(r.wikidataid, str):
             uf.union(("ne", str(n)), ("wikidata", r.wikidataid))
     for keys in overrides["same_peak"]:
+        missing = [k for k in keys if k not in uf.parent]
+        if len(missing) == len(keys):
+            continue  # a peak outside this region's sources
+        if missing:
+            raise ValueError(f"peak_overrides.yaml: {missing} of {keys} not found in the sources")
         for a, b in zip(keys, keys[1:]):
-            if a not in uf.parent or b not in uf.parent:
-                raise ValueError(f"peak_overrides.yaml: {a} or {b} not found in the sources")
             uf.union(a, b)
 
     def record(keys):
@@ -284,7 +288,7 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict) -> dict:
         or next(iter(names.values()), None)
 
     heights, rejected = [], []
-    for it in sorted(w_items, key=lambda it: it["qid"]):
+    for it in sorted(w_items, key=lambda it: (it is not w, it["qid"])):
         for v in sorted(set(it["heights_m"]), reverse=True):
             note = f"{it['qid']}, P2044 elevation above sea level"
             if v >= MIN_HEIGHT_M:
@@ -300,7 +304,12 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict) -> dict:
             h = {"value": round(float(r.elevation)), "source": "natural_earth",
                  "note": f"Natural Earth elevation point {int(r.ne_id)}"}
             (heights if h["value"] >= MIN_HEIGHT_M else rejected).append(h)
-    heights.sort(key=lambda h: HEIGHT_SOURCES.index(h["source"]))  # stable: Wikidata highest first
+    # Display order (ADR 0007): Wikidata, GeoNames, Natural Earth. Where merged Wikidata items
+    # disagree, the value most records agree on comes first, then the best-known item's: a merged
+    # bot item must not set the displayed height (Mount Speke: 4,890 m in its main item, 4,990 m
+    # in a Cebuano bot item; Zerhoun: 1,118 m in one item and GeoNames, 1,025 m in the other).
+    agree = Counter(h["value"] for h in heights)
+    heights.sort(key=lambda h: (HEIGHT_SOURCES.index(h["source"]), -agree[h["value"]] if h["source"] == "wikidata" else 0))
 
     model = None
     if g is not None and pd.notna(g["dem"]):
