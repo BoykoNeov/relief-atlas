@@ -45,12 +45,11 @@ import sys
 from pathlib import Path
 
 import geopandas as gpd
-import pyogrio
 import shapely
 import yaml
-from shapely.geometry import box, mapping
+from shapely.geometry import mapping
 
-from pipeline.config import OUT, REGIONS, load_region
+from pipeline.config import OUT, REGIONS, bbox_shape, in_bbox, load_region, read_in_bbox
 from pipeline.features.display import label_point
 from pipeline.features.focus import focus
 from pipeline.features.gmba import EQUAL_AREA
@@ -97,13 +96,13 @@ def read_natural_earth(src: dict, bbox, source: str, extent=None) -> gpd.GeoData
     """Terrain polygons touching `bbox`, with the share of their area inside `extent` (default: the
     bbox) and their `source` (manifest ID). Field names are upper-cased: the playas layer spells
     them in lower case."""
-    ne = pyogrio.read_dataframe(ne_path(src), bbox=tuple(bbox), encoding="utf-8")
+    ne = read_in_bbox(ne_path(src), bbox, encoding="utf-8")
     ne = ne.rename(columns={c: c.upper() for c in ne.columns if c != "geometry"})
     named = ne["NAME"].map(text).notna() | ne["WIKIDATAID"].map(text).notna()
     ne = ne[ne["FEATURECLA"].isin(NE_CLASSES) & named].reset_index(drop=True)
     ne["source"] = source
     ea = ne.geometry.to_crs(EQUAL_AREA)
-    inside = gpd.GeoSeries(ne.geometry.intersection(box(*bbox) if extent is None else extent), crs=ne.crs).to_crs(EQUAL_AREA)
+    inside = gpd.GeoSeries(ne.geometry.intersection(bbox_shape(bbox) if extent is None else extent), crs=ne.crs).to_crs(EQUAL_AREA)
     ne["area_km2"] = ea.area / 1e6
     ne["inside"] = inside.area / ea.area
     return ne
@@ -224,11 +223,6 @@ def wikidata_type(it: dict) -> str | None:
     return next((t for q, t in TYPE_ORDER if q in classes), None)
 
 
-def in_bbox(coord, bbox) -> bool:
-    w, s, e, n = bbox
-    return w <= coord[0] <= e and s <= coord[1] <= n
-
-
 def facts(it: dict) -> dict:
     """Stated area and elevation. Chotts lie below sea level (Chott Melrhir -35 m), so a negative
     elevation is kept; only 0, Wikidata's usual placeholder, is left out. An area must be positive."""
@@ -294,7 +288,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "names": {**names, **(it.get("labels") or {})},
             "outline": geom, "outline_source": row.source, "background": q in BACKGROUND,
             # Label inside the part of the outline on the map (only ~27% of the Sahara is).
-            "label": label_point(geom.intersection(box(*bbox))),
+            "label": label_point(geom.intersection(bbox_shape(bbox))),
             "facts": {"mapped_area_km2": [{"value": round(row.area_km2), "source": "computed",
                                            "note": f"whole Natural Earth outline, equal-area {EQUAL_AREA}"}],
                       **facts(it)},
@@ -312,7 +306,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         rename = fixed(overrides, "name", keys)
         kind = fix["type"] if fix else wikidata_type(it)
         coord = it["coords"][0]
-        if not kind or not in_bbox(coord, bbox):
+        if not kind or not in_bbox(*coord, bbox):
             continue
         if land is not None and not shapely.dwithin(land, shapely.Point(coord), FOCUS_REACH_DEG):
             continue

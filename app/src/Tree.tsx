@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ancestry, displayName, riverAncestry, terrainAncestry, type Region } from "./data";
 
 interface Props {
@@ -10,12 +10,14 @@ interface Props {
   onPick: (id: string) => void;
   onColour: (on: boolean) => void;
   onZoom: (on: boolean) => void;
+  /** The continent switch, shown above everything else. */
+  regionSwitch: ReactNode;
 }
 
 /** Every range in the region as an indented, foldable list; below it every river, with the drawn
  * rivers that flow into it nested underneath; then plains, plateaus and deserts, with the ones
  * inside the Sahara nested under it. */
-export function Tree({ region, current, selected, colour, zoom, onPick, onColour, onZoom }: Props) {
+export function Tree({ region, current, selected, colour, zoom, onPick, onColour, onZoom, regionSwitch }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const list = useRef<HTMLUListElement>(null);
 
@@ -133,6 +135,7 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onColour
 
   return (
     <nav className="tree" aria-label="Mountain ranges, rivers, plains, plateaus and deserts">
+      {regionSwitch}
       {/* Applies to every kind of feature, so it sits above the first heading. */}
       <label className="switch">
         <input type="checkbox" checked={zoom} onChange={(e) => onZoom(e.target.checked)} />

@@ -2,10 +2,15 @@
 
 A continent's bbox also takes in its neighbours: Africa's reaches into Arabia, Iberia and the
 Levant. A region with `focus` in pipeline/regions.yaml is instead about:
-  - the Natural Earth countries whose CONTINENT is `continent`, and
+  - the Natural Earth countries whose CONTINENT is `continent`,
+  - optionally `provinces`: Natural Earth provinces of one country, chosen by their `region` field
+    (Natural Earth lists Russia under Europe; Asia adds its Urals, Siberian and Far Eastern federal
+    districts, ADR 0010),
   - the land under its `islands` GMBA ranges (islands Natural Earth files under another
     continent or the open ocean: the Canaries under Spain, Réunion under France, Mauritius under
-    "Seven seas").
+    "Seven seas"),
+  - minus every piece of land touching the outlines of its `exclude` GMBA ranges (Asia leaves
+    New Guinea, which Natural Earth partly lists under Asia as Indonesian, for an Oceania map).
 Rivers and terrain outlines are chosen by this land (rivers.py, terrain.py), and the map washes
 out the land outside it.
 
@@ -27,9 +32,9 @@ import sys
 import geopandas as gpd
 import pyogrio
 import shapely
-from shapely.geometry import box, mapping
+from shapely.geometry import mapping
 
-from pipeline.config import INTERIM, OUT, RAW, load_region
+from pipeline.config import INTERIM, OUT, RAW, bbox_shape, load_region
 from pipeline.features.gmba import read_outlines
 from pipeline.features.peaks import manifest, raw_file
 
@@ -55,10 +60,23 @@ def build_focus(region: dict):
     z = raw_file(src)
     countries = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=["CONTINENT", "NAME"])
     continent = shapely.union_all(shapely.make_valid(countries[countries["CONTINENT"] == cfg["continent"]].geometry.values))
+    parts = [continent]
+    if prov := cfg.get("provinces"):
+        z = raw_file(manifest()[prov["source"]])
+        p = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=["admin", "region"],
+                                   where=f"admin = '{prov['admin']}'")
+        missing = set(prov["regions"]) - set(p["region"])
+        if missing:
+            raise ValueError(f"no {prov['admin']} provinces in Natural Earth regions {sorted(missing)}")
+        parts.append(shapely.union_all(shapely.make_valid(p[p["region"].isin(prov["regions"])].geometry.values)))
     islands = shapely.union_all(read_outlines(cfg.get("islands", [])).geometry.values)
     near = islands.buffer(ISLAND_REACH_DEG)
     island_land = shapely.intersection(read_land(near.bounds), near)
-    return shapely.union_all([continent, island_land])
+    land = shapely.union_all([*parts, island_land])
+    if cfg.get("exclude"):
+        cut = shapely.union_all(read_outlines(cfg["exclude"]).geometry.values)
+        land = shapely.union_all([g for g in shapely.get_parts(land) if not shapely.intersects(g, cut)])
+    return land
 
 
 def focus(region: dict):
@@ -90,7 +108,7 @@ def write(region: dict) -> dict:
     if land_focus is None:
         raise ValueError(f"region {region['id']} has no `focus` in pipeline/regions.yaml")
     world = read_land()
-    extent = box(*region["bbox"])
+    extent = bbox_shape(region["bbox"])
     neighbours = shapely.difference(shapely.intersection(world, extent), land_focus)
     out = OUT / region["id"]
     out.mkdir(parents=True, exist_ok=True)

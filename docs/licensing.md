@@ -31,6 +31,9 @@ Natural Earth region polygons and playas (dry and salt lakes; public domain) giv
 
 Map attribution short form: "Plains, plateaus, deserts: Natural Earth, Wikidata".
 
+### Natural Earth countries and provinces
+Which land belongs to a continent comes from Natural Earth's admin-0 countries and, for Russia's Asian part, its admin-1 provinces (`ne_10m_admin_1`, ADR 0010). Public domain like the rest of Natural Earth; the land is drawn but not credited separately.
+
 ### GMBA Mountain Inventory v2.0 — CC BY 4.0
 Attribution — both must be cited (wording from earthenv.org/mountains, confirmed 2026-09-26 at download):
 - Paper: Snethlage, M.A., et al. (2022) "A hierarchical inventory of the world's mountains for global comparative mountain science", *Scientific Data* 9, 149. https://doi.org/10.1038/s41597-022-01256-y
@@ -59,7 +62,7 @@ Exhibit B (p. 29), with our product name filled in. The app shows it in the pane
 
 HydroRIVERS citation (its Technical Documentation v1.0, §4.2): Lehner, B., Grill G. (2013): Global river hydrography and network routing: baseline data and new approaches to study the world's large river systems. Hydrological Processes, 27(15): 2171–2186.
 
-Map attribution short form: "Rivers: Natural Earth, Wikidata, HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)". If the app ever becomes public, this row flips to blocked: ask the HydroSHEDS team for written permission, or switch to HydroSHEDS v2 (CC BY 4.0) once it covers Africa. This is our reading of the licence text, not legal advice.
+Map attribution short form: "Rivers: Natural Earth, Wikidata, HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)", on a map with rivers traced from HydroRIVERS (Africa; not yet Asia, whose credit ends at Wikidata). If the app ever becomes public, this row flips to blocked: ask the HydroSHEDS team for written permission, or switch to HydroSHEDS v2 (CC BY 4.0) once it covers Africa. This is our reading of the licence text, not legal advice.
 
 ### ESA CCI Land Cover — why it is not used
 Its licence covers educational and scientific use, and commercial promotion needs prior approval from the project. WorldCover (CC BY 4.0) covers the same need.

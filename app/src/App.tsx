@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { loadRegion, type Region } from "./data";
-import { REGION } from "./region";
+import { REGIONS, storedRegion, storeRegion, type RegionId } from "./region";
 import { MapView } from "./MapView";
 import { Panel } from "./Panel";
 import { Tree } from "./Tree";
 
 export function App() {
+  const [regionId, setRegionId] = useState<RegionId>(storedRegion);
   const [region, setRegion] = useState<Region | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [current, setCurrent] = useState("");
@@ -14,9 +15,12 @@ export function App() {
   const [zoom, setZoom] = useState(true); // move the map to each newly picked feature
 
   useEffect(() => {
-    // Only the latest load counts (StrictMode runs this effect twice in dev).
+    // Only the latest load counts (StrictMode runs this effect twice in dev; a second switch may
+    // come before the first continent has loaded).
     let cancelled = false;
-    loadRegion(REGION)
+    setRegion(null);
+    setError(null);
+    loadRegion(regionId)
       .then((r) => {
         if (cancelled) return;
         setRegion(r);
@@ -27,6 +31,11 @@ export function App() {
     return () => {
       cancelled = true;
     };
+  }, [regionId]);
+
+  const switchRegion = useCallback((id: RegionId) => {
+    storeRegion(id);
+    setRegionId(id);
   }, []);
 
   // A range with sub-ranges is drilled into; a leaf is selected while its siblings stay drawn.
@@ -46,14 +55,36 @@ export function App() {
     [region],
   );
 
-  if (error) return <p className="error">{error}</p>;
-  if (!region) return <p className="loading">Loading…</p>;
+  const name = REGIONS.find((r) => r.id === regionId)?.name;
+  if (error || !region) {
+    return (
+      <div className="status">
+        <RegionSwitch value={regionId} onChange={switchRegion} />
+        {error ? <p className="error">{error}</p> : <p className="loading">Loading {name}…</p>}
+      </div>
+    );
+  }
   return (
     <div className="app">
-      <Tree region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
-        onColour={setColour} onZoom={setZoom} />
+      <Tree key={regionId} region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
+        onColour={setColour} onZoom={setZoom}
+        regionSwitch={<RegionSwitch value={regionId} onChange={switchRegion} />} />
       <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick} />
       <Panel region={region} selected={selected} onPick={pick} />
+    </div>
+  );
+}
+
+/** Africa / Asia: which continent's map is shown. */
+function RegionSwitch({ value, onChange }: { value: RegionId; onChange: (id: RegionId) => void }) {
+  return (
+    <div className="region-switch" role="radiogroup" aria-label="Continent">
+      {REGIONS.map((r) => (
+        <button key={r.id} role="radio" aria-checked={r.id === value} className={r.id === value ? "option on" : "option"}
+          onClick={() => r.id !== value && onChange(r.id)}>
+          {r.name}
+        </button>
+      ))}
     </div>
   );
 }

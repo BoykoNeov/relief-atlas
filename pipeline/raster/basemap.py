@@ -10,6 +10,10 @@ Steps (recipe and parameters in basemap.yaml):
   5. Write data/out/<region>/basemap.pmtiles (WebP, 512 px images on the 256 px grid).
 Pixels outside the region bbox are transparent. Neighbouring-land greying is done at runtime.
 
+An extent crossing the 180th meridian (west > east, Asia) is read as one strip, both source windows
+side by side, so the colours are graded once with no seam; each side of the meridian is then
+rendered as its own set of tiles (they share no tile).
+
 Usage:
     uv run python -m pipeline.raster.basemap atlas [--preview W:/temp/claude/geography]
 """
@@ -38,7 +42,7 @@ from rasterio.fill import fillnodata
 from rasterio.warp import reproject
 from rasterio.windows import from_bounds
 
-from pipeline.config import INTERIM, OUT, RAW, load_region
+from pipeline.config import INTERIM, OUT, RAW, bbox_parts, load_region
 
 RECIPE = Path(__file__).with_name("basemap.yaml")
 MANIFEST = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
@@ -87,9 +91,19 @@ def read_source(region: dict, cfg: dict) -> tuple[np.ndarray, Affine]:
             if c.tags().get("window") == key:
                 return c.read(), c.transform
     env = {"CPL_VSIL_CURL_CHUNK_SIZE": str(10 << 20), "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}
+
+    def window(s, b):
+        win = from_bounds(*b, s.transform).round_offsets().round_lengths()
+        return s.read(window=win), s.window_transform(win)
+
     with rasterio.Env(**env), rasterio.open("/vsicurl/" + url) as s:
-        win = from_bounds(*bounds, s.transform).round_offsets().round_lengths()
-        data, transform = s.read(window=win), s.window_transform(win)
+        w, so, e, n = bounds
+        if w <= e:
+            data, transform = window(s, bounds)
+        else:  # across the 180th meridian: the eastern window continues the western one
+            west, transform = window(s, (w, so, 180.0, n))
+            east, _ = window(s, (-180.0, so, e, n))
+            data = np.concatenate([west, east], axis=2)
     cache.parent.mkdir(parents=True, exist_ok=True)
     profile = dict(driver="GTiff", width=data.shape[2], height=data.shape[1], count=3, dtype="uint8",
                    crs="EPSG:4326", transform=transform, compress="deflate")
@@ -279,22 +293,33 @@ def build(region: dict, zooms=None, preview_dir: Path | None = None) -> tuple[li
     src, src_transform = read_source(region, cfg)
     filled, src_land = fill_sea(src, cfg)
     graded, pivot = grade(filled, src_land, cfg)
-    bounds = padded_bounds(region, cfg)
-    land, lakes = read_polygons(LAND, bounds), read_polygons([LAKES], bounds)
-
+    pad = cfg["source_pad_deg"]
+    parts = bbox_parts(region["bbox"])
     out = []
-    for z in zooms:
-        rgba, tiles = render_zoom(z, graded, src_transform, land, lakes, region["bbox"], cfg)
-        out += list(cut(rgba, tiles, z, cfg))
-        if preview_dir:
-            preview_dir.mkdir(parents=True, exist_ok=True)
-            Image.fromarray(rgba, "RGBA").save(preview_dir / f"{region['id']}_basemap_z{z}.png")
+    for i, part in enumerate(parts):
+        w, s, e, n = part
+        bounds = (max(-180.0, w - pad), s - pad, min(180.0, e + pad), n + pad)
+        land, lakes = read_polygons(LAND, bounds), read_polygons([LAKES], bounds)
+        # West of the meridian the strip's longitudes run on past 180; read them 360 degrees lower.
+        transform = src_transform if i == 0 else Affine.translation(-360.0, 0) * src_transform
+        for z in zooms:
+            rgba, tiles = render_zoom(z, graded, transform, land, lakes, part, cfg)
+            out += list(cut(rgba, tiles, z, cfg))
+            if preview_dir:
+                preview_dir.mkdir(parents=True, exist_ok=True)
+                name = f"{region['id']}_basemap_z{z}" + (f"_part{i + 1}" if len(parts) > 1 else "")
+                Image.fromarray(rgba, "RGBA").save(preview_dir / f"{name}.png")
     info = {"contrast_pivot": round(pivot, 2), "zooms": list(zooms), "recipe": cfg}
     return sorted(out), info
 
 
 def write_pmtiles(tiles: list, region: dict, info: dict, path: Path) -> None:
     w, s, e, n = region["bbox"]
+    if w > e:  # across the 180th meridian: PMTiles bounds cannot say so, so take every longitude
+        centre = (w + e + 360) / 2
+        w, e = -180.0, 180.0
+    else:
+        centre = (w + e) / 2
     cfg = info["recipe"]
     header = {
         "tile_type": TileType.WEBP,
@@ -302,7 +327,7 @@ def write_pmtiles(tiles: list, region: dict, info: dict, path: Path) -> None:
         "min_lon_e7": round(w * 1e7), "min_lat_e7": round(s * 1e7),
         "max_lon_e7": round(e * 1e7), "max_lat_e7": round(n * 1e7),
         "center_zoom": min(info["zooms"]) + 1,
-        "center_lon_e7": round((w + e) / 2 * 1e7), "center_lat_e7": round((s + n) / 2 * 1e7),
+        "center_lon_e7": round(((centre + 180) % 360 - 180) * 1e7), "center_lat_e7": round((s + n) / 2 * 1e7),
     }
     metadata = {
         "name": f"Relief Atlas basemap: {region['name']}",

@@ -72,6 +72,16 @@ drop:
       is not salt flat. The two playas outlines, the shores of the two largest pans, are drawn as one
       feature; the smaller pans (Nxai and others) are left out.
     checked: 2026-09-27
+  - ne_id: 1159110827
+    name: Dasht-e Kavir (Natural Earth playas, class Playa)
+    why: >
+      Natural Earth outlines Dasht-e Kavir (Wikidata Q272514) with the same shape in both layers:
+      "Kavir Desert", class Desert, in the regions layer and "Dasht-e Kavir", class Playa, in the
+      playas layer (43,941 km² each, 52.8-57.0 E, 33.4-35.7 N). Wikidata classes it as a desert
+      (desert in Iran, stated area 55,000 km²) and English Wikipedia calls it a large desert, the Great
+      Salt Desert. The regions outline is drawn, as a desert; the shape is the same either way.
+      Asia map (ADR 0010).
+    checked: 2026-09-28
   - wikidata: Q4689425
     name: Afram Plains North Constituency
     why: >

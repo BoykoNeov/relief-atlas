@@ -958,6 +958,683 @@ sources:
     sha256: bbd05f255f2f0c21f0436160ec3437fa09bc3028785b67247fd62afe52d99a22
     fetched: 2026-09-27
 
+  # Asia (region asia, ADR 0010). Checksums recorded after the first download.
+  geonames_ae:
+    name: GeoNames country dump, United Arab Emirates
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AE.zip
+    extract: true
+    bytes: 345305
+    sha256: 8bd4a4654fe1e163787445c27ba1f31f73acc94b1e55a5a5872f67fb6a0049dd
+    fetched: 2026-09-28
+
+  geonames_af:
+    name: GeoNames country dump, Afghanistan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AF.zip
+    extract: true
+    bytes: 4867372
+    sha256: 49ef9536e72ebbc1f0d6aaef9cc8d4f52cd564705ab9747c79d09f1d360906d9
+    fetched: 2026-09-28
+
+  geonames_am:
+    name: GeoNames country dump, Armenia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AM.zip
+    extract: true
+    bytes: 1169483
+    sha256: 20a277002dc472fc305997d54b55ccab7e926caa674682a70be385b44684d301
+    fetched: 2026-09-28
+
+  geonames_az:
+    name: GeoNames country dump, Azerbaijan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AZ.zip
+    extract: true
+    bytes: 631249
+    sha256: b2ab76c82828a68fc2093bd0778cbd8c736a80b403b0e229b8a4f9cfcb22cc14
+    fetched: 2026-09-28
+
+  geonames_bd:
+    name: GeoNames country dump, Bangladesh
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BD.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BD.zip
+    extract: true
+    bytes: 1665556
+    sha256: 69c39962577db0ffd41297ccacc52983ca22d051f01778842988146cb4ce0a23
+    fetched: 2026-09-28
+
+  geonames_bh:
+    name: GeoNames country dump, Bahrain
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BH.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BH.zip
+    extract: true
+    bytes: 77156
+    sha256: 502497663f96cf8604fcb540377418423b22bc6a76a8f2d8c84c9da5a816b817
+    fetched: 2026-09-28
+
+  geonames_bn:
+    name: GeoNames country dump, Brunei
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BN.zip
+    extract: true
+    bytes: 42419
+    sha256: 3588390060998e3f679b7ce680301ab71780e470d69a88faea435b485f8a9d12
+    fetched: 2026-09-28
+
+  geonames_bt:
+    name: GeoNames country dump, Bhutan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BT.zip
+    extract: true
+    bytes: 29892
+    sha256: ada33ed7e484ea4cee1379601c5472055da7373e879fa08068ddae83ac6d8422
+    fetched: 2026-09-28
+
+  geonames_cn:
+    name: GeoNames country dump, China
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CN.zip
+    extract: true
+    bytes: 32196388
+    sha256: 3843cfc2eaac265cb893dd76f73438972847cfe322896c686e689cafc3d8b6db
+    fetched: 2026-09-28
+
+  geonames_cy:
+    name: GeoNames country dump, Cyprus
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CY.zip
+    extract: true
+    bytes: 292529
+    sha256: 43188b5858bec51b4790a8b6c84650c778ef2abb19aea987e044e9ba3612e810
+    fetched: 2026-09-28
+
+  geonames_ge:
+    name: GeoNames country dump, Georgia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GE.zip
+    extract: true
+    bytes: 448545
+    sha256: 9a8903eb144acaf6993053941c9f23adb36edd5ef8cbb86c90d1bcc69b148457
+    fetched: 2026-09-28
+
+  geonames_gr:
+    name: GeoNames country dump, Greece (for the Aegean islands GMBA files under the Anatolian highlands)
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GR.zip
+    extract: true
+    bytes: 1738597
+    sha256: e71b24a515472009a99156fc059b1fa9df1e20048e3231698dea64516bafee1c
+    fetched: 2026-09-28
+
+  geonames_hk:
+    name: GeoNames country dump, Hong Kong
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/HK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/HK.zip
+    extract: true
+    bytes: 121014
+    sha256: bc382571c840e5f22ae8d5f5a3cf019e0e52ccaa4f9efd7e757ab8c39b526fe6
+    fetched: 2026-09-28
+
+  geonames_id:
+    name: GeoNames country dump, Indonesia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ID.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ID.zip
+    extract: true
+    bytes: 10389517
+    sha256: bd39d78ba0bf3554eff63b313c8ae80e0eaa0326490267ef5aa003981ab3479c
+    fetched: 2026-09-28
+
+  geonames_il:
+    name: GeoNames country dump, Israel
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IL.zip
+    extract: true
+    bytes: 582645
+    sha256: 88db4414e58f6270d054f6ddb4670785d19a82f274f8aecca616b8a30e41387b
+    fetched: 2026-09-28
+
+  geonames_in:
+    name: GeoNames country dump, India
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IN.zip
+    extract: true
+    bytes: 15751840
+    sha256: 5b4d525d3a8ed9b5e06dce235af30117e94ef9dd7d34e7f60cfbd6abbef9ed77
+    fetched: 2026-09-28
+
+  geonames_iq:
+    name: GeoNames country dump, Iraq
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IQ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IQ.zip
+    extract: true
+    bytes: 2800458
+    sha256: 25752faa666b21417d0c9b0044dfa0fc7655afa745b5110aceec29dad9a31c13
+    fetched: 2026-09-28
+
+  geonames_ir:
+    name: GeoNames country dump, Iran
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IR.zip
+    extract: true
+    bytes: 13644341
+    sha256: f090ed8efb4c65af61600e7bd69e83f44d93a2e35f71e688a37501bd42e9ea5b
+    fetched: 2026-09-28
+
+  geonames_jo:
+    name: GeoNames country dump, Jordan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/JO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/JO.zip
+    extract: true
+    bytes: 693116
+    sha256: 46bc75c4c2a487430883d9c8d5d534b89dbb83788da6a94d4732f8ea0dd06605
+    fetched: 2026-09-28
+
+  geonames_jp:
+    name: GeoNames country dump, Japan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/JP.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/JP.zip
+    extract: true
+    bytes: 4959038
+    sha256: 4e3ccdea1db6c0f8a43b3c19ddac52438d5e4a6e2e659a16db01db96295a850a
+    fetched: 2026-09-28
+
+  geonames_kg:
+    name: GeoNames country dump, Kyrgyzstan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KG.zip
+    extract: true
+    bytes: 346116
+    sha256: 3031236d7fa9f34b50d43823195aa28758f7be57f5c772a79be7819b32a1042b
+    fetched: 2026-09-28
+
+  geonames_kh:
+    name: GeoNames country dump, Cambodia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KH.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KH.zip
+    extract: true
+    bytes: 785527
+    sha256: 5a61d3979ca4f2aef2cdee6235785d116de07643f3090a313377fc22ec589c72
+    fetched: 2026-09-28
+
+  geonames_kp:
+    name: GeoNames country dump, North Korea
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KP.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KP.zip
+    extract: true
+    bytes: 2529771
+    sha256: 8420006f80e8855768adc97c11c1161108d7d9a3708a717454cbeac955d62854
+    fetched: 2026-09-28
+
+  geonames_kr:
+    name: GeoNames country dump, South Korea
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KR.zip
+    extract: true
+    bytes: 5409063
+    sha256: 3f861cfcdc0afb0cf07a078b4eb7ef1188982b100a6110ae215f1b6a4099f8e5
+    fetched: 2026-09-28
+
+  geonames_kw:
+    name: GeoNames country dump, Kuwait
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KW.zip
+    extract: true
+    bytes: 58071
+    sha256: 711452aa677460b0815a66623f7b12dc13d588726f2f133d240a9d8c181a6c35
+    fetched: 2026-09-28
+
+  geonames_kz:
+    name: GeoNames country dump, Kazakhstan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KZ.zip
+    extract: true
+    bytes: 2721669
+    sha256: e7abc94f0722a4ed3c81ddd6442fbb1a9f015ae55d6618018866b1aa1554b3ca
+    fetched: 2026-09-28
+
+  geonames_la:
+    name: GeoNames country dump, Laos
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LA.zip
+    extract: true
+    bytes: 716846
+    sha256: 3d41810fd5bbb26a0733388a4ec2b55dcb2ef480c7deaf0844c1d70b01dc9abb
+    fetched: 2026-09-28
+
+  geonames_lb:
+    name: GeoNames country dump, Lebanon
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LB.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LB.zip
+    extract: true
+    bytes: 1139468
+    sha256: 3c84b955b614a0133a3baa99d1d21323f3497ecd1bd3c9ee825bbf0398824ba6
+    fetched: 2026-09-28
+
+  geonames_lk:
+    name: GeoNames country dump, Sri Lanka
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LK.zip
+    extract: true
+    bytes: 1515587
+    sha256: 28edd4a3f5cc751a59d58915b5caaf6436bebd751df17d82c3be12bab13c1ea1
+    fetched: 2026-09-28
+
+  geonames_mm:
+    name: GeoNames country dump, Myanmar
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MM.zip
+    extract: true
+    bytes: 1936167
+    sha256: 89d887efa04c110a6059d856d4d4ea3f26f8f75f25e1aed319d0ad84ad41eded
+    fetched: 2026-09-28
+
+  geonames_mn:
+    name: GeoNames country dump, Mongolia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MN.zip
+    extract: true
+    bytes: 306744
+    sha256: d648279452a8a00d5fe0ffcaf073bb78d64d4e1842717c7d4d201242c60ac1e5
+    fetched: 2026-09-28
+
+  geonames_mo:
+    name: GeoNames country dump, Macao
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MO.zip
+    extract: true
+    bytes: 15537
+    sha256: 4ce691fe5d54454659ed7f623196816593e30933028319d55d5e7abb21c883d3
+    fetched: 2026-09-28
+
+  geonames_mv:
+    name: GeoNames country dump, Maldives
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MV.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MV.zip
+    extract: true
+    bytes: 69980
+    sha256: 8efac3e25c08ba8e56fdb12327ce2f431a72531f558387aa04ecad968af7fc94
+    fetched: 2026-09-28
+
+  geonames_my:
+    name: GeoNames country dump, Malaysia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MY.zip
+    extract: true
+    bytes: 1764913
+    sha256: af73359091b1203d730171c168deec8cb32555617620527d052f18979ebdf8e2
+    fetched: 2026-09-28
+
+  geonames_np:
+    name: GeoNames country dump, Nepal
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NP.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NP.zip
+    extract: true
+    bytes: 3459487
+    sha256: fdde9f4362cc598d3d739d4e6a78ff3d6cb953cf0d15f086027fbd0883d78612
+    fetched: 2026-09-28
+
+  geonames_om:
+    name: GeoNames country dump, Oman
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/OM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/OM.zip
+    extract: true
+    bytes: 587797
+    sha256: 96afe699319358c4f0a67b670a39211fe2b6de57a3d2dea4144b190e04da8cd5
+    fetched: 2026-09-28
+
+  geonames_ph:
+    name: GeoNames country dump, Philippines
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PH.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PH.zip
+    extract: true
+    bytes: 2555368
+    sha256: e00e993709a0369970c083c0cef41ea90f771d11ef8a5841973cd7f8f2c2f76a
+    fetched: 2026-09-28
+
+  geonames_pk:
+    name: GeoNames country dump, Pakistan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PK.zip
+    extract: true
+    bytes: 6238013
+    sha256: e31b204fbc3e342e5db670fa0ae629e77dd346570345fd54d5ca00b6f96256f4
+    fetched: 2026-09-28
+
+  geonames_ps:
+    name: GeoNames country dump, Palestine
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PS.zip
+    extract: true
+    bytes: 308148
+    sha256: 1ced6d43b399e8133dd5f74583f12e856e7b8e5357160eb1b7b4e6c7cd9c06f2
+    fetched: 2026-09-28
+
+  geonames_qa:
+    name: GeoNames country dump, Qatar
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/QA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/QA.zip
+    extract: true
+    bytes: 237620
+    sha256: bd12dec244bce3768a5dc8675669037d4d6573cb83c80919289859a80aa3adb2
+    fetched: 2026-09-28
+
+  geonames_ru:
+    name: GeoNames country dump, Russia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/RU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/RU.zip
+    extract: true
+    bytes: 15248418
+    sha256: dd664466aa785f8d8c163854e182062357a3ae98c976ebf5c7d0bab768727570
+    fetched: 2026-09-28
+
+  geonames_sa:
+    name: GeoNames country dump, Saudi Arabia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SA.zip
+    extract: true
+    bytes: 1232460
+    sha256: f7a68d37a8f456991f6549edaf8690c51c54683f6d870653395c603da61f1d79
+    fetched: 2026-09-28
+
+  geonames_sg:
+    name: GeoNames country dump, Singapore
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SG.zip
+    extract: true
+    bytes: 69019
+    sha256: 0e118188651af7b988192215a21f26caac979ef88ba477952e738858910f3bf7
+    fetched: 2026-09-28
+
+  geonames_sy:
+    name: GeoNames country dump, Syria
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SY.zip
+    extract: true
+    bytes: 1999104
+    sha256: 99be0d04edf23987b2d4a91278ee30a827b36ffc48ab2bd5038ba5ebf2380031
+    fetched: 2026-09-28
+
+  geonames_th:
+    name: GeoNames country dump, Thailand
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TH.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TH.zip
+    extract: true
+    bytes: 9811047
+    sha256: 448236f02ceb7ceaf2a63d308e9e03f0632fc4bb6e2f7e7c4fea1cd6c4ed033c
+    fetched: 2026-09-28
+
+  geonames_tj:
+    name: GeoNames country dump, Tajikistan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TJ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TJ.zip
+    extract: true
+    bytes: 188375
+    sha256: 62d5b2a8ecc47ed0bbeb68be840ab5b78e65320c1d457bf8a2657c741812b1c8
+    fetched: 2026-09-28
+
+  geonames_tl:
+    name: GeoNames country dump, Timor-Leste
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TL.zip
+    extract: true
+    bytes: 215736
+    sha256: 4bacbb70749902bb1d16d109e3897c5a2f06a013b7dda9b53da67062c5392bdc
+    fetched: 2026-09-28
+
+  geonames_tm:
+    name: GeoNames country dump, Turkmenistan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TM.zip
+    extract: true
+    bytes: 219151
+    sha256: ce7751c31681aed4f8eb70525d167c29a1738924a8c4e93a143e9e84dec270cb
+    fetched: 2026-09-28
+
+  geonames_tr:
+    name: GeoNames country dump, Turkey
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TR.zip
+    extract: true
+    bytes: 3603685
+    sha256: c2c2c0d3ab25d521783009fcfa7c0d0e00a239f7daa47b3d2f70f9579084d5f0
+    fetched: 2026-09-28
+
+  geonames_tw:
+    name: GeoNames country dump, Taiwan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TW.zip
+    extract: true
+    bytes: 2299633
+    sha256: ce54d80174f8c0bbed9519160eedade053507e2055d0939499a06f7314ece64a
+    fetched: 2026-09-28
+
+  geonames_uz:
+    name: GeoNames country dump, Uzbekistan
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/UZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/UZ.zip
+    extract: true
+    bytes: 367048
+    sha256: f2e18a9f9d81f6b3a290ecee10f9ed49556ff311a24131fbfe53ae49cf9c4458
+    fetched: 2026-09-28
+
+  geonames_vn:
+    name: GeoNames country dump, Vietnam
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/VN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/VN.zip
+    extract: true
+    bytes: 1967629
+    sha256: 0ce1a69350fc224edd593e04075586a64c1d809c34eb579fd8fb415a2b355d1b
+    fetched: 2026-09-28
+
   # Wikidata peaks (ADR 0007), a SPARQL snapshot written by pipeline/sources/wikidata.py.
   # Items whose "instance of" (P31) is one of `classes` and whose country (P17) is one of
   # `countries`, with coordinates, best-rank elevation (P2044, normalised to metres), GeoNames ID
@@ -1082,3 +1759,66 @@ sources:
     bytes: 4930492
     sha256: ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6
     fetched: 2026-09-27
+
+  # Which land is Asia (region asia, ADR 0010): Natural Earth lists Russia under Europe, so Asian
+  # Russia is added province by province (the Ural, Siberian and Far Eastern federal districts).
+  ne_10m_admin_1:
+    name: Natural Earth 1:10m admin 1 states and provinces (Asian Russia, for the focus area)
+    licence: Public domain
+    access: download
+    version: "5.1.1"
+    url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip
+    info: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+    path: natural_earth/ne_10m_admin_1_states_provinces.zip
+    extract: true
+    bytes: 14909524
+    sha256: efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05
+    fetched: 2026-09-28
+
+  # Asia (region asia, ADR 0010): the same queries as Africa's, over Asia's countries. Country IDs
+  # found from their ISO codes (P297) on 2026-09-28, not recalled: the 51 countries and territories
+  # GeoNames has dumps for, Greece (GMBA files some Aegean islands under the Anatolian highlands),
+  # Russia (all of it; the pipeline keeps what lies in Asia) and Northern Cyprus (Q23681).
+  wikidata_peaks_asia:
+    name: Wikidata mountains, summits and volcanoes in Asia
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_peaks
+    path: wikidata/asia/peaks.json
+    classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302]   # as wikidata_peaks_africa
+    countries: &asia_countries [Q878, Q889, Q399, Q227, Q902, Q398, Q921, Q917, Q148, Q229, Q23681, Q230,
+                Q41, Q8646, Q252, Q801, Q668, Q796, Q794, Q810, Q17, Q813, Q424, Q423, Q884, Q817, Q232,
+                Q819, Q822, Q854, Q836, Q711, Q14773, Q826, Q833, Q837, Q842, Q928, Q843, Q219060, Q846,
+                Q159, Q851, Q334, Q858, Q869, Q863, Q574, Q874, Q43, Q865, Q265, Q881, Q805]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 39825992
+    sha256: 2d15a70563c7fd24e639e9c3d4be6e47bbb7e0a3de2042c319ce63731613c223
+    fetched: 2026-09-28
+
+  wikidata_rivers_asia:
+    name: Wikidata rivers drawn on the Asia map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/asia/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 1766178
+    sha256: db53c5840c85ebee4f3aa9640d1e2df781ebd6215668744f527ff34fc6a60c92
+    fetched: 2026-09-28
+
+  wikidata_terrain_asia:
+    name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Asia
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_terrain
+    path: wikidata/asia/terrain.json
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
+    countries: *asia_countries
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 1037380
+    sha256: ce9302a3c582e1479d3e475e2879e92a7f4662d8c4731411fc23e296025bbaf6
+    fetched: 2026-09-28
+

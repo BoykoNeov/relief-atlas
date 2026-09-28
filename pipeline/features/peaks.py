@@ -18,7 +18,8 @@ Only peaks inside the region's mountain outlines are kept (the region's map exte
 beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
 a stated height. Model heights are stored but not used for it.
 
-Writes data/out/<region>/peaks.json. Needs the outlines from gmba.py first: the full GMBA outlines
+Writes data/out/<region>/peaks.json, and peaks_map.json, the slim part the app loads (`map_index`;
+`--map-only` rewrites it from peaks.json without a rebuild). Needs the outlines from gmba.py first: the full GMBA outlines
 (data/interim/<region>/mountains_full.geojson) where the map's are simplified, so a peak near a
 range border is counted in the range GMBA puts it in.
 
@@ -42,11 +43,10 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-import pyogrio
 import shapely
 import yaml
 
-from pipeline.config import INTERIM, OUT, RAW, load_region
+from pipeline.config import INTERIM, OUT, RAW, load_region, read_in_bbox
 from pipeline.features.ids import ID_FILE, assign_linked
 
 MANIFEST = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
@@ -84,6 +84,9 @@ SPACING_PX = 36
 WORLD_PX = 512
 EARTH_M = 2 * math.pi * 6378137
 TOP_PEAKS = 5  # highest peaks listed per range
+# Natural Earth points are read by the region's extent, which reaches other continents' mountains
+# (Asia's takes in Ethiopia); only points this near the region's ranges take part (ADR 0010).
+NE_REACH_DEG = 0.1
 
 
 # --- reading -------------------------------------------------------------------------------------
@@ -121,7 +124,7 @@ def read_wikidata(src: dict) -> list[dict]:
 
 def read_natural_earth(src: dict, bbox) -> gpd.GeoDataFrame:
     z = raw_file(src)
-    ne = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), bbox=tuple(bbox))
+    ne = read_in_bbox(z.with_suffix("") / (z.stem + ".shp"), bbox)
     return ne[ne["featurecla"] == "mountain"]
 
 
@@ -412,6 +415,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     gn = read_geonames(gn_srcs)
     wd = read_wikidata(src[cfg["wikidata"]])
     ne = read_natural_earth(src[cfg["natural_earth"]], region["bbox"])
+    ne = ne[shapely.dwithin(root, ne.geometry.values, NE_REACH_DEG)]
     overrides = read_overrides(overrides_file)
     recs, stats = merge(gn, wd, ne, overrides)
 
@@ -493,20 +497,52 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     }
 
 
+MAP_FIELDS = ["id", "lon", "lat", "min_zoom", "name", "height_m", "ref"]
+
+
+def map_index(index: dict) -> dict:
+    """What the app loads (peaks_map.json; ADR 0010): Asia's peaks.json is 63 MB, mostly heights with
+    their provenance. The map only needs each peak's place, first zoom and tooltip (its name, or the
+    source ID naming an unnamed peak, and the displayed height), one array per peak in MAP_FIELDS
+    order. Full records go along only for the peaks the panel lists: each range's highest peaks."""
+    listed = {i for r in index["ranges"].values() for i in r["highest_peaks"]}
+    points = []
+    for p in index["peaks"]:
+        h = p["facts"].get("height_m")
+        g, w = p["source_ids"]["geonames"], p["source_ids"]["wikidata"]
+        ref = None if p["name"] else f"GeoNames {g}" if g else f"Wikidata {w}" if w else "no source name"
+        points.append([p["id"], *p["coord"], p["min_zoom"], p["name"], h[0]["value"] if h else None, ref])
+    return {
+        "region": index["region"],
+        **({"note": index["note"]} if "note" in index else {}),
+        "ranges": index["ranges"],
+        "fields": MAP_FIELDS,
+        "points": points,
+        "peaks": [p for p in index["peaks"] if p["id"] in listed],
+    }
+
+
 def write(index: dict, out_dir: Path) -> None:
+    """peaks.json, the full records, and peaks_map.json, what the app loads (map_index)."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    with (out_dir / "peaks.json").open("w", encoding="utf-8", newline="\n") as f:
-        json.dump(index, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-        f.write("\n")
+    for name, data in (("peaks.json", index), ("peaks_map.json", map_index(index))):
+        with (out_dir / name).open("w", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            f.write("\n")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("region")
+    ap.add_argument("--map-only", action="store_true", help="only rewrite peaks_map.json from peaks.json")
     args = ap.parse_args()
     region = load_region(args.region)
-    index = build(region)
     out_dir = OUT / region["id"]
+    if args.map_only:
+        with (out_dir / "peaks.json").open(encoding="utf-8") as f:
+            index = json.load(f)
+    else:
+        index = build(region)
     write(index, out_dir)
     s = index["stats"]
     with_h = sum("height_m" in p["facts"] for p in index["peaks"])

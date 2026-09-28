@@ -135,6 +135,8 @@ def fetch_peaks(src: dict, dest: Path) -> None:
             rows = query(ITEMS.format(cls=cls, country=country))
             print(f"  {cls} in {country}: {len(rows)} rows")
             for r in rows:
+                if not r["coord"].startswith("Point("):
+                    continue  # "unknown value" (a blank node), or a point on another globe
                 q = qid(r["item"])
                 it = items.setdefault(q, {
                     "qid": q, "classes": [], "countries": [], "coords": [], "heights_m": [],
@@ -211,6 +213,8 @@ def fetch_terrain(src: dict, dest: Path) -> None:
         for vals in batches(qids):
             for r in query(STATEMENTS.format(items=vals, prop=prop, path=path, rank=rank)):
                 v = value(r["value"], scale)
+                if v is None or (key == "coords" and not isinstance(v, list)):
+                    continue  # "unknown value", or a point on another globe
                 if v not in items[qid(r["item"])][key]:
                     items[qid(r["item"])][key].append(v)
 
@@ -252,7 +256,16 @@ def batches(qids: list[str]):
         yield " ".join(f"wd:{q}" for q in qids[i:i + BATCH])
 
 
+# "Unknown value" statements come back as blank nodes (a Greek mountain's coordinate, an Asian
+# river's mouth); they say nothing we can use and are skipped (ADR 0010).
+BLANK = "http://www.wikidata.org/.well-known/genid/"
+
+
 def value(raw: str, scale: float | None):
+    """A statement's value: a number, a QID, a [lon, lat] point, or the raw text; None for
+    "unknown value"."""
+    if raw.startswith(BLANK):
+        return None
     if scale is not None:
         return round(float(raw) * scale, 3)
     return qid(raw) if raw.startswith(ENTITY) else point(raw) if raw.startswith("Point(") else raw
@@ -264,6 +277,8 @@ def statements(qids: list[str], items: dict) -> None:
         for vals in batches(qids):
             for r in query(STATEMENTS.format(items=vals, prop=prop, path=path, rank=rank)):
                 v = value(r["value"], scale)
+                if v is None or (key == "coords" and not isinstance(v, list)):
+                    continue  # "unknown value", or a point on another globe
                 if key == "coords":
                     v = {"coord": v, "part": qid(r["part"]) if "part" in r else None}
                 if v not in items[qid(r["item"])][key]:

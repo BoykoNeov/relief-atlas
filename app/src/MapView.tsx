@@ -17,7 +17,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // pass its URL explicitly.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
-import { displayName, peakHeight, peakName, terrainLabelClass, type Region, type Terrain } from "./data";
+import {
+  crossesAntimeridian, displayName, peakHeight, peakName, terrainLabelClass, type Region, type Terrain,
+} from "./data";
 
 // Set once per page, not per map.
 if (import.meta.env.PROD) setWorkerUrl(workerUrl);
@@ -38,10 +40,12 @@ const PADDING = 48; // px around a framed feature
 const FILL_OPACITY = 0.4;
 const FILL_SELECTED = 0.55;
 const FILL_FADED = 0.22;
-const ATTRIBUTION =
+// HydroSHEDS is credited only on a map with rivers traced from it (Asia has none yet).
+const attribution = (region: Region) =>
   "Natural Earth II (public domain) · Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0) · " +
-  "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0) · Rivers: Natural Earth, Wikidata, " +
-  "HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022) · Plains, plateaus, deserts: Natural Earth, Wikidata";
+  "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0) · Rivers: Natural Earth, Wikidata" +
+  (region.rivers.attribution.hydrosheds ? ", HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)" : "") +
+  " · Plains, plateaus, deserts: Natural Earth, Wikidata";
 const PEAK_INK = "#4A3826";
 const PEAK_HALO = "rgba(252,248,238,0.9)";
 const RIVER = "#3F84B0";
@@ -223,8 +227,10 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       // Outside the region extent there is no basemap. This also limits zooming out. A region with
       // focus land draws the land around it, so it can be seen whole on the globe.
       ...(!region.land && { maxBounds: region.index.bbox }),
-      renderWorldCopies: false,
-      attributionControl: { customAttribution: ATTRIBUTION, compact: false },
+      // One copy of the world, except for a region across the 180th meridian (Asia): zoomed in on
+      // Chukotka, the land east of 180 is drawn by the next copy, so both sides show side by side.
+      renderWorldCopies: crossesAntimeridian(region.index.bbox),
+      attributionControl: { customAttribution: attribution(region), compact: false },
     });
     mapRef.current = map;
     if (import.meta.env.DEV) Object.assign(window, { __map: map }); // for debugging in the console
@@ -251,10 +257,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const rangeAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["ranges-hit"] })[0];
     const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 8, className: "peak-tip" });
     map.on("mousemove", "peaks", (e: MapLayerMouseEvent) => {
-      const p = region.peakById.get(String(e.features?.[0]?.properties?.id));
-      if (!p) return;
-      const h = peakHeight(p);
-      tip.setLngLat(p.coord).setText(h ? `${peakName(p)} · ${h.value.toLocaleString("en-GB")} m` : peakName(p)).addTo(map);
+      const f = e.features?.[0];
+      if (!f || f.geometry.type !== "Point") return;
+      tip.setLngLat(f.geometry.coordinates as [number, number]).setText(String(f.properties?.tip)).addTo(map);
     });
     map.on("mouseleave", "peaks", () => tip.remove());
     map.on("mousemove", "rivers-hit", (e: MapLayerMouseEvent) => {

@@ -5,6 +5,8 @@
 #              below them is extracted; their ancestors are kept too, for the breadcrumb. With a
 #              list, `top_name` names the entry that groups them in the drill-down, and
 #              `top_note` says in the panel what it groups.
+#   gmba_exclude: optional GMBA IDs left out with everything below them, and cut out of the
+#              region's ranges above them (gmba.py).
 #   mountains: optional `simplify_deg`: simplification tolerance per hierarchy level (level 1
 #              first, the last value for all deeper levels), so a continent's worth of GMBA
 #              outlines stays small enough for the app (gmba.py). Size each to about a pixel at
@@ -12,12 +14,15 @@
 #   focus:     optional. The land the region is about (pipeline/features/focus.py): Natural Earth
 #              countries on `continent`, plus the land under the `islands` GMBA ranges. Rivers and
 #              terrain outlines are then chosen by this land instead of the bbox, and the land
-#              outside it is washed out on the map. Without it, the bbox decides.
+#              outside it is washed out on the map. Without it, the bbox decides. Optional
+#              `provinces`: Natural Earth provinces of one country added by their `region` field;
+#              `exclude`: GMBA IDs whose land (every land piece touching their outlines) is taken out.
 #   bbox:      [west, south, east, north] in degrees (EPSG:4326). Map extent for basemap tiles;
 #              the app cannot pan outside it. It must be much larger than the ranges: the app
 #              opens framed on the top group, and at desktop window shapes that view reaches well
 #              beyond the ranges, mostly north and south. Size it by measuring the views (1280x680
-#              to 2560x1300 browser windows), not by eye.
+#              to 2560x1300 browser windows), not by eye. West > east means the extent crosses the
+#              180th meridian, as in GeoJSON (Asia; pipeline/config.py).
 #   peaks:     manifest IDs of the peak sources (pipeline/features/peaks.py): GeoNames country
 #              dumps covering the ranges, the Wikidata snapshot, Natural Earth elevation points.
 #              Optional `note` (here and under `rivers` and `terrain`): what is not checked yet, shown
@@ -112,6 +117,70 @@ regions:
         Plains, plateaus and deserts across Africa were checked by hand for features listed twice and
         for wrong kinds. Small features known to Wikidata mainly through GeoNames (many of Réunion's
         "plaines", for example) are shown as the sources list them.
+    basemap:
+      min_zoom: 1
+      max_zoom: 6
+
+  # Asia, one map (ADR 0010). Stage 1: every source at continent scale, no new hand review yet;
+  # the reviewed fixes of the other regions apply where they reach (overrides, gap-fill rivers).
+  asia:
+    name: Asia
+    top_name: Asia
+    top_note: >
+      Groups the mountains of Asia. The mountain inventory used here (GMBA v2) has no entry for
+      Asia: it files Asia's ranges in eight groups under Eurasia, Cyprus under Europe, the Andaman and
+      Nicobar Islands and Socotra under the Indian Ocean, the Kuril Islands under the Pacific, and
+      Severnaya Zemlya and Wrangel Island under the Arctic Ocean. It also files New Guinea under
+      South-East Asia; New Guinea is left out here, for a later map of Oceania. The Urals and the
+      Caucasus are shown whole, though the usual line between Europe and Asia runs along them.
+    # Central Asia, East Asia, South-East Asia, South Siberian Mountains, Eastern Siberian Mountains,
+    # Western Asia, South Asia, Central and Northern Siberian Mountains (with the Urals), then the
+    # islands filed elsewhere: Cyprus, Andaman and Nicobar Islands, Kuril Islands, Severnaya Zemlya,
+    # Wrangel Island, Socotra Archipelago.
+    gmba_root: [12540, 12863, 12865, 12405, 12410, 12866, 12864, 18574, 12887, 14295, 19168, 18063, 20732, 18876]
+    gmba_exclude: [12755]   # New Guinea, with Raja Ampat and the Schouten Islands
+    mountains:
+      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+    focus:
+      countries: ne_10m_admin_0_countries
+      continent: Asia
+      # Natural Earth lists Russia under Europe: its Asian part is added by federal district.
+      provinces:
+        source: ne_10m_admin_1
+        admin: Russia
+        regions: [Urals, Siberian, Far Eastern]
+      islands: [12887, 14295, 19168, 18063, 20732, 18876]
+      exclude: [12755]
+    bbox: [24.0, -14.0, -166.0, 82.0]   # ranges span 26.1 E .. 170.5 W (across 180), -10.8..80.3
+    peaks:
+      geonames: [geonames_ae, geonames_af, geonames_am, geonames_az, geonames_bd, geonames_bh,
+                 geonames_bn, geonames_bt, geonames_cn, geonames_cy, geonames_ge, geonames_gr,
+                 geonames_hk, geonames_id, geonames_il, geonames_in, geonames_iq, geonames_ir,
+                 geonames_jo, geonames_jp, geonames_kg, geonames_kh, geonames_kp, geonames_kr,
+                 geonames_kw, geonames_kz, geonames_la, geonames_lb, geonames_lk, geonames_mm,
+                 geonames_mn, geonames_mo, geonames_mv, geonames_my, geonames_np, geonames_om,
+                 geonames_ph, geonames_pk, geonames_ps, geonames_qa, geonames_ru, geonames_sa,
+                 geonames_sg, geonames_sy, geonames_th, geonames_tj, geonames_tl, geonames_tm,
+                 geonames_tr, geonames_tw, geonames_uz, geonames_vn, geonames_ye]
+      wikidata: wikidata_peaks_asia
+      natural_earth: ne_10m_elevation_points
+      note: >
+        Peaks listed twice by the sources (a massif next to its own summit, one peak under two
+        spellings or two languages) are not yet checked by hand in Asia, so some peaks may appear twice.
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers_asia
+      zoom_shift: 2
+      note: >
+        Rivers come from Natural Earth's small-scale map. Rivers it lacks are not yet added in Asia,
+        so some well-known rivers may be missing.
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
+      wikidata: wikidata_terrain_asia
+      note: >
+        Plains, plateaus and deserts in Asia are shown as the sources list them: not yet checked by hand
+        for features listed twice or of the wrong kind.
     basemap:
       min_zoom: 1
       max_zoom: 6

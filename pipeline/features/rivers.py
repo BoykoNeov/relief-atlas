@@ -36,7 +36,7 @@ from pyproj import Geod
 from shapely.geometry import mapping
 from shapely.ops import linemerge, nearest_points
 
-from pipeline.config import OUT, REGIONS, load_region
+from pipeline.config import OUT, REGIONS, load_region, read_in_bbox
 from pipeline.features.focus import focus
 from pipeline.features.ids import ID_FILE, assign_linked
 from pipeline.features.peaks import file_sha256, manifest, raw_file
@@ -103,7 +103,8 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
 def read_natural_earth(src: dict, bbox=None, overrides: dict | None = None) -> gpd.GeoDataFrame:
     """River lines, with the reviewed fixes of river_overrides.yaml applied."""
     o = read_overrides() if overrides is None else overrides
-    ne = pyogrio.read_dataframe(ne_path(src), bbox=tuple(bbox) if bbox else None, encoding="utf-8")
+    ne = (read_in_bbox(ne_path(src), bbox, encoding="utf-8") if bbox
+          else pyogrio.read_dataframe(ne_path(src), encoding="utf-8"))
     ne = ne[ne["featurecla"].isin(NE_CLASSES) & ~ne["ne_id"].astype(int).isin(o["drop"])].reset_index(drop=True)
     fix = [o["wikidata"].get(int(i)) for i in ne["ne_id"]]
     ne["wikidataid"] = [(e["wikidata"] or None) if e else q for e, q in zip(fix, ne["wikidataid"])]
@@ -118,15 +119,17 @@ def read_wikidata(src: dict) -> dict:
 def read_hydrorivers(src: dict, bbox) -> gpd.GeoDataFrame:
     z = raw_file(src)
     shp = next(z.with_suffix("").rglob("HydroRIVERS_*.shp"))
-    return pyogrio.read_dataframe(shp, bbox=tuple(bbox)).set_index("HYRIV_ID", drop=False)
+    return read_in_bbox(shp, bbox).set_index("HYRIV_ID", drop=False)
 
 
 def gapfill_in(region: dict, src: dict, entries: list[dict] | None = None) -> list[dict]:
     """The gap-fill entries whose mouth segment lies in the region's extent (the list covers every
-    region). `src`: the manifest. Reads only HydroRIVERS' IDs there."""
+    region). `src`: the manifest. Reads only HydroRIVERS' IDs there. None for a region without
+    `hydrorivers` (Asia's first stage traces no rivers, ADR 0010)."""
+    if not region["rivers"].get("hydrorivers"):
+        return []
     shp = next(raw_file(src[region["rivers"]["hydrorivers"]]).with_suffix("").rglob("HydroRIVERS_*.shp"))
-    ids = set(pyogrio.read_dataframe(shp, bbox=tuple(region["bbox"]), columns=["HYRIV_ID"],
-                                     read_geometry=False)["HYRIV_ID"])
+    ids = set(read_in_bbox(shp, region["bbox"], columns=["HYRIV_ID"], read_geometry=False)["HYRIV_ID"])
     return [e for e in (read_gapfill() if entries is None else entries) if e["mouth"] in ids]
 
 
@@ -334,7 +337,7 @@ def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> 
 def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -> dict:
     cfg = region["rivers"]
     src = manifest()
-    ne_src, wd_src, hr_src = src[cfg["natural_earth"]], src[cfg["wikidata"]], src[cfg["hydrorivers"]]
+    ne_src, wd_src = src[cfg["natural_earth"]], src[cfg["wikidata"]]
     wd = read_wikidata(wd_src)
     items = {it["qid"]: it for it in wd["items"]}
     others = wd["others"]
@@ -349,8 +352,10 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     unnamed = [r for r in rivers if not r["wikidata"] and not isinstance(r["ne_name"], str) and not r["names"]]
     rivers = [r for r in rivers if not any(r is u for u in unnamed)]
     ne_all = set(ne["wikidataid"].dropna()) - {""}
-    net = Network(read_hydrorivers(hr_src, region["bbox"]))
-    traced, unchecked = gapfill_rivers(read_gapfill(gapfill_file), net, ne_all)
+    traced, unchecked = [], []
+    if cfg.get("hydrorivers"):  # a region without it traces no rivers (Asia's first stage, ADR 0010)
+        net = Network(read_hydrorivers(src[cfg["hydrorivers"]], region["bbox"]))
+        traced, unchecked = gapfill_rivers(read_gapfill(gapfill_file), net, ne_all)
     rivers += traced
 
     missing = [r["wikidata"] for r in rivers if r["wikidata"] and r["wikidata"] not in items]

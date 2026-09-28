@@ -11,6 +11,11 @@ continent. With several top ranges (Africa and the island groups GMBA files unde
 index also gets a top entry for the region itself, with no outline and no source: it only groups
 them for the drill-down. Fails if the hierarchy check (gmba_check.py) finds a problem inside the region.
 
+`gmba_exclude` leaves ranges and everything below them out (Asia leaves New Guinea, which GMBA
+files under South-East Asia, for an Oceania map; ADR 0010). Their outlines are cut out of the
+region's ranges above them, which in GMBA equal the union of their children (ADR 0003), so a parent
+never covers what the map leaves out; its mapped area is measured without it.
+
 With `mountains: simplify_deg` set in the region (a tolerance per hierarchy level), the outlines
 are simplified level by level. The ranges of one level never overlap, so each level is simplified
 as one coverage (shapely.coverage_simplify): neighbours keep one shared border, with no gaps or
@@ -121,6 +126,9 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     tops = roots(region)
     attrs = read_attributes(shp)
     inside = subtree(attrs, tops)
+    excluded = [int(g) for g in region.get("gmba_exclude", [])]
+    if excluded:
+        inside = inside[~inside["gmba_id"].isin(subtree(attrs, excluded)["gmba_id"])]
     above = ancestors(attrs, tops)
     rows = pd.concat([above, inside])
 
@@ -129,6 +137,7 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     problems += gmba_check.check_geometry(inside, outlines)
     if problems:
         raise ValueError("hierarchy check failed:\n  " + "\n  ".join(problems))
+    cut_from = cut_excluded(attrs, outlines, excluded, shp) if excluded else {}
 
     area = outlines.to_crs(EQUAL_AREA).area / 1e6
     ids = assign_ids("gmba", rows["gmba_id"], id_file)
@@ -153,9 +162,10 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
         g = r.gmba_id
         facts = {}
         if g in in_region:
+            without = f" without {cut_from[g]}" if g in cut_from else ""
             facts["mapped_area_km2"] = [
                 {"value": round(float(area[g]), 1), "source": "computed",
-                 "note": f"GMBA v2 outline, equal-area {EQUAL_AREA}"},
+                 "note": f"GMBA v2 outline{without}, equal-area {EQUAL_AREA}"},
                 {"value": round(float(r.Area), 1), "source": "gmba_v2", "note": "GMBA Area field"},
             ]
         features.append({
@@ -224,6 +234,21 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     if tolerance:  # kept for peaks.py; write() puts them in data/interim
         geo["full_geometry"] = [geoms[g] for g in geo["gmba_id"]]
     return index, geo
+
+
+def cut_excluded(attrs: pd.DataFrame, outlines: gpd.GeoDataFrame, excluded: list[int], shp: Path) -> dict[int, str]:
+    """Cut the excluded ranges out of the region's outlines above them, in place. Returns, per range
+    cut, the names of what was cut out of it."""
+    names = attrs.set_index("gmba_id")["MapName"]
+    cut = read_outlines(excluded, shp)
+    done: dict[int, list[str]] = {}
+    for x in excluded:
+        for g in attrs.loc[attrs["gmba_id"] == x, "path"].iloc[0][:-1]:
+            if g in outlines.index:
+                outlines.loc[g, "geometry"] = polygons_only(shapely.make_valid(
+                    shapely.difference(outlines.at[g, "geometry"], cut.at[x, "geometry"])))
+                done.setdefault(g, []).append(text(names[x]) or f"GMBA {x}")
+    return {g: " and ".join(n) for g, n in done.items()}
 
 
 def source_info() -> dict:

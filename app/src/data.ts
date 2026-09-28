@@ -1,5 +1,6 @@
 // Feature index written by pipeline/features/gmba.py (data/out/<region>/mountains.json),
-// peaks written by pipeline/features/peaks.py (data/out/<region>/peaks.json), rivers written by
+// peaks written by pipeline/features/peaks.py (data/out/<region>/peaks_map.json, the slim part of
+// peaks.json), rivers written by
 // pipeline/features/rivers.py (data/out/<region>/rivers.json + rivers.geojson), and plains,
 // plateaus and deserts written by pipeline/features/terrain.py (terrain.json + terrain.geojson), and
 // for a region with focus land, the land around it from pipeline/features/focus.py (land.geojson,
@@ -72,11 +73,18 @@ export interface RangePeaks {
   highest_peaks: string[];
 }
 
+/** One peak on the map (pipeline/features/peaks.py MAP_FIELDS): id, lon, lat, min_zoom, name, displayed
+ * height, and for an unnamed peak the source ID that names it ("GeoNames 123"). */
+export type PeakPoint = [string, number, number, number, string | null, number | null, string | null];
+
 export interface PeakIndex {
   region: string;
   /** What is not checked yet in this region's peaks, for the panel. */
   note?: string;
   ranges: Record<string, RangePeaks>;
+  /** Every peak, for the map. */
+  points: PeakPoint[];
+  /** Full records, only for the peaks the panel lists (each range's highest peaks; ADR 0010). */
   peaks: Peak[];
 }
 
@@ -170,7 +178,9 @@ export interface Region {
   /** Extent of every range outline and river line, by ID. */
   bounds: Map<string, Bbox>;
   peaks: PeakIndex;
+  /** Full records of the peaks the panel lists. */
   peakById: Map<string, Peak>;
+  /** Every peak, with its tooltip text (`tip`). */
   peakPoints: FeatureCollection;
   rivers: RiverIndex;
   riverById: Map<string, River>;
@@ -190,7 +200,7 @@ export async function loadRegion(region: string): Promise<Region> {
   const [index, outlines, peaks, rivers, riverLines, terrain, terrainOutlines, land, neighbours] = await Promise.all([
     fetchJson<RegionIndex>(`/${region}/mountains.json`),
     fetchJson<FeatureCollection>(`/${region}/mountains.geojson`),
-    fetchJson<PeakIndex>(`/${region}/peaks.json`),
+    fetchJson<PeakIndex>(`/${region}/peaks_map.json`),
     fetchJson<RiverIndex>(`/${region}/rivers.json`),
     fetchJson<FeatureCollection>(`/${region}/rivers.geojson`),
     fetchJson<TerrainIndex>(`/${region}/terrain.json`),
@@ -199,22 +209,26 @@ export async function loadRegion(region: string): Promise<Region> {
     fetchOptional<FeatureCollection>(`/${region}/neighbours.geojson`),
   ]);
   const byId = new Map(index.features.map((f) => [f.id, f]));
+  const wrap = crossesAntimeridian(index.bbox);
   const bounds = new Map<string, Bbox>();
   for (const f of outlines.features) {
-    bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
+    bounds.set(String(f.properties?.id), geometryBounds(f.geometry, wrap));
   }
   const peakById = new Map(peaks.peaks.map((p) => [p.id, p]));
   const peakPoints: FeatureCollection = {
     type: "FeatureCollection",
-    features: peaks.peaks.map((p) => ({
-      type: "Feature",
-      geometry: { type: "Point", coordinates: p.coord },
-      properties: { id: p.id, min_zoom: p.min_zoom, importance: p.importance },
-    })),
+    features: peaks.points.map(([id, lon, lat, minZoom, name, height, ref]) => {
+      const label = name ?? `Unnamed peak (${ref})`;
+      return {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [lon, lat] },
+        properties: { id, min_zoom: minZoom, tip: height === null ? label : `${label} · ${height.toLocaleString("en-GB")} m` },
+      };
+    }),
   };
-  for (const f of riverLines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
+  for (const f of riverLines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry, wrap));
   const riverById = new Map(rivers.rivers.map((r) => [r.id, r]));
-  for (const f of terrainOutlines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry));
+  for (const f of terrainOutlines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry, wrap));
   const terrainById = new Map(terrain.features.map((t) => [t.id, t]));
   const terrainByRange = new Map<string, Terrain[]>();
   for (const t of terrain.features) {
@@ -251,11 +265,21 @@ async function fetchOptional<T>(url: string): Promise<T | null> {
   }
 }
 
-function geometryBounds(g: Geometry): Bbox {
+/** West > east: the region's extent crosses the 180th meridian (Asia reaches Chukotka), as in
+ * GeoJSON and pipeline/config.py. */
+export function crossesAntimeridian(bbox: Bbox): boolean {
+  return bbox[0] > bbox[2];
+}
+
+/** Extent of a geometry. With `wrap` (a region crossing the 180th meridian), longitudes west of 0
+ * lie east of 180 and are counted past it (190 for 170 W), so a range on both sides of the meridian
+ * is framed as the few degrees it spans, not the whole world. MapLibre frames such bounds. */
+function geometryBounds(g: Geometry, wrap = false): Bbox {
   const b: Bbox = [Infinity, Infinity, -Infinity, -Infinity];
   const visit = (c: unknown): void => {
     if (typeof (c as number[])[0] === "number") {
-      const [x, y] = c as number[];
+      const [lon, y] = c as number[];
+      const x = wrap && lon < 0 ? lon + 360 : lon;
       b[0] = Math.min(b[0], x);
       b[1] = Math.min(b[1], y);
       b[2] = Math.max(b[2], x);

@@ -3,11 +3,11 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { REGION } from "./src/region.ts";
+import { REGIONS } from "./src/region.ts";
 
 const OUT = fileURLToPath(new URL("../data/out", import.meta.url));
 
-/** `vite build` copies only the shown region's outputs into dist/ (the Atlas's stay out). */
+/** `vite build` copies only the shown regions' outputs into dist/ (the Atlas's stay out). */
 function copyRegion(): Plugin {
   let outDir = "";
   return {
@@ -17,7 +17,7 @@ function copyRegion(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     writeBundle() {
-      cpSync(resolve(OUT, REGION), resolve(outDir, REGION), { recursive: true });
+      for (const { id } of REGIONS) cpSync(resolve(OUT, id), resolve(outDir, id), { recursive: true });
     },
   };
 }
@@ -26,7 +26,7 @@ export default defineConfig({
   plugins: [react(), copyRegion()],
   // Pipeline outputs are served as-is: data/out/<region>/... -> /<region>/...
   // In dev there are no copies, so the app never shows stale data. `vite build` copies the shown
-  // region's into dist/, so rebuild after re-running the pipeline.
+  // regions' into dist/, so rebuild after re-running the pipeline.
   publicDir: OUT,
   build: { copyPublicDir: false },
   server: { port: 5178, strictPort: true },
