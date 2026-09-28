@@ -562,6 +562,10 @@ rivers:
   - wikidata: Q505366
     name: Nyabarongo
     mouth: 11061993   # 2.2 km from Wikidata's mouth point, where the Kagera begins
+    note: >-
+      Ends at Wikidata's mouth point, at Lake Rweru. Natural Earth's Kagera line follows the Ruvubu,
+      so the Kagera's own first stretch below the lake is not drawn, and a 38 km gap separates the
+      two lines.
     checked: 2026-09-28
     checked_by: claude
 

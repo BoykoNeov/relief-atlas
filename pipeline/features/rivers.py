@@ -371,12 +371,16 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     by_qid = {r["wikidata"]: r for r in rivers if r["wikidata"]}
 
     # Which drawn river each one flows into: `flows_into` from the gap-fill list, its Wikidata
-    # mouth, or a drawn river listing it as a tributary. Tributaries' downstream ends are joined to that river's line.
+    # mouth, or, for a river whose item gives no mouth, a drawn river listing it as a tributary. A
+    # river's own mouth wins over other items' tributary lists, which have errors: the Bia lists the
+    # Ankobra (both reach the sea), the Red Volta the White Volta, into which it flows (ADR 0009,
+    # stage 3). Tributaries' downstream ends are joined to that river's line.
     for r in rivers:
         it = items.get(r["wikidata"], {})
         parents = [by_qid[q] for q in [r.get("flows_into"), *it.get("mouth", [])] if q in by_qid]
-        parents += [p for p in rivers if r["wikidata"] and r["wikidata"] in items.get(p["wikidata"], {}).get("tributaries", [])
-                    and p not in parents and p is not r]
+        if not it.get("mouth"):
+            parents += [p for p in rivers if r["wikidata"] and r["wikidata"] in items.get(p["wikidata"], {}).get("tributaries", [])
+                        and p not in parents and p is not r]
         r["parent"] = parents[0]["id"] if parents else None
         if parents and r["provenance"] == "hydrorivers":
             r["geometry"] = snap_to(r["geometry"], parents[0]["geometry"])

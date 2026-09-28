@@ -102,6 +102,12 @@ def test_africa_rivers_stage3(tmp_path):
     for q in ("Q1487426", "Q808543", "Q2573357", "Q153506", "Q1757939", "Q600795", "Q505366", "Q1233042"):
         assert by_qid[q]["geometry_source"] == "hydrorivers", q
     assert index["stats"]["hydrorivers"] == 72 and not index["stats"]["unchecked"]
+    # A river's own Wikidata mouth wins over other items' tributary lists (the Bia lists the
+    # Ankobra; the Red Volta, which flows into the White Volta, lists it as its tributary).
+    by_id = {r["id"]: r for r in index["rivers"]}
+    for q in ("Q557411", "Q1259188"):   # Ankobra, White Volta
+        assert by_qid[q]["parent"] is None, q
+    assert by_id[by_qid["Q2083328"]["parent"]]["source_ids"]["wikidata"] == "Q1259188"  # Red Volta
 
 
 needs_africa = pytest.mark.skipif(

@@ -459,35 +459,20 @@ same_peak:
   # saw and missed (Glen Gyle, Hoërkop). Kept apart: different heights (Tahat and Tahart, Jebel
   # Uweinat and a 1,812 m summit item 4 km away), qualified names (Middelberg-Noord, -Suid and -Wes;
   # Klein- and Groot-Winterhoekpiek), and Lake Ngozi, a crater lake Wikidata classes as a mountain
-  # (2,622 m), 3.1 km from GeoNames' Ngozi: merged, the peak would be named after the lake.
-  - keys: [geonames:342633, wikidata:Q6919937]
-    why: >-
-      Bauhit (GeoNames, no height) and Mount Bwahit (Wikidata, 4,437 m), Semien Mountains: two
-      spellings of one name, 3.0 km apart.
-  - keys: [geonames:2425533, wikidata:Q3049274]
-    why: >-
-      Ehi Soni (GeoNames) and Ehi Sunni (Wikidata, 2,820 m), Tibesti: two spellings of one name,
-      1.7 km apart.
+  # (2,622 m), 3.1 km from GeoNames' Ngozi: merged, the peak would be named after the lake. Also kept
+  # apart: five pairs whose GeoNames record, which a merge takes the location from, marks the massif
+  # rather than the summit: GeoNames' model height there is 300 to 490 m below the stated summit
+  # (Bauhit 4,122 m beside Mount Bwahit 4,437 m, 3.0 km; Ehi Soni and Ehi Sunni, 1.7 km; Kiejo and
+  # Kyejo, 1.8 km; Marojezy and Marojejy, 1.7 km; Mont Tonkoui 740 m beside 1,189 m, 4.2 km).
+  # Merged, the well-known summit would be drawn on the flank.
   - keys: [geonames:1001647, geonames:1001648]
     why: >-
       Glen Gyle Peak (2,362 m) and Glen Gyle Mountain, Witteberge: a mountain and its summit, 700 m
       apart. Missed in the stage-2 review.
-  - keys: [geonames:157786, wikidata:Q3196490]
-    why: >-
-      Kiejo (GeoNames) and Kyejo (Wikidata, 2,175 m), Rungwe Mountains: two spellings of one name,
-      1.8 km apart.
-  - keys: [geonames:1060064, wikidata:Q3294585]
-    why: >-
-      Marojezy (GeoNames) and Marojejy (Wikidata, 2,132 m, labelled only in Russian and Malagasy):
-      two spellings of the massif's name, 1.7 km apart.
   - keys: [geonames:996096, geonames:996164]
     why: >-
       Hoërkop (1,623 m) and Hoëkop, Kamdebooberge: two spellings, 800 m apart. Missed in the
       stage-2 review.
-  - keys: [geonames:2280437, wikidata:Q3322154]
-    why: >-
-      Mont Tonkoui in GeoNames (no height) and Wikidata (1,189 m), Toura Mountains, 4.2 km apart:
-      the well-known summit above Man, one record placed on its flank.
   - keys: [geonames:2332835, geonames:6760488]
     why: >-
       Dutse Kwandiri (1,133 m) listed twice, 1.7 km apart, Nwumo Range.
