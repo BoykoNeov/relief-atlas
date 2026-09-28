@@ -42,7 +42,7 @@ def points(item: dict, part: str) -> list:
 def render(region: dict, out_dir: Path) -> list[Path]:
     cfg = region["rivers"]
     src = rv.manifest()
-    net = rv.Network(rv.read_hydrorivers(src[cfg["hydrorivers"]], region["bbox"]))
+    net = rv.Network(rv.read_hydrorivers([src[s] for s in rv.hydrorivers_ids(cfg)], region["bbox"]))
     items = {it["qid"]: it for it in rv.read_wikidata(src[cfg["wikidata"]])["items"]}
     ne = rv.read_natural_earth(src[cfg["natural_earth"]], region["bbox"])
     relief, transform = read_source(region, load_recipe(region))

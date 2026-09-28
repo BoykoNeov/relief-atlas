@@ -595,3 +595,2164 @@ rivers:
     checked: 2026-09-28
     checked_by: claude
     source: [7.35, 5.1667]
+
+  # Asia (ADR 0010, stage 2): Wikidata rivers with 20 or more sitelinks whose mouth is on Asia's
+  # land and that no Natural Earth line carries (a query of 2026-09-28). Mouth segments picked by
+  # script from the segments near Wikidata's mouth point, scored on distance, stated length and
+  # basin area; with a source point, the one on the path down from it.
+
+  - wikidata: Q203409
+    name: Rioni
+    mouth: 20565620
+    checked: 2026-09-28
+    checked_by: claude
+    source: [43.3645, 42.8682]
+
+  - wikidata: Q8515
+    name: Kabul River
+    mouth: 40549815
+    checked: 2026-09-28
+    checked_by: claude
+    source: [68.4804, 34.4313]
+
+  - wikidata: Q188871
+    name: Orontes River
+    mouth: 20692476
+    checked: 2026-09-28
+    checked_by: claude
+    source: [36.3525, 34.1969]
+
+  - wikidata: Q461557
+    name: Karun River
+    mouth: 20784006
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [49.9159, 32.6021]
+    note: >-
+      Wikidata's source point drains to the Dez in HydroRIVERS, so a line from it ran down the Dez.
+      Traced up the larger branch instead, which follows the Karun to the Kuhrang area of the
+      Zagros.
+
+  - wikidata: Q212795
+    name: Alazani
+    mouth: 20592645
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.2343, 42.4216]
+
+  - wikidata: Q30548
+    name: Hrazdan River
+    mouth: 20614776
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.9893, 40.5522]
+
+  - wikidata: Q8526
+    name: Vakhsh River
+    mouth: 40438483
+    checked: 2026-09-28
+    checked_by: claude
+    source: [71.375, 39.2678]
+
+  - wikidata: Q685344
+    name: Khabur River
+    mouth: 20706059
+    checked: 2026-09-28
+    checked_by: claude
+    source: [39.6449, 37.5294]
+
+  - wikidata: Q456415
+    name: Litani River
+    mouth: 20734976
+    checked: 2026-09-28
+    checked_by: claude
+    source: [36.0978, 34.0145]
+
+  - wikidata: Q504388
+    name: Enguri
+    mouth: 20561290
+    checked: 2026-09-28
+    checked_by: claude
+    source: [43.0849, 42.9547]
+
+  - wikidata: Q524206
+    name: Chu River
+    mouth: 40188382
+    checked: 2026-09-28
+    checked_by: claude
+    source: [75.7414, 42.221]
+
+  - wikidata: Q849470
+    name: Yarmuk
+    mouth: 20746666
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      HydroRIVERS' larger branch leads up into the Hauran, so the line (130 km) is longer than
+      Wikidata's 57 km.
+
+  - wikidata: Q1971511
+    name: Damodar River
+    mouth: 41107126
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      HydroRIVERS gives the Damodar, with the Rupnarayan, an outlet of its own on the Hooghly
+      estuary, 23 km from Wikidata's mouth point. The script first picked the Hooghly's outlet,
+      whose larger branch leads up the Ajay instead.
+
+  - wikidata: Q216950
+    name: Abakan
+    mouth: 30554033
+    checked: 2026-09-28
+    checked_by: claude
+    source: [88.508, 51.31]
+
+  - wikidata: Q330618
+    name: Taedong River
+    mouth: 40391614
+    checked: 2026-09-28
+    checked_by: claude
+    source: [126.9739, 40.3065]
+
+  - wikidata: Q596630
+    name: Aragvi River
+    mouth: 20573052
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.695, 42.3446]
+
+  - wikidata: Q745859
+    name: Talas River
+    mouth: 40223025
+    checked: 2026-09-28
+    checked_by: claude
+    source: [73.1667, 42.5]
+
+  - wikidata: Q643058
+    name: Tuul River
+    mouth: 30651136
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q756018
+    name: Great Zab
+    mouth: 20693357
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q99785
+    name: Huangpu River
+    mouth: 40633341
+    checked: 2026-09-28
+    checked_by: claude
+    source: [120.806, 31.108]
+    source_by_hand: true
+    note: >-
+      HydroRIVERS treats the Huangpu as a tributary of Suzhou Creek, joining it at the Bund; the
+      larger branch from the outlet at Wusongkou leads up Suzhou Creek to Lake Tai. The line runs
+      from the head of HydroRIVERS' Huangpu near Dianshan Lake (a point picked by hand: Wikidata has
+      no source point) down to the Yangtze.
+
+  - wikidata: Q734455
+    name: Shinano River
+    mouth: 40421444
+    checked: 2026-09-28
+    checked_by: claude
+    source: [138.73, 35.91]
+    source_by_hand: true
+    note: >-
+      HydroRIVERS takes the Shinano to the sea through the Ōkōzu flood channel, 39 km south-west of
+      Niigata, where Wikidata's mouth point is; the channel's outlet is its mouth. The script had
+      picked the Agano's outlet. Wikidata has no source point, and the larger branch leads up the
+      Sai (Azusa) into the Japanese Alps; the line starts on Mount Kobushi, the source of the
+      Chikuma, the Shinano's upper course (a point picked by hand).
+
+  - wikidata: Q641923
+    name: Om
+    mouth: 30518879
+    checked: 2026-09-28
+    checked_by: claude
+    source: [81.3878, 56.2014]
+
+  - wikidata: Q517670
+    name: Emba River
+    mouth: 20454999
+    checked: 2026-09-28
+    checked_by: claude
+    source: [58.75, 49.1667]
+
+  - wikidata: Q1996981
+    name: Akhurian River
+    mouth: 20611622
+    checked: 2026-09-28
+    checked_by: claude
+    source: [43.6534, 41.0677]
+    note: >-
+      Natural Earth's Aras line goes up the lower Akhurian (it passes 20 km from Gyumri) instead of
+      up the Aras's Turkish course, so the Akhurian's last 83 km are drawn twice, under both names.
+      Left so: Natural Earth's line cannot be split.
+
+  - wikidata: Q155298
+    name: Kara Darya
+    mouth: 40323763
+    checked: 2026-09-28
+    checked_by: claude
+    source: [73.4236, 40.6461]
+
+  - wikidata: Q163384
+    name: Iori River
+    mouth: 20592643
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.2433, 42.3443]
+
+  - wikidata: Q874369
+    name: Iset
+    mouth: 30471811
+    checked: 2026-09-28
+    checked_by: claude
+    source: [60.4033, 56.9608]
+
+  - wikidata: Q880254
+    name: Irkut
+    mouth: 30587541
+    checked: 2026-09-28
+    checked_by: claude
+    source: [100.9589, 51.9547]
+
+  - wikidata: Q1048890
+    name: Kodori River
+    mouth: 20552401
+    checked: 2026-09-28
+    checked_by: claude
+    source: [41.8217, 43.1061]
+
+  - wikidata: Q1140988
+    name: Debed
+    mouth: 20583424
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.6325, 40.9573]
+    note: >-
+      Wikidata's source point is where the Pambak and the Dzoraget meet (both drawn separately); its
+      178 km counts the Pambak.
+
+  - wikidata: Q70970
+    name: Çoruh
+    mouth: 20578041
+    checked: 2026-09-28
+    checked_by: claude
+    source: [40.9997, 40.3074]
+
+  - wikidata: Q477676
+    name: Gomti River
+    mouth: 40933777
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q630397
+    name: Sabarmati
+    mouth: 41109718
+    checked: 2026-09-28
+    checked_by: claude
+    source: [73.3049, 24.5833]
+    note: >-
+      The script's segment ended 29 km inland where another channel joins; its outlet on the Gulf of
+      Khambhat is the next segment.
+
+  - wikidata: Q724465
+    name: Ket
+    mouth: 30402834
+    checked: 2026-09-28
+    checked_by: claude
+    source: [92.49, 56.7858]
+
+  - wikidata: Q729705
+    name: Bureya
+    mouth: 40070793
+    checked: 2026-09-28
+    checked_by: claude
+    source: [134.2817, 51.6626]
+
+  - wikidata: Q954645
+    name: Little Zab
+    mouth: 20704306
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.2391, 36.5636]
+
+  - wikidata: Q304413
+    name: Diyala River
+    mouth: 20736903
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.155, 34.2895]
+
+  - wikidata: Q731777
+    name: Tundzha
+    mouth: 20576486
+    checked: 2026-09-28
+    checked_by: claude
+    source: [24.9792, 42.6406]
+
+  - wikidata: Q1454776
+    name: Singapore River
+    mouth: 41428957
+    checked: 2026-09-28
+    checked_by: claude
+    source: [103.8333, 1.2922]
+    note: >-
+      HydroRIVERS' smallest streams drain 10 km², so the line (10 km) includes the stream above the
+      3 km canalised river.
+
+  - wikidata: Q1972264
+    name: Bzyb River
+    mouth: 20542845
+    checked: 2026-09-28
+    checked_by: claude
+    source: [41.2739, 43.3156]
+
+  - wikidata: Q170218
+    name: Bhagirathi River
+    mouth: 40678445
+    checked: 2026-09-28
+    checked_by: claude
+    source: [79.0611, 30.9419]
+
+  - wikidata: Q186155
+    name: Amga
+    mouth: 30284401
+    checked: 2026-09-28
+    checked_by: claude
+    source: [122.3953, 58.25]
+
+  - wikidata: Q642028
+    name: Miass
+    mouth: 30488672
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.6239, 54.7722]
+
+  - wikidata: Q737363
+    name: Vorotan River
+    mouth: 20632913
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.8526, 39.8628]
+
+  - wikidata: Q1145293
+    name: Yeşilırmak River
+    mouth: 20583911
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      Natural Earth's Kelkit line runs on down the lower Yeşilırmak to the Black Sea (it passes 0.5
+      km from Çarşamba), so the last 113 km are drawn twice, under both names. Left so: Natural
+      Earth's line cannot be split, and the Yeşilırmak should reach the sea.
+
+  - wikidata: Q1587234
+    name: Shyok River
+    mouth: 40504392
+    checked: 2026-09-28
+    checked_by: claude
+    source: [77.618, 35.3527]
+
+  - wikidata: Q2015695
+    name: Arpa River
+    mouth: 20625956
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.6675, 39.9456]
+
+  - wikidata: Q2085183
+    name: Azat River
+    mouth: 20615221
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.0087, 40.1668]
+
+  - wikidata: Q83458
+    name: Tavda
+    mouth: 30434147
+    checked: 2026-09-28
+    checked_by: claude
+    source: [62.3344, 59.5497]
+
+  - wikidata: Q765106
+    name: Barada
+    mouth: 20732315
+    checked: 2026-09-28
+    checked_by: claude
+    source: [36.0553, 33.6754]
+
+  - wikidata: Q1156477
+    name: Pasig River
+    mouth: 50013540
+    checked: 2026-09-28
+    checked_by: claude
+    source: [121.1092, 14.5258]
+
+  - wikidata: Q927016
+    name: Yarkon River
+    mouth: 20755639
+    checked: 2026-09-28
+    checked_by: claude
+    source: [34.9301, 32.1065]
+
+  - wikidata: Q8519
+    name: Kunar River
+    mouth: 40533124
+    checked: 2026-09-28
+    checked_by: claude
+    source: [71.8105, 35.9022]
+
+  - wikidata: Q598256
+    name: Ilek
+    mouth: 20335974
+    checked: 2026-09-28
+    checked_by: claude
+    source: [57.4167, 49.5]
+
+  - wikidata: Q715797
+    name: Khalkhyn River
+    mouth: 40100088
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q798460
+    name: Zarqa River
+    mouth: 20755529
+    checked: 2026-09-28
+    checked_by: claude
+    source: [36.1583, 32.1656]
+
+  - wikidata: Q386101
+    name: Biryusa
+    mouth: 30436950
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q625575
+    name: Hotan River
+    mouth: 40337909
+    checked: 2026-09-28
+    checked_by: claude
+    source: [80.5595, 38.0854]
+    note: >-
+      Wikidata's source point is where the Yurungkash and the Karakash meet; its 1,035 km counts the
+      Yurungkash.
+
+  - wikidata: Q798422
+    name: Ghaggar-Hakra river
+    mouth: 40711969
+    checked: 2026-09-28
+    checked_by: claude
+    source: [77.0514, 30.7725]
+
+  - wikidata: Q910975
+    name: Seyhan River
+    mouth: 20681925
+    checked: 2026-09-28
+    checked_by: claude
+    source: [35.585, 37.6059]
+    note: >-
+      Wikidata's source point is where the Zamantı and the Göksu meet; its 560 km counts the
+      Zamantı.
+
+  - wikidata: Q1351474
+    name: Gediz River
+    mouth: 20644244
+    checked: 2026-09-28
+    checked_by: claude
+    source: [29.3912, 38.9633]
+
+  - wikidata: Q587464
+    name: Kirenga
+    mouth: 30436710
+    checked: 2026-09-28
+    checked_by: claude
+    source: [108.1568, 54.7675]
+
+  - wikidata: Q1060805
+    name: Saigon River
+    mouth: 41383660
+    checked: 2026-09-28
+    checked_by: claude
+    source: [106.4553, 11.6574]
+
+  - wikidata: Q1514184
+    name: Big Uzen
+    mouth: 20398751
+    checked: 2026-09-28
+    checked_by: claude
+    source: [48.7115, 51.652]
+
+  - wikidata: Q1961081
+    name: Chirchiq
+    mouth: 40323617
+    checked: 2026-09-28
+    checked_by: claude
+    source: [69.9653, 41.6287]
+
+  - wikidata: Q167814
+    name: Zayandeh River
+    mouth: 20755311
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q403175
+    name: Ay
+    mouth: 20231375
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.1114, 54.6531]
+
+  - wikidata: Q495534
+    name: Imjin River
+    mouth: 40415850
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q619086
+    name: Klang River
+    mouth: 41424552
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q815591
+    name: Balikh River
+    mouth: 20694350
+    checked: 2026-09-28
+    checked_by: claude
+    source: [38.94, 36.6703]
+
+  - wikidata: Q999149
+    name: Bukhtarma River
+    mouth: 30639725
+    checked: 2026-09-28
+    checked_by: claude
+    source: [87.2642, 49.1552]
+
+  - wikidata: Q1057823
+    name: Aley
+    mouth: 30575175
+    checked: 2026-09-28
+    checked_by: claude
+    source: [82.693, 50.864]
+
+  - wikidata: Q1076875
+    name: Khrami River
+    mouth: 20584350
+    checked: 2026-09-28
+    checked_by: claude
+    source: [43.8584, 41.6446]
+
+  - wikidata: Q1346305
+    name: Uy
+    mouth: 30537947
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.4639, 54.7426]
+
+  - wikidata: Q1429523
+    name: Karatal River
+    mouth: 40138607
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2902049
+    name: Bengawan Solo River
+    mouth: 50387677
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q8534
+    name: Wakhan River
+    mouth: 40442361
+    checked: 2026-09-28
+    checked_by: claude
+    source: [74.487, 37.0452]
+
+  - wikidata: Q508468
+    name: Ma River
+    mouth: 41196233
+    checked: 2026-09-28
+    checked_by: claude
+    source: [103.4542, 20.8406]
+
+  - wikidata: Q732201
+    name: River Göksu
+    mouth: 20688755
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q809231
+    name: Bartang River
+    mouth: 40412598
+    checked: 2026-09-28
+    checked_by: claude
+    source: [74.2341, 37.2449]
+
+  - wikidata: Q905376
+    name: Pedieos
+    mouth: 20705718
+    checked: 2026-09-28
+    checked_by: claude
+    source: [33.1853, 34.9436]
+
+  - wikidata: Q1185746
+    name: Demyanka
+    mouth: 30382755
+    checked: 2026-09-28
+    checked_by: claude
+    source: [74.6939, 58.4269]
+
+  - wikidata: Q1364317
+    name: Mzymta
+    mouth: 20536892
+    checked: 2026-09-28
+    checked_by: claude
+    source: [40.6257, 43.5721]
+
+  - wikidata: Q236910
+    name: Eg River
+    mouth: 30643216
+    checked: 2026-09-28
+    checked_by: claude
+    source: [100.1516, 50.4188]
+
+  - wikidata: Q618668
+    name: Mudan River
+    mouth: 40145389
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q625465
+    name: Arakawa River
+    mouth: 40486439
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q810720
+    name: Batang Hari
+    mouth: 50181305
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1204978
+    name: Luo River
+    mouth: 40520150
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1577271
+    name: Maly Uzen
+    mouth: 20400369
+    checked: 2026-09-28
+    checked_by: claude
+    source: [48.3181, 51.3831]
+
+  - wikidata: Q1817051
+    name: Nura
+    mouth: 30625064
+    checked: 2026-09-28
+    checked_by: claude
+    source: [74.7346, 49.3399]
+
+  - wikidata: Q2091566
+    name: Farah River
+    mouth: 20766154
+    checked: 2026-09-28
+    checked_by: claude
+    source: [65.0208, 33.9923]
+
+  - wikidata: Q2352098
+    name: Aghstev
+    mouth: 20587810
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.6643, 40.7775]
+
+  - wikidata: Q2372276
+    name: Swat River
+    mouth: 40544263
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2890912
+    name: Rezovska
+    mouth: 20570150
+    checked: 2026-09-28
+    checked_by: claude
+    source: [27.555, 41.8814]
+
+  - wikidata: Q203228
+    name: Chikoy
+    mouth: 30613624
+    checked: 2026-09-28
+    checked_by: claude
+    source: [109.9397, 49.6281]
+
+  - wikidata: Q288240
+    name: Pelym
+    mouth: 30379417
+    checked: 2026-09-28
+    checked_by: claude
+    source: [60.5964, 61.3797]
+
+  - wikidata: Q407792
+    name: Brunei River
+    mouth: 50050499
+    checked: 2026-09-28
+    checked_by: claude
+    source: [114.8431, 4.8075]
+
+  - wikidata: Q596110
+    name: Fuji River
+    mouth: 40508828
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q629894
+    name: Sankosh River
+    mouth: 40921157
+    checked: 2026-09-28
+    checked_by: claude
+    source: [89.8652, 27.5794]
+
+  - wikidata: Q907674
+    name: Suzhou Creek
+    mouth: 40637098
+    checked: 2026-09-28
+    checked_by: claude
+    source: [120.6418, 31.197]
+    note: >-
+      Ends at the Bund, where it joins the Huangpu.
+
+  - wikidata: Q1032654
+    name: Surxondaryo
+    mouth: 40435251
+    checked: 2026-09-28
+    checked_by: claude
+    source: [68.0116, 38.3113]
+
+  - wikidata: Q1063006
+    name: Tama River
+    mouth: 40492816
+    checked: 2026-09-28
+    checked_by: claude
+    source: [138.8254, 35.8551]
+
+  - wikidata: Q1194094
+    name: Nagara River
+    mouth: 40508555
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1368205
+    name: Uda
+    mouth: 30597796
+    checked: 2026-09-28
+    checked_by: claude
+    source: [112.1935, 52.5507]
+
+  - wikidata: Q1396186
+    name: Kasagh River
+    mouth: 20613141
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.3218, 40.6467]
+
+  - wikidata: Q1743701
+    name: Kishon River
+    mouth: 20744039
+    checked: 2026-09-28
+    checked_by: claude
+    source: [35.3042, 32.4783]
+
+  - wikidata: Q2634049
+    name: Periyar River
+    mouth: 41388619
+    checked: 2026-09-28
+    checked_by: claude
+    source: [77.2581, 9.2854]
+
+  - wikidata: Q384147
+    name: Tuba
+    mouth: 30546910
+    checked: 2026-09-28
+    checked_by: claude
+    source: [92.8917, 53.7811]
+
+  - wikidata: Q387842
+    name: Afrin River
+    mouth: 20688500
+    checked: 2026-09-28
+    checked_by: claude
+    source: [37.0064, 37.0364]
+
+  - wikidata: Q398774
+    name: Agusan River
+    mouth: 50030432
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q615083
+    name: Sosva
+    mouth: 30382746
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.1268, 60.1285]
+
+  - wikidata: Q658832
+    name: Turgai River
+    mouth: 40097337
+    checked: 2026-09-28
+    checked_by: claude
+    source: [65.25, 50.15]
+
+  - wikidata: Q737240
+    name: Tartar
+    mouth: 20604528
+    checked: 2026-09-28
+    checked_by: claude
+    source: [45.9683, 39.9322]
+
+  - wikidata: Q856630
+    name: Konda
+    mouth: 30344261
+    checked: 2026-09-28
+    checked_by: claude
+    source: [64.4967, 61.4456]
+
+  - wikidata: Q922382
+    name: Küçük Menderes River
+    mouth: 20657259
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1073024
+    name: Khilok River
+    mouth: 30608701
+    checked: 2026-09-28
+    checked_by: claude
+    source: [112.8081, 52.1914]
+
+  - wikidata: Q1344430
+    name: Tagil
+    mouth: 30413140
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.9758, 57.2189]
+
+  - wikidata: Q1418910
+    name: Ilim
+    mouth: 30438801
+    checked: 2026-09-28
+    checked_by: claude
+    source: [103.9544, 54.5919]
+
+  - wikidata: Q2040044
+    name: Tskhenistsqali
+    mouth: 20566287
+    checked: 2026-09-28
+    checked_by: claude
+    source: [43.3122, 42.9045]
+
+  - wikidata: Q2353197
+    name: Zavkhan River
+    mouth: 30649806
+    checked: 2026-09-28
+    checked_by: claude
+    source: [97.6381, 47.1181]
+
+  - wikidata: Q2455311
+    name: Veleka
+    mouth: 20568433
+    checked: 2026-09-28
+    checked_by: claude
+    source: [27.2192, 42.0589]
+
+  - wikidata: Q2622025
+    name: Arys River
+    mouth: 40264041
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2668113
+    name: Ayaguz River
+    mouth: 40134035
+    checked: 2026-09-28
+    checked_by: claude
+    source: [81.6627, 47.4157]
+
+  - wikidata: Q8498
+    name: Arghandab River
+    mouth: 20766650
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      The larger branch leads up towards Ghazni, so the line (725 km) is longer than Wikidata's 400
+      km.
+
+  - wikidata: Q27218
+    name: Kamo River
+    mouth: 40515492
+    checked: 2026-09-28
+    checked_by: claude
+    source: [135.7215, 35.1618]
+
+  - wikidata: Q174885
+    name: Great Liakhvi River
+    mouth: 20569978
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.2919, 42.4783]
+
+  - wikidata: Q705896
+    name: Tara
+    mouth: 30469150
+    checked: 2026-09-28
+    checked_by: claude
+    source: [79.465, 56.8542]
+
+  - wikidata: Q747219
+    name: Charysh
+    mouth: 30587252
+    checked: 2026-09-28
+    checked_by: claude
+    source: [84.8528, 50.6567]
+
+  - wikidata: Q923058
+    name: Lozva
+    mouth: 30381997
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.3501, 61.8489]
+
+  - wikidata: Q923929
+    name: Pactolus
+    mouth: 20649616
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q928213
+    name: Khemchik
+    mouth: 30599887
+    checked: 2026-09-28
+    checked_by: claude
+    source: [89.7976, 50.5455]
+
+  - wikidata: Q1074894
+    name: Nyuya
+    mouth: 30350227
+    checked: 2026-09-28
+    checked_by: claude
+    source: [109.9642, 60.4342]
+
+  - wikidata: Q1140505
+    name: Yodo River
+    mouth: 40523452
+    checked: 2026-09-28
+    checked_by: claude
+    source: [135.91, 34.99]
+    source_by_hand: true
+    note: >-
+      The Yodo (as the Seta and the Uji above Kyoto) flows out of Lake Biwa; the larger branch runs
+      on across the lake and up a stream beyond it, so the line starts at the lake's outlet at Ōtsu
+      (a point picked by hand: Wikidata has no source point).
+
+  - wikidata: Q1346382
+    name: Tym
+    mouth: 30386036
+    checked: 2026-09-28
+    checked_by: claude
+    source: [86.6694, 60.075]
+
+  - wikidata: Q1515971
+    name: Perfume River
+    mouth: 41280242
+    checked: 2026-09-28
+    checked_by: claude
+    source: [107.5761, 16.3883]
+
+  - wikidata: Q1789505
+    name: Ksani
+    mouth: 20572422
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.3194, 42.4658]
+
+  - wikidata: Q2095415
+    name: Mindanao River
+    mouth: 50039048
+    checked: 2026-09-28
+    checked_by: claude
+    source: [125.1628, 8.4542]
+
+  - wikidata: Q2330067
+    name: Dong Nai River
+    mouth: 41386179
+    checked: 2026-09-28
+    checked_by: claude
+    source: [108.3709, 11.9922]
+
+  - wikidata: Q2417571
+    name: Kofarnihon River
+    mouth: 40444458
+    checked: 2026-09-28
+    checked_by: claude
+    source: [69.3237, 38.7239]
+
+  - wikidata: Q2425552
+    name: Kara
+    mouth: 20012418
+    checked: 2026-09-28
+    checked_by: claude
+    source: [65.6228, 67.9306]
+
+  - wikidata: Q2604915
+    name: Qvirila River
+    mouth: 20565962
+    checked: 2026-09-28
+    checked_by: claude
+    source: [43.6781, 42.4836]
+    note: >-
+      The script picked the Rioni's segment at their confluence (the Qvirila's is the larger there:
+      3,623 against 3,547 km² upstream), so the line ran down the Rioni; its own segment is the
+      mouth.
+
+  - wikidata: Q2659607
+    name: Ubagan River
+    mouth: 30535672
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q3822918
+    name: Subarnarekha River
+    mouth: 41144113
+    checked: 2026-09-28
+    checked_by: claude
+    source: [85.1833, 23.3]
+
+  - wikidata: Q8489
+    name: Panjshir River
+    mouth: 40525765
+    checked: 2026-09-28
+    checked_by: claude
+    source: [70.1993, 35.8727]
+
+  - wikidata: Q8501
+    name: Gomal River
+    mouth: 40628135
+    checked: 2026-09-28
+    checked_by: claude
+    source: [68.9173, 32.4974]
+
+  - wikidata: Q111852
+    name: Razdolnaya
+    mouth: 40243452
+    checked: 2026-09-28
+    checked_by: claude
+    source: [130.8669, 44.0236]
+
+  - wikidata: Q385473
+    name: Köprüçay River
+    mouth: 20679972
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q401637
+    name: Delgermörön
+    mouth: 30645481
+    checked: 2026-09-28
+    checked_by: claude
+    source: [98.6142, 50.8362]
+
+  - wikidata: Q551561
+    name: Anyuy River
+    mouth: 30096197
+    checked: 2026-09-28
+    checked_by: claude
+    source: [160.8028, 68.4619]
+
+  - wikidata: Q588592
+    name: Yudoma
+    mouth: 30394358
+    checked: 2026-09-28
+    checked_by: claude
+    source: [140.5753, 62.1103]
+
+  - wikidata: Q612422
+    name: Anuy
+    mouth: 30585834
+    checked: 2026-09-28
+    checked_by: claude
+    source: [85.0231, 51.1136]
+
+  - wikidata: Q645047
+    name: Ciliwung River
+    mouth: 50359233
+    checked: 2026-09-28
+    checked_by: claude
+    source: [106.9692, -6.6944]
+
+  - wikidata: Q766956
+    name: Karnaphuli
+    mouth: 41115117
+    checked: 2026-09-28
+    checked_by: claude
+    source: [92.5083, 22.9522]
+
+  - wikidata: Q818861
+    name: Berd
+    mouth: 30523158
+    checked: 2026-09-28
+    checked_by: claude
+    source: [85.3547, 54.2669]
+
+  - wikidata: Q913174
+    name: Pyshma
+    mouth: 30455985
+    checked: 2026-09-28
+    checked_by: claude
+    source: [60.5769, 56.9525]
+
+  - wikidata: Q938914
+    name: Irgiz River
+    mouth: 40095092
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.9167, 50.5833]
+
+  - wikidata: Q955455
+    name: Inya
+    mouth: 30519005
+    checked: 2026-09-28
+    checked_by: claude
+    source: [86.7715, 54.6713]
+
+  - wikidata: Q1111259
+    name: Shagan
+    mouth: 20343910
+    checked: 2026-09-28
+    checked_by: claude
+    source: [52.368, 52.0109]
+
+  - wikidata: Q1115719
+    name: Maly Anyuy
+    mouth: 30100598
+    checked: 2026-09-28
+    checked_by: claude
+    source: [170.7696, 67.1745]
+
+  - wikidata: Q1190450
+    name: Avacha
+    mouth: 30570249
+    checked: 2026-09-28
+    checked_by: claude
+    source: [158.1457, 53.8884]
+
+  - wikidata: Q1207296
+    name: Dez River
+    mouth: 20762967
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1262097
+    name: Dzhida
+    mouth: 30620642
+    checked: 2026-09-28
+    checked_by: claude
+    source: [102.2128, 51.1047]
+
+  - wikidata: Q1266640
+    name: Kok River
+    mouth: 41184620
+    checked: 2026-09-28
+    checked_by: claude
+    source: [99.6247, 20.9916]
+
+  - wikidata: Q1312072
+    name: Chumysh
+    mouth: 30557755
+    checked: 2026-09-28
+    checked_by: claude
+    source: [86.6181, 53.5792]
+
+  - wikidata: Q2339487
+    name: Karakash River
+    mouth: 40409895
+    checked: 2026-09-28
+    checked_by: claude
+    source: [78.6917, 34.9306]
+
+  - wikidata: Q2349029
+    name: Shipra River
+    mouth: 41032608
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2420095
+    name: Kokcha River
+    mouth: 40438776
+    checked: 2026-09-28
+    checked_by: claude
+    source: [70.7211, 36.0261]
+
+  - wikidata: Q2869013
+    name: West Rapti River
+    mouth: 40897161
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q41971
+    name: Bira
+    mouth: 40098521
+    checked: 2026-09-28
+    checked_by: claude
+    source: [131.684, 48.9798]
+
+  - wikidata: Q153675
+    name: Manavgat River
+    mouth: 20681399
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q492822
+    name: Hantan River
+    mouth: 40410555
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q915982
+    name: Muna
+    mouth: 30112923
+    checked: 2026-09-28
+    checked_by: claude
+    source: [113.9139, 67.1308]
+
+  - wikidata: Q953075
+    name: Kushk River
+    mouth: 20692945
+    checked: 2026-09-28
+    checked_by: claude
+    source: [62.668, 34.7614]
+
+  - wikidata: Q979774
+    name: Yoshino River
+    mouth: 40543749
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1030189
+    name: Hingol River
+    mouth: 20853934
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1031029
+    name: Nitsa
+    mouth: 30442921
+    checked: 2026-09-28
+    checked_by: claude
+    source: [62.3108, 57.9117]
+
+  - wikidata: Q1184865
+    name: Teshio River
+    mouth: 40188969
+    checked: 2026-09-28
+    checked_by: claude
+    source: [142.8978, 43.9911]
+
+  - wikidata: Q1410413
+    name: Banyas
+    mouth: 20737600
+    checked: 2026-09-28
+    checked_by: claude
+    source: [35.6945, 33.2484]
+    note: >-
+      Traced down to the segment nearest Wikidata's mouth point, where it meets the Dan; below it
+      HydroRIVERS runs on down the Hula valley beside Natural Earth's Jordan. 17 km drawn; Wikidata
+      says 9 km, HydroRIVERS' smallest streams counting from 10 km² upstream.
+
+  - wikidata: Q1416354
+    name: Omoloy
+    mouth: 30038870
+    checked: 2026-09-28
+    checked_by: claude
+    source: [130.5423, 68.1216]
+
+  - wikidata: Q1514233
+    name: Tunguska
+    mouth: 40086380
+    checked: 2026-09-28
+    checked_by: claude
+    source: [134.2839, 48.7331]
+
+  - wikidata: Q1577729
+    name: Neyva
+    mouth: 30430563
+    checked: 2026-09-28
+    checked_by: claude
+    source: [60.0494, 57.1039]
+
+  - wikidata: Q1920731
+    name: Velikaya
+    mouth: 30216798
+    checked: 2026-09-28
+    checked_by: claude
+    source: [171.8058, 62.9622]
+
+  - wikidata: Q2286960
+    name: Anyuy River
+    mouth: 40072305
+    checked: 2026-09-28
+    checked_by: claude
+    source: [137.697, 48.249]
+
+  - wikidata: Q2995415
+    name: Charyn River
+    mouth: 40226943
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q3696512
+    name: Neelum River
+    mouth: 40535022
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q124878
+    name: Shimanto River
+    mouth: 40580873
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q154226
+    name: Hakari River
+    mouth: 20631799
+    checked: 2026-09-28
+    checked_by: claude
+    source: [46.4976, 39.6903]
+
+  - wikidata: Q185720
+    name: Musi River
+    mouth: 41276250
+    checked: 2026-09-28
+    checked_by: claude
+    source: [77.8821, 17.3587]
+
+  - wikidata: Q205425
+    name: Tsipa River
+    mouth: 30508462
+    checked: 2026-09-28
+    checked_by: claude
+    source: [111.8385, 55.0427]
+
+  - wikidata: Q259790
+    name: Ygyatta
+    mouth: 30270687
+    checked: 2026-09-28
+    checked_by: claude
+    source: [112.8772, 64.4083]
+
+  - wikidata: Q263484
+    name: Khor River
+    mouth: 40105210
+    checked: 2026-09-28
+    checked_by: claude
+    source: [137.9344, 48.7881]
+
+  - wikidata: Q267885
+    name: Badyarikha River
+    mouth: 30101335
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q335853
+    name: Abukuma River
+    mouth: 40409067
+    checked: 2026-09-28
+    checked_by: claude
+    source: [139.9748, 37.1619]
+
+  - wikidata: Q516818
+    name: Timpton
+    mouth: 30408160
+    checked: 2026-09-28
+    checked_by: claude
+    source: [124.3973, 56.0126]
+
+  - wikidata: Q706980
+    name: Sarysu
+    mouth: 40182409
+    checked: 2026-09-28
+    checked_by: claude
+    source: [72.0325, 48.7939]
+
+  - wikidata: Q708374
+    name: Zhuoshui River
+    mouth: 41036137
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q708976
+    name: Keelung River
+    mouth: 40967946
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1419687
+    name: Mrassu
+    mouth: 30552632
+    checked: 2026-09-28
+    checked_by: claude
+    source: [88.4731, 52.1708]
+
+  - wikidata: Q1532371
+    name: Kinabatangan River
+    mouth: 50044092
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1535737
+    name: Gonam River
+    mouth: 30449046
+    checked: 2026-09-28
+    checked_by: claude
+    source: [125.5702, 55.7572]
+
+  - wikidata: Q1630619
+    name: Nercha
+    mouth: 40031203
+    checked: 2026-09-28
+    checked_by: claude
+    source: [117.8447, 54.5942]
+
+  - wikidata: Q1762275
+    name: Sym River
+    mouth: 30358705
+    checked: 2026-09-28
+    checked_by: claude
+    source: [86.0178, 61.4317]
+
+  - wikidata: Q2053267
+    name: Acharistsqali
+    mouth: 20579283
+    checked: 2026-09-28
+    checked_by: claude
+    source: [42.488, 41.72]
+
+  - wikidata: Q2312062
+    name: Uyandina
+    mouth: 30099280
+    checked: 2026-09-28
+    checked_by: claude
+    source: [140.9069, 69.3042]
+
+  - wikidata: Q2664921
+    name: Pambak River
+    mouth: 20593353
+    checked: 2026-09-28
+    checked_by: claude
+    source: [43.9925, 40.8546]
+
+  - wikidata: Q2669068
+    name: Algeti River
+    mouth: 20582746
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.2335, 41.7113]
+
+  - wikidata: Q2982759
+    name: Feni River
+    mouth: 41087861
+    checked: 2026-09-28
+    checked_by: claude
+    source: [91.7833, 23.3333]
+
+  - wikidata: Q4059960
+    name: Aksu River
+    mouth: 40142133
+    checked: 2026-09-28
+    checked_by: claude
+    source: [79.8331, 45.0197]
+
+  - wikidata: Q147014
+    name: Zanskar River
+    mouth: 40541885
+    checked: 2026-09-28
+    checked_by: claude
+    source: [76.9378, 33.5169]
+
+  - wikidata: Q187994
+    name: Morkoka River
+    mouth: 30199070
+    checked: 2026-09-28
+    checked_by: claude
+    source: [108.5033, 66.6919]
+
+  - wikidata: Q390458
+    name: Agano River
+    mouth: 40412930
+    checked: 2026-09-28
+    checked_by: claude
+    source: [139.6466, 37.0438]
+
+  - wikidata: Q743181
+    name: Uy
+    mouth: 30456788
+    checked: 2026-09-28
+    checked_by: claude
+    source: [76.4028, 57.1908]
+
+  - wikidata: Q779607
+    name: Kiso River
+    mouth: 40509711
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1152315
+    name: Pa Sak River
+    mouth: 41326526
+    checked: 2026-09-28
+    checked_by: claude
+    source: [101.2724, 17.244]
+
+  - wikidata: Q1158202
+    name: Daman Ganga River
+    mouth: 41179730
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1268444
+    name: Biga River
+    mouth: 20606276
+    checked: 2026-09-28
+    checked_by: claude
+    source: [26.9952, 39.8297]
+
+  - wikidata: Q1279496
+    name: Angren River
+    mouth: 40327155
+    checked: 2026-09-28
+    checked_by: claude
+    source: [70.6202, 41.2986]
+
+  - wikidata: Q1348297
+    name: Kitakami River
+    mouth: 40398642
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1362563
+    name: Hunza River
+    mouth: 40479467
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1390587
+    name: Tompo
+    mouth: 30279249
+    checked: 2026-09-28
+    checked_by: claude
+    source: [139.1895, 63.4862]
+
+  - wikidata: Q1466439
+    name: Okhota
+    mouth: 30389022
+    checked: 2026-09-28
+    checked_by: claude
+    source: [142.6081, 61.8783]
+
+  - wikidata: Q1513580
+    name: Kiya
+    mouth: 30463380
+    checked: 2026-09-28
+    checked_by: claude
+    source: [88.4315, 54.6227]
+
+  - wikidata: Q1572822
+    name: Kitoy River
+    mouth: 30580489
+    checked: 2026-09-28
+    checked_by: claude
+    source: [101.1161, 52.0461]
+
+  - wikidata: Q1637644
+    name: Yaya
+    mouth: 30461258
+    checked: 2026-09-28
+    checked_by: claude
+    source: [85.4269, 55.9069]
+
+  - wikidata: Q1785031
+    name: Tyukyan
+    mouth: 30249031
+    checked: 2026-09-28
+    checked_by: claude
+    source: [116.7406, 66.1719]
+    note: >-
+      Ends where it reaches Natural Earth's Vilyuy line; below it HydroRIVERS runs it beside the
+      Vilyuy for 12 km.
+
+  - wikidata: Q1817886
+    name: Allakh-Yun
+    mouth: 30347715
+    checked: 2026-09-28
+    checked_by: claude
+    source: [139.9669, 61.8403]
+
+  - wikidata: Q2227484
+    name: Lô River
+    mouth: 41154467
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2450540
+    name: Nera River
+    mouth: 30216909
+    checked: 2026-09-28
+    checked_by: claude
+    source: [145.6436, 63.7892]
+
+  - wikidata: Q2496969
+    name: Voghdji River
+    mouth: 20635223
+    checked: 2026-09-28
+    checked_by: claude
+    source: [46.1047, 39.1568]
+
+  - wikidata: Q2570778
+    name: Brantas River
+    mouth: 50403451
+    checked: 2026-09-28
+    checked_by: claude
+    source: [112.5292, -7.7625]
+    source_by_hand: true
+    note: >-
+      Wikidata's mouth point lies on the upper river near Kepanjen, so the script picked a
+      confluence there and drew 61 km. Its outlet is the Porong mouth on Madura Strait: traced 315
+      km (Wikidata: 320 km). HydroRIVERS has no side channels, so the Kali Mas branch to Surabaya is
+      not drawn. Wikidata's source point on Mount Arjuno lies between two streams; in the whole
+      basin the nearer one flows north, so the line starts at the head of the southern one, 2.4 km
+      away, which passes Malang (a point picked by hand).
+
+  - wikidata: Q2625817
+    name: Osha
+    mouth: 30453722
+    checked: 2026-09-28
+    checked_by: claude
+    source: [72.0311, 56.0497]
+
+  - wikidata: Q2665231
+    name: Soan River
+    mouth: 40577945
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2985144
+    name: Kunduz River
+    mouth: 40442598
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2985177
+    name: Zhob River
+    mouth: 40611811
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q4845939
+    name: Chilik River
+    mouth: 40228180
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [79.8427, 43.0593]
+    note: >-
+      Wikidata gives it the Charyn's mouth point (to the degree) and a source point that drains to
+      the Charyn in HydroRIVERS. Its mouth is the segment entering the Ili at the Kapchagay
+      reservoir with 4,987 km² upstream (Wikidata's basin: 4,980 km²), traced up the larger branch.
+
+  - wikidata: Q185328
+    name: Bolshaya Kheta River
+    mouth: 30070954
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [84.5617, 67.9956]
+    note: >-
+      Wikidata's source point drains to the Yenisei by another way in HydroRIVERS; traced up the
+      larger branch from its own outlet (23,453 km² upstream; Wikidata's basin 20,700 km²).
+
+  - wikidata: Q252254
+    name: Nahal Sorek
+    mouth: 20758264
+    checked: 2026-09-28
+    checked_by: claude
+    source: [35.1876, 31.8834]
+
+  - wikidata: Q396585
+    name: Ergene
+    mouth: 20591253
+    checked: 2026-09-28
+    checked_by: claude
+    source: [27.913, 41.4969]
+
+  - wikidata: Q402844
+    name: Chuluut River
+    mouth: 30647857
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q412019
+    name: Ayalon River
+    mouth: 20756594
+    checked: 2026-09-28
+    checked_by: claude
+    source: [35.1675, 31.8592]
+
+  - wikidata: Q489139
+    name: Geum River
+    mouth: 40475481
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q494423
+    name: Bukhan River
+    mouth: 40425194
+    checked: 2026-09-28
+    checked_by: claude
+    source: [127.9239, 38.6258]
+
+  - wikidata: Q571157
+    name: Yasachnaya
+    mouth: 30182960
+    checked: 2026-09-28
+    checked_by: claude
+    source: [150.3844, 63.5103]
+
+  - wikidata: Q1030262
+    name: Dasht River
+    mouth: 20855804
+    checked: 2026-09-28
+    checked_by: claude
+    source: [64.7435, 26.5159]
+
+  - wikidata: Q1046455
+    name: Lepsy River
+    mouth: 40145921
+    checked: 2026-09-28
+    checked_by: claude
+    source: [80.6788, 45.264]
+
+  - wikidata: Q1062895
+    name: Techa River
+    mouth: 30484340
+    checked: 2026-09-28
+    checked_by: claude
+    source: [60.7339, 55.7694]
+
+  - wikidata: Q1118139
+    name: Ülbi River
+    mouth: 30633063
+    checked: 2026-09-28
+    checked_by: claude
+    source: [83.3828, 50.2844]
+
+  - wikidata: Q1247866
+    name: Kargat
+    mouth: 30529758
+    checked: 2026-09-28
+    checked_by: claude
+    source: [81.7946, 55.6874]
+
+  - wikidata: Q1262267
+    name: Dzoraget River
+    mouth: 20592732
+    checked: 2026-09-28
+    checked_by: claude
+    source: [44.0177, 40.9961]
+
+  - wikidata: Q1280566
+    name: Chatkal River
+    mouth: 40301482
+    checked: 2026-09-28
+    checked_by: claude
+    source: [71.9454, 42.0592]
+
+  - wikidata: Q1322076
+    name: Kazyr
+    mouth: 30550922
+    checked: 2026-09-28
+    checked_by: claude
+    source: [96.9519, 53.925]
+
+  - wikidata: Q1464701
+    name: Parabel
+    mouth: 30398132
+    checked: 2026-09-28
+    checked_by: claude
+    source: [80.6097, 58.0542]
+
+  - wikidata: Q1495175
+    name: Gazimur River
+    mouth: 40019600
+    checked: 2026-09-28
+    checked_by: claude
+    source: [117.4869, 50.7231]
+
+  - wikidata: Q1524376
+    name: Gilyuy
+    mouth: 40009393
+    checked: 2026-09-28
+    checked_by: claude
+    source: [126.2291, 55.4852]
+
+  - wikidata: Q1536045
+    name: Serebryanka
+    mouth: 20201008
+    checked: 2026-09-28
+    checked_by: claude
+    source: [59.2678, 58.4028]
+
+  - wikidata: Q1554866
+    name: Gunt River
+    mouth: 40426422
+    checked: 2026-09-28
+    checked_by: claude
+    source: [73.9781, 37.6308]
+
+  - wikidata: Q1628282
+    name: Chuya
+    mouth: 30624937
+    checked: 2026-09-28
+    checked_by: claude
+    source: [89.6117, 49.7754]
+
+  - wikidata: Q1634768
+    name: Chulym
+    mouth: 30529880
+    checked: 2026-09-28
+    checked_by: claude
+    source: [81.7839, 55.4361]
+
+  - wikidata: Q2420747
+    name: Tamsui River
+    mouth: 40962896
+    checked: 2026-09-28
+    checked_by: claude
+    source: [121.2667, 24.4292]
+
+  - wikidata: Q2469390
+    name: Shish
+    mouth: 30448819
+    checked: 2026-09-28
+    checked_by: claude
+    source: [75.773, 57.2312]
+
+  - wikidata: Q2862423
+    name: Supsa River
+    mouth: 20569047
+    checked: 2026-09-28
+    checked_by: claude
+    source: [42.6558, 41.84]
+
+  - wikidata: Q2866240
+    name: Mechi River
+    mouth: 40900219
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q2900667
+    name: Bhavani River
+    mouth: 41375096
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q3033332
+    name: Sayur Brook
+    mouth: 20683116
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q3515829
+    name: Berdan Brook
+    mouth: 20681412
+    checked: 2026-09-28
+    checked_by: claude
+    source: [34.49, 37.1889]
+
+  # Asia, cases decided one by one (the script's pick did not fit or was not clear).
+
+  - wikidata: Q8553
+    name: Marghab River
+    mouth: 20653262
+    checked: 2026-09-28
+    checked_by: claude
+    source: [65.9458, 35.0423]
+    note: >-
+      Ends in the Mary oasis; HydroRIVERS carries it on towards the Amu Darya, so the segment
+      nearest Wikidata's mouth point is its mouth.
+
+  - wikidata: Q2881031
+    name: Balkh River
+    mouth: 40438767
+    checked: 2026-09-28
+    checked_by: claude
+    source: [67.312, 35.0187]
+    note: >-
+      Ends in the desert near Balkh; HydroRIVERS joins it to the Amu Darya, so the segment nearest
+      Wikidata's mouth point is its mouth.
+
+  - wikidata: Q2428539
+    name: Mahananda River
+    mouth: 41002771
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q6126710
+    name: Jaldhaka River
+    mouth: 40930737
+    checked: 2026-09-28
+    checked_by: claude
+    source: [88.8465, 27.3302]
+    note: >-
+      Wikidata's mouth point lies 13 km below its source; the line runs down to the Brahmaputra (as
+      the Dharla in Bangladesh), where HydroRIVERS joins it.
+
+  - wikidata: Q624934
+    name: Kaidu River
+    mouth: 40289115
+    checked: 2026-09-28
+    checked_by: claude
+    source: [84.0333, 42.8333]
+    note: >-
+      Ends in Lake Bosten; the segment nearest Wikidata's mouth point.
+
+  - wikidata: Q334225
+    name: Li River
+    mouth: 40993662
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q1048648
+    name: Ruo Shui
+    mouth: 40276558
+    checked: 2026-09-28
+    checked_by: claude
+    source: [98.9, 39.0167]
+    note: >-
+      Ends in the Juyan lakes; HydroRIVERS' outlet segment, 33 km from Wikidata's mouth point.
+
+  - wikidata: Q1393642
+    name: Ulungur River
+    mouth: 30672961
+    checked: 2026-09-28
+    checked_by: claude
+    source: [90.5006, 47.3217]
+    note: >-
+      Ends where it enters Lake Ulungur (the segment nearest Wikidata's mouth point, 17 km from it);
+      HydroRIVERS carries it on across the lake.
+
+  - wikidata: Q1511750
+    name: Kashgar River
+    mouth: 40363551
+    checked: 2026-09-28
+    checked_by: claude
+    source: [73.6376, 39.5435]
+    note: >-
+      HydroRIVERS joins it to the Yarkand; the segment nearest Wikidata's mouth point is its mouth.
+
+  - wikidata: Q1337665
+    name: Emil River
+    mouth: 40142892
+    checked: 2026-09-28
+    checked_by: claude
+    source: [83.8862, 46.6376]
+    note: >-
+      Ends at Lake Alakol, at the segment nearest Wikidata's mouth point; HydroRIVERS carries it on
+      across the lake.
+
+  - wikidata: Q2277707
+    name: Sham Chun River
+    mouth: 41104331
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q289273
+    name: Luni River
+    mouth: 40991007
+    checked: 2026-09-28
+    checked_by: claude
+    source: [73.6805, 26.2271]
+    note: >-
+      Ends in the Rann of Kutch; the segment nearest Wikidata's mouth point.
+
+  - wikidata: Q2095324
+    name: Sharda River
+    mouth: 40808967
+    checked: 2026-09-28
+    checked_by: claude
+    source: [80.9765, 30.2378]
+    note: >-
+      Ends where it reaches Natural Earth's Ghaghara line (491 km from its source point); below that
+      HydroRIVERS runs it beside the Ghaghara for 45 km to Wikidata's mouth point.
+
+  - wikidata: Q2587169
+    name: Mandovi River
+    mouth: 41302138
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q607977
+    name: Khabur
+    mouth: 20674806
+    checked: 2026-09-28
+    checked_by: claude
+
+  - wikidata: Q495437
+    name: Cheonggyecheon
+    mouth: 40424321
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      An 11 km stream through central Seoul; HydroRIVERS' segment starts at its head and ends where
+      it joins the Jungnangcheon.
+
+  - wikidata: Q2368048
+    name: Tes
+    mouth: 30624779
+    checked: 2026-09-28
+    checked_by: claude
+    source: [98.6904, 49.0264]
+    note: >-
+      Ends at Uvs Lake, at the segment nearest Wikidata's mouth point; HydroRIVERS carries it on
+      across the lake.
+
+  - wikidata: Q2426540
+    name: Khovd River
+    mouth: 30659855
+    checked: 2026-09-28
+    checked_by: claude
+    source: [88.7097, 48.5628]
+    note: >-
+      Ends in Khar-Us Lake; the segment nearest Wikidata's mouth point.
+
+  - wikidata: Q4461769
+    name: Bagmati River
+    mouth: 40930249
+    checked: 2026-09-28
+    checked_by: claude
+    source: [85.4272, 27.7711]
+    note: >-
+      Traced down to where HydroRIVERS joins it to the Kosi, 100 km from Wikidata's mouth point.
+
+  - wikidata: Q4463211
+    name: Trishuli River
+    mouth: 40806527
+    checked: 2026-09-28
+    checked_by: claude
+    note: >-
+      The branch from Tibet at its confluence with the Kali Gandaki.
+
+  - wikidata: Q390433
+    name: Agan River
+    mouth: 30324449
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [78.7381, 62.1457]
+    note: >-
+      Wikidata's source point drains to the Vakh in HydroRIVERS; the Agan is traced up the larger
+      branch from where it joins the Tromyogan (29,963 km² upstream; Wikidata's basin 32,200 km²).
+
+  - wikidata: Q808176
+    name: Barguzin
+    mouth: 30560382
+    checked: 2026-09-28
+    checked_by: claude
+    source: [111.8478, 55.0947]
+    note: >-
+      Ends in Lake Baikal.
+
+  - wikidata: Q1054311
+    name: Upper Angara
+    mouth: 30498456
+    checked: 2026-09-28
+    checked_by: claude
+    source: [113.7772, 56.5925]
+    note: >-
+      Ends in Lake Baikal (the delta at its north end).
+
+  - wikidata: Q1069509
+    name: Kazym
+    mouth: 30240118
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [71.4539, 63.1706]
+    note: >-
+      Wikidata's source point drains to another river in HydroRIVERS; the Kazym is traced up the
+      larger branch from where it joins the Ob (34,368 km² upstream; Wikidata's basin 35,600 km²).
+
+  - wikidata: Q1414584
+    name: Iya
+    mouth: 30506007
+    checked: 2026-09-28
+    checked_by: claude
+    source: [99.2748, 53.1285]
+
+  - wikidata: Q1932182
+    name: Chona
+    mouth: 30298771
+    checked: 2026-09-28
+    checked_by: claude
+    source: [108.829, 59.4361]
+
+  - wikidata: Q1548523
+    name: Bolshaya Chukochya River
+    mouth: 30059515
+    checked: 2026-09-28
+    checked_by: claude
+    source_not_used: [155.6925, 68.0489]
+    note: >-
+      Wikidata's source point drains to another outlet in HydroRIVERS; traced up the larger branch
+      from its outlet (21,521 km² upstream; Wikidata's basin 19,800 km²).
+
+  - wikidata: Q2035343
+    name: Tromyogan
+    mouth: 30328701
+    checked: 2026-09-28
+    checked_by: claude
+    source: [71.8181, 63.2061]
+    note: >-
+      Traced down to where it joins the Ob.
+
+  - wikidata: Q1032649
+    name: Qashqadaryo River
+    mouth: 40374539
+    checked: 2026-09-28
+    checked_by: claude
+    source: [67.5667, 39.1931]
+    note: >-
+      Ends in the desert west of Karshi; the segment nearest Wikidata's mouth point.
+
+  - wikidata: Q178396
+    name: Mana River
+    mouth: 30492965
+    checked: 2026-09-28
+    checked_by: claude
+    source: [94.7444, 54.4547]
+    note: >-
+      Natural Earth's line named Mana is the Kan (relinked in river_overrides.yaml), so the Mana
+      itself is traced. 438 km; Wikidata says 475 km.
+
+  - wikidata: Q586733
+    name: Yom River
+    mouth: 41295145
+    checked: 2026-09-28
+    checked_by: claude
+    source: [100.455, 19.39]
+    note: >-
+      Natural Earth's line named Yom is the Nan (relinked in river_overrides.yaml), so the Yom
+      itself is traced, down to where it joins the Nan. 607 km; Wikidata says 600 km.

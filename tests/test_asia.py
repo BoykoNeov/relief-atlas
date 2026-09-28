@@ -147,3 +147,98 @@ def test_map_index_keeps_every_point_and_full_records_only_for_listed_peaks():
     assert m["points"] == [["a", 1.0, 2.0, 5.0, "Alpha", 4000, None], ["b", 1.0, 2.0, 5.0, None, None, "GeoNames 7"],
                            ["c", 1.0, 2.0, 5.0, None, 12, "Wikidata Q9"]]
     assert [p["id"] for p in m["peaks"]] == ["a"]
+
+
+# --- stage 2: rivers traced from several HydroRIVERS files ----------------------------------------
+
+def test_hydrorivers_ids_one_file_or_a_list():
+    assert rivers.hydrorivers_ids({"hydrorivers": "hydrorivers_af"}) == ["hydrorivers_af"]
+    assert rivers.hydrorivers_ids({"hydrorivers": ["hydrorivers_as", "hydrorivers_si"]}) == ["hydrorivers_as", "hydrorivers_si"]
+    assert rivers.hydrorivers_ids({"natural_earth": "ne_10m_rivers"}) == []
+    assert rivers.hydrorivers_ids(load_region("asia")["rivers"]) == [
+        "hydrorivers_as", "hydrorivers_si", "hydrorivers_eu", "hydrorivers_au"]
+
+
+def hydrorivers_file(tmp_path, name: str, ids: list[int]) -> dict:
+    """A tiny HydroRIVERS shapefile laid out as fetch.py unpacks it; returns its manifest entry."""
+    folder = tmp_path / name / name
+    folder.mkdir(parents=True)
+    gpd.GeoDataFrame(
+        {"HYRIV_ID": ids, "NEXT_DOWN": [0] * len(ids), "UPLAND_SKM": [1.0] * len(ids)},
+        geometry=[shapely.LineString([(i, 0), (i, 1)]) for i in range(len(ids))], crs="EPSG:4326",
+    ).to_file(folder / "HydroRIVERS_v10_xx.shp")
+    return {"path": f"{name}.zip"}
+
+
+def test_read_hydrorivers_joins_files_and_refuses_shared_ids(tmp_path, monkeypatch):
+    monkeypatch.setattr(rivers, "raw_file", lambda src: tmp_path / src["path"])
+    a = hydrorivers_file(tmp_path, "a", [40000001, 40000002])
+    b = hydrorivers_file(tmp_path, "b", [30000001])
+    segs = rivers.read_hydrorivers([a, b], [-1, -1, 10, 2])
+    assert sorted(segs.index) == [30000001, 40000001, 40000002]
+    assert rivers.Network(segs).upland[30000001] == 1.0
+    c = hydrorivers_file(tmp_path, "c", [40000002])
+    with pytest.raises(ValueError, match="share segment IDs"):
+        rivers.read_hydrorivers([a, c], [-1, -1, 10, 2])
+
+
+def test_query_retries_an_answer_cut_off_partway(monkeypatch):
+    from pipeline.sources import wikidata
+
+    class Reply:
+        def __init__(self, text):
+            self.status_code, self.text, self.content, self.headers = 200, text, text.encode(), {}
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            import requests
+            import json as js
+            try:
+                return js.loads(self.text)
+            except ValueError as e:
+                raise requests.exceptions.JSONDecodeError(e.msg, e.doc, e.pos) from None
+
+    replies = iter([Reply('{"results": {"bindings": [{"item": {"value": "Q'),
+                    Reply('{"results": {"bindings": [{"item": {"value": "Q5"}}]}}')])
+    monkeypatch.setattr(wikidata.requests, "get", lambda *a, **k: next(replies))
+    monkeypatch.setattr(wikidata.time, "sleep", lambda s: None)
+    assert wikidata.query("SELECT") == [{"item": "Q5"}]
+
+
+ASIA = load_region("asia")
+needs_asia_rivers = pytest.mark.skipif(
+    not fetched("ne_10m_rivers", "wikidata_rivers_asia", *rivers.hydrorivers_ids(ASIA["rivers"])),
+    reason="Asia river sources not fetched",
+)
+
+
+@needs_asia_rivers
+def test_asia_rivers_stage2(tmp_path):
+    import shutil
+
+    from pipeline.features.ids import ID_FILE
+
+    id_file = tmp_path / "feature_ids.csv"
+    shutil.copy(ID_FILE, id_file)
+    before = id_file.read_bytes()
+    index = rivers.build(ASIA, id_file=id_file)
+    assert id_file.read_bytes() == before, "Asia build added IDs: run `python -m pipeline.features.rivers asia` and commit feature_ids.csv"
+    by_qid = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
+    assert index["stats"]["hydrorivers"] == 296 and not index["stats"]["unchecked"]
+    # Traced from each of the four HydroRIVERS files: Asia, Siberia, Europe and the Middle East, Australasia.
+    for q in ("Q8515", "Q641923", "Q188871", "Q2570778"):   # Kabul, Om, Orontes, Brantas
+        assert by_qid[q]["geometry_source"] == "hydrorivers", q
+    assert {str(by_qid[q]["source_ids"]["hyriv"])[0] for q in ("Q8515", "Q641923", "Q188871", "Q2570778")} == set("4325")
+    # Natural Earth lines relinked: unlinked ones join their river; wrongly linked ones move
+    # (`moved_from`), and the river they left is traced under its old ID.
+    assert by_qid["Q695610"]["source_ids"]["ne"] == [1159120977]               # Kosi ("Sapt")
+    assert by_qid["Q939201"]["source_ids"]["ne"] == [1159126833]               # Kan ("Mana")
+    assert by_qid["Q178396"]["geometry_source"] == "hydrorivers"               # Mana, traced
+    assert by_qid["Q586733"]["geometry_source"] == "hydrorivers"               # Yom, traced
+    assert by_qid["Q1153522"]["source_ids"]["ne"] == [1159118661, 1159118679]  # Nan ("Yom")
+    assert "Q2599627" not in by_qid                                            # the small Yarlung
+    # A traced tributary nests under the river it joins.
+    by_id = {r["id"]: r for r in index["rivers"]}
+    assert by_id[by_qid["Q8515"]["parent"]]["source_ids"]["wikidata"] == "Q7348"   # Kabul -> Indus

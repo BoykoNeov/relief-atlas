@@ -98,6 +98,62 @@ sources:
     sha256: 63cc615134d8812b73f27ee9dfd9d790c520af96bc609dfc97bcd47811fec125
     fetched: 2026-09-27
 
+  hydrorivers_as:
+    name: HydroRIVERS v1.0, Asia (south and east of Siberia), shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_as_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_as_shp.zip
+    extract: true
+    bytes: 90510995
+    last_modified: 2026-09-09T12:20:31Z
+    sha256: 29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525
+    fetched: 2026-09-28
+
+  hydrorivers_si:
+    name: HydroRIVERS v1.0, Siberia, shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_si_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_si_shp.zip
+    extract: true
+    bytes: 47301335
+    last_modified: 2026-09-25T17:16:33Z
+    sha256: ea7432be3b350f3e83f22750de33fd765ae61b2e1847c525175939b06ff1cb15
+    fetched: 2026-09-28
+
+  hydrorivers_eu:
+    name: HydroRIVERS v1.0, Europe and the Middle East, shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_eu_shp.zip
+    extract: true
+    bytes: 67648957
+    last_modified: 2026-08-31T12:12:03Z
+    sha256: 500da7d36ceee0aa4c82dd625f5c53d80ba2f7ac14ad022cd3a6601bf55068e5
+    fetched: 2026-09-28
+
+  hydrorivers_au:
+    name: HydroRIVERS v1.0, Australasia (Sumatra, Java, Borneo, the Philippines eastward), shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_au_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_au_shp.zip
+    extract: true
+    bytes: 48770754
+    last_modified: 2026-09-28T17:13:06Z
+    sha256: 538c87868636c63cb3933b121ab4da07577c67ba73ed3b06f39e7770da9542f4
+    fetched: 2026-09-28
+
   ne2_50m_lc_sr:
     name: Natural Earth II, 1:50m, land cover + shaded relief, no water
     licence: Public domain
@@ -1804,8 +1860,8 @@ sources:
     query: fetch_rivers
     path: wikidata/asia/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1766178
-    sha256: db53c5840c85ebee4f3aa9640d1e2df781ebd6215668744f527ff34fc6a60c92
+    bytes: 2948276
+    sha256: c2d8c37495da14720e7eac2219223df87bf13eed094b2d3df2c3bebd8d6139ce
     fetched: 2026-09-28
 
   wikidata_terrain_asia:

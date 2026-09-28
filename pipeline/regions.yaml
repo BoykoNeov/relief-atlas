@@ -29,7 +29,8 @@
 #              in the panel.
 #   rivers:    manifest IDs of the river sources (pipeline/features/rivers.py): Natural Earth
 #              rivers (the basis), the Wikidata snapshot, HydroRIVERS for the gap-fill list
-#              (pipeline/features/river_gapfill.yaml, ADR 0006). Every river in the extent is drawn.
+#              (pipeline/features/river_gapfill.yaml, ADR 0006; one file, or a list). Every river in
+#              the extent is drawn.
 #              Optional `zoom_shift`: a river is drawn from map zoom (Natural Earth min_zoom -
 #              zoom_shift), so small rivers wait until zoomed in; without it, every river at every zoom.
 #   terrain:   manifest IDs of the terrain sources (pipeline/features/terrain.py, ADR 0008): Natural
@@ -170,10 +171,14 @@ regions:
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_asia
+      # Asia spans four of HydroSHEDS' regions: Asia (south and east), Siberia, Europe and the
+      # Middle East (Arabia, Iran, Turkey, the Caucasus, the Caspian's rivers), Australasia (Sumatra,
+      # Java, Borneo, the Philippines). ADR 0010.
+      hydrorivers: [hydrorivers_as, hydrorivers_si, hydrorivers_eu, hydrorivers_au]
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map. Rivers it lacks are not yet added in Asia,
-        so some well-known rivers may be missing.
+        Rivers come from Natural Earth's small-scale map. Rivers it lacks were traced from HydroRIVERS:
+        those with 20 or more Wikipedia articles, so smaller rivers may still be missing.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas

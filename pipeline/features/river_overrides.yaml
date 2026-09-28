@@ -77,6 +77,116 @@ wikidata:
       still includes the Ruki.
     checked: 2026-09-28
 
+  # Asia (ADR 0010, stage 2). Found by measuring each HydroRIVERS trace against the lines already
+  # drawn (within 3 km, leaving out its last 5 km), as in Africa's stage 3.
+  - ne_id: 1159120977
+    name: Kosi (Natural Earth's "Sapt")
+    wikidata: Q695610
+    why: >
+      Natural Earth's "Sapt" line (773 km, Nepal and Bihar, no Wikidata ID) is the Sapta Koshi, the
+      Kosi: a trace of the Kosi from Wikidata's source point ran along it for 254 of 291 km. Above
+      the Kosi's source point the line goes up the Arun, its longest headstream, so the Arun is not
+      traced separately.
+    checked: 2026-09-28
+  - ne_id: 1159111015
+    name: Musi (Natural Earth's "Masi")
+    wikidata: Q39247
+    why: >
+      Natural Earth's "Masi" line (498 km, southern Sumatra, no Wikidata ID) is the Musi, the river
+      of Palembang: a trace of the Musi ran along it for 348 of 472 km.
+    checked: 2026-09-28
+  - ne_id: 1159122425
+    name: Sittaung (Natural Earth's "Sittong")
+    wikidata: Q1075555
+    why: >
+      Natural Earth's "Sittong" line (393 km, Myanmar, no Wikidata ID) is the Sittaung: a trace of it
+      ran along the line for 382 of 559 km.
+    checked: 2026-09-28
+  - ne_id: 1159122369
+    name: Rajang (Natural Earth's "Bajang")
+    wikidata: Q1474026
+    why: >
+      Natural Earth's "Bajang" line (401 km, Sarawak, no Wikidata ID) is the Rajang: a trace of it ran
+      along the line for 374 of 709 km.
+    checked: 2026-09-28
+  - ne_id: 1159118587
+    name: Qiantang (Natural Earth's "Fuchun")
+    wikidata: Q19751
+    why: >
+      Natural Earth's "Fuchun" line (251 km, Zhejiang, no Wikidata ID) is the Qiantang, of which the
+      Fuchun is the middle course's name: a trace of the Qiantang from Wikidata's source point ran
+      along it for 119 of 177 km.
+    checked: 2026-09-28
+  - ne_id: 1159118575
+    name: Qiantang (Natural Earth's "Fuchun", a 54 km piece)
+    wikidata: Q19751
+    why: The upstream piece of the same "Fuchun" line, through Qiandao Lake; see the entry above.
+    checked: 2026-09-28
+  - ne_id: 1159120195
+    name: Taymyra (Natural Earth's "Nizhnyaya Taymyra")
+    wikidata: Q82147
+    why: >
+      Natural Earth's "Nizhnyaya Taymyra" (Lower Taymyra, 120 km, no Wikidata ID) is the river of
+      Q82147, "Taymyra" (32 sitelinks, 187 km: the Lower Taymyra's length). A trace from Wikidata's
+      source point ran along Natural Earth's Upper and Lower Taymyra lines for 512 of 747 km.
+    checked: 2026-09-28
+  - ne_id: 1159120213
+    name: Taymyra (Natural Earth's "Nizhnyaya Taymyra", second piece)
+    wikidata: Q82147
+    why: The piece of the same line down to the Kara Sea (88 km); see the entry above.
+    checked: 2026-09-28
+  - ne_id: 1159111733
+    name: Meghna (Natural Earth's "Balak")
+    wikidata: Q1125242
+    why: >
+      Natural Earth's "Balak" line (788 km, no Wikidata ID) runs from the Barak's source in Manipur
+      through Sylhet to the Meghna near its meeting with the Padma. Wikidata's Meghna item (55
+      sitelinks) has that same source point, so the line is its river: a trace from it ran along
+      the line for 629 of 914 km. The Barak (Q1709169, 18 sitelinks) is the upper part of it.
+    checked: 2026-09-28
+  - ne_id: 1159111715
+    name: Meghna (Natural Earth's "Balak", a 53 km piece)
+    wikidata: Q1125242
+    why: A side piece of the same "Balak" line; see the entry above.
+    checked: 2026-09-28
+  - ne_id: 1159126833
+    name: Kan (Natural Earth's "Mana")
+    wikidata: Q939201
+    moved_from: Q178396
+    why: >
+      Natural Earth's "Mana" line (451 km, linked to the Mana, Q178396) is the Kan: it passes 3.1 km
+      from Kansk on the Kan and 82 km from the Mana's middle course, and meets the Yenisei 100 km
+      from the Mana's mouth at Krasnoyarsk. A trace of the Kan ran along it for 527 of 553 km. The
+      Mana itself is added in river_gapfill.yaml.
+    checked: 2026-09-28
+  - ne_id: 1159118679
+    name: Nan (Natural Earth's "Yom")
+    wikidata: Q1153522
+    moved_from: Q586733
+    why: >
+      Natural Earth's "Yom" line (599 km, linked to the Yom, Q586733) is the Nan: it passes 1.4 km
+      from Nan town and 1.2 km from Phitsanulok, both on the Nan, and 52 km from Phrae and 33 km
+      from Sukhothai on the Yom. A trace of the Nan from Wikidata's source point ran along it for
+      645 of 694 km. The Yom itself is added in river_gapfill.yaml.
+    checked: 2026-09-28
+  - ne_id: 1159118661
+    name: Nan (Natural Earth's "Yom", a 39 km piece)
+    wikidata: Q1153522
+    moved_from: Q586733
+    why: The downstream piece of the same line, to Nakhon Sawan; see the entry above.
+    checked: 2026-09-28
+  - ne_id: 1159120261
+    name: Yarlung Tsangpo (Natural Earth's "Yarlung")
+    wikidata: Q3244259
+    moved_from: Q2599627
+    why: >
+      Natural Earth's "Yarlung" line (757 km, Tibet, 87.7-94.4 E) is the main stem of the Yarlung
+      Tsangpo, the Brahmaputra's course in Tibet, but is linked to Q2599627 "Yarlung" (3 sitelinks,
+      no stated length), the small tributary at Tsetang that gives the name. A trace of the Yarlung
+      Tsangpo ran along it and Natural Earth's "Maquan" (the Matsang Tsangpo, its uppermost course,
+      linked to its own item) for 1,530 of 1,615 km.
+    checked: 2026-09-28
+
 drop:
   - ne_id: 1159113913
     name: Suez Canal

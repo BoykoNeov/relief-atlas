@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 import geopandas as gpd
+import pandas as pd
 import pyogrio
 import shapely
 import yaml
@@ -116,20 +117,36 @@ def read_wikidata(src: dict) -> dict:
         return json.load(f)
 
 
-def read_hydrorivers(src: dict, bbox) -> gpd.GeoDataFrame:
-    z = raw_file(src)
-    shp = next(z.with_suffix("").rglob("HydroRIVERS_*.shp"))
-    return read_in_bbox(shp, bbox).set_index("HYRIV_ID", drop=False)
+def hydrorivers_ids(cfg: dict) -> list[str]:
+    """Manifest IDs of a region's HydroRIVERS files: one (Africa) or a list (Asia spans four of
+    HydroSHEDS' regions, ADR 0010). Empty for a region without."""
+    ids = cfg.get("hydrorivers") or []
+    return [ids] if isinstance(ids, str) else list(ids)
+
+
+def hydrorivers_shp(src: dict) -> Path:
+    return next(raw_file(src).with_suffix("").rglob("HydroRIVERS_*.shp"))
+
+
+def read_hydrorivers(srcs: list[dict], bbox) -> gpd.GeoDataFrame:
+    """The segments of every file in the extent, as one table. HydroSHEDS' regions split along
+    drainage divides, so no river runs from one file into another, and each file numbers its segments
+    from its own region code (Africa 1xxxxxxx, Asia 4xxxxxxx), so IDs do not repeat (checked)."""
+    parts = [read_in_bbox(hydrorivers_shp(s), bbox) for s in srcs]
+    segs = pd.concat(parts, ignore_index=True) if len(parts) > 1 else parts[0]
+    if segs["HYRIV_ID"].duplicated().any():
+        raise ValueError("HydroRIVERS files share segment IDs")
+    return gpd.GeoDataFrame(segs, geometry="geometry").set_index("HYRIV_ID", drop=False)
 
 
 def gapfill_in(region: dict, src: dict, entries: list[dict] | None = None) -> list[dict]:
     """The gap-fill entries whose mouth segment lies in the region's extent (the list covers every
     region). `src`: the manifest. Reads only HydroRIVERS' IDs there. None for a region without
-    `hydrorivers` (Asia's first stage traces no rivers, ADR 0010)."""
-    if not region["rivers"].get("hydrorivers"):
-        return []
-    shp = next(raw_file(src[region["rivers"]["hydrorivers"]]).with_suffix("").rglob("HydroRIVERS_*.shp"))
-    ids = set(read_in_bbox(shp, region["bbox"], columns=["HYRIV_ID"], read_geometry=False)["HYRIV_ID"])
+    `hydrorivers`."""
+    ids = set()
+    for s in hydrorivers_ids(region["rivers"]):
+        ids |= set(read_in_bbox(hydrorivers_shp(src[s]), region["bbox"], columns=["HYRIV_ID"],
+                                read_geometry=False)["HYRIV_ID"])
     return [e for e in (read_gapfill() if entries is None else entries) if e["mouth"] in ids]
 
 
@@ -353,8 +370,8 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     rivers = [r for r in rivers if not any(r is u for u in unnamed)]
     ne_all = set(ne["wikidataid"].dropna()) - {""}
     traced, unchecked = [], []
-    if cfg.get("hydrorivers"):  # a region without it traces no rivers (Asia's first stage, ADR 0010)
-        net = Network(read_hydrorivers(src[cfg["hydrorivers"]], region["bbox"]))
+    if hydrorivers_ids(cfg):  # a region without it traces no rivers
+        net = Network(read_hydrorivers([src[s] for s in hydrorivers_ids(cfg)], region["bbox"]))
         traced, unchecked = gapfill_rivers(read_gapfill(gapfill_file), net, ne_all)
     rivers += traced
 
@@ -440,7 +457,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         features.append({"type": "Feature", "properties": {"id": r["id"], "rank": r["rank"], "min_zoom": r["min_zoom"]},
                          "geometry": mapping(geom)})
 
-    sources = [cfg["natural_earth"], cfg["wikidata"]] + ([cfg["hydrorivers"]] if traced else [])
+    sources = [cfg["natural_earth"], cfg["wikidata"]] + (hydrorivers_ids(cfg) if traced else [])
     return {
         "region": region["id"],
         "rule": {
@@ -473,6 +490,8 @@ def main() -> int:
     ap.add_argument("region")
     ap.add_argument("--preview", type=Path, help="also draw every gap-fill trace, checked or not, as PNGs here")
     args = ap.parse_args()
+    # River names go to the console; a Windows code page lacks letters such as ş (Yeşilırmak).
+    sys.stdout.reconfigure(errors="replace")
     region = load_region(args.region)
     index = build(region)
     out_dir = OUT / region["id"]

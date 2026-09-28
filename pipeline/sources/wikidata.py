@@ -89,8 +89,9 @@ BATCH = 300
 
 def query(sparql: str) -> list[dict]:
     """Run one query. When the endpoint says it is busy (429, or a 5xx), wait as long as it asks
-    (Retry-After), else a growing pause, and try again, up to RETRIES times. A dropped connection
-    or a timeout is retried the same way."""
+    (Retry-After), else a growing pause, and try again, up to RETRIES times. A dropped connection,
+    a timeout, or an answer cut off partway (the endpoint can stop mid-reply with HTTP 200 when the
+    query runs out of time; the Asia river snapshot hit this on 2026-09-28) is retried the same way."""
     for attempt in range(RETRIES + 1):
         try:
             r = requests.get(ENDPOINT, params={"query": sparql, "format": "json"},
@@ -111,7 +112,16 @@ def query(sparql: str) -> list[dict]:
             continue
         r.raise_for_status()
         time.sleep(PAUSE_S)
-        return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
+        try:
+            bindings = r.json()["results"]["bindings"]
+        except requests.exceptions.JSONDecodeError:
+            if attempt == RETRIES:
+                raise
+            wait_s = 30 * (attempt + 1)
+            print(f"  answer cut off after {len(r.content)} bytes, waiting {wait_s} s")
+            time.sleep(wait_s)
+            continue
+        return [{k: v["value"] for k, v in b.items()} for b in bindings]
     raise AssertionError("unreachable")
 
 
