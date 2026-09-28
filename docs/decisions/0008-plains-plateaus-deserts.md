@@ -32,7 +32,7 @@ The product covers plains, plateaus, basins and deserts as well as mountains and
 - Plains and plateaus north of the desert cannot be "click the outline" quiz questions, only "click the name" or "where is X" with a tolerant radius.
 - A plain enclosed by mountains (Mitidja, Hodna) could get a grown outline later, one reviewed feature at a time; the trial showed that does not scale.
 - River drainage basins are a separate question (HydroBASINS, same licence as HydroRIVERS); not done.
-- Names on the map are HTML markers without collision handling, like the range labels, until the EB Garamond glyph step exists. At wide zooms some overlap range names (Rharb over Rif).
+- Names on the map are HTML markers without collision handling, like the range labels, until the EB Garamond glyph step exists. At wide zooms some overlap range names (Rharb over Rif). (Since ADR 0010, stage 5, the app moves or hides the less important of two overlapping labels.)
 
 ## Implementation notes (2026-09-27)
 

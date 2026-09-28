@@ -29,7 +29,7 @@ Out of scope: phone and tablet support. Out of scope for MVP: accounts/sync, 3D 
 - **Tiles:** PMTiles files (one raster basemap, one vector features file), served statically. No tile server. Tiles are in Web Mercator (the only tiling MapLibre reads).
 - **Frontend:** React + Vite + TypeScript, MapLibre GL JS. Single-page static app, no server. See `docs/decisions/0005-frontend-react-vite.md`.
 - **Projection:** MapLibre globe (vertical perspective) at continent zooms, switching to Web Mercator when zoomed in. MapLibre supports no other projection. See `docs/decisions/0002-map-engine-and-projection.md`.
-- **Fonts on the map:** EB Garamond must be converted to MapLibre glyph files (SDF `.pbf`) in the pipeline; it cannot be loaded as a web font by the map. Until that step exists, range labels are HTML markers (`app/src/MapView.tsx`, web font, no collision handling). Fill colours and label points for ranges come from the pipeline (`pipeline/features/display.py`), not the app.
+- **Fonts on the map:** EB Garamond must be converted to MapLibre glyph files (SDF `.pbf`) in the pipeline; it cannot be loaded as a web font by the map. Until that step exists, range, terrain and selected-feature labels are HTML markers (`app/src/MapView.tsx`, web font). Their overlaps are resolved in the app when the map stops moving (`declutter`: the less important label moves one line down or up, or is hidden; ADR 0010, stage 5). Fill colours and label points for ranges come from the pipeline (`pipeline/features/display.py`), not the app.
 - **Feature data at runtime:** a compact JSON/SQLite index of features (id, names, type, parent, stats) separate from geometry tiles.
 
 ## Repository layout (target)

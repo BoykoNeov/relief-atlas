@@ -18,7 +18,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  crossesAntimeridian, displayName, peakHeight, peakName, terrainLabelClass, type Region, type Terrain,
+  crossesAntimeridian, displayName, mappedArea, peakHeight, peakName, terrainLabelClass, type Region, type Terrain,
 } from "./data";
 
 // Set once per page, not per map.
@@ -186,6 +186,39 @@ function terrainLabelShown(t: Terrain, selected: string, zoomStep: number): bool
   return t.id === selected || t.background || (t.min_zoom !== null && t.min_zoom <= zoomStep);
 }
 
+// Rank of an HTML label when two overlap (declutter): the selected feature's own label first, then
+// range labels, largest range first, then terrain labels in the order the pipeline shows them.
+const RANK_SELECTED = 1e12;
+const rangeRank = (areaKm2: number) => 1e9 + areaKm2;
+const terrainRank = (t: Terrain) => (20 - (t.min_zoom ?? 20)) * 1e4 + t.sitelinks;
+
+/** Keeps HTML labels (those with a data-rank) from overlapping, most important first: a label that
+ * meets one already placed moves one line down or up, and is hidden if neither is free. MapLibre's
+ * own collision handling needs glyph files for EB Garamond, which the pipeline does not build yet.
+ * Run when the map stops moving and when labels change, not every frame, so labels do not flicker
+ * while the map moves. A label on the far side of the globe (MapLibre fades it out) blocks nothing.
+ * Background regions (the Sahara) have no rank: they lie under the other labels by design. */
+function declutter(root: HTMLElement) {
+  const labels = [...root.querySelectorAll<HTMLElement>("[data-rank]")]
+    .sort((a, b) => Number(b.dataset.rank) - Number(a.dataset.rank));
+  const kept: { left: number; right: number; top: number; bottom: number }[] = [];
+  for (const el of labels) {
+    el.style.visibility = "";
+    el.style.translate = ""; // CSS `translate` adds to the transform MapLibre sets on the marker
+    if (el.style.opacity === "0") continue;
+    const r = el.getBoundingClientRect();
+    const line = r.height + 2;
+    const dy = [0, line, -line].find((d) =>
+      !kept.some((k) => r.left < k.right && k.left < r.right && r.top + d < k.bottom && k.top < r.bottom + d));
+    if (dy === undefined) {
+      el.style.visibility = "hidden";
+      continue;
+    }
+    if (dy) el.style.translate = `0 ${dy}px`;
+    kept.push({ left: r.left, right: r.right, top: r.top + dy, bottom: r.bottom + dy });
+  }
+}
+
 function peakIcon(): ImageData {
   const size = 22;
   const c = document.createElement("canvas");
@@ -216,6 +249,12 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   framing.current = zoom;
   const [ready, setReady] = useState(false);
   const [zoomStep, setZoomStep] = useState(0); // zoom rounded down to 0.5, for label density
+  // Labels change in several effects below; one declutter pass on the next frame covers them all.
+  const pending = useRef(0);
+  const tidy = () => {
+    cancelAnimationFrame(pending.current);
+    pending.current = requestAnimationFrame(() => container.current && declutter(container.current));
+  };
 
   useEffect(() => {
     const map = new MapLibre({
@@ -251,6 +290,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const step2 = () => setZoomStep(Math.floor(map.getZoom() * 2) / 2);
     map.on("load", step2);
     map.on("zoom", step2);
+    map.on("moveend", tidy);
     // A click on a river picks the river, not the range or plain under it; a range beats a terrain
     // outline, as ranges are what the drill-down draws.
     const riverAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["rivers-hit"] })[0];
@@ -317,8 +357,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   }, [ready, region, current, selected, colour]);
 
   // Labels for the coloured sub-ranges, as HTML on the map: MapLibre's own text needs glyph files
-  // for EB Garamond, which the pipeline does not build yet. No collision handling. A range that is
-  // also a plateau (Terrain.range) is left unlabelled while the plateau's own label is shown.
+  // for EB Garamond, which the pipeline does not build yet. Overlaps are resolved by declutter. A
+  // range that is also a plateau (Terrain.range) is left unlabelled while the plateau's own label is
+  // shown.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !colour) return;
@@ -329,6 +370,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       if ((region.terrainByRange.get(id) ?? []).some((t) => terrainLabelShown(t, selected, zoomStep))) return [];
       const el = document.createElement("button");
       el.className = id === selected ? "map-label selected" : "map-label";
+      el.dataset.rank = String(id === selected ? RANK_SELECTED : rangeRank(mappedArea(f)?.value ?? 0));
       el.textContent = displayName(f);
       el.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -336,6 +378,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       });
       return [new Marker({ element: el }).setLngLat(at).addTo(map)];
     });
+    tidy();
     return () => markers.forEach((m) => m.remove());
   }, [ready, region, current, selected, colour, zoomStep]);
 
@@ -348,8 +391,10 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const h = peakHeight(p);
     const el = document.createElement("div");
     el.className = "peak-label";
+    el.dataset.rank = String(RANK_SELECTED);
     el.textContent = h ? `${peakName(p)} ${h.value.toLocaleString("en-GB")} m` : peakName(p);
     const marker = new Marker({ element: el, anchor: "left", offset: [7, 0] }).setLngLat(p.coord).addTo(map);
+    tidy();
     return () => {
       marker.remove();
     };
@@ -362,8 +407,10 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     if (!map || !ready || !r) return;
     const el = document.createElement("div");
     el.className = "river-label";
+    el.dataset.rank = String(RANK_SELECTED);
     el.textContent = r.name;
     const marker = new Marker({ element: el, anchor: "bottom", offset: [0, -6] }).setLngLat(r.label).addTo(map);
+    tidy();
     return () => {
       marker.remove();
     };
@@ -379,6 +426,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       if (!terrainLabelShown(t, selected, zoomStep)) return [];
       const el = document.createElement(t.background ? "div" : "button");
       el.className = `terrain-label ${terrainLabelClass(t)}${t.id === selected && !t.background ? " selected" : ""}`;
+      if (!t.background) el.dataset.rank = String(t.id === selected ? RANK_SELECTED : terrainRank(t));
       el.textContent = t.name;
       if (!t.background) {
         el.title = t.name;
@@ -389,6 +437,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       }
       return [new Marker({ element: el }).setLngLat(t.label).addTo(map)];
     });
+    tidy();
     return () => markers.forEach((m) => m.remove());
   }, [ready, region, selected, zoomStep]);
 

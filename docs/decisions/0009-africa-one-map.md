@@ -115,7 +115,7 @@ Result: 93 entries, 94 fewer peaks in Africa (26,119) and 37 fewer in the Atlas 
 - Upper-level outlines look coarse when zoomed in past the zoom they are drawn for. That is by design: drilling down draws the next level, which is finer.
 - Deep zooms (7+) have no basemap tiles of their own yet; MapLibre stretches the zoom-6 tiles.
 - `peaks.json` for Africa is 11 MB, loaded whole at start (about 1.3 s from the local dev server, cached). Fine for a private app; split it by range or zoom if it grows.
-- Range and terrain labels are HTML markers without collision handling (CLAUDE.md), so at continent zoom some overlap (Madeira and Erg Chebbi, Danakil Desert and Socotra). MapLibre glyph labels would fix this.
+- Range and terrain labels are HTML markers without collision handling (CLAUDE.md), so at continent zoom some overlap (Madeira and Erg Chebbi, Danakil Desert and Socotra). MapLibre glyph labels would fix this. (Since ADR 0010, stage 5, the app moves or hides the less important of two overlapping labels: Socotra's label moves down, the Danakil Desert's is hidden at the opening view.)
 
 ## The Atlas leaves the app (2026-09-28)
 
