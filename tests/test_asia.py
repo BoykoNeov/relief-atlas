@@ -281,5 +281,5 @@ def test_asia_terrain_reviewed_fixes(tmp_path):
     assert by_qid["Q1206587"]["outline"] and by_qid["Q1206587"]["source_ids"]["ne"] == 1159104203
     assert by_qid["Q1127195"]["outline"] and by_qid["Q1127195"]["source_ids"]["ne"] == 1730072137
     assert by_qid["Q169132"]["type"] == "plain" and by_qid["Q4378931"]["type"] == "plateau"
-    # Kumtag Desert's label at English Wikipedia's point, not at the Shanshan dunes.
-    assert by_qid["Q973450"]["label"] == [92.2, 39.8]
+    # Kumtag Desert's label at GeoNames' point, not at the Shanshan dunes.
+    assert by_qid["Q973450"]["label"] == [92.0, 39.66667]

@@ -19,7 +19,8 @@
 #          labels ("plaine de Mornag") need no entry. `drop_langs` leaves out Natural Earth's name in
 #          those languages (other names only; the display name is unchanged without `name`).
 #   coord: Wikidata's point for a named point is in the wrong place; `coord` ([lon, lat]) is where the
-#          label goes, from the source named in `why`. `public_note` is shown in the app.
+#          label goes, from a source cleared in docs/licensing.md, named in `why` and in `public_note`
+#          (shown in the app).
 
 drop:
   - ne_id: 1159104343
@@ -467,13 +468,15 @@ name:
 coord:
   - wikidata: Q973450
     name: Kumtag Desert
-    coord: [92.2, 39.8]
+    coord: [92.0, 39.66667]
     why: >
       Wikidata's only point (90.267 E, 42.7 N) is by Shanshan near Turpan, where a small dune field of
       the same name lies (Q11062849, Kumtag Shamo, drawn there). The Kumtag Desert of Gansu and
-      Xinjiang lies south-east of Lop Nur; English Wikipedia places it at 92.2 E, 39.8 N, 400 km from
-      Wikidata's point. Asia map (ADR 0010, stage 5).
+      Xinjiang lies south-east of Lop Nur. GeoNames 1280798 (Kumtag Shamo, class DSRT) places it at
+      92.0 E, 39.667 N, 400 km from Wikidata's point; English Wikipedia's article on the desert (92.2 E,
+      39.8 N) agrees within 20 km. The coordinate is GeoNames' (CC BY 4.0, docs/licensing.md).
+      Asia map (ADR 0010, stage 5).
     public_note: >
       Wikidata places this desert at the Kumtag dunes by Shanshan, 400 km to the north-west; the label
-      uses English Wikipedia's location.
+      uses GeoNames' location (GeoNames 1280798).
     checked: 2026-09-29

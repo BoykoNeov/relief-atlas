@@ -196,7 +196,7 @@ const terrainRank = (t: Terrain) => (20 - (t.min_zoom ?? 20)) * 1e4 + t.sitelink
  * meets one already placed moves one line down or up, and is hidden if neither is free. MapLibre's
  * own collision handling needs glyph files for EB Garamond, which the pipeline does not build yet.
  * Run when the map stops moving and when labels change, not every frame, so labels do not flicker
- * while the map moves. A label on the far side of the globe (MapLibre fades it out) blocks nothing.
+ * while the map moves. A label on the far side of the globe (MapLibre dims it) blocks nothing.
  * Background regions (the Sahara) have no rank: they lie under the other labels by design. */
 function declutter(root: HTMLElement) {
   const labels = [...root.querySelectorAll<HTMLElement>("[data-rank]")]
@@ -205,7 +205,7 @@ function declutter(root: HTMLElement) {
   for (const el of labels) {
     el.style.visibility = "";
     el.style.translate = ""; // CSS `translate` adds to the transform MapLibre sets on the marker
-    if (el.style.opacity === "0") continue;
+    if (el.style.opacity !== "" && Number(el.style.opacity) < 1) continue; // behind the globe: MapLibre dims it to 0.2
     const r = el.getBoundingClientRect();
     const line = r.height + 2;
     const dy = [0, line, -line].find((d) =>
