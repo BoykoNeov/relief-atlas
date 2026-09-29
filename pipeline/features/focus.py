@@ -3,9 +3,16 @@
 A continent's bbox also takes in its neighbours: Africa's reaches into Arabia, Iberia and the
 Levant. A region with `focus` in pipeline/regions.yaml is instead about:
   - the Natural Earth countries whose CONTINENT is `continent`,
+  - clipped to `clip`, a [west, south, east, north] box, where a continent's countries reach far
+    overseas (Europe: France's Guiana, Antilles and Réunion, the Dutch Caribbean, Norway's Bouvet
+    Island, the Canaries and Madeira, which Africa takes; ADR 0011),
+  - less the countries listed in `without` (Europe leaves Russia out and adds its provinces back),
   - optionally `provinces`: Natural Earth provinces of one country, chosen by their `region` field
-    (Natural Earth lists Russia under Europe; Asia adds its Urals, Siberian and Far Eastern federal
-    districts, ADR 0010),
+    or by their ISO 3166-2 code (`iso`). Natural Earth lists Russia under Europe; Asia adds its
+    Urals, Siberian and Far Eastern federal districts (ADR 0010), Europe the others and Turkey's
+    Thracian provinces (ADR 0011). With `largest_only`, only the largest connected piece of them is
+    kept: Istanbul and Çanakkale provinces reach across the straits into Anatolia. One entry, or a
+    list of them,
   - the land under its `islands` GMBA ranges (islands Natural Earth files under another
     continent or the open ocean: the Canaries under Spain, Réunion under France, Mauritius under
     "Seven seas"),
@@ -58,17 +65,17 @@ def build_focus(region: dict):
         return None
     src = manifest()[cfg["countries"]]
     z = raw_file(src)
-    countries = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=["CONTINENT", "NAME"])
-    continent = shapely.union_all(shapely.make_valid(countries[countries["CONTINENT"] == cfg["continent"]].geometry.values))
+    countries = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=["CONTINENT", "ADMIN"])
+    unknown = set(cfg.get("without", [])) - set(countries["ADMIN"])
+    if unknown:
+        raise ValueError(f"no Natural Earth countries named {sorted(unknown)}")
+    chosen = countries[(countries["CONTINENT"] == cfg["continent"]) & ~countries["ADMIN"].isin(cfg.get("without", []))]
+    continent = shapely.union_all(shapely.make_valid(chosen.geometry.values))
+    if clip := cfg.get("clip"):
+        continent = shapely.clip_by_rect(continent, *clip)
     parts = [continent]
-    if prov := cfg.get("provinces"):
-        z = raw_file(manifest()[prov["source"]])
-        p = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=["admin", "region"],
-                                   where=f"admin = '{prov['admin']}'")
-        missing = set(prov["regions"]) - set(p["region"])
-        if missing:
-            raise ValueError(f"no {prov['admin']} provinces in Natural Earth regions {sorted(missing)}")
-        parts.append(shapely.union_all(shapely.make_valid(p[p["region"].isin(prov["regions"])].geometry.values)))
+    for prov in _as_list(cfg.get("provinces")):
+        parts.append(provinces(prov))
     islands = shapely.union_all(read_outlines(cfg.get("islands", [])).geometry.values)
     near = islands.buffer(ISLAND_REACH_DEG)
     island_land = shapely.intersection(read_land(near.bounds), near)
@@ -76,6 +83,25 @@ def build_focus(region: dict):
     if cfg.get("exclude"):
         cut = shapely.union_all(read_outlines(cfg["exclude"]).geometry.values)
         land = shapely.union_all([g for g in shapely.get_parts(land) if not shapely.intersects(g, cut)])
+    return land
+
+
+def _as_list(v) -> list:
+    return [] if v is None else v if isinstance(v, list) else [v]
+
+
+def provinces(prov: dict):
+    """The land of one `provinces` entry: a country's Natural Earth provinces by `region` or `iso`."""
+    z = raw_file(manifest()[prov["source"]])
+    p = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=["admin", "region", "iso_3166_2"],
+                               where=f"admin = '{prov['admin']}'")
+    field, wanted = ("region", prov["regions"]) if "regions" in prov else ("iso_3166_2", prov["iso"])
+    missing = set(wanted) - set(p[field])
+    if missing:
+        raise ValueError(f"no {prov['admin']} provinces in Natural Earth {field} {sorted(missing)}")
+    land = shapely.union_all(shapely.make_valid(p[p[field].isin(wanted)].geometry.values))
+    if prov.get("largest_only"):
+        land = max(shapely.get_parts(land), key=lambda g: g.area)
     return land
 
 

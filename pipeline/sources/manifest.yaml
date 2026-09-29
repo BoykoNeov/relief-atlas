@@ -1691,6 +1691,632 @@ sources:
     sha256: 0ce1a69350fc224edd593e04075586a64c1d809c34eb579fd8fb415a2b355d1b
     fetched: 2026-09-28
 
+  # Europe (region europe, ADR 0011). Checksums recorded after the first download. Russia, Spain,
+  # Portugal, Greece and the Caucasus countries (ge, am, az, tr) are listed above.
+  geonames_al:
+    name: GeoNames country dump, Albania
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AL.zip
+    extract: true
+    bytes: 385405
+    sha256: 1e98676931d4f63af7596849d980439927d86f04abf114aa47ab19589f014689
+    fetched: 2026-09-29
+
+  geonames_ad:
+    name: GeoNames country dump, Andorra
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AD.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AD.zip
+    extract: true
+    bytes: 97846
+    sha256: 0d6211502ad8e8d9418c4bb6434096f72f7916fd85b999f18bfec1f398b6a7c3
+    fetched: 2026-09-29
+
+  geonames_at:
+    name: GeoNames country dump, Austria
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AT.zip
+    extract: true
+    bytes: 1566400
+    sha256: 90929a433cd05af5a0e2a6c87d77f88cfacc8fe35e14923ad2a9d4a64fe82df1
+    fetched: 2026-09-29
+
+  geonames_ax:
+    name: GeoNames country dump, Åland
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AX.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AX.zip
+    extract: true
+    bytes: 95159
+    sha256: 79328957047c9e7f893358e8bec57e18c23a9bc5dceb46ee4b874cd4c2587e0a
+    fetched: 2026-09-29
+
+  geonames_ba:
+    name: GeoNames country dump, Bosnia and Herzegovina
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BA.zip
+    extract: true
+    bytes: 1349411
+    sha256: 71f0a5c9109dc4e583c14e824ba2644d2eea844a655e3dc8583f10375bba9d7b
+    fetched: 2026-09-29
+
+  geonames_be:
+    name: GeoNames country dump, Belgium
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BE.zip
+    extract: true
+    bytes: 678019
+    sha256: 743ef5b069261aaddb3835b90cf6b09e3720d88d5b7863ee52cff68fc7de5fc3
+    fetched: 2026-09-29
+
+  geonames_bg:
+    name: GeoNames country dump, Bulgaria
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BG.zip
+    extract: true
+    bytes: 763211
+    sha256: fc69e0ab5b40dda4e7ea1a601bbbd411494452d48ab4cd155c2194f0fc31b05b
+    fetched: 2026-09-29
+
+  geonames_by:
+    name: GeoNames country dump, Belarus
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BY.zip
+    extract: true
+    bytes: 1401192
+    sha256: 18e6b10ae9fefbaaad2b9b3641add910b5138ae420942a1059d1de0722292099
+    fetched: 2026-09-29
+
+  geonames_ch:
+    name: GeoNames country dump, Switzerland
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CH.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CH.zip
+    extract: true
+    bytes: 2701979
+    sha256: 8ff9d63b13ceecc45f6ea69cfd7ef15aa6d371610c53f6f4756254b1776e5ccd
+    fetched: 2026-09-29
+
+  geonames_cz:
+    name: GeoNames country dump, Czechia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CZ.zip
+    extract: true
+    bytes: 1605399
+    sha256: 6c28f38f4fc3ff082062284956d0bf6e1fc676dc39d5604da88d10b8fb83519e
+    fetched: 2026-09-29
+
+  geonames_de:
+    name: GeoNames country dump, Germany
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/DE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/DE.zip
+    extract: true
+    bytes: 7457346
+    sha256: 12e3470c6ede67166e6f805c03d40fc786765e3daba0aaa23163cfab03827241
+    fetched: 2026-09-29
+
+  geonames_dk:
+    name: GeoNames country dump, Denmark
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/DK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/DK.zip
+    extract: true
+    bytes: 472597
+    sha256: bdaf069110ae30e960974cbb56de91a23e349765a5798272376972750e3b1921
+    fetched: 2026-09-29
+
+  geonames_ee:
+    name: GeoNames country dump, Estonia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/EE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/EE.zip
+    extract: true
+    bytes: 556821
+    sha256: 9a568dba3e27beeef5aac77d7ffad96378f39b354409e3a7223bebac7adc7fd3
+    fetched: 2026-09-29
+
+  geonames_fi:
+    name: GeoNames country dump, Finland
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/FI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/FI.zip
+    extract: true
+    bytes: 13938004
+    sha256: 14569c30fe950afcde55b9f187ca800fce0e8ff10b93078cda9bf3c10f27b4ce
+    fetched: 2026-09-29
+
+  geonames_fo:
+    name: GeoNames country dump, Faroe Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/FO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/FO.zip
+    extract: true
+    bytes: 69990
+    sha256: f463aa9ff39ad1d0d703183754b3f73e5e33d2140fab39ea044a54f2649118cc
+    fetched: 2026-09-29
+
+  geonames_fr:
+    name: GeoNames country dump, France
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/FR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/FR.zip
+    extract: true
+    bytes: 7302471
+    sha256: bd202a8eaab290aaaee78a7e22a3791d298a31359e9cc65e0632cccd78fc8e37
+    fetched: 2026-09-29
+
+  geonames_gb:
+    name: GeoNames country dump, United Kingdom
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GB.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GB.zip
+    extract: true
+    bytes: 3639090
+    sha256: 19a9a3b9b3ba62e3de57aec8aa3a4fa28c13a80dfd9a49e4703a1c0a687f65b9
+    fetched: 2026-09-29
+
+  geonames_gg:
+    name: GeoNames country dump, Guernsey
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GG.zip
+    extract: true
+    bytes: 28782
+    sha256: c979c609da3ec48ad242720e3cb8751de1e3614930c8856fff0a3733a8c4945f
+    fetched: 2026-09-29
+
+  geonames_gi:
+    name: GeoNames country dump, Gibraltar
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GI.zip
+    extract: true
+    bytes: 15497
+    sha256: 5d4ce9877b8d65e936d64cffa0701912530f4b65500cfb4de6e74a9487e115f7
+    fetched: 2026-09-29
+
+  geonames_hr:
+    name: GeoNames country dump, Croatia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/HR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/HR.zip
+    extract: true
+    bytes: 800166
+    sha256: 44a43bb3ec1074393120a94349a9594ce7f50b33fb36d3fd3120d6f00b7050d8
+    fetched: 2026-09-29
+
+  geonames_hu:
+    name: GeoNames country dump, Hungary
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/HU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/HU.zip
+    extract: true
+    bytes: 695741
+    sha256: 80c06e2dd47eb7b900b90fad005e9c9defd3d91ace72ac5f6ea9144aa27557e5
+    fetched: 2026-09-29
+
+  geonames_ie:
+    name: GeoNames country dump, Ireland
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IE.zip
+    extract: true
+    bytes: 817600
+    sha256: d28e19dcac0038abf0aa0d863d373dc209be933d165a541493f512a74c9502fc
+    fetched: 2026-09-29
+
+  geonames_im:
+    name: GeoNames country dump, Isle of Man
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IM.zip
+    extract: true
+    bytes: 12698
+    sha256: 0f7e354e1155542eb2024970d82cd0be386ce6ddaca7fbe037dc1fe774097e75
+    fetched: 2026-09-29
+
+  geonames_is:
+    name: GeoNames country dump, Iceland
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IS.zip
+    extract: true
+    bytes: 469626
+    sha256: 6adb054cce70153fce18edaaf8f8fc8cab99bc355ab64d57783e2aa869c03e62
+    fetched: 2026-09-29
+
+  geonames_it:
+    name: GeoNames country dump, Italy
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/IT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/IT.zip
+    extract: true
+    bytes: 4360024
+    sha256: 19406b4c9bcd80ef43c8b03c3d778aeb704776504649c8ceeb43f59312e87bd6
+    fetched: 2026-09-29
+
+  geonames_je:
+    name: GeoNames country dump, Jersey
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/JE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/JE.zip
+    extract: true
+    bytes: 19821
+    sha256: 9211fcf2e741535e4ec24329105ccb700f894129ef5c308ceed1f3aa847469bd
+    fetched: 2026-09-29
+
+  geonames_li:
+    name: GeoNames country dump, Liechtenstein
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LI.zip
+    extract: true
+    bytes: 52203
+    sha256: bd43a15a1d1b3719d29600a576779f8d44171e489476b0ebf1ddd63beb2b899e
+    fetched: 2026-09-29
+
+  geonames_lt:
+    name: GeoNames country dump, Lithuania
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LT.zip
+    extract: true
+    bytes: 1293574
+    sha256: c24a4f79dddf96fb4f6724b5ed53a79310e64fcc9a05cbe7a4a530feddfff27d
+    fetched: 2026-09-29
+
+  geonames_lu:
+    name: GeoNames country dump, Luxembourg
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LU.zip
+    extract: true
+    bytes: 54846
+    sha256: 487e0842f455d9598457fc3df27ebe8c1f8cb999c21f169d4e49486ea9aa72fb
+    fetched: 2026-09-29
+
+  geonames_lv:
+    name: GeoNames country dump, Latvia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LV.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LV.zip
+    extract: true
+    bytes: 1068796
+    sha256: ddcb52833b8971eb17b2627ea80693f67207dcf6c46f5bdb531b53c4950201c2
+    fetched: 2026-09-29
+
+  geonames_mc:
+    name: GeoNames country dump, Monaco
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MC.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MC.zip
+    extract: true
+    bytes: 9030
+    sha256: d54beb2bab7d77cd117825a0e0f5778eadf7aac8bb266e7a2aa68a40dd66581a
+    fetched: 2026-09-29
+
+  geonames_md:
+    name: GeoNames country dump, Moldova
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MD.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MD.zip
+    extract: true
+    bytes: 154753
+    sha256: d1d2e92768a261f1342a2204ca249043ab07e53603f5ec45130c9e49bf5accc3
+    fetched: 2026-09-29
+
+  geonames_me:
+    name: GeoNames country dump, Montenegro
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/ME.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/ME.zip
+    extract: true
+    bytes: 376333
+    sha256: 7363a7a3f1d66cd81ebdaf4a8d96ea637474cab5b31017cd9ea1ae46c1e288b2
+    fetched: 2026-09-29
+
+  geonames_mk:
+    name: GeoNames country dump, North Macedonia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MK.zip
+    extract: true
+    bytes: 926879
+    sha256: 054ce7862600c54c44079eb034dfe99bc1ad78bd3529473f2fa4845335de4402
+    fetched: 2026-09-29
+
+  geonames_mt:
+    name: GeoNames country dump, Malta
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MT.zip
+    extract: true
+    bytes: 106117
+    sha256: 9851e1ff8b2db953ed78e2ed389120b14acc3457284eb569f381e8ff0879eb81
+    fetched: 2026-09-29
+
+  geonames_nl:
+    name: GeoNames country dump, Netherlands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NL.zip
+    extract: true
+    bytes: 726300
+    sha256: 84b94e0f22ef883b44f6f4639dcceb20515475c85959d15b33dbd3607c326486
+    fetched: 2026-09-29
+
+  geonames_no:
+    name: GeoNames country dump, Norway
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NO.zip
+    extract: true
+    bytes: 15771152
+    sha256: 4338414dd6ca6311e9d666cdc4cef98718854395ffd970b2d3652c64b3c9239c
+    fetched: 2026-09-29
+
+  geonames_pl:
+    name: GeoNames country dump, Poland
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PL.zip
+    extract: true
+    bytes: 2017590
+    sha256: e8c6db0998059eb4dab0aea5b80c32d3d499328b73d0bde2e5aa83461484d6c2
+    fetched: 2026-09-29
+
+  geonames_ro:
+    name: GeoNames country dump, Romania
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/RO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/RO.zip
+    extract: true
+    bytes: 2002628
+    sha256: e31d3fdab6682786346ec729a51b043d456e25b97130d0ba8b3644881be8ea34
+    fetched: 2026-09-29
+
+  geonames_rs:
+    name: GeoNames country dump, Serbia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/RS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/RS.zip
+    extract: true
+    bytes: 758066
+    sha256: afbfe24b586d1cbfd37c868ef8507af8928a8150d2f278e2e1307619b933e046
+    fetched: 2026-09-29
+
+  geonames_se:
+    name: GeoNames country dump, Sweden
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SE.zip
+    extract: true
+    bytes: 2611141
+    sha256: fc8a2e07eaa5e3a8e7e28469cfdfc14d40107a867d8a2b7f97bdad0ed060f5e5
+    fetched: 2026-09-29
+
+  geonames_si:
+    name: GeoNames country dump, Slovenia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SI.zip
+    extract: true
+    bytes: 417271
+    sha256: dcb32b8074374957cb6bbc3752eb00680b0ca51b08c4fd2d5fba1210dc6952d5
+    fetched: 2026-09-29
+
+  geonames_sj:
+    name: GeoNames country dump, Svalbard and Jan Mayen
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SJ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SJ.zip
+    extract: true
+    bytes: 196843
+    sha256: cb92de39bdf9d3f054d4d68caabd160a8e70339615736387ea43e31dec20edaa
+    fetched: 2026-09-29
+
+  geonames_sk:
+    name: GeoNames country dump, Slovakia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SK.zip
+    extract: true
+    bytes: 452508
+    sha256: d57aa738efdd607b1e6b2f8349ad2df12192357292e57aea91150ac304c4f6ea
+    fetched: 2026-09-29
+
+  geonames_sm:
+    name: GeoNames country dump, San Marino
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SM.zip
+    extract: true
+    bytes: 12138
+    sha256: 0690848287ee07d3d8642b1973dac0afc985c8df67bc86d329f396556bff6d62
+    fetched: 2026-09-29
+
+  geonames_ua:
+    name: GeoNames country dump, Ukraine
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/UA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/UA.zip
+    extract: true
+    bytes: 2381879
+    sha256: b0efad183ebfcf7dc55c071c735921ca045d308c2816ab5c7eaefdc0a6e68ca9
+    fetched: 2026-09-29
+
+  geonames_va:
+    name: GeoNames country dump, Vatican City
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/VA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/VA.zip
+    extract: true
+    bytes: 12646
+    sha256: 48b277f76c5ae71f89e1358c7a9e8ab0f42fdb43bf401abad7a4164d6a7eaf4c
+    fetched: 2026-09-29
+
+  geonames_xk:
+    name: GeoNames country dump, Kosovo
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/XK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/XK.zip
+    extract: true
+    bytes: 221994
+    sha256: cc98b019c9cc45d54903d6689732bd7bdc03e95f7feff4a7e897876f1b38a278
+    fetched: 2026-09-29
+
   # Wikidata peaks (ADR 0007), a SPARQL snapshot written by pipeline/sources/wikidata.py.
   # Items whose "instance of" (P31) is one of `classes` and whose country (P17) is one of
   # `countries`, with coordinates, best-rank elevation (P2044, normalised to metres), GeoNames ID
@@ -1882,5 +2508,51 @@ sources:
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
     bytes: 1038401
     sha256: 5c11dee031dd2f2db08cee02ea5740c6d573bc168a740b82a4fdfc33bcb98be0
+    fetched: 2026-09-29
+
+  wikidata_peaks_europe:
+    name: Wikidata mountains, summits and volcanoes in Europe
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_peaks
+    path: wikidata/europe/peaks.json
+    classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302]   # as wikidata_peaks_africa
+    # Europe's countries by ISO code (P297), Svalbard's and Jan Mayen's peaks under Norway, the Faroes'
+    # under the Faroe Islands (checked 2026-09-29); the Netherlands as Q55 (the country in Europe), not
+    # the Kingdom (Q29999); Georgia, Armenia, Azerbaijan and Turkey for the Caucasus and East Thrace.
+    countries: &europe_countries [Q222, Q228, Q40, Q184, Q31, Q225, Q219, Q224, Q213, Q35, Q191, Q4628,
+                Q33, Q142, Q183, Q1410, Q41, Q28, Q189, Q27, Q9676, Q38, Q1246, Q211, Q347, Q37, Q32, Q233,
+                Q217, Q235, Q236, Q55, Q221, Q20, Q36, Q45, Q218, Q159, Q238, Q403, Q214, Q215, Q29, Q34,
+                Q39, Q212, Q145, Q237, Q5689, Q785, Q25230, Q230, Q399, Q227, Q43]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 35682054
+    sha256: 52626c8ff76e12cee7484732c128171c121c9bc13c1bb7e2d90e7667ead63be8
+    fetched: 2026-09-29
+
+  wikidata_rivers_europe:
+    name: Wikidata rivers drawn on the Europe map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/europe/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 3771054
+    sha256: e6584e81f332b79eb1abfc32a48eec00799ce1dc8dd624123fb7bdf10ca3da13
+    fetched: 2026-09-29
+
+  wikidata_terrain_europe:
+    name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Europe
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_terrain
+    path: wikidata/europe/terrain.json
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
+    countries: *europe_countries
+    label_languages: [en, fr, de, es, pt, ru, zh, ar]
+    bytes: 1061622
+    sha256: ee3732f4b28193d05c5d681dae85980f9d583d9affdc5ba24646160cae5163a5
     fetched: 2026-09-29
 

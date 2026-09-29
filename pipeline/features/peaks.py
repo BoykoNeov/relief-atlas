@@ -88,7 +88,11 @@ EARTH_M = 2 * math.pi * 6378137
 TOP_PEAKS = 5  # highest peaks listed per range
 # Natural Earth points are read by the region's extent, which reaches other continents' mountains
 # (Asia's takes in Ethiopia); only points this near the region's ranges take part (ADR 0010).
-NE_REACH_DEG = 0.1
+# GeoNames and Wikidata records are read by country, which can reach other continents too (Europe's
+# Spain has the Canaries, and Wikidata gives France items in Algeria); they all take part, but a
+# reviewed pair found only in part is skipped when what was found lies this far from the ranges
+# (ADR 0011).
+REACH_DEG = 0.1
 
 
 # --- reading -------------------------------------------------------------------------------------
@@ -200,8 +204,10 @@ class Groups:
         return list(out.values())
 
 
-def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dict) -> tuple[list[dict], dict]:
-    """Merge the three sources into peak records. Returns (peaks, stats)."""
+def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dict,
+          near=lambda xy: True) -> tuple[list[dict], dict]:
+    """Merge the three sources into peak records. Returns (peaks, stats). `near([[lon, lat], ...])`:
+    whether any of the points lies near the region's ranges."""
     peaks_gn = gn[gn["fcode"].isin(PEAK_CODES)]
     wd_by = {it["qid"]: it for it in wd}
     ne_by = {int(r.ne_id): r for r in ne.itertuples()}
@@ -228,11 +234,23 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
         uf.add(("ne", str(n)))
         if isinstance(r.wikidataid, str):
             uf.union(("ne", str(n)), ("wikidata", r.wikidataid))
+
+    def where(key) -> list[list[float]]:
+        src, i = key
+        if src == "geonames":
+            return [[float(gn.at[i, "lon"]), float(gn.at[i, "lat"])]]
+        if src == "wikidata":
+            return wd_by[i]["coords"]
+        return [[ne_by[int(i)].geometry.x, ne_by[int(i)].geometry.y]]
+
     for keys in overrides["same_peak"]:
         missing = [k for k in keys if k not in uf.parent]
         if len(missing) == len(keys):
             continue  # a peak outside this region's sources
         if missing:
+            found = [k for k in keys if k not in missing]
+            if not any(near(where(k)) for k in found):
+                continue  # a pair of another region, part of it in a dump this one loads (the Canaries in Spain's)
             raise ValueError(f"peak_overrides.yaml: {missing} of {keys} not found in the sources")
         for a, b in zip(keys, keys[1:]):
             uf.union(a, b)
@@ -455,12 +473,14 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     # The region's top ranges (one, or Africa and the island groups): their union is the area peaks are kept in.
     root = shapely.union_all(outlines.loc[[i for i in outlines.index if parent[i] not in outlines.index]].geometry.values)
 
+    shapely.prepare(root)
     gn = read_geonames(gn_srcs)
     wd = read_wikidata(src[cfg["wikidata"]])
     ne = read_natural_earth(src[cfg["natural_earth"]], region["bbox"])
-    ne = ne[shapely.dwithin(root, ne.geometry.values, NE_REACH_DEG)]
+    ne = ne[shapely.dwithin(root, ne.geometry.values, REACH_DEG)]
     overrides = read_overrides(overrides_file)
-    recs, stats = merge(gn, wd, ne, overrides)
+    near = lambda xy: bool(shapely.dwithin(root, shapely.points(xy), REACH_DEG).any())  # noqa: E731
+    recs, stats = merge(gn, wd, ne, overrides, near)
 
     pts = gpd.GeoSeries([shapely.Point(r["coord"]) for r in recs], crs="EPSG:4326")
     inside = pts.within(root).values

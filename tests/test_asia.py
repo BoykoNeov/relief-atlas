@@ -226,7 +226,10 @@ def test_asia_rivers_stage2(tmp_path):
     index = rivers.build(ASIA, id_file=id_file)
     assert id_file.read_bytes() == before, "Asia build added IDs: run `python -m pipeline.features.rivers asia` and commit feature_ids.csv"
     by_qid = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
-    assert index["stats"]["hydrorivers"] == 296 and not index["stats"]["unchecked"]
+    # 296 traced for Asia; the Mzymta, Veleka and Kara reach the sea on European land and are on the
+    # Europe map since ADR 0011 (a river belongs to the map its mouth is on).
+    assert index["stats"]["hydrorivers"] == 293 and not index["stats"]["unchecked"]
+    assert not by_qid.keys() & {"Q1364317", "Q2455311", "Q2425552"}
     # Traced from each of the four HydroRIVERS files: Asia, Siberia, Europe and the Middle East, Australasia.
     for q in ("Q8515", "Q641923", "Q188871", "Q2570778"):   # Kabul, Om, Orontes, Brantas
         assert by_qid[q]["geometry_source"] == "hydrorivers", q

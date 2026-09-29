@@ -59,6 +59,7 @@ RANK_MIN_ZOOM = {6: 5.0, 7: 6.0, 8: 7.0, 9: 7.1}
 # Douglas-Peucker tolerance for traced HydroRIVERS lines: 0.005 deg gives a mean point spacing of
 # 3.4 km, the same as Natural Earth's Maghreb rivers (measured 2026-09-27), so the two look alike.
 SIMPLIFY_DEG = 0.005
+MOUTH_REACH_DEG = 0.05  # a mouth segment this close to the focus land is on it (the sources' coasts differ)
 SOURCE_REACH_KM = 5   # a recorded source point must lie this close to a segment of the basin
 SNAP_KM = 10          # a tributary's end is joined to the drawn river it flows into, if this close
 CUT_KM = 3            # a split's cut point must lie this close to the Natural Earth line
@@ -203,14 +204,29 @@ def read_hydrorivers(srcs: list[dict], bbox) -> gpd.GeoDataFrame:
 
 
 def gapfill_in(region: dict, src: dict, entries: list[dict] | None = None) -> list[dict]:
-    """The gap-fill entries whose mouth segment lies in the region's extent (the list covers every
-    region). `src`: the manifest. Reads only HydroRIVERS' IDs there. None for a region without
-    `hydrorivers`."""
-    ids = set()
-    for s in hydrorivers_ids(region["rivers"]):
-        ids |= set(read_in_bbox(hydrorivers_shp(src[s]), region["bbox"], columns=["HYRIV_ID"],
-                                read_geometry=False)["HYRIV_ID"])
-    return [e for e in (read_gapfill() if entries is None else entries) if e["mouth"] in ids]
+    """The gap-fill entries of the region (the list covers every region): their mouth segment lies
+    in its extent, and on its focus land if it has one (mouths_on_land). `src`: the manifest. Reads
+    only HydroRIVERS' mouth segments there. None for a region without `hydrorivers`."""
+    parts = [read_in_bbox(hydrorivers_shp(src[s]), region["bbox"], columns=["HYRIV_ID"])
+             for s in hydrorivers_ids(region["rivers"])]
+    if not parts:
+        return []
+    segs = gpd.pd.concat(parts).set_index("HYRIV_ID").geometry
+    entries = read_gapfill() if entries is None else entries
+    return mouths_on_land([e for e in entries if e["mouth"] in segs.index], segs, region)
+
+
+def mouths_on_land(entries: list[dict], segs, region: dict) -> list[dict]:
+    """The entries whose mouth segment (in `segs`, HydroRIVERS geometry by ID) is on the region's focus
+    land, all of them for a region without one. A river belongs to the map its mouth lies on (ADR 0010,
+    stage 2): extents overlap (Asia's takes in eastern Europe, Europe's Turkey and the Middle East),
+    and HydroRIVERS' Europe file serves both maps (ADR 0011)."""
+    land = focus(region)
+    if land is None or not entries:
+        return entries
+    shapely.prepare(land)
+    near = shapely.dwithin(land, segs.loc[[e["mouth"] for e in entries]].values, MOUTH_REACH_DEG)
+    return [e for e, ok in zip(entries, near) if ok]
 
 
 def in_region(src: dict, region: dict) -> gpd.GeoDataFrame:
@@ -453,7 +469,8 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     traced, unchecked = [], []
     if hydrorivers_ids(cfg):  # a region without it traces no rivers
         net = Network(read_hydrorivers([src[s] for s in hydrorivers_ids(cfg)], region["bbox"]))
-        traced, unchecked = gapfill_rivers(read_gapfill(gapfill_file), net, ne_all)
+        entries = [e for e in read_gapfill(gapfill_file) if e["mouth"] in net.upland]
+        traced, unchecked = gapfill_rivers(mouths_on_land(entries, net.segs.geometry, region), net, ne_all)
     rivers += traced
 
     missing = [r["wikidata"] for r in rivers if r["wikidata"] and r["wikidata"] not in items]

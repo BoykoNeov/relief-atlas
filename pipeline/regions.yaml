@@ -194,3 +194,81 @@ regions:
     basemap:
       min_zoom: 1
       max_zoom: 6
+
+  # Europe, one map (ADR 0011). Stage 1: every source at continent scale, no new hand review yet;
+  # the reviewed fixes of the other regions apply where they reach (overrides, gap-fill rivers).
+  europe:
+    name: Europe
+    # Not "Europe": GMBA's own group under it is called that, and the breadcrumb would repeat it.
+    top_name: All of Europe
+    top_note: >
+      Groups the mountains of Europe with the ranges and islands the mountain inventory used here
+      (GMBA v2) files elsewhere: the Urals under Siberia, the Caucasus under Western Asia, Iceland,
+      the Faroes and the Azores under the Atlantic, and Svalbard, Jan Mayen, Bear Island, Franz Josef
+      Land and Novaya Zemlya under the Arctic Ocean. The Urals and the Caucasus are shown whole, as on
+      the Asia map, though the usual line between Europe and Asia runs along them. Cyprus, which GMBA
+      files under Europe, is on the Asia map.
+    # Europe, Ural Mountains, Caucasus Mountains, North Atlantic Islands (Iceland, Faroes), Svalbard,
+    # Jan Mayen, Bear Island, Franz Josef Land, Novaya Zemlya, Azores.
+    gmba_root: [12157, 12031, 12686, 14269, 11966, 19108, 19103, 19109, 11679, 14266]
+    gmba_exclude: [12887]   # Cyprus, on the Asia map (ADR 0010)
+    mountains:
+      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+    focus:
+      countries: ne_10m_admin_0_countries
+      continent: Europe
+      # Natural Earth's European countries reach overseas: France to Guiana, the Antilles, Réunion and
+      # Mayotte, the Netherlands to the Caribbean, Norway to Bouvet Island, Spain and Portugal to the
+      # Canaries, Madeira and the Selvagens (Africa's). Everything west of the Azores or south of Crete
+      # (Gavdos, 34.8 N) is cut off.
+      clip: [-32.0, 34.0, 180.0, 90.0]
+      # Natural Earth lists all of Russia under Europe: its European part is added by federal district
+      # (Natural Earth's Volga region includes the Southern and North Caucasian districts and Crimea),
+      # the complement of Asia's, so the two maps meet without a gap.
+      without: [Russia]
+      provinces:
+        - source: ne_10m_admin_1
+          admin: Russia
+          regions: [Central, Northwestern, Volga]
+        # East Thrace: Edirne, Kırklareli, Tekirdağ, and the European sides of Istanbul and Çanakkale
+        # provinces (the largest piece: Anatolia's side, Gökçeada and Bozcaada stay on the Asia map).
+        - source: ne_10m_admin_1
+          admin: Turkey
+          iso: [TR-22, TR-39, TR-59, TR-34, TR-17]
+          largest_only: true
+      islands: [14269, 11966, 19108, 19103, 19109, 11679, 14266]
+    bbox: [-35.0, 30.0, 75.0, 83.0]   # ranges span -31.3..69, 34.8..81.9; the app draws the land beyond it pale
+    peaks:
+      geonames: [geonames_ad, geonames_al, geonames_am, geonames_at, geonames_ax, geonames_az, geonames_ba,
+                 geonames_be, geonames_bg, geonames_by, geonames_ch, geonames_cz, geonames_de, geonames_dk,
+                 geonames_ee, geonames_es, geonames_fi, geonames_fo, geonames_fr, geonames_gb, geonames_ge,
+                 geonames_gg, geonames_gi, geonames_gr, geonames_hr, geonames_hu, geonames_ie, geonames_im,
+                 geonames_is, geonames_it, geonames_je, geonames_li, geonames_lt, geonames_lu, geonames_lv,
+                 geonames_mc, geonames_md, geonames_me, geonames_mk, geonames_mt, geonames_nl, geonames_no,
+                 geonames_pl, geonames_pt, geonames_ro, geonames_rs, geonames_ru, geonames_se, geonames_si,
+                 geonames_sj, geonames_sk, geonames_sm, geonames_tr, geonames_ua, geonames_va, geonames_xk]
+      wikidata: wikidata_peaks_europe
+      natural_earth: ne_10m_elevation_points
+      note: >
+        Peaks listed twice by the sources (a massif next to its own summit, one peak under two
+        spellings or two languages) are not checked yet in Europe, except in the Caucasus's highest
+        peaks, checked for the Asia map, so some may appear twice.
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers_europe
+      # For the rivers traced for the Asia map whose mouths lie in East Thrace (Tundzha, Rezovska, Veleka).
+      hydrorivers: hydrorivers_eu
+      zoom_shift: 2
+      note: >
+        Rivers come from Natural Earth's small-scale map, which lacks many of Europe's smaller rivers;
+        none has been added from other sources yet, except three in European Turkey.
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
+      wikidata: wikidata_terrain_europe
+      note: >
+        Plains, plateaus and lowlands in Europe are shown as the sources list them: none has been
+        checked by hand yet.
+    basemap:
+      min_zoom: 1
+      max_zoom: 6

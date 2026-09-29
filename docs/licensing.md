@@ -32,7 +32,7 @@ Natural Earth region polygons and playas (dry and salt lakes; public domain) giv
 Map attribution short form: "Plains, plateaus, deserts: Natural Earth, Wikidata".
 
 ### Natural Earth countries and provinces
-Which land belongs to a continent comes from Natural Earth's admin-0 countries and, for Russia's Asian part, its admin-1 provinces (`ne_10m_admin_1`, ADR 0010). Public domain like the rest of Natural Earth; the land is drawn but not credited separately.
+Which land belongs to a continent comes from Natural Earth's admin-0 countries and, for Russia's Asian and European parts and European Turkey, its admin-1 provinces (`ne_10m_admin_1`, ADR 0010, ADR 0011). Public domain like the rest of Natural Earth; the land is drawn but not credited separately.
 
 ### GMBA Mountain Inventory v2.0 — CC BY 4.0
 Attribution — both must be cited (wording from earthenv.org/mountains, confirmed 2026-09-26 at download):
