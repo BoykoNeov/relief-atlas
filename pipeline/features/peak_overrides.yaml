@@ -751,7 +751,9 @@ same_peak:
       Mount Hermon (GeoNames, 2,814 m), Mount Hermon Summit (Wikidata) and Natural Earth's
       elevation point Jabal ash Shaykh (Hermon's Arabic name, 2,814 m), all at the summit.
       Natural Earth's point is linked to a copy 29 km to the north-east, dropped under
-      not_a_peak.
+      not_a_peak. The mountain's own item, Mount Hermon (Q215471, 65 articles), joins the group
+      by its GeoNames link and names it, since the peak query matches any country not deprecated
+      (ADR 0010, stage 6).
   - keys: [geonames:1353047, geonames:1476285]
     why: >-
       But Sar and Bot Sar (Western Shiwalik Hills (nn)): two spellings of one name, 1.4 km
@@ -1131,12 +1133,6 @@ not_a_peak:
 # of its records. The name must be one the peak's own records give (a GeoNames name or alternate
 # name, a Wikidata label, a Natural Earth name), or the build stops; the entry picks, never invents.
 # The build prints a note when the rule already gives the name, so the entry can be removed.
-name:
-  - key: geonames:169612
-    name: Mount Hermon
-    why: >-
-      After the merge above, the only Wikidata item in Mount Hermon's group is Q131619088, "Mount
-      Hermon Summit" (one article), whose English label the rule shows. The mountain's own item,
-      Mount Hermon (Q215471, 65 articles, linked to GeoNames 169612), is not in the Asia snapshot:
-      its best-ranked country is "Israeli-occupied territories" (Q575187), which the query's country
-      list does not have. "Mount Hermon" is GeoNames 169612's name.
+# None needed now. The first, Mount Hermon for "Mount Hermon Summit", went when Hermon's own
+# Wikidata item entered the Asia snapshot (ADR 0010, stage 6).
+name: []

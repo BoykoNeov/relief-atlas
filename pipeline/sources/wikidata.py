@@ -30,12 +30,16 @@ RETRIES = 6
 
 ITEMS = """
 SELECT ?item ?coord ?h ?geonames ?sitelinks WHERE {{
-  ?item wdt:P31 wd:{cls} ; wdt:P17 wd:{country} ; wdt:P625 ?coord ; wikibase:sitelinks ?sitelinks .
+  ?item wdt:P31 wd:{cls} ; p:P17 ?cs ; wdt:P625 ?coord ; wikibase:sitelinks ?sitelinks .
+  ?cs ps:P17 wd:{country} ; wikibase:rank ?cr . VALUES ?cr {{ wikibase:NormalRank wikibase:PreferredRank }}
   OPTIONAL {{ ?item p:P2044 ?hs . ?hs a wikibase:BestRank ; psn:P2044/wikibase:quantityAmount ?h . }}
   OPTIONAL {{ ?item wdt:P1566 ?geonames . }}
 }}
 """
 # psn: is the value normalised to SI units, so heights entered in feet come back in metres.
+# The country is any statement not deprecated, not only the best-ranked one (wdt:P17): Mount
+# Hermon's preferred country is "Israeli-occupied territories", with Syria at normal rank, and the
+# best-rank match left it out of the Asia snapshot (ADR 0010, stage 6).
 
 LABELS = """
 SELECT ?item ?lang ?label WHERE {{
@@ -187,9 +191,11 @@ def fetch_peaks(src: dict, dest: Path) -> None:
 
 TERRAIN_ITEMS = """
 SELECT ?item ?coord WHERE {{
-  ?item wdt:P31 wd:{cls} ; wdt:P17 wd:{country} ; wdt:P625 ?coord .
+  ?item wdt:P31 wd:{cls} ; p:P17 ?cs ; wdt:P625 ?coord .
+  ?cs ps:P17 wd:{country} ; wikibase:rank ?cr . VALUES ?cr {{ wikibase:NormalRank wikibase:PreferredRank }}
 }}
 """
+# Countries as in ITEMS: any statement not deprecated.
 TERRAIN_PROPS = [
     ("instance_of", "P31", "ps:P31", BEST, None),
     ("countries", "P17", "ps:P17", BEST, None),

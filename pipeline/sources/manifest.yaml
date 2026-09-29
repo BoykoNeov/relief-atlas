@@ -1696,6 +1696,10 @@ sources:
   # `countries`, with coordinates, best-rank elevation (P2044, normalised to metres), GeoNames ID
   # (P1566), sitelink count, and labels. The query text is saved inside the snapshot file.
   # Items without a country statement are missed; GeoNames covers those.
+  # Since 2026-09-29 the country is any P17 statement not deprecated; before, only the best-ranked
+  # (wdt:P17), which left out Mount Hermon (ADR 0010, stage 6). Only the Asia peak snapshot was
+  # taken again: on 2026-09-29 the older query missed no item of the Atlas and Africa peak and
+  # terrain snapshots, nor of the Asia terrain one (checked against Wikidata that day).
   wikidata_peaks:
     name: Wikidata mountains and summits in the Atlas countries
     licence: CC0
@@ -1736,7 +1740,8 @@ sources:
   # Tademait: plateau, Tanezrouft: desert, Erg Chech: erg, Hamada du Draa: hamada, Chott Melrhir:
   # chott), not recalled. Per item: classes, countries, coordinates, stated area (P2046) and
   # elevation (P2044) in SI units, GeoNames ID, sitelinks, labels. A region's outlines changing
-  # needs a new snapshot: delete the file.
+  # needs a new snapshot: delete the file. Countries as for peaks: any statement not deprecated
+  # since 2026-09-29; the three terrain snapshots predate that, and missed nothing by it (see there).
   wikidata_terrain:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in the north-west African countries
     licence: CC0
@@ -1842,15 +1847,16 @@ sources:
     snapshot: true
     query: fetch_peaks
     path: wikidata/asia/peaks.json
+    # any country not deprecated (above): adds Mount Hermon and three Crimean peaks (outside the map)
     classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302]   # as wikidata_peaks_africa
     countries: &asia_countries [Q878, Q889, Q399, Q227, Q902, Q398, Q921, Q917, Q148, Q229, Q23681, Q230,
                 Q41, Q8646, Q252, Q801, Q668, Q796, Q794, Q810, Q17, Q813, Q424, Q423, Q884, Q817, Q232,
                 Q819, Q822, Q854, Q836, Q711, Q14773, Q826, Q833, Q837, Q842, Q928, Q843, Q219060, Q846,
                 Q159, Q851, Q334, Q858, Q869, Q863, Q574, Q874, Q43, Q865, Q265, Q881, Q805]
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 39825992
-    sha256: 2d15a70563c7fd24e639e9c3d4be6e47bbb7e0a3de2042c319ce63731613c223
-    fetched: 2026-09-28
+    bytes: 39828431
+    sha256: 8105aa71531aec71916ecd31ed987e449ce6622929d23f2c78dc35b557ec3fff
+    fetched: 2026-09-29
 
   wikidata_rivers_asia:
     name: Wikidata rivers drawn on the Asia map, and their tributaries
