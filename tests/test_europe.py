@@ -167,3 +167,14 @@ def test_terek_is_on_the_europe_map_only():
     assert len(terek) == 1 and terek[0].get("checked")
     assert rivers.gapfill_in(EUROPE, SOURCES, terek) == terek
     assert rivers.gapfill_in(load_region("asia"), SOURCES, terek) == []
+
+
+def test_peak_overrides_never_merge_a_dropped_record():
+    from pipeline.features import peaks
+
+    o = peaks.read_overrides()
+    merged = {k for keys in o["same_peak"] for k in keys}
+    assert not merged & o["not_a_peak"]                 # the merge would silently not happen
+    # Europe's review (ADR 0011, stage 2): the climbing route Wikidata gives Mont Blanc's height, and
+    # Mount Yamantau's GeoNames record 66 km from the summit.
+    assert {("wikidata", "Q102174232"), ("geonames", "873774")} <= o["not_a_peak"]

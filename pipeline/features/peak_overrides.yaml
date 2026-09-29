@@ -1105,6 +1105,991 @@ same_peak:
       apart. Found by the second run of the review, after the first merges changed the Izu
       Peninsula's list of highest peaks.
 
+  # Europe (ADR 0011, stage 2). Reviewed as Asia's stage 3: pairs in which one record is among the
+  # five highest peaks of a range, within 3 km and 40 m of height (or 1.5 km where one has no
+  # height), and every Natural Earth elevation point that matched no other record: 3,462 pairs, all
+  # read. Names in scripts or languages the app does not show were read from Wikidata's labels. A
+  # massif, range or mountain listed next to its own summit is merged when the record names the
+  # summit as such or stands at its point and height; the merged peak takes the name of its
+  # best-known Wikidata item. Distinct named summits of one mountain stay (Piz Bernina and La
+  # Spedla, Maglić and Crnogorski Maglić, Dufourspitze and Dunantspitze). Every merge that moved a
+  # peak more than 1 km was measured; where GeoNames' model height at the new point lay far below the
+  # summit, the badly placed record is dropped instead (below).
+  - keys: [geonames:3180533, geonames:6932185]
+    why: >-
+      Carè Alto twice: Monte Carè Alto (3,463 m) and Carè Alto (3,465 m, 13 sitelinks), 220 m
+      apart.
+  - keys: [geonames:6954062, geonames:10376243]
+    why: >-
+      I Vancori is the summit of Stromboli (924 m; Mount Stromboli 926 m), 320 m apart.
+  - keys: [geonames:11820361, wikidata:Q1635935]
+    why: >-
+      Monte Sacro and Monte Gelbison are one mountain (1,705 m), 1.6 km apart.
+  - keys: [geonames:2777656, geonames:2883529]
+    why: >-
+      Krottenkopf and GeoNames' Krotten-Kopf (no height), 30 m apart.
+  - keys: [geonames:2874594, geonames:3336579]
+    why: >-
+      Mädelegabel twice in GeoNames (2,645 and 2,644 m), 30 m apart.
+  - keys: [geonames:2916098, wikidata:Q57278337]
+    why: >-
+      Großer Rachel and "Gipfelklippen des Großen Rachel", its summit crags, 10 m apart.
+  - keys: [geonames:6933820, geonames:6933821]
+    why: >-
+      La Spedla (Romansh) and Spalla (Italian): Piz Bernina's south summit, 4,020 m, one
+      point. Piz Bernina stays.
+  - keys: [geonames:3186624, geonames:3339758]
+    why: >-
+      Zekova Glava twice in GeoNames, 100 m apart.
+  - keys: [geonames:3150611, geonames:9134265]
+    why: >-
+      Kaldeklettane twice in GeoNames, 720 m apart, one model height (1,146 m).
+  - keys: [geonames:2632380, wikidata:Q97257788]
+    why: >-
+      Búrfell á Mývatnsöræfum (953 m) and an item labelled only Búrfell (Icelandic) and 布尔山
+      (955 m), 490 m apart.
+  - keys: [geonames:2916545, wikidata:Q57277391]
+    why: >-
+      Großer Arber and "Gipfel des Großen Arber mit Richard-Wagner-Kopf", its summit, 210 m
+      apart.
+  - keys: [geonames:3006192, wikidata:Q131983379]
+    why: >-
+      Le Fauteuil is the summit block of La Tournette (2,350 m), 60 m apart.
+  - keys: [geonames:12172891, wikidata:Q117709820]
+    why: >-
+      Grúň twice (GeoNames 901 m; a Slovak-labelled item), 10 m apart.
+  - keys: [geonames:13118711, wikidata:Q117709987]
+    why: >-
+      Čierna hora twice (GeoNames 1,025 m; a Slovak-labelled item), 20 m apart.
+  - keys: [geonames:12212820, wikidata:Q117709991]
+    why: >-
+      Široká hora twice (GeoNames 985 m; a Slovak-labelled item), 210 m apart.
+  - keys: [geonames:724334, geonames:6285591]
+    why: >-
+      Lackowa twice in GeoNames (one without height), 1.1 km apart.
+  - keys: [geonames:3033319, wikidata:Q3964650]
+    why: >-
+      Sommet Bernarde and Sommet de la Bernarde, 1,941 m, 310 m apart.
+  - keys: [geonames:733015, geonames:8629917]
+    why: >-
+      Botev Peak twice (Botev vrah, 2,376 m), 100 m apart.
+  - keys: [geonames:2629761, wikidata:Q298119]
+    why: >-
+      Öræfajökull, the volcano, with the height of its summit Hvannadalshnúkur (2,110 m), 2.2
+      km away.
+  - keys: [geonames:2976458, geonames:6932127]
+    why: >-
+      Le Grand Piton is the summit of the Salève (1,379 m), 140 m apart.
+  - keys: [geonames:12217223, wikidata:Q11710396]
+    why: >-
+      Hýrová and Hyrová, 20 m apart.
+  - keys: [geonames:681802, wikidata:Q12743747]
+    why: >-
+      Cândrelu (GeoNames, no height) and Vârful Cindrel (2,245 m), 550 m apart.
+  - keys: [geonames:11494853, wikidata:Q5731616]
+    why: >-
+      GeoNames' "Caderiao" (Corvo's Caldeirão) at the point and height of Morro dos Homens
+      (718 m), 40 m apart.
+  - keys: [geonames:12122378, wikidata:Q3925671]
+    why: >-
+      Punta Gelas di Lourousa twice (3,261 m), 30 m apart.
+  - keys: [geonames:261823, geonames:8224642]
+    why: >-
+      Timios Stavros is the summit of Mount Ida (Psiloritis, 2,456 m), 40 m apart.
+  - keys: [geonames:2997287, wikidata:Q1804191]
+    why: >-
+      Mont Lozère's summit, Sommet de Finiels (1,699 m), twice, 20 m apart.
+  - keys: [geonames:2763509, geonames:2608615]
+    why: >-
+      GeoNames' "Tor" (no height) at Torstein's point (model height 2,055 m for both).
+  - keys: [geonames:3226039, geonames:12541358]
+    why: >-
+      Aroo and Arroo Mountain (523 m), 530 m apart.
+  - keys: [geonames:3307282, geonames:9881921]
+    why: >-
+      Ardloughnabrackbaddy is Aghla Beg's summit (603 m), 30 m apart.
+  - keys: [geonames:252886, wikidata:Q31086947]
+    why: >-
+      Afendis Kavousi is the summit of Thrypti (1,476 m), 30 m apart.
+  - keys: [geonames:3204421, wikidata:Q2887748]
+    why: >-
+      Veliki Bat and Bat (1,853 and 1,854 m), 160 m apart.
+  - keys: [geonames:6931351, wikidata:Q122453923]
+    why: >-
+      Le Veyou is the highest summit of Les Trois Becs (1,589 m), 180 m apart.
+  - keys: [geonames:411943, wikidata:Q2168190]
+    why: >-
+      Profitis Ilias is the summit of Nisyros (698 m), 530 m apart.
+  - keys: [geonames:3138021, geonames:9136014]
+    why: >-
+      Stortoppen is Snøhetta's summit (no height; the same point).
+  - keys: [geonames:3203879, geonames:3317956]
+    why: >-
+      GeoNames' and Natural Earth's "Durmitor", the massif, at the point and height of its
+      summit Bobotov Kuk (2,522 m), 110 m apart.
+  - keys: [geonames:3186569, wikidata:Q4536036]
+    why: >-
+      Žep is the summit of Javor (1,537 m), one point.
+  - keys: [geonames:3212991, wikidata:Q3499639]
+    why: >-
+      Veliki Stolac and Stolac (1,675 and 1,673 m), 90 m apart.
+  - keys: [geonames:731320, wikidata:Q12277134]
+    why: >-
+      Golyama Vashkadalnitsa, in Latin and Cyrillic, 310 m apart.
+  - keys: [geonames:683474, geonames:8741048]
+    why: >-
+      Budac and Budacu, 930 m apart.
+  - keys: [geonames:3219740, wikidata:Q3698277]
+    why: >-
+      Cima Monfalcon (Monfalcon di Montanaia) and Croda Montanaia, 2,548 m, 130 m apart.
+  - keys: [geonames:6693996, wikidata:Q18397481]
+    why: >-
+      La Galera twice (959 and 969 m), 50 m apart.
+  - keys: [geonames:256323, wikidata:Q734559]
+    why: >-
+      Ochi twice (Ochi Oros; Ochi Mountains, 15 sitelinks), 1,398 m, 30 m apart.
+  - keys: [geonames:263044, geonames:11287748]
+    why: >-
+      GeoNames' "Delphi" is Dirfi's summit (Delfi, 1,743 m), 110 m apart.
+  - keys: [geonames:791804, geonames:833042]
+    why: >-
+      Crni Vrh twice in GeoNames (1,223 and 1,209 m), 200 m apart.
+  - keys: [geonames:3139091, wikidata:Q31081381]
+    why: >-
+      Skeikampen twice, at one point.
+  - keys: [geonames:3154040, geonames:3155343]
+    why: >-
+      Gråhøgda is the summit of Hummelfjell (1,543 and 1,544 m), 30 m apart.
+  - keys: [geonames:9148088, geonames:9150005]
+    why: >-
+      Napuren and Nopuren, one mountain in two spellings (1,284 and 1,260 m), 110 m apart.
+  - keys: [geonames:672418, geonames:8133401]
+    why: >-
+      Negoiu Peak twice (Vf. Negoiu, 2,535 m), 660 m apart.
+  - keys: [geonames:3172826, wikidata:Q92192026]
+    why: >-
+      Montenero (GeoNames, no height) and Monte Nero in the Gargano (1,014 m), 1.3 km apart.
+  - keys: [geonames:676581, wikidata:Q12743765]
+    why: >-
+      Gugu twice (Vârful Gugu, 2,291 m), 20 m apart.
+  - keys: [geonames:783061, wikidata:Q110802374]
+    why: >-
+      Tsouka Petsik (Tsoukaretsik) is the summit of Grammos (2,520 m), 10 m apart.
+  - keys: [geonames:9141026, wikidata:Q27500358]
+    why: >-
+      Mosfjell and Mosfjellet (530 m), 30 m apart.
+  - keys: [geonames:3136187, wikidata:Q56404909]
+    why: >-
+      Storhøgda twice (1,189 m), 20 m apart.
+  - keys: [geonames:9135657, wikidata:Q17772964]
+    why: >-
+      Fokstuguhøi and Fokstuguhøin, one name (1,716 m), 2.8 km apart.
+  - keys: [geonames:2629539, wikidata:Q97258896]
+    why: >-
+      Jörundur twice (813 m), 440 m apart.
+  - keys: [geonames:9149865, geonames:3212646]
+    why: >-
+      Blåtuva is the top of Blåfjellet (460 m), 20 m apart.
+  - keys: [geonames:3136425, geonames:9150357]
+    why: >-
+      Store Isdølnut and Isdølnuten (1,600 m), 450 m apart.
+  - keys: [geonames:9133607, wikidata:Q11251064]
+    why: >-
+      Bukkeskinnshjellane twice (1,760 m), one point.
+  - keys: [geonames:676306, geonames:8224242]
+    why: >-
+      Harghita-Mădăraș twice (1,800 m), 390 m apart.
+  - keys: [geonames:2673126, geonames:2707746]
+    why: >-
+      Stora Härjångsstöten is the summit of Härjångsfjället (1,626 m), one point.
+  - keys: [geonames:255976, wikidata:Q215516]
+    why: >-
+      Paliovouna is the summit of Mount Helicon (1,748 m). The item's GeoNames record (262733,
+      dropped below) lies 1.1 km from it and 8.7 km from the item's own point.
+  - keys: [geonames:3152435, wikidata:Q4575752]
+    why: >-
+      Høgfjellet and Høgfjell (1,009 m), 1.4 km apart.
+  - keys: [geonames:2872147, geonames:2892508]
+    why: >-
+      Kasseler Kuppe is the summit of the Hoher Meissner (753 and 754 m), 560 m apart.
+  - keys: [geonames:3141655, wikidata:Q11998043]
+    why: >-
+      Roanfjell and Roan (1,192 m), 530 m apart.
+  - keys: [geonames:3193886, wikidata:Q6593621]
+    why: >-
+      Sveti Mikul is the summit of Osorščica (557 and 588 m), 1.3 km apart.
+  - keys: [geonames:3199040, geonames:3199041]
+    why: >-
+      Ivanšćica twice in GeoNames (1,059 and 1,061 m), 520 m apart.
+  - keys: [geonames:781711, wikidata:Q7492257]
+    why: >-
+      Maja e Shebenikut and Shebenik, one mountain (2,250 and 2,261 m), 830 m apart.
+  - keys: [geonames:796357, wikidata:Q36625797]
+    why: >-
+      Strižek, in Latin and Cyrillic (2,233 m), 30 m apart.
+  - keys: [geonames:3041983, geonames:3042020]
+    why: >-
+      Haakon VII Toppen is the summit of Beerenberg (2,277 m), 550 m apart.
+  - keys: [geonames:2725367, wikidata:Q12011594]
+    why: >-
+      Årje Saulo and Årjep Sávllo (1,715 and 1,718 m), 20 m apart.
+  - keys: [geonames:3140065, wikidata:Q19387726]
+    why: >-
+      Satertind twice (1,623 m), 710 m apart.
+  - keys: [geonames:3161564, geonames:9142914, wikidata:Q11249082]
+    why: >-
+      Bierdnačokka, Bærgna and Biergŋátjåhkkå, one mountain (1,709 m) in three spellings, at
+      one point.
+  - keys: [geonames:3146108, geonames:3146109]
+    why: >-
+      Melkfjellet twice in GeoNames, at one point.
+  - keys: [geonames:3198442, geonames:12440217]
+    why: >-
+      Vranilac is the summit of Kalnik (642 and 643 m), 290 m apart.
+  - keys: [geonames:516079, wikidata:Q4332472]
+    why: >-
+      Gora Okat'yeva, in Latin and Cyrillic (599 m), 390 m apart.
+  - keys: [geonames:3188343, geonames:11288835]
+    why: >-
+      Vasojevićki Kom twice (Kom Vasojevića, 2,461 m), 290 m apart.
+  - keys: [geonames:784093, wikidata:Q59943531]
+    why: >-
+      Volčak, in Latin and Cyrillic (1,159 m), 130 m apart.
+  - keys: [geonames:829611, geonames:787980]
+    why: >-
+      Milanov Vrh is the former name of Pančić's Peak (2,017 m), 140 m apart.
+  - keys: [geonames:725089, wikidata:Q114959191]
+    why: >-
+      Brada twice (1,112 m), 100 m apart.
+  - keys: [geonames:3059914, wikidata:Q114959219]
+    why: >-
+      Hošková twice (1,116 m), 170 m apart.
+  - keys: [geonames:3141166, geonames:9140875]
+    why: >-
+      Rotfjell and Råaktjoentjahke (its South Sami name), 1,120 m, 50 m apart.
+  - keys: [geonames:3141772, geonames:3141773]
+    why: >-
+      Risfjellet twice in GeoNames, 20 m apart.
+  - keys: [geonames:3138883, geonames:9149006]
+    why: >-
+      Skjemmehorgi is the top of Skjemmene (1,280 m), 450 m apart.
+  - keys: [geonames:3150459, wikidata:Q21474033]
+    why: >-
+      Kopparen twice (483 m), 110 m apart.
+  - keys: [geonames:3057958, wikidata:Q12047620]
+    why: >-
+      Pupov Vrch and Pupov (1,096 m), 210 m apart.
+  - keys: [geonames:655852, geonames:9146453]
+    why: >-
+      Korkea-Jehkas and Jiehkkáš, Finnish and Sami names (960 m), 470 m apart.
+  - keys: [geonames:724918, wikidata:Q24944900]
+    why: >-
+      Danava and Danawa (841 m), 450 m apart.
+  - keys: [geonames:3156945, geonames:9140109]
+    why: >-
+      Fløyen is the top of Fløyfjellet (550 m), 340 m apart.
+  - keys: [geonames:2734433, geonames:12324217]
+    why: >-
+      Serra de São Mamede de Penafiel and GeoNames' viewpoint on it (743 m), 520 m apart.
+  - keys: [geonames:3057835, wikidata:Q2535894]
+    why: >-
+      Roštún is the other name of Vápenná (752 m), 20 m apart.
+  - keys: [geonames:784573, wikidata:Q1558042]
+    why: >-
+      Veliki Liškovac and Liškovac (803 m), 40 m apart.
+  - keys: [geonames:9144552, wikidata:Q5404719]
+    why: >-
+      Higravstinden and Higravtindan (1,138 m), 150 m apart.
+  - keys: [geonames:3183190, geonames:11821091]
+    why: >-
+      Monte Alpi twice in GeoNames (M. Alpi; 1,900 m), 900 m apart. Santa Croce, its other
+      summit, stays.
+  - keys: [geonames:2673563, wikidata:Q139979329]
+    why: >-
+      Stora Anahögen and Stor-Anahögen (1,423 m), 310 m apart.
+  - keys: [geonames:782281, wikidata:Q6827973]
+    why: >-
+      Maja e Micekut and Micekus, one mountain (2,084 m), 110 m apart.
+  - keys: [geonames:11494612, wikidata:Q2645930]
+    why: >-
+      Peña Santa de Castilla and Torre Santa (2,596 m), 160 m apart.
+  - keys: [geonames:13264343, wikidata:Q112786942]
+    why: >-
+      Alto de Budogia and Budogia (2,368 and 2,370 m), 50 m apart.
+  - keys: [geonames:11494593, wikidata:Q5406439]
+    why: >-
+      Cochillón o Peña del Pando and Cuchillón (2,174 and 2,179 m), 20 m apart.
+  - keys: [geonames:13580407, wikidata:Q3054050]
+    why: >-
+      Pico de les Espades and Espadas Peak (3,328 and 3,332 m), 130 m apart.
+  - keys: [geonames:12541434, wikidata:Q56401306]
+    why: >-
+      Pic dels Gorgs twice (2,851 and 2,843 m).
+  - keys: [geonames:6269491, geonames:12541635]
+    why: >-
+      Pic de Noufonts and Pic de les Nou Fonts (2,861 m), 780 m apart.
+  - keys: [geonames:3183125, geonames:11592140]
+    why: >-
+      GeoNames' "Majella", the massif, at the height of its summit Monte Amaro (2,793 m), 330
+      m apart.
+  - keys: [geonames:11436580, wikidata:Q12281701]
+    why: >-
+      Ilyov Vrah, in Latin and Cyrillic (1,803 m), 20 m apart.
+  - keys: [geonames:2988227, geonames:12558085]
+    why: >-
+      Puigpedrós twice in GeoNames (2,915 m), 1.4 km apart.
+  - keys: [geonames:3029061, wikidata:Q18415042]
+    why: >-
+      Pic Cambalès twice (2,965 m), 1.1 km apart.
+  - keys: [geonames:670808, geonames:13516487]
+    why: >-
+      Pietrosul is the summit of Muntele Bardău (1,643 m), 930 m apart.
+  - keys: [geonames:11494576, wikidata:Q1520376]
+    why: >-
+      Torre Cerredo twice: GeoNames' Torrecerredo at the summit (2,648 m) and the Wikidata
+      item and Natural Earth point, whose GeoNames record (3107847, dropped below) lies 5.9 km
+      east.
+  - keys: [geonames:13264328, wikidata:Q112784485]
+    why: >-
+      Pics de Pèneblanque and Peneblanque (2,385 m), 180 m apart.
+  - keys: [wikidata:Q9311691, wikidata:Q9311687]
+    why: >-
+      Rogacz twice in Wikidata (one labelled "Rogacz (898 m n.p.m)"), at one point.
+  - keys: [geonames:3105977, geonames:3105978]
+    why: >-
+      Pique Longue is the summit of the Vignemale (3,299 and 3,298 m), 830 m apart.
+  - keys: [geonames:12718454, wikidata:Q66619081]
+    why: >-
+      Ihatea Hegoa and Ihatea / Ozagaña (1,284 m), 20 m apart.
+  - keys: [geonames:3017379, geonames:12541491, wikidata:Q31073887]
+    why: >-
+      Roc de Frausa and its summit, named Roc del Comptador (1,451 m) and Roc de l'Escofet
+      (1,446 m), all within 50 m.
+  - keys: [geonames:6695484, wikidata:Q47170855]
+    why: >-
+      Puig del Roc Negre and Roc Negre (2,714 m), one point.
+  - keys: [geonames:3149579, geonames:9140578]
+    why: >-
+      Kolsvikfjellet and Kollsvikfjellet (800 m), 40 m apart.
+  - keys: [geonames:3123752, wikidata:Q12256603]
+    why: >-
+      Ekaitza twice (1,046 and 1,047 m), 320 m apart.
+  - keys: [geonames:8426376, geonames:2994089, wikidata:Q3519093]
+    why: >-
+      Testavoyre is the summit of Mont Meygal (1,436 m, 90 m apart); GeoNames' Montagne du
+      Meygal (no height) is the mountain, 670 m away.
+  - keys: [geonames:780822, geonames:9146519]
+    why: >-
+      Baeccegel and Beahcegealháldi, spellings of one name (1,324 m), 120 m apart.
+  - keys: [geonames:3146035, geonames:9134986]
+    why: >-
+      Memurutindene (the peaks, no height) with their summit Store Memurutinden (2,365 m), 320
+      m apart.
+  - keys: [geonames:786939, wikidata:Q1288045]
+    why: >-
+      Pogled is the summit of Mokra Gora (2,156 m), 160 m apart.
+  - keys: [geonames:12534906, wikidata:Q140589380]
+    why: >-
+      Gorramakil twice (1,087 and 1,086 m), one point.
+  - keys: [wikidata:Q2415466, wikidata:Q136697336]
+    why: >-
+      Les Bosses, the ridge, with the height of its top, the Petite Bosse (4,547 m), 150 m
+      apart.
+  - keys: [wikidata:Q660633, geonames:2522868]
+    why: >-
+      Punta Trebina Longa is the summit of Monte Arci (813 and 812 m), 1.2 km apart.
+  - keys: [geonames:3019084, wikidata:Q25675299]
+    why: >-
+      Mont Falo and Capu Falu, French and Corsican names (2,540 m), 90 m apart.
+  - keys: [wikidata:Q1077628, geonames:6424343, geonames:3177069]
+    why: >-
+      Montiferru, the massif (1,050 m), with its summit Monte Urtigu (70 m apart) and
+      GeoNames' Monte Ferru (no height, 1.3 km).
+  - keys: [geonames:11494609, wikidata:Q3326787]
+    why: >-
+      Pico Teleno and Teleno (2,183 and 2,188 m), 170 m apart.
+  - keys: [geonames:11494598, wikidata:Q5495088]
+    why: >-
+      La Cotorra is the summit of Humión (1,437 m), 40 m apart.
+  - keys: [geonames:3104364, wikidata:Q9097437]
+    why: >-
+      Alto de Zalama and Zalama (1,336 m), 300 m apart.
+  - keys: [geonames:3125105, wikidata:Q112785116]
+    why: >-
+      Monte Chucho Alto and Txutxu, Spanish and Basque names (932 m), 840 m apart.
+  - keys: [geonames:3168674, wikidata:Q132559236]
+    why: >-
+      Monte Salerio twice (no height), 1.0 km apart.
+  - keys: [geonames:3165938, wikidata:Q8545690]
+    why: >-
+      Monte Tancia twice (1,292 m), 1.5 km apart.
+  - keys: [geonames:3170582, wikidata:Q3861847]
+    why: >-
+      Monte Pizzuto twice (1,288 m), 250 m apart.
+  - keys: [geonames:2525484, geonames:8131457]
+    why: >-
+      Rocca Busambra twice in GeoNames (1,613 m), 620 m apart.
+  - keys: [geonames:3169164, geonames:3168448]
+    why: >-
+      Monte Santa Croce is the summit of Roccamonfina (1,005 m), one point.
+  - keys: [geonames:8299581, wikidata:Q20723526]
+    why: >-
+      Montgrand and Puech de Montgrand (1,267 and 1,269 m), one point.
+  - keys: [geonames:9252041, geonames:9252042]
+    why: >-
+      Signal des Béguines and Jouc de l'Aigle, two names of the Sainte-Baume's highest point
+      (1,148 m), 1.2 km apart.
+  - keys: [geonames:3198329, geonames:3340164]
+    why: >-
+      Zagradac is the summit of Kapa Moračka (2,216 m), 330 m apart.
+  - keys: [geonames:256236, wikidata:Q1471677]
+    why: >-
+      Kissavos is Mount Ossa (1,978 m), 1.4 km apart.
+  - keys: [geonames:363279, wikidata:Q20578995]
+    why: >-
+      Stugara is the summit of Mourgana (1,806 m), 390 m apart.
+  - keys: [geonames:12607409, wikidata:Q3776468]
+    why: >-
+      Sliabh Bearnach and Slieve Bearnagh (739 and 727 m), 100 m apart.
+  - keys: [geonames:3115479, wikidata:Q18008657]
+    why: >-
+      Tossal de la Nevera twice (1,286 m), 10 m apart.
+  - keys: [geonames:3144983, geonames:9142329]
+    why: >-
+      Nasa Mountain and Násavárri, its Sami name (1,211 m), 130 m apart.
+  - keys: [geonames:3159516, wikidata:Q101427133]
+    why: >-
+      Čorras and Tjårrås, two Sami spellings (1,020 m), one point.
+  - keys: [geonames:783353, wikidata:Q14933109]
+    why: >-
+      Maja e Dhembelit and Mount Dhëmbel (2,080 and 2,050 m), 770 m apart.
+  - keys: [geonames:12541292, wikidata:Q13157137]
+    why: >-
+      Coire na Binne and Corranabinnia (714 m), 10 m apart.
+  - keys: [geonames:6619333, wikidata:Q3676768]
+    why: >-
+      Pluderspitz and Cima Stubele, German and Italian names (2,671 m), 70 m apart.
+  - keys: [geonames:9147558, geonames:780144]
+    why: >-
+      Duolbagaisa and Flattind, Sami and Norwegian names ("flat peak"; 672 m), one point.
+  - keys: [geonames:2703089, wikidata:Q23845826]
+    why: >-
+      Jenjenjetjem and Jiengejehtseme, spellings of one Sami name (1,451 and 1,477 m), 650 m
+      apart.
+  - keys: [geonames:3202361, wikidata:Q341650]
+    why: >-
+      Črni Vrh and Black Peak (1,543 m), 290 m apart.
+  - keys: [geonames:11494587, wikidata:Q12257047, geonames:3120233]
+    why: >-
+      Erlo twice (1,030 and 1,026 m, one point), the summit of Izarraitz (GeoNames' massif
+      point, 2 km away).
+  - keys: [geonames:829514, geonames:860946]
+    why: >-
+      Paštrik twice in GeoNames, 910 m apart.
+  - keys: [geonames:6934225, geonames:3173892, wikidata:Q3925700]
+    why: >-
+      Punta Penia, the Marmolada's summit, three times (Monte Marmolada, La Marmolada;
+      3,342-3,343 m), within 100 m.
+  - keys: [geonames:6324448, geonames:13264326]
+    why: >-
+      Mesa de los Tres Reyes and Pic des Trois Rois (2,446 and 2,444 m), 350 m apart.
+  - keys: [wikidata:Q31243910, geonames:869664, ne:1159106627]
+    why: >-
+      Mount Kruzenshtern, Gora SGE and Natural Earth's Gora Sedova: Novaya Zemlya's highest
+      point (1,547-1,549 m), within 900 m.
+  - keys: [geonames:731378, wikidata:Q12277096]
+    why: >-
+      Golak, in Latin and Cyrillic (1,639 m), 190 m apart.
+  - keys: [geonames:790859, wikidata:Q20935963]
+    why: >-
+      Džami Tepe twice, one point.
+  - keys: [geonames:6285559, wikidata:Q16539710]
+    why: >-
+      Diablak is the summit of Babia Góra (1,725 m), 10 m apart.
+  - keys: [geonames:3188229, geonames:3204208]
+    why: >-
+      GeoNames' Bijela Gora, the upland, at the height of its summit Velika Jastrebica (1,862
+      m), 650 m apart.
+  - keys: [geonames:6693478, wikidata:Q125306332]
+    why: >-
+      Zufallspitzen and Hintere Zufallspitze (3,757 m), 20 m apart.
+  - keys: [geonames:731106, geonames:12902729]
+    why: >-
+      Gotsev Vrah twice in GeoNames (2,212 m), 790 m apart.
+  - keys: [geonames:727321, wikidata:Q12299283]
+    why: >-
+      Vrŭkh Sharban and Shabran, one name (2,195 m), 870 m apart.
+  - keys: [wikidata:Q1142637, wikidata:Q3442074]
+    why: >-
+      Saukampen twice in Wikidata, once for each municipality it stands in (Lom, Nord-Fron;
+      1,684 and 1,659 m), 20 m apart.
+  - keys: [geonames:602211, geonames:602318]
+    why: >-
+      Tsåktso and Tjåktso, two spellings (1,119 m), 230 m apart.
+  - keys: [geonames:3150853, wikidata:Q11978521]
+    why: >-
+      Jerta twice (1,428 m), 20 m apart.
+  - keys: [geonames:642952, geonames:635134]
+    why: >-
+      Taivaskero is the summit of Pallastunturi (809 and 807 m), 140 m apart.
+  - keys: [geonames:8410673, wikidata:Q12743788]
+    why: >-
+      La Nedei and Vârful Nedeia (2,108 and 2,130 m), 210 m apart.
+  - keys: [geonames:681178, geonames:7874267]
+    why: >-
+      Măgura Codlei twice in GeoNames (1,294 m), 1.1 km apart.
+  - keys: [geonames:7874273, geonames:670901]
+    why: >-
+      GeoNames' "Piatra Craiului", the ridge, at the height of its summit La Om (2,239 and
+      2,238 m), 180 m apart.
+  - keys: [geonames:3372782, geonames:6618991]
+    why: >-
+      Piquinho is the summit of Mount Pico (2,351 m), 120 m apart.
+  - keys: [wikidata:Q5793178, geonames:3107244]
+    why: >-
+      GeoNames' "Sierra de Urbión", the range, at the point and height of its summit Pico
+      Urbión (2,228 m), 80 m apart.
+  - keys: [geonames:756645, wikidata:Q11797125]
+    why: >-
+      Okrąglica is the summit of Trzy Korony (982 m), 130 m apart.
+  - keys: [geonames:8741050, geonames:670807]
+    why: >-
+      Muntele Pietrosul (no height) and its summit Pietrosul Bistriței (1,791 m), 1.1 km
+      apart.
+  - keys: [geonames:10311375, wikidata:Q52160150]
+    why: >-
+      Kara Tepe, in Latin and Cyrillic (1,625 m), 200 m apart.
+  - keys: [geonames:3059335, wikidata:Q123563525]
+    why: >-
+      Kovalov Vrch and Kovaľov vrch (961 m), 60 m apart.
+  - keys: [geonames:3188959, wikidata:Q19427495]
+    why: >-
+      Tornička Bobija and Bobija (1,272 m), 70 m apart.
+  - keys: [geonames:3212985, geonames:3274387, wikidata:Q3199373]
+    why: >-
+      Stražbenica twice in GeoNames (1,530 and 1,528 m) and Kovač planina, the mountain it
+      tops, within 80 m.
+  - keys: [geonames:708034, wikidata:Q106473000]
+    why: >-
+      Hora Hropa and Hropa (1,495 m), 50 m apart.
+  - keys: [geonames:11789689, wikidata:Q20092971]
+    why: >-
+      Hora Syhlanskyi, in Latin and Cyrillic (1,564 m), 30 m apart.
+  - keys: [geonames:12040222, wikidata:Q11766387]
+    why: >-
+      Mali Popluqës and Popluka, Albanian and Serbian names (2,569 m), 50 m apart.
+  - keys: [geonames:3123186, wikidata:Q18008655]
+    why: >-
+      Encanadé and Tossal d'En Canader (1,394 and 1,393 m), 10 m apart.
+  - keys: [geonames:3151012, wikidata:Q11249737]
+    why: >-
+      Ippočåk'ka and Ippocohkka (1,702 and 1,727 m), 90 m apart.
+  - keys: [geonames:668941, geonames:11810090, wikidata:Q112164564, wikidata:Q721550]
+    why: >-
+      Retezat four times (2,482 m), within 370 m.
+  - keys: [geonames:671176, geonames:11810088]
+    why: >-
+      Peleaga twice in GeoNames (2,509 m), 50 m apart.
+  - keys: [geonames:671360, geonames:11810379]
+    why: >-
+      Păpușa Peak twice in GeoNames (2,504 and 2,508 m), 700 m apart.
+  - keys: [geonames:723579, wikidata:Q48861124]
+    why: >-
+      Slovenská Skala twice (622 m), 130 m apart.
+  - keys: [geonames:3416419, wikidata:Q97260021]
+    why: >-
+      Skeggi is the summit of Hengill (803 and 815 m), 1.6 km apart.
+  - keys: [wikidata:Q6589578, geonames:3187530]
+    why: >-
+      Ravna Vlaka is the summit of Njegoš Mountain (1,721 and 1,725 m), 1.1 km apart.
+  - keys: [wikidata:Q139981184, wikidata:Q19387117]
+    why: >-
+      Ryjvejegaejsie and Ryfjället, South Sami and Swedish names (1,413 m), 20 m apart.
+  - keys: [geonames:9146680, wikidata:Q6478275]
+    why: >-
+      Gurrugaisa and Gurrogáisá (984 m), one point.
+  - keys: [geonames:725876, wikidata:Q9375421]
+    why: >-
+      Vishegrad, in Latin and Cyrillic (852 and 856 m), 60 m apart.
+  - keys: [geonames:2671479, geonames:9142573]
+    why: >-
+      Strájdastjåhkkå and Strajtastjåhkkå, two spellings (1,567 m), 20 m apart.
+  - keys: [geonames:3143616, geonames:9142897]
+    why: >-
+      Ølfjellet and Uvbbagájsse, its Sami name (1,749 m), one point.
+  - keys: [geonames:3146549, geonames:9142786]
+    why: >-
+      Magdatind and Muoidečohkka, its Sami name (1,060 m), one point.
+  - keys: [geonames:9149879, geonames:3147385]
+    why: >-
+      Lingafjellet and Linggačokka, its Sami name, one point.
+  - keys: [geonames:443471, geonames:443544]
+    why: >-
+      Vigla is the summit of Kerkis (1,434 m), 1.3 km apart.
+  - keys: [geonames:443683, geonames:12557379]
+    why: >-
+      Lazarou and Lazaros peak (1,025 and 1,026 m), 130 m apart.
+  - keys: [wikidata:Q128617919, geonames:2705837, geonames:2680055]
+    why: >-
+      Sonfjället (1,278 m), GeoNames' Sånfjället and its summit Högfjället, within 410 m.
+  - keys: [geonames:12808844, wikidata:Q11918410]
+    why: >-
+      Serrat del Moro and El Moro (1,206 m), one point.
+  - keys: [geonames:11185291, wikidata:Q18046864]
+    why: >-
+      El Gorgo and El Gorg (909 and 907 m), 10 m apart.
+  - keys: [geonames:12541423, wikidata:Q8538568]
+    why: >-
+      El Taga and Taga (2,040 m), one point.
+  - keys: [geonames:8521708, wikidata:Q18046863]
+    why: >-
+      Espadà and Pico Espadán, one mountain (1,099 m). Pico Espadán's GeoNames record
+      (2517922, dropped below) lies 2.2 km away.
+  - keys: [geonames:8521709, wikidata:Q18046869]
+    why: >-
+      La Ràpita and Pic de la Ràpita (1,106 m), 10 m apart.
+  - keys: [geonames:12687094, geonames:3039553]
+    why: >-
+      Pic dels Pessons twice in GeoNames (2,864 and 2,862 m), 1.5 km apart.
+  - keys: [geonames:8504690, wikidata:Q10349484]
+    why: >-
+      Serra do Gerês - Pico da Nevosa and Nevosa (1,546 m), 300 m apart.
+  - keys: [geonames:3122659, wikidata:Q6462385]
+    why: >-
+      La Faiada de Malpàs and La Faiada (1,699 m), 40 m apart.
+  - keys: [geonames:12547879, wikidata:Q17483739]
+    why: >-
+      Tossal de Trasserra and Els Tossals (1,525 m), 10 m apart.
+  - keys: [geonames:3114611, geonames:12750349]
+    why: >-
+      Pía Paxaro and Paxaro (1,613 and 1,611 m), 270 m apart.
+  - keys: [geonames:2739748, wikidata:Q10332012]
+    why: >-
+      Alto do Farinho and Monte Farinha (947 m), 10 m apart.
+  - keys: [geonames:3133234, geonames:9143366]
+    why: >-
+      Urddalsknuten and Urdalsnuten (1,434 m), 260 m apart.
+  - keys: [geonames:9148299, geonames:9143369]
+    why: >-
+      Kaldefjellet and Kaldefjødd (1,480 m), 50 m apart.
+  - keys: [geonames:8556400, geonames:8556401]
+    why: >-
+      Cova Alta twice in GeoNames (882 m), one point.
+  - keys: [geonames:11494568, wikidata:Q131695083]
+    why: >-
+      La Capilla and la Capella (1,238 m), 10 m apart.
+  - keys: [geonames:8436375, wikidata:Q12268033]
+    why: >-
+      Iturrigorri and Tologorri/Iturrigorri (1,066 and 1,068 m), 20 m apart.
+  - keys: [geonames:11495726, wikidata:Q136807070]
+    why: >-
+      Bernia and Bèrnia (1,126 and 1,128 m), 70 m apart.
+  - keys: [geonames:2521895, wikidata:Q6074964]
+    why: >-
+      Almenaras and Pico Almenara (1,796 m), 20 m apart.
+  - keys: [geonames:11494603, wikidata:Q6074982]
+    why: >-
+      Alto de Cuíña and Pico Cuiña (1,992 and 1,998 m), 30 m apart.
+  - keys: [geonames:11494613, wikidata:Q6075132]
+    why: >-
+      Lobo and Pico del Lobo (2,274 m), 10 m apart.
+  - keys: [geonames:3123285, geonames:13546424]
+    why: >-
+      Pico de la Lera twice in GeoNames (2,132 m), one point.
+  - keys: [geonames:11494676, wikidata:Q8255935]
+    why: >-
+      Torreón del Calvitero and Calvitero (2,400 and 2,401 m), 10 m apart.
+  - keys: [geonames:11494561, wikidata:Q5762880]
+    why: >-
+      Blanquilla and Cerro Blanquillo (1,830 m), 130 m apart.
+  - keys: [wikidata:Q4570652, geonames:3124888]
+    why: >-
+      Joar is the summit of the Sierra de Codés (GeoNames' "Codés"; 1,419 and 1,417 m), 160 m
+      apart.
+  - keys: [geonames:11494599, wikidata:Q5957272]
+    why: >-
+      Pico Jálama and Jálama (1,487 and 1,492 m), 20 m apart.
+  - keys: [geonames:11494562, wikidata:Q83874266]
+    why: >-
+      GeoNames' "Sierra de Lujar", the range, at the height of its summit los Pelaos (1,878
+      m), 2.6 km apart.
+  - keys: [geonames:3111138, wikidata:Q108711058]
+    why: >-
+      Cornón de Peña Sagra is the summit of Peña Sagra (2,047 and 2,048 m), 20 m apart.
+  - keys: [geonames:11494556, wikidata:Q24939924]
+    why: >-
+      La Tiñosa and Pico de la Tiñosa (1,568 and 1,570 m), 40 m apart.
+  - keys: [geonames:3121991, wikidata:Q25509749]
+    why: >-
+      Pico da Frouseira and A Frouxeira (427 m), 580 m apart.
+  - keys: [geonames:12750600, wikidata:Q20545858]
+    why: >-
+      Monseivane and Monte Monseivane (935 and 929 m).
+  - keys: [geonames:12808874, wikidata:Q6904169]
+    why: >-
+      Montagut and Montagut d'Ancosa (964 and 963 m), 40 m apart.
+  - keys: [geonames:11428478, wikidata:Q3328243, wikidata:Q12397465]
+    why: >-
+      Trevinca twice: GeoNames 11428478 at the summit (2,127 m) and the Wikidata item, whose
+      GeoNames record (3107493, dropped below) lies 2.4 km away. Peña Trevinca Norte
+      (Q12397465, 2,041 m, 1.7 km north) was joined to that record by the same-name rule in
+      the first build and stays joined: the ID file cannot split one feature in two without a
+      decision (ADR 0004).
+  - keys: [wikidata:Q2330837, geonames:3116520]
+    why: >-
+      GeoNames' "Sierra del Moncayo", the range, at the height of its summit Moncayo (2,314
+      m), 150 m apart.
+  - keys: [geonames:3121430, wikidata:Q9034772]
+    why: >-
+      Serra do Xiabre and Monte Xiabre (641 m), 260 m apart.
+  - keys: [geonames:13236870, wikidata:Q4986703]
+    why: >-
+      Mola de la Boinaca and Buinaca (791 and 765 m), 590 m apart.
+  - keys: [geonames:13237042, wikidata:Q117312544]
+    why: >-
+      Roca de la Barca twice (772 m), 530 m apart.
+  - keys: [geonames:11494557, wikidata:Q8538216]
+    why: >-
+      Cerro Jabalcuz and Jabalcuz (1,618 m), 100 m apart.
+  - keys: [geonames:13132749, wikidata:Q5483133, geonames:3121139]
+    why: >-
+      Pico de Gratal (1,567 m) twice, and GeoNames' "Gratal", the mountain, within 1.6 km.
+  - keys: [geonames:3127169, geonames:12541502, wikidata:Q5015822]
+    why: >-
+      Cabrera three times (1,307-1,308 m), at one point.
+  - keys: [wikidata:Q112785007, wikidata:Q12253242]
+    why: >-
+      Alto de las Bordas Viejas twice in Wikidata (1,265 m), 170 m apart.
+  - keys: [geonames:13645813, wikidata:Q2828988]
+    why: >-
+      Aketegi and Aketegi erpina (1,551 and 1,548 m), 100 m apart.
+  - keys: [geonames:11494585, wikidata:Q66384830]
+    why: >-
+      El Cueto and Cueto (1,362 m), 20 m apart.
+  - keys: [geonames:3118939, wikidata:Q5763435]
+    why: >-
+      Cerro del Telégrafo is the summit of La Serrota (2,294 and 2,292 m), 10 m apart.
+  - keys: [wikidata:Q11983197, geonames:9134657]
+    why: >-
+      Nordre Langsua with the height of Langsua (1,552 m), 1.6 km apart.
+  - keys: [geonames:12166302, wikidata:Q9393828]
+    why: >-
+      Čierna hora twice (1,073 m), 100 m apart.
+  - keys: [geonames:11221155, wikidata:Q30967676]
+    why: >-
+      Vysokyi Verkh (Tysovec), in Latin and Cyrillic (1,177 m), 10 m apart.
+  - keys: [geonames:724570, wikidata:Q25413103]
+    why: >-
+      Javorina twice (1,186 m), 20 m apart.
+  - keys: [geonames:13100306, geonames:3188003]
+    why: >-
+      Risnjak twice in GeoNames (Veliki Risnjak; 1,528 m), 20 m apart.
+  - keys: [geonames:8260635, wikidata:Q16513599]
+    why: >-
+      Snježnik twice: GeoNames' Snježnik hrvatski at the summit (1,505 m) and the Wikidata
+      item, whose GeoNames record (3190423, dropped below) lies 1.7 km away.
+  - keys: [geonames:3416462, wikidata:Q1722112]
+    why: >-
+      Kaldnasi is the summit of Helgrindur (988 m), 170 m apart.
+  - keys: [geonames:2691728, wikidata:Q10586890]
+    why: >-
+      Mjölkvattsfjell and Mjölkvattsfjället (1,248 m), 1.3 km apart.
+  - keys: [geonames:3190419, geonames:3263522]
+    why: >-
+      Ilijin Vrh is the summit of Sniježnica (1,234 m), 110 m apart.
+  - keys: [geonames:729606, wikidata:Q19706066]
+    why: >-
+      Lisets, in Latin and Cyrillic (1,386 m), 550 m apart.
+  - keys: [geonames:733278, wikidata:Q95229679]
+    why: >-
+      Benkovski, in Latin and Cyrillic (1,186 m), 700 m apart.
+  - keys: [geonames:836215, geonames:791795]
+    why: >-
+      Crni Vrh twice in GeoNames (one without height), 110 m apart.
+  - keys: [geonames:3060075, wikidata:Q113817484]
+    why: >-
+      Holica twice (1,340 and 1,341 m), 50 m apart.
+  - keys: [wikidata:Q110393285, wikidata:Q48841194]
+    why: >-
+      Barania hlava twice in Wikidata (1,206 m), 20 m apart.
+  - keys: [geonames:3139740, geonames:2679061]
+    why: >-
+      Sipmektinden and Sibmekečakke, Norwegian and Sami names (1,414 m), one point.
+  - keys: [wikidata:Q12719165, geonames:791463]
+    why: >-
+      GeoNames' Dobra Voda at the point and height of Čeloica, Suva Gora's summit (2,061 and
+      2,062 m), 40 m apart.
+  - keys: [geonames:3138003, wikidata:Q19389485]
+    why: >-
+      Snøtinden twice (1,594 m), 20 m apart.
+  - keys: [geonames:2840809, wikidata:Q137801858]
+    why: >-
+      Schafberg and "Schafberg Northern Summit" (1,000 and 999 m), 20 m apart. Its southern
+      top stays.
+  - keys: [wikidata:Q4575588, wikidata:Q140044024]
+    why: >-
+      Nystølsvarden and Nystølfjellet (1,296 m), 1.4 km apart.
+  - keys: [geonames:3373159, wikidata:Q10349469]
+    why: >-
+      Pico da Cruz twice (846 m), 760 m apart.
+  - keys: [wikidata:Q2301875, geonames:3373375]
+    why: >-
+      Água de Pau and GeoNames' Serra de Água de Pau (947 m), 1.4 km apart.
+  - keys: [geonames:2679496, wikidata:Q23846060]
+    why: >-
+      Sielkentjakke and Sielkentjahke (1,315 m), 520 m apart.
+  - keys: [geonames:11494851, geonames:3372648, wikidata:Q12775851]
+    why: >-
+      Serra de Santa Bárbara, Santa Barbara and the Caldeira de Santa Bárbara (1,021-1,023 m),
+      within 410 m.
+  - keys: [geonames:2916297, geonames:2916298]
+    why: >-
+      Großer Inselsberg twice in GeoNames (916 m), 140 m apart.
+  - keys: [geonames:782091, wikidata:Q6737386]
+    why: >-
+      Çuka e Partizanit is the summit of Tomorr (Maja e Tomorrit; 2,287 m), 830 m apart.
+  - keys: [geonames:9141920, wikidata:Q20087037, geonames:3134125]
+    why: >-
+      Toven three times (Nordtoven, 995 m), within 1.4 km.
+  - keys: [geonames:2670573, wikidata:Q23845865]
+    why: >-
+      Svaipa and Svájppá (1,430 m), 410 m apart.
+  - keys: [geonames:258658, geonames:255532]
+    why: >-
+      Peristeri is Lakmos (2,295 m), 520 m apart.
+  - keys: [geonames:6937219, geonames:2658747]
+    why: >-
+      Gross Schärhorn and Scheerhorn (3,294 and 3,295 m), 30 m apart.
+  - keys: [geonames:6937328, geonames:2661161]
+    why: >-
+      Clariden and Claridenstock (3,267 and 3,268 m), one point.
+  - keys: [geonames:3015237, wikidata:Q1542960]
+    why: >-
+      Pointe de la Grande Casse and Grande Casse (3,855 m), 150 m apart.
+  - keys: [geonames:777509, wikidata:Q6473457]
+    why: >-
+      Stangenestind and Stáŋganas, Norwegian and Sami names (725 m), 30 m apart.
+  - keys: [wikidata:Q12627484, wikidata:Q4074107]
+    why: >-
+      Baba (Bosnia) twice in Wikidata (1,737 m), 750 m apart.
+  - keys: [geonames:3203991, wikidata:Q89549880]
+    why: >-
+      Kula is the summit of Bjelolasica (1,533 and 1,534 m), 320 m apart.
+  - keys: [geonames:8224423, wikidata:Q124542005]
+    why: >-
+      Les Deux Sœurs with the height of their higher summit, the Grande Sœur Agathe (2,193 m),
+      70 m apart. The Petite Sœur Sophie stays.
+  - keys: [geonames:3144514, geonames:9145736]
+    why: >-
+      Nona twice in GeoNames (1,011 m), 960 m apart.
+  - keys: [geonames:6640243, geonames:6931725]
+    why: >-
+      Cima Dodici twice (2,336 m), one point.
+  - keys: [geonames:723178, geonames:7732439]
+    why: >-
+      Vihorlat twice in GeoNames (1,076 m), 120 m apart.
+  - keys: [geonames:725846, geonames:732540]
+    why: >-
+      Cherni Vrah is the summit of Vitosha (2,292 and 2,290 m), 730 m apart.
+  - keys: [geonames:784724, wikidata:Q18354466]
+    why: >-
+      Valozi is the summit of the Lisina mountain (1,826 and 1,829 m), 60 m apart.
+  - keys: [geonames:12166695, wikidata:Q117709872]
+    why: >-
+      Kobyliar twice (1,271 m), 20 m apart.
+  - keys: [geonames:10630110, wikidata:Q1127673, geonames:675122]
+    why: >-
+      Lăcăuți, Lakóca and Lakocza, one mountain in Romanian and Hungarian (1,777 m), within 1
+      km.
+  - keys: [geonames:10630109, wikidata:Q1031435, geonames:676880]
+    why: >-
+      Goru, Gór-havas and Muntele Gorul, one mountain (1,785 m), within 200 m.
+  - keys: [geonames:10630111, geonames:677103]
+    why: >-
+      Giurgiu and Muntele Giurgiu (1,721 m), 1.1 km apart.
+  - keys: [wikidata:Q1648022, geonames:12104434, geonames:2524582]
+    why: >-
+      Vulcano's cone, La Fossa, three times (Vulcano, Vulcano della Fossa, Gran Cratere),
+      within 400 m.
+  - keys: [geonames:3138199, wikidata:Q11970509]
+    why: >-
+      Slottet is the summit of Fulufjellet (901 m), 50 m apart.
+  - keys: [wikidata:Q130720012, geonames:3142454, geonames:9135351]
+    why: >-
+      Store Ramshøgda (1,463 m) and GeoNames' two Ramshøgda records, within 540 m.
+  - keys: [geonames:3132470, geonames:9141075]
+    why: >-
+      Våtåfjell and Våtttafjellet (928 m), 840 m apart.
+  - keys: [geonames:11489114, wikidata:Q96699199]
+    why: >-
+      Martinova Chuka, in Latin and Cyrillic (2,011 and 2,026 m), 50 m apart.
+  - keys: [geonames:727273, wikidata:Q12299374]
+    why: >-
+      Shirokolashki Snezhnik, in Latin and Cyrillic (2,188 m), 70 m apart.
+  - keys: [geonames:731323, wikidata:Q12277138]
+    why: >-
+      Golyama Syutkya, in Latin and Cyrillic (2,162 and 2,186 m), 60 m apart.
+  - keys: [geonames:9134363, wikidata:Q4573678]
+    why: >-
+      Rabbalsmellen and Rabalsmellen, two spellings.
+  - keys: [geonames:731075, wikidata:Q56394805]
+    why: >-
+      Gradishte and Golyamo Gradishte (710 m), 10 m apart.
+  - keys: [geonames:252859, wikidata:Q9265782]
+    why: >-
+      Gamila is the summit of Tymfi (2,497 m), one point.
+  - keys: [geonames:6957966, geonames:789002]
+    why: >-
+      Hum and Krstača, one summit (1,756 m), at one point.
+  - keys: [geonames:3198194, geonames:3306395]
+    why: >-
+      Katunić twice in GeoNames (1,734 m), 20 m apart.
+  - keys: [wikidata:Q55118781, geonames:3218010]
+    why: >-
+      GeoNames' "Žumberak", the range, at the point and height of Zečak (797 and 795 m), 70 m
+      apart.
+  - keys: [geonames:11810784, geonames:665512]
+    why: >-
+      Țarcu and Muntele Țarcul (2,190 m), 410 m apart.
+  - keys: [geonames:11810783, wikidata:Q18539539]
+    why: >-
+      Căleanu twice (2,196 and 2,190 m), 50 m apart.
+  - keys: [geonames:469313, wikidata:Q1514176]
+    why: >-
+      Mount Yamantau twice: GeoNames' Gora Yamantau at the summit (1,640 m) and the Wikidata
+      item and Natural Earth point, also at the summit, whose GeoNames record (873774, dropped
+      below) lies 66 km south-east.
+  - keys: [geonames:10630087, geonames:671162]
+    why: >-
+      Penteleu twice in GeoNames (1,772 m and no height), 320 m apart.
+  - keys: [geonames:8629915, geonames:725915]
+    why: >-
+      Vezhen twice in GeoNames (2,198 m), 390 m apart.
+  - keys: [geonames:3162945, wikidata:Q101111166]
+    why: >-
+      Argalaičåkka and Arggalájtjåhkkå, two spellings (1,280 m), 20 m apart.
+  - keys: [geonames:6324447, wikidata:Q112779749]
+    why: >-
+      Pico de Añelarra and Añelarra (2,357 and 2,358 m), 20 m apart.
+  - keys: [geonames:11810091, wikidata:Q9369232]
+    why: >-
+      Mare and Vârful Mare in the Retezat (2,463 m), 80 m apart.
+  - keys: [geonames:11810092, wikidata:Q9369229]
+    why: >-
+      Custura and Vârful Custura in the Retezat (2,457 m), 50 m apart.
+  - keys: [geonames:3059843, wikidata:Q30910084]
+    why: >-
+      Hrubý Vrch twice (1,169 m), 30 m apart.
+  - keys: [geonames:2876616, wikidata:Q1359136]
+    why: >-
+      Lochenstein, the rock on the Lochen's summit, and the Lochen (964 m), 70 m apart.
+  - keys: [geonames:6937003, geonames:2660959]
+    why: >-
+      Düssi and Düssistock (3,256 m), 50 m apart.
+  - keys: [geonames:13664886, wikidata:Q12259060]
+    why: >-
+      Herniozabal Haitza and Herniozabal (1,011 and 1,010 m), 160 m apart.
+
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
   - key: wikidata:Q1232107
@@ -1127,6 +2112,246 @@ not_a_peak:
   - key: wikidata:Q28798527
     why: >-
       The Wikidata item of GeoNames 1810007 (Guancen Mountains, the range).
+  # Europe (ADR 0011, stage 2): ranges and massifs filed as peaks (at their summit's point or
+  # height, or as a point without height among their summits), features that are not summits (a
+  # climbing route, a path, a gully, saddles, a boundary stone, a cave), and GeoNames records far from
+  # the summit they are linked to, whose summit another record gives.
+  - key: geonames:2982581
+    why: >-
+      "Aiguilles Rouges": the range's name at the point and height of its highest summit,
+      Aiguille du Belvédère (2,965 m, 190 m away), which stays.
+  - key: geonames:2727091
+    why: >-
+      Alatjåkko (GeoNames, no height), the Swedish spelling of Álátjåhkkå (1,578 m), 1.2 km
+      from it, where GeoNames' model height is 1,238 m. Álátjåhkkå stays.
+  - key: wikidata:Q31526465
+    why: >-
+      The Wikidata item of GeoNames 2727091; see above.
+  - key: geonames:681487
+    why: >-
+      Ciucaș Mountains, the massif, at the height of its summit Ciucaș Peak (1,954 m, 940 m
+      away), which stays.
+  - key: wikidata:Q432040
+    why: >-
+      The Wikidata item of GeoNames 681487; see above.
+  - key: wikidata:Q1104473
+    why: >-
+      Karancs Hills, the range (no height), 950 m from its summit Karancs, which stays.
+  - key: geonames:2516306
+    why: >-
+      Sierra del Jobo, the range (no height), 50 m from its summit Pico del Chamizo, which
+      stays.
+  - key: wikidata:Q6128025
+    why: >-
+      The Wikidata item of GeoNames 2516306; see above.
+  - key: geonames:3131564
+    why: >-
+      Venjetindan, the peaks, with the height of their summit Store Venjetinden (1,852 m) but
+      1.6 km from it, where GeoNames' model height is 1,415 m. Store Venjetinden stays.
+  - key: wikidata:Q11249360
+    why: >-
+      The Wikidata item of GeoNames 3131564; see above.
+  - key: wikidata:Q20497312
+    why: >-
+      Kotlenska planina, the range, at the height of its summit Razbojna (1,128 m, 1.5 km
+      away), which stays.
+  - key: wikidata:Q20497379
+    why: >-
+      Sliven Mountain (Sinite Kamani), the range, at the point of its summit Bulgarka (1,181
+      m, 60 m away), which stays.
+  - key: wikidata:Q12736037
+    why: >-
+      Rarău Mountains, the range, at the height of its summit Rarăul (1,651 m, 600 m away),
+      which stays.
+  - key: wikidata:Q3108650
+    why: >-
+      Gledić Mountains, the range, at the height of its summit Samar (922 m), which stays.
+  - key: wikidata:Q1043854
+    why: >-
+      Carn an Truagh, the cairn on Knocklayd's summit (60 m away), not a peak of its own.
+  - key: geonames:3015164
+    why: >-
+      "Grandes Rousses", the range's name as a point without height, among its summits.
+  - key: wikidata:Q31642630
+    why: >-
+      The Wikidata item of GeoNames 3015164; see above.
+  - key: wikidata:Q30903896
+    why: >-
+      Severné Rakytovské sedlo, a saddle north of Rakytov, not a peak.
+  - key: wikidata:Q30903897
+    why: >-
+      Južné Rakytovské sedlo, a saddle south of Rakytov, not a peak.
+  - key: geonames:262733
+    why: >-
+      Mount Helicon's GeoNames record (1,748 m), where GeoNames' model height is 1,504 m, 1.1
+      km from Paliovouna, the summit (model height 1,721 m), which stays.
+  - key: wikidata:Q56340257
+    why: >-
+      Droga Jordana (Jordan's route), a climbing route on Lomnický štít, not a peak.
+  - key: wikidata:Q9397470
+    why: >-
+      Żleb Karczmarza, a gully on Gerlachovský štít, not a peak.
+  - key: wikidata:Q12908705
+    why: >-
+      Mokra Planina, the range, at the point of its summit Solunska Glava (2,538 m, 120 m
+      away), which stays.
+  - key: wikidata:Q2346380
+    why: >-
+      Kučaj Mountains, the range, at the point of its summit Velika Tresta (200 m away), which
+      stays.
+  - key: wikidata:Q11702618
+    why: >-
+      Grupa Wielkiej Raczy, the group, 400 m from its summit Wielka Racza, which stays.
+  - key: geonames:674939
+    why: >-
+      Leaota's second GeoNames record (2,133 m), 1.3 km from the summit, where GeoNames' model
+      height is 1,638 m (merged, the peak moved there). The summit is GeoNames 8051467, which
+      stays.
+  - key: wikidata:Q31802518
+    why: >-
+      The Wikidata item of GeoNames 674939; see above.
+  - key: geonames:3150033
+    why: >-
+      "Kjølhaugan", the range's name as a point without height, 470 m from its summit
+      Storkjølhaugen, which stays.
+  - key: wikidata:Q31480445
+    why: >-
+      The Wikidata item of GeoNames 3150033; see above.
+  - key: wikidata:Q1816498
+    why: >-
+      Lekani Mountains, the range, with the height of its summit (1,298 m), 1.1 km from
+      GeoNames' Chal Dag.
+  - key: wikidata:Q3850973
+    why: >-
+      Massiccio del Sirino, the massif (no height), 330 m from its summit Monte del Papa,
+      which stays.
+  - key: geonames:3117653
+    why: >-
+      "Macizo de la Maladeta", the massif's name as a point without height, 860 m from Aneto.
+  - key: wikidata:Q20497439
+    why: >-
+      Krupnishki rid, the ridge, at the point and height of its summit Ilyov Vrah, which
+      stays.
+  - key: geonames:3107847
+    why: >-
+      Torre Cerredo's second GeoNames record (2,648 m), 5.9 km east of the summit: GeoNames'
+      model height there is 1,873 m. The summit is GeoNames 11494576, which stays.
+  - key: wikidata:Q30239084
+    why: >-
+      Perdigueroko Mugarria M, a boundary stone 210 m from Perdiguero, not a peak.
+  - key: wikidata:Q102174232
+    why: >-
+      Central Pillar of Frêney, a rock pillar and climbing route on Mont Blanc's south face,
+      which Wikidata gives Mont Blanc's own height (4,810 m). Not a summit.
+  - key: geonames:3182877
+    why: >-
+      Monte Argentario, the promontory, twice in GeoNames (630 m and no height), 2.3 and 1.4
+      km from its summit Il Telegrafo (633 m), which stays. GeoNames' model height at the
+      first is 419 m.
+  - key: wikidata:Q31626895
+    why: >-
+      The Wikidata item of GeoNames 3182877; see above.
+  - key: geonames:3182876
+    why: >-
+      Monte Argentario, the promontory, twice in GeoNames (630 m and no height), 2.3 and 1.4
+      km from its summit Il Telegrafo (633 m), which stays. GeoNames' model height at the
+      first is 419 m.
+  - key: wikidata:Q31626882
+    why: >-
+      The Wikidata item of GeoNames 3182876; see above.
+  - key: geonames:3138464
+    why: >-
+      Skrimfjella, the upland (no height), 710 m from its summit Styggmann, which stays.
+  - key: wikidata:Q1777780
+    why: >-
+      The Wikidata item of GeoNames 3138464; see above.
+  - key: geonames:3264482
+    why: >-
+      GeoNames' "Orjen", the massif, at the height of its summit Zubački kabao (1,894 m) but
+      1.5 km from it, where GeoNames' model height is 1,541 m. Zubački kabao stays.
+  - key: wikidata:Q3553828
+    why: >-
+      Valjevo Mountains, the range, with the height of its summit (1,347 m), 510 m from
+      GeoNames' Stubički Visovi.
+  - key: geonames:2517922
+    why: >-
+      Pico Espadán's GeoNames record (1,099 m), 2.2 km from the summit, where GeoNames' model
+      height is 641 m. The summit is GeoNames 8521708 (Espadà), which stays.
+  - key: wikidata:Q3111438
+    why: >-
+      Gerês Mountains, the range, at the point and height of its summit Nevosa (20 m away),
+      which stays.
+  - key: geonames:2520912
+    why: >-
+      Sierra Blanquilla, the range (no height), 770 m from its summit Pico del Viento, which
+      stays.
+  - key: wikidata:Q23987913
+    why: >-
+      The Wikidata item of GeoNames 2520912; see above.
+  - key: geonames:2513224
+    why: >-
+      "Sierra de las Nieves", the range, at the height of its summit Torrecilla (1,919 m) but
+      2.8 km from it, where GeoNames' model height is 1,759 m. Torrecilla stays.
+  - key: geonames:3107493
+    why: >-
+      Trevinca's second GeoNames record (2,127 m), 2.4 km from the summit, where GeoNames'
+      model height is 1,738 m. The summit is GeoNames 11428478, which stays.
+  - key: wikidata:Q12400367
+    why: >-
+      Serra do Faro, the range, at the point of its summit Monte Faro, which stays.
+  - key: wikidata:Q6104324
+    why: >-
+      Olot Volcanic Field (Garrotxa), a volcanic field, not a peak.
+  - key: geonames:3116273
+    why: >-
+      Massís del Montnegre, the massif, 860 m from its summit Turó Gros, which stays.
+  - key: wikidata:Q12263797
+    why: >-
+      The Wikidata item of GeoNames 3116273; see above.
+  - key: wikidata:Q4391762
+    why: >-
+      Macizo de Revolcadores, the massif, at the point and height of its summit Revolcadores
+      (120 m away), which stays.
+  - key: wikidata:Q12257502
+    why: >-
+      The geographic centre of the Basque Country, a point, not a peak.
+  - key: geonames:3190423
+    why: >-
+      Snježnik's second GeoNames record (1,506 m), 1.7 km from the summit, where GeoNames'
+      model height is 1,161 m. The summit is GeoNames 8260635, which stays.
+  - key: wikidata:Q891735
+    why: >-
+      Kabargin Oth Group, the group, 260 m from its summit Brutsabdzeli, which stays.
+  - key: geonames:733134
+    why: >-
+      GeoNames' Bogdan (no height), 1.1 km from Golyam Bogdan (1,604 m), where GeoNames' model
+      height is 1,312 m. Golyam Bogdan stays.
+  - key: wikidata:Q21781745
+    why: >-
+      The Wikidata item of GeoNames 733134; see above.
+  - key: wikidata:Q4723949
+    why: >-
+      Algar do Carvão, a volcanic vent and cave, not a peak.
+  - key: geonames:3151407
+    why: >-
+      "Hurrungane", the range, at the height of its summit Store Skagastølstind (2,405 m) but
+      1.7 km from it, where GeoNames' model height is 1,540 m. The summit stays.
+  - key: wikidata:Q20500703
+    why: >-
+      Chiprovska planina, the range, at the point and height of its summit Midžor (70 m away),
+      which stays.
+  - key: wikidata:Q12273169
+    why: >-
+      Berkovska planina, the range, at the point and height of its summit Kom (130 m away),
+      which stays.
+  - key: wikidata:Q20498910
+    why: >-
+      Perelik-Prespa section of the Rhodopes, at the point and height of its summit Golyam
+      Perelik (40 m away), which stays.
+  - key: geonames:873774
+    why: >-
+      Mount Yamantau's GeoNames record (1,640 m), 66 km south-east of the summit, where
+      GeoNames' model height is 703 m. The summit is GeoNames 469313, which stays.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any

@@ -256,8 +256,8 @@ regions:
       natural_earth: ne_10m_elevation_points
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
-        spellings or two languages) are not checked yet in Europe, except in the Caucasus's highest
-        peaks, checked for the Asia map, so some may appear twice.
+        spellings or two languages) were checked by hand among each range's highest peaks. Lesser
+        peaks are not checked yet in Europe, so some of them may appear twice.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_europe
