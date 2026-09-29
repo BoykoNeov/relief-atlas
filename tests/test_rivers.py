@@ -74,6 +74,8 @@ def test_display_name_must_come_from_the_items_labels():
     assert rivers.checked_display_name("Mwenezi", mwenezi, "Q640970") == "Mwenezi"
     koko = {"labels": {"en": "Koko River, Rusizi District"}}
     assert rivers.checked_display_name("Koko River", koko, "Q15045847") == "Koko River"
+    ruvubu = {"labels": {"en": "Rurubu River", "fr": "Rivière Ruvubu"}}   # a leading word for river
+    assert rivers.checked_display_name("Ruvubu", ruvubu, "Q1499639") == "Ruvubu"
     with pytest.raises(ValueError, match="not a name"):
         rivers.checked_display_name("Mwenezi River", mwenezi, "Q640970")   # never made up
 

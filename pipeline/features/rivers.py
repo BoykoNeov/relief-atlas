@@ -345,16 +345,18 @@ def label(item: dict | None) -> str | None:
 
 
 def checked_display_name(name: str, item: dict, where: str) -> str:
-    """A reviewed display name from river_gapfill.yaml (`display_name`), for an item whose English
-    label is wrong or carries a qualifier. It must be one of the item's own labels, or one with a
-    trailing qualifier removed ("Mwenezi (rivière)", "Koko River, Rusizi District"): the entry picks a
-    name, it never makes one up (ADR 0009, stage 5)."""
+    """A reviewed display name (`display_name` in river_gapfill.yaml, or on a `split` entry in
+    river_overrides.yaml), for an item whose English label is wrong or carries a qualifier. It must be
+    one of the item's own labels, or one with a trailing qualifier removed ("Mwenezi (rivière)", "Koko
+    River, Rusizi District") or a leading word for river ("Rivière Ruvubu"): the entry picks a name,
+    it never makes one up (ADR 0009, stages 5 and 6)."""
     labels = set((item.get("labels") or {}).values())
-    given = labels | {re.sub(r"\s*\([^)]*\)$", "", x).strip() for x in labels} | {x.split(",")[0].strip() for x in labels}
+    given = (labels | {re.sub(r"\s*\([^)]*\)$", "", x).strip() for x in labels} | {x.split(",")[0].strip() for x in labels}
+             | {re.sub(r"^(Rio|Río|Rivière|Fleuve)\s+", "", x) for x in labels})
     if name not in given:
-        raise ValueError(f"river_gapfill.yaml: display_name {name!r} for {where} is not a name its Wikidata labels give")
+        raise ValueError(f"display_name {name!r} for {where} is not a name its Wikidata labels give")
     if name == label(item):
-        print(f"  note: river_gapfill.yaml display_name for {where} is no longer needed ({name!r})")
+        print(f"  note: display_name for {where} is no longer needed ({name!r})")
     return name
 
 
@@ -470,7 +472,12 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     for r, i in zip(rivers, assign_linked(keys, id_file, may_merge=reviewed)):
         r["id"] = i
     by_qid = {r["wikidata"]: r for r in rivers if r["wikidata"]}
-    # Reviewed display names replace a wrong English label wherever the river is named.
+    # Reviewed display names replace a wrong English label wherever the river is named; a piece cut
+    # off a Natural Earth line takes its entry's (Ruvubu).
+    for entries in read_overrides()["split"].values():
+        for e in entries:
+            if e.get("display_name") and e["wikidata"] in by_qid:
+                by_qid[e["wikidata"]]["display_name"] = e["display_name"]
     shown = {r["wikidata"]: checked_display_name(r["display_name"], items.get(r["wikidata"], {}),
                                                  f"{r['ne_name']} ({r['wikidata']})")
              for r in rivers if r.get("display_name")}

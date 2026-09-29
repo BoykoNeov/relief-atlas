@@ -193,6 +193,11 @@ def test_africa_rivers_stage3(tmp_path):
                  ("Q4783759", "Q4783754")):   # ... Blood -> Buffalo, Rukarara -> Mwogo, Gilgel Gibe -> Gibe
         assert parent(q) == p, q
     assert "Q4783432" not in by_qid   # Mitong: no fork at which the Abanga's upper course would end
+    # Delta channels Natural Earth draws under their river's name: whole parts or pieces, no parent.
+    for q, donor in (("Q1780830", 1159123305), ("Q4346970", 1159126215)):   # Nun (Niger), Chinde (Zambezi)
+        assert by_qid[q]["source_ids"]["ne_pieces"] == [donor] and by_qid[q]["parent"] is None, q
+    assert by_qid["Q1499639"]["name"] == "Ruvubu"   # a piece's display name (Wikidata: "Rurubu River")
+    assert "Ruvubu" in [t["name"] for t in by_qid["Q2750140"]["tributaries"]]
     # Reviewed display names (owner's choice): Wikidata labels the Mwenezi "Runde River".
     assert by_qid["Q640970"]["name"] == "Mwenezi" and by_qid["Q270986"]["name"] == "Runde River"
     assert by_qid["Q15045847"]["name"] == "Koko River"

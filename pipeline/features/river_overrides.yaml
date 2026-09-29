@@ -16,6 +16,7 @@
 #             off, or `piece` is near both sides. Several entries on one line apply in file order,
 #             each to what is left. A piece keeps the line's width and first zoom, so the map looks
 #             as before, but not its names, and it claims no Natural Earth ID (the line keeps it).
+#             `display_name`: the name shown, under the rule of river_gapfill.yaml (Ruvubu).
 #   drop:     not a river.
 
 wikidata:
@@ -286,10 +287,13 @@ split:
     at: [30.78111, -2.38861]      # the Ruvubu's mouth (GeoNames 150366; Wikidata's point is the same)
     piece: [29.594, -2.984]       # the line's own upper end
     wikidata: Q1499639
+    display_name: Ruvubu          # Wikidata's English label is "Rurubu River"
     why: >
       The Kagera begins where the Ruvubu and the Nyabarongo meet, above the Rusumo Falls. Natural
       Earth's Kagera line runs 254 km up the Ruvubu from there, past Muyinga, into northern Burundi.
       The Ruvubu point lies 0.1 km from the line. The Kagera keeps 386 km (Wikidata: 400 km).
+      Wikidata's English label is "Rurubu River"; its French and Portuguese labels ("Rivière
+      Ruvubu", "Rio Ruvubu"), GeoNames and English Wikipedia say Ruvubu, as shown (owner's choice).
     checked: 2026-09-29
   - ne_id: 1159114093
     name: Boteti (Natural Earth's Okavango below the Thamalakane)
@@ -339,6 +343,32 @@ split:
       The rest of the line (131 km) is the Betsiboka below the Ikopa. The owner chose to draw the whole
       Betsiboka from HydroRIVERS, from Wikidata's source point (river_gapfill.yaml), so this piece is
       dropped rather than drawn beside its trace.
+    checked: 2026-09-29
+  - ne_id: 1159123305
+    name: Nun (Natural Earth's Niger below the delta head)
+    at: [6.413942, 5.298485]      # the Nun's source point (Wikidata; the Forcados' is 1.1 km off)
+    piece: [6.055419921875, 4.41986725468162]   # that part's own sea end
+    wikidata: Q1780830
+    why: >
+      One part of Natural Earth's Niger line (164 km) leaves the main line (0.9 km from it) 16 km above
+      the delta head, where Wikidata puts the source of both the Nun and the Forcados (0.3 km from the
+      part), and runs south to the sea, ending 15 km from Wikidata's Nun mouth point. Below the delta
+      head it is the Nun (148 km). The owner chose to name it (2026-09-29), so the Niger's line no
+      longer runs to the sea through the Nun. Natural Earth's other lines in the delta stay the Niger's, as no source names them:
+      its main line runs on west past the delta head (129 km), ending 20 km from Wikidata's middle
+      point for the Forcados; one part (138 km) leaves it 22 km above where the Nun's part does and runs
+      south-east; another (54 km) leaves the Nun 81 km above that part's sea end. The Nun has no parent
+      on the map: a delta channel is not a tributary.
+    checked: 2026-09-29
+  - ne_id: 1159126215
+    name: Chinde (a part of Natural Earth's Zambezi)
+    piece: [36.46639, -18.56472]  # Rio Chinde (GeoNames 1049179, a stream record at its mouth)
+    wikidata: Q4346970
+    why: >
+      One part of Natural Earth's Zambezi line (56 km) leaves the main channel (0.35 km from it) and
+      runs east to the sea at Chinde (2.4 km from the town; GeoNames' Rio Chinde lies 0.5 km from it,
+      Wikidata's point 2.5 km): the Chinde, a channel of the Zambezi delta. It has no parent on the
+      map: a delta channel is not a tributary.
     checked: 2026-09-29
 
 drop:

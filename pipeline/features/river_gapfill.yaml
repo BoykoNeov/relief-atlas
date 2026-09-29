@@ -20,8 +20,9 @@
 #   rank:     scale rank for line width and first zoom, when not the default 9 (rivers.py)
 #   display_name: the name shown, where Wikidata's English label is wrong or carries a qualifier.
 #             It must be one of the item's own labels, or one with a trailing qualifier removed
-#             ("Mwenezi (rivière)", "Koko River, Rusizi District"), or the build stops: the entry
-#             picks a name, it never makes one up (ADR 0009, stage 5)
+#             ("Mwenezi (rivière)", "Koko River, Rusizi District") or a leading word for river
+#             ("Rivière Ruvubu"; stage 6), or the build stops: the entry picks a name, it never makes
+#             one up (ADR 0009, stage 5)
 #   checked:  date the traced line was checked by eye; unchecked entries are left out of the app
 #             (preview images: `python -m pipeline.features.rivers <region> --preview DIR`)
 #   checked_by: who checked it. The owner chose (2026-09-27) that Claude checks each preview
