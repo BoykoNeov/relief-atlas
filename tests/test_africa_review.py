@@ -11,6 +11,7 @@ import shutil
 import geopandas as gpd
 import pandas as pd
 import pytest
+import shapely
 
 from pipeline.config import OUT, load_region
 from pipeline.features import peaks, rivers, terrain
@@ -64,6 +65,44 @@ def test_peak_merges_apply_only_where_their_records_are():
         peaks.merge(gn, wd, ne, typo)
 
 
+def split_rows() -> gpd.GeoDataFrame:
+    """Two Natural Earth rows: a line along the equator from 0 to 2 E, and a two-part line."""
+    return gpd.GeoDataFrame(
+        {"ne_id": [1, 2], "wikidataid": ["Q1", "Q2"], "name": ["Upper", "Two"], "name_en": ["Upper", "Two"],
+         "name_fr": ["Haut", "Deux"], "scalerank": [3, 6], "min_zoom": [3.0, 5.0]},
+        geometry=[shapely.LineString([(0, 0), (1, 0), (2, 0)]),
+                  shapely.MultiLineString([[(0, 1), (1, 1)], [(5, 5), (6, 5)]])], crs="EPSG:4326")
+
+
+def test_split_cuts_a_piece_off_for_another_river():
+    splits = {1: [{"ne_id": 1, "name": "Lower", "at": [1.0, 0.01], "piece": [1.9, 0.0], "wikidata": "Q9"}],
+              2: [{"ne_id": 2, "name": "Other", "piece": [5.5, 5.0], "wikidata": None}]}
+    ne = rivers.apply_splits(split_rows(), splits)
+    rows = {(r.ne_id, r.piece_of): r for r in ne.itertuples()}
+    assert set(rows) == {(1, 0), (2, 0), (1, 1)}
+    assert rows[(1, 0)].geometry.bounds == (0.0, 0.0, 1.0, 0.0) and rows[(1, 0)].wikidataid == "Q1"
+    piece = rows[(1, 1)]
+    assert piece.geometry.bounds == (1.0, 0.0, 2.0, 0.0) and piece.wikidataid == "Q9"
+    assert piece.scalerank == 3 and piece.min_zoom == 3.0          # drawn as before
+    assert not {type(piece.name), type(piece.name_fr)} & {str}      # but not under the other river's names
+    assert rows[(2, 0)].geometry.equals(shapely.LineString([(0, 1), (1, 1)]))   # a part dropped (null)
+    # A piece claims no Natural Earth ID: its row keeps it.
+    grouped = {r["wikidata"]: r for r in rivers.natural_earth_rivers(ne)}
+    assert grouped["Q9"]["ne_ids"] == [] and grouped["Q9"]["ne_pieces"] == [1]
+    assert grouped["Q1"]["ne_ids"] == [1] and grouped["Q9"]["names"] == {}
+
+
+@pytest.mark.parametrize("entry, message", [
+    ({"at": [1.0, 0.5], "piece": [1.9, 0.0]}, "km from the line"),          # cut point off the line
+    ({"at": [2.0, 0.0], "piece": [1.9, 0.0]}, "at an end"),                  # nothing to cut off
+    ({"at": [1.0, 0.0], "piece": [1.0, 0.0]}, "does not pick one piece"),   # piece point on both sides
+    ({"at": [1.0, 0.0], "piece": [5.0, 5.0]}, "does not pick one piece"),   # piece point on neither
+])
+def test_split_stops_on_points_that_do_not_fit(entry, message):
+    with pytest.raises(ValueError, match=message):
+        rivers.apply_splits(split_rows(), {1: [{"ne_id": 1, "name": "x", "wikidata": "Q9", **entry}]})
+
+
 @pytest.mark.skipif(not rivers.ne_path(SOURCES["ne_10m_rivers"]).exists(), reason="Natural Earth rivers not fetched")
 def test_natural_earth_river_fixes_are_applied_on_read():
     ne = rivers.read_natural_earth(SOURCES["ne_10m_rivers"], AFRICA["bbox"]).set_index("ne_id")
@@ -101,7 +140,7 @@ def test_africa_rivers_stage3(tmp_path):
     # Stage 3 gap-fill: 35 rivers with 20 to 24 sitelinks, all checked and drawn.
     for q in ("Q1487426", "Q808543", "Q2573357", "Q153506", "Q1757939", "Q600795", "Q505366", "Q1233042"):
         assert by_qid[q]["geometry_source"] == "hydrorivers", q
-    assert index["stats"]["hydrorivers"] == 370 and not index["stats"]["unchecked"]  # 72, 67 in stage 4, 231 in stage 5
+    assert index["stats"]["hydrorivers"] == 377 and not index["stats"]["unchecked"]  # 72, 67 in stage 4, 231 in stage 5, 7 in stage 6
     # A river's own Wikidata mouth wins over other items' tributary lists (the Bia lists the
     # Ankobra; the Red Volta, which flows into the White Volta, lists it as its tributary).
     by_id = {r["id"]: r for r in index["rivers"]}
@@ -119,24 +158,41 @@ def test_africa_rivers_stage3(tmp_path):
     assert parent("Q16918124") == "Q204806"    # Faro -> Benue (gap-fill flows_into; Wikidata: Sanaga)
     assert parent("Q3744127") == "Q4786973"    # Aba -> Imo, now drawn
     assert parent("Q1717927") == "Q1493334"    # Weyib -> Ganale Dorya, relinked
-    # Traces lying on another river's line are left out (Boteti on the Okavango, Rima on the Sokoto).
-    assert "Q859594" not in by_qid and "Q3935839" not in by_qid
-    # Stage 5: the Kotto's line relinked from an empty duplicate item, keeping its ID; the Ikopa,
-    # Jur, Jukskei and Gibe, whose traces lie on other rivers' lines, left out.
+    # Stage 5: the Kotto's line relinked from an empty duplicate item, keeping its ID. The Jur, counted
+    # in the Bahr el Ghazal by Wikidata's source point, stays out (stage 6, owner's choice).
     assert by_qid["Q1781597"]["source_ids"]["ne"] == [1159121351] and by_qid["Q1781597"]["id"] == "f027158"
     assert "Q30066076" not in by_qid
-    assert not {"Q3138020", "Q2003254", "Q3811044", "Q4783754"} & set(by_qid)
+    assert "Q2003254" not in by_qid
     assert parent("Q3022691") == "Q209530"     # Riet -> Vaal (traced up its own branch, source_by_hand)
     assert parent("Q2332570") == "Q3022691"    # Modder -> Riet, now drawn
     assert parent("Q3541537") == "Q3241422"    # Tshopo -> Lindi, now drawn
     assert parent("Q20191053") == "Q645191"    # Mbéré -> Logone (gap-fill flows_into; Wikidata: none)
-    # Second half: Natural Earth's unlinked Aïna line relinked, keeping its ID; the Nkam, Mwogo and
-    # Thamalakane, which lie on drawn lines, left out.
+    # Second half: Natural Earth's unlinked Aïna line relinked, keeping its ID.
     assert by_qid["Q4770458"]["source_ids"]["ne"] == [1159120621] and by_qid["Q4770458"]["id"] == "f027064"
     assert parent("Q4770458") == "Q1650057"    # Aïna -> Ivindo
-    assert not {"Q4782691", "Q15260495", "Q4782353"} & set(by_qid)
-    assert parent("Q15045862") == "Q505366"    # Rukarara -> Nyabarongo (its Wikidata mouth, the Mwogo, is not drawn)
     assert parent("Q4229119") == "Q1336233"    # Comaile -> Haddas (flows_into; Wikidata: Red Sea)
+    # Stage 6: pieces of Natural Earth lines that are other rivers, given to them. The line keeps its
+    # Natural Earth ID and feature; the piece claims neither.
+    for q, donor, keeps in (("Q171649", 1159128035, "Q171436"),    # Ubangi, below the Uele
+                            ("Q4783754", 1159116533, "Q273456"),   # Gibe, above the Omo
+                            ("Q1499639", 1159125959, "Q2750140"),  # Ruvubu, above the Kagera
+                            ("Q859594", 1159114093, "Q188773"),    # Boteti, Thamalakane: off the Okavango
+                            ("Q4782353", 1159114093, "Q188773"),
+                            ("Q4783200", 1159114175, "Q205428"),   # Rutshuru, off the Semliki
+                            ("Q3138020", 1159121175, None)):       # Ikopa: the Betsiboka is traced now
+        assert by_qid[q]["source_ids"]["ne_pieces"] == [donor] and donor not in by_qid[q]["source_ids"]["ne"], q
+        assert keeps is None or donor in by_qid[keeps]["source_ids"]["ne"], q
+    assert by_qid["Q171649"]["id"] == "f027109" and by_qid["Q171436"]["id"] == "f027107"   # Ubangi, Uele keep theirs
+    assert by_qid["Q425"]["id"] == "f027180" and by_qid["Q425"]["geometry_source"] == "hydrorivers"   # Betsiboka
+    assert 1159114169 not in by_qid["Q205428"]["source_ids"]["ne"]   # lake centrelines dropped
+    # Traces that ran up a tributary start where it joins, and the tributary is drawn.
+    for q, p in (("Q4783754", "Q273456"), ("Q1499639", "Q2750140"), ("Q4782353", "Q859594"),
+                 ("Q3138020", "Q425"), ("Q1002066", "Q476317"), ("Q3935839", "Q2092438"),
+                 ("Q4782691", "Q1405842"), ("Q15260495", "Q505366"), ("Q3811044", "Q3643145"),
+                 ("Q1878289", "Q1499639"), ("Q4927700", "Q1002066"), ("Q15045862", "Q15260495"),
+                 ("Q4783759", "Q4783754")):   # ... Blood -> Buffalo, Rukarara -> Mwogo, Gilgel Gibe -> Gibe
+        assert parent(q) == p, q
+    assert "Q4783432" not in by_qid   # Mitong: no fork at which the Abanga's upper course would end
     # Reviewed display names (owner's choice): Wikidata labels the Mwenezi "Runde River".
     assert by_qid["Q640970"]["name"] == "Mwenezi" and by_qid["Q270986"]["name"] == "Runde River"
     assert by_qid["Q15045847"]["name"] == "Koko River"

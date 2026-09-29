@@ -8,8 +8,8 @@ Sources, as listed under `rivers` in pipeline/regions.yaml:
                         segment (see that file). Entries not yet `checked` are left out.
   Wikidata snapshot     stated length, basin area, mouth, tributaries, countries, names.
 
-Reviewed fixes to Natural Earth's lines (a wrong Wikidata link, a canal in the rivers layer) live in
-river_overrides.yaml and are applied as the lines are read.
+Reviewed fixes to Natural Earth's lines (a wrong Wikidata link, a canal in the rivers layer, a piece
+that is another river) live in river_overrides.yaml and are applied as the lines are read.
 
 Lengths: Natural Earth lines are generalised and run short (Moulouya: 447 km drawn, 520 km
 stated), so the length shown is Wikidata's; the drawn line's geodesic length is kept as
@@ -36,7 +36,7 @@ import shapely
 import yaml
 from pyproj import Geod
 from shapely.geometry import mapping
-from shapely.ops import linemerge, nearest_points
+from shapely.ops import linemerge, nearest_points, substring
 
 from pipeline.config import OUT, REGIONS, load_region, read_in_bbox
 from pipeline.features.focus import focus
@@ -61,6 +61,8 @@ RANK_MIN_ZOOM = {6: 5.0, 7: 6.0, 8: 7.0, 9: 7.1}
 SIMPLIFY_DEG = 0.005
 SOURCE_REACH_KM = 5   # a recorded source point must lie this close to a segment of the basin
 SNAP_KM = 10          # a tributary's end is joined to the drawn river it flows into, if this close
+CUT_KM = 3            # a split's cut point must lie this close to the Natural Earth line
+PIECE_KM = 3          # ... and its piece point this close to the piece it picks, and no closer to the rest
 COORD_DIGITS = 5
 TOP_TRIBUTARIES = 12  # listed in the index per river; the rest are counted
 
@@ -96,10 +98,70 @@ def ne_path(src: dict) -> Path:
 
 
 def read_overrides(path: Path = OVERRIDES) -> dict:
-    """{section: {ne_id: entry}}."""
+    """{section: {ne_id: entry}}; `split` maps an ne_id to its entries, in file order."""
     with path.open(encoding="utf-8") as f:
         o = yaml.safe_load(f) or {}
-    return {s: {int(e["ne_id"]): e for e in o.get(s) or []} for s in ("wikidata", "drop")}
+    out = {s: {int(e["ne_id"]): e for e in o.get(s) or []} for s in ("wikidata", "drop")}
+    out["split"] = {}
+    for e in o.get("split") or []:
+        out["split"].setdefault(int(e["ne_id"]), []).append(e)
+    return out
+
+
+def _parts(geom) -> list:
+    return [g for g in getattr(geom, "geoms", [geom]) if not g.is_empty]
+
+
+def cut_piece(geom, entry: dict):
+    """(rest, piece) of a Natural Earth line for one `split` entry of river_overrides.yaml. With `at`,
+    the part nearest that point is cut there and the piece is the side passing `piece`; without it, the
+    piece is the whole part passing `piece`. Stops when a point is not on the line, when a cut falls at
+    a part's end, or when `piece` is near both sides, so a moved or redigitised line fails loudly."""
+    parts, where = _parts(geom), f"river_overrides.yaml split {entry['ne_id']} ({entry['name']})"
+    through = tuple(entry["piece"])
+    if entry.get("at"):
+        k = min(range(len(parts)), key=lambda i: parts[i].distance(shapely.Point(entry["at"])))
+        part, d = parts[k], distance_km(parts[k], entry["at"])
+        if d > CUT_KM:
+            raise ValueError(f"{where}: cut point {entry['at']} is {d:.1f} km from the line")
+        f = part.line_locate_point(shapely.Point(entry["at"]))
+        sides = [substring(part, 0, f), substring(part, f, part.length)]
+        if min(length_km(s) for s in sides) < 1:
+            raise ValueError(f"{where}: cut point {entry['at']} is at an end of the line")
+        candidates, others = sides, parts[:k] + parts[k + 1:]
+    else:
+        candidates, others = parts, []
+    near = [distance_km(c, through) for c in candidates]
+    i = min(range(len(candidates)), key=near.__getitem__)
+    if near[i] > PIECE_KM or sum(d <= PIECE_KM for d in near) > 1:
+        raise ValueError(f"{where}: piece point {list(through)} does not pick one piece "
+                         f"({', '.join(f'{d:.1f}' for d in near)} km)")
+    rest = others + [c for j, c in enumerate(candidates) if j != i]
+    return (shapely.MultiLineString(rest) if len(rest) > 1 else rest[0] if rest else None), candidates[i]
+
+
+def apply_splits(ne: gpd.GeoDataFrame, splits: dict) -> gpd.GeoDataFrame:
+    """Cut the pieces of `split` entries off their Natural Earth rows. A piece becomes a row of its
+    own river (`wikidata`), or is dropped (null). It keeps the row's scale rank and first zoom, so the
+    map draws it as before, but not its names, and it claims no Natural Earth ID: the row keeps that
+    (`piece_of` names it)."""
+    ne = ne.assign(piece_of=0)
+    if not splits:
+        return ne
+    names = [c for c in ne.columns if c == "name" or c.startswith("name_")]
+    rows, pieces = [], []
+    for r in ne.to_dict("records"):
+        geom = r["geometry"]
+        for e in splits.get(int(r["ne_id"]), []):
+            geom, piece = cut_piece(geom, e)
+            if e["wikidata"]:
+                pieces.append(r | {c: None for c in names} | {"geometry": piece, "wikidataid": e["wikidata"],
+                                                                "piece_of": int(r["ne_id"])})
+            if geom is None:
+                break
+        if geom is not None:
+            rows.append(r | {"geometry": geom})
+    return gpd.GeoDataFrame(rows + pieces, columns=ne.columns, geometry="geometry", crs=ne.crs)
 
 
 def read_natural_earth(src: dict, bbox=None, overrides: dict | None = None) -> gpd.GeoDataFrame:
@@ -110,7 +172,7 @@ def read_natural_earth(src: dict, bbox=None, overrides: dict | None = None) -> g
     ne = ne[ne["featurecla"].isin(NE_CLASSES) & ~ne["ne_id"].astype(int).isin(o["drop"])].reset_index(drop=True)
     fix = [o["wikidata"].get(int(i)) for i in ne["ne_id"]]
     ne["wikidataid"] = [(e["wikidata"] or None) if e else q for e, q in zip(fix, ne["wikidataid"])]
-    return ne
+    return apply_splits(ne, o.get("split", {}))
 
 
 def read_wikidata(src: dict) -> dict:
@@ -324,7 +386,8 @@ def natural_earth_rivers(ne: gpd.GeoDataFrame) -> list[dict]:
             geom = linemerge(geom)
         out.append({
             "wikidata": key[1] if key[0] == "wikidata" else None,
-            "ne_ids": [int(r.ne_id) for r in rows],
+            "ne_ids": [int(r.ne_id) for r in rows if not r.piece_of],
+            "ne_pieces": [int(r.piece_of) for r in rows if r.piece_of],   # cut off these rows (split)
             "geometry": geom,
             "rank": int(min(r.scalerank for r in rows)),
             "ne_min_zoom": float(min(r.min_zoom for r in rows)),
@@ -473,6 +536,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
             "sitelinks": it["sitelinks"],
             "label": label_point(geom),
             "source_ids": {"wikidata": r["wikidata"], "ne": r.get("ne_ids", []),
+                           **({"ne_pieces": r["ne_pieces"]} if r.get("ne_pieces") else {}),
                            "hyriv": r["hyriv"]["mouth"] if "hyriv" in r else None},
             **({"checked": r["checked"], "checked_by": r["checked_by"]} if "checked" in r else {}),
             **({"note": r["note"]} if r.get("note") else {}),

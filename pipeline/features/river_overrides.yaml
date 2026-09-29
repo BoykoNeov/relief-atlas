@@ -8,6 +8,14 @@
 #             `moved_from`: the item whose feature the line was part of before the fix; the line
 #             then gets its river's own feature ID instead of claiming that feature's (Ruki).
 #             `flows_into`: the drawn river it joins, when Wikidata's mouth is wrong (Auob).
+#   split:    part of the line is another river (ADR 0009, stage 6). The piece is cut off and given
+#             to `wikidata`, or dropped when that is null. `at`: where the line is cut, a point the
+#             sources give (a river's mouth point, another Natural Earth line's end); without it the
+#             whole part of a multi-part line is moved. `piece`: a point on the piece that moves (a
+#             town on it, or the line's own end). The build stops if either point is more than 3 km
+#             off, or `piece` is near both sides. Several entries on one line apply in file order,
+#             each to what is left. A piece keeps the line's width and first zoom, so the map looks
+#             as before, but not its names, and it claims no Natural Earth ID (the line keeps it).
 #   drop:     not a river.
 
 wikidata:
@@ -248,7 +256,100 @@ wikidata:
       linked to its own item) for 1,530 of 1,615 km.
     checked: 2026-09-28
 
+split:
+  # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
+  # its rivers' Wikidata points; the lengths are those of the drawn line.
+  - ne_id: 1159128035
+    name: Ubangi (Natural Earth's Uele below the Mbomou)
+    at: [22.422, 4.135]           # the end of Natural Earth's own Mbomou line (1159120579)
+    piece: [18.55496, 4.36122]    # Bangui (GeoNames)
+    wikidata: Q171649
+    why: >
+      Natural Earth's Uele line (1,517 km) runs on past the Mbomou's mouth, where the Uele and the
+      Mbomou form the Ubangi, down past Mobaye, Kouango and Bangui (0.7 to 1.4 km from the line), 611
+      km under the Uele's name; its Ubangi line starts 75 km below Bangui. Wikidata's Uele mouth point
+      lies 1.6 km from the cut. The Uele keeps 906 km (Wikidata: 1,210 km, counting its headstream).
+    checked: 2026-09-29
+  - ne_id: 1159116533
+    name: Gibe (Natural Earth's Omo above the Gojeb)
+    at: [37.35, 7.33333]          # the Gojeb's mouth (GeoNames 336161, "Gojeb Wenz")
+    piece: [37.032, 9.151]        # the line's own upper end
+    wikidata: Q4783754
+    why: >
+      The Omo begins where the Gibe and the Gojeb meet (7.33 N, 37.37 E; English Wikipedia, "Gibe
+      River"); GeoNames' Gojeb point lies 1.0 km from Natural Earth's Omo line, 253 km below its upper
+      end. So the line's first 253 km are the Gibe. Wikidata's only Gibe point lies on it, 126 km
+      down. The Omo keeps 630 km.
+    checked: 2026-09-29
+  - ne_id: 1159125959
+    name: Ruvubu (Natural Earth's Kagera above Rusumo)
+    at: [30.78111, -2.38861]      # the Ruvubu's mouth (GeoNames 150366; Wikidata's point is the same)
+    piece: [29.594, -2.984]       # the line's own upper end
+    wikidata: Q1499639
+    why: >
+      The Kagera begins where the Ruvubu and the Nyabarongo meet, above the Rusumo Falls. Natural
+      Earth's Kagera line runs 254 km up the Ruvubu from there, past Muyinga, into northern Burundi.
+      The Ruvubu point lies 0.1 km from the line. The Kagera keeps 386 km (Wikidata: 400 km).
+    checked: 2026-09-29
+  - ne_id: 1159114093
+    name: Boteti (Natural Earth's Okavango below the Thamalakane)
+    at: [23.3755, -20.1401]       # the Boteti's source point (Wikidata; the Thamalakane's mouth)
+    piece: [24.41667, -21.05]     # Rakops (GeoNames)
+    wikidata: Q859594
+    why: >
+      One part of Natural Earth's Okavango line (337 km) runs from the delta's south-eastern edge past
+      Maun and Rakops to the Makgadikgadi Pans. Wikidata's Boteti source point lies on it (0.7 km off)
+      and its mouth point 5.8 km from its lower end. Below the source point it is the Boteti (270 km).
+    checked: 2026-09-29
+  - ne_id: 1159114093
+    name: Thamalakane (Natural Earth's Okavango past Maun)
+    piece: [23.41667, -19.98333]  # Maun (GeoNames)
+    wikidata: Q4782353
+    why: >
+      The rest of that part (67 km), from the delta's edge past Maun (1.7 km off) to the Boteti's
+      source, is the Thamalakane, the delta's outflow; Wikidata gives the Boteti as its mouth and puts
+      its point there.
+    checked: 2026-09-29
+  - ne_id: 1159114175
+    name: Rutshuru (Natural Earth's Semliki above Lake Edward)
+    piece: [29.44669, -1.18666]   # Rutshuru (GeoNames)
+    wikidata: Q4783200
+    why: >
+      Natural Earth's Semliki line has two parts: the Semliki from Lake Edward to Lake Albert (237 km;
+      Wikidata: 230 km), and 128 km from Lake Edward's southern shore south past the town of Rutshuru
+      (2.3 km off), which is the Rutshuru; Wikidata's point for it lies 4.8 km from its lower end.
+    checked: 2026-09-29
+  - ne_id: 1159121175
+    name: Ikopa (Natural Earth's Betsiboka above Maevatanana)
+    at: [46.8229, -16.7354]       # where HydroRIVERS joins the Betsiboka's branch (segment 11327054)
+    piece: [46.83333, -16.95]     # Maevatanana (GeoNames)
+    wikidata: Q3138020
+    why: >
+      Natural Earth's Betsiboka line starts south of Antananarivo and passes it (1.9 km off), Andriba
+      and Maevatanana: that is the Ikopa, which flows through Antananarivo and joins the Betsiboka
+      below Maevatanana. Wikidata's Betsiboka source point lies 51 km from the line. The first 358 km,
+      down to the confluence (0.5 km from the line; Wikidata's Ikopa point lies 8 km above it, 0.7
+      km off), are the Ikopa (Wikidata: 300 km). The Betsiboka's trace from its own source passes through it.
+    checked: 2026-09-29
+  - ne_id: 1159121175
+    name: Betsiboka (Natural Earth's, below the Ikopa)
+    piece: [46.71667, -16.46667]  # Ambato-Boeny (GeoNames)
+    wikidata: null
+    why: >
+      The rest of the line (131 km) is the Betsiboka below the Ikopa. The owner chose to draw the whole
+      Betsiboka from HydroRIVERS, from Wikidata's source point (river_gapfill.yaml), so this piece is
+      dropped rather than drawn beside its trace.
+    checked: 2026-09-29
+
 drop:
+  - ne_id: 1159114169
+    name: Semliki (lake centrelines through Lake Edward and Lake Albert)
+    why: >
+      Natural Earth's lake centreline row linked to the Semliki: 57 km across Lake Edward from the
+      Semliki's outlet to the Rutshuru's mouth, and 145 km along Lake Albert from the Semliki's mouth
+      to the lake's northern end. Neither is the Semliki; rivers end where they enter a lake (ADR 0009,
+      stage 5).
+    checked: 2026-09-29
   - ne_id: 1159113913
     name: Suez Canal
     why: A canal, not a river. Natural Earth draws it in its rivers layer.

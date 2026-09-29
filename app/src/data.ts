@@ -118,7 +118,7 @@ export interface River {
   sitelinks: number;
   /** Where the selected river's label goes. */
   label: [number, number];
-  source_ids: { wikidata: string | null; ne: number[]; hyriv: number | null };
+  source_ids: { wikidata: string | null; ne: number[]; ne_pieces?: number[]; hyriv: number | null };
   checked?: string;
   checked_by?: string;
   note?: string;

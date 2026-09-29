@@ -144,7 +144,8 @@ rivers:
   # through a lake or lagoon (Mara, Tano), the segment nearest Wikidata's mouth point. Left out:
   # the Rurubu (Ruvubu, Q1499639), whose trace lies on Natural Earth's upper Kagera, and its
   # headstream the Ruvyironza (Q1878289), whose Wikidata points are not marked source or mouth and
-  # the one near its head drains to Lake Tanganyika. Traced lines follow HydroRIVERS' bends, so
+  # the one near its head drains to Lake Tanganyika. (Since stage 6 the Ruvubu is that piece of
+  # Natural Earth's line, river_overrides.yaml, and the Ruvyironza is traced below.) Traced lines follow HydroRIVERS' bends, so
   # they run longer than a stated length measured on a smoother line (Komati: 663 km drawn, 480 km
   # stated); the length shown is Wikidata's.
 
@@ -232,11 +233,14 @@ rivers:
   - wikidata: Q1405842
     name: Wouri
     mouth: 10886323
-    checked: 2026-09-28
+    source: [10.1583, 4.5687]   # the first segment below the Nkam and the Makombé (10872474)
+    source_by_hand: true
+    checked: 2026-09-29
     checked_by: claude
     note: >-
-      Wikidata's Wouri (160 km) starts where the Nkam and the Makombé meet; the larger branch
-      continues up the Nkam, usually counted as the upper Wouri (drawn 252 km).
+      Wikidata's Wouri (160 km) starts where the Nkam and the Makombé meet; GeoNames ends both at one
+      point (10.167 E, 4.567 N), 0.7 km from HydroRIVERS' fork. Until stage 6 the line ran on up the
+      Nkam (252 km); it now starts at the fork, 100 km, and the Nkam is drawn on its own.
 
   - wikidata: Q1432995
     name: Kuiseb
@@ -566,11 +570,15 @@ rivers:
   - wikidata: Q505366
     name: Nyabarongo
     mouth: 11061993   # 2.2 km from Wikidata's mouth point, where the Kagera begins
+    source: [29.5848, -2.1944]   # the first segment below the Mwogo and the Mbirurume (11058203)
+    source_by_hand: true
     note: >-
-      Ends at Wikidata's mouth point, at Lake Rweru. Natural Earth's Kagera line follows the Ruvubu,
-      so the Kagera's own first stretch below the lake is not drawn, and a 38 km gap separates the
-      two lines.
-    checked: 2026-09-28
+      Ends at Wikidata's mouth point, at Lake Rweru. Natural Earth's Kagera line starts where the
+      Ruvubu joins (since stage 6; before, it ran up the Ruvubu), so the Kagera's own first stretch,
+      from the lake down to there, is not drawn. Starts
+      where the Mwogo and the Mbirurume meet (GeoNames ends both at one point, 0.5 km from HydroRIVERS'
+      fork); until stage 6 it ran on up the Mwogo (282 km, now 216 km), which is drawn on its own.
+    checked: 2026-09-29
     checked_by: claude
 
   - wikidata: Q855412
@@ -613,6 +621,9 @@ rivers:
   # km; its line runs on to the Makgadikgadi), the Rutshuru on its Semliki (146 of 219 km; its line
   # runs up through Lake Edward), the Buffalo on its Tugela (262 of 278 km; its line follows the
   # Buffalo, not the Tugela's own upper course) and the Rima on its Sokoto (344 of 356 km).
+  # Corrected in stage 6: the Tugela and Sokoto lines are right (they pass Bergville, Colenso and
+  # Tugela Ferry; Gusau and Sokoto), and the Buffalo's and Rima's traces were wrong. All four are
+  # drawn since then (ADR 0009, stage 6).
 
   - wikidata: Q383620
     name: Afram
@@ -980,22 +991,26 @@ rivers:
 
   - wikidata: Q4927700
     name: Blood
-    mouth: 11490361   # last segment before the Buffalo, which Natural Earth's Tugela line follows
+    mouth: 11490361   # last segment before the Buffalo
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Wikidata's mouth is the Buffalo, which is not drawn (its trace lies on Natural Earth's Tugela
-      line), so the Blood is not nested.
+      Wikidata's mouth is the Buffalo, drawn since stage 6, so the Blood is nested under it.
 
   - wikidata: Q3643145
     name: Crocodile
     mouth: 11450909   # last segment before the Limpopo
+    source: [27.6771, -26.1427]   # head segment 11471843, reached up the larger branch above the Jukskei
+    source_by_hand: true
     checked: 2026-09-29
     checked_by: claude
     source_not_used: [28.05, -26.2]
     note: >-
-      Wikidata's source point (Johannesburg) lies 5.1 km from the nearest segment of the basin,
-      beyond the 5 km the trace allows; the larger branch reaches the same hills, 9 km from it.
+      Wikidata's source point (Johannesburg) is the Jukskei's own source (Wikidata: 28.064 E, 26.196
+      S), and the larger branch at every fork also runs up the Jukskei from where it joins (Wikidata's
+      and GeoNames' Jukskei mouth, 0.1 km off). Since stage 6 the line leaves the Jukskei there and
+      follows the Crocodile's own branch, taking the larger branch above it, to the hills west of
+      Krugersdorp (7.4 km off); the Jukskei is drawn on its own.
 
   - wikidata: Q1675294
     name: Itimbiri
@@ -1295,12 +1310,11 @@ rivers:
   - wikidata: Q15045862
     name: Rukarara
     mouth: 11062741   # last segment before the Mwogo
-    flows_into: Q505366
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Wikidata gives the Mwogo as its mouth, which is not drawn (the Nyabarongo's traced line runs up
-      it); its line ends on the Nyabarongo's, so it is nested there.
+      Wikidata gives the Mwogo as its mouth, drawn since stage 6, so it is nested there (until then
+      under the Nyabarongo, whose line ran up the Mwogo).
 
   - wikidata: Q4786221
     name: Río de Oro
@@ -2520,13 +2534,13 @@ rivers:
 
   - wikidata: Q4783759
     name: Gilgel Gibe
-    mouth: 10707640   # where it meets the Gibe, whose course Natural Earth's Omo line follows
-    flows_into: Q273456
+    mouth: 10707640   # where it meets the Gibe
     checked: 2026-09-29
     checked_by: claude
     note: >-
       Wikidata's only point lies 89 km south, near the Omo; GeoNames ends the Gilgel Gibe where it
-      meets the Gibe, whose course Natural Earth's Omo line follows, so it is nested under the Omo.
+      meets the Gibe, its Wikidata mouth. Until stage 6 Natural Earth's Omo line carried the Gibe's
+      course and the Gilgel Gibe was nested under the Omo; the Gibe is now drawn, so it nests there.
 
   - wikidata: Q3643152
     name: Harts
@@ -2839,6 +2853,98 @@ rivers:
       the Limpopo, where the line ends. The Runde drawn in stage 4 (Q270986) flows into the Save. The
       map shows "Mwenezi" (owner's choice, 2026-09-29), so no second "Runde River" appears. Traced
       from Wikidata's source point.
+
+  # Stage 6 (2026-09-29): rivers left out because a drawn line ran along them. Where a Natural Earth
+  # line carries another river, the piece is given to it in river_overrides.yaml (Ubangi, Gibe,
+  # Ruvubu, Boteti, Thamalakane, Rutshuru, Ikopa); where a trace here ran up a tributary, it now
+  # starts where the tributary joins (Wouri, Nyabarongo, Crocodile) and the tributary is traced
+  # below. The Buffalo and the Rima were left out in stage 4 on a wrong reading (see there). Left
+  # out: the Jur, counted in the Bahr el Ghazal by Wikidata's own source point (owner's choice); the
+  # Mitong, whose only point (and GeoNames' Río Mitong) lies on the Abanga's line where no branch
+  # joins, at the Gabon-Equatorial Guinea border: the name looks like the Abanga's upper course in
+  # Equatorial Guinea, and there is no fork at which to end it. See ADR 0009, stage 6.
+
+  - wikidata: Q425
+    name: Betsiboka
+    mouth: 11310034   # its outlet into Bombetoka Bay (56,180 km²); Wikidata's mouth point is in the bay, 20 km off
+    source: [47.485374, -18.35868]
+    rank: 7           # Natural Earth's rank for its line, now the Ikopa's
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Natural Earth's Betsiboka line followed the Ikopa (river_overrides.yaml); the owner chose to
+      draw the whole Betsiboka from HydroRIVERS instead. From Wikidata's source point north of
+      Antananarivo (3 km off) past the Ikopa's mouth and Ambato-Boeny (1.1 km off) to the sea: 407
+      km; Wikidata says 525 and 600 km.
+
+  - wikidata: Q1002066
+    name: Buffalo
+    mouth: 11494367   # last segment before the Tugela; GeoNames' Buffelsrivier mouth is 0.9 km off
+    source: [30.301, -27.4188]   # head segment 11483546, up the branch the Ngagane joins
+    source_by_hand: true
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's only point lies on the Tugela at Tugela Ferry, 17 km above the confluence. East of
+      Newcastle the larger branch is the Ngagane (GeoNames ends it at that fork, 0.2 km off); the
+      Buffalo is the branch from the north, past Volksrust (5.6 km off) to the hills near Wakkerstroom,
+      taken up its larger branch. Passes Rorke's Drift (1.3 km off). Traced 322 km.
+
+  - wikidata: Q3935839
+    name: Rima
+    mouth: 10518907   # last segment before the Sokoto joins, at Sokoto; Wikidata's mouth point is 0.1 km off
+    source: [6.468055555, 13.208333333]
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Past Goronyo (2.0 km off) and Wurno (1.8 km off). HydroRIVERS gives the Rima far the larger basin
+      at Sokoto (124,660 km², with the Goulbi de Maradi) and the Sokoto 12,364 km², so the Sokoto joins
+      the Rima there; Wikidata makes the Rima the tributary, as Natural Earth's Sokoto line does, and
+      so does the map. Traced 222 km from Wikidata's source point.
+
+  - wikidata: Q4782691
+    name: Nkam
+    mouth: 10872475   # last segment before the Makombé joins (4,211 km² against 3,744)
+    flows_into: Q1405842
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata gives no mouth; GeoNames ends the Nkam and the Makombé at one point, where the Wouri
+      begins, so it is nested under the Wouri, as the Dadès under the Drâa. Wikidata's upper point
+      lies on the line (0.0 km off); passes Melong (3.6 km off). Traced 168 km.
+
+  - wikidata: Q15260495
+    name: Mwogo
+    mouth: 11058975   # last segment before the Mbirurume joins (1,269 km² against 520)
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's only point and GeoNames' Mwogo and Mbirurume points lie where the two meet and the
+      Nyabarongo begins (0.5 km off). The Rukarara joins it, as Wikidata says. Traced 67 km, up the
+      larger branch.
+
+  - wikidata: Q3811044
+    name: Jukskei
+    mouth: 11469538   # last segment before the Crocodile; Wikidata's mouth point is 0.1 km off
+    source: [28.063888888, -26.195833333]
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      From Wikidata's source point in Johannesburg (3.9 km off) to Wikidata's and GeoNames' mouth
+      points. Traced 54 km.
+
+  - wikidata: Q1878289
+    name: Ruvyironza
+    mouth: 11088068   # last segment before the upper Ruvubu joins; GeoNames' mouth point is 0.2 km off
+    source_not_used: [29.8333, -3.9167]
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's points are GeoNames' two Ruvyironza records: its mouth, near Gitega, where the
+      Ruvyironza from the south and the upper Ruvubu from Kayanza meet, and a point near its head
+      that lies 6 km outside its basin (the Lake Tanganyika side of the divide), so the trace takes
+      the larger branch up to the hills near Bururi (14.6 km off; the point is 12 km from the head).
+      Passes Gitega (6.2 km off). Traced 112 km.
 
   # Asia (ADR 0010, stage 2): Wikidata rivers with 20 or more sitelinks whose mouth is on Asia's
   # land and that no Natural Earth line carries (a query of 2026-09-28). Mouth segments picked by

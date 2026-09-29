@@ -150,7 +150,12 @@ export function RiverPanel({ region, river: r, onPick }: Props) {
             {region.rivers.attribution.hydrorivers && <p>{region.rivers.attribution.hydrorivers}</p>}
           </>
         ) : (
-          <p>Line from Natural Earth 1:10m rivers (public domain).</p>
+          <p>
+            Line from Natural Earth 1:10m rivers (public domain).
+            {r.source_ids.ne_pieces?.length
+              ? " Natural Earth draws it, or part of it, as part of another river's line; it is shown under this river's name after review."
+              : ""}
+          </p>
         )}
         Length, basin, mouth and tributaries from Wikidata
         {r.source_ids.wikidata && (
