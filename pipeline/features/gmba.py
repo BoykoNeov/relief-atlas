@@ -41,7 +41,7 @@ import shapely
 import yaml
 
 from pipeline.config import INTERIM, OUT, RAW, load_region
-from pipeline.features import display, gmba_check
+from pipeline.features import display, gmba_check, naming
 from pipeline.features.ids import ID_FILE, assign_ids
 
 SHP = RAW / "gmba" / "GMBA_Inventory_v2.0_standard" / "GMBA_Inventory_v2.0_standard.shp"
@@ -182,7 +182,8 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "in_region": g in in_region,
             # Ancestors list only the children that lie in this region.
             "children_complete": g in in_region,
-            "countries": [c.strip() for c in r.CountryISO.split(",")] if text(r.CountryISO) else [],
+            "countries": naming.countries([c.strip() for c in r.CountryISO.split(",")] if text(r.CountryISO) else [],
+                                          geoms.get(g)),
             "facts": facts,
             "source_ids": {"gmba": int(g), "wikidata": qid(r.WikiDataUR)},
         })

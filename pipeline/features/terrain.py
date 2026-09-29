@@ -52,6 +52,7 @@ import yaml
 from shapely.geometry import mapping
 
 from pipeline.config import OUT, REGIONS, bbox_shape, in_bbox, load_region, read_in_bbox
+from pipeline.features import naming
 from pipeline.features.display import label_point
 from pipeline.features.focus import focus
 from pipeline.features.gmba import EQUAL_AREA
@@ -401,7 +402,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "label": f["label"],
             "min_zoom": f.get("min_zoom"),
             "facts": f["facts"],
-            "countries": [country(q) for q in it.get("countries") or []],
+            "countries": naming.countries([country(q) for q in it.get("countries") or []],
+                                          f["outline"] if f["outline"] is not None else shapely.Point(f["label"])),
             "sitelinks": it.get("sitelinks", 0),
             "source_ids": {"wikidata": f["wikidata"], "ne": f["ne_id"], "geonames": f["geonames"]},
             "range": f["range"],

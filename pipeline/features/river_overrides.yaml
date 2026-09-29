@@ -5,8 +5,9 @@
 #   wikidata: Natural Earth links the line to the wrong Wikidata item, or to none: `wikidata` is the
 #             right one (the line then joins that river), or null for a line whose item is wrong
 #             and has no right one (it is drawn under Natural Earth's own name).
-#             `moved_from`: the item whose feature the line was part of before the fix; the line
-#             then gets its river's own feature ID instead of claiming that feature's (Ruki).
+#             `moved_from`: the item whose feature the line was part of before the fix, or `unlinked`
+#             when the line was drawn as a river of its own under Natural Earth's name; the line
+#             then gets its river's own feature ID instead of claiming that feature's (Ruki, Drau).
 #             `flows_into`: the drawn river it joins, when Wikidata's mouth is wrong (Auob).
 #   split:    part of the line is another river (ADR 0009, stage 6). The piece is cut off and given
 #             to `wikidata`, or dropped when that is null. `at`: where the line is cut, a point the
@@ -257,6 +258,66 @@ wikidata:
       linked to its own item) for 1,530 of 1,615 km.
     checked: 2026-09-28
 
+  # Europe (ADR 0011, stage 2). Natural Earth's lines without a Wikidata ID, drawn under its own
+  # names, three of which lost a letter ("Lule lv", "Tornelven", "Sane").
+  - ne_id: 1159123705
+    name: Lule River (Natural Earth's "Lule lv")
+    wikidata: Q857676
+    why: >
+      Natural Earth's "Lule lv" (Sweden, 20.98-21.76 E, from below Harads to above Boden) has no
+      Wikidata ID, and its name lost the "ä" of Lule älv. It is the Lule River (Q857676, 35 sitelinks).
+      The line stops 20 km short of Wikidata's mouth point at Luleå (65.59 N, 22.04 E); no other
+      Natural Earth line continues it.
+    checked: 2026-09-29
+  - ne_id: 1159120307
+    name: Lule River (Natural Earth's "Stora Lule lv")
+    wikidata: Q857676
+    why: >
+      Natural Earth's "Stora Lule lv", the upper course from the Norwegian border to below Harads,
+      where "Lule lv" continues it. Stora Luleälven (Q955159, 3 sitelinks) ends at Vuollerim (66.45 N,
+      20.64 E), 50 km above this line's end, so the line is not that river alone; the Lule River's
+      stated 450 km includes Stora Luleälven, so the whole line is drawn as the Lule River.
+    checked: 2026-09-29
+  - ne_id: 1159120291
+    name: Lule River (Natural Earth's "Stora Lule lv", the centreline of Stora Lulevatten)
+    wikidata: Q857676
+    why: The lake centreline row of the same line, across Stora Lulevatten; see the entry above.
+    checked: 2026-09-29
+  - ne_id: 1159122925
+    name: Torne River (Natural Earth's "Tornelven")
+    wikidata: Q121538
+    why: >
+      Natural Earth's "Tornelven" (Torneälven without its "ä"; 20.8-24.2 E, ending at Tornio) has no
+      Wikidata ID. It is the Torne River (Q121538, 43 sitelinks), whose mouth point (65.81 N, 24.15 E)
+      is 1.8 km from the line's end.
+    checked: 2026-09-29
+  - ne_id: 1159128935
+    name: Saône (Natural Earth's "Sane")
+    wikidata: Q187834
+    why: >
+      Natural Earth's "Sane" (Saône without its "ô"; 45.75-46.83 N, ending at Lyon) has no Wikidata
+      ID. It is the Saône (Q187834, 67 sitelinks), whose mouth point (45.73 N, 4.82 E) is 2.7 km from the line's end.
+    checked: 2026-09-29
+  - ne_id: 1159128889
+    name: Luiro
+    wikidata: Q1519449
+    why: >
+      Natural Earth's "Luirojoki" (Finnish Lapland) has no Wikidata ID. It is the Luiro (Q1519449, 17
+      sitelinks), whose mouth point (67.17 N, 27.50 E) is 0.5 km from the line's end.
+    checked: 2026-09-29
+  - ne_id: 1159116727
+    name: Þjórsá (Natural Earth's "Drau")
+    wikidata: Q207136
+    moved_from: unlinked
+    why: >
+      Natural Earth's "Drau" (no Wikidata ID) is not the Drava (drawn as its own line): it lies in
+      Iceland, 109 km from 64.19 N, 19.55 W, where Natural Earth's Þjórsá line starts, north-east to
+      64.91 N, 18.17 W. It is the Þjórsá's upper course: HydroRIVERS' path from the line's upper end to
+      the Þjórsá's mouth runs along the whole line (212 km; Wikidata says 230 km). At the joint the
+      Tungnaá, the larger branch, comes in from the east. The Þjórsá keeps its feature ID; the "Drau"
+      feature's is no longer used.
+    checked: 2026-09-29
+
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -392,3 +453,30 @@ drop:
     name: Ismailiya Canal
     why: The canal carrying Nile water from Cairo to Ismailia; not a river.
     checked: 2026-09-28
+  # Europe (ADR 0011, stage 2): canals Natural Earth draws in its rivers layer.
+  - ne_id: 1159128857
+    name: Caledonian Canal
+    why: A canal, not a river (its cut between Loch Lochy and Loch Linnhe, Scotland).
+    checked: 2026-09-29
+  - ne_id: 1159117717
+    name: Ferenc Canal ("Ferenc Csatorna")
+    why: >
+      A canal, not a river: the Franz Joseph Canal of the Danube-Tisa-Danube system in Bačka, Serbia
+      (Natural Earth's German name: Donau-Theiß-Donau-Kanalsystem).
+    checked: 2026-09-29
+  - ne_id: 1729992327
+    name: Volga-Don Canal
+    why: A canal, not a river.
+    checked: 2026-09-29
+  - ne_id: 1729992329
+    name: Volga-Don Canal (a reservoir centreline)
+    why: The same canal's centreline row across a reservoir on its course.
+    checked: 2026-09-29
+  - ne_id: 1159126025
+    name: White Sea-Baltic Canal
+    why: A canal, not a river (Natural Earth classes it a lake centreline).
+    checked: 2026-09-29
+  - ne_id: 1729992337
+    name: Moscow Canal
+    why: A canal, not a river (a 2 km row near Dubna).
+    checked: 2026-09-29

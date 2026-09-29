@@ -264,13 +264,13 @@ regions:
       # For the gap-fill rivers whose mouths lie on Europe's land (ADR 0011): seven traced for the Asia
       # map and shared with it (Tundzha, Rezovska, Ergene in East Thrace; Serebryanka, Ay, Ilek, whose
       # mouths lie on the line with Asian Russia or Kazakhstan; the Kara, the boundary river, by
-      # `also_on`) and two on this map only (Mzymta, Veleka).
+      # `also_on`) and two on this map only (Mzymta, Veleka); since stage 2 the Terek.
       hydrorivers: hydrorivers_eu
       zoom_shift: 2
       note: >
         Rivers come from Natural Earth's small-scale map, which lacks many of Europe's smaller rivers.
-        Nine were traced from HydroRIVERS for the Asia map, among them the Tundzha, Veleka and Mzymta;
-        no others have been added yet.
+        Ten were traced from HydroRIVERS: the Terek, and nine traced for the Asia map, among them the
+        Tundzha, Veleka and Mzymta; no others have been added yet.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas

@@ -107,3 +107,63 @@ def test_a_reviewed_pair_found_in_part_stops_the_build_only_near_the_ranges():
     # ...near them it is a likely typo, as before.
     with pytest.raises(ValueError, match="not found in the sources"):
         peaks.merge(gn, [], ne, overrides, near=lambda xy: True)
+
+
+# --- stage 2: Crimea, canals, names, the Terek -------------------------------------------------------
+
+def test_crimea_replaces_a_country_named_only_for_its_crimean_part(monkeypatch):
+    from pipeline.features import naming
+
+    crimea = shapely.box(0, 0, 10, 10)
+    monkeypatch.setattr(naming, "crimea", lambda: crimea)
+    monkeypatch.setattr(naming, "outside_crimea", lambda: {"Russia": shapely.box(10, 0, 20, 10),
+                                                           "Ukraine": shapely.box(0, 10, 10, 20)})
+    inside = shapely.box(2, 2, 4, 4)
+    assert naming.countries(["UKR"], inside) == ["Crimea"]                         # GMBA's codes
+    assert naming.countries(["Ukraine", "Russia"], inside) == ["Crimea"]           # Wikidata's labels, once
+    assert naming.countries(["Ukraine", "Russia"], shapely.Point(3, 3)) == ["Crimea"]
+    # Also in Russia outside Crimea: Russia stays; Ukraine, named only for Crimea, does not.
+    across = shapely.box(5, 2, 15, 4)
+    assert naming.countries(["Russia", "Kazakhstan", "Ukraine"], across) == ["Russia", "Kazakhstan", "Crimea"]
+    # A sliver over the line (sources' coasts differ) does not count: 11 m by 220 km, 2.5 km2.
+    assert naming.countries(["Russia"], shapely.box(2, 2, 10.0001, 4)) == ["Crimea"]
+    # Not in Crimea, or naming neither country: unchanged, nothing added.
+    assert naming.countries(["Ukraine"], shapely.box(2, 12, 4, 14)) == ["Ukraine"]
+    assert naming.countries(["Georgia"], inside) == ["Georgia"] and naming.countries([], inside) == []
+    assert naming.countries(["UKR"], None) == ["UKR"]
+
+
+@pytest.mark.skipif(not fetched("ne_10m_admin_0_countries", "ne_10m_admin_1"), reason="Natural Earth not fetched")
+def test_crimea_is_natural_earths_crimea_and_sevastopol():
+    from pipeline.features import naming
+
+    land = naming.crimea()
+    for town in [(33.52, 44.6), (34.1, 44.95), (36.47, 45.36), (33.37, 45.19)]:  # Sevastopol, Simferopol, Kerch, Yevpatoria
+        assert shapely.contains(land, shapely.Point(town)), town
+    for town in [(32.62, 46.64), (36.72, 45.3), (35.38, 47.84)]:                 # Kherson, the Taman side, Zaporizhzhia
+        assert not shapely.intersects(land, shapely.Point(town)), town
+    assert not shapely.intersects(naming.outside_crimea()["Russia"], shapely.Point(34.1, 44.95))
+    assert shapely.contains(naming.outside_crimea()["Russia"], shapely.Point(37.6, 55.75))
+
+
+@pytest.mark.skipif(not fetched("ne_10m_rivers", "ne_10m_admin_0_countries", "ne_10m_admin_1", "gmba_v2_standard"),
+                    reason="Natural Earth or GMBA not fetched")
+def test_europe_canals_dropped_and_unlinked_lines_named():
+    ne = rivers.in_region(SOURCES[EUROPE["rivers"]["natural_earth"]], EUROPE)
+    ids = set(ne["ne_id"].astype(int))
+    canals = {1159128857, 1159117717, 1729992327, 1729992329, 1159126025, 1729992337}
+    assert not ids & canals
+    linked = dict(zip(ne["ne_id"].astype(int), ne["wikidataid"]))
+    assert {n: linked[n] for n in [1159120291, 1159120307, 1159123705, 1159122925, 1159128935, 1159116727]} == {
+        1159120291: "Q857676", 1159120307: "Q857676", 1159123705: "Q857676",   # Lule älv, one river
+        1159122925: "Q121538", 1159128935: "Q187834",                          # Torne älv, Saône
+        1159116727: "Q207136"}                                                 # "Drau", the upper Þjórsá
+
+
+@pytest.mark.skipif(not fetched("hydrorivers_eu", "ne_10m_admin_0_countries", "ne_10m_admin_1", "gmba_v2_standard"),
+                    reason="HydroRIVERS or Natural Earth not fetched")
+def test_terek_is_on_the_europe_map_only():
+    terek = [e for e in rivers.read_gapfill() if e["wikidata"] == "Q82776"]
+    assert len(terek) == 1 and terek[0].get("checked")
+    assert rivers.gapfill_in(EUROPE, SOURCES, terek) == terek
+    assert rivers.gapfill_in(load_region("asia"), SOURCES, terek) == []

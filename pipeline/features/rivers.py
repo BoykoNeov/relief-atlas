@@ -39,6 +39,7 @@ from shapely.geometry import mapping
 from shapely.ops import linemerge, nearest_points, substring
 
 from pipeline.config import OUT, REGIONS, load_region, read_in_bbox
+from pipeline.features import naming
 from pipeline.features.focus import focus
 from pipeline.features.ids import ID_FILE, assign_linked
 from pipeline.features.peaks import file_sha256, manifest, raw_file
@@ -556,7 +557,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
             "mouth": [ref(q) for q in it["mouth"]],
             "tributaries": [ref(q) for q in tribs[:TOP_TRIBUTARIES]],
             "tributaries_total": len(tribs),
-            "countries": [label(others.get(q)) or q for q in it["countries"]],
+            "countries": naming.countries([label(others.get(q)) or q for q in it["countries"]], r["geometry"]),
             "sitelinks": it["sitelinks"],
             "label": label_point(geom),
             "source_ids": {"wikidata": r["wikidata"], "ne": r.get("ne_ids", []),

@@ -5115,3 +5115,15 @@ rivers:
     note: >-
       Natural Earth's line named Yom is the Nan (relinked in river_overrides.yaml), so the Yom
       itself is traced, down to where it joins the Nan. 607 km; Wikidata says 600 km.
+
+  # Europe (ADR 0011, stage 2). Natural Earth has no line for the Terek.
+  - wikidata: Q82776
+    name: Terek
+    mouth: 20532766   # into the Caspian, 1.4 km from Wikidata's mouth point (42,927 km² upstream)
+    checked: 2026-09-29
+    checked_by: claude
+    source: [44.2474, 42.6215]
+    note: >-
+      Traced 617 km from Wikidata's source point, in Georgia below Mount Kazbek; Wikidata says 623 km.
+      Following the larger branch upstream would turn off at the Malka. On the Europe map only: its
+      mouth is in Dagestan, and Asia's land is Russia's Asian federal districts (ADR 0010).
