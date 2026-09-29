@@ -256,12 +256,16 @@ regions:
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_europe
-      # For the rivers traced for the Asia map whose mouths lie in East Thrace (Tundzha, Rezovska, Veleka).
+      # For the gap-fill rivers whose mouths lie on Europe's land (ADR 0011): six traced for the Asia
+      # map and shared with it (Tundzha, Rezovska, Ergene in East Thrace; Serebryanka, Ay, Ilek, whose
+      # mouths lie on the line with Asian Russia or Kazakhstan) and three on this map only (Mzymta,
+      # Veleka, Kara).
       hydrorivers: hydrorivers_eu
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map, which lacks many of Europe's smaller rivers;
-        none has been added from other sources yet, except three in European Turkey.
+        Rivers come from Natural Earth's small-scale map, which lacks many of Europe's smaller rivers.
+        Nine were traced from HydroRIVERS for the Asia map, among them the Tundzha, Veleka and Mzymta;
+        no others have been added yet.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
