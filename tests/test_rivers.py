@@ -68,6 +68,16 @@ def test_snap_joins_a_tributary_to_its_river():
     assert rivers.snap_to(far, main) == far
 
 
+def test_display_name_must_come_from_the_items_labels():
+    # A reviewed display name is one of the item's labels, or one with a trailing qualifier removed.
+    mwenezi = {"labels": {"en": "Runde River", "fr": "Mwenezi (rivière)"}}
+    assert rivers.checked_display_name("Mwenezi", mwenezi, "Q640970") == "Mwenezi"
+    koko = {"labels": {"en": "Koko River, Rusizi District"}}
+    assert rivers.checked_display_name("Koko River", koko, "Q15045847") == "Koko River"
+    with pytest.raises(ValueError, match="not a name"):
+        rivers.checked_display_name("Mwenezi River", mwenezi, "Q640970")   # never made up
+
+
 @pytest.fixture(scope="module")
 def atlas(tmp_path_factory):
     id_file = tmp_path_factory.mktemp("ids") / "feature_ids.csv"

@@ -101,7 +101,7 @@ def test_africa_rivers_stage3(tmp_path):
     # Stage 3 gap-fill: 35 rivers with 20 to 24 sitelinks, all checked and drawn.
     for q in ("Q1487426", "Q808543", "Q2573357", "Q153506", "Q1757939", "Q600795", "Q505366", "Q1233042"):
         assert by_qid[q]["geometry_source"] == "hydrorivers", q
-    assert index["stats"]["hydrorivers"] == 369 and not index["stats"]["unchecked"]  # 72, 67 in stage 4, 230 in stage 5
+    assert index["stats"]["hydrorivers"] == 370 and not index["stats"]["unchecked"]  # 72, 67 in stage 4, 231 in stage 5
     # A river's own Wikidata mouth wins over other items' tributary lists (the Bia lists the
     # Ankobra; the Red Volta, which flows into the White Volta, lists it as its tributary).
     by_id = {r["id"]: r for r in index["rivers"]}
@@ -137,6 +137,10 @@ def test_africa_rivers_stage3(tmp_path):
     assert not {"Q4782691", "Q15260495", "Q4782353"} & set(by_qid)
     assert parent("Q15045862") == "Q505366"    # Rukarara -> Nyabarongo (its Wikidata mouth, the Mwogo, is not drawn)
     assert parent("Q4229119") == "Q1336233"    # Comaile -> Haddas (flows_into; Wikidata: Red Sea)
+    # Reviewed display names (owner's choice): Wikidata labels the Mwenezi "Runde River".
+    assert by_qid["Q640970"]["name"] == "Mwenezi" and by_qid["Q270986"]["name"] == "Runde River"
+    assert by_qid["Q15045847"]["name"] == "Koko River"
+    assert "Mwenezi" in [t["name"] for t in by_qid["Q173017"]["tributaries"]]   # named so everywhere
 
 
 needs_africa = pytest.mark.skipif(

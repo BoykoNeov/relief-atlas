@@ -18,6 +18,10 @@
 #   source_by_hand: true when `source` is not Wikidata's but a point picked by hand where Wikidata has
 #             none that fits (the reason in `note`)
 #   rank:     scale rank for line width and first zoom, when not the default 9 (rivers.py)
+#   display_name: the name shown, where Wikidata's English label is wrong or carries a qualifier.
+#             It must be one of the item's own labels, or one with a trailing qualifier removed
+#             ("Mwenezi (rivière)", "Koko River, Rusizi District"), or the build stops: the entry
+#             picks a name, it never makes one up (ADR 0009, stage 5)
 #   checked:  date the traced line was checked by eye; unchecked entries are left out of the app
 #             (preview images: `python -m pipeline.features.rivers <region> --preview DIR`)
 #   checked_by: who checked it. The owner chose (2026-09-27) that Claude checks each preview
@@ -2585,12 +2589,14 @@ rivers:
       line ends where it enters the lake (115 km, 1,790 km² at that point).
 
   - wikidata: Q15045847
-    name: Koko River, Rusizi District
+    name: Koko
+    display_name: Koko River
     mouth: 11069839   # last segment before the Ruhwa
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Wikidata's English label, "Koko River, Rusizi District", is shown as it is.
+      Wikidata's English label is "Koko River, Rusizi District", the district added to tell it from
+      other Kokos; the map shows "Koko River" (owner's choice, 2026-09-29).
 
   - wikidata: Q14935334
     name: Komadugu Gana
@@ -2819,6 +2825,20 @@ rivers:
     mouth: 11105012
     checked: 2026-09-29
     checked_by: claude
+
+  - wikidata: Q640970
+    name: Mwenezi
+    display_name: Mwenezi
+    mouth: 11430434   # last segment before the Limpopo
+    checked: 2026-09-29
+    checked_by: claude
+    source: [29.4464, -20.3293]
+    note: >-
+      Wikidata's English label is "Runde River", but the item is the Mwenezi: its English Wikipedia
+      article is "Mwenezi River", its labels in most other languages say Mwenezi, and it flows into
+      the Limpopo, where the line ends. The Runde drawn in stage 4 (Q270986) flows into the Save. The
+      map shows "Mwenezi" (owner's choice, 2026-09-29), so no second "Runde River" appears. Traced
+      from Wikidata's source point.
 
   # Asia (ADR 0010, stage 2): Wikidata rivers with 20 or more sitelinks whose mouth is on Asia's
   # land and that no Natural Earth line carries (a query of 2026-09-28). Mouth segments picked by

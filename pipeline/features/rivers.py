@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -281,6 +282,20 @@ def label(item: dict | None) -> str | None:
     return labels.get("en") or next(iter(labels.values()), None)
 
 
+def checked_display_name(name: str, item: dict, where: str) -> str:
+    """A reviewed display name from river_gapfill.yaml (`display_name`), for an item whose English
+    label is wrong or carries a qualifier. It must be one of the item's own labels, or one with a
+    trailing qualifier removed ("Mwenezi (rivière)", "Koko River, Rusizi District"): the entry picks a
+    name, it never makes one up (ADR 0009, stage 5)."""
+    labels = set((item.get("labels") or {}).values())
+    given = labels | {re.sub(r"\s*\([^)]*\)$", "", x).strip() for x in labels} | {x.split(",")[0].strip() for x in labels}
+    if name not in given:
+        raise ValueError(f"river_gapfill.yaml: display_name {name!r} for {where} is not a name its Wikidata labels give")
+    if name == label(item):
+        print(f"  note: river_gapfill.yaml display_name for {where} is no longer needed ({name!r})")
+    return name
+
+
 def wikidata_facts(it: dict) -> dict:
     q = it["qid"]
     facts = {}
@@ -347,6 +362,7 @@ def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> 
             "checked_by": e.get("checked_by"),
             "flows_into": e.get("flows_into"),
             "note": " ".join(e["note"].split()) if e.get("note") else None,
+            "display_name": e.get("display_name"),
         })
     return out, unchecked
 
@@ -391,6 +407,10 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     for r, i in zip(rivers, assign_linked(keys, id_file, may_merge=reviewed)):
         r["id"] = i
     by_qid = {r["wikidata"]: r for r in rivers if r["wikidata"]}
+    # Reviewed display names replace a wrong English label wherever the river is named.
+    shown = {r["wikidata"]: checked_display_name(r["display_name"], items.get(r["wikidata"], {}),
+                                                 f"{r['ne_name']} ({r['wikidata']})")
+             for r in rivers if r.get("display_name")}
 
     # Which drawn river each one flows into: `flows_into` from the gap-fill list or from a relinked
     # line's entry in river_overrides.yaml (Auob), its Wikidata
@@ -412,7 +432,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
 
     def ref(q: str) -> dict:
         it = items.get(q) or others.get(q) or {}
-        return {"wikidata": q, "name": label(it), **({"id": by_qid[q]["id"]} if q in by_qid else {})}
+        return {"wikidata": q, "name": shown.get(q) or label(it), **({"id": by_qid[q]["id"]} if q in by_qid else {})}
 
     # First map zoom a river is drawn at: Natural Earth's min_zoom, shifted (regions.yaml); without
     # a shift every river is drawn at every zoom.
@@ -438,7 +458,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         index.append({
             "id": r["id"],
             "type": "river",
-            "name": label(it) or r["ne_name"],
+            "name": shown.get(r["wikidata"]) or label(it) or r["ne_name"],
             "names": {lang: names[lang] for lang in LANGS if lang in names},
             "parent": r["parent"],
             "children": sorted(p["id"] for p in rivers if p["parent"] == r["id"]),
