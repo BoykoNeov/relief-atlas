@@ -750,6 +750,10 @@ rivers:
     mouth: 11478642   # last segment before the Molopo
     checked: 2026-09-29
     checked_by: claude
+    note: >-
+      Natural Earth's Auob line (relinked in river_overrides.yaml) runs on past Twee Rivieren, where
+      the Auob joins the Nossob, down the lower Nossob to the Molopo, so that last 56 km is drawn
+      twice, under both names.
 
   - wikidata: Q4781577
     name: Okpara
