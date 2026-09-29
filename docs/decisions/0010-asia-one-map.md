@@ -160,7 +160,7 @@ Two side effects:
 
 The owner chose to apply the stage-5 spacing rule (`hold`) to peaks, as measured in stage 6: a peak crowded out at one zoom but not at the next keeps its room at that zoom, so a lesser peak near it cannot take it and then block it for several zooms more. Terrain labels and peaks now place their points the same way.
 
-**Result**, from real builds of all three maps, compared with the stage-6 builds. Only the zoom each peak first shows at changed: the same peaks, IDs, names, heights and ranges, and each range's highest and five highest peaks as before. The Asia file also now records its Wikidata snapshot as fetched on 2026-09-29, as the manifest says (the stage-6 build was run before the manifest's date was set; the file is the same).
+**Result**, from real builds of all three maps, compared with the stage-6 builds. Only the zoom each peak first shows at changed: the same peaks, IDs, names, heights and ranges, and each range's highest and five highest peaks as before. The Asia file's record of its Wikidata snapshot now gives it as fetched on 2026-09-29, as the manifest does (was 2026-09-28; same checksum).
 
 | peaks shown by zoom 3 / 4 / 5 / 6 / 7 | before | after |
 |---|---|---|
@@ -168,7 +168,7 @@ The owner chose to apply the stage-5 spacing rule (`hold`) to peaks, as measured
 | Africa | 100 / 267 / 653 / 1,586 / 3,668 | 65 / 171 / 453 / 1,183 / 2,965 |
 | Atlas | 9 / 28 / 76 / 223 / 662 | 6 / 16 / 46 / 136 / 455 |
 
-Well-known peaks (15 or more sitelinks): in Asia 201 of 470 show earlier, 103 of them by 2 zooms or more (Qurnat as Sawda' from 9.5 to 5, Mount Qasioun 11 to 6, Kanchenjunga 8 to 4.5, Mount Kazbek 10 to 3.5, Shishapangma 10.5 to 4.5), and 63 later, 17 by 2 or more (Meru Peak 5.5 to 10, Ainodake 5.5 to 9.5, Mount Kapaz 5 to 8.5, Tavan Bogd 6 to 9.5, Mount Klabat and Mount Kawi 4 to 7.5 and 7, Ijen, Mount Gede, Mount Awu and Mount Kaimon 3 to 5). In Africa 35 of 114 earlier (16 by 2 or more) and 9 later (the Cape Fold Belt 3 to 5.5, Alid Volcano 3.5 to 6; Jebel Moussa 3 to 4.5); in the Atlas 3 of 11 earlier and 1 later. Mount Ebal stays at 9.5 and Mount Hermon at 3. These match the stage-6 measurement within one peak.
+Well-known peaks (15 or more sitelinks): in Asia 201 of 470 show earlier, 103 of them by 2 zooms or more (Qurnat as Sawda' from 9.5 to 5, Mount Qasioun 11 to 6, Kanchenjunga 8 to 4.5, Mount Kazbek 10 to 3.5, Shishapangma 10.5 to 4.5), and 63 later, 17 by 2 or more (Meru Peak 5.5 to 10, Ainodake 5.5 to 9.5, Mount Kapaz 5 to 8.5, Tavan Bogd 6 to 9.5, Mount Klabat and Mount Kawi 4 to 7.5 and 7, Ijen, Mount Gede, Mount Awu and Mount Kaimon 3 to 5). In Africa 35 of 114 earlier (16 by 2 or more) and 9 later (the Cape Fold Belt 3 to 5.5, Alid Volcano 3.5 to 6; Jebel Moussa 3 to 4.5); in the Atlas 3 of 11 earlier and 1 later. Mount Ebal stays at 9.5 and Mount Hermon at 3. These match the stage-6 measurement within a few peaks (Asia at zoom 5: 1,768 measured, 1,770 built).
 
 Known and left: the peaks that now come later are ones whose room a better-known peak holds while it is itself crowded out. They can be looked at one by one if any matter.
 
