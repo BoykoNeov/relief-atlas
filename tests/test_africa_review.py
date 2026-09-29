@@ -101,7 +101,7 @@ def test_africa_rivers_stage3(tmp_path):
     # Stage 3 gap-fill: 35 rivers with 20 to 24 sitelinks, all checked and drawn.
     for q in ("Q1487426", "Q808543", "Q2573357", "Q153506", "Q1757939", "Q600795", "Q505366", "Q1233042"):
         assert by_qid[q]["geometry_source"] == "hydrorivers", q
-    assert index["stats"]["hydrorivers"] == 259 and not index["stats"]["unchecked"]  # 72, 67 in stage 4, 120 in stage 5
+    assert index["stats"]["hydrorivers"] == 369 and not index["stats"]["unchecked"]  # 72, 67 in stage 4, 230 in stage 5
     # A river's own Wikidata mouth wins over other items' tributary lists (the Bia lists the
     # Ankobra; the Red Volta, which flows into the White Volta, lists it as its tributary).
     by_id = {r["id"]: r for r in index["rivers"]}
@@ -130,6 +130,13 @@ def test_africa_rivers_stage3(tmp_path):
     assert parent("Q2332570") == "Q3022691"    # Modder -> Riet, now drawn
     assert parent("Q3541537") == "Q3241422"    # Tshopo -> Lindi, now drawn
     assert parent("Q20191053") == "Q645191"    # Mbéré -> Logone (gap-fill flows_into; Wikidata: none)
+    # Second half: Natural Earth's unlinked Aïna line relinked, keeping its ID; the Nkam, Mwogo and
+    # Thamalakane, which lie on drawn lines, left out.
+    assert by_qid["Q4770458"]["source_ids"]["ne"] == [1159120621] and by_qid["Q4770458"]["id"] == "f027064"
+    assert parent("Q4770458") == "Q1650057"    # Aïna -> Ivindo
+    assert not {"Q4782691", "Q15260495", "Q4782353"} & set(by_qid)
+    assert parent("Q15045862") == "Q505366"    # Rukarara -> Nyabarongo (its Wikidata mouth, the Mwogo, is not drawn)
+    assert parent("Q4229119") == "Q1336233"    # Comaile -> Haddas (flows_into; Wikidata: Red Sea)
 
 
 needs_africa = pytest.mark.skipif(

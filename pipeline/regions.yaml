@@ -110,7 +110,7 @@ regions:
       zoom_shift: 2
       note: >
         Rivers come from Natural Earth's small-scale map. Rivers it lacks were traced from HydroRIVERS:
-        in north-west Africa, and elsewhere those with 12 or more Wikipedia articles, so smaller
+        in north-west Africa, and elsewhere those with 10 or more Wikipedia articles, so smaller
         rivers may still be missing.
     terrain:
       natural_earth: ne_10m_regions_polys

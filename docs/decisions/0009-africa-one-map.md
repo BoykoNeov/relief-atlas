@@ -135,7 +135,9 @@ Found and not changed (outside this stage): the Asia map's Shishged line is link
 
 Result: 168 features in Africa (54 outlined, 114 points), 5 fewer: Gassi el Hassi, the Northern Plateau of Zambia (Wikivoyage pages only), Sefula, Plaine des Marsouins and Plaine des Salazes. `terrain.json` lists them under `stats.points_left_out_few_wikipedias`. Nothing else changed but one label point (Wikidata now lists the Maspalomas Dunes' two points in the other order, 250 m apart). The snapshot was re-fetched for this; it had no other changes. The Atlas and Asia are unchanged (rebuilt and compared byte for byte).
 
-## Stage 5: rivers with 10 to 14 sitelinks, first half (2026-09-29)
+## Stage 5: rivers with 10 to 14 sitelinks (2026-09-29)
+
+### First half: 12 to 14 sitelinks
 
 The owner asked for the 258 rivers with 10 to 14 sitelinks left over from stage 4 (the same query, a query of 2026-09-29). They are done in two halves, each committed whole: first those with 12 to 14 sitelinks (136), then those with 10 or 11 (122). As in stage 4, the ones that end in the Atlas region's extent are drawn there too.
 
@@ -163,6 +165,31 @@ Nesting changes on existing rivers: the Tshopo now nests under the Lindi, the Mo
 
 Result: 424 rivers in Africa, 165 from Natural Earth and 259 traced (120 new); 37 in the Atlas region (6 new: Guir, Saoura, N'Fis, Isser, Bou Sellam, Río de Oro). The only existing line that moved is the Modder's end; every other line is unchanged (compared shape by shape), and the Asia map is unchanged (rebuilt and compared byte for byte). Both river snapshots were re-fetched (manifest updated); apart from the new items, one label changed upstream: the Rio Daoura, the Ziz's mouth, lost its English label, so the Ziz's panel names it in Arabic. The Nossob's entry note, edited after the last build of stage 4, now reaches `rivers.json`.
 
+### Second half: 10 or 11 sitelinks
+
+The 122 rivers with 10 or 11 sitelinks, decided the same way, with GeoNames' stream records read for every river whose points did not settle it.
+
+**Left out (11):**
+- Not rivers we draw: Wadi Tumilat, a valley of the eastern Nile delta (Wikidata: wadi, archaeological site); Wadi Igharghar and the Dallol Bosso, fossil valleys of the Sahara and the Sahel (as Wadi Howar); the Chinde, a channel of the Zambezi delta (as the Forcados).
+- Traces lying on drawn lines: the Nkam (the Wouri's line, stage 2, runs up it), the Mwogo (the Nyabarongo's line, stage 3, runs up it; GeoNames ends it and the Mbirurume at one point), the Thamalakane (the Okavango delta's outflow at Maun, on Natural Earth's Okavango line, stage 4), and the Mitong (the Abanga's upper course in Equatorial Guinea; its point lies on the Abanga's line).
+- Not found with confidence: the Andranotsimistamalona (a stream of 60 km² at the limit of HydroRIVERS' network, whose points lie on streams running into the Besokatra, not the Saharenana Wikidata gives); the Gona (its item mixes the river with the Gona palaeoanthropological site; its two points lie 250 km apart); the Ogunpa (a stream of Ibadan; Wikidata's point lies 80 km west of the city, and at GeoNames' point HydroRIVERS' stream is far larger than the Ogunpa).
+
+**Relinked instead (1):** Natural Earth's Aïna line (Republic of the Congo and Gabon, 266 km) had no Wikidata ID. It is the Aïna River (Q4770458), a tributary of the Ivindo, whose point (the same as GeoNames') lies 12.6 km from the line; it keeps its feature ID.
+
+**Drawn (110):** Abanga, Adabay, Adar, Akaki, Amanzimtoti, Anum, Ayensu, Banifing, Bankasoka, Bubye, Congue, Dechatu, El-Abid, Elila, Fafen, Gumara, Haddas, Aligide, Comaile, Ikelemba, Kowie, Lesser Angereb, Lokoho, Lomela, Lubefu, M'pozo, Macta, Mahajilo, Mahavavy Sud, Malibamat'so, Maringa, Mekerra, Mesurado, Mungo, Munyati, Mbirurume, Mzimvubu, Ndjili, Ngwavuma, Niokolo Koba, Nosivolo, Nyando, Olifants (Southern Cape), Otamiri, Ksob, Mellègue, Ramena, Quicombo, Ouaka, Ruvu, Sakaleona, Sand (Free State), Senne, Sezibwa, Simiyu, Sisili, Steelpoort, Togdheer, Wamba (Uamba), Zeyi, Baht, Bell, Bentiaba, Bomokandi, Boumba, Buffels (Namaqualand), Curoca, Doring, Ekulu, Gilgel Gibe, Harts, Huab, Insiza, Kafu, Katsina Ala, Kaukausib, Kibish, Kiwira, Koko (Rusizi), Komadugu Gana, Kongkong, Kraai, Kulfo, Kuru, Lefini, Likouala aux Herbes, Lotsane, Luena, Manyame, Manyu, Matlabas, Mena, Messalo, Mpoko, Muvumba, Mvoung, Nahoon, Ngalamu, Odzi, Ol Arabel, Mellah, Tafna, Perkerra, Pru, Rubyiro, Sahel, Sinoe, Thuli, Vet, Wembere. Cases decided one by one (each entry says why):
+- The Macta is the 5 km estuary below the meeting of the Sig (the Mekerra's lower name) and the Habra; its line is that one segment, and the Mekerra nests under it. The Vet's own upper course is followed from a head picked by hand, since tracing up from the Bloemhof Dam would follow the larger branch, the Sand (as the Riet in the first half).
+- Rivers that meet a drawn river's line where Natural Earth draws another name: the Gilgel Gibe ends where it meets the Gibe, whose course Natural Earth's Omo line follows (nested under the Omo); the Ouaka joins the Ubangi above Bangui, a stretch Natural Earth draws as part of its Uele line (below).
+- Where HydroRIVERS carries a river on across a lake, the line ends at the segment nearest Wikidata's or GeoNames' mouth point, or where the lake begins: the Simiyu (31 km across Speke Gulf cut off; its basin at the new end, 11,067 km², matches Wikidata's 10,800), the Nyando, Kibish, Kiwira and Pru. The same check, run on every new trace of both halves, moved two first-half ends back to the shore: the South Rukuru (Lake Malawi) and the Kalungwishi (Lake Mweru).
+- Wikidata's source points not used: the Kafu's, on streams draining west to Lake Albert; the Bell's, 5.1 km from the basin. The Amanzimtoti is in HydroRIVERS only as its lowest 6 km, a 26 km² stream.
+- Wikidata points that are other features: the Abanga's second point is another GeoNames stream of that name, 54 km off; the Togdheer's fourth point is GeoNames' Togdheer region; the Wamba is Angola's Uamba (GeoNames), not the Wamba of the Congo's north-east; the Buffels is the Namaqualand river whose outlet Wikidata's three points mark.
+- Rivers with no Wikidata mouth, or a mouth that is not drawn, nested by `flows_into`: the Lomela under the Tshuapa, the Otamiri under the Imo, the Zeyi under the Tekezé, the Kuru under the Lol, the Mvoung under the Ivindo, the Comaile under the Haddas (Wikidata: Red Sea), and, from the first half, the Rukarara under the Nyabarongo (its Wikidata mouth, the Mwogo, is not drawn).
+
+Overlaps left as they are: the Likouala aux Herbes's last 28 km runs within 3 km of Natural Earth's Sangha line, beside it into the Congo; the Rubyiro runs beside the Ruhwa for 10 km; the Haddas, Aligide and Comaile share their last few km; the others are under 10 km.
+
+Result: 534 rivers in Africa, 165 from Natural Earth and 369 traced (110 new, 230 in stage 5); 46 in the Atlas region (9 more: Sahel, El-Abid, Macta, Mekerra, Mellah, Mellègue, Tafna, Ksob, Baht; 15 in stage 5). Lines that moved: the South Rukuru's and Kalungwishi's ends (above); every other line is unchanged, and the Asia map is unchanged byte for byte. Both river snapshots were re-fetched (manifest updated); apart from the new items, only the countries listed for the Kadeï and the Save changed upstream.
+
+Found and not changed: Natural Earth's Uele line runs on down the Ubangi from the Mbomou confluence to Bangui, about 600 km drawn under the Uele's name; the Ubangi's own line covers only Bangui to the Congo. Fixing it would need the line split, as for the Boteti. The Koko's Wikidata label, "Koko River, Rusizi District", is shown as it is.
+
 ## Consequences
 
 - New regions and stages add their review files entry by entry, as the Atlas did: `peak_overrides.yaml`, `river_gapfill.yaml`, `terrain_overrides.yaml` apply to every region that contains the feature.
@@ -184,6 +211,6 @@ The owner's choice: the Atlas is hidden from the app but kept in the pipeline as
 ## Next stages (not decided, listed so they are not forgotten)
 
 - Peaks: two records of one peak under unrelated names and without stated heights are not caught by the stage-3 review (it needs a similar name, a shared height or a record outside GeoNames). A DEM snapping step (ADR 0007) would show which points share a summit.
-- Rivers: the second half of stage 5, the 122 rivers with 10 or 11 sitelinks; the Mwenezi, held for the owner (stage 5); rivers with fewer than 10 sitelinks; the Ruvyironza; the Forcados and other delta channels, which HydroRIVERS lacks; the rivers whose traces lie on Natural Earth lines of other rivers (Boteti, Rutshuru, Buffalo, Rima; stage 4), and the Ikopa, Gibe, Jur and Jukskei (stage 5), which would need those lines split.
+- Rivers: the Mwenezi, held for the owner (stage 5); rivers with fewer than 10 sitelinks; Natural Earth's Uele line, which runs on down the Ubangi to Bangui (stage 5); the Ruvyironza; the Forcados and other delta channels, which HydroRIVERS lacks; the rivers whose traces lie on Natural Earth lines of other rivers (Boteti, Rutshuru, Buffalo, Rima; stage 4), and the Ikopa, Gibe, Jur, Jukskei, Nkam, Mwogo and Thamalakane (stage 5), which would need those lines split.
 - Terrain points: only the Africa map requires a real Wikipedia article (stage 4); the Atlas region and Asia do not.
 - Terrain points whose Wikidata item is a region more than a landform (Kordofan, Kaokoveld) are kept as Wikidata classes them.

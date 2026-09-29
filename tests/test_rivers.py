@@ -90,9 +90,10 @@ def test_atlas_rivers(atlas):
     assert len(by_q["Q14294"]["source_ids"]["ne"]) == 3
     # Every checked gap-fill entry is drawn, from HydroRIVERS, with its provenance.
     entries = rivers.gapfill_in(REGION, SOURCES)
-    assert len(entries) == 23  # the Atlas's 12, 5 of Africa's stage 4 (Djedi, Noun, Saguia el-Hamra,
-    # Sebaou, Zouzfana) and 6 of stage 5 (Guir, Saoura, N'Fis, Isser, Bou Sellam, Río de Oro); the
-    # rest of Africa's are outside its extent
+    assert len(entries) == 32  # the Atlas's 12, 5 of Africa's stage 4 (Djedi, Noun, Saguia el-Hamra,
+    # Sebaou, Zouzfana) and 15 of stage 5 (Guir, Saoura, N'Fis, Isser, Bou Sellam, Río de Oro, Sahel,
+    # El-Abid, Macta, Mekerra, Mellah, Mellègue, Tafna, Ksob, Baht); the rest of Africa's are outside
+    # its extent
     for e in entries:
         r = by_q[e["wikidata"]]
         assert r["geometry_source"] == "hydrorivers" and r["source_ids"]["hyriv"] == e["mouth"]
@@ -102,6 +103,7 @@ def test_atlas_rivers(atlas):
     assert by_q["Q1156988"]["parent"] == by_q["Q486636"]["id"]   # Dadès -> Drâa
     assert by_q["Q3178492"]["parent"] == by_q["Q3358050"]["id"]  # Zouzfana -> Saoura (stage 5)
     assert by_q["Q3358019"]["parent"] == by_q["Q3358050"]["id"]  # Guir -> Saoura
+    assert by_q["Q3304802"]["parent"] == by_q["Q3275040"]["id"]  # Mekerra -> Macta (flows_into)
     assert by_q["Q14764"]["id"] in by_q["Q14299"]["children"]    # Esla under Douro
     # Stated length first, the drawn line's length last.
     moulouya = by_q["Q1146608"]["facts"]["length_km"]

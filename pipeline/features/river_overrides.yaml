@@ -104,6 +104,15 @@ wikidata:
       Kotto River (13 sitelinks, stated length 882 km, mouth the Ubangi), at the same point. Found
       in stage 5 (ADR 0009).
     checked: 2026-09-29
+  - ne_id: 1159120621
+    name: Aïna
+    wikidata: Q4770458
+    why: >
+      Natural Earth's "Aïna" (Republic of the Congo and Gabon, 266 km) has no Wikidata ID. It is the
+      Aïna River (Q4770458, 10 sitelinks), a tributary of the Ivindo, whose only point (13.3 E, 1.8 N)
+      lies 12.6 km from the line; GeoNames has the same point for it and no other stream of that
+      name in the Congo, Gabon or Cameroon. Found in stage 5 (ADR 0009).
+    checked: 2026-09-29
 
   - ne_id: 1159121631
     name: Corubal (Natural Earth's "Géba")
