@@ -1155,11 +1155,13 @@ rivers:
 
   - wikidata: Q639246
     name: Daka
-    mouth: 10711515   # last segment before the Volta
+    mouth: 10708300   # where it enters Lake Volta
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Traced 355 km along HydroRIVERS' larger branch; Wikidata says 160 km.
+      Traced 332 km along HydroRIVERS' larger branch; Wikidata says 160 km. HydroRIVERS carries it
+      on 23 km into Lake Volta, drawn by Natural Earth's lakes layer; the line ends where it enters
+      the lake (332 km, 7,957 km² at that point).
 
   - wikidata: Q4784098
     name: Gilo
@@ -1222,11 +1224,12 @@ rivers:
 
   - wikidata: Q4784670
     name: Mo
-    mouth: 10684870
+    mouth: 10684871   # where it enters Lake Volta
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Its last segment runs within 1.6 km of Natural Earth's Oti line for 4 km.
+      HydroRIVERS carries it on 5 km into Lake Volta, drawn by Natural Earth's lakes layer; the line
+      ends where it enters the lake (187 km, 5,153 km² at that point).
 
   - wikidata: Q4782407
     name: Motloutse
@@ -1601,9 +1604,12 @@ rivers:
 
   - wikidata: Q4784663
     name: Atakora
-    mouth: 10757225   # into Lake Volta
+    mouth: 10755595   # where it enters Lake Volta
     checked: 2026-09-29
     checked_by: claude
+    note: >-
+      HydroRIVERS carries it on 23 km into Lake Volta, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (83 km, 2,682 km² at that point).
 
   - wikidata: Q23199586
     name: Bandama Rouge
@@ -1634,9 +1640,12 @@ rivers:
 
   - wikidata: Q2902986
     name: Bilate
-    mouth: 10786894   # into Lake Abaya
+    mouth: 10783131   # where it enters Lake Abaya
     checked: 2026-09-29
     checked_by: claude
+    note: >-
+      HydroRIVERS carries it on 9 km into Lake Abaya, drawn by Natural Earth's lakes layer; the line
+      ends where it enters the lake (196 km, 5,333 km² at that point).
 
   - wikidata: Q2911898
     name: Bou Sellam
@@ -1714,6 +1723,9 @@ rivers:
     checked: 2026-09-29
     checked_by: claude
     source: [29.8976, -1.1155]
+    note: >-
+      Its last HydroRIVERS segment, 31 km long, runs 13.5 km into Lake Edward as Natural Earth's lakes
+      layer draws it; ending the line one segment higher would cut 17 km of the river, so it is kept.
 
   - wikidata: Q21013451
     name: Isser
@@ -1863,9 +1875,12 @@ rivers:
 
   - wikidata: Q3301974
     name: Reb
-    mouth: 10557684   # into Lake Tana
+    mouth: 10556092   # where it enters Lake Tana
     checked: 2026-09-29
     checked_by: claude
+    note: >-
+      HydroRIVERS carries it on 26 km into Lake Tana, drawn by Natural Earth's lakes layer; the line
+      ends where it enters the lake (105 km, 2,023 km² at that point).
 
   - wikidata: Q3022691
     name: Riet
@@ -1900,14 +1915,14 @@ rivers:
 
   - wikidata: Q2381045
     name: Southern Ewaso Ng'iro
-    mouth: 11056308   # nearest Wikidata's mouth point; HydroRIVERS runs on across Lake Natron
+    mouth: 11055492   # where it enters Lake Natron
     checked: 2026-09-29
     checked_by: claude
     source: [35.8213, -0.5546]
     note: >-
-      Traced from Wikidata's source point to the segment nearest Wikidata's mouth point, 5.1 km off,
-      where HydroRIVERS runs on across Lake Natron. Traced 226 km; Wikidata says 700 km, more than
-      its course allows.
+      Traced from Wikidata's source point to where it enters Lake Natron, as Natural Earth's lakes
+      layer draws it, 7 km from Wikidata's mouth point (HydroRIVERS carries it on 4 km into the
+      lake). Traced 223 km; Wikidata says 700 km, more than its course allows.
 
   - wikidata: Q3643171
     name: Storms
@@ -1923,11 +1938,13 @@ rivers:
 
   - wikidata: Q1114774
     name: Thika
-    mouth: 11018588   # last segment before the Tana
+    mouth: 11019612   # where it enters Masinga Reservoir
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Its line runs within 3 km of the Athi's for 10 km, near Thika town.
+      Its line runs within 3 km of the Athi's near Thika town. HydroRIVERS carries it on 3 km into
+      Masinga Reservoir, drawn by Natural Earth's lakes layer; the line ends where it enters the
+      lake (154 km, 1,842 km² at that point).
 
   - wikidata: Q1741417
     name: Ulanga
@@ -1970,12 +1987,15 @@ rivers:
 
   - wikidata: Q3644281
     name: Wilge
-    mouth: 11479321   # last segment before the Vaal
+    mouth: 11481415   # where it enters the Vaal Dam
     checked: 2026-09-29
     checked_by: claude
 
   # Stage 5, second half (2026-09-29): the 122 rivers with 10 or 11 sitelinks, of which 110 are
   # here; decided as in the first half. Left out, and why: see ADR 0009, stage 5.
+    note: >-
+      HydroRIVERS carries it on 56 km into the Vaal Dam, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (310 km, 16,448 km² at that point).
 
   - wikidata: Q4663398
     name: Abanga
@@ -2083,9 +2103,12 @@ rivers:
 
   - wikidata: Q3435087
     name: Gumara
-    mouth: 10560439   # into Lake Tana
+    mouth: 10560584   # where it enters Lake Tana
     checked: 2026-09-29
     checked_by: claude
+    note: >-
+      HydroRIVERS carries it on 18 km into Lake Tana, drawn by Natural Earth's lakes layer; the line
+      ends where it enters the lake (95 km, 1,531 km² at that point).
 
   - wikidata: Q1336233
     name: Haddas
@@ -2132,12 +2155,14 @@ rivers:
 
   - wikidata: Q2894781
     name: Lesser Angereb
-    mouth: 10548702   # where it meets the Magech, above Lake Tana
+    mouth: 10545485   # where it enters Lake Tana
     checked: 2026-09-29
     checked_by: claude
     note: >-
       Wikidata gives the Magech as its mouth; HydroRIVERS joins it to the Magech's neighbour just
-      above Lake Tana, 3.6 km from Wikidata's point.
+      above Lake Tana, 3.6 km from Wikidata's point. HydroRIVERS carries it on 8 km into Lake Tana,
+      drawn by Natural Earth's lakes layer; the line ends where it enters the lake (62 km, 715 km²
+      at that point).
 
   - wikidata: Q14934679
     name: Lokoho
@@ -2231,11 +2256,12 @@ rivers:
 
   - wikidata: Q4790797
     name: Munyati
-    mouth: 11323170   # into Lake Kariba
+    mouth: 11329273   # where it enters Lake Kariba
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Traced 552 km to Lake Kariba.
+      HydroRIVERS carries it on 27 km into Lake Kariba, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (525 km, 45,800 km² at that point).
 
   - wikidata: Q10362297
     name: Mzimvubu
@@ -2276,11 +2302,12 @@ rivers:
 
   - wikidata: Q58792399
     name: Nyando
-    mouth: 10999775   # at Wikidata's mouth point, on Lake Victoria
+    mouth: 11000013   # where it enters Lake Victoria
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Its line ends at Wikidata's mouth point on Lake Victoria's Winam Gulf.
+      HydroRIVERS carries it on 13 km into Lake Victoria, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (130 km, 3,751 km² at that point).
 
   - wikidata: Q10992985
     name: Olifants River (Southern Cape)
@@ -2358,26 +2385,31 @@ rivers:
 
   - wikidata: Q2271165
     name: Senne
-    mouth: 10731101   # into Lake Volta
+    mouth: 10737898   # where it enters Lake Volta
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      Traced 174 km along HydroRIVERS' larger branch; Wikidata says 45 km.
+      Traced 107 km along HydroRIVERS' larger branch; Wikidata says 45 km. HydroRIVERS carries it on
+      73 km into Lake Volta, drawn by Natural Earth's lakes layer; the line ends where it enters the
+      lake (107 km, 3,167 km² at that point).
 
   - wikidata: Q4790403
     name: Sezibwa
-    mouth: 10953403
-    checked: 2026-09-29
-    checked_by: claude
-
-  - wikidata: Q1340687
-    name: Simiyu
-    mouth: 11067915   # nearest Wikidata's point; HydroRIVERS runs on across Speke Gulf
+    mouth: 10957086   # where it enters Lake Kyoga
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      HydroRIVERS runs its line on across Speke Gulf for 31 km; the line ends at the segment nearest
-      Wikidata's point, whose basin (11,067 km²) matches Wikidata's 10,800 km².
+      HydroRIVERS carries it on 25 km into Lake Kyoga, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (152 km, 4,180 km² at that point).
+
+  - wikidata: Q1340687
+    name: Simiyu
+    mouth: 11068828   # where it enters Lake Victoria
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      HydroRIVERS carries it on 5 km into Lake Victoria, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (193 km, 10,952 km² at that point).
 
   - wikidata: Q1290767
     name: Sisili
@@ -2545,12 +2577,12 @@ rivers:
 
   - wikidata: Q4789232
     name: Kiwira
-    mouth: 11194962   # nearest Wikidata's mouth point; HydroRIVERS runs on into Lake Malawi
+    mouth: 11194632   # where it enters Lake Malawi
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      HydroRIVERS runs its line on into Lake Malawi; it ends at the segment nearest Wikidata's mouth
-      point.
+      HydroRIVERS carries it on 5 km into Lake Malawi, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (115 km, 1,790 km² at that point).
 
   - wikidata: Q15045847
     name: Koko River, Rusizi District
@@ -2733,11 +2765,12 @@ rivers:
 
   - wikidata: Q20855171
     name: Pru
-    mouth: 10712069   # where Lake Volta begins; HydroRIVERS runs on across the lake
+    mouth: 10715240   # where it enters Lake Volta
     checked: 2026-09-29
     checked_by: claude
     note: >-
-      HydroRIVERS runs its line on across Lake Volta for 15 km; it ends where the lake begins.
+      HydroRIVERS carries it on 31 km into Lake Volta, drawn by Natural Earth's lakes layer; the
+      line ends where it enters the lake (235 km, 7,968 km² at that point).
 
   - wikidata: Q15273629
     name: Rubyiro
@@ -2768,7 +2801,7 @@ rivers:
 
   - wikidata: Q3644278
     name: Vet
-    mouth: 11486058   # last segment before the Bloemhof Dam on the Vaal
+    mouth: 11486872   # where it enters the Bloemhof Dam
     flows_into: Q209530
     checked: 2026-09-29
     checked_by: claude
@@ -2777,7 +2810,9 @@ rivers:
     note: >-
       Its line is followed from its own head, picked by hand (27.452 E, 28.798 S): tracing up from
       the Bloemhof Dam would follow the larger branch, the Sand. Wikidata gives Bloemhof Dam as its
-      mouth, on the Vaal, so it is nested under the Vaal.
+      mouth, on the Vaal, so it is nested under the Vaal. HydroRIVERS carries it on 29 km into the
+      Bloemhof Dam, drawn by Natural Earth's lakes layer; the line ends where it enters the lake
+      (263 km, 17,182 km² at that point).
 
   - wikidata: Q4789362
     name: Wembere
