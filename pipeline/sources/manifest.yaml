@@ -1729,9 +1729,9 @@ sources:
     query: fetch_rivers
     path: wikidata/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 213331
-    sha256: 9526a65cd9cdb75ed6b339f258cda6953ffd0de55b8e132dce1d2240db152af1
-    fetched: 2026-09-27
+    bytes: 216642
+    sha256: 3f224a07b5823fe04e018f5f573508194e69d91a5b1bf774b5f4b3a833257ca0
+    fetched: 2026-09-29
 
   # Wikidata terrain features (ADR 0008), a SPARQL snapshot written by pipeline/sources/wikidata.py.
   # Items whose "instance of" (P31) is one of `classes` and whose country (P17) is one of `countries`,
@@ -1789,9 +1789,9 @@ sources:
     query: fetch_rivers
     path: wikidata/africa/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 923617
-    sha256: 6e1901c5bd7a9bc5685e6715e02e4c65c8bb7de05e5157cd1b55a0d4fba140bb
-    fetched: 2026-09-28
+    bytes: 959253
+    sha256: 3ef96478da9f61a3b11206aa8f1c6ec78546e33f1f02927899cd7904714ac9a5
+    fetched: 2026-09-29
 
   wikidata_terrain_africa:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Africa and its islands
@@ -1803,9 +1803,9 @@ sources:
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *africa_countries
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1248473
-    sha256: 7017552e7071d62fd1359b07883e3569141036865f509274d043fe5c8c50acf2
-    fetched: 2026-09-28
+    bytes: 1389689
+    sha256: 85089ce2a152b7de9ddcabbff5cea1f8a24a07789edf39bb012fcd34f656c1b9
+    fetched: 2026-09-29
 
   # Which land is Africa (region africa, ADR 0009): its countries' outlines (CONTINENT = Africa)
   # select the rivers and terrain outlines drawn, and the land outside them is washed out on the map.

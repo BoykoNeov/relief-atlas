@@ -35,6 +35,8 @@
 #              zoom_shift), so small rivers wait until zoomed in; without it, every river at every zoom.
 #   terrain:   manifest IDs of the terrain sources (pipeline/features/terrain.py, ADR 0008): Natural
 #              Earth region polygons (soft outlines) and the Wikidata snapshot (named points, facts).
+#              Optional `min_wikipedias`: Wikipedia articles a named point needs, Cebuano's bot-made
+#              ones not counted (ADR 0009, stage 4); the snapshot must list them (fetched 2026-09-29 on).
 #   basemap:   zoom range of the raster tiles, plus any override of pipeline/raster/basemap.yaml.
 #              NE II HR has about 1.85 km pixels: its detail matches zoom ~5.4 on the 256 px grid.
 
@@ -108,16 +110,18 @@ regions:
       zoom_shift: 2
       note: >
         Rivers come from Natural Earth's small-scale map. Rivers it lacks were traced from HydroRIVERS:
-        in north-west Africa, and elsewhere those with 20 or more Wikipedia articles, so smaller
+        in north-west Africa, and elsewhere those with 15 or more Wikipedia articles, so smaller
         rivers may still be missing.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_africa
+      min_wikipedias: 1
       note: >
         Plains, plateaus and deserts across Africa were checked by hand for features listed twice and
-        for wrong kinds. Small features known to Wikidata mainly through GeoNames (many of Réunion's
-        "plaines", for example) are shown as the sources list them.
+        for wrong kinds. A feature shown only by its location needs an article in at least one
+        Wikipedia; small features with a single article (many of Réunion's "plaines", for example)
+        are shown as the sources list them.
     basemap:
       min_zoom: 1
       max_zoom: 6

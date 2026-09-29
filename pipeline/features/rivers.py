@@ -392,14 +392,17 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         r["id"] = i
     by_qid = {r["wikidata"]: r for r in rivers if r["wikidata"]}
 
-    # Which drawn river each one flows into: `flows_into` from the gap-fill list, its Wikidata
+    # Which drawn river each one flows into: `flows_into` from the gap-fill list or from a relinked
+    # line's entry in river_overrides.yaml (Auob), its Wikidata
     # mouth, or, for a river whose item gives no mouth, a drawn river listing it as a tributary. A
     # river's own mouth wins over other items' tributary lists, which have errors: the Bia lists the
     # Ankobra (both reach the sea), the Red Volta the White Volta, into which it flows (ADR 0009,
     # stage 3). Tributaries' downstream ends are joined to that river's line.
+    relinked_into = {e["wikidata"]: e["flows_into"] for e in read_overrides()["wikidata"].values() if e.get("flows_into")}
     for r in rivers:
         it = items.get(r["wikidata"], {})
-        parents = [by_qid[q] for q in [r.get("flows_into"), *it.get("mouth", [])] if q in by_qid]
+        into = r.get("flows_into") or relinked_into.get(r["wikidata"])
+        parents = [by_qid[q] for q in [into, *it.get("mouth", [])] if q in by_qid]
         if not it.get("mouth"):
             parents += [p for p in rivers if r["wikidata"] and r["wikidata"] in items.get(p["wikidata"], {}).get("tributaries", [])
                         and p not in parents and p is not r]

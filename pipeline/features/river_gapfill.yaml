@@ -596,10 +596,519 @@ rivers:
     checked_by: claude
     source: [7.35, 5.1667]
 
+  # Stage 4 (2026-09-29): the same query taken down to 15 sitelinks: 82 Wikidata rivers in African
+  # countries with 15 to 19 sitelinks that no line on the map carries (a query of 2026-09-29); 67
+  # are here. Left out: Wadi Howar, Guelta d'Archei and the Abiod valley (a wadi, a pool and a
+  # valley); the Sierra Leone River, an estuary; the Kazinga Channel, which joins Lake George to Lake
+  # Edward, and Natural Earth's lakes layer has no Lake George; the Katonga, which HydroRIVERS runs
+  # east into Lake Victoria while Wikidata gives Lake George as its mouth. Every trace was measured
+  # against the lines already drawn, as in stage 3. Five lay on Natural Earth lines of the same
+  # river that were not linked to it (Genale, Inkisi and Auob with no Wikidata ID; Alima and Bagoé
+  # linked to redirects): relinked in river_overrides.yaml instead. Four lay on lines of another
+  # river and are left out, as the Ruvubu was: the Boteti on Natural Earth's Okavango (321 of 335
+  # km; its line runs on to the Makgadikgadi), the Rutshuru on its Semliki (146 of 219 km; its line
+  # runs up through Lake Edward), the Buffalo on its Tugela (262 of 278 km; its line follows the
+  # Buffalo, not the Tugela's own upper course) and the Rima on its Sokoto (344 of 356 km).
+
+  - wikidata: Q383620
+    name: Afram
+    mouth: 10771969   # nearest Wikidata's mouth point; HydroRIVERS runs on through Lake Volta
+    checked: 2026-09-29
+    checked_by: claude
+    source: [-1.56, 7.1078]
+    note: >-
+      HydroRIVERS carries it on through the Afram arm of Lake Volta, which flooded its lower course;
+      the segment nearest Wikidata's mouth point ends it. Traced 151 km from Wikidata's source
+      point; Wikidata says 100 km.
+
+  - wikidata: Q4725666
+    name: Alibori
+    mouth: 10558848   # last segment before the Niger
+    checked: 2026-09-29
+    checked_by: claude
+    source: [2.093, 10.0939]
+
+  - wikidata: Q569470
+    name: Anseba
+    mouth: 10402276   # last segment before the Barka
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q2213534
+    name: Apies
+    mouth: 11463128   # last segment before the Pienaars
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q1115167
+    name: Donga
+    mouth: 10704772   # last segment before the Benue
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Traced 408 km up the larger branch; Wikidata says 282 km. Its basin (19,972 km² at the mouth)
+      matches Wikidata's 20,000 km².
+
+  - wikidata: Q16918124
+    name: Faro
+    mouth: 10663870   # last segment before the Benue
+    flows_into: Q204806
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata gives the Sanaga as its mouth, a river that reaches the sea in Cameroon; the Faro
+      flows into the Benue, where HydroRIVERS and the relief put it, so it is nested there. Traced
+      440 km; Wikidata says 305 km. Its basin (27,600 km²) matches Wikidata's 29,000 km².
+
+  - wikidata: Q2679286
+    name: Gorgol
+    mouth: 10426246   # last segment before the Senegal
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q1825272
+    name: Lilongwe
+    mouth: 11264721   # last segment before the Linthipe
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata gives Lake Malawi as its mouth and puts its point where it joins the Linthipe, 45 km
+      from the lake; its line ends there. The branch traced passes through Lilongwe.
+
+  - wikidata: Q1659942
+    name: Lofa
+    mouth: 10784308
+    checked: 2026-09-29
+    checked_by: claude
+    source: [-9.2875, 8.6505]
+
+  - wikidata: Q492001
+    name: Lol
+    mouth: 10669815   # last segment before the Bahr al-Arab
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Traced 799 km along HydroRIVERS' many bends; Wikidata says 500 km.
+
+  - wikidata: Q3285771
+    name: Mangoro
+    mouth: 11390902
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3086588
+    name: Nyanga
+    mouth: 11079435
+    checked: 2026-09-29
+    checked_by: claude
+    source: [12.4468, -1.8697]
+
+  - wikidata: Q695634
+    name: Turkwel
+    mouth: 10911808   # nearest Wikidata's mouth point, in its delta on Lake Turkana
+    checked: 2026-09-29
+    checked_by: claude
+    source: [34.578, 1.147]
+    note: >-
+      Its mouth segment is in the delta it shares with the Kerio on Lake Turkana, 0.2 km from
+      Wikidata's mouth point.
+
+  - wikidata: Q1301912
+    name: Bahr Salamat
+    mouth: 10653921   # last segment before the Chari
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      The larger branch runs up the Wadi Azum into Darfur: 1,516 km, against Wikidata's 1,200 km.
+
+  - wikidata: Q1268417
+    name: Dwangwa
+    mouth: 11241742   # nearest Wikidata's mouth point; HydroRIVERS runs on through Lake Malawi
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs its line on across Lake Malawi; it ends at the segment nearest Wikidata's
+      mouth point (4.8 km).
+
+  - wikidata: Q846045
+    name: Karakoro
+    mouth: 10468599   # last segment before the Senegal
+    checked: 2026-09-29
+    checked_by: claude
+    source: [-10.3229, 16.8162]
+    note: >-
+      Traced 560 km from Wikidata's source point; Wikidata says 697 km.
+
+  - wikidata: Q3835076
+    name: Little Scarcies
+    mouth: 10680378
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q4139868
+    name: Nossob
+    mouth: 11478642   # last segment before the Molopo
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q4781577
+    name: Okpara
+    mouth: 10731886   # last segment before the Ouémé
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's only point (6.43 N, near the Ouémé's delta) lies about 140 km below where the
+      Okpara, the Benin-Nigeria border river, joins the Ouémé (7.70 N, 2.49 E); the segment there is
+      its mouth. The HydroRIVERS stream reaching the Ouémé at Wikidata's point is another river.
+
+  - wikidata: Q10361729
+    name: Catumbela
+    mouth: 11240935
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q635220
+    name: Densu
+    mouth: 10834357
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q586209
+    name: Didessa
+    mouth: 10633711   # last segment before the Blue Nile
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q392217
+    name: Djedi
+    mouth: 10017277   # last segment before the channel into Chott Melrhir
+    checked: 2026-09-29
+    checked_by: claude
+    source: [2.0221, 33.99]
+    note: >-
+      Traced 572 km from Wikidata's source point in the Saharan Atlas; Wikidata says 480 km.
+
+  - wikidata: Q4786973
+    name: Imo
+    mouth: 10873100
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3776142
+    name: Kolenté
+    mouth: 10676918
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3277506
+    name: Mahajamba
+    mouth: 11298804
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      HydroRIVERS gives it 4,792 km² at its mouth, against Wikidata's 14,883 km²: part of its basin
+      drains to the Sofia's outlet, 15 km away in the same bay. Traced 235 km; Wikidata says 298 km.
+
+  - wikidata: Q1582664
+    name: Milo
+    mouth: 10590085   # last segment before the Niger
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Traced 418 km; Wikidata says 330 km. Its basin (13,695 km²) matches Wikidata's 13,500 km².
+
+  - wikidata: Q2834409
+    name: Noun
+    mouth: 10091979
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's 60 km is the named lower river; the larger branch runs up into the Anti-Atlas, 207
+      km.
+
+  - wikidata: Q270986
+    name: Runde
+    mouth: 11411432   # last segment before the Save
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q14934686
+    name: Songwe
+    mouth: 11195950   # nearest Wikidata's mouth point; HydroRIVERS runs on through Lake Malawi
+    checked: 2026-09-29
+    checked_by: claude
+    source: [33.0001, -9.1898]
+    note: >-
+      Traced 173 km from Wikidata's source point to Lake Malawi; Wikidata says 472 km, far more than
+      its course along the Malawi-Tanzania border allows.
+
+  - wikidata: Q2480948
+    name: Angereb
+    mouth: 10494462   # last segment before the Atbarah
+    checked: 2026-09-29
+    checked_by: claude
+    source: [37.838, 13.1516]
+
+  - wikidata: Q2254821
+    name: Berg
+    mouth: 11521171
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Traced 232 km; Wikidata says 294 km. Its basin (7,797 km²) matches Wikidata's 7,715 km².
+
+  - wikidata: Q2333078
+    name: Black Kei
+    mouth: 11518393   # last segment before the Great Kei
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q10361839
+    name: Cuvo
+    mouth: 11213367
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3199284
+    name: Koulountou
+    mouth: 10514905   # last segment before the Gambia
+    checked: 2026-09-29
+    checked_by: claude
+    source: [-12.5375, 12.355]
+    note: >-
+      Traced 262 km from Wikidata's source point; Wikidata says 396 km.
+
+  - wikidata: Q3277634
+    name: Mahavavy
+    mouth: 11251215
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3285568
+    name: Mandrare
+    mouth: 11462486
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q4787000
+    name: Ngadda
+    mouth: 10538808   # last segment before the larger river it joins
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      It joins a larger river from the south 28 km above Wikidata's only point, which lies on their
+      joint course to Lake Chad; its line ends at the confluence. The branch traced passes through
+      Maiduguri.
+
+  - wikidata: Q139115
+    name: Pra
+    mouth: 10855622
+    checked: 2026-09-29
+    checked_by: claude
+    source: [-0.8016, 6.6182]
+
+  - wikidata: Q1070291
+    name: Rahad
+    mouth: 10476701   # last segment before the Blue Nile
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q15273757
+    name: Ruhwa
+    mouth: 11074249   # last segment before the Rusizi
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q4495328
+    name: Saguia el-Hamra
+    mouth: 10133477
+    checked: 2026-09-29
+    checked_by: claude
+    source: [-9.9236, 27.0528]
+
+  - wikidata: Q1328852
+    name: Sirba
+    mouth: 10499063   # last segment before the Niger
+    checked: 2026-09-29
+    checked_by: claude
+    source: [-0.565, 12.2654]
+
+  - wikidata: Q1462415
+    name: Ugab
+    mouth: 11409536
+    checked: 2026-09-29
+    checked_by: claude
+    source: [16.9449, -19.811]
+
+  - wikidata: Q4781620
+    name: Zou
+    mouth: 10764605   # last segment before the Ouémé
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q2034078
+    name: Achwa
+    mouth: 10895038   # last segment before the White Nile
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q4702016
+    name: Akwayafe
+    mouth: 10865254   # into the Cross River estuary
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's point lies in the Cross River estuary, 18 km from the segment; the segment's basin
+      (2,436 km²) matches Wikidata's 2,434 km².
+
+  - wikidata: Q13629417
+    name: Besokatra
+    mouth: 11240934
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Traced 40 km, as Wikidata says; Wikidata's basin, 3,300 km², is ten times HydroRIVERS' 298
+      km².
+
+  - wikidata: Q4927700
+    name: Blood
+    mouth: 11490361   # last segment before the Buffalo, which Natural Earth's Tugela line follows
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's mouth is the Buffalo, which is not drawn (its trace lies on Natural Earth's Tugela
+      line), so the Blood is not nested.
+
+  - wikidata: Q3643145
+    name: Crocodile
+    mouth: 11450909   # last segment before the Limpopo
+    checked: 2026-09-29
+    checked_by: claude
+    source_not_used: [28.05, -26.2]
+    note: >-
+      Wikidata's source point (Johannesburg) lies 5.1 km from the nearest segment of the basin,
+      beyond the 5 km the trace allows; the larger branch reaches the same hills, 9 km from it.
+
+  - wikidata: Q1675294
+    name: Itimbiri
+    mouth: 10936345   # last segment before the Congo
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q1886345
+    name: Makhaleng
+    mouth: 11506445   # last segment before the Orange
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q612234
+    name: Manambolo
+    mouth: 11379813
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3285224
+    name: Mananara
+    mouth: 11440007
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Wikidata's 150 km is the named lower river; the larger branch runs 387 km inland.
+
+  - wikidata: Q4785692
+    name: Mananjary
+    mouth: 11410596
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q2332570
+    name: Modder
+    mouth: 11496972   # last segment before the Riet
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q1106793
+    name: Mpassa
+    mouth: 11041085   # last segment before the Ogooué
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q767474
+    name: Nunez
+    mouth: 10597624
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q1632345
+    name: Obel
+    mouth: 10470255   # last segment before the Mareb
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3178492
+    name: Oued Zouzfana
+    mouth: 10064322   # last segment before the Saoura
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3277206
+    name: Rianila
+    mouth: 11374184
+    checked: 2026-09-29
+    checked_by: claude
+    source: [48.7794, -18.2759]
+
+  - wikidata: Q35312336
+    name: Ruo
+    mouth: 11322457   # last segment before the Shire
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q3476847
+    name: Sebaou
+    mouth: 10000320
+    checked: 2026-09-29
+    checked_by: claude
+
+  - wikidata: Q33856527
+    name: Sewa
+    mouth: 10749786   # where it meets the Waanje
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends it where it meets the Waanje (the two form the Kittam, to the sea); Wikidata
+      gives no mouth. Traced 352 km; Wikidata says 240 km. Its basin (14,013 km²) matches Wikidata's
+      14,141 km².
+
+  - wikidata: Q3357257
+    name: Sundays
+    mouth: 11525623
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      Traced 478 km along HydroRIVERS' many bends; Wikidata says 250 km.
+
+  - wikidata: Q3541537
+    name: Tshopo
+    mouth: 10976901   # last segment before the Lindi
+    checked: 2026-09-29
+    checked_by: claude
+    note: >-
+      It joins the Lindi 8 km above Kisangani, where the Lindi meets the Congo; the Tshopo falls lie
+      on the branch traced.
+
+  - wikidata: Q1717927
+    name: Weyib
+    mouth: 10880657   # last segment before the Ganale Dorya
+    checked: 2026-09-29
+    checked_by: claude
+
   # Asia (ADR 0010, stage 2): Wikidata rivers with 20 or more sitelinks whose mouth is on Asia's
   # land and that no Natural Earth line carries (a query of 2026-09-28). Mouth segments picked by
   # script from the segments near Wikidata's mouth point, scored on distance, stated length and
   # basin area; with a source point, the one on the path down from it.
+    note: >-
+      Traced 650 km; Wikidata says 450 km. Its basin (24,861 km²) matches Wikidata's 24,862 km².
 
   - wikidata: Q203409
     name: Rioni

@@ -90,7 +90,8 @@ def test_atlas_rivers(atlas):
     assert len(by_q["Q14294"]["source_ids"]["ne"]) == 3
     # Every checked gap-fill entry is drawn, from HydroRIVERS, with its provenance.
     entries = rivers.gapfill_in(REGION, SOURCES)
-    assert len(entries) == 12  # the Atlas's; the rest of Africa's are outside its extent
+    assert len(entries) == 17  # the Atlas's 12, and 5 of Africa's stage 4 (Djedi, Noun, Saguia el-Hamra,
+    # Sebaou, Zouzfana); the rest of Africa's are outside its extent
     for e in entries:
         r = by_q[e["wikidata"]]
         assert r["geometry_source"] == "hydrorivers" and r["source_ids"]["hyriv"] == e["mouth"]

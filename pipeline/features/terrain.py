@@ -12,8 +12,10 @@ Sources, as listed under `terrain` in pipeline/regions.yaml:
   Wikidata snapshot      everything else, as named points: items of the snapshot's classes whose
                          coordinate lies in the extent and that have at least MIN_SITELINKS Wikipedia
                          articles (below that they are mostly bot imports from GeoNames). With focus
-                         land, the coordinate must also lie on it (within FOCUS_REACH_DEG). Also the
-                         names, stated area and elevation of the outlined features.
+                         land, the coordinate must also lie on it (within FOCUS_REACH_DEG). A region's
+                         `min_wikipedias` also asks for that many Wikipedia articles not in
+                         BOT_WIKIPEDIAS (Africa: 1; ADR 0009, stage 4). Also the names, stated area
+                         and elevation of the outlined features.
 
 These two layers are the only outline sources. No outline is drawn for a point feature; one is
 added only from a credible source, one reviewed feature at a time. A trial of outlines grown from
@@ -70,6 +72,10 @@ TYPE_ORDER = [("Q1335003", "chott"), ("Q319120", "erg"), ("Q757301", "hamada"), 
 MIN_INSIDE = 0.25    # share of an outline's area inside the extent for it to be drawn
 FOCUS_REACH_DEG = 0.1  # a point feature this close to the focus land counts as on it (coastal plains)
 MIN_SITELINKS = 2    # Wikipedia articles a point feature needs (1 is usually a GeoNames bot import)
+# Wikipedias not counted by a region's `min_wikipedias`: Cebuano's articles on these features were
+# made by a bot from GeoNames. Swedish and Waray had the same bot, but leaving them out too would drop
+# the Moroccan Meseta and the Triffa plain (ADR 0009, stage 4).
+BOT_WIKIPEDIAS = {"ceb"}
 BACKGROUND = {"Q6583"}  # Sahara: a region label, not a click target
 SIMPLIFY_DEG = 0.01  # outlines are approximate; ~1 km is below what the map shows at zoom 6
 COORD_DIGITS = 5
@@ -214,6 +220,11 @@ def fixed(overrides: dict, section: str, keys: list) -> dict | None:
     return next((overrides[section][k] for k in keys if k in overrides[section]), None)
 
 
+def real_wikipedias(it: dict) -> int:
+    """Wikipedias with an article on the item, not counting BOT_WIKIPEDIAS."""
+    return sum(w not in BOT_WIKIPEDIAS for w in it["wikipedias"])
+
+
 def zoom_floor(sitelinks: int) -> float:
     return next(z for n, z in ZOOM_FLOOR if sitelinks >= n)
 
@@ -246,6 +257,10 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     if land is not None:
         shapely.prepare(land)
 
+    min_wp = cfg.get("min_wikipedias", 0)
+    if min_wp and not all("wikipedias" in it for it in items.values()):
+        raise ValueError(f"{cfg['wikidata']} predates `wikipedias`, which min_wikipedias needs: delete "
+                         f"{raw_file(src[cfg['wikidata']])} and run pipeline/sources/fetch.py {cfg['wikidata']}")
     ne = one_per_item(outlined(region, src, overrides))
     missing = [q for q in ne["WIKIDATAID"] if isinstance(q, str) and q and q not in items]
     if missing:
@@ -296,6 +311,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "it": it, "type_fix": fix,
         })
     drawn = {k[1] for f in feats for k in f["keys"] if k[0] == "wikidata"}
+    too_few = []  # points left out by min_wikipedias alone, for the stats
 
     for q, it in items.items():
         keys = [("wikidata", q)]
@@ -310,6 +326,9 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         if not kind or not in_bbox(*coord, bbox):
             continue
         if land is not None and not shapely.dwithin(land, shapely.Point(coord), FOCUS_REACH_DEG):
+            continue
+        if min_wp and real_wikipedias(it) < min_wp:
+            too_few.append(q)
             continue
         feats.append({
             "keys": keys, "wikidata": q, "ne_id": None, "geonames": (it.get("geonames") or [None])[0],
@@ -397,7 +416,9 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         "rule": {
             "outlines": f"Natural Earth region polygons and playas with at least {MIN_INSIDE:.0%} of their area "
                         "in the extent",
-            "points": f"Wikidata items of the snapshot's classes in the extent, at least {MIN_SITELINKS} sitelinks",
+            "points": f"Wikidata items of the snapshot's classes in the extent, at least {MIN_SITELINKS} sitelinks"
+                      + (f", and an article in at least {min_wp} Wikipedia{'s' * (min_wp > 1)} other than "
+                         f"{', '.join(sorted(BOT_WIKIPEDIAS))} (bot-made)" if min_wp else ""),
             "type": "most specific Wikidata class, else Natural Earth's class; terrain_overrides.yaml wins",
         },
         "sources": {s: {"manifest_id": s, "sha256": file_sha256(raw_file(src[s])),
@@ -405,7 +426,9 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
                     for s in [cfg[k] for k in NE_LAYERS if k in cfg] + [cfg["wikidata"]]},
         **({"note": " ".join(cfg["note"].split())} if cfg.get("note") else {}),
         "stats": {"features": len(index), "outlined": len(features),
-                  "points": len(index) - len(features), "also_ranges": sum(bool(f["range"]) for f in index)},
+                  "points": len(index) - len(features), "also_ranges": sum(bool(f["range"]) for f in index),
+                  **({"points_left_out_few_wikipedias": sorted(too_few, key=lambda q: int(q[1:]))}
+                     if min_wp else {})},
         "features": index,
         "_geojson": {"type": "FeatureCollection", "features": features},
     }

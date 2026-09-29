@@ -7,6 +7,7 @@
 #             and has no right one (it is drawn under Natural Earth's own name).
 #             `moved_from`: the item whose feature the line was part of before the fix; the line
 #             then gets its river's own feature ID instead of claiming that feature's (Ruki).
+#             `flows_into`: the drawn river it joins, when Wikidata's mouth is wrong (Auob).
 #   drop:     not a river.
 
 wikidata:
@@ -52,6 +53,48 @@ wikidata:
       language (the app showed it as "Lua Tributary"). No Wikidata item for this Lua was found
       (2026-09-28), so it is drawn under Natural Earth's name.
     checked: 2026-09-28
+
+  - ne_id: 1159114673
+    name: Ganale Dorya (Natural Earth's "Genale")
+    wikidata: Q1493334
+    why: >
+      Natural Earth's "Genale" (Ethiopia, 590 km, ending where it meets the Dawa to form the Jubba at
+      Dolow) has no Wikidata ID. It is the Ganale Dorya (Q1493334, 19 sitelinks): its HydroRIVERS
+      trace, made for the gap-fill list in stage 4, ran along this line for 698 of 765 km.
+    checked: 2026-09-29
+  - ne_id: 1159128007
+    name: Inkisi
+    wikidata: Q3048266
+    why: >
+      Natural Earth's "Inkisi" (Angola and DR Congo, 325 km, into the Congo below Kinshasa) has no
+      Wikidata ID. It is the Inkisi River (Q3048266, 18 sitelinks), whose point is at the line's
+      mouth; its HydroRIVERS trace ran along this line for 254 of 423 km.
+    checked: 2026-09-29
+  - ne_id: 1159128195
+    name: Auob
+    wikidata: Q31857611
+    flows_into: Q4139868
+    why: >
+      Natural Earth's "Auob" (Namibia and South Africa, 664 km) has no Wikidata ID. It is the Auob
+      River (Q31857611, 16 sitelinks); its HydroRIVERS trace ran along this line for 689 of 756 km.
+      Wikidata gives the Orange as its mouth, but it joins the Nossob at Twee Rivieren (the Nossob
+      then joins the Molopo, a tributary of the Orange), so it is nested under the Nossob.
+    checked: 2026-09-29
+  - ne_id: 1159127779
+    name: Alima
+    wikidata: Q2661731
+    why: >
+      Natural Earth links its "Alima" (Republic of the Congo, 401 km) to Q22388151, now a redirect to
+      Q2661731, the Alima (15 sitelinks). The redirect has no statements, so the line was drawn with
+      no facts and not recognised as the Alima.
+    checked: 2026-09-29
+  - ne_id: 1159128995
+    name: Bagoé
+    wikidata: Q4770584
+    why: >
+      Natural Earth links its "Bagoé" (Côte d'Ivoire and Mali, 458 km) to Q23208733, now a redirect
+      to Q4770584, the Bagoé (15 sitelinks), as for the Alima.
+    checked: 2026-09-29
 
   - ne_id: 1159121631
     name: Corubal (Natural Earth's "Géba")

@@ -68,6 +68,15 @@ SELECT ?item ?sitelinks WHERE {{
   ?item wikibase:sitelinks ?sitelinks .
 }}
 """
+# Which Wikipedias have an article on each item (terrain points; ADR 0009, stage 4): the sitelink
+# count also counts Commons, Wikivoyage and Cebuano Wikipedia, whose articles a bot made from GeoNames.
+WIKIPEDIAS = """
+SELECT ?item ?site WHERE {{
+  VALUES ?item {{ {items} }}
+  ?article schema:about ?item ; schema:isPartOf ?site .
+  FILTER(STRENDS(STR(?site), ".wikipedia.org/"))
+}}
+"""
 FLOWS_INTO = """
 SELECT ?item ?value WHERE {{
   VALUES ?value {{ {items} }}
@@ -211,8 +220,9 @@ def fetch_terrain(src: dict, dest: Path) -> None:
 
     Items of `classes` in `countries` with a coordinate, plus every Natural Earth region polygon
     a region draws (pipeline.features.terrain.wanted_qids), whatever its class. Per item: classes,
-    countries, coordinates, stated area and elevation, GeoNames ID, sitelinks, labels; sitelinks
-    and labels also for the classes and countries they point to.
+    countries, coordinates, stated area and elevation, GeoNames ID, sitelinks, the Wikipedias with
+    an article on it (language codes), labels; sitelinks and labels also for the classes and
+    countries they point to. Snapshots taken before 2026-09-29 have no Wikipedias.
     """
     from pipeline.features.terrain import wanted_qids  # here: fetch.py runs without geopandas otherwise
 
@@ -243,8 +253,13 @@ def fetch_terrain(src: dict, dest: Path) -> None:
             sitelinks[qid(r["item"])] = int(r["sitelinks"])
         for r in query(LABELS.format(items=vals, langs=langs)):
             labels.setdefault(qid(r["item"]), {})[r["lang"]] = r["label"]
+    wikipedias: dict[str, set] = {}
+    for vals in batches(qids):
+        for r in query(WIKIPEDIAS.format(items=vals)):
+            wikipedias.setdefault(qid(r["item"]), set()).add(r["site"].split("//")[1].split(".")[0])
     for q, it in items.items():
         it["sitelinks"] = sitelinks.get(q, 0)
+        it["wikipedias"] = sorted(wikipedias.get(q, ()))
         it["labels"] = labels.get(q, {})
     others = {q: {"sitelinks": sitelinks.get(q, 0), "labels": labels.get(q, {})} for q in named if q not in items}
     print(f"  {len(found)} items by class, {len(outlined)} outlined by Natural Earth, {len(items)} in all")
@@ -253,7 +268,7 @@ def fetch_terrain(src: dict, dest: Path) -> None:
         "fetched": dt.date.today().isoformat(),
         "endpoint": ENDPOINT,
         "queries": {"items": TERRAIN_ITEMS.strip(), "statements": STATEMENTS.strip(),
-                    "sitelinks": SITELINKS.strip(), "labels": LABELS.strip()},
+                    "sitelinks": SITELINKS.strip(), "wikipedias": WIKIPEDIAS.strip(), "labels": LABELS.strip()},
         "parameters": {k: src[k] for k in ("countries", "classes", "label_languages")}
                       | {"outlined": outlined, "properties": {k: p for k, p, *_ in TERRAIN_PROPS}},
         "items": list(items.values()),

@@ -84,7 +84,7 @@ def test_every_region_names_known_sources():
         region = load_region(name)
         rivers_cfg = {k: v for k, v in region["rivers"].items() if k not in ("zoom_shift", "note")}
         ids = [*region["peaks"]["geonames"], region["peaks"]["wikidata"], region["peaks"]["natural_earth"],
-               *rivers_cfg.values(), *(v for k, v in region["terrain"].items() if k != "note")]
+               *rivers_cfg.values(), *(v for k, v in region["terrain"].items() if k not in ("note", "min_wikipedias"))]
         assert set(ids) <= set(SOURCES), f"{name}: unknown sources {set(ids) - set(SOURCES)}"
 
 

@@ -30,6 +30,13 @@ def test_names_are_capitalised():
     assert terrain.capitalised("Erg Chebbi") == "Erg Chebbi"
 
 
+def test_bot_wikipedias_do_not_count():
+    # Sefula (Zambia): Cebuano and Commons, no article of its own; Liondo: English and Cebuano.
+    assert terrain.real_wikipedias({"wikipedias": ["ceb"]}) == 0
+    assert terrain.real_wikipedias({"wikipedias": ["ceb", "en"]}) == 1
+    assert terrain.real_wikipedias({"wikipedias": []}) == 0
+
+
 def test_zoom_floor_keeps_a_minor_point_from_blocking_a_major_one():
     # A minor point alone at wide zooms, and a famous one nearby: without floors the minor one takes
     # the room first (at zoom 3) and the famous one waits until they no longer collide.

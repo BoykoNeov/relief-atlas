@@ -101,17 +101,30 @@ def test_africa_rivers_stage3(tmp_path):
     # Stage 3 gap-fill: 35 rivers with 20 to 24 sitelinks, all checked and drawn.
     for q in ("Q1487426", "Q808543", "Q2573357", "Q153506", "Q1757939", "Q600795", "Q505366", "Q1233042"):
         assert by_qid[q]["geometry_source"] == "hydrorivers", q
-    assert index["stats"]["hydrorivers"] == 72 and not index["stats"]["unchecked"]
+    assert index["stats"]["hydrorivers"] == 139 and not index["stats"]["unchecked"]  # 72, and 67 in stage 4
     # A river's own Wikidata mouth wins over other items' tributary lists (the Bia lists the
     # Ankobra; the Red Volta, which flows into the White Volta, lists it as its tributary).
     by_id = {r["id"]: r for r in index["rivers"]}
     for q in ("Q557411", "Q1259188"):   # Ankobra, White Volta
         assert by_qid[q]["parent"] is None, q
     assert by_id[by_qid["Q2083328"]["parent"]]["source_ids"]["wikidata"] == "Q1259188"  # Red Volta
+    # Stage 4: Natural Earth lines of the same river, unlinked or linked to a redirect, relinked;
+    # they keep their feature IDs.
+    for q, ne_id, fid in (("Q1493334", 1159114673, "f027062"), ("Q3048266", 1159128007, "f027068"),
+                          ("Q31857611", 1159128195, "f027070"), ("Q2661731", 1159127779, "f027133"),
+                          ("Q4770584", 1159128995, "f027141")):   # Ganale Dorya, Inkisi, Auob, Alima, Bagoé
+        assert by_qid[q]["source_ids"]["ne"] == [ne_id] and by_qid[q]["id"] == fid, q
+    parent = lambda q: by_id[by_qid[q]["parent"]]["source_ids"]["wikidata"]  # noqa: E731
+    assert parent("Q31857611") == "Q4139868"   # Auob -> Nossob (overrides' flows_into; Wikidata: Orange)
+    assert parent("Q16918124") == "Q204806"    # Faro -> Benue (gap-fill flows_into; Wikidata: Sanaga)
+    assert parent("Q3744127") == "Q4786973"    # Aba -> Imo, now drawn
+    assert parent("Q1717927") == "Q1493334"    # Weyib -> Ganale Dorya, relinked
+    # Traces lying on another river's line are left out (Boteti on the Okavango, Rima on the Sokoto).
+    assert "Q859594" not in by_qid and "Q3935839" not in by_qid
 
 
 needs_africa = pytest.mark.skipif(
-    not all(terrain.raw_file(SOURCES[s]).exists() for k, s in AFRICA["terrain"].items() if k != "note")
+    not all(terrain.raw_file(SOURCES[s]).exists() for k, s in AFRICA["terrain"].items() if k not in ("note", "min_wikipedias"))
     or not (OUT / "africa" / "mountains.json").exists(),
     reason="Africa terrain sources not fetched or GMBA step not run",
 )
@@ -158,3 +171,10 @@ def test_africa_terrain_review(africa_terrain):
     assert named("Karoo")[0]["range"] == named("Great Karoo")[0]["range"]
     assert not named("Sahara")[0]["range"]
     assert index["stats"]["also_ranges"] >= 25
+
+    # Stage 4: a point needs an article in a Wikipedia other than Cebuano's (min_wikipedias).
+    assert index["stats"]["points_left_out_few_wikipedias"] == ["Q14374483", "Q23810674", "Q32016715",
+                                                                "Q49604223", "Q49604246"]
+    for name in ("Sefula", "Gassi el Hassi", "Plaine des Salazes"):
+        assert not named(name), name
+    assert named("Liondo") and named("Plaine des Palmistes")  # one real article is enough
