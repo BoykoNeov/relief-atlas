@@ -30,6 +30,9 @@ def test_mouths_on_land_keeps_rivers_whose_mouth_is_on_the_focus_land(monkeypatc
                           3: shapely.LineString([(12, 5), (13, 5)])})       # another continent's
     entries = [{"mouth": 1}, {"mouth": 2}, {"mouth": 3}]
     assert rivers.mouths_on_land(entries, segs, {"id": "x"}) == entries[:2]
+    # A river on a line between continents can be named for another map too (the Kara).
+    shared = [{"mouth": 3, "also_on": ["x"]}, {"mouth": 3, "also_on": ["y"]}]
+    assert rivers.mouths_on_land(shared, segs, {"id": "x"}) == shared[:1]
     monkeypatch.setattr(rivers, "focus", lambda region: None)
     assert rivers.mouths_on_land(entries, segs, {"id": "x"}) == entries   # no focus land: the extent decides
 
@@ -72,6 +75,10 @@ def test_europe_focus_land():
 def test_europe_and_asia_share_only_east_thrace():
     from pipeline.features.focus import focus
 
+    # Ceuta and Melilla, Spain's towns on the Moroccan coast, are on the Africa map too.
+    africa = focus(load_region("africa"))
+    for town in [(-5.32, 35.89), (-2.94, 35.29)]:
+        assert shapely.contains(africa, shapely.Point(town)) and shapely.contains(focus(EUROPE), shapely.Point(town))
     both = shapely.intersection(focus(EUROPE), focus(load_region("asia")))
     thrace = shapely.box(25.5, 40.0, 29.2, 42.2)
     # Russia's seam: shared borders, and slivers of about 0.01 km2 on the Georgian and Azerbaijani

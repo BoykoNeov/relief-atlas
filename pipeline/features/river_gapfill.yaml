@@ -28,6 +28,8 @@
 #   checked_by: who checked it. The owner chose (2026-09-27) that Claude checks each preview
 #             against Wikidata's source and mouth points and the relief, and the owner reviews
 #             the overview image afterwards.
+#   also_on:  regions the river is drawn on besides the one whose land its mouth is on (a river on
+#             a line between continents; owner's choice, ADR 0011)
 #   note:     anything a later reader needs to know
 #
 # Mouth segments were picked on 2026-09-27 by listing the HydroRIVERS segments near Wikidata's
@@ -3964,6 +3966,10 @@ rivers:
     checked: 2026-09-28
     checked_by: claude
     source: [65.6228, 67.9306]
+    also_on: [asia]
+    note: >-
+      Its mouth is on European land, 6 km from Asia's; the classic boundary river between the
+      continents, so it is drawn on both maps, as the Urals are (owner's choice, ADR 0011).
 
   - wikidata: Q2604915
     name: Qvirila River

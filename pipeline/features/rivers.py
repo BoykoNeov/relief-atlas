@@ -218,15 +218,15 @@ def gapfill_in(region: dict, src: dict, entries: list[dict] | None = None) -> li
 
 def mouths_on_land(entries: list[dict], segs, region: dict) -> list[dict]:
     """The entries whose mouth segment (in `segs`, HydroRIVERS geometry by ID) is on the region's focus
-    land, all of them for a region without one. A river belongs to the map its mouth lies on (ADR 0010,
-    stage 2): extents overlap (Asia's takes in eastern Europe, Europe's Turkey and the Middle East),
-    and HydroRIVERS' Europe file serves both maps (ADR 0011)."""
+    land, or that name the region under `also_on`; all of them for a region without focus land. A river
+    belongs to the map its mouth lies on (ADR 0010, stage 2): extents overlap (Asia's takes in eastern
+    Europe, Europe's Turkey and the Middle East), and HydroRIVERS' Europe file serves both maps (ADR 0011)."""
     land = focus(region)
     if land is None or not entries:
         return entries
     shapely.prepare(land)
     near = shapely.dwithin(land, segs.loc[[e["mouth"] for e in entries]].values, MOUTH_REACH_DEG)
-    return [e for e, ok in zip(entries, near) if ok]
+    return [e for e, ok in zip(entries, near) if ok or region["id"] in e.get("also_on", [])]
 
 
 def in_region(src: dict, region: dict) -> gpd.GeoDataFrame:

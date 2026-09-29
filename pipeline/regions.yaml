@@ -84,6 +84,11 @@ regions:
     focus:
       countries: ne_10m_admin_0_countries
       continent: Africa
+      # Ceuta and Melilla, Spain's towns on the Moroccan coast, on both maps (owner's choice, ADR 0011).
+      provinces:
+        source: ne_10m_admin_1
+        admin: Spain
+        iso: [ES-CE, ES-ML]
       islands: [14267, 11592, 14268, 14286, 13020, 14291, 18876]
     bbox: [-30.0, -40.0, 64.0, 42.0]   # ranges span -25.4..57.8, -34.6..37.3
     peaks:
@@ -256,10 +261,10 @@ regions:
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_europe
-      # For the gap-fill rivers whose mouths lie on Europe's land (ADR 0011): six traced for the Asia
+      # For the gap-fill rivers whose mouths lie on Europe's land (ADR 0011): seven traced for the Asia
       # map and shared with it (Tundzha, Rezovska, Ergene in East Thrace; Serebryanka, Ay, Ilek, whose
-      # mouths lie on the line with Asian Russia or Kazakhstan) and three on this map only (Mzymta,
-      # Veleka, Kara).
+      # mouths lie on the line with Asian Russia or Kazakhstan; the Kara, the boundary river, by
+      # `also_on`) and two on this map only (Mzymta, Veleka).
       hydrorivers: hydrorivers_eu
       zoom_shift: 2
       note: >
