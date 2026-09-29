@@ -101,7 +101,7 @@ def test_africa_rivers_stage3(tmp_path):
     # Stage 3 gap-fill: 35 rivers with 20 to 24 sitelinks, all checked and drawn.
     for q in ("Q1487426", "Q808543", "Q2573357", "Q153506", "Q1757939", "Q600795", "Q505366", "Q1233042"):
         assert by_qid[q]["geometry_source"] == "hydrorivers", q
-    assert index["stats"]["hydrorivers"] == 139 and not index["stats"]["unchecked"]  # 72, and 67 in stage 4
+    assert index["stats"]["hydrorivers"] == 259 and not index["stats"]["unchecked"]  # 72, 67 in stage 4, 120 in stage 5
     # A river's own Wikidata mouth wins over other items' tributary lists (the Bia lists the
     # Ankobra; the Red Volta, which flows into the White Volta, lists it as its tributary).
     by_id = {r["id"]: r for r in index["rivers"]}
@@ -121,6 +121,15 @@ def test_africa_rivers_stage3(tmp_path):
     assert parent("Q1717927") == "Q1493334"    # Weyib -> Ganale Dorya, relinked
     # Traces lying on another river's line are left out (Boteti on the Okavango, Rima on the Sokoto).
     assert "Q859594" not in by_qid and "Q3935839" not in by_qid
+    # Stage 5: the Kotto's line relinked from an empty duplicate item, keeping its ID; the Ikopa,
+    # Jur, Jukskei and Gibe, whose traces lie on other rivers' lines, left out.
+    assert by_qid["Q1781597"]["source_ids"]["ne"] == [1159121351] and by_qid["Q1781597"]["id"] == "f027158"
+    assert "Q30066076" not in by_qid
+    assert not {"Q3138020", "Q2003254", "Q3811044", "Q4783754"} & set(by_qid)
+    assert parent("Q3022691") == "Q209530"     # Riet -> Vaal (traced up its own branch, source_by_hand)
+    assert parent("Q2332570") == "Q3022691"    # Modder -> Riet, now drawn
+    assert parent("Q3541537") == "Q3241422"    # Tshopo -> Lindi, now drawn
+    assert parent("Q20191053") == "Q645191"    # Mbéré -> Logone (gap-fill flows_into; Wikidata: none)
 
 
 needs_africa = pytest.mark.skipif(

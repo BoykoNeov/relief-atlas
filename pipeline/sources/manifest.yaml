@@ -1729,8 +1729,8 @@ sources:
     query: fetch_rivers
     path: wikidata/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 216642
-    sha256: 3f224a07b5823fe04e018f5f573508194e69d91a5b1bf774b5f4b3a833257ca0
+    bytes: 221712
+    sha256: c6c98815aafad186aa7b665e8ac544a7ecb58de28f1dba4fde125f570b3f8d1c
     fetched: 2026-09-29
 
   # Wikidata terrain features (ADR 0008), a SPARQL snapshot written by pipeline/sources/wikidata.py.
@@ -1789,8 +1789,8 @@ sources:
     query: fetch_rivers
     path: wikidata/africa/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 959253
-    sha256: 3ef96478da9f61a3b11206aa8f1c6ec78546e33f1f02927899cd7904714ac9a5
+    bytes: 1014650
+    sha256: 6713ac8a0af63eeb0200ffe8b259a92cfc37fd797252926120ef07f0a024fe1a
     fetched: 2026-09-29
 
   wikidata_terrain_africa:

@@ -95,6 +95,15 @@ wikidata:
       Natural Earth links its "Bagoé" (Côte d'Ivoire and Mali, 458 km) to Q23208733, now a redirect
       to Q4770584, the Bagoé (15 sitelinks), as for the Alima.
     checked: 2026-09-29
+  - ne_id: 1159121351
+    name: Kotto
+    wikidata: Q1781597
+    why: >
+      Natural Earth links its "Kotto" (Central African Republic, 770 km) to Q30066076, an item with
+      no sitelinks, stated length or mouth, placed at the Kotto's own point (22.04 E, 4.23 N). Q1781597 is the
+      Kotto River (13 sitelinks, stated length 882 km, mouth the Ubangi), at the same point. Found
+      in stage 5 (ADR 0009).
+    checked: 2026-09-29
 
   - ne_id: 1159121631
     name: Corubal (Natural Earth's "Géba")
