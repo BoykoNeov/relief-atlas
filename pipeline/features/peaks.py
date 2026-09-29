@@ -481,7 +481,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         contain.setdefault(p, []).append((lvl, rid))
 
     scores = [importance(r) for r in recs]
-    zooms = min_zooms([r["coord"] for r in recs], scores)
+    zooms = min_zooms([r["coord"] for r in recs], scores, hold=True)
 
     peaks = []
     for n, r in enumerate(recs):
