@@ -11,10 +11,14 @@ One peak can be in all three. Records are merged into one peak when:
   1. a Wikidata item names the GeoNames record (P1566), or Natural Earth names the Wikidata item;
   2. a record without a GeoNames ID lies near another peak with the same name (see `same_name`);
   3. peak_overrides.yaml says they are the same peak (duplicates the rules miss, checked by eye).
+peak_overrides.yaml can also keep apart records that rule 1 joins (`not_same_peak`: Wikidata links
+some items to a GeoNames record of another mountain with the same name, ADR 0011 stage 3).
 Wikidata items whose GeoNames record is a hill, ridge or whole range are not peaks: GeoNames'
 type codes are finer than Wikidata's "mountain", which bots applied to all of them.
-A peak's name is the English label of its best-known Wikidata item, else GeoNames' name, unless
-peak_overrides.yaml sets another of its sources' names (`set_name`).
+A peak's name is the English label of its best-known Wikidata item, else GeoNames' name, else a
+label in the Latin script, unless peak_overrides.yaml sets another of its sources' names (`set_name`).
+A peak is drawn at its GeoNames record, unless peak_overrides.yaml names another of its records
+(`draw_at`: GeoNames rounds some points to whole minutes).
 
 Only peaks inside the region's mountain outlines are kept (the region's map extent reaches far
 beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
@@ -49,7 +53,7 @@ import shapely
 import yaml
 
 from pipeline.config import INTERIM, OUT, RAW, load_region, read_in_bbox
-from pipeline.features.ids import ID_FILE, assign_linked
+from pipeline.features.ids import ID_FILE, assign_linked, read_ids
 
 MANIFEST = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
 OVERRIDES = Path(__file__).with_name("peak_overrides.yaml")
@@ -145,7 +149,9 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         names[key(e["key"])] = e["name"]
     return {
         "same_peak": [[key(k) for k in e["keys"]] for e in o.get("same_peak") or []],
+        "not_same_peak": [[key(k) for k in e["keys"]] for e in o.get("not_same_peak") or []],
         "not_a_peak": {key(e["key"]) for e in o.get("not_a_peak") or []},
+        "draw_at": {key(e["key"]) for e in o.get("draw_at") or []},
         "name": names,
     }
 
@@ -179,10 +185,11 @@ def distance_m(a, b) -> float:
 
 
 class Groups:
-    """Union-find over (source, id) keys."""
+    """Union-find over (source, id) keys. `apart`: pairs never joined directly."""
 
-    def __init__(self):
+    def __init__(self, apart: set[frozenset] = frozenset()):
         self.parent: dict[tuple, tuple] = {}
+        self.apart = apart
 
     def add(self, k):
         self.parent.setdefault(k, k)
@@ -194,7 +201,7 @@ class Groups:
         return k
 
     def union(self, a, b):
-        if a in self.parent and b in self.parent:
+        if a in self.parent and b in self.parent and frozenset((a, b)) not in self.apart:
             self.parent[self.find(a)] = self.find(b)
 
     def groups(self) -> list[list[tuple]]:
@@ -214,7 +221,8 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
     stats = {"wikidata_not_peak": 0}
 
     skip = overrides["not_a_peak"]
-    uf = Groups()
+    apart = overrides.get("not_same_peak", [])
+    uf = Groups({frozenset((keys[0], k)) for keys in apart for k in keys[1:]})
     for g in peaks_gn.index:
         if ("geonames", g) not in skip:
             uf.add(("geonames", g))
@@ -256,7 +264,7 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
             uf.union(a, b)
 
     def record(keys):
-        return describe(keys, peaks_gn, wd_by, ne_by)
+        return describe(keys, peaks_gn, wd_by, ne_by, overrides.get("draw_at", set()))
 
     recs = [record(k) for k in uf.groups()]
 
@@ -277,6 +285,12 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
                 if any(same_name(a, b, d) for a in r["match_names"] for b in o["match_names"]):
                     uf.union(r["keys"][0], o["keys"][0])
         recs = [record(k) for k in uf.groups()]
+    # A pair kept apart must not end up joined through a third record.
+    for keys in apart:
+        for k in keys[1:]:
+            if keys[0] in uf.parent and k in uf.parent and uf.find(keys[0]) == uf.find(k):
+                raise ValueError(f"peak_overrides.yaml: not_same_peak {keys[0]} and {k} are still one peak "
+                                 f"through other records")
     for r in recs:
         set_name(r, overrides.get("name", {}), peaks_gn)
     return recs, stats
@@ -308,8 +322,19 @@ def key_order(k):
     return (["geonames", "wikidata", "ne"].index(k[0]), k[1])
 
 
-def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict) -> dict:
-    """One peak record from its merged source keys."""
+def latin(s: str) -> bool:
+    """Whether every letter of `s` is in the Latin script."""
+    return all(not c.isalpha() or "LATIN" in unicodedata.name(c, "") for c in s)
+
+
+def wikimedia_label(s: str) -> bool:
+    """A Wikimedia page title, not a name ("Category:Seespitz (Koralpe)", from Commons)."""
+    return s.startswith("Category:")
+
+
+def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozenset()) -> dict:
+    """One peak record from its merged source keys. `draw_at`: reviewed keys whose point is the
+    peak's (peak_overrides.yaml)."""
     keys = sorted(keys, key=key_order)
     g_rows = gn.loc[[k[1] for k in keys if k[0] == "geonames"]]
     w_items = [wd[k[1]] for k in keys if k[0] == "wikidata"]
@@ -320,7 +345,18 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict) -> dict:
     w = max(w_items, key=lambda it: (it["sitelinks"], -int(it["qid"][1:]))) if w_items else None
     n = n_rows[0] if n_rows else None
 
-    if g is not None:
+    at = [k for k in keys if k in draw_at]
+    if len(at) > 1:
+        raise ValueError(f"peak_overrides.yaml: several `draw_at` entries for one peak: {at}")
+    if at:
+        src, i = at[0]
+        if src == "geonames":
+            coord = [float(gn.at[i, "lon"]), float(gn.at[i, "lat"])]
+        elif src == "wikidata":
+            coord = wd[i]["coords"][0]
+        else:
+            coord = [float(ne[int(i)].geometry.x), float(ne[int(i)].geometry.y)]
+    elif g is not None:
         coord = [float(g["lon"]), float(g["lat"])]
     elif w is not None:
         coord = w["coords"][0]
@@ -330,15 +366,19 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict) -> dict:
     names: dict[str, str] = {}
     for it in w_items:
         for lang, label in it["labels"].items():
-            names.setdefault(lang, label)
+            if not wikimedia_label(label):
+                names.setdefault(lang, label)
     if n is not None:
         for lang in LANGS:
             v = getattr(n, f"name_{lang}", None)
             if isinstance(v, str) and v.strip():
                 names.setdefault(lang, v.strip())
-    name = (w["labels"].get("en") if w else None) or (g["name"] if g is not None else None) \
+    # Without an English label, a label in the Latin script before one in another script: Reifhorn,
+    # not its Chinese label, which the snapshot lists first (ADR 0011 stage 3).
+    w_en = w["labels"].get("en") if w else None
+    name = (w_en if w_en and not wikimedia_label(w_en) else None) or (g["name"] if g is not None else None) \
         or names.get("en") or (n.name if n is not None and isinstance(n.name, str) else None) \
-        or next(iter(names.values()), None)
+        or next((v for v in names.values() if latin(v)), None) or next(iter(names.values()), None)
 
     heights, rejected = [], []
     for it in sorted(w_items, key=lambda it: (it is not w, it["qid"])):
@@ -487,7 +527,18 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     recs = [r for r, k in zip(recs, inside) if k]
     pts = pts[inside].reset_index(drop=True)
 
-    id_key = lambda k: ("natural_earth" if k[0] == "ne" else k[0], k[1])  # noqa: E731
+    # A record kept apart from a wrong link (`not_same_peak`, every key after the first) is a feature of
+    # its own. Its keys in the ID file (its own, and those of records joined to it, such as its own
+    # Wikidata item) name the feature it was wrongly part of, which keeps that ID; so they are filed
+    # anew under `<source>_apart` (ADR 0011 stage 3).
+    plain = lambda k: ("natural_earth" if k[0] == "ne" else k[0], k[1])  # noqa: E731
+    known = read_ids(id_file)
+    keeper = {k: known.get(plain(keys[0])) for keys in overrides["not_same_peak"] for k in keys[1:]}
+    moved = set()
+    for r in recs:
+        for old in {keeper[k] for k in r["keys"] if k in keeper}:
+            moved |= {k for k in r["keys"] if k in keeper or (old and known.get(plain(k)) == old)}
+    id_key = lambda k: (plain(k)[0] + "_apart" * (k in moved), k[1])  # noqa: E731
     reviewed = frozenset(id_key(k) for keys in overrides["same_peak"] for k in keys)
     ids = assign_linked([[id_key(k) for k in r["keys"]] for r in recs], id_file, may_merge=reviewed)
     for r, i in zip(recs, ids):

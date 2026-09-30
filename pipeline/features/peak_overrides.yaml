@@ -2090,6 +2090,73 @@ same_peak:
     why: >-
       Herniozabal Haitza and Herniozabal (1,011 and 1,010 m), 160 m apart.
 
+  # Europe, stage 3 (ADR 0011): the ranges' highest peaks drawn more than 3 km from their Wikidata
+  # point. Heights at each point read from Copernicus GLO-30 for the review (highest cell within
+  # 400 m), since GeoNames' model height is an average and runs low on sharp summits.
+  - keys: [geonames:734890, wikidata:Q545768]
+    why: >-
+      Mytikas (2,918 m), Olympus's summit, beside Mount Olympus (GeoNames 734890 and Q80344,
+      2,917 m), 930 m apart; the Copernicus model has 2,899 m at Mount Olympus's point. Mytikas's
+      own GeoNames links are two hills near Athens (kept apart below). Shown as Mount Olympus,
+      the best-known item, as Kilimanjaro.
+  - keys: [geonames:3269621, wikidata:Q1508343]
+    why: >-
+      Treskavica, the mountain (2,088 m), and Đokin Toranj (GeoNames and Q9207888, 2,086 m), its
+      summit, 1 km from Treskavica's point (Copernicus 2,082 m there). Q9207888's own point is
+      10 km east, at 1,440 m.
+  - keys: [geonames:3203038, wikidata:Q21734976]
+    why: >-
+      Sarajevo's Ozren (1,534 m) and Bukovik (GeoNames, 1,534 m), its summit, 2 m apart.
+  - keys: [geonames:9135601, wikidata:Q3443217]
+    why: >-
+      Digerkampen (Wikidata, 1,946 m) and GeoNames' Digerkampen 33 m away (Copernicus 1,945 m).
+      Wikidata linked another Digerkampen, 102 km east (kept apart below).
+  - keys: [geonames:3145902, wikidata:Q1932059]
+    why: >-
+      Midtiklumpen (Wikidata, 1,332 m) and Åakerebahke, its Southern Sami name in GeoNames, at the
+      same point (Copernicus 1,323 m). Wikidata linked another Midtiklumpen 97 km south-west.
+  - keys: [geonames:6934775, wikidata:Q2360595]
+    why: >-
+      Galmihorn (Wikidata, 3,507 m) and GeoNames' Vorderes Galmihorn (3,506 m), 30 m apart.
+      Wikidata linked another Galmihorn, 15 km east (kept apart below).
+  - keys: [geonames:7839867, wikidata:Q17482386]
+    why: >-
+      Puig dels Llops (Wikidata, 1,486 m) and GeoNames' Puig dels Llops (1,477 m), 8 m apart.
+      Wikidata linked a lower Puig dels Llops (1,223 m), 6.8 km south (kept apart below).
+  - keys: [geonames:2510324, wikidata:Q6150741]
+    why: >-
+      La Torrecilla (Wikidata, 1,919 m), the Sierra de las Nieves' summit, and GeoNames'
+      Torrecilla (1,918 m), 7 m apart. Wikidata's GeoNames link is dropped below.
+  - keys: [geonames:781306, wikidata:Q7909224]
+    why: >-
+      Valamara (Wikidata, 2,373 m) and Maja e Valamarës, "Valamara peak" (GeoNames, 2,373 m),
+      1.2 km apart. Drawn at Wikidata's point (below), where Copernicus has 2,366 m; at GeoNames'
+      points it has 2,274 m (Maja e Valamarës) and 1,709 m (Mal Valamare, the mountain's record at
+      a point rounded to whole minutes).
+  - keys: [geonames:3175187, wikidata:Q3861757]
+    why: >-
+      Monte Monna (Wikidata, 1,952 m) and GeoNames' La Monna (no height), 800 m apart on its
+      slope; joined by the same-name rule once Wikidata's link to another Monte Monna is cut
+      (below). Drawn at Wikidata's point (below): Copernicus 1,949 m there, 1,608 m at La Monna's.
+  # Found by the 3 km review run again after the moves above.
+  - keys: [geonames:3135916, wikidata:Q19403260]
+    why: >-
+      Viglen (1,561 m) and Støten (GeoNames and Q49754090, whose Cebuano label says "summit"), 12 m
+      apart once Viglen is drawn at Wikidata's point (Copernicus 1,558 m).
+  - keys: [geonames:251404, wikidata:Q775676]
+    why: >-
+      Mount Othrys (1,726 m) and Gerakovouni (GeoNames and Q24882505, no height), its summit,
+      600 m apart.
+  - keys: [geonames:3147852, wikidata:Q11249310]
+    why: >-
+      Lertjønnkollen (GeoNames, 1,606 m) and Q11249310, labelled Lertjønnkollen in Nynorsk (no label
+      in the languages the snapshot keeps, so it was drawn unnamed), 90 m apart.
+  - keys: [geonames:3220092, wikidata:Q3861849]
+    why: >-
+      Monte Plauris (1,958 m; became a range's highest once Karlhöhe's copy went) and GeoNames'
+      Monte Soreli (1,958 m), 20 m from Wikidata's second point for Plauris, where Copernicus has
+      1,922 m; at Plauris's GeoNames point it has 1,772 m. Drawn at Monte Soreli's point (below).
+
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
   - key: wikidata:Q1232107
@@ -2352,6 +2419,161 @@ not_a_peak:
     why: >-
       Mount Yamantau's GeoNames record (1,640 m), 66 km south-east of the summit, where
       GeoNames' model height is 703 m. The summit is GeoNames 469313, which stays.
+
+  # Europe, stage 3 (ADR 0011): records found among the ranges' highest peaks drawn far from
+  # their Wikidata point.
+  - key: geonames:6931743
+    why: >-
+      Karlhöhe's GeoNames record (221 m), exactly 1 degree of latitude south of Wikidata's
+      Karlhöhe (2,218 m; Copernicus 2,216 m at its point), in the Soča valley at 185 m: a copy
+      with a mistyped latitude. The peak is drawn at Wikidata's point.
+  - key: geonames:2515164
+    why: >-
+      La Torrecilla's GeoNames record (1,919 m), 88 km east of the summit, where Copernicus has
+      1,318 m at most. The summit is GeoNames 2510324, joined above.
+  - key: geonames:728249
+    why: >-
+      "Pirin", the range, filed as a peak with a height of 2,593 m at a point where Copernicus has
+      711 m at most; Pirin's summit is Vihren.
+  - key: wikidata:Q21779356
+    why: >-
+      The Wikidata item of GeoNames 728249 (no label, one sitelink), 39 km from it, at 2,178 m.
+  - key: geonames:255727
+    why: >-
+      "Párnonas Óros", Mount Parnon as a whole, filed as a peak with its summit's height (1,935 m)
+      at a point where Copernicus has 1,757 m at most.
+  - key: wikidata:Q25006328
+    why: >-
+      The Wikidata item of GeoNames 255727 (a Cebuano bot article), 14 km from it, at 929 m.
+  - key: geonames:3161016
+    why: >-
+      "Blefjell", the mountain area, filed as a peak with the height of its summit Bletoppen
+      (1,342 m) at a point where Copernicus has 1,127 m. Bletoppen (GeoNames 8436265, Q4926392),
+      5 km south-west, stays.
+  - key: wikidata:Q3357075
+    why: >-
+      Blefjell, the mountain area (no height), linked to GeoNames 3161016; see above.
+  - key: geonames:3170868
+    why: >-
+      "Monti Picentini", the range, filed as a peak with the height of its summit Monte Cervialto
+      (1,809 m) at a point rounded to whole minutes, where Copernicus has 962 m at most. Monte
+      Cervialto (GeoNames 3178994, 1,808 m), 11.5 km east, stays.
+  - key: wikidata:Q723327
+    why: The Monti Picentini range (Wikidata), linked to GeoNames 3170868; see above.
+
+# Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
+# record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
+# stage 3). The first key keeps the feature's ID; the others become peaks of their own, with new IDs
+# (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
+# feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
+not_same_peak:
+  - keys: [wikidata:Q545768, geonames:256874, geonames:10972722]
+    why: >-
+      Mytikas, Olympus's summit, is linked to two hills called Mýtikas near Athens, 229 and 236 km
+      away (no height; Copernicus 394 and 337 m). Mytikas joins Mount Olympus (above).
+  - keys: [wikidata:Q12265932, geonames:9408118]
+    why: >-
+      Pico de la Cruz in Biscay (802 m) is linked to a Pico de la Cruz in Murcia (795 m; Copernicus
+      787 m there), 553 km away.
+  - keys: [wikidata:Q11943718, geonames:7839874]
+    why: >-
+      Puig de les Bruixes on Mallorca (352 m) is linked to one in the Pyrenees of Girona (1,391 m;
+      Copernicus 1,380 m there), 313 km away.
+  - keys: [wikidata:Q3682737, geonames:3177795]
+    why: >-
+      Colle La Croce in the Apennines of Rieti (1,623 m; Copernicus 1,629 m at its point) is linked
+      to a Colle la Croce in southern Lazio (no height; 767 m), 181 km away.
+  - keys: [wikidata:Q3861757, geonames:6945778]
+    why: >-
+      Monte Monna in the Monti Ernici (1,952 m; Copernicus 1,949 m) is linked to a Monte Monna in
+      Campania (1,195 m; 1,191 m), 172 km away.
+  - keys: [wikidata:Q21879162, geonames:3335362]
+    why: >-
+      Zwölferkogel in the Totes Gebirge (2,099 m; Copernicus 2,087 m) is linked to a Zwölferkogel
+      in Styria (no height; 1,209 m), 129 km away.
+  - keys: [wikidata:Q3443217, geonames:3159251]
+    why: >-
+      Digerkampen (1,946 m) is linked to another Digerkampen 102 km east (no height; Copernicus
+      1,492 m). Joined to GeoNames 9135601 at its summit (above).
+  - keys: [wikidata:Q1572429, geonames:2824378]
+    why: >-
+      Tagweidkopf in the Lechtal Alps (2,408 m; Copernicus 2,402 m) is linked to a Tagweidkopf in
+      Bavaria (1,634 m; 1,708 m), 101 km away.
+  - keys: [wikidata:Q1932059, geonames:9140554]
+    why: >-
+      Midtiklumpen (1,332 m) is linked to another Midtiklumpen 97 km south-west (no height;
+      Copernicus 1,013 m). Joined to Åakerebahke at its summit (above).
+  - keys: [wikidata:Q1508343, geonames:3290049]
+    why: >-
+      Treskavica, the mountain south of Sarajevo, is linked to a peak named Treskavica on Vranica
+      (2,020 m; Copernicus 2,020 m), 62 km north-west. Treskavica joins Đokin Toranj (above).
+  - keys: [wikidata:Q3493793, geonames:3058948]
+    why: >-
+      Lysec in the Veľká Fatra (1,381 m; Copernicus 1,378 m at its point) is linked to a Lysec
+      42 km north-east (no height; 963 m).
+  - keys: [wikidata:Q2119457, geonames:3189326]
+    why: >-
+      Sveti Jure, Biokovo's summit (1,762 m; Copernicus 1,757 m), is linked to a Sveti Jure 33 km
+      north-west, above Split (no height; 1,219 m).
+  - keys: [wikidata:Q11914524, geonames:3112160]
+    why: >-
+      Coll de Redó in the Ports (1,011 m; Copernicus 1,009 m) is linked to Collredó, 26 km east
+      (346 m; 368 m).
+  - keys: [wikidata:Q2360595, geonames:6934704]
+    why: >-
+      Galmihorn above Münster (3,507 m) is linked to a Galmihorn 15 km east (3,001 m; Copernicus
+      2,988 m). Joined to Vorderes Galmihorn at its summit (above).
+  - keys: [wikidata:Q17482386, geonames:10942213]
+    why: >-
+      Puig dels Llops (1,486 m) is linked to a lower Puig dels Llops 6.8 km south (1,223 m;
+      Copernicus 1,284 m). Joined to GeoNames 7839867 at its summit (above).
+  - keys: [wikidata:Q21734976, geonames:3269327]
+    why: >-
+      Sarajevo's Ozren (1,534 m) is linked to a peak named Ozren 6.5 km north-east (1,449 m;
+      Copernicus 1,463 m). Joined to Bukovik, its summit (above).
+  - keys: [wikidata:Q16579591, geonames:3178822]
+    why: >-
+      Monte Chiavino (1,030 m; Copernicus 1,029 m near its point) is linked to a Monte Chiavino
+      14 km west (no height, at a point rounded to whole minutes; 366 m).
+
+# Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
+# off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
+# from Copernicus GLO-30 (highest cell within 400 m).
+draw_at:
+  - key: wikidata:Q21871356
+    why: Große Steinwand (1,644 m). Copernicus 1,674 m at Wikidata's point, 1,349 m at GeoNames' (rounded).
+  - key: wikidata:Q5003318
+    why: Haldde (1,150 m). Copernicus 1,147 m at Wikidata's point, 904 m at GeoNames' Háldi, 4.5 km east.
+  - key: wikidata:Q20053970
+    why: Langedalsfjellet (1,456 m). Copernicus 1,453 m at Wikidata's point, 1,271 m at GeoNames'.
+  - key: wikidata:Q3377913
+    why: Lihesten (777 m). Copernicus 766 m within 240 m of Wikidata's point, 692 m at GeoNames'.
+  - key: wikidata:Q19779812
+    why: Mavrovouni (1,177 m). Copernicus 1,176 m at Wikidata's point, 898 m at GeoNames'.
+  - key: wikidata:Q775676
+    why: >-
+      Mount Othrys (1,726 m). Copernicus 1,722 m at Wikidata's point, 1,537 m at GeoNames' "Óthrys"
+      (the mountain's record) and 1,662 m at Gerakovoúni.
+  - key: wikidata:Q11244500
+    why: Præstholt-skarve (1,859 m). Copernicus 1,860 m at Wikidata's point, 1,795 m at GeoNames'.
+  - key: wikidata:Q3495451
+    why: >-
+      Pushkin Peak (5,100 m), on Dykh-Tau's east ridge. Wikidata's point is 900 m from Dykh-Tau's
+      summit; GeoNames' (5,047 m, in the Georgian dump) is 7 km south-west.
+  - key: wikidata:Q4574752
+    why: Reineskarvet (1,790 m). Copernicus 1,786 m at Wikidata's point, 1,582 m at GeoNames'.
+  - key: wikidata:Q10689013
+    why: Södra Sytertoppen (1,691 m). Copernicus 1,683 m at Wikidata's point, 954 m at GeoNames' (rounded).
+  - key: wikidata:Q7909224
+    why: Valamara (2,373 m); see its entry under same_peak.
+  - key: wikidata:Q3861757
+    why: Monte Monna (1,952 m); see its entry under same_peak.
+  - key: geonames:3220092
+    why: Monte Plauris (1,958 m), at Monte Soreli's point; see its entry under same_peak.
+  - key: wikidata:Q19403260
+    why: Viglen (1,561 m). Copernicus 1,558 m at Wikidata's point, 1,336 m at GeoNames' Vigelen (rounded).
+  - key: wikidata:Q31513175
+    why: Östra Fjällfjället (1,408 m). Copernicus 1,404 m at Wikidata's point, 874 m at GeoNames' (rounded).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
