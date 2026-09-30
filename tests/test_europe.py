@@ -289,3 +289,63 @@ def test_stage_3_overrides():
     # Mytikas is kept apart from the two hills near Athens that Wikidata links, and joins Mount Olympus.
     assert [("wikidata", "Q545768"), ("geonames", "256874"), ("geonames", "10972722")] in o["not_same_peak"]
     assert any({("geonames", "734890"), ("wikidata", "Q545768")} <= set(k) for k in o["same_peak"])
+
+
+# --- stage 4: lesser peaks drawn far from their summit --------------------------------------------
+
+def test_a_record_kept_apart_that_had_its_own_id_keeps_it(tmp_path):
+    from pipeline.features import peaks
+    from pipeline.features.ids import assign_linked, read_ids
+
+    path = tmp_path / "ids.csv"
+    # Elferkogel (Q5, linked to GeoNames 1) and Zwölferkogel (Q6), two features from the first build.
+    assert assign_linked([[("geonames", "1"), ("wikidata", "Q5")], [("wikidata", "Q6")]], path) == \
+        ["f000001", "f000002"]
+    # Q5 is cut from GeoNames 1, and Zwölferkogel is kept apart from it: only GeoNames 1 is filed anew.
+    recs = [{"keys": [("wikidata", "Q5")]}, {"keys": [("geonames", "1")]}, {"keys": [("wikidata", "Q6")]}]
+    apart = [[("wikidata", "Q5"), ("geonames", "1")], [("wikidata", "Q5"), ("wikidata", "Q6")]]
+    moved = peaks.apart_keys(recs, apart, read_ids(path))
+    assert moved == {("geonames", "1")}
+    keys = [[peaks.id_key(k, moved) for k in r["keys"]] for r in recs]
+    assert assign_linked(keys, path) == ["f000001", "f000003", "f000002"]
+
+
+def test_stage_4_overrides():
+    from pipeline.features import peaks
+
+    o = peaks.read_overrides()
+    dropped = o["not_a_peak"]
+    for keys in o["same_peak"] + o["not_same_peak"]:
+        assert not set(keys) & dropped
+    assert not o["draw_at"] & dropped
+    # The two Birehubel items' GeoNames links are swapped.
+    for q, near, far in [("Q22550571", "6936468", "6935077"), ("Q22550562", "6935077", "6936468")]:
+        assert [("wikidata", q), ("geonames", far)] in o["not_same_peak"]
+        assert [("wikidata", q), ("geonames", near)] in o["same_peak"]
+    # The Simplon's Wasenhorn joins its own record, not the Wasenhorn 26 km north.
+    assert [("wikidata", "Q673978"), ("geonames", "6934699")] in o["not_same_peak"]
+    assert [("wikidata", "Q673978"), ("geonames", "6933044")] in o["same_peak"]
+    # Mislkopf's copy one degree south is dropped, and the peak drawn at Wikidata's point.
+    assert ("geonames", "6932419") in dropped and ("wikidata", "Q21866052") in o["draw_at"]
+
+
+def test_europe_far_peaks_fixed():
+    import json
+    from pipeline.config import OUT
+
+    path = OUT / "europe" / "peaks.json"
+    if not path.exists():
+        pytest.skip("Europe peaks not built")
+    by_id = {p["id"]: p for p in json.loads(path.read_text(encoding="utf-8"))["peaks"]}
+    # Malyovitsa is drawn on its summit (Wikidata's point is 28 m away), not 14 km west.
+    mal = by_id["f170509"]
+    assert mal["source_ids"]["wikidata"] == "Q210004"
+    assert abs(mal["coord"][0] - 23.363) < 0.003 and abs(mal["coord"][1] - 42.174) < 0.003
+    # The Wasenhorn above the Simplon (3,246 m) is no longer drawn with the northern one's height.
+    was = [p for p in by_id.values() if p["source_ids"]["wikidata"] == "Q673978"]
+    assert len(was) == 1 and was[0]["facts"]["height_m"][0]["value"] == 3246
+    # Zwölferkogel keeps its ID, kept apart from Elferkogel.
+    assert by_id["f203420"]["source_ids"]["wikidata"] == "Q21879162"
+    # Großer Hochkasten is drawn on its summit, not 2 km off on Feuertalberg's slope.
+    hk = by_id["f182789"]
+    assert abs(hk["coord"][0] - 14.0471) < 0.001 and abs(hk["coord"][1] - 47.6733) < 0.001

@@ -2156,6 +2156,102 @@ same_peak:
       Monte Plauris (1,958 m; became a range's highest once Karlhöhe's copy went) and GeoNames'
       Monte Soreli (1,958 m), 20 m from Wikidata's second point for Plauris, where Copernicus has
       1,922 m; at Plauris's GeoNames point it has 1,772 m. Drawn at Monte Soreli's point (below).
+  # ADR 0011 stage 4: lesser peaks drawn more than 3 km from their Wikidata point.
+  - keys: [wikidata:Q22550571, geonames:6936468]
+    why: >-
+      Birehubel (Q22550571, 1,850 m) and GeoNames' Birehubel (1,850 m), 7 m from its point
+      (Copernicus 1,844 m). Wikidata links it to the other Birehubel (1,937 m), 22 km south-west,
+      and that one's item to this record: the links are swapped (below).
+  - keys: [wikidata:Q22550562, geonames:6935077]
+    why: >-
+      Birehubel (Q22550562, 1,907 m) and GeoNames' Birehubel (1,937 m), 33 m from its point
+      (Copernicus 1,932 m); see the other Birehubel above.
+  - keys: [wikidata:Q31640679, geonames:12576029]
+    why: >-
+      Cim de l'Ortigar and GeoNames' Cim de l'Ortigar (2,748 m), 5 m from Wikidata's point
+      (Copernicus 2,743 m). Wikidata links GeoNames' les Artigues (below).
+  - keys: [wikidata:Q20624802, geonames:552431]
+    why: >-
+      Kariukhokh and GeoNames' Gora Karivkhokh (3,438 m), 435 m from Wikidata's point, where
+      Copernicus has 3,428 m. The peak is drawn at the record with the height; GeoNames' Kariukhokh
+      record, 7.9 km south (no height; 2,399 m at most), stays joined.
+  - keys: [wikidata:Q12283317, geonames:730004]
+    why: >-
+      Koznitsa (Q12283317, the Bulgarian Wikipedia's) and GeoNames' Koznitsa, 1.3 km from its point,
+      both on a top (Copernicus 1,783 and 1,786 m); the record already forms a peak with Q21781143.
+      Wikidata links another Koznitsa, 33 km south-east (below).
+  - keys: [wikidata:Q3321997, geonames:12902730]
+    why: >-
+      Okolchitsa (1,048 m) and GeoNames' Okolchitsa (1,048 m), 450 m from Wikidata's point
+      (Copernicus 1,050 m at it). Wikidata links GeoNames' Volat (below).
+  - keys: [wikidata:Q31636102, geonames:12626199]
+    why: >-
+      Pic de Neressole (2,633 m) and GeoNames' Pic de Nérassol (2,633 m), 5 m from Wikidata's point
+      (Copernicus 2,628 m). Wikidata links GeoNames' Pic de l'Étang Rébenty (below).
+  - keys: [wikidata:Q673978, geonames:6933044]
+    why: >-
+      Wasenhorn above the Simplon (3,246 m) and GeoNames' Wasenhorn (3,246 m), 32 m from its point
+      (Copernicus 3,236 m). Wikidata links a Wasenhorn 26 km north (below).
+  - keys: [wikidata:Q22030340, geonames:2803483]
+    why: >-
+      Zwölferköpfl (no height in Wikidata) and GeoNames' Zwölferköpfl (no height), 20 m from
+      Wikidata's point. Wikidata links another Zwölferköpfl, 16 km east (below).
+  - keys: [wikidata:Q4895920, geonames:12557030]
+    why: >-
+      Montcau (1,057 m) and GeoNames' Montcau (1,056 m), 3 m from Wikidata's point (Copernicus 1,048
+      m). Wikidata links another Montcau, 24 km east (below).
+  - keys: [wikidata:Q20516651, geonames:11319657]
+    why: >-
+      Bolorkond and GeoNames' Bolorkon, 3 m from Wikidata's point (Armenia has no Copernicus tiles).
+      Wikidata links a Bolorkond 30 km east (below).
+  - keys: [wikidata:Q11943487, geonames:13100495]
+    why: >-
+      Puig d'Alp (2,407 m) and GeoNames' Puig d'Alp (2,407 m), 3 m from Wikidata's point (Copernicus
+      2,403 m at it). Drawn there, the record with the height; GeoNames' Montaña de Alp, the
+      mountain's record 3 km north (1,801 m at most), stays joined.
+  - keys: [wikidata:Q32158886, geonames:3027682]
+    why: >-
+      Aiguilles de Chabrières and GeoNames' Chabrières (no height), 100 m from Wikidata's point
+      (Copernicus 2,338 m; Wikidata gives 2,420 m). Wikidata links Pic de Chabrières (below).
+  - keys: [wikidata:Q3443463, geonames:9135253]
+    why: >-
+      Lendfjellet (1,973 m) and GeoNames' Lendfjellet (1,973 m), 183 m from Wikidata's point
+      (Copernicus 1,972 m). Drawn there (below); GeoNames' Lendfjell (1,973 m), 4.5 km north (1,174
+      m at most), stays joined.
+  - keys: [wikidata:Q210004, geonames:12902716]
+    why: >-
+      Malyovitsa (2,729 m) and GeoNames' Malyovitsa (2,729 m), 28 m from Wikidata's point
+      (Copernicus 2,717 m). Drawn there (below); GeoNames' other Malyovitsa (2,729 m), at a point
+      rounded to whole minutes 14 km west (1,679 m at most), stays joined.
+  - keys: [wikidata:Q28493782, geonames:2971473]
+    why: >-
+      Pic Turbat (3,028 m) and GeoNames' Pic de Turbat (no height), 41 m from Wikidata's point
+      (Copernicus 2,977 m). Drawn there (below); GeoNames' Pic Turbat, at a point rounded to whole
+      minutes 8.8 km west (2,732 m at most), stays joined.
+  - keys: [wikidata:Q3032057, geonames:863375]
+    why: >-
+      Vidojevica (1,155 m) and GeoNames' Vidojevica (1,150 m), 85 m from Wikidata's point
+      (Copernicus 1,156 m). Drawn there (below); GeoNames' other Vidojevica (1,155 m), 9 km west
+      (653 m at most), stays joined.
+  - keys: [wikidata:Q3489049, geonames:3191507]
+    why: >-
+      Sokolska planina (973 m) and Rožanj, its summit (GeoNames, 973 m), 181 m from Wikidata's point
+      (Copernicus 970 m). Drawn at Rožanj (below); GeoNames' Sokolske Planine (973 m), 5 km west
+      (885 m at most), stays joined.
+  - keys: [wikidata:Q15221993, geonames:3304769]
+    why: >-
+      Gradina (1,446 m) and Bander, its summit (GeoNames, 1,445 m), 104 m from Wikidata's point
+      (Copernicus 1,442 m). Drawn at Bander (below); GeoNames' Gradina (1,446 m), 10 km north (1,045
+      m at most), stays joined.
+  - keys: [wikidata:Q31662608, geonames:3131971]
+    why: >-
+      Mofjellet (Q31662608) and GeoNames' Mofjellet (with Q49050843, no label), 2.8 km from its point;
+      Wikidata links another Mofjellet, 45 km east (below). Neither has a height.
+  - keys: [wikidata:Q3328240, geonames:3303077]
+    why: >-
+      Murtenica (1,480 m) and Brijač, its summit (GeoNames, no height), 51 m from Wikidata's point
+      (Copernicus 1,477 m). Drawn at Brijač (below); GeoNames' Murtenica (1,480 m), 3.7 km east
+      (1,312 m at most), stays joined.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -2460,6 +2556,16 @@ not_a_peak:
       Cervialto (GeoNames 3178994, 1,808 m), 11.5 km east, stays.
   - key: wikidata:Q723327
     why: The Monti Picentini range (Wikidata), linked to GeoNames 3170868; see above.
+  # ADR 0011 stage 4: lesser peaks drawn more than 3 km from their Wikidata point.
+  - key: wikidata:Q8552999
+    why: >-
+      Hochbuchberg (836 m; Copernicus 843 m at its point), whose own GeoNames record (2776110, 0.7
+      km away) is a hill; its other link is the Hochbuchberg of 1,273 m (GeoNames 2776109), 60 km
+      south-west, which stays. As for any item whose GeoNames record is a hill, not a peak.
+  - key: geonames:6932419
+    why: >-
+      A copy of Mislkopf (2,623 m) exactly one degree south of the summit, where Copernicus has
+      1,759 m at most. Mislkopf stays (Wikidata and GeoNames' Mislskopf).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -2535,6 +2641,193 @@ not_same_peak:
     why: >-
       Monte Chiavino (1,030 m; Copernicus 1,029 m near its point) is linked to a Monte Chiavino
       14 km west (no height, at a point rounded to whole minutes; 366 m).
+  # ADR 0011 stage 4: lesser peaks drawn more than 3 km from their Wikidata point.
+  - keys: [wikidata:Q22550571, geonames:6935077]
+    why: >-
+      Birehubel (1,850 m) is linked to the other Birehubel (1,937 m; Copernicus 1,932 m), 22 km
+      south-west; joined to its own record (above).
+  - keys: [wikidata:Q22550562, geonames:6936468]
+    why: >-
+      Birehubel (1,907 m) is linked to the other Birehubel (1,850 m; Copernicus 1,844 m), 22 km
+      north-east; joined to its own record (above).
+  - keys: [wikidata:Q31640679, geonames:3006251]
+    why: >-
+      Cim de l'Ortigar is linked to GeoNames' les Artigues (2,455 m; Copernicus 2,454 m at its
+      point), 3.3 km west.
+  - keys: [wikidata:Q3321997, geonames:725775]
+    why: Okolchitsa is linked to GeoNames' Volat (no height; Copernicus 1,205 m), 3.8 km west.
+  - keys: [wikidata:Q31636102, geonames:2990773]
+    why: >-
+      Pic de Neressole is linked to GeoNames' Pic de l'Étang Rébenty (2,415 m; Copernicus 2,409 m),
+      5.9 km north.
+  - keys: [wikidata:Q673978, geonames:6934699]
+    why: >-
+      The Simplon's Wasenhorn (3,246 m) is linked to a Wasenhorn 26 km north (3,447 m; Copernicus
+      3,388 m).
+  - keys: [wikidata:Q22030340, geonames:6939982]
+    why: Zwölferköpfl is linked to another Zwölferköpfl 16 km east (1,437 m; Copernicus 1,435 m).
+  - keys: [wikidata:Q4895920, geonames:6269285]
+    why: Montcau (1,057 m) is linked to another Montcau 24 km east (697 m; Copernicus 699 m).
+  - keys: [wikidata:Q12283317, geonames:730006]
+    why: >-
+      Koznitsa is linked to another Koznitsa 33 km south-east (no height, at a point rounded to
+      whole minutes; Copernicus 1,633 m).
+  - keys: [wikidata:Q20516651, geonames:11363140]
+    why: Bolorkond is linked to a Bolorkond 30 km east (no height).
+  - keys: [wikidata:Q32158886, geonames:6295593]
+    why: >-
+      Aiguilles de Chabrières (2,420 m) is linked to Pic de Chabrières (2,746 m; Copernicus 2,745
+      m), 25 km east.
+  - keys: [wikidata:Q17321845, geonames:2778904]
+    why: >-
+      Gamskarspitze in the Karwendel (2,601 m; Copernicus 2,592 m) is linked to one in the Hohe
+      Tauern, 180 km east (no height; 2,419 m). Its other record, Gamskarl Spitze, 440 m from its
+      point, stays joined.
+  - keys: [wikidata:Q21872988, geonames:3219243]
+    why: >-
+      Aplitschberg (1,223 m; Copernicus 1,227 m at its point) is linked to an Aplitschberg of 1,590
+      m (1,604 m at its point), 3.8 km west.
+  - keys: [wikidata:Q21873521, geonames:2781962]
+    why: >-
+      Bauernkogel (852 m; Copernicus 857 m) is linked to a Bauernkogel 52 km east (no height, at a
+      point rounded to whole minutes; 1,086 m).
+  - keys: [wikidata:Q31498048, geonames:3161062]
+    why: >-
+      Blåkollen (400 m) is linked to GeoNames' Blåtinden, 3.1 km east, where Copernicus has 1,179 m.
+  - keys: [wikidata:Q31497775, geonames:3161028]
+    why: >-
+      Blåtindan (1,053 m) is linked to GeoNames' Blåbærtinden, 12 km west, where Copernicus has
+      1,434 m.
+  - keys: [wikidata:Q11912163, geonames:2988735]
+    why: >-
+      Cap dera Sèrra (2,167 m; Copernicus 2,162 m at its point) is linked to a Cap dera Sèrra 15 km
+      north (no height, at a point rounded to whole minutes; 1,268 m).
+  - keys: [wikidata:Q31677999, geonames:8521563]
+    why: >-
+      Corna Camozzera (1,452 m; Copernicus 1,430 m) is linked to a Corna Camozzera of 1,047 m (1,078
+      m), 17 km east.
+  - keys: [wikidata:Q31531115, geonames:3217895]
+    why: >-
+      Crni Vrh (1,752 m; Copernicus 1,741 m) is linked to a Crni Vrh 17 km east (no height; 1,919
+      m).
+  - keys: [wikidata:Q31494366, geonames:3159085]
+    why: Doppartind (289 m) is linked to Doppartinden, 19 km east, where Copernicus has 1,380 m.
+  - keys: [wikidata:Q21873907, geonames:2780420]
+    why: >-
+      Elferkogel (2,038 m; Copernicus 2,032 m) is linked to GeoNames' Edler Kogel, 4.1 km north-east
+      (no height; 1,914 m).
+  - keys: [wikidata:Q21870924, geonames:2778901]
+    why: >-
+      Gamskögerl (1,746 m; Copernicus 1,772 m) is linked to a Gamskögerl 30 km east (no height, at a
+      point rounded to whole minutes; 1,910 m).
+  - keys: [wikidata:Q21780821, geonames:731357]
+    why: >-
+      Golemi vrah (1,219 m; Copernicus 1,218 m) is linked to a Golemi Vrah of 1,462 m (1,476 m), 13
+      km south-west.
+  - keys: [wikidata:Q18019109, geonames:6640276]
+    why: >-
+      Cima Mughera (Wikidata 1,272 m; Copernicus 1,272 m at its point) is linked to a Cima Mughera
+      of 1,161 m (1,141 m at its point), 6.6 km east.
+  - keys: [wikidata:Q21871827, geonames:2776019]
+    why: >-
+      Hochkogel (2,091 m; Copernicus 2,085 m) is linked to a Hochkogel 52 km east (no height, at a
+      point rounded to whole minutes; 1,569 m).
+  - keys: [wikidata:Q20851915, geonames:3059890]
+    why: >-
+      Hradište (677 m; Copernicus 727 m) is linked to a Hradište 46 km west (no height, at a point
+      rounded to whole minutes; 761 m).
+  - keys: [wikidata:Q21783495, geonames:733764]
+    why: >-
+      Jutsch Kaja (609 m; Copernicus 645 m) is linked to GeoNames' Ostra Chuka, 4.7 km east (no
+      height; 852 m).
+  - keys: [geonames:3211825, wikidata:Q6419460]
+    why: >-
+      Kjerringberget (GeoNames, 197 m), the peak drawn, is linked from Wikidata's Kjerringberget near
+      Trondheim, 711 km south, outside the mountain outlines. GeoNames' record keeps the ID.
+  - keys: [wikidata:Q21868440, geonames:2774266]
+    why: >-
+      Kleefeldkopf (2,348 m; Copernicus 2,344 m) is linked to a Kleefelder Kopf 13 km south-east (no
+      height, at a point rounded to whole minutes; 2,567 m).
+  - keys: [wikidata:Q21868712, geonames:2773466]
+    why: >-
+      Kreuzkogel (994 m; Copernicus 1,003 m) is linked to a Kreuzkogel 13 km south (no height, at a
+      point rounded to whole minutes; 1,206 m).
+  - keys: [wikidata:Q21869134, geonames:2772019]
+    why: >-
+      Mandlkogel in the Gosaukamm (2,279 m) is linked to a Mandlkogel 47 km south (no height, at a
+      point rounded to whole minutes; Copernicus 2,428 m).
+  - keys: [wikidata:Q12754984, geonames:10304598]
+    why: >-
+      Markovo Kale, the fortress hill at Vranje (Wikidata's point), is linked to a Markovo Kale in
+      North Macedonia, 119 km south.
+  - keys: [wikidata:Q547508, geonames:6935301]
+    why: >-
+      Monte Confinale in the Ortles (3,370 m; Copernicus 3,325 m) is linked to a Monte Confinale of
+      2,551 m (2,547 m), 31 km east.
+  - keys: [wikidata:Q3861749, geonames:6930606]
+    why: >-
+      Monte Modino (1,557 m; Copernicus 1,547 m) is linked to a Monte Modino of 1,414 m (1,411 m),
+      17 km north-west.
+  - keys: [wikidata:Q31616596, geonames:3170951]
+    why: >-
+      Monte Piano (1,790 m; Copernicus 1,787 m at its point) is linked to a Monte Piano 33 km east
+      (no height, at a point rounded to whole minutes; 1,646 m).
+  - keys: [wikidata:Q3751792, geonames:7535776]
+    why: >-
+      Monte Tre Denti (1,365 m; Copernicus 1,342 m) is linked to a Monte Tre Denti of 2,502 m (2,559
+      m), 14 km west.
+  - keys: [wikidata:Q728389, geonames:2621408]
+    why: >-
+      Gjógvaráfjall on Suðuroy (345 m; Copernicus 341 m at its point) is linked to the Gjógvaráfjall
+      84 km north on Eysturoy (GeoNames, given 345 m; 393 m at its point), which is Q3771845 (678 m),
+      700 m from it.
+  - keys: [wikidata:Q21873907, wikidata:Q21879162]
+    why: >-
+      Elferkogel (2,038 m; Copernicus 2,032 m) and Zwölferkogel (2,099 m; 2,087 m), 900 m apart, two
+      summits whose names the same-name rule takes for one once Elferkogel's link to Edler Kogel is cut.
+  - keys: [wikidata:Q31662608, geonames:9144266]
+    why: Mofjellet is linked to a Mofjellet 45 km east (neither has a height).
+  - keys: [wikidata:Q31500213, geonames:3162281]
+    why: Austre Mofjellet (east) is linked to GeoNames' Vestre Mofjellet (west), 12.5 km west.
+  - keys: [wikidata:Q31651075, geonames:6932200]
+    why: >-
+      Pian della Regina (Wikidata, 2,473 m; its point is in the Maritime Alps, where Copernicus has
+      1,638 m at most) is linked to a Pian della Regina of 2,628 m (2,620 m), 330 km east.
+  - keys: [wikidata:Q11941521, geonames:9794347]
+    why: >-
+      Pic de l'Orri (1,436 m; Copernicus 1,431 m) is linked to Torreta de l'Orri (2,439 m; 2,439 m),
+      12 km south.
+  - keys: [wikidata:Q21873174, geonames:2947950]
+    why: >-
+      Planberg (1,606 m) is linked to a Planberg 20 km north (no height, at a point rounded to whole
+      minutes; Copernicus 1,356 m).
+  - keys: [wikidata:Q929877, geonames:6931929]
+    why: >-
+      Pointe de la Terrasse (2,881 m; Copernicus 2,866 m) is linked to a Pointe de la Terrasse of
+      2,732 m (2,719 m), 43 km north.
+  - keys: [wikidata:Q17481416, geonames:3127589]
+    why: >-
+      Roca Bruna (1,117 m; Copernicus 1,100 m at its point) is linked to a Roca Bruna 79 km
+      north-east (no height, at a point rounded to whole minutes; 535 m).
+  - keys: [wikidata:Q21865212, geonames:2767156]
+    why: >-
+      Rosseck (1,592 m; Copernicus 1,594 m) is linked to a Rosseck 107 km north-east (no height, at
+      a point rounded to whole minutes; 1,335 m).
+  - keys: [wikidata:Q21863525, geonames:2763518]
+    why: >-
+      Törlspitzen (2,227 m; Copernicus 2,166 m) is linked to a Törlspitzen 91 km west (no height, at
+      a point rounded to whole minutes; 2,348 m).
+  - keys: [wikidata:Q21864161, geonames:2760553]
+    why: >-
+      Zinken (2,120 m; Copernicus 2,110 m) is linked to a Zinken 48 km east (no height, at a point
+      rounded to whole minutes; 2,214 m).
+  - keys: [wikidata:Q392261, geonames:8629668]
+    why: >-
+      Špik (2,472 m) is linked to a Špik of 2,205 m, 12 km south (Copernicus 2,019 m at most there).
+  - keys: [wikidata:Q21878852, geonames:6938075]
+    why: >-
+      Muttler (2,553 m; Copernicus 2,545 m at its point) is linked to a Muttler of 2,581 m (2,558 m
+      at its point), 9.7 km north-east.
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -2574,6 +2867,126 @@ draw_at:
     why: Viglen (1,561 m). Copernicus 1,558 m at Wikidata's point, 1,336 m at GeoNames' Vigelen (rounded).
   - key: wikidata:Q31513175
     why: Östra Fjällfjället (1,408 m). Copernicus 1,404 m at Wikidata's point, 874 m at GeoNames' (rounded).
+  # ADR 0011 stage 4: lesser peaks drawn more than 3 km from their Wikidata point.
+  - key: wikidata:Q11962408
+    why: >-
+      Brunstadhornet (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,070 m, 1,317 m within 400 m); Wikidata's is on a top (1,499 m).
+  - key: wikidata:Q16849957
+    why: >-
+      Bydalsfjellet (867 m). Copernicus 859 m at Wikidata's point, 758 m at GeoNames' (rounded).
+  - key: wikidata:Q21862334
+    why: >-
+      Feuerkogel (1,632 m). Copernicus 1,628 m at Wikidata's point, 1,403 m at GeoNames' (rounded),
+      8.9 km west.
+  - key: wikidata:Q60041293
+    why: >-
+      Feuertalberg (2,376 m). Copernicus 2,390 m at Wikidata's point, 1,984 m at GeoNames' Feuertal
+      Berg.
+  - key: wikidata:Q31559539
+    why: >-
+      Gora Tymysh (965 m, GeoNames' height). Copernicus 972 m at Wikidata's point, 852 m at
+      GeoNames'.
+  - key: wikidata:Q16891969
+    why: >-
+      Gustavfjellet (1,218 m, GeoNames' height). Copernicus 1,220 m at Wikidata's point, 1,002 m at
+      GeoNames' (rounded).
+  - key: wikidata:Q31538021
+    why: >-
+      Hornbergle (1,755 m). Copernicus 1,738 m at Wikidata's point, 1,227 m at GeoNames' (1,757 m),
+      13.5 km north.
+  - key: wikidata:Q16892416
+    why: >-
+      Hornemantoppen (1,092 m, GeoNames' height). Copernicus 1,046 m at Wikidata's point, 610 m at
+      GeoNames' (rounded).
+  - key: wikidata:Q21781006
+    why: >-
+      Korta Bunar Tepe (513 m). Copernicus 509 m at Wikidata's point, 1,255 m at GeoNames', 5.9 km
+      west.
+  - key: wikidata:Q21873063
+    why: >-
+      Mattehanshöhe (2,086 m). Copernicus 2,083 m at Wikidata's point, 2,124 m at GeoNames' (2,278 m
+      within 400 m).
+  - key: wikidata:Q3861166
+    why: Monte Adone (654 m). Copernicus 645 m at Wikidata's point, 492 m at GeoNames' (rounded).
+  - key: wikidata:Q31613777
+    why: >-
+      Monte Scarafano (no height). GeoNames' point is rounded to whole minutes, at 315 m (378 m
+      within 400 m); Wikidata's is on a top (1,428 m).
+  - key: wikidata:Q21866171
+    why: Mühlbacher Nock (2,273 m). Copernicus 2,287 m at Wikidata's point, 1,754 m at GeoNames'.
+  - key: wikidata:Q31622791
+    why: >-
+      Punta Cupetti (no height). GeoNames' point is rounded to whole minutes, near the coast (89 m
+      at most); Wikidata's is on a top (1,024 m).
+  - key: wikidata:Q16897038
+    why: >-
+      Ragundafjellet (790 m). Copernicus 771 m at Wikidata's point, 494 m at GeoNames' (rounded).
+  - key: wikidata:Q1659920
+    why: >-
+      Semnoz (1,702 m). Copernicus 1,696 m at Wikidata's point, 1,095 m at GeoNames' Montagne de
+      Semnoz.
+  - key: wikidata:Q3433778
+    why: >-
+      Singitjåkko (1,706 m). Copernicus 1,705 m at Wikidata's point, 1,446 m at GeoNames' (rounded).
+  - key: wikidata:Q21865817
+    why: >-
+      Sonnleitstein (2,177 m). Copernicus 2,171 m at Wikidata's point, 1,241 m at GeoNames' (1,993 m
+      within 400 m).
+  - key: wikidata:Q2310229
+    why: >-
+      Spielmann (3,027 m). Copernicus 3,013 m at Wikidata's point; GeoNames' record (3,027 m,
+      rounded), 25 km west, 2,643 m.
+  - key: wikidata:Q3445948
+    why: >-
+      Store Lauvhøi (1,991 m). Copernicus 1,986 m at Wikidata's point, 1,557 m at GeoNames' Lauvhøi
+      (1,991 m).
+  - key: wikidata:Q21778346
+    why: >-
+      Visokia Kartal (1,523 m). Copernicus 1,580 m at Wikidata's point, 1,894 m at GeoNames', 8.4 km
+      north.
+  - key: wikidata:Q21874955
+    why: >-
+      Zwölferspitz (2,592 m). Copernicus 2,540 m at Wikidata's point, 1,934 m at GeoNames'
+      (rounded).
+  - key: wikidata:Q3725247
+    why: >-
+      Ähpar (1,920 m). Copernicus 1,871 m at Wikidata's point, 1,120 m at GeoNames' Äpar (rounded).
+  - key: wikidata:Q17321845
+    why: >-
+      Gamskarspitze (2,601 m). Copernicus 2,592 m at Wikidata's point, 2,103 m at GeoNames' Gamskarl
+      Spitze, 440 m away; see not_same_peak.
+  - key: wikidata:Q21866052
+    why: >-
+      Mislkopf (2,623 m). Copernicus 2,622 m at Wikidata's point, 2,328 m at GeoNames' Mislskopf,
+      830 m away; see not_a_peak.
+  - key: geonames:9135253
+    why: Lendfjellet (1,973 m); see its entry under same_peak.
+  - key: geonames:12902716
+    why: Malyovitsa (2,729 m); see its entry under same_peak.
+  - key: geonames:2971473
+    why: Pic Turbat (3,028 m), at GeoNames' Pic de Turbat; see its entry under same_peak.
+  - key: geonames:863375
+    why: Vidojevica (1,155 m); see its entry under same_peak.
+  - key: geonames:3191507
+    why: Sokolska planina (973 m), at Rožanj; see its entry under same_peak.
+  - key: geonames:3304769
+    why: Gradina (1,446 m), at Bander; see its entry under same_peak.
+  - key: geonames:3303077
+    why: Murtenica (1,480 m), at Brijač; see its entry under same_peak.
+  - key: geonames:3333994
+    why: >-
+      Schwarzenberg (1,200 m), at the second GeoNames record its item links: Copernicus 1,193 m
+      there, 827 m at the first, 3.4 km east.
+  - key: geonames:6934668
+    why: >-
+      Sinacher Gupf (1,577 m), at the second GeoNames record its item links (1,577 m): Copernicus
+      1,565 m there, 1,405 m at the first (1,589 m), 5.9 km east.
+  - key: wikidata:Q21871304
+    why: >-
+      Großer Hochkasten (2,389 m), found by the duplicate-pair review once Feuertalberg was drawn at
+      its own point: Copernicus 2,386 m at Wikidata's point, 1,964 m at GeoNames' Grosser Hochkasten,
+      2 km north-west, on Feuertalberg's east slope 430 m from its summit (2,390 m in the DEM).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any

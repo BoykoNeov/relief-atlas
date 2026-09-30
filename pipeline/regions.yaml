@@ -257,8 +257,9 @@ regions:
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
         spellings or two languages) were checked by hand among each range's highest peaks, and so
-        was where those peaks are drawn. Lesser peaks are not checked yet in Europe, so some of them
-        may appear twice or be drawn away from their summit.
+        was where those peaks are drawn. So was every lesser peak drawn more than 3 km from where
+        Wikidata places it; other lesser peaks are not checked yet in Europe, so some of them may
+        appear twice or be drawn away from their summit.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_europe

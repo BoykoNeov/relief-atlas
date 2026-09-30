@@ -513,13 +513,20 @@ def apart_keys(recs: list[dict], not_same_peak: list[list[tuple]], known: dict) 
     A record kept apart from a wrong link (`not_same_peak`, every key after the first) is a feature of
     its own. Its keys in the ID file (its own, and those of records joined to it, such as its own
     Wikidata item) name the feature it was wrongly part of, which keeps that ID (ADR 0011 stage 3).
+    A key already filed under another feature's ID was never part of the keeper's feature and keeps
+    its own (Zwölferkogel, kept apart from Elferkogel, ADR 0011 stage 4).
     `known`: the ID file as read_ids gives it.
     """
     keeper = {k: known.get(plain_key(keys[0])) for keys in not_same_peak for k in keys[1:]}
+
+    def was_part(k):
+        return known.get(plain_key(k)) in (keeper[k], None)
+
     moved = set()
     for r in recs:
-        for old in {keeper[k] for k in r["keys"] if k in keeper}:
-            moved |= {k for k in r["keys"] if k in keeper or (old and known.get(plain_key(k)) == old)}
+        for old in {keeper[k] for k in r["keys"] if k in keeper and was_part(k)}:
+            moved |= {k for k in r["keys"] if (k in keeper and was_part(k))
+                      or (old and known.get(plain_key(k)) == old)}
     return moved
 
 
