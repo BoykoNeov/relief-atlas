@@ -178,3 +178,114 @@ def test_peak_overrides_never_merge_a_dropped_record():
     # Europe's review (ADR 0011, stage 2): the climbing route Wikidata gives Mont Blanc's height, and
     # Mount Yamantau's GeoNames record 66 km from the summit.
     assert {("wikidata", "Q102174232"), ("geonames", "873774")} <= o["not_a_peak"]
+
+
+
+
+# --- stage 3: peaks drawn far from their summit, names in another script ---------------------------
+
+def _gn(rows):
+    import pandas as pd
+    from pipeline.features import peaks
+
+    blank = {c: "" for c in peaks.GEONAMES_COLS}
+    gn = pd.DataFrame([{**blank, "fclass": "T", "fcode": "MT", **r} for r in rows],
+                      columns=peaks.GEONAMES_COLS).set_index("geonameid")
+    gn["lon"], gn["lat"] = gn["lon"].astype(float), gn["lat"].astype(float)
+    gn["elevation"] = pd.to_numeric(gn["elevation"], errors="coerce")
+    gn["dem"] = float("nan")
+    return gn
+
+
+def _wd(qid, coords, geonames=(), labels=None, heights=(), sitelinks=5):
+    return {"qid": qid, "coords": coords, "geonames": list(geonames), "labels": labels or {"en": qid},
+            "heights_m": list(heights), "sitelinks": sitelinks, "classes": ["Q8502"]}
+
+
+def _overrides(**kw):
+    return {"same_peak": [], "not_same_peak": [], "not_a_peak": set(), "draw_at": set(), "name": {}, **kw}
+
+
+NO_NE = gpd.GeoDataFrame({"ne_id": [], "wikidataid": []}, geometry=[], crs="EPSG:4326")
+
+
+def test_not_same_peak_keeps_a_wrongly_linked_mountain_apart():
+    from pipeline.features import peaks
+
+    # Wikidata's Puig de les Bruixes (Mallorca) links GeoNames' one in the Pyrenees, 313 km away.
+    gn = _gn([{"geonameid": "1", "name": "Puig de les Bruixes", "lon": "2.55", "lat": "42.32", "elevation": "1391"}])
+    wd = [_wd("Q5", [[2.90, 39.52]], geonames=["1"], heights=[352])]
+    joined, _ = peaks.merge(gn, wd, NO_NE, _overrides())
+    assert [r["keys"] for r in joined] == [[("geonames", "1"), ("wikidata", "Q5")]]
+    assert joined[0]["coord"] == [2.55, 42.32]                         # drawn at GeoNames' point
+    apart, _ = peaks.merge(gn, wd, NO_NE, _overrides(not_same_peak=[[("wikidata", "Q5"), ("geonames", "1")]]))
+    by_key = {tuple(r["keys"]): r for r in apart}
+    assert by_key[(("wikidata", "Q5"),)]["coord"] == [2.90, 39.52]
+    assert by_key[(("geonames", "1"),)]["heights"][0]["value"] == 1391
+
+
+def test_not_same_peak_stops_when_other_records_still_join_the_pair():
+    from pipeline.features import peaks
+
+    gn = _gn([{"geonameid": "1", "name": "A", "lon": "0", "lat": "0", "elevation": ""}])
+    wd = [_wd("Q5", [[1, 1]], geonames=["1"]), _wd("Q6", [[0, 0]], geonames=["1"])]
+    o = _overrides(not_same_peak=[[("wikidata", "Q5"), ("geonames", "1")]],
+                   same_peak=[[("wikidata", "Q5"), ("wikidata", "Q6")]])
+    with pytest.raises(ValueError, match="still one peak"):
+        peaks.merge(gn, wd, NO_NE, o)
+
+
+def test_draw_at_puts_the_peak_at_the_named_record():
+    from pipeline.features import peaks
+
+    # Viglen: GeoNames' point rounded to whole minutes, Wikidata's on the summit.
+    gn = _gn([{"geonameid": "1", "name": "Vigelen", "lon": "12.0", "lat": "62.55", "elevation": ""}])
+    wd = [_wd("Q5", [[12.06008, 62.53864]], geonames=["1"], heights=[1561])]
+    recs, _ = peaks.merge(gn, wd, NO_NE, _overrides(draw_at={("wikidata", "Q5")}))
+    assert recs[0]["coord"] == [12.06008, 62.53864]
+    assert recs[0]["source_ids"]["geonames"] == 1                      # the record is kept, only moved
+
+
+def test_apart_records_are_filed_anew_and_the_first_key_keeps_its_id(tmp_path):
+    from pipeline.features import peaks
+    from pipeline.features.ids import assign_linked, read_ids
+
+    path = tmp_path / "ids.csv"
+    # First build: Wikidata's Tagweidkopf (Lechtal Alps), GeoNames' (Bavaria) and the Bavarian one's
+    # own Wikidata item, all one feature through the wrong link.
+    assert assign_linked([[("geonames", "1"), ("wikidata", "Q5"), ("wikidata", "Q6")]], path) == ["f000001"]
+    recs = [{"keys": [("wikidata", "Q5")]}, {"keys": [("geonames", "1"), ("wikidata", "Q6")]}]
+    moved = peaks.apart_keys(recs, [[("wikidata", "Q5"), ("geonames", "1")]], read_ids(path))
+    assert moved == {("geonames", "1"), ("wikidata", "Q6")}
+    keys = [[peaks.id_key(k, moved) for k in r["keys"]] for r in recs]
+    for _ in range(2):                                                 # the same on every run
+        assert assign_linked(keys, path) == ["f000001", "f000002"]
+    assert read_ids(path)[("geonames_apart", "1")] == "f000002"
+
+
+def test_name_skips_wikimedia_labels_and_prefers_the_latin_script():
+    from pipeline.features import peaks
+
+    gn = _gn([])
+    wd = {"Q1": _wd("Q1", [[0, 0]], labels={"zh": "賴夫山", "de": "Reifhorn", "fr": "Reifhorn"}),
+          "Q2": _wd("Q2", [[0, 0]], labels={"en": "Category:Seespitz (Koralpe)", "de": "Seespitz"}),
+          "Q3": _wd("Q3", [[0, 0]], labels={"es": "punta Baja", "fr": "Hèche de Bounèu"}),
+          "Q4": _wd("Q4", [[0, 0]], labels={"ru": "Баба"})}
+    name = lambda q: peaks.describe([("wikidata", q)], gn, wd, {})["name"]  # noqa: E731
+    assert name("Q1") == "Reifhorn"
+    assert name("Q2") == "Seespitz" and "en" not in peaks.describe([("wikidata", "Q2")], gn, wd, {})["names"]
+    assert name("Q3") == "punta Baja"                                  # the first Latin label, as before
+    assert name("Q4") == "Баба"                                        # nothing is transliterated
+
+
+def test_stage_3_overrides():
+    from pipeline.features import peaks
+
+    o = peaks.read_overrides()
+    dropped = o["not_a_peak"]
+    for keys in o["not_same_peak"]:
+        assert not set(keys) & dropped
+    assert not o["draw_at"] & dropped
+    # Mytikas is kept apart from the two hills near Athens that Wikidata links, and joins Mount Olympus.
+    assert [("wikidata", "Q545768"), ("geonames", "256874"), ("geonames", "10972722")] in o["not_same_peak"]
+    assert any({("geonames", "734890"), ("wikidata", "Q545768")} <= set(k) for k in o["same_peak"])

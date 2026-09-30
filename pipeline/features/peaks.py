@@ -502,6 +502,32 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def plain_key(k: tuple) -> tuple:
+    """A merge key as the ID file names it."""
+    return ("natural_earth" if k[0] == "ne" else k[0], k[1])
+
+
+def apart_keys(recs: list[dict], not_same_peak: list[list[tuple]], known: dict) -> set[tuple]:
+    """Keys to file anew in the ID file, under `<source>_apart`.
+
+    A record kept apart from a wrong link (`not_same_peak`, every key after the first) is a feature of
+    its own. Its keys in the ID file (its own, and those of records joined to it, such as its own
+    Wikidata item) name the feature it was wrongly part of, which keeps that ID (ADR 0011 stage 3).
+    `known`: the ID file as read_ids gives it.
+    """
+    keeper = {k: known.get(plain_key(keys[0])) for keys in not_same_peak for k in keys[1:]}
+    moved = set()
+    for r in recs:
+        for old in {keeper[k] for k in r["keys"] if k in keeper}:
+            moved |= {k for k in r["keys"] if k in keeper or (old and known.get(plain_key(k)) == old)}
+    return moved
+
+
+def id_key(k: tuple, moved: set[tuple]) -> tuple:
+    """A merge key as it is filed in the ID file; `moved` from apart_keys."""
+    return (plain_key(k)[0] + "_apart" * (k in moved), k[1])
+
+
 def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDES) -> dict:
     cfg = region["peaks"]
     src = manifest()
@@ -527,20 +553,9 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     recs = [r for r, k in zip(recs, inside) if k]
     pts = pts[inside].reset_index(drop=True)
 
-    # A record kept apart from a wrong link (`not_same_peak`, every key after the first) is a feature of
-    # its own. Its keys in the ID file (its own, and those of records joined to it, such as its own
-    # Wikidata item) name the feature it was wrongly part of, which keeps that ID; so they are filed
-    # anew under `<source>_apart` (ADR 0011 stage 3).
-    plain = lambda k: ("natural_earth" if k[0] == "ne" else k[0], k[1])  # noqa: E731
-    known = read_ids(id_file)
-    keeper = {k: known.get(plain(keys[0])) for keys in overrides["not_same_peak"] for k in keys[1:]}
-    moved = set()
-    for r in recs:
-        for old in {keeper[k] for k in r["keys"] if k in keeper}:
-            moved |= {k for k in r["keys"] if k in keeper or (old and known.get(plain(k)) == old)}
-    id_key = lambda k: (plain(k)[0] + "_apart" * (k in moved), k[1])  # noqa: E731
-    reviewed = frozenset(id_key(k) for keys in overrides["same_peak"] for k in keys)
-    ids = assign_linked([[id_key(k) for k in r["keys"]] for r in recs], id_file, may_merge=reviewed)
+    moved = apart_keys(recs, overrides["not_same_peak"], read_ids(id_file))
+    reviewed = frozenset(id_key(k, moved) for keys in overrides["same_peak"] for k in keys)
+    ids = assign_linked([[id_key(k, moved) for k in r["keys"]] for r in recs], id_file, may_merge=reviewed)
     for r, i in zip(recs, ids):
         r["id"] = i
 

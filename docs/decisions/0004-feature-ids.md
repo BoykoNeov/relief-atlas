@@ -16,4 +16,5 @@ The brief made the Wikidata QID the join key across sources. Many deep GMBA sub-
 ## Consequences
 
 - The ID assignment needs a persisted mapping file (source IDs → internal ID) so re-runs don't renumber features. Quiz progress is keyed on internal IDs.
+- When a reviewed fix splits one feature in two (a peak record that Wikidata wrongly linked to another mountain), the feature keeps its ID with the record it is really about, and the keys of the part cut off are filed anew under `<source>_apart` (for example `geonames_apart`), which gives that part its own new ID. Lines are only added (ADR 0011, stage 3).
 - The importance score (Wikidata sitelink count) needs a fallback for features without a QID: hierarchy depth and mapped area.
