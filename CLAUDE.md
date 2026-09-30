@@ -60,7 +60,7 @@ Large data never goes in git. Scripts must be re-runnable and idempotent; record
 | Names, tributary/mouth relations, importance | Wikidata | `P403` (mouth), `P974` (tributary), sitelink count. Also the plains, plateaus, deserts, ergs, hamadas and chotts that have no outline, as named points (ADR 0008). | CC0 |
 | Named peaks | GeoNames | Points only; rich alternate names. Main peak source (~400 peaks with stated heights in Morocco alone; thousands more named). See ADR 0007. Its plateau/plain codes are mostly village-scale, so they are **not** used for terrain features (ADR 0008). | CC BY 4.0 |
 | Detailed land cover (own basemap, later) | ESA WorldCover 10 m | For zooms where NE II goes soft. ESA CCI 300 m is **not** used (custom licence, commercial use needs approval). | CC BY 4.0 |
-| Elevation (hillshade, later) | Copernicus DEM GLO-30/90 | Multi-directional hillshade. Free incl. commercial; attribution + liability notice required. | Copernicus DEM licence |
+| Elevation (hillshade, later) | Copernicus DEM GLO-30/90 | Multi-directional hillshade. Also read over the network, window by window, as a review aid for where peaks are drawn (heights at candidate points; nothing downloaded or drawn from it; ADR 0011 stage 3). Free incl. commercial; attribution + liability notice required. | Copernicus DEM licence |
 
 Every source's terms and required attribution text live in `docs/licensing.md`. A source not listed there is not used. OSM (ODbL) is share-alike for derived databases — avoid it unless we accept that.
 
