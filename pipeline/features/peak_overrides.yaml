@@ -2716,6 +2716,14 @@ not_a_peak:
     why: >-
       A copy of Hwajangsan (285 m, the same name and height) 166 km north of the one at Wikidata's
       point, where Copernicus has 858 m at most. Hwajangsan stays (Wikidata and GeoNames 11094942).
+  - key: geonames:289286
+    why: >-
+      Al Ḩajar al Gharbī, the Western Hajar range (its alternate names), filed as a mountain without
+      a height.
+  - key: wikidata:Q31729589
+    why: >-
+      Al Ḩajar al Gharbī (773 m), an item made by a bot from GeoNames, the range's record above, at a
+      point rounded to whole minutes 67 km from it (Copernicus 951 m at most).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -4248,6 +4256,35 @@ draw_at:
       1,591 m, 1,687 m within 400 m); Wikidata's is on a top (1,983 m), 4.4 km away.
   - key: geonames:1693990
     why: Mount Ragang (2,815 m), at GeoNames' Mount Piapayungan; see its entry under same_peak.
+  - key: wikidata:Q26883768
+    why: >-
+      Kūh-e Kīneh Zā (2,410 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 2,474 m there (64 m above), 2,224 m at GeoNames' (186 m below), 6.8 km
+      away.
+  - key: wikidata:Q26877228
+    why: >-
+      Kūh-e Zargar (910 m, GeoNames' height). Off its summit at both points; Wikidata's is nearer:
+      Copernicus 1,003 m there (93 m above), 1,452 m at GeoNames' (542 m above), 3.9 km away.
+  - key: wikidata:Q26920878
+    why: >-
+      Kūh-e Khar Tang (2,230 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 2,161 m there (69 m below), 2,714 m at GeoNames' Kūh-e Tūyeh Goharābād (484
+      m above), 3.1 km away.
+  - key: wikidata:Q28804373
+    why: >-
+      Baima Shan (719 m, GeoNames' height). Off its summit at both points; Wikidata's is nearer:
+      Copernicus 653 m there (66 m below), 976 m at GeoNames' (257 m above), 147.4 km away. The
+      Wikidata item, made by a bot from GeoNames, has no label.
+  - key: wikidata:Q26917254
+    why: >-
+      Kūh-e Āb ‘Arāq (1,563 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 1,800 m there (237 m above), 1,913 m at GeoNames' Kūh-e Qīr (350 m above),
+      3.2 km away.
+  - key: wikidata:Q4504259
+    why: >-
+      Central Semyachik (979 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      1,121 m there (142 m above), 1,386 m at GeoNames' Vulkan Tsentral’nyy Semlyachik (407 m
+      above), 3.6 km away.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
