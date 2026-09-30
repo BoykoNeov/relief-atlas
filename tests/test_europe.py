@@ -349,3 +349,44 @@ def test_europe_far_peaks_fixed():
     # Großer Hochkasten is drawn on its summit, not 2 km off on Feuertalberg's slope.
     hk = by_id["f182789"]
     assert abs(hk["coord"][0] - 14.0471) < 0.001 and abs(hk["coord"][1] - 47.6733) < 0.001
+
+
+# --- stage 5: peaks drawn 2 to 3 km from their Wikidata point --------------------------------------
+
+def test_stage_5_overrides():
+    from pipeline.features import peaks
+
+    o = peaks.read_overrides()
+    dropped = o["not_a_peak"]
+    for keys in o["same_peak"] + o["not_same_peak"]:
+        assert not set(keys) & dropped
+    assert not o["draw_at"] & dropped
+    # Ringstindane joins the record on its summit and is cut from the eastern top Wikidata links.
+    assert [("wikidata", "Q3443367"), ("geonames", "8504820")] in o["same_peak"]
+    assert [("wikidata", "Q3443367"), ("geonames", "8504822")] in o["not_same_peak"]
+    # Moved onto their summits, the Marchenthorns are kept from joining their neighbours by name.
+    for g in ("2774150", "2777717"):
+        assert [("wikidata", "Q131430242"), ("geonames", g)] in o["not_same_peak"]
+    # GeoNames' "Croix de Chamrousse" on le Grand Van's summit is dropped, not given to either.
+    assert ("geonames", "3022357") in dropped
+
+
+def test_europe_band_peaks_fixed():
+    import json
+    from pipeline.config import OUT
+
+    path = OUT / "europe" / "peaks.json"
+    if not path.exists():
+        pytest.skip("Europe peaks not built")
+    by_id = {p["id"]: p for p in json.loads(path.read_text(encoding="utf-8"))["peaks"]}
+    near = lambda p, lon, lat: abs(p["coord"][0] - lon) < 0.002 and abs(p["coord"][1] - lat) < 0.002  # noqa: E731
+    # Newtontoppen, Spitsbergen's highest, is drawn at Wikidata's point on its summit.
+    assert near(by_id["f179617"], 17.4908, 79.0106)
+    # Huetstock is one peak with Wild Geissberg, on the summit GeoNames gives both.
+    hu = by_id["f178074"]
+    assert near(hu, 8.3319, 46.8116) and hu["facts"]["height_m"][0]["value"] == 2676
+    # Sadnig is drawn at its Wikidata point, with the misnamed GeoNames copy there joined to it.
+    assert near(by_id["f181233"], 12.9892, 46.9410)
+    assert not any(p["source_ids"]["geonames"] == 2764391 and p["id"] != "f181233" for p in by_id.values())
+    # Piz da las Trais Linguas shows the height most of its records give, not a one-article item's.
+    assert by_id["f178112"]["facts"]["height_m"][0]["value"] == 2843
