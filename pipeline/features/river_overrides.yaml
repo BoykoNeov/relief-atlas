@@ -318,6 +318,144 @@ wikidata:
       feature's is no longer used.
     checked: 2026-09-29
 
+  # Europe (ADR 0011, stage 6): Natural Earth's Europe supplement (ne_10m_rivers_europe). It names and
+  # links its lines by river system, so every line was drawn against Wikidata's points for the river and
+  # its tributaries, and HydroRIVERS' path down from the river's source point, and checked by eye.
+  - ne_id: 1159109957
+    name: Prut line, 131 km
+    wikidata: Q1343217
+    why: >
+      the line named Prut is the Cheremosh, from its mouth on the Prut up into the Carpathians
+    checked: 2026-10-01
+  - ne_id: 1159108935
+    name: Belaya line, 565 km
+    wikidata: Q210870
+    why: >
+      the line named Belaya is the Ufa, from its mouth at Ufa up its northern loop
+    checked: 2026-10-01
+  - ne_id: 1159124977
+    name: Belaya line, 42 km
+    wikidata: Q210870
+    why: >
+      lake centreline of the Pavlovka Reservoir on the Ufa, named Belaya
+    checked: 2026-10-01
+  - ne_id: 1159118121
+    name: Vyatka line, 201 km
+    wikidata: Q487385
+    why: >
+      the line named Vyatka is the Kobra, from its mouth on the Vyatka north to its source
+    checked: 2026-10-01
+  - ne_id: 1159120319
+    name: Vyatka line, 336 km
+    wikidata: Q864697
+    why: >
+      the line named Vyatka is the Cheptsa, from its mouth at Kirovo-Chepetsk east to its source
+    checked: 2026-10-01
+  - ne_id: 1159115649
+    name: Shannon line, 53 km
+    wikidata: Q13630268
+    why: >
+      the line named Shannon is the Boyle River, from its mouth on the Shannon west to Lough Gara
+    checked: 2026-10-01
+  - ne_id: 1159127737
+    name: Tay line, 15 km
+    wikidata: Q1259288
+    why: >
+      lake centreline along Loch Tummel and Loch Rannoch, on the Tummel, named Tay
+    checked: 2026-10-01
+  - ne_id: 1159127671
+    name: Váh line, 6 km
+    wikidata: Q510481
+    why: >
+      lake centreline of the Orava reservoir, on the Orava, named Váh
+    checked: 2026-10-01
+  - ne_id: 1159118569
+    name: Jalón line, 81 km
+    wikidata: Q3573008
+    why: >
+      the line named Jalón is the Piedra, from its mouth on the Jalón south to its source
+    checked: 2026-10-01
+  - ne_id: 1159118805
+    name: Maritsa line, 94 km
+    wikidata: Q1953026
+    why: >
+      the line named Maritsa is the Topolnitsa, from its mouth on the Maritsa north-east to its source
+    checked: 2026-10-01
+  - ne_id: 1159116799
+    name: Kemijoki line, 151 km
+    wikidata: Q1346096
+    why: >
+      the line named Kemijoki is the Tenniöjoki, from its mouth on the Kemijoki east to its source
+    checked: 2026-10-01
+  - ne_id: 1159114745
+    name: Vrbas line, 176 km
+    wikidata: Q126712
+    why: >
+      the Vrbas, source to the Sava, linked to Q21743696, an item with no English label whose only
+      point is near the Vrbas's source; Q126712 is the Vrbas (47 sitelinks)
+    checked: 2026-10-01
+  - ne_id: 1159112675
+    name: Velikaya line, 66 km
+    wikidata: Q4062822
+    why: >
+      the line named Velikaya is the Alolya, from its mouth on the Velikaya north to its source
+    checked: 2026-10-01
+  - ne_id: 1159110079
+    name: Ljubljanica line, 43 km
+    wikidata: Q12805050
+    why: >
+      the line named Ljubljanica south of Vrhnika is the Unica, the karst river that feeds it
+    checked: 2026-10-01
+  - ne_id: 1159119139
+    name: Khoper line, 112 km
+    wikidata: Q3721524
+    why: >
+      the line named Khopyor is the Serdoba, from its mouth on the Khopyor east to its source
+    checked: 2026-10-01
+  - ne_id: 1159111253
+    name: Sozh line, 162 km
+    wikidata: Q1344826
+    why: >
+      the line named Sozh is the Ostyor, from its mouth on the Sozh east and north to its source
+    checked: 2026-10-01
+  - ne_id: 1159118659
+    name: Kalix line, 162 km
+    wikidata: Q572529
+    why: >
+      the line named Kalix is the Kaitum river, from its mouth on the Kalix west to its source
+    checked: 2026-10-01
+  - ne_id: 1159118483
+    name: Bityog line, 255 km
+    wikidata: Q878830
+    why: >
+      Natural Earth's "Bityog" ends at the Bityug's Wikidata mouth point on the Don: the Bityug
+      (Q878830), unlinked
+    checked: 2026-10-01
+  - ne_id: 1159112973
+    name: Pissa line, 159 km
+    wikidata: Q5625
+    why: >
+      Natural Earth's "Pissa" passes the Pissa's Wikidata mouth point: the Pissa (Q5625), unlinked
+    checked: 2026-10-01
+  - ne_id: 1159121923
+    name: Ahtavan line, 21 km
+    wikidata: Q254701
+    why: >
+      Natural Earth's "Ahtavan" lake centreline lies on the Ähtävänjoki's line (Lake Lappajärvi),
+      unlinked
+    checked: 2026-10-01
+  - ne_id: 1159124799
+    name: Ahtavan line, 6 km
+    wikidata: Q254701
+    why: >
+      Natural Earth's "Ahtavan" lake centreline lies on the Ähtävänjoki's line, unlinked
+    checked: 2026-10-01
+  - ne_id: 1159126157
+    name: Kala line, 7 km
+    wikidata: Q1397707
+    why: >
+      Natural Earth's "Kala" lake centreline lies on the Kalajoki's line, unlinked
+    checked: 2026-10-01
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -432,6 +570,820 @@ split:
       map: a delta channel is not a tributary.
     checked: 2026-09-29
 
+  # Europe (ADR 0011, stage 6): Natural Earth's Europe supplement (ne_10m_rivers_europe). It names and
+  # links its lines by river system, so every line was drawn against Wikidata's points for the river and
+  # its tributaries, and HydroRIVERS' path down from the river's source point, and checked by eye.
+  # Cut points: a tributary's Wikidata mouth point, the river's own source or mouth point, or where the
+  # line leaves HydroRIVERS' path for the river (measured). Pieces beyond a river's mouth are dropped.
+  - ne_id: 1159111383
+    name: "Shelon: the piece above the cut"
+    at: [29.92634, 57.53271]
+    piece: [29.68022, 57.36388]
+    wikidata: null
+    why: >
+      its last ~30 km run up the Sudoma, not the Shelon
+    checked: 2026-10-01
+  - ne_id: 1159111303
+    name: "Mologa: the piece above the cut"
+    at: [35.86778, 57.81892]
+    piece: [35.59464, 57.57077]
+    wikidata: null
+    why: >
+      above the Volchina's mouth it runs up the Volchina; the Mologa's upper course is the next row
+    checked: 2026-10-01
+  - ne_id: 1159113199
+    name: "Styr River: the piece above the cut"
+    at: [25.3961, 50.5639]
+    piece: [25.70048, 50.20195]
+    wikidata: null
+    why: >
+      above the Ikva's mouth it runs up the Ikva; the Styr's own upper course is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159119597
+    name: "Arno: the piece above the cut"
+    at: [11.82251, 43.48735]
+    piece: [11.83641, 43.21919]
+    wikidata: null
+    why: >
+      near Arezzo it turns south up the Canale Maestro della Chiana; the Arno's upper course is not
+      drawn
+    checked: 2026-10-01
+  - ne_id: 1159109263
+    name: "Simeto: the piece above the cut"
+    at: [14.76919, 37.65573]
+    piece: [14.50379, 37.69239]
+    wikidata: null
+    why: >
+      above the Troina's confluence it turns west up another branch; the Simeto rises in the Nebrodi
+      to the north-east
+    checked: 2026-10-01
+  - ne_id: 1159120127
+    name: "Bystraya Sosna: the piece above the cut"
+    at: [37.35421, 52.25249]
+    piece: [37.31574, 51.86696]
+    wikidata: null
+    why: >
+      above the Tim's mouth it runs south up the Tim
+    checked: 2026-10-01
+  - ne_id: 1159116955
+    name: "Nemunėlis: the piece above the cut"
+    at: [24.92472, 56.40278]
+    piece: [25.40957, 56.23041]
+    wikidata: null
+    why: >
+      east of the Dienvidsusēja's mouth it runs up the Dienvidsusēja; the Nemunėlis's own upper course
+      (from the south) is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159115369
+    name: "Kamchiya: the piece above the cut"
+    at: [27.4428, 43.0442]
+    piece: [26.89282, 42.87873]
+    wikidata: Q3492893
+    why: >
+      west of the Kamchiya's source (the confluence) it runs up the Luda Kamchiya
+    checked: 2026-10-01
+  - ne_id: 1159116241
+    name: "Luga: the piece above the cut"
+    at: [29.9769, 58.8117]
+    piece: [30.43073, 59.37534]
+    wikidata: Q14685
+    why: >
+      above the Oredezh's mouth it turns east and north up the Oredezh; the Luga's upper course is not
+      drawn
+    checked: 2026-10-01
+  - ne_id: 1159116853
+    name: "Pisuerga River: the piece above the cut"
+    at: [-3.59454, 42.03084]
+    piece: [-3.31753, 42.03332]
+    wikidata: Q14760
+    why: >
+      above the Arlanza's mouth it runs east up the Arlanza
+    checked: 2026-10-01
+  - ne_id: 1159110949
+    name: "Zwickau Mulde: the piece beyond its mouth"
+    at: [12.79806, 51.16028]
+    piece: [12.5904, 51.57261]
+    wikidata: null
+    why: >
+      below the Zwickau Mulde's mouth (Sermuth) it runs on down the Mulde to the Elbe
+    checked: 2026-10-01
+  - ne_id: 1159113997
+    name: "Vyg: the piece above the cut"
+    at: [36.29808, 62.7934]
+    piece: [36.85475, 63.05159]
+    wikidata: null
+    why: >
+      its eastern branch above Wikidata's source point is not the Vyg's course
+    checked: 2026-10-01
+  - ne_id: 1159117267
+    name: "Sorraia River: the piece above the cut"
+    at: [-8.28397, 38.99508]
+    piece: [-7.804, 39.05636]
+    wikidata: null
+    why: >
+      east of the Sorraia's source (the Sor and Raia confluence) it runs on up one of its headstreams
+    checked: 2026-10-01
+  - ne_id: 1159117303
+    name: "Pripyat River: the piece above the cut"
+    at: [24.86, 51.7944]
+    piece: [24.54017, 51.10837]
+    wikidata: Q1848853
+    why: >
+      above the Turiya's mouth it runs south up the Turiya; the Pripyat's own upper course is not
+      drawn
+    checked: 2026-10-01
+  - ne_id: 1159109741
+    name: "Morača: the piece above the cut"
+    at: [19.26111, 42.46444]
+    piece: [18.982, 42.71899]
+    wikidata: Q196830
+    why: >
+      above the Zeta's mouth (Podgorica) it runs up the Zeta, not the Morača
+    checked: 2026-10-01
+  - ne_id: 1159118063
+    name: "Teteriv: the piece above the cut"
+    at: [28.6105, 50.2316]
+    piece: [29.0001, 50.07081]
+    wikidata: Q2596695
+    why: >
+      above the Huiva's mouth (near Zhytomyr) it turns south-east up the Huiva; the Teteriv's upper
+      course is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159120833
+    name: "Héraðsvötn: the piece above the cut"
+    at: [-19.10833, 65.37222]
+    piece: [-18.58762, 65.18698]
+    wikidata: Q780689
+    why: >
+      above the Héraðsvötn's source (the confluence of the Vestari- and Austari-Jökulsá) it runs up
+      the Austari-Jökulsá
+    checked: 2026-10-01
+  - ne_id: 1159110049
+    name: "Sado River: the piece above the cut"
+    at: [-8.36017, 37.99601]
+    piece: [-8.11332, 37.94055]
+    wikidata: null
+    why: >
+      upstream of the Xarrama's mouth it leaves the Sado's course and runs east up another branch
+    checked: 2026-10-01
+  - ne_id: 1159110753
+    name: "Unstrut: the piece above the cut"
+    at: [10.9301, 51.1268]
+    piece: [10.87874, 50.90903]
+    wikidata: Q706112
+    why: >
+      above the Gera's mouth it turns south up the Gera; the Unstrut's own upper course is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159111841
+    name: "Vechte: the piece beyond its mouth"
+    at: [6.1011, 52.5625]
+    piece: [6.0086, 52.6382]
+    wikidata: null
+    why: >
+      beyond the Vechte's mouth point it runs on west
+    checked: 2026-10-01
+  - ne_id: 1159109809
+    name: "Karasjohka: the piece beyond its mouth"
+    at: [25.80444, 69.43556]
+    piece: [26.77924, 69.96333]
+    wikidata: null
+    why: >
+      beyond the Karasjohka's mouth point it runs on north-east down the Tana
+    checked: 2026-10-01
+  - ne_id: 1159112285
+    name: "Genil: the piece above the cut"
+    at: [-3.7951, 37.24421]
+    piece: [-3.58583, 37.34621]
+    wikidata: null
+    why: >
+      above Granada it leaves the Genil's course and runs north-east up another branch
+    checked: 2026-10-01
+  - ne_id: 1159111175
+    name: "Kasplya: the piece above the cut"
+    at: [31.66108, 55.05604]
+    piece: [32.06842, 55.07203]
+    wikidata: Q4179636
+    why: >
+      above the Zherespeya's mouth it turns east up the Zherespeya
+    checked: 2026-10-01
+  - ne_id: 1159108973
+    name: "Synyukha: the piece above the cut"
+    at: [30.8918, 48.7461]
+    piece: [30.68949, 49.27261]
+    wikidata: null
+    why: >
+      above the Synyukha's source (where the Velyka Vys and the Hnylyi Tikych meet) it runs north up
+      the Hnylyi Tikych
+    checked: 2026-10-01
+  - ne_id: 1159108877
+    name: "Rába: the piece above the cut"
+    at: [16.25499, 46.98508]
+    piece: [15.84153, 47.1994]
+    wikidata: null
+    why: >
+      near its source it leaves the Rába's course and runs north up another stream
+    checked: 2026-10-01
+  - ne_id: 1159117573
+    name: "Barduelva: the piece beyond its mouth"
+    at: [18.61972, 69.04528]
+    piece: [18.56646, 69.17383]
+    wikidata: null
+    why: >
+      beyond the Barduelva's mouth it runs on north down the Målselva
+    checked: 2026-10-01
+  - ne_id: 1159116397
+    name: "Aller: the piece above the cut"
+    at: [9.59417, 52.72278]
+    piece: [9.8239, 51.98999]
+    wikidata: Q161051
+    why: >
+      above the Leine's mouth it turns south up the Leine to its source
+    checked: 2026-10-01
+  - ne_id: 1159119159
+    name: "Aller: the piece above the cut"
+    at: [10.36094, 52.52384]
+    piece: [10.55795, 52.14255]
+    wikidata: Q701512
+    why: >
+      above the Oker's mouth it turns south up the Oker; the Aller's own upper course is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159119763
+    name: "River Bann: a part of the line"
+    piece: [-6.8809, 54.3545]
+    wikidata: Q3778034
+    why: >
+      the part west of Lough Neagh is the River Blackwater
+    checked: 2026-10-01
+  - ne_id: 1159120641
+    name: "River Tay: the piece above the cut"
+    at: [-3.6677, 56.6411]
+    piece: [-3.91182, 56.723]
+    wikidata: Q1259288
+    why: >
+      above the Tummel's mouth it runs north and west up the Tummel; the Tay's own course from Loch
+      Tay is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159120641
+    name: "River Tay: a part of the line"
+    piece: [-4.60742, 56.67815]
+    wikidata: Q1259288
+    why: >
+      its western part (the River Gaur into Loch Rannoch) is on the Tummel's system, not the Tay's
+    checked: 2026-10-01
+  - ne_id: 1159115587
+    name: "Turia: the piece above the cut"
+    at: [-1.12306, 40.34519]
+    piece: [-0.94605, 40.639]
+    wikidata: Q697108
+    why: >
+      above the Turia's source point (Teruel) it runs north up the Alfambra
+    checked: 2026-10-01
+  - ne_id: 1159117189
+    name: "Kupa: the piece above the cut"
+    at: [15.52928, 45.47063]
+    piece: [15.2444, 44.86202]
+    wikidata: null
+    why: >
+      above Karlovac it leaves the Kupa and runs south up a tributary valley
+    checked: 2026-10-01
+  - ne_id: 1159118933
+    name: "Una: the piece above the cut"
+    at: [16.13556, 44.495]
+    piece: [16.65649, 44.22836]
+    wikidata: Q1519932
+    why: >
+      above the Unac's mouth it runs south-east up the Unac
+    checked: 2026-10-01
+  - ne_id: 1159117879
+    name: "Cher: the piece above the cut"
+    at: [2.51444, 46.23833]
+    piece: [2.32587, 46.13282]
+    wikidata: Q1129465
+    why: >
+      above the Tardes's mouth (Chambonchard) it runs south-west up the Tardes; the Cher's own head is
+      not drawn
+    checked: 2026-10-01
+  - ne_id: 1159113241
+    name: "Argeș River: the piece above the cut"
+    at: [24.88333, 44.86667]
+    piece: [24.81689, 45.26159]
+    wikidata: null
+    why: >
+      above the Râul Doamnei's mouth (Pitești) it leaves the Argeș and runs north up another stream
+    checked: 2026-10-01
+  - ne_id: 1159118695
+    name: "Emajõgi: the piece above the cut"
+    at: [26.19108, 58.41292]
+    piece: [25.99622, 58.81977]
+    wikidata: null
+    why: >
+      above the Pedja's mouth it runs north up the Pedja and beyond; the Emajõgi begins at Lake
+      Võrtsjärv
+    checked: 2026-10-01
+  - ne_id: 1159112923
+    name: "Yantra: the piece above the cut"
+    at: [25.7078, 43.2461]
+    piece: [25.0919, 43.09488]
+    wikidata: Q2167795
+    why: >
+      above the Rositsa's mouth it runs west up the Rositsa
+    checked: 2026-10-01
+  - ne_id: 1159116613
+    name: "Jiloca: the piece beyond its mouth"
+    at: [-1.6575, 41.3408]
+    piece: [-1.35824, 41.53485]
+    wikidata: null
+    why: >
+      below the Jiloca's mouth (Calatayud) it runs on down the Jalón to the Ebro
+    checked: 2026-10-01
+  - ne_id: 1159116613
+    name: "Jiloca: the piece above the cut"
+    at: [-1.3519, 40.7603]
+    piece: [-1.29804, 40.56771]
+    wikidata: null
+    why: >
+      above the Jiloca's source (Cella) it runs on south up a canal and stream
+    checked: 2026-10-01
+  - ne_id: 1159110789
+    name: "Cinca River: the piece above the cut"
+    at: [0.14609, 42.41111]
+    piece: [-0.11258, 42.51002]
+    wikidata: Q623555
+    why: >
+      above the Ara's mouth (Aínsa) it runs north-west up the Ara
+    checked: 2026-10-01
+  - ne_id: 1159112785
+    name: "Bolshaya Laba River: the piece beyond its mouth"
+    at: [40.8964, 44.2854]
+    piece: [40.43319, 45.02016]
+    wikidata: null
+    why: >
+      below the Bolshaya Laba's mouth (where the Malaya Laba joins and the Laba forms) it runs on down
+      the Laba
+    checked: 2026-10-01
+  - ne_id: 1159110235
+    name: "Drysa: the piece above the cut"
+    at: [29.38472, 55.92694]
+    piece: [29.5952, 56.12054]
+    wikidata: null
+    why: >
+      above the Drysa's source point it runs on north-east up another stream
+    checked: 2026-10-01
+  - ne_id: 1159109281
+    name: "Treska: the piece beyond its mouth"
+    at: [21.3467, 42.0022]
+    piece: [22.23308, 41.43002]
+    wikidata: null
+    why: >
+      below the Treska's mouth (Skopje) it runs on south-east down the Vardar
+    checked: 2026-10-01
+  - ne_id: 1159110391
+    name: "Ula: the piece above the cut"
+    at: [28.73749, 54.86716]
+    piece: [28.84345, 54.61877]
+    wikidata: null
+    why: >
+      above the Ula's source point (its lake) it runs on south up another stream
+    checked: 2026-10-01
+  - ne_id: 1159114963
+    name: "Cardener: the piece beyond its mouth"
+    at: [1.85264, 41.67972]
+    piece: [1.96588, 41.47552]
+    wikidata: null
+    why: >
+      below the Cardener's mouth it runs on south down the Llobregat
+    checked: 2026-10-01
+  - ne_id: 1159114963
+    name: "Cardener: the piece above the cut"
+    at: [1.62963, 42.13406]
+    piece: [1.68726, 42.17492]
+    wikidata: null
+    why: >
+      above the Cardener's source point a short stretch up another stream
+    checked: 2026-10-01
+  - ne_id: 1159112327
+    name: "Loudias river: the piece above the cut"
+    at: [22.30701, 40.67066]
+    piece: [22.0837, 40.79486]
+    wikidata: null
+    why: >
+      west of Giannitsa it leaves the Loudias and runs on west and south up another river
+    checked: 2026-10-01
+  - ne_id: 1159112327
+    name: "Loudias river: a part of the line"
+    piece: [21.79135, 40.43171]
+    wikidata: null
+    why: >
+      its western part (69 km, by Lake Vegoritida) is not on the Loudias's course
+    checked: 2026-10-01
+  - ne_id: 1159117933
+    name: "West Morava: the piece above the cut"
+    at: [20.0732, 43.8472]
+    piece: [20.23251, 43.587]
+    wikidata: Q2510499
+    why: >
+      above the West Morava's source (Požega) it runs south up the Golijska Moravica
+    checked: 2026-10-01
+  - ne_id: 1159111203
+    name: "Aire: the piece beyond its mouth"
+    at: [4.81, 49.3106]
+    piece: [3.41916, 49.38893]
+    wikidata: null
+    why: >
+      below the Aire's mouth it runs on west down the Aisne
+    checked: 2026-10-01
+  - ne_id: 1159120553
+    name: "Dzisna: the piece above the cut"
+    at: [26.69143, 55.30842]
+    piece: [26.51417, 55.11201]
+    wikidata: null
+    why: >
+      near its source it leaves the Dzisna's course and runs south up another stream
+    checked: 2026-10-01
+  - ne_id: 1159107893
+    name: "Waldnaab: the piece beyond its mouth"
+    at: [12.13255, 49.6029]
+    piece: [12.08584, 49.28218]
+    wikidata: null
+    why: >
+      below the Waldnaab's mouth it runs on south down the Naab
+    checked: 2026-10-01
+  - ne_id: 1159112501
+    name: "Vetluga: the piece above the cut"
+    at: [45.87117, 58.84201]
+    piece: [46.86838, 59.01993]
+    wikidata: null
+    why: >
+      above the Vokhma's mouth it runs north up the Vokhma; the Vetluga's own head lies east
+    checked: 2026-10-01
+  - ne_id: 1159117699
+    name: "Jiu River: the piece above the cut"
+    at: [23.3678, 45.3686]
+    piece: [23.10754, 45.33303]
+    wikidata: Q6203414
+    why: >
+      above the Jiul de Vest's mouth (where the Jiu forms) it runs west up the Jiul de Vest
+    checked: 2026-10-01
+  - ne_id: 1159109713
+    name: "Łyna: the piece beyond its mouth"
+    at: [21.22658, 54.62081]
+    piece: [20.81574, 54.67061]
+    wikidata: null
+    why: >
+      below the Łyna's mouth (Znamensk) it runs on west down the Pregolya
+    checked: 2026-10-01
+  - ne_id: 1159110119
+    name: "Volturno: the piece above the cut"
+    at: [14.46278, 41.185]
+    piece: [14.87987, 41.20069]
+    wikidata: Q857589
+    why: >
+      above the Calore Irpino's mouth it runs east up the Calore Irpino; the Volturno's own upper
+      course is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159109985
+    name: "Latorica: the piece beyond its mouth"
+    at: [21.8195, 48.4546]
+    piece: [21.5677, 48.31891]
+    wikidata: null
+    why: >
+      below the Latorica's mouth (the Laborec's, where the Bodrog forms) it runs on down the Bodrog
+    checked: 2026-10-01
+  - ne_id: 1159112721
+    name: "Vaga: the piece above the cut"
+    at: [42.14472, 61.08639]
+    piece: [41.14384, 61.0222]
+    wikidata: Q74708
+    why: >
+      above the Vel's mouth it runs west up the Vel; the Vaga's own head lies south
+    checked: 2026-10-01
+  - ne_id: 1159112109
+    name: "Arc: the piece beyond its mouth"
+    at: [6.2033, 45.5631]
+    piece: [5.58034, 45.3037]
+    wikidata: null
+    why: >
+      below the Arc's mouth (on the Isère) it runs on down the Isère
+    checked: 2026-10-01
+  - ne_id: 1159113271
+    name: "Someșul Mare River: the piece above the cut"
+    at: [24.21583, 47.19556]
+    piece: [24.58357, 47.18925]
+    wikidata: Q4714745
+    why: >
+      above the Șieu's mouth it runs east up the Șieu; the Someșul Mare's own course to the north-east
+      is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159111091
+    name: "Ohm: the piece beyond its mouth"
+    at: [8.79471, 50.85247]
+    piece: [8.26042, 50.48063]
+    wikidata: null
+    why: >
+      below the Ohm's mouth (Cölbe) it runs on south-west down the Lahn
+    checked: 2026-10-01
+  - ne_id: 1159120623
+    name: "Fulda: the piece above the cut"
+    at: [9.4551, 51.2168]
+    piece: [8.84232, 51.10707]
+    wikidata: Q685585
+    why: >
+      above the Eder's mouth it runs west up the Eder; the Fulda's own course to the south is not
+      drawn
+    checked: 2026-10-01
+  - ne_id: 1159111265
+    name: "Regnitz: the piece above the cut"
+    at: [10.9867, 49.4867]
+    piece: [10.87176, 49.23029]
+    wikidata: Q694389
+    why: >
+      above the Regnitz's source (Fürth, where the Rednitz and Pegnitz meet) it runs south up the
+      Rednitz
+    checked: 2026-10-01
+  - ne_id: 1159108223
+    name: "Samara: the piece above the cut"
+    at: [50.5366, 53.2392]
+    piece: [52.62918, 52.91837]
+    wikidata: Q277416
+    why: >
+      above the Bolshoy Kinel's mouth it runs north-east up the Bolshoy Kinel
+    checked: 2026-10-01
+  - ne_id: 1159115465
+    name: "Tikhaya Sosna: the piece above the cut"
+    at: [38.50258, 50.66958]
+    piece: [38.28379, 50.84065]
+    wikidata: Q3729467
+    why: >
+      above the Userdets's mouth it runs north-west up the Userdets; the Tikhaya Sosna's own head lies
+      south-west
+    checked: 2026-10-01
+  - ne_id: 1159124417
+    name: "Chir: the piece beyond its mouth"
+    at: [43.04611, 48.49444]
+    piece: [43.12378, 48.43423]
+    wikidata: null
+    why: >
+      a lake centreline along the Tsimlyansk Reservoir: the Chir's arm to its mouth point is kept, the
+      reservoir beyond is the Don's
+    checked: 2026-10-01
+  - ne_id: 1159112163
+    name: "Assa River: the piece beyond its mouth"
+    at: [45.41528, 43.25472]
+    piece: [45.8182, 43.36636]
+    wikidata: null
+    why: >
+      below the Assa's mouth it runs on east down the Sunzha
+    checked: 2026-10-01
+  - ne_id: 1159109851
+    name: "Timok: the piece above the cut"
+    at: [22.29778, 43.92]
+    piece: [22.19056, 43.55]
+    wikidata: null
+    why: >
+      above the Timok's source (where the Beli Timok forms it) it runs south up the Trgoviški Timok
+    checked: 2026-10-01
+  - ne_id: 1159109303
+    name: "Moson-Danube: the piece above the cut"
+    at: [17.28801, 47.86888]
+    piece: [16.4182, 47.91711]
+    wikidata: Q659817
+    why: >
+      west of the Leitha's mouth it runs up the Leitha
+    checked: 2026-10-01
+  - ne_id: 1159116817
+    name: "Sulak: the piece above the cut"
+    at: [46.79611, 42.79083]
+    piece: [46.04574, 42.47002]
+    wikidata: Q2563322
+    why: >
+      above the Sulak's source (where the Andi and Avar Koysu meet) it runs west up the Andi Koysu
+    checked: 2026-10-01
+  - ne_id: 1159116817
+    name: "Sulak: a part of the line"
+    piece: [46.99716, 43.35865]
+    wikidata: null
+    why: >
+      its second part runs north from below Kizilyurt to the Agrakhan peninsula; HydroRIVERS takes the
+      Sulak east to Sulak Bay, and no Wikidata point tells which is its mouth
+    checked: 2026-10-01
+  - ne_id: 1159108373
+    name: "Wkra: the piece above the cut"
+    at: [20.09666, 53.20442]
+    piece: [20.35472, 53.28084]
+    wikidata: null
+    why: >
+      above Działdowo it runs north-east up the Działdówka's other branch, off the Wkra's course
+    checked: 2026-10-01
+  - ne_id: 1159112841
+    name: "Someșul Cald: the piece beyond its mouth"
+    at: [23.362, 46.739]
+    piece: [23.27653, 47.29605]
+    wikidata: null
+    why: >
+      below the Someșul Cald's end at Gilău (its Wikidata point) it runs on down the Someșul Mic and
+      the Someș to the Tisza
+    checked: 2026-10-01
+  - ne_id: 1159111229
+    name: "Sozh: the piece above the cut"
+    at: [32.25306, 54.33222]
+    piece: [32.60992, 54.35006]
+    wikidata: null
+    why: >
+      above the Khmara's mouth it turns north-east, off the Sozh's course
+    checked: 2026-10-01
+  - ne_id: 1159113383
+    name: "Pärnu River: the piece above the cut"
+    at: [25.29113, 58.75267]
+    piece: [25.6639, 58.85296]
+    wikidata: null
+    why: >
+      above the Lintsi's mouth it leaves the Pärnu and runs north-east up another branch
+    checked: 2026-10-01
+  - ne_id: 1159114719
+    name: "Körös River: the piece above the cut"
+    at: [20.9775, 46.9202]
+    piece: [22.01925, 46.42441]
+    wikidata: null
+    why: >
+      above the Kettős-Körös's mouth (Gyoma) it runs on up the Kettős- and Fehér-Körös
+    checked: 2026-10-01
+  - ne_id: 1159114517
+    name: "Devoll: the piece beyond its mouth"
+    at: [19.8585, 40.8131]
+    piece: [19.6386, 40.9371]
+    wikidata: null
+    why: >
+      below the Devoll's mouth it runs on west down the Seman
+    checked: 2026-10-01
+  - ne_id: 1159114517
+    name: "Devoll: the piece above the cut"
+    at: [20.9512, 40.6737]
+    piece: [20.9342, 40.52336]
+    wikidata: null
+    why: >
+      above the Devoll's source point it runs on south up a headstream
+    checked: 2026-10-01
+  - ne_id: 1159115777
+    name: "Dunajec: the piece above the cut"
+    at: [20.6503, 49.5889]
+    piece: [20.62328, 49.30599]
+    wikidata: Q756302
+    why: >
+      above the Poprad's mouth (Stary Sącz) it runs south up the Poprad; the Dunajec's own upper
+      course is not drawn
+    checked: 2026-10-01
+  - ne_id: 1159110289
+    name: "Hornád: the piece beyond its mouth"
+    at: [20.93139, 47.99028]
+    piece: [21.0229, 47.96814]
+    wikidata: null
+    why: >
+      below the Hornád's mouth it runs on a few km down the Sajó
+    checked: 2026-10-01
+  - ne_id: 1159115413
+    name: "Voronezh: the piece above the cut"
+    at: [40.40944, 52.83472]
+    piece: [40.70023, 53.20778]
+    wikidata: Q84586
+    why: >
+      above the Voronezh's source (where the Polnoy and Lesnoy Voronezh meet) it runs north up the
+      Lesnoy Voronezh
+    checked: 2026-10-01
+  - ne_id: 1159119017
+    name: "Pcič: the piece above the cut"
+    at: [28.7521, 52.5503]
+    piece: [28.12743, 52.7155]
+    wikidata: Q2986683
+    why: >
+      above the Aresa's mouth it runs north-west up the Aresa; the Ptsich's own course to the north is
+      not drawn
+    checked: 2026-10-01
+  - ne_id: 1159112973
+    name: "Pissa River: the piece beyond its mouth"
+    at: [21.90694, 54.63611]
+    piece: [21.55547, 54.63772]
+    wikidata: null
+    why: >
+      below the Pissa's mouth (Chernyakhovsk) it runs on west down the Pregolya
+    checked: 2026-10-01
+  # Found by measuring the traces against the drawn lines (ADR 0011, stage 6).
+  - ne_id: 1159128273
+    name: "Tara (Natural Earth's Drina above Šćepan Polje)"
+    at: [18.83944, 43.34833]
+    piece: [19.538, 42.749]
+    wikidata: Q730378
+    why: >
+      Natural Earth's Drina line starts in Montenegro and runs down the Tara to Šćepan Polje, where
+      the Tara and the Piva form the Drina (Wikidata's Tara mouth point lies 0.03 km from the line).
+      The piece above it is the Tara; a trace of the Tara from HydroRIVERS ran 86% along it.
+    checked: 2026-10-01
+  - ne_id: 1159111635
+    name: "Black Drin (Natural Earth's Drin above Kukës)"
+    at: [20.4008, 42.0978]
+    piece: [20.682, 41.181]
+    wikidata: Q158924
+    why: >
+      Natural Earth's Drin line runs on above Kukës, where the Black and White Drin meet (Wikidata's
+      Black Drin mouth point, 1.9 km from the line), up the Black Drin to Lake Ohrid at Struga. A
+      trace of the Black Drin ran 95% along it.
+    checked: 2026-10-01
+  - ne_id: 1159122705
+    name: "Werra (the Europe file's Weser above Hann. Münden)"
+    at: [9.64847, 51.4213]
+    piece: [10.978, 50.487]
+    wikidata: Q6424
+    why: >
+      The Europe file's Weser line runs on above Hann. Münden, where the Werra and the Fulda form the
+      Weser (Wikidata's Werra mouth point, 0.3 km from the line), up the Werra to its source. A trace
+      of the Werra ran 90% along it.
+    checked: 2026-10-01
+  - ne_id: 1159118497
+    name: "Henares: the piece below its mouth"
+    at: [-3.50107, 40.4048]
+    piece: [-3.671, 40.028]
+    wikidata: null
+    why: >
+      Below its mouth on the Jarama (Wikidata's point, 0.4 km from the line) the Henares line runs on
+      down the Jarama to the Tagus. The Jarama is traced whole from HydroRIVERS.
+    checked: 2026-10-01
+  - ne_id: 1159113929
+    name: "Ouse (the Europe file's Swale below the Ure)"
+    at: [-1.344, 54.09]
+    piece: [-0.726, 53.701]
+    wikidata: Q19718
+    why: >
+      The Europe file's Swale line runs on below the Swale's confluence with the Ure (HydroRIVERS'
+      confluence, 1.4 km from the line; Wikidata has no Swale mouth point) down the Ure's last few
+      kilometres and the Ouse to the Humber. That piece goes to the Ouse; a trace of the Ouse ran 96%
+      along it.
+    checked: 2026-10-01
+  - ne_id: 1159114489
+    name: "Spree: a Havel part (Potsdam)"
+    piece: [13.03591, 52.39165]
+    wikidata: null
+    why: >
+      Part of the Spree line below the Spree's mouth at Spandau (Wikidata's point): the Havel through
+      Potsdam. The Havel is traced whole from HydroRIVERS.
+    checked: 2026-10-01
+  - ne_id: 1159114489
+    name: "Spree: a Havel part (Brandenburg)"
+    piece: [12.69774, 52.45517]
+    wikidata: null
+    why: >
+      Part of the Spree line below the Spree's mouth: the Havel by Brandenburg an der Havel.
+    checked: 2026-10-01
+  - ne_id: 1159114489
+    name: "Spree: a Havel part (to the Elbe)"
+    piece: [12.29365, 52.67799]
+    wikidata: null
+    why: >
+      Part of the Spree line below the Spree's mouth: the lower Havel to the Elbe.
+    checked: 2026-10-01
+  - ne_id: 1159129145
+    name: "Niva (Natural Earth's Kola, Kandalaksha to Lake Imandra)"
+    piece: [32.47325, 67.2802]
+    wikidata: Q1075158
+    why: >
+      Natural Earth's Kola lines run from Kandalaksha to Kola Bay: this part, from the White Sea at
+      Kandalaksha up to Lake Imandra, is the Niva (its Wikidata mouth and source points lie at its two
+      ends). A trace of the Niva ran 100% along it.
+    checked: 2026-10-01
+  - ne_id: 1159129145
+    name: "Kola: a part between Lake Imandra and Kolozero"
+    piece: [33.35391, 68.15487]
+    wikidata: null
+    why: >
+      A part of Natural Earth's Kola lines between Lake Imandra and Kolozero, where the Kola begins:
+      not the Kola.
+    checked: 2026-10-01
+  - ne_id: 1159129139
+    name: "Kola: Lake Imandra"
+    piece: [33.04209, 67.58875]
+    wikidata: null
+    why: >
+      A part of Natural Earth's Kola lines along Lake Imandra: not the Kola.
+    checked: 2026-10-01
+  - ne_id: 1159120511
+    name: "South Morava (Natural Earth's Morava above Stalać)"
+    at: [21.4049, 43.6993]
+    piece: [21.346, 42.242]
+    wikidata: Q591974
+    why: >
+      Natural Earth's Morava line (the Great Morava) runs on above Stalać, where the South and West
+      Morava form it (Wikidata's South Morava mouth point, 0.3 km from the line), up the South Morava
+      to its head near Preševo. A trace of the South Morava ran 84% along it.
+    checked: 2026-10-01
+  - ne_id: 1159118769
+    name: "Danube: the Breg (the Europe file's Danube above Donaueschingen)"
+    at: [8.52028, 47.95097]
+    piece: [8.179, 48.094]
+    wikidata: null
+    why: >
+      The Europe file's Danube line starts at the Breg's source and runs down the Breg to
+      Donaueschingen, where the Breg and the Brigach form the Danube (Wikidata's Breg mouth point, 1.8
+      km from the line). The piece above it is the Breg. It is dropped and the Breg traced from
+      HydroRIVERS instead: a piece keeps its line's width and first zoom, here the Danube's.
+    checked: 2026-10-01
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)
@@ -480,3 +1432,762 @@ drop:
     name: Moscow Canal
     why: A canal, not a river (a 2 km row near Dubna).
     checked: 2026-09-29
+  # Europe (ADR 0011, stage 6): Natural Earth's Europe supplement (ne_10m_rivers_europe). It names and
+  # links its lines by river system, so every line was drawn against Wikidata's points for the river and
+  # its tributaries, and HydroRIVERS' path down from the river's source point, and checked by eye.
+  - ne_id: 1159118403
+    name: Manych (river, 109 km)
+    why: >
+      runs on east beyond Wikidata's source point, up the East Manych depression; cannot be confirmed
+      as the Manych
+    checked: 2026-10-01
+  - ne_id: 1159122769
+    name: Shelon (a lake centerline, 33 km)
+    why: >
+      lake centreline across Lake Ilmen beyond the Shelon's mouth; rivers end where they enter a lake
+    checked: 2026-10-01
+  - ne_id: 1159110181
+    name: Sitnica (river, 257 km)
+    why: >
+      not the Sitnica: the Llapi, a short stretch of the Sitnica and the Ibar below Mitrovica
+    checked: 2026-10-01
+  - ne_id: 1159116481
+    name: Conie (river, 259 km)
+    why: >
+      the Conie (27 km) and then the Loir down to the Sarthe, under the Conie's name and link; no
+      source gives the point where the two meet
+    checked: 2026-10-01
+  - ne_id: 1159111589
+    name: Kem (river, 87 km)
+    why: >
+      upstream of Wikidata's source point of the Kem (outlet of the Kuito lakes system): not the Kem
+    checked: 2026-10-01
+  - ne_id: 1159122797
+    name: Kem (a lake centerline, 97 km)
+    why: >
+      upstream of Wikidata's source point of the Kem (outlet of the Kuito lakes system): not the Kem
+    checked: 2026-10-01
+  - ne_id: 1159125411
+    name: Kem (a lake centerline, 10 km)
+    why: >
+      upstream of Wikidata's source point of the Kem (outlet of the Kuito lakes system): not the Kem
+    checked: 2026-10-01
+  - ne_id: 1159122747
+    name: Mologa (a lake centerline, 92 km)
+    why: >
+      lake centreline across the Rybinsk Reservoir beyond the Mologa's mouth
+    checked: 2026-10-01
+  - ne_id: 1159114897
+    name: Mūša (river, 253 km)
+    why: >
+      not the Mūša: the Lielupe below Bauska, the middle Mūša and the Lėvuo
+    checked: 2026-10-01
+  - ne_id: 1159122083
+    name: Annalee (a lake centerline, 15 km)
+    why: >
+      lake centrelines of the Erne lakes, beyond the Annalee's mouth
+    checked: 2026-10-01
+  - ne_id: 1159124893
+    name: Annalee (a lake centerline, 30 km)
+    why: >
+      lake centrelines of the Erne lakes, beyond the Annalee's mouth
+    checked: 2026-10-01
+  - ne_id: 1159109969
+    name: Torne (river, 40 km)
+    why: >
+      above the Torne's source, Lake Torneträsk: the lake centreline and the stream into the lake
+    checked: 2026-10-01
+  - ne_id: 1159122487
+    name: Torne (a lake centerline, 130 km)
+    why: >
+      above the Torne's source, Lake Torneträsk: the lake centreline and the stream into the lake
+    checked: 2026-10-01
+  - ne_id: 1159122353
+    name: Kokemäenjoki (a lake centerline, 58 km)
+    why: >
+      lake centrelines upstream of the Kokemäenjoki's source (Lake Liekovesi): the lakes of its basin,
+      not the river
+    checked: 2026-10-01
+  - ne_id: 1159122383
+    name: Kokemäenjoki (a lake centerline, 119 km)
+    why: >
+      lake centrelines upstream of the Kokemäenjoki's source (Lake Liekovesi): the lakes of its basin,
+      not the river
+    checked: 2026-10-01
+  - ne_id: 1159125175
+    name: Kokemäenjoki (a lake centerline, 10 km)
+    why: >
+      lake centrelines upstream of the Kokemäenjoki's source (Lake Liekovesi): the lakes of its basin,
+      not the river
+    checked: 2026-10-01
+  - ne_id: 1159125187
+    name: Kokemäenjoki (a lake centerline, 10 km)
+    why: >
+      lake centrelines upstream of the Kokemäenjoki's source (Lake Liekovesi): the lakes of its basin,
+      not the river
+    checked: 2026-10-01
+  - ne_id: 1159127363
+    name: Pite (a lake centerline, 18 km)
+    why: >
+      above the Pite River's source point: lake centreline up to Sulitjelma
+    checked: 2026-10-01
+  - ne_id: 1159110655
+    name: Adige (river, 112 km)
+    why: >
+      not the Adige: the Eisack (Isarco) up from Bolzano, then the Rienz; Natural Earth's main file
+      draws the Adige
+    checked: 2026-10-01
+  - ne_id: 1159117617
+    name: Guadiana Menor (river, 147 km)
+    why: >
+      not the Guadalquivir: from its upper course near Cazorla it runs south and east, another river's
+      valley; the main file draws the Guadalquivir
+    checked: 2026-10-01
+  - ne_id: 1159127749
+    name: Limmat (a lake centerline, 37 km)
+    why: >
+      lake centreline across Lake Zurich and up the Linth, above the Limmat's source (the lake's
+      outlet)
+    checked: 2026-10-01
+  - ne_id: 1159127895
+    name: Sava (river, 31 km)
+    why: >
+      above the Sava's source point: a stub up a headstream
+    checked: 2026-10-01
+  - ne_id: 1159122899
+    name: Zala (a lake centerline, 66 km)
+    why: >
+      lake centreline along Lake Balaton, beyond the Zala's mouth
+    checked: 2026-10-01
+  - ne_id: 1159118819
+    name: Iijoki (river, 267 km)
+    why: >
+      Iijoki pieces: its lower 118 km run south of the Iijoki's course to Ii, the rest lies in pieces;
+      no part is clearly the river
+    checked: 2026-10-01
+  - ne_id: 1159127387
+    name: Iijoki (a lake centerline, 10 km)
+    why: >
+      Iijoki pieces: its lower 118 km run south of the Iijoki's course to Ii, the rest lies in pieces;
+      no part is clearly the river
+    checked: 2026-10-01
+  - ne_id: 1159127401
+    name: Iijoki (a lake centerline, 8 km)
+    why: >
+      Iijoki pieces: its lower 118 km run south of the Iijoki's course to Ii, the rest lies in pieces;
+      no part is clearly the river
+    checked: 2026-10-01
+  - ne_id: 1159127411
+    name: Iijoki (a lake centerline, 12 km)
+    why: >
+      Iijoki pieces: its lower 118 km run south of the Iijoki's course to Ii, the rest lies in pieces;
+      no part is clearly the river
+    checked: 2026-10-01
+  - ne_id: 1159108345
+    name: Esla (river, 18 km)
+    why: >
+      a stub from the Riaño reservoir up a side valley, not the Esla's course
+    checked: 2026-10-01
+  - ne_id: 1159120767
+    name: Jökulsá í Fljótsdal (river, 175 km)
+    why: >
+      does not pass Wikidata's points for the Jökulsá í Fljótsdal (they lie on the next valley east);
+      likely the Jökulsá á Dal, not confirmed
+    checked: 2026-10-01
+  - ne_id: 1159122431
+    name: Morača (a lake centerline, 40 km)
+    why: >
+      lake centreline across Lake Skadar beyond the Morača's mouth
+    checked: 2026-10-01
+  - ne_id: 1159124251
+    name: Teteriv (a lake centerline, 18 km)
+    why: >
+      lake centreline across the Kyiv Reservoir beyond the Teteriv's mouth
+    checked: 2026-10-01
+  - ne_id: 1159123561
+    name: Spree (a lake centerline, 10 km)
+    why: >
+      lake centrelines of the Havel below Spandau, beyond the Spree's mouth
+    checked: 2026-10-01
+  - ne_id: 1159123575
+    name: Spree (a lake centerline, 3 km)
+    why: >
+      lake centrelines of the Havel below Spandau, beyond the Spree's mouth
+    checked: 2026-10-01
+  - ne_id: 1159107657
+    name: Oka (river, 60 km)
+    why: >
+      not the Oka: the Ugra, a stretch of the upper Oka's tributaries and a piece by the lower Volga;
+      the main file draws the Oka
+    checked: 2026-10-01
+  - ne_id: 1159107671
+    name: Oka (river, 296 km)
+    why: >
+      not the Oka: the Ugra, a stretch of the upper Oka's tributaries and a piece by the lower Volga;
+      the main file draws the Oka
+    checked: 2026-10-01
+  - ne_id: 1159107685
+    name: Oka (river, 238 km)
+    why: >
+      not the Oka: the Ugra, a stretch of the upper Oka's tributaries and a piece by the lower Volga;
+      the main file draws the Oka
+    checked: 2026-10-01
+  - ne_id: 1159107697
+    name: Oka (river, 142 km)
+    why: >
+      not the Oka: the Ugra, a stretch of the upper Oka's tributaries and a piece by the lower Volga;
+      the main file draws the Oka
+    checked: 2026-10-01
+  - ne_id: 1159122995
+    name: Shosha (a lake centerline, 27 km)
+    why: >
+      lake centreline of the Shosha's arm of the Ivankovo Reservoir, on into the reservoir beyond the
+      Shosha's mouth
+    checked: 2026-10-01
+  - ne_id: 1159123675
+    name: Aiviekste (a lake centerline, 10 km)
+    why: >
+      above the Aiviekste's source (Lake Lubāns): the lake and a river feeding it
+    checked: 2026-10-01
+  - ne_id: 1159117437
+    name: Neretva (river, 190 km)
+    why: >
+      not the Neretva: from near its mouth north-west up a tributary valley (the Trebižat), 13% on its
+      course
+    checked: 2026-10-01
+  - ne_id: 1159116711
+    name: Seversky Donets (river, 93 km)
+    why: >
+      not the Donets: a tributary near its source; the main file draws the Donets
+    checked: 2026-10-01
+  - ne_id: 1159113797
+    name: Strimonas (river, 54 km)
+    why: >
+      a second channel beside the Struma's line through the Kerkini lowland
+    checked: 2026-10-01
+  - ne_id: 1159115669
+    name: Sura (river, 117 km)
+    why: >
+      not the Sura: a tributary from the south-east (its upper end near the Kadada's source); the main
+      file draws the Sura
+    checked: 2026-10-01
+  - ne_id: 1159119031
+    name: Glomma (river, 30 km)
+    why: >
+      above the Glomma's source point (Aursunden): a stream feeding the lake
+    checked: 2026-10-01
+  - ne_id: 1159113507
+    name: Göta (river, 22 km)
+    why: >
+      Göta system lines that are not the Göta älv: a channel beside its main-file line at Gothenburg,
+      and three in the Klarälven's headwaters by Femunden
+    checked: 2026-10-01
+  - ne_id: 1159113523
+    name: Göta (river, 25 km)
+    why: >
+      Göta system lines that are not the Göta älv: a channel beside its main-file line at Gothenburg,
+      and three in the Klarälven's headwaters by Femunden
+    checked: 2026-10-01
+  - ne_id: 1159123253
+    name: Göta (a lake centerline, 49 km)
+    why: >
+      Göta system lines that are not the Göta älv: a channel beside its main-file line at Gothenburg,
+      and three in the Klarälven's headwaters by Femunden
+    checked: 2026-10-01
+  - ne_id: 1159125853
+    name: Göta (a lake centerline, 8 km)
+    why: >
+      Göta system lines that are not the Göta älv: a channel beside its main-file line at Gothenburg,
+      and three in the Klarälven's headwaters by Femunden
+    checked: 2026-10-01
+  - ne_id: 1159124323
+    name: Emajõgi (a lake centerline, 30 km)
+    why: >
+      lake centreline across Lake Peipus beyond the Emajõgi's mouth
+    checked: 2026-10-01
+  - ne_id: 1159121911
+    name: Ilovlya (a lake centerline, 3 km)
+    why: >
+      lake centreline beyond the Ilovlya's mouth, on the Don
+    checked: 2026-10-01
+  - ne_id: 1159110073
+    name: Ljubljanica (river, 98 km)
+    why: >
+      not the Ljubljanica: a stretch of the Sava (or the Krka) 80 km to the south-east
+    checked: 2026-10-01
+  - ne_id: 1159118167
+    name: Sredny Yegorlyk (river, 382 km)
+    why: >
+      not the Sredny Yegorlyk: neither line passes its source or its course
+    checked: 2026-10-01
+  - ne_id: 1159127133
+    name: Sredny Yegorlyk (a lake centerline, 85 km)
+    why: >
+      not the Sredny Yegorlyk: neither line passes its source or its course
+    checked: 2026-10-01
+  - ne_id: 1159125609
+    name: Loudias (a lake centerline, 10 km)
+    why: >
+      lake centreline on that western river, not the Loudias
+    checked: 2026-10-01
+  - ne_id: 1159124541
+    name: Blackwater (a lake centerline, 33 km)
+    why: >
+      a 33 km lake centreline that matches no point or course of this River Blackwater; cannot be
+      confirmed
+    checked: 2026-10-01
+  - ne_id: 1159111931
+    name: Ergene (river, 188 km)
+    why: >
+      the Ergene is drawn from its traced line, shared with the Asia map (ADR 0010)
+    checked: 2026-10-01
+  - ne_id: 1159117381
+    name: Chagan (river, 153 km)
+    why: >
+      The Shagan (Chagan) ends at Oral, on Asia's land; it is traced on the Asia map (ADR 0010). This
+      line only touches Europe's land near its head, and a river belongs to the map its mouth is on.
+    checked: 2026-10-01
+  - ne_id: 1159109373
+    name: Ilek (river, 514 km)
+    why: >
+      the Ilek is drawn from its traced line, shared with the Asia map (ADR 0010)
+    checked: 2026-10-01
+  - ne_id: 1159107769
+    name: Tundzha (river, 244 km)
+    why: >
+      the Tundzha is drawn from its traced line, shared with the Asia map (ADR 0010)
+    checked: 2026-10-01
+  - ne_id: 1159124725
+    name: Tundzha (a lake centerline, 10 km)
+    why: >
+      the Tundzha is drawn from its traced line, shared with the Asia map (ADR 0010)
+    checked: 2026-10-01
+  - ne_id: 1159110221
+    name: Terek (river, 499 km)
+    why: >
+      the Terek is drawn from its traced line, from its source to the Caspian (ADR 0011, stage 2);
+      this line stops short of the source
+    checked: 2026-10-01
+  - ne_id: 1159119695
+    name: Dnepr (river, 99 km)
+    why: >
+      a short line east of the Dnieper's upper course, not on it; the main file draws the Dnieper
+    checked: 2026-10-01
+  - ne_id: 1159120229
+    name: Svitava (river, 266 km)
+    why: >
+      not the Svitava: a river 60 km to the west, with no point of the Svitava's on it
+    checked: 2026-10-01
+  - ne_id: 1159127681
+    name: Svitava (a lake centerline, 2 km)
+    why: >
+      not the Svitava: a river 60 km to the west, with no point of the Svitava's on it
+    checked: 2026-10-01
+  - ne_id: 1159110739
+    name: Uhlava (river, 173 km)
+    why: >
+      not the Úhlava: a river north of its mouth (the Berounka system), 0% on its course
+    checked: 2026-10-01
+  - ne_id: 1159123025
+    name: Vetluga (a lake centerline, 19 km)
+    why: >
+      lake centreline on the Volga (Cheboksary Reservoir) beyond the Vetluga's mouth
+    checked: 2026-10-01
+  - ne_id: 1159126573
+    name: Umea (a lake centerline, 15 km)
+    why: >
+      above the Ume älv's source point: lakes up to the Norwegian border
+    checked: 2026-10-01
+  - ne_id: 1159126583
+    name: Umea (a lake centerline, 17 km)
+    why: >
+      above the Ume älv's source point: lakes up to the Norwegian border
+    checked: 2026-10-01
+  - ne_id: 1159124307
+    name: Patsoyoki (a lake centerline, 52 km)
+    why: >
+      lake centreline across Lake Inari, above the Paatsjoki's source (the lake's outlet)
+    checked: 2026-10-01
+  - ne_id: 1159110035
+    name: Oder (river, 96 km)
+    why: >
+      a line west of the Oder's source, not on its course; the main file draws the Oder
+    checked: 2026-10-01
+  - ne_id: 1159110509
+    name: Arbogaan (river, 255 km)
+    why: >
+      Wikidata gives the Arboga River 45 km; these lines run 200 km up two branches through Bergslagen
+      and on 100 km across Lake Mälaren to Stockholm, and no source tells which stretch is the river
+    checked: 2026-10-01
+  - ne_id: 1159117895
+    name: Arbogaan (river, 137 km)
+    why: >
+      Wikidata gives the Arboga River 45 km; these lines run 200 km up two branches through Bergslagen
+      and on 100 km across Lake Mälaren to Stockholm, and no source tells which stretch is the river
+    checked: 2026-10-01
+  - ne_id: 1159126913
+    name: Arbogaan (a lake centerline, 11 km)
+    why: >
+      Wikidata gives the Arboga River 45 km; these lines run 200 km up two branches through Bergslagen
+      and on 100 km across Lake Mälaren to Stockholm, and no source tells which stretch is the river
+    checked: 2026-10-01
+  - ne_id: 1159126927
+    name: Arbogaan (a lake centerline, 12 km)
+    why: >
+      Wikidata gives the Arboga River 45 km; these lines run 200 km up two branches through Bergslagen
+      and on 100 km across Lake Mälaren to Stockholm, and no source tells which stretch is the river
+    checked: 2026-10-01
+  - ne_id: 1159113165
+    name: Vychegda (river, 385 km)
+    why: >
+      not the Vychegda: a river south of its upper course (toward the Kama divide); the main file
+      draws the Vychegda
+    checked: 2026-10-01
+  - ne_id: 1159110521
+    name: Usha (river, 15 km)
+    why: >
+      not the Uša (a small river near Minsk): pieces of the Neman and a long river 100 km to the
+      south-west
+    checked: 2026-10-01
+  - ne_id: 1159110535
+    name: Usha (river, 12 km)
+    why: >
+      not the Uša (a small river near Minsk): pieces of the Neman and a long river 100 km to the
+      south-west
+    checked: 2026-10-01
+  - ne_id: 1159110547
+    name: Usha (river, 539 km)
+    why: >
+      not the Uša (a small river near Minsk): pieces of the Neman and a long river 100 km to the
+      south-west
+    checked: 2026-10-01
+  - ne_id: 1159122641
+    name: Usha (a lake centerline, 30 km)
+    why: >
+      not the Uša (a small river near Minsk): pieces of the Neman and a long river 100 km to the
+      south-west
+    checked: 2026-10-01
+  - ne_id: 1159108181
+    name: Ialomița (river, 140 km)
+    why: >
+      not the Ialomița: a tributary from the north (the Prahova's side), joining near Snagov; the main
+      file draws the Ialomița
+    checked: 2026-10-01
+  - ne_id: 1159118239
+    name: Beisug (river, 237 km)
+    why: >
+      not the Beysug: a river 20 km north of it (its tributaries' mouths lie on the HydroRIVERS
+      course, not on this line)
+    checked: 2026-10-01
+  - ne_id: 1159127141
+    name: Beisug (a lake centerline, 7 km)
+    why: >
+      not the Beysug: a river 20 km north of it (its tributaries' mouths lie on the HydroRIVERS
+      course, not on this line)
+    checked: 2026-10-01
+  - ne_id: 1159127157
+    name: Beisug (a lake centerline, 4 km)
+    why: >
+      not the Beysug: a river 20 km north of it (its tributaries' mouths lie on the HydroRIVERS
+      course, not on this line)
+    checked: 2026-10-01
+  - ne_id: 1159127173
+    name: Beisug (a lake centerline, 5 km)
+    why: >
+      not the Beysug: a river 20 km north of it (its tributaries' mouths lie on the HydroRIVERS
+      course, not on this line)
+    checked: 2026-10-01
+  - ne_id: 1159126783
+    name: Belaya (a lake centerline, 3 km)
+    why: >
+      lake centreline of the Krasnodar Reservoir beyond the Belaya's mouth
+    checked: 2026-10-01
+  - ne_id: 1159109623
+    name: Belaya (river, 126 km)
+    why: >
+      a line in the Urals, 1,500 km from this Belaya (Adygea)
+    checked: 2026-10-01
+  - ne_id: 1159117753
+    name: Vuoksi (river, 176 km)
+    why: >
+      above the Vuoksi's source (Lake Saimaa's outlet at Imatra): Saimaa's centrelines and a river
+      feeding it
+    checked: 2026-10-01
+  - ne_id: 1159123993
+    name: Vuoksi (a lake centerline, 9 km)
+    why: >
+      above the Vuoksi's source (Lake Saimaa's outlet at Imatra): Saimaa's centrelines and a river
+      feeding it
+    checked: 2026-10-01
+  - ne_id: 1159124007
+    name: Vuoksi (a lake centerline, 41 km)
+    why: >
+      above the Vuoksi's source (Lake Saimaa's outlet at Imatra): Saimaa's centrelines and a river
+      feeding it
+    checked: 2026-10-01
+  - ne_id: 1159124019
+    name: Vuoksi (a lake centerline, 78 km)
+    why: >
+      above the Vuoksi's source (Lake Saimaa's outlet at Imatra): Saimaa's centrelines and a river
+      feeding it
+    checked: 2026-10-01
+  - ne_id: 1159124033
+    name: Vuoksi (a lake centerline, 305 km)
+    why: >
+      above the Vuoksi's source (Lake Saimaa's outlet at Imatra): Saimaa's centrelines and a river
+      feeding it
+    checked: 2026-10-01
+  - ne_id: 1159126855
+    name: Vuoksi (a lake centerline, 20 km)
+    why: >
+      above the Vuoksi's source (Lake Saimaa's outlet at Imatra): Saimaa's centrelines and a river
+      feeding it
+    checked: 2026-10-01
+  - ne_id: 1159114367
+    name: Daugava (river, 23 km)
+    why: >
+      a short line by Toropets, not on the Daugava's course; the main file draws the Daugava
+    checked: 2026-10-01
+  - ne_id: 1159107737
+    name: Sukhona (river, 265 km)
+    why: >
+      above the Sukhona's source (Lake Kubenskoye's outlet): the lake and the Kubena
+    checked: 2026-10-01
+  - ne_id: 1159121869
+    name: Sukhona (a lake centerline, 6 km)
+    why: >
+      above the Sukhona's source (Lake Kubenskoye's outlet): the lake and the Kubena
+    checked: 2026-10-01
+  - ne_id: 1159121885
+    name: Sukhona (a lake centerline, 12 km)
+    why: >
+      above the Sukhona's source (Lake Kubenskoye's outlet): the lake and the Kubena
+    checked: 2026-10-01
+  - ne_id: 1159119977
+    name: Yug (river, 58 km)
+    why: >
+      a line by the Luza, 100 km east of the Yug
+    checked: 2026-10-01
+  - ne_id: 1159114847
+    name: Stora Lule (river, 40 km)
+    why: >
+      a stream feeding that lake from the south, off the Lule River's course
+    checked: 2026-10-01
+  - ne_id: 1159112705
+    name: Kymijoki (river, 45 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159116163
+    name: Kymijoki (river, 90 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159123061
+    name: Kymijoki (a lake centerline, 256 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159123081
+    name: Kymijoki (a lake centerline, 103 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159123825
+    name: Kymijoki (a lake centerline, 32 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159125697
+    name: Kymijoki (a lake centerline, 30 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159126513
+    name: Kymijoki (a lake centerline, 14 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159126519
+    name: Kymijoki (a lake centerline, 10 km)
+    why: >
+      above the Kymi River's source (Lake Pyhäjärvi): Päijänne's centrelines and rivers feeding the
+      lakes
+    checked: 2026-10-01
+  - ne_id: 1159125679
+    name: Lågen (a lake centerline, 17 km)
+    why: >
+      an isolated lake centreline (Lesjaskogsvatnet, the source lake) with no river line; nothing to
+      label as the Gudbrandsdalslågen
+    checked: 2026-10-01
+  - ne_id: 1159109099
+    name: Hossanj (river, 156 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159109495
+    name: Kokemaen (river, 71 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159110013
+    name: Mane (river, 152 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159114551
+    name: Petit Gland (river, 147 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159117341
+    name: Verkselv (river, 144 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159117997
+    name: Lilla Lule (river, 121 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159118677
+    name: Patsoyoki (river, 144 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159119959
+    name: Zakhidnyy Buh (river, 58 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159119995
+    name: Maulde (river, 72 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159120865
+    name: Kaldakvísl (river, 94 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159122243
+    name: Hossanj (a lake centerline, 54 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159122259
+    name: Hossanj (a lake centerline, 18 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159122301
+    name: Faxa (a lake centerline, 30 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159122313
+    name: Faxa (a lake centerline, 160 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159124221
+    name: Lilla Lule (a lake centerline, 91 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159125045
+    name: Hossanj (a lake centerline, 11 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159125215
+    name: Mane (a lake centerline, 27 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159125225
+    name: Mane (a lake centerline, 28 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159125233
+    name: Mane (a lake centerline, 29 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159126727
+    name: Verkselv (a lake centerline, 32 km)
+    why: >
+      named but unlinked, and no source confirms which river it is ("Hossanj", "Mane", "Verkselv",
+      "Faxa", "Lilla Lule", "Kaldakvísl", "Kokemaen", "Patsoyoki", "Petit Gland", "Maulde", "Zakhidnyy
+      Buh"): garbled names with no Wikidata point on the line
+    checked: 2026-10-01
+  - ne_id: 1159123591
+    name: Spree (lake centreline, 12 km)
+    why: >
+      A lake centreline of the Havel from Spandau, the Spree's mouth (Wikidata's point), south to
+      Potsdam, linked to the Spree.
+    checked: 2026-10-01
+  - ne_id: 1159110091
+    name: Msta (river, 0 km)
+    why: >
+      Not the Msta: a stub on the south-east shore of Lake Ladoga, 155 km from the Msta. The main file
+      draws the Msta.
+    checked: 2026-10-01
+  - ne_id: 1159122497
+    name: Msta (lake centreline, 52 km)
+    why: >
+      Not the Msta: a lake centreline across the south-east of Lake Ladoga, 155 km from the Msta. The
+      main file draws the Msta.
+    checked: 2026-10-01
+  - ne_id: 1159112353
+    name: Elbe (river, 92 km)
+    why: >
+      Not the Elbe: the Orlice, a tributary joining it at Hradec Králové from the east (no part of it
+      on the Elbe's path down from its source). The main file draws the Elbe.
+    checked: 2026-10-01

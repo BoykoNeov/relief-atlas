@@ -4,6 +4,8 @@ Sources, as listed under `rivers` in pipeline/regions.yaml:
   Natural Earth rivers  the basis: named lines with a Wikidata ID. Every river touching the
                         region extent (its focus land, if it has one: focus.py) is drawn. One river can be several rows (Tajo and Tejo,
                         a lake centreline across a reservoir); rows are grouped by Wikidata ID.
+                        `natural_earth` names one file or a list: Europe adds Natural Earth's
+                        Europe supplement, whose lines were checked one by one (ADR 0011, stage 6).
   HydroRIVERS           only for the rivers in river_gapfill.yaml, traced from a hand-picked mouth
                         segment (see that file). Entries not yet `checked` are left out.
   Wikidata snapshot     stated length, basin area, mouth, tributaries, countries, names.
@@ -49,7 +51,9 @@ OVERRIDES = Path(__file__).with_name("river_overrides.yaml")
 LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
 GEOD = Geod(ellps="WGS84")
 
-NE_CLASSES = {"River", "Lake Centerline", "River (Intermittent)", "Lake Centerline (Intermittent)"}
+# "Intermittent River" is the Europe supplement's spelling of "River (Intermittent)".
+NE_CLASSES = {"River", "Lake Centerline", "River (Intermittent)", "Lake Centerline (Intermittent)",
+              "Intermittent River"}
 # Map line width comes from a scale rank (CLAUDE.md: max(0.45, 1.5 - 0.11 x rank)). Natural Earth
 # ranks its Maghreb rivers 8-9; gap-filled rivers are of the same class, so they get 9, and the
 # min_zoom Natural Earth gives its rank-9 rivers (Moulouya: 7.1).
@@ -166,11 +170,25 @@ def apply_splits(ne: gpd.GeoDataFrame, splits: dict) -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame(rows + pieces, columns=ne.columns, geometry="geometry", crs=ne.crs)
 
 
-def read_natural_earth(src: dict, bbox=None, overrides: dict | None = None) -> gpd.GeoDataFrame:
-    """River lines, with the reviewed fixes of river_overrides.yaml applied."""
+def natural_earth_ids(cfg: dict) -> list[str]:
+    """Manifest IDs of a region's Natural Earth river files: one, or a list (Europe adds Natural
+    Earth's Europe supplement, ADR 0011 stage 6)."""
+    ids = cfg["natural_earth"]
+    return [ids] if isinstance(ids, str) else list(ids)
+
+
+def read_natural_earth(src: dict | list[dict], bbox=None, overrides: dict | None = None) -> gpd.GeoDataFrame:
+    """River lines of one Natural Earth file or several, with the reviewed fixes of
+    river_overrides.yaml applied. No `ne_id` is in two files (one file can repeat one: the main file
+    gives a river and its intermittent stretch one ID, Amu Darya)."""
     o = read_overrides() if overrides is None else overrides
-    ne = (read_in_bbox(ne_path(src), bbox, encoding="utf-8") if bbox
-          else pyogrio.read_dataframe(ne_path(src), encoding="utf-8"))
+    parts = [read_in_bbox(ne_path(s), bbox, encoding="utf-8") if bbox
+             else pyogrio.read_dataframe(ne_path(s), encoding="utf-8")
+             for s in ([src] if isinstance(src, dict) else src)]
+    if len(parts) > 1 and sum(len(set(p["ne_id"])) for p in parts) != len(set().union(*(p["ne_id"] for p in parts))):
+        raise ValueError("Natural Earth river files share ne_id values")
+    ne = (gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), geometry="geometry", crs=parts[0].crs)
+          if len(parts) > 1 else parts[0])
     ne = ne[ne["featurecla"].isin(NE_CLASSES) & ~ne["ne_id"].astype(int).isin(o["drop"])].reset_index(drop=True)
     fix = [o["wikidata"].get(int(i)) for i in ne["ne_id"]]
     ne["wikidataid"] = [(e["wikidata"] or None) if e else q for e, q in zip(fix, ne["wikidataid"])]
@@ -230,7 +248,7 @@ def mouths_on_land(entries: list[dict], segs, region: dict) -> list[dict]:
     return [e for e, ok in zip(entries, near) if ok or region["id"] in e.get("also_on", [])]
 
 
-def in_region(src: dict, region: dict) -> gpd.GeoDataFrame:
+def in_region(src: dict | list[dict], region: dict) -> gpd.GeoDataFrame:
     """Natural Earth river rows touching the region: its focus land if it has one, else its bbox."""
     ne = read_natural_earth(src, region["bbox"])
     land = focus(region)
@@ -250,7 +268,7 @@ def wanted_qids(snapshot: str) -> list[str]:
     qids = set()
     for name, r in regions.items():
         if r.get("rivers", {}).get("wikidata") == snapshot:
-            ne = in_region(src[r["rivers"]["natural_earth"]], {"id": name, **r})
+            ne = in_region([src[i] for i in natural_earth_ids(r["rivers"])], {"id": name, **r})
             qids |= {q for q in ne["wikidataid"] if isinstance(q, str) and q}
             qids |= {e["wikidata"] for e in gapfill_in({"id": name, **r}, src)}
     return sorted(qids, key=lambda q: int(q[1:]))
@@ -452,7 +470,7 @@ def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> 
 def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -> dict:
     cfg = region["rivers"]
     src = manifest()
-    ne_src, wd_src = src[cfg["natural_earth"]], src[cfg["wikidata"]]
+    ne_src, wd_src = [src[i] for i in natural_earth_ids(cfg)], src[cfg["wikidata"]]
     wd = read_wikidata(wd_src)
     items = {it["qid"]: it for it in wd["items"]}
     others = wd["others"]
@@ -569,7 +587,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         features.append({"type": "Feature", "properties": {"id": r["id"], "rank": r["rank"], "min_zoom": r["min_zoom"]},
                          "geometry": mapping(geom)})
 
-    sources = [cfg["natural_earth"], cfg["wikidata"]] + (hydrorivers_ids(cfg) if traced else [])
+    sources = [*natural_earth_ids(cfg), cfg["wikidata"]] + (hydrorivers_ids(cfg) if traced else [])
     return {
         "region": region["id"],
         "rule": {

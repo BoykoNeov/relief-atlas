@@ -44,7 +44,7 @@ def render(region: dict, out_dir: Path) -> list[Path]:
     src = rv.manifest()
     net = rv.Network(rv.read_hydrorivers([src[s] for s in rv.hydrorivers_ids(cfg)], region["bbox"]))
     items = {it["qid"]: it for it in rv.read_wikidata(src[cfg["wikidata"]])["items"]}
-    ne = rv.read_natural_earth(src[cfg["natural_earth"]], region["bbox"])
+    ne = rv.read_natural_earth([src[i] for i in rv.natural_earth_ids(cfg)], region["bbox"])
     relief, transform = read_source(region, load_recipe(region))
 
     traces = []

@@ -228,8 +228,10 @@ def test_asia_rivers_stage2(tmp_path):
     by_qid = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
     # 296 traced for Asia; the Mzymta and Veleka reach the sea on European land and are on the Europe
     # map since ADR 0011 (a river belongs to the map its mouth is on). The Kara, the boundary river, is
-    # on both (`also_on`, owner's choice).
-    assert index["stats"]["hydrorivers"] == 294 and not index["stats"]["unchecked"]
+    # on both (`also_on`, owner's choice). The Psou, traced for Europe (ADR 0011, stage 6), ends on the
+    # border with Abkhazia, on both continents' land, so it is on this map too.
+    assert index["stats"]["hydrorivers"] == 295 and not index["stats"]["unchecked"]
+    assert "Q501454" in by_qid
     assert not by_qid.keys() & {"Q1364317", "Q2455311"} and "Q2425552" in by_qid
     # Traced from each of the four HydroRIVERS files: Asia, Siberia, Europe and the Middle East, Australasia.
     for q in ("Q8515", "Q641923", "Q188871", "Q2570778"):   # Kabul, Om, Orontes, Brantas

@@ -149,7 +149,7 @@ def test_crimea_is_natural_earths_crimea_and_sevastopol():
 @pytest.mark.skipif(not fetched("ne_10m_rivers", "ne_10m_admin_0_countries", "ne_10m_admin_1", "gmba_v2_standard"),
                     reason="Natural Earth or GMBA not fetched")
 def test_europe_canals_dropped_and_unlinked_lines_named():
-    ne = rivers.in_region(SOURCES[EUROPE["rivers"]["natural_earth"]], EUROPE)
+    ne = rivers.in_region([SOURCES[i] for i in rivers.natural_earth_ids(EUROPE["rivers"])], EUROPE)
     ids = set(ne["ne_id"].astype(int))
     canals = {1159128857, 1159117717, 1729992327, 1729992329, 1159126025, 1729992337}
     assert not ids & canals
@@ -390,3 +390,46 @@ def test_europe_band_peaks_fixed():
     assert not any(p["source_ids"]["geonames"] == 2764391 and p["id"] != "f181233" for p in by_id.values())
     # Piz da las Trais Linguas shows the height most of its records give, not a one-article item's.
     assert by_id["f178112"]["facts"]["height_m"][0]["value"] == 2843
+
+
+# --- stage 6: Natural Earth's Europe supplement, rivers with 30 or more sitelinks -------------------
+
+def test_natural_earth_ids_takes_one_file_or_a_list():
+    assert rivers.natural_earth_ids({"natural_earth": "ne_10m_rivers"}) == ["ne_10m_rivers"]
+    assert rivers.natural_earth_ids(EUROPE["rivers"]) == ["ne_10m_rivers", "ne_10m_rivers_europe"]
+    for name in ("atlas", "africa", "asia"):   # the other maps read the main file only
+        assert rivers.natural_earth_ids(load_region(name)["rivers"]) == ["ne_10m_rivers"]
+
+
+@pytest.mark.skipif(not fetched("ne_10m_rivers", "ne_10m_rivers_europe"), reason="Natural Earth not fetched")
+def test_europe_supplement_read_with_its_fixes():
+    ne = rivers.read_natural_earth([SOURCES["ne_10m_rivers"], SOURCES["ne_10m_rivers_europe"]])
+    by_id = ne.groupby("ne_id")["wikidataid"].first()
+    # The supplement spells intermittent rivers its own way; they are read, not skipped.
+    assert "Intermittent River" in set(ne["featurecla"])
+    # It links lines by river system: the "Adige" line (the Eisack and the Rienz) and the four
+    # "Oka" lines (the Ugra and others) are dropped, the "Belaya" line is the Ufa.
+    for n in (1159110655, 1159107657, 1159107671, 1159107685, 1159107697):
+        assert n not in by_id.index
+    assert by_id[1159108935] == "Q210870"
+    # The "Vrbas" line was linked to an item with no English label.
+    assert by_id[1159114745] == "Q126712"
+    # Pieces of main-file lines that are other rivers: the Tara above Šćepan Polje, the Werra above
+    # Hann. Münden (the supplement's Weser); the Breg, cut off the Danube, is dropped and traced.
+    pieces = ne[ne["piece_of"] > 0]
+    assert set(pieces.loc[pieces["piece_of"] == 1159128273, "wikidataid"]) == {"Q730378"}
+    assert set(pieces.loc[pieces["piece_of"] == 1159122705, "wikidataid"]) == {"Q6424"}
+    assert not (pieces["piece_of"] == 1159118769).any()
+
+
+def test_europe_traced_rivers_checked_and_not_in_natural_earth():
+    europe = [e for e in rivers.read_gapfill() if e.get("checked") and str(e["checked"]) == "2026-10-01"]
+    assert len(europe) >= 190
+    assert all(e.get("checked_by") == "claude" for e in europe)
+    qids = [e["wikidata"] for e in rivers.read_gapfill()]
+    assert len(qids) == len(set(qids))
+    # City channels and a delta channel are left out (owner's rule, as in Asia).
+    assert not {"Q590237", "Q590269", "Q1362309"} & set(qids)   # Fontanka, Moyka, Nieuwe Maas
+    if fetched("ne_10m_rivers", "ne_10m_rivers_europe"):
+        ne = rivers.read_natural_earth([SOURCES["ne_10m_rivers"], SOURCES["ne_10m_rivers_europe"]])
+        assert not set(ne["wikidataid"].dropna()) & {e["wikidata"] for e in europe}

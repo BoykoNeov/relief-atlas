@@ -5127,3 +5127,1254 @@ rivers:
       Traced 617 km from Wikidata's source point, in Georgia below Mount Kazbek; Wikidata says 623 km.
       Following the larger branch upstream would turn off at the Malka. On the Europe map only: its
       mouth is in Dagestan, and Asia's land is Russia's Asian federal districts (ADR 0010).
+
+  # Europe (ADR 0011, stage 6): Wikidata rivers with 30 or more sitelinks whose mouth is on Europe's land
+  # and that neither Natural Earth file draws (owner's choice).
+  - wikidata: Q172572
+    name: Rubicon
+    mouth: 20521524
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q103148
+    name: Lahn
+    mouth: 20366133
+    source: [8.2416, 50.8923]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1682
+    name: Havel
+    mouth: 20300855
+    source: [12.9356, 53.4678]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q189596
+    name: Vardar
+    mouth: 20602907
+    source: [20.837, 41.764]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q19721
+    name: River Clyde
+    mouth: 20234459
+    source: [-3.6522, 55.4064]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Clyde at Glasgow, where its estuary widens; Wikidata's mouth point lies 40
+      km down the Firth of Clyde.
+  - wikidata: Q155841
+    name: Lech
+    mouth: 20409188
+    source: [10.0039, 47.1736]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q185405
+    name: Amstel
+    mouth: 20313959
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q200231
+    name: Oise
+    mouth: 20398675
+    source: [4.3449, 49.9966]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q191087
+    name: Acheron
+    mouth: 20631053
+    source: [20.6775, 39.472]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q208009
+    name: Liffey
+    mouth: 20287072
+    source: [-6.2881, 53.1562]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q202760
+    name: Soča
+    mouth: 20486748
+    source: [13.7225, 46.4119]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Soča about 10 km above Wikidata's mouth point, where it reaches the Gulf of
+      Trieste through its delta.
+  - wikidata: Q41962
+    name: Aisne
+    mouth: 20387361
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q201341
+    name: Isère
+    mouth: 20504247
+    source: [7.0928, 45.4464]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q159467
+    name: Iller
+    mouth: 20416014
+    source: [10.274, 47.4273]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q208493
+    name: Lys
+    mouth: 20347142
+    source: [2.2183, 50.5078]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q216373
+    name: River Tyne
+    mouth: 20251274
+    source: [-2.1304, 54.9888]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata's source point is at Hexham, where the North and South Tyne meet, so the line starts
+      there; Wikidata's 100 km counts the North Tyne.
+  - wikidata: Q3314
+    name: Eider
+    mouth: 20264520
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q214646
+    name: Dâmbovița River
+    mouth: 20520116
+    source: [24.9372, 45.4983]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q208267
+    name: Sambre
+    mouth: 20362760
+    source: [3.8414, 50.0303]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q736668
+    name: Shkumbin
+    mouth: 20591129
+    source: [20.5818, 40.8828]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q214551
+    name: Brenta
+    mouth: 20498470
+    source: [11.2661, 46.0072]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      The line ends where the Brenta meets the Bacchiglione, 6 km from the sea, as HydroRIVERS joins
+      them there.
+  - wikidata: Q215395
+    name: Lielupe
+    mouth: 20215299
+    source: [24.1562, 56.4025]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Starts at Bauska, where the Mūša and the Mēmele form the Lielupe (Wikidata's source point);
+      HydroRIVERS ends it 8 km short of Wikidata's mouth point on the Gulf of Riga.
+  - wikidata: Q595213
+    name: Moksha
+    mouth: 20256062
+    source: [44.5346, 53.3127]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q5611
+    name: Pregolya
+    mouth: 20257054
+    source: [21.7908, 54.6478]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q152331
+    name: Rur
+    mouth: 20344434
+    source: [6.1097, 50.4989]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q217061
+    name: Yser
+    mouth: 20344880
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q844041
+    name: Vorskla
+    mouth: 20402610
+    source: [36.4487, 50.9086]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1056521
+    name: Alatyr
+    mouth: 20253948
+    source: [43.6322, 54.8741]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q280796
+    name: Kalmius
+    mouth: 20452417
+    source: [37.8685, 48.1186]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q182042
+    name: Kuma
+    mouth: 20516148
+    source: [42.1052, 43.8288]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Kuma in the steppe 50 km short of Wikidata's mouth point: the river seldom
+      reaches the Caspian.
+  - wikidata: Q217401
+    name: Someș
+    mouth: 20426670
+    source: [23.9133, 47.1447]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Starts at Dej, where the Someșul Mare and the Someșul Mic meet (Wikidata's source point);
+      Wikidata's 418 km counts the Someșul Mare.
+  - wikidata: Q829866
+    name: Tana
+    mouth: 20008215
+    source: [25.8077, 69.4357]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Starts where the Karasjohka and the Anarjohka meet (Wikidata's source point); Wikidata's 370 km
+      counts a headstream.
+  - wikidata: Q118167
+    name: Vézère
+    mouth: 20506320
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1133871
+    name: Psel
+    mouth: 20398184
+    source: [36.7477, 51.1328]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q911339
+    name: Sunzha
+    mouth: 20538198
+    source: [44.8817, 42.9269]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q450722
+    name: Alzette
+    mouth: 20377086
+    source: [5.9578, 49.4797]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q19711
+    name: River Avon
+    mouth: 20335766
+    source_not_used: [-2.3525, 51.5211]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata's source point drains straight to Bristol in HydroRIVERS (44 km), not round through
+      Chippenham and Bath, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q2421
+    name: River Forth
+    mouth: 20231013
+    source: [-4.4411, 56.1805]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q303621
+    name: Semois
+    mouth: 20376883
+    source: [5.8203, 49.6818]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q747929
+    name: Tagliamento
+    mouth: 20489056
+    source: [12.5214, 46.45]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q24853
+    name: Gran Valira
+    mouth: 20562324
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q863102
+    name: Kostroma
+    mouth: 20200697
+    source: [42.9744, 59.0534]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q19709
+    name: River Avon
+    mouth: 20322757
+    source: [-0.9906, 52.3972]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q2094012
+    name: Võhandu River
+    mouth: 20196859
+    source: [26.7162, 58.0615]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q973951
+    name: Zbruch
+    mouth: 20410660
+    source: [26.166, 49.729]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q317060
+    name: Altmühl
+    mouth: 20400628
+    source: [10.3058, 49.4308]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q772970
+    name: Brda
+    mouth: 20293092
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q392840
+    name: Ibar
+    mouth: 20530422
+    source: [20.0856, 42.7956]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1331959
+    name: Inhulets River
+    mouth: 20462970
+    source: [32.3925, 48.7328]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1636630
+    name: Kasari River
+    mouth: 20184653
+    source: [24.6705, 59.1209]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q376708
+    name: Kazanka
+    mouth: 20237468
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q369773
+    name: Nitra
+    mouth: 20428206
+    source_not_used: [18.604, 48.9619]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata's source point drains north to the Váh near Žilina in HydroRIVERS.
+  - wikidata: Q501454
+    name: Psou
+    mouth: 20537709
+    source: [40.4226, 43.5534]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q317036
+    name: Regen
+    mouth: 20397824
+    source: [13.2686, 49.1661]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata's mouth point lies at Zwiesel, beside its source point, where the Great and Little
+      Regen meet; the line ends at the Danube in Regensburg, as the item's mouth (the Danube) says.
+  - wikidata: Q964949
+    name: River Dee
+    mouth: 20212242
+    source: [-3.7396, 57.0671]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1043657
+    name: River Dee
+    mouth: 20289875
+    source: [-3.7625, 52.8317]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Dee where its estuary opens below Chester; Wikidata's mouth point lies 20
+      km on, at the estuary's mouth.
+  - wikidata: Q737640
+    name: Salhyr
+    mouth: 20490132
+    source: [34.3012, 44.856]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q864843
+    name: Alma
+    mouth: 20507304
+    source: [34.2695, 44.6732]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q217347
+    name: Indre River
+    mouth: 20447500
+    source: [2.1729, 46.4249]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1126509
+    name: Krka
+    mouth: 20483301
+    source: [14.7714, 45.8894]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q255379
+    name: Lovat
+    mouth: 20194808
+    source: [30.2644, 55.8422]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1680
+    name: Mulde
+    mouth: 20327479
+    source: [12.7981, 51.1606]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Starts at Sermuth, where the Zwickau and Freiberg Mulde meet (Wikidata's source point);
+      Wikidata's 147 km counts a headstream.
+  - wikidata: Q19720
+    name: River Spey
+    mouth: 20202890
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1433715
+    name: River Wear
+    mouth: 20252716
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1047677
+    name: Samara River
+    mouth: 20413724
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q640263
+    name: Ardèche
+    mouth: 20518895
+    source: [4.0444, 44.7003]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q522100
+    name: Cetina
+    mouth: 20536382
+    source: [16.4297, 43.9767]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q269407
+    name: Dender
+    mouth: 20348220
+    source: [3.775, 50.634]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q119152
+    name: Eurotas
+    mouth: 20680449
+    source: [22.3451, 37.2166]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q497327
+    name: Gardon
+    mouth: 20527448
+    source: [3.7308, 44.2461]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q16508
+    name: Jarama
+    mouth: 20613657
+    source: [-3.5383, 41.1661]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1165587
+    name: Mius
+    mouth: 20449728
+    source: [38.5377, 48.279]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q163880
+    name: Pegnitz
+    mouth: 20386812
+    source: [11.5377, 49.7582]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q408636
+    name: River Aire
+    mouth: 20278565
+    source: [-2.1499, 54.0554]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q896037
+    name: River Boyne
+    mouth: 20277682
+    source: [-6.9568, 53.3519]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1434222
+    name: River Medway
+    mouth: 20338431
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Medway at Rochester, where its estuary opens; Wikidata's mouth point lies
+      15 km on, at Sheerness. Wikidata's source point lies 6 km from the nearest stream of the basin,
+      so the line takes the larger branch upstream.
+  - wikidata: Q1132165
+    name: Sviyaga
+    mouth: 20237162
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q264040
+    name: Ugra
+    mouth: 20260624
+    source: [33.4647, 54.4093]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q627412
+    name: Upa
+    mouth: 20271435
+    source: [37.9407, 53.5987]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q405836
+    name: Ain
+    mouth: 20485389
+    source: [6.0231, 46.7494]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q624655
+    name: Arachthos
+    mouth: 20635365
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q857160
+    name: Biebrza
+    mouth: 20290215
+    source: [23.5353, 53.6117]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q316397
+    name: Breg
+    mouth: 20428171
+    source_not_used: [8.1551, 48.0955]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      The Breg from Furtwangen to Donaueschingen, where it and the Brigach form the Danube (Wikidata's
+      mouth point, 1.4 km off), up the larger branch. Wikidata's source point lies 3 km from the nearest
+      stream, which drains to the Rhine in HydroRIVERS. The Europe file's Danube line, which starts at
+      the Breg's source, is cut at Donaueschingen (river_overrides.yaml).
+  - wikidata: Q81773
+    name: Hérault
+    mouth: 20540031
+    source: [3.55, 44.1153]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q695579
+    name: Izhma
+    mouth: 20064745
+    source: [55.0111, 62.6908]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1542679
+    name: Keila River
+    mouth: 20175849
+    source: [25.1563, 59.0047]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q16512
+    name: Manzanares
+    mouth: 20607498
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q659526
+    name: Orne
+    mouth: 20392272
+    source: [0.2272, 48.6108]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q504582
+    name: Rega
+    mouth: 20268346
+    source: [15.9642, 53.7136]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q939664
+    name: River Derwent
+    mouth: 20299326
+    source: [-1.8132, 53.4669]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1807338
+    name: Răut
+    mouth: 20448352
+    source: [27.5821, 48.1918]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1501150
+    name: Sula River
+    mouth: 20392229
+    source: [34.4833, 50.847]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS, which has no reservoirs, runs the Sula on 40 km past Wikidata's mouth point (on the
+      Kremenchuk Reservoir) along its old course to the Dnieper.
+  - wikidata: Q933979
+    name: Var
+    mouth: 20531640
+    source: [6.7517, 44.2383]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1219
+    name: Alster
+    mouth: 20281558
+    source: [10.0048, 53.7636]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      The line ends in Hamburg where HydroRIVERS joins the Alster to the Elbe's channels; Wikidata's
+      mouth point lies 6 km on, at the Norderelbe.
+  - wikidata: Q652052
+    name: Argun
+    mouth: 20538567
+    source: [45.0722, 42.5061]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q14352
+    name: Bidasoa
+    mouth: 20538506
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q828570
+    name: Bodrog
+    mouth: 20422425
+    source: [21.8195, 48.4546]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Starts where the Ondava and the Latorica meet (Wikidata's source point). Its first 12 km lie
+      along the Europe file's Latorica line, whose piece beyond the Latorica's mouth stops a little
+      downstream of it.
+  - wikidata: Q1232261
+    name: Dyoma
+    mouth: 20257713
+    source: [55.0483, 53.1786]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1143089
+    name: Ik
+    mouth: 20234761
+    source: [54.0519, 53.9242]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q41452
+    name: Inhul River
+    mouth: 20455321
+    source: [32.0348, 48.7581]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q942940
+    name: Irpin River
+    mouth: 20356587
+    source: [29.1856, 50.116]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q591224
+    name: Krka
+    mouth: 20530182
+    source: [16.3359, 44.0248]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q376133
+    name: Loir
+    mouth: 20439352
+    source: [1.0583, 48.3271]
+    source_by_hand: true
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata's source point (Saint-Éman) lies 5.7 km from the nearest stream of the basin, so the
+      line starts at that stream, the Loir's head; following the larger branch upstream would go up
+      the Conie.
+  - wikidata: Q138925
+    name: Nevėžis
+    mouth: 20252541
+    source: [24.8962, 55.5385]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q507997
+    name: Uzh River
+    mouth: 20408845
+    source: [22.9144, 48.968]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1126808
+    name: Yauza
+    mouth: 20237529
+    source: [37.893, 55.9096]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q546600
+    name: Aniene
+    mouth: 20570957
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q843343
+    name: Bâc
+    mouth: 20457121
+    source: [28.0779, 47.2468]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q743296
+    name: Drôme
+    mouth: 20509112
+    source: [5.6381, 44.5139]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q934226
+    name: Dyle / Dijle
+    mouth: 20350787
+    source: [4.4176, 50.572]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Dyle where the Demer, which drains more, joins it at Werchter; Wikidata's
+      mouth point lies 20 km on, where the Dyle and the Nete form the Rupel.
+  - wikidata: Q596901
+    name: Eisack
+    mouth: 20468634
+    source: [11.4958, 46.9875]
+    source_by_hand: true
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata has no source point; the larger branch upstream goes east up the Rienz, so the line
+      starts below the Brenner Pass, where the Eisack rises.
+  - wikidata: Q836299
+    name: Gers
+    mouth: 20523315
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q248496
+    name: Izh
+    mouth: 20233672
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q570604
+    name: Miljacka
+    mouth: 20527843
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q958359
+    name: Nissan
+    mouth: 20220849
+    source: [13.9956, 57.6632]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q160698
+    name: Ourthe
+    mouth: 20358641
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1518531
+    name: Pedja River
+    mouth: 20190972
+    source: [26.4025, 59.0424]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q14333
+    name: Saane/Sarine
+    mouth: 20456284
+    source: [7.2664, 46.3304]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q81632
+    name: Seman
+    mouth: 20595540
+    source: [19.8494, 40.8452]
+    source_by_hand: true
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata's source point is the Osum's mouth, where the Osum and the Devoll form the Seman; the
+      segment nearest it is the Osum's last, so the line starts on the next one down.
+  - wikidata: Q845920
+    name: Senne
+    mouth: 20347862
+    source: [4.1217, 50.5405]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q509058
+    name: Sylva
+    mouth: 20196342
+    source: [59.045, 57.25]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q31482
+    name: Ter
+    mouth: 20569014
+    source: [2.2447, 42.4231]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q5629
+    name: Šešupė
+    mouth: 20251053
+    source: [23.0408, 54.2733]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q941745
+    name: Alfeios
+    mouth: 20664613
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q633819
+    name: Arve
+    mouth: 20476025
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q615051
+    name: Bega River
+    mouth: 20498390
+    source: [22.4058, 45.9147]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS takes the Bega along its canalised course, past Timișoara, to the Tisza; Wikidata
+      gives two lengths, 75 and 256 km.
+  - wikidata: Q17812
+    name: Guadalete
+    mouth: 20684299
+    source: [-5.395, 36.7558]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q756886
+    name: Maine
+    mouth: 20443178
+    source: [-0.5422, 47.4931]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      The Maine runs 12 km through Angers, from where the Mayenne and the Sarthe meet to the Loire.
+  - wikidata: Q845988
+    name: Osam
+    mouth: 20532391
+    source: [24.7803, 42.7197]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1507602
+    name: Otava
+    mouth: 20388116
+    source: [13.4922, 49.1098]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1816805
+    name: Piusa River
+    mouth: 20197948
+    source: [27.0807, 57.6757]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q578127
+    name: River Tamar
+    mouth: 20362129
+    source: [-4.4528, 50.9139]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Tamar where its estuary widens above Saltash; Wikidata's mouth point lies
+      12 km on, in Plymouth Sound.
+  - wikidata: Q515022
+    name: River Tees
+    mouth: 20259120
+    source: [-2.4664, 54.7006]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q17744
+    name: Tinto River
+    mouth: 20672579
+    source: [-6.5528, 37.7031]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q661684
+    name: Vilnia
+    mouth: 20257307
+    source: [25.7185, 54.5589]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1476324
+    name: Wisłok
+    mouth: 20370692
+    source: [22.0283, 49.3872]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q258588
+    name: Ybbs
+    mouth: 20421290
+    source: [15.2053, 47.7603]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q663607
+    name: Aura River
+    mouth: 20157184
+    source: [22.6793, 60.8982]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q765483
+    name: Besòs
+    mouth: 20581948
+    source: [2.2506, 41.5463]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q2468292
+    name: Crișul Alb River
+    mouth: 20462543
+    source: [22.9139, 46.1452]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS joins the Crișul Negru to it only further down; the line ends at the segment nearest
+      Wikidata's mouth point, where the two form the Criș.
+  - wikidata: Q1344442
+    name: Kerzhenets
+    mouth: 20230462
+    source: [44.194, 57.377]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q904696
+    name: Korana
+    mouth: 20493207
+    source: [15.61, 44.9025]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q612266
+    name: Laba River
+    mouth: 20500242
+    source: [40.8952, 44.2863]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q702507
+    name: Naab
+    mouth: 20398026
+    source: [12.1325, 49.603]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q14353
+    name: Nervión
+    mouth: 20539342
+    source: [-2.9799, 42.9266]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q83840
+    name: Osum
+    mouth: 20597718
+    source: [20.444, 40.4744]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1658
+    name: Peene
+    mouth: 20274725
+    source: [12.6833, 53.9333]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1139148
+    name: Pirita River
+    mouth: 20173204
+    source: [25.3605, 59.0206]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q958530
+    name: River Foyle
+    mouth: 20250909
+    source: [-7.4805, 54.8293]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      The Foyle runs from Lifford, where the Finn and the Mourne meet (Wikidata's source point), to
+      Derry; Wikidata's 129 km counts a headstream.
+  - wikidata: Q152484
+    name: Sieg
+    mouth: 20354920
+    source: [8.2467, 50.9178]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q875547
+    name: Svislach River
+    mouth: 20285034
+    source: [27.1636, 54.0375]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q3302
+    name: Trave
+    mouth: 20273019
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q732587
+    name: Trebbia
+    mouth: 20502581
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1516741
+    name: Varzuga
+    mouth: 20048327
+    source: [36.6144, 67.1967]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q608602
+    name: Jökulsá á Fjöllum
+    mouth: 20051201
+    source: [-16.8548, 64.6646]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q694805
+    name: Kocher
+    mouth: 20392658
+    source: [10.0953, 48.7719]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q8181
+    name: Kolva
+    mouth: 20158442
+    source: [58.6839, 61.4583]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1513565
+    name: Molochna
+    mouth: 20469526
+    source: [35.5947, 47.2306]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs the Molochna on past Wikidata's mouth point, which lies mid-course, down to the
+      Molochnyi Estuary; that lower stretch is the river's own.
+  - wikidata: Q1165492
+    name: Piva
+    mouth: 20540513
+    source: [18.838, 43.152]
+    source_by_hand: true
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata has no source point; the larger branch upstream runs on up the Komarnica, so the line
+      starts at Plužine, where the Piva rises (Pivsko oko). Drawn 25 km to the Drina; Wikidata says 34
+      km, measured before the Mratinje reservoir.
+  - wikidata: Q1807278
+    name: Plyussa
+    mouth: 20176744
+    source: [29.705, 58.4159]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1075070
+    name: Ponoy
+    mouth: 20037666
+    source: [36.0, 67.8]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1048506
+    name: River Nore
+    mouth: 20311063
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1122203
+    name: River Slaney
+    mouth: 20312991
+    source: [-6.4649, 52.971]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q388770
+    name: Savinja
+    mouth: 20478492
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1989786
+    name: Sok
+    mouth: 20285822
+    source: [52.7431, 54.2311]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q3280
+    name: Warnow
+    mouth: 20269418
+    source: [11.8626, 53.5163]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Warnow at Rostock, where its estuary (the Unterwarnow) begins; Wikidata's
+      mouth point lies 12 km on, at Warnemünde.
+  - wikidata: Q702289
+    name: Wien
+    mouth: 20420825
+    source: [16.0381, 48.1606]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q400301
+    name: Ahja River
+    mouth: 20192433
+    source: [26.7905, 57.9815]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q166301
+    name: Amper
+    mouth: 20411904
+    source: [11.0514, 47.57]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q639858
+    name: Ardon
+    mouth: 20547473
+    source: [43.975, 42.6933]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q827033
+    name: Berounka
+    mouth: 20374092
+    source: [13.3906, 49.7539]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q940104
+    name: Bolshaya Kokshaga
+    mouth: 20229998
+    source: [47.4183, 57.4803]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q613666
+    name: Bolshoy Irgiz
+    mouth: 20323677
+    source: [51.4505, 52.2178]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q635969
+    name: Chiers
+    mouth: 20381658
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1095661
+    name: Czarna Hańcza
+    mouth: 20274528
+    source: [22.7969, 54.244]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Ends 4 km short of Wikidata's mouth point, where HydroRIVERS joins it to a larger stream before
+      the Neman.
+  - wikidata: Q1688
+    name: Elde
+    mouth: 20292881
+    source: [12.3748, 53.359]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q688454
+    name: Ill
+    mouth: 20448448
+    source: [10.1089, 46.8692]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q50844
+    name: Izhora
+    mouth: 20167403
+    source: [29.9498, 59.653]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q582675
+    name: Jizera
+    mouth: 20369402
+    source: [15.2924, 50.8764]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q833916
+    name: Kurówka
+    mouth: 20337918
+    source: [22.416, 51.34]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q917851
+    name: Lee
+    mouth: 20325325
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      The Lee from Gougane Barra to Cork, where HydroRIVERS ends it at the head of Lough Mahon;
+      Wikidata has one point, in Cork.
+  - wikidata: Q847517
+    name: Malaya Kokshaga
+    mouth: 20230923
+    source: [48.3306, 57.0722]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q630567
+    name: Nara
+    mouth: 20253283
+    source: [36.5586, 55.5661]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1521184
+    name: Nida
+    mouth: 20366367
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1331973
+    name: Olza
+    mouth: 20375432
+    source: [18.8446, 49.5614]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1467086
+    name: Protva
+    mouth: 20253930
+    source: [35.4401, 55.449]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q2997388
+    name: Põltsamaa River
+    mouth: 20190969
+    source_not_used: [26.2101, 59.1568]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Wikidata's source point drains north to the Gulf of Finland in HydroRIVERS.
+  - wikidata: Q19710
+    name: River Avon
+    mouth: 20355856
+    source: [-1.81, 51.3024]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q944772
+    name: River Cam
+    mouth: 20314197
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q1238790
+    name: River Exe
+    mouth: 20356945
+    source: [-3.7867, 51.1592]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Exe at Exeter, where its estuary begins; Wikidata's mouth point lies 15 km
+      on, at Exmouth.
+  - wikidata: Q149214
+    name: Strumica
+    mouth: 20581712
+    source: [22.5106, 41.5927]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q53484
+    name: Syas
+    mouth: 20162033
+    source: [33.5775, 59.0614]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on 32 km into Lake Ladoga's Volkhov Bay; the line ends at the segment nearest
+      Wikidata's mouth point.
+  - wikidata: Q116456
+    name: Yuryuzan
+    mouth: 20238571
+    source: [58.2411, 54.2942]
+    checked: 2026-10-01
+    checked_by: claude
+  - wikidata: Q19724
+    name: River Mersey
+    mouth: 20287382
+    source: [-2.157, 53.414]
+    checked: 2026-10-01
+    checked_by: claude
+    note: >-
+      Starts in Stockport, where the Tame and the Goyt meet (Wikidata's source point); HydroRIVERS
+      ends it near Warrington, where its estuary widens, 35 km above Wikidata's mouth point at
+      Liverpool.

@@ -262,18 +262,21 @@ regions:
         Wikidata places it; other lesser peaks are not checked yet in Europe, so some of them may
         appear twice or be drawn away from their summit.
     rivers:
-      natural_earth: ne_10m_rivers
+      # The main file and Natural Earth's Europe supplement, whose lines were checked one by one and
+      # fixed in river_overrides.yaml (ADR 0011, stage 6).
+      natural_earth: [ne_10m_rivers, ne_10m_rivers_europe]
       wikidata: wikidata_rivers_europe
       # For the gap-fill rivers whose mouths lie on Europe's land (ADR 0011): seven traced for the Asia
       # map and shared with it (Tundzha, Rezovska, Ergene in East Thrace; Serebryanka, Ay, Ilek, whose
       # mouths lie on the line with Asian Russia or Kazakhstan; the Kara, the boundary river, by
-      # `also_on`) and two on this map only (Mzymta, Veleka); since stage 2 the Terek.
+      # `also_on`) and two on this map only (Mzymta, Veleka); since stage 2 the Terek; since stage 6 every
+      # river with 30 or more sitelinks that neither Natural Earth file draws (194).
       hydrorivers: hydrorivers_eu
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map, which lacks many of Europe's smaller rivers.
-        Ten were traced from HydroRIVERS: the Terek, and nine traced for the Asia map, among them the
-        Tundzha, Veleka and Mzymta; no others have been added yet.
+        Rivers come from Natural Earth's small-scale map and its Europe supplement, whose lines were
+        checked one by one, and from HydroRIVERS for every river with 30 or more Wikipedia and other
+        Wikimedia pages that neither draws. Less-known rivers are not added yet.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas

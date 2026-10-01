@@ -81,6 +81,24 @@ sources:
     sha256: ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38
     fetched: 2026-09-27
 
+  # Natural Earth's supplement for Europe: smaller rivers, with lake centrelines. It names and links
+  # its lines by river system, not by river (a tributary carries its main river's name and Wikidata
+  # ID), so every line used was checked, and the others are dropped or relinked in
+  # pipeline/features/river_overrides.yaml (ADR 0011, stage 6). Europe map only.
+  ne_10m_rivers_europe:
+    name: Natural Earth 1:10m rivers and lake centrelines, Europe supplement
+    licence: Public domain
+    access: download
+    version: "5.0.0"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_europe.zip
+    path: natural_earth/ne_10m_rivers_europe.zip
+    extract: true
+    bytes: 599000
+    last_modified: 2021-12-08T00:46:46Z
+    server_md5: 675fdfc3211c3f9fc76583538ac2dd52
+    sha256: c730ccb4cbe21c1f03d006de4032a0dc69ade342de941d10aa1facab59019dbf
+    fetched: 2026-10-01
+
   # Gap-fill only (ADR 0006): rivers Natural Earth lacks, one reviewed entry each in
   # pipeline/features/river_gapfill.yaml. Private use only (docs/licensing.md).
   # Fields: HydroRIVERS Technical Documentation v1.0 (HYRIV_ID, NEXT_DOWN, UPLAND_SKM, ...).
@@ -2492,9 +2510,9 @@ sources:
     query: fetch_rivers
     path: wikidata/asia/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 2948276
-    sha256: c2d8c37495da14720e7eac2219223df87bf13eed094b2d3df2c3bebd8d6139ce
-    fetched: 2026-09-28
+    bytes: 2938576
+    sha256: b83cae9d2af7daa4faeec652d2cb0bab534afda8ab8b98598bd87ccf0fca251b
+    fetched: 2026-10-01
 
   wikidata_terrain_asia:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Asia
@@ -2538,9 +2556,9 @@ sources:
     query: fetch_rivers
     path: wikidata/europe/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 3815887
-    sha256: f63cc17f62caf77632274649585a0761a8357486261edd91f04c60592ac7b6f6
-    fetched: 2026-09-29
+    bytes: 7960760
+    sha256: 85469c5d60b8ddb9b5e4d4f4bebed9e314cfcb5d4d1d41af34b6b7fb3b533cbf
+    fetched: 2026-10-01
 
   wikidata_terrain_europe:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Europe
