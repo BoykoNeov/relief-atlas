@@ -127,6 +127,7 @@ export function RiverPanel({ region, river: r, onPick }: Props) {
       )}
 
       <footer className="note">
+        {r.claims?.map((c) => <p key={c}>{c}</p>)}
         {stated && mapped && (
           <p>
             <sup>1</sup> {km(length.value)} from {SOURCE_NAMES[length.source] ?? length.source}

@@ -31,6 +31,8 @@ export interface Feature {
   in_region: boolean;
   children_complete: boolean;
   countries: string[];
+  /** Notes on claimed land the feature lies in (docs/naming.md, pipeline/features/naming.py). */
+  claims?: string[];
   facts: { mapped_area_km2?: Fact<number>[] };
   source_ids: { gmba: number | null; wikidata: string | null };
   /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`). */
@@ -115,6 +117,8 @@ export interface River {
   tributaries: RiverRef[];
   tributaries_total: number;
   countries: string[];
+  /** Notes on claimed land the feature lies in (docs/naming.md, pipeline/features/naming.py). */
+  claims?: string[];
   sitelinks: number;
   /** Where the selected river's label goes. */
   label: [number, number];
@@ -156,6 +160,8 @@ export interface Terrain {
   /** mapped_area_km2: from the whole outline (source "computed"); the rest as stated in Wikidata. */
   facts: { mapped_area_km2?: Fact<number>[]; area_km2?: Fact<number>[]; elevation_m?: Fact<number>[] };
   countries: string[];
+  /** Notes on claimed land the feature lies in (docs/naming.md, pipeline/features/naming.py). */
+  claims?: string[];
   sitelinks: number;
   source_ids: { wikidata: string | null; ne: number | null; geonames: string | null };
   /** GMBA range that is the same feature (a plateau GMBA also outlines, as its rugged part), or null. */

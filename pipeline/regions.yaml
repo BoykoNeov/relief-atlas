@@ -287,3 +287,64 @@ regions:
     basemap:
       min_zoom: 1
       max_zoom: 6
+
+  # South America, one map (ADR 0012). Stage 1: every source at continent scale, no new hand review yet;
+  # the reviewed fixes of the other regions apply where they reach (overrides, gap-fill rivers).
+  south_america:
+    name: South America
+    # Not "South America": GMBA's own group under it is called that, and the breadcrumb would repeat it.
+    top_name: All of South America
+    top_note: >
+      Groups the mountains of South America with the ranges and islands the mountain inventory used
+      here (GMBA v2) files elsewhere: the Darién highlands on the border with Panama, Trinidad and
+      Tobago under North America's Caribbean islands, the Galápagos, Juan Fernández and Desventuradas
+      Islands under the Pacific, Easter Island under Polynesia, and the Falklands and South Georgia
+      under the Atlantic. The Darién highlands are shown whole, though part of them lies in Panama.
+    # South America, Darién Isthmus Highlands, Trinidad, Tobago, Eastern Pacific Islands (Galápagos,
+    # Juan Fernández, Desventuradas), Easter Island, Falkland Islands, South Georgia.
+    gmba_root: [12161, 17783, 14610, 14609, 19028, 18782, 18899, 14273]
+    mountains:
+      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+    focus:
+      countries: ne_10m_admin_0_countries
+      continent: South America
+      # Natural Earth lists Trinidad and Tobago, Aruba and Curaçao under North America, and South
+      # Georgia (with the South Sandwich Islands) under the open ocean.
+      also: [Trinidad and Tobago, Aruba, Curaçao, South Georgia and the Islands]
+      provinces:
+        # French Guiana, which Natural Earth counts as part of France (in Europe).
+        - source: ne_10m_admin_1
+          admin: France
+          iso: [FR-GF]
+        # Bonaire; Sint Eustatius and Saba, the other Caribbean Netherlands, are in the Leeward Islands.
+        - source: ne_10m_admin_1
+          admin: Caribbean Netherlands
+          iso: [NL-BQ1]
+    bbox: [-112.0, -62.0, -24.0, 16.0]   # rough; to be measured from the app's views
+    peaks:
+      geonames: [geonames_ar, geonames_aw, geonames_bo, geonames_bq, geonames_br, geonames_cl, geonames_co,
+                 geonames_cw, geonames_ec, geonames_fk, geonames_gf, geonames_gs, geonames_gy, geonames_pa,
+                 geonames_pe, geonames_py, geonames_sr, geonames_tt, geonames_uy, geonames_ve]
+      wikidata: wikidata_peaks_south_america
+      natural_earth: ne_10m_elevation_points
+      note: >
+        Peaks listed twice by the sources (a massif next to its own summit, one peak under two
+        spellings or two languages) are not checked by hand yet in South America, so some peaks may
+        appear twice or be drawn away from their summit.
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers_south_america
+      zoom_shift: 2
+      note: >
+        Rivers come from Natural Earth's small-scale map, as it draws and names them: none has been
+        checked by hand yet in South America, and rivers it lacks are not added yet.
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
+      wikidata: wikidata_terrain_south_america
+      note: >
+        Plains, plateaus and deserts in South America are shown as the sources list them: none has been
+        checked by hand yet.
+    basemap:
+      min_zoom: 1
+      max_zoom: 6

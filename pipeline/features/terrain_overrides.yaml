@@ -87,6 +87,15 @@ drop:
       Salt Desert. The regions outline is drawn, as a desert; the shape is the same either way.
       Asia map (ADR 0010).
     checked: 2026-09-28
+  - ne_id: 1159103253
+    name: Salar de Uyuni (Natural Earth regions, class Desert)
+    why: >
+      Natural Earth outlines Salar de Uyuni (Wikidata Q76122, salt flat) twice: a rough outline drawn
+      around it in the regions layer, classed Desert (15,460 km², 68.1-66.7 W, 21.3-19.2 S), and the
+      salt flat in the playas layer (8,514 km², 68.2-67.0 W, 20.7-19.7 S). English Wikipedia gives the
+      salt flat 10,582 km²; the playas outline is nearer, follows the flat, and is its class. The
+      playas outline is drawn, as for Etosha Pan. South America map (ADR 0012).
+    checked: 2026-10-01
   # Asia, stage 4 (ADR 0010): Natural Earth outlines three Siberian highlands as plateaus, with no
   # Wikidata ID. Wikidata classes each as a mountain range, and GMBA draws each as a range with its
   # sub-ranges; mountains come from GMBA only (ADR 0003, as the Hoggar above). Linking them instead

@@ -128,8 +128,10 @@ def read_geonames(sources: list[dict]) -> pd.DataFrame:
 
 
 def read_wikidata(src: dict) -> list[dict]:
+    from pipeline.sources.wikidata import english_from_mul
+
     with raw_file(src).open(encoding="utf-8") as f:
-        return json.load(f)["items"]
+        return english_from_mul(json.load(f)["items"])
 
 
 def read_natural_earth(src: dict, bbox) -> gpd.GeoDataFrame:

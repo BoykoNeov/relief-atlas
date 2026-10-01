@@ -184,6 +184,8 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "children_complete": g in in_region,
             "countries": naming.countries([c.strip() for c in r.CountryISO.split(",")] if text(r.CountryISO) else [],
                                           geoms.get(g)),
+            # Ancestors get none: GMBA's Atlantic Ocean group, above the Falklands, is on the Africa map too.
+            **({"claims": c} if g in in_region and (c := naming.claims(geoms.get(g))) else {}),
             "facts": facts,
             "source_ids": {"gmba": int(g), "wikidata": qid(r.WikiDataUR)},
         })

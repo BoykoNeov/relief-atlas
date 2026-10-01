@@ -7,6 +7,9 @@ Levant. A region with `focus` in pipeline/regions.yaml is instead about:
     overseas (Europe: France's Guiana, Antilles and Réunion, the Dutch Caribbean, Norway's Bouvet
     Island, the Canaries and Madeira, which Africa takes; ADR 0011),
   - less the countries listed in `without` (Europe leaves Russia out and adds its provinces back),
+  - plus the countries listed in `also`, whole, from any continent (South America: Trinidad and
+    Tobago, Aruba and Curaçao, which Natural Earth lists under North America, and South Georgia,
+    under the open ocean; ADR 0012),
   - optionally `provinces`: Natural Earth provinces of one country, chosen by their `region` field
     or by their ISO 3166-2 code (`iso`). Natural Earth lists Russia under Europe; Asia adds its
     Urals, Siberian and Far Eastern federal districts (ADR 0010), Europe the others and Turkey's
@@ -66,20 +69,21 @@ def build_focus(region: dict):
     src = manifest()[cfg["countries"]]
     z = raw_file(src)
     countries = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=["CONTINENT", "ADMIN"])
-    unknown = set(cfg.get("without", [])) - set(countries["ADMIN"])
+    unknown = set(cfg.get("without", []) + cfg.get("also", [])) - set(countries["ADMIN"])
     if unknown:
         raise ValueError(f"no Natural Earth countries named {sorted(unknown)}")
     chosen = countries[(countries["CONTINENT"] == cfg["continent"]) & ~countries["ADMIN"].isin(cfg.get("without", []))]
     continent = shapely.union_all(shapely.make_valid(chosen.geometry.values))
     if clip := cfg.get("clip"):
         continent = shapely.clip_by_rect(continent, *clip)
-    parts = [continent]
+    parts = [continent, *shapely.make_valid(countries[countries["ADMIN"].isin(cfg.get("also", []))].geometry.values)]
     for prov in _as_list(cfg.get("provinces")):
         parts.append(provinces(prov))
-    islands = shapely.union_all(read_outlines(cfg.get("islands", [])).geometry.values)
-    near = islands.buffer(ISLAND_REACH_DEG)
-    island_land = shapely.intersection(read_land(near.bounds), near)
-    land = shapely.union_all([*parts, island_land])
+    if cfg.get("islands"):
+        islands = shapely.union_all(read_outlines(cfg["islands"]).geometry.values)
+        near = islands.buffer(ISLAND_REACH_DEG)
+        parts.append(shapely.intersection(read_land(near.bounds), near))
+    land = shapely.union_all(parts)
     if cfg.get("exclude"):
         cut = shapely.union_all(read_outlines(cfg["exclude"]).geometry.values)
         land = shapely.union_all([g for g in shapely.get_parts(land) if not shapely.intersects(g, cut)])

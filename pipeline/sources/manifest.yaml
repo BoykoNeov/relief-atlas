@@ -2480,6 +2480,21 @@ sources:
     sha256: efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05
     fetched: 2026-09-28
 
+  # Contested places with a naming rule in docs/naming.md (pipeline/features/naming.py): the panel notes
+  # the other side's claim and name (South America: the Falklands, South Georgia and the South Sandwich
+  # Islands, claimed by Argentina; Guyana west of the Essequibo, claimed by Venezuela; ADR 0012).
+  ne_10m_admin_0_disputed_areas:
+    name: Natural Earth 1:10m admin 0 breakaway and disputed areas
+    licence: Public domain
+    access: download
+    version: "5.1.1"
+    url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_disputed_areas.zip
+    path: natural_earth/ne_10m_admin_0_disputed_areas.zip
+    extract: true
+    bytes: 215221
+    sha256: a250c1cf8ab68898399928a1fa1d5c242eb4de6335cb51a7f7a7f12a9f3c8438
+    fetched: 2026-10-01
+
   # Asia (region asia, ADR 0010): the same queries as Africa's, over Asia's countries. Country IDs
   # found from their ISO codes (P297) on 2026-09-28, not recalled: the 51 countries and territories
   # GeoNames has dumps for, Greece (GMBA files some Aegean islands under the Anatolian highlands),
@@ -2574,3 +2589,310 @@ sources:
     sha256: ee3732f4b28193d05c5d681dae85980f9d583d9affdc5ba24646160cae5163a5
     fetched: 2026-09-29
 
+  # South America (region south_america, ADR 0012). Checksums recorded after the first download.
+  # Panama for the Darién highlands, which reach it (ADR 0012).
+  geonames_ar:
+    name: GeoNames country dump, Argentina
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AR.zip
+    extract: true
+    bytes: 1908271
+    sha256: a50e67184c9c4c10145526a8273bc0ff9f1317eb5f7c0cbfc51d8ac837061e2e
+    fetched: 2026-10-01
+
+  geonames_aw:
+    name: GeoNames country dump, Aruba
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AW.zip
+    extract: true
+    bytes: 18295
+    sha256: 8cf8bd39806d0b58511dae17e07835aee0cdcb78fd376ff0c6389d44c316feba
+    fetched: 2026-10-01
+
+  geonames_bo:
+    name: GeoNames country dump, Bolivia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BO.zip
+    extract: true
+    bytes: 1073550
+    sha256: da51e5db90853a8e890668e46c7c922130d1c84ffdee1a36a61871e3d13e77c6
+    fetched: 2026-10-01
+
+  geonames_bq:
+    name: GeoNames country dump, Caribbean Netherlands (Bonaire, Sint Eustatius, Saba)
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BQ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BQ.zip
+    extract: true
+    bytes: 23922
+    sha256: d9c0745d51681ad3a1f99b78af1d4cfcbf39ec61544978abf5afde21b25d6a59
+    fetched: 2026-10-01
+
+  geonames_br:
+    name: GeoNames country dump, Brazil
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BR.zip
+    extract: true
+    bytes: 7177281
+    sha256: b7c122fc46782e7f44a35215616a2dcb2371dbf14b54f85cf9550139762137b4
+    fetched: 2026-10-01
+
+  geonames_cl:
+    name: GeoNames country dump, Chile
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CL.zip
+    extract: true
+    bytes: 1421407
+    sha256: b97d10d82ee0a489d6fad6460be58212494ece75e4a882ac498c13178bb895c1
+    fetched: 2026-10-01
+
+  geonames_co:
+    name: GeoNames country dump, Colombia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CO.zip
+    extract: true
+    bytes: 2248809
+    sha256: 422d378408aec9f41dca992abd4ade60f4d53657f78941fe023984448991b968
+    fetched: 2026-10-01
+
+  geonames_cw:
+    name: GeoNames country dump, Curaçao
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CW.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CW.zip
+    extract: true
+    bytes: 18034
+    sha256: be877a0591e89480b3fc2e619421479b2f4e7e314d0f0e3d3774db67277e7e1d
+    fetched: 2026-10-01
+
+  geonames_ec:
+    name: GeoNames country dump, Ecuador
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/EC.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/EC.zip
+    extract: true
+    bytes: 633370
+    sha256: 0a551914efe913a9f764043a7db645a4f97a80176956e01ab62983bcf20b25dc
+    fetched: 2026-10-01
+
+  geonames_fk:
+    name: GeoNames country dump, Falkland Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/FK.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/FK.zip
+    extract: true
+    bytes: 39573
+    sha256: 2b9aac57045f4c34ed16301411022c7340c4127d2be187fdec40f8e51280a323
+    fetched: 2026-10-01
+
+  geonames_gf:
+    name: GeoNames country dump, French Guiana
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GF.zip
+    extract: true
+    bytes: 118913
+    sha256: 634a4174df4148f2e5173ac8e73d0bc27a0c0aed289012835965f179aff1c196
+    fetched: 2026-10-01
+
+  geonames_gs:
+    name: GeoNames country dump, South Georgia and the South Sandwich Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GS.zip
+    extract: true
+    bytes: 36519
+    sha256: b06cc09b12cfe67a4893b20a3b671c0ac9d585353a5af0aba8936d34d70b5221
+    fetched: 2026-10-01
+
+  geonames_gy:
+    name: GeoNames country dump, Guyana
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GY.zip
+    extract: true
+    bytes: 174049
+    sha256: 3e05375027884ffc2cce08f47c738842af7ca68f9656dc977650016fdfac6990
+    fetched: 2026-10-01
+
+  geonames_pa:
+    name: GeoNames country dump, Panama
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PA.zip
+    extract: true
+    bytes: 931930
+    sha256: e3e6308a2c46c35eb01a2add6cc61906386a7edb4db55f87eb573de15a7c69f9
+    fetched: 2026-10-01
+
+  geonames_pe:
+    name: GeoNames country dump, Peru
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PE.zip
+    extract: true
+    bytes: 3087236
+    sha256: 9edb9fa3e9e3e59787bc1790fe1338d06f2ad99cd793c3d80a044ce0c0b603e9
+    fetched: 2026-10-01
+
+  geonames_py:
+    name: GeoNames country dump, Paraguay
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PY.zip
+    extract: true
+    bytes: 551326
+    sha256: 7b86e219cfbc23343c1782c81c3dc6c9346ed4acb728a6e59e86198f04e3711f
+    fetched: 2026-10-01
+
+  geonames_sr:
+    name: GeoNames country dump, Suriname
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SR.zip
+    extract: true
+    bytes: 83050
+    sha256: e2e4ca55694dfb1afcbbc717b2df03680d0ace7427cf0af9ea7e2e4b1042e90d
+    fetched: 2026-10-01
+
+  geonames_tt:
+    name: GeoNames country dump, Trinidad and Tobago
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TT.zip
+    extract: true
+    bytes: 68424
+    sha256: a809bbe587fd66baa2c3930ba81f5443936cda80df10bc56e124ef97b5a8d739
+    fetched: 2026-10-01
+
+  geonames_uy:
+    name: GeoNames country dump, Uruguay
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/UY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/UY.zip
+    extract: true
+    bytes: 276105
+    sha256: 2df283fc17f36e9c52f4b59c3e8584a136f7703810dc3dd078a34a77a5b115ff
+    fetched: 2026-10-01
+
+  geonames_ve:
+    name: GeoNames country dump, Venezuela
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/VE.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/VE.zip
+    extract: true
+    bytes: 1824593
+    sha256: d74463f8f38262260ac2204207139737e9b628053961d7f11a4763fe801c81b8
+    fetched: 2026-10-01
+
+  # South America (ADR 0012): the same queries as Africa's. Country IDs found from their ISO codes (P297)
+  # on 2026-10-01, not recalled. Wikidata gives most peaks of French Guiana France (Q142), of the
+  # Falklands and South Georgia the United Kingdom (Q145), of Bonaire the Netherlands (Q55) (counted
+  # in boxes around them, 2026-10-01), so those three are listed too; only peaks inside the region's
+  # ranges are kept (peaks.py).
+  wikidata_peaks_south_america:
+    name: Wikidata mountains, summits and volcanoes in South America
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_peaks
+    path: wikidata/south_america/peaks.json
+    classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302]   # as wikidata_peaks_africa
+    countries: &south_america_countries [Q414, Q750, Q155, Q298, Q739, Q736, Q734, Q419, Q733, Q730, Q77,
+                Q717, Q3769, Q9648, Q35086, Q754, Q21203, Q25279, Q27561, Q804, Q142, Q145, Q55]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 17072972
+    sha256: 6b02a305f4f08f2ce8b9fc3783149211928f83f33bbe428703855f910c34e859
+    fetched: 2026-10-01
+
+  wikidata_rivers_south_america:
+    name: Wikidata rivers drawn on the South America map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/south_america/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 598687
+    sha256: 482ecde0c8920131661c945dac560731fa282396ced96bf7a56ce13e87696280
+    fetched: 2026-10-01
+
+  wikidata_terrain_south_america:
+    name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in South America
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_terrain
+    path: wikidata/south_america/terrain.json
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
+    countries: *south_america_countries
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1562361
+    sha256: 0a42cdc5599272f38d29153711d5e7b7ce6da88222a5f73493f6af229a9c0745
+    fetched: 2026-10-01

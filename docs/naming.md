@@ -22,7 +22,29 @@ Decided by the owner, 2026-09-29: "Crimea is Crimea".
 On the Europe map (2026-09-29) this changes two features: the Crimean Mountains (GMBA: UKR) and the
 Southwestern Plain (Wikidata: Ukraine, Russia) both read "Crimea".
 
+## The Falklands, South Georgia and Essequibo
+
+Decided by the owner, 2026-10-01 (ADR 0012): the English name, the other side's name in a note.
+
+- The islands are the **Falkland Islands**, and **South Georgia and the South Sandwich Islands**, as
+  the sources name them, in every panel and quiz. Features on them keep their own names (West
+  Falkland, Mount Usborne). The panel notes that Argentina claims them, and that it calls the Falklands
+  the **Islas Malvinas** (South Georgia: Islas Georgias del Sur y Sandwich del Sur).
+- Guyana's land west of the Essequibo River is shown as **Guyana's**, as the sources give it. The panel
+  notes that Venezuela claims it and calls it **Guayana Esequiba**.
+- The claimed land is Natural Earth's disputed-areas layer (`ne_10m_admin_0_disputed_areas`: "Falkland
+  Is.", "S. Georgia", "S. Sandwich Is.", "West of Essequibo River"). A range, river or plain or plateau
+  gets the note when more than a sliver of it lies there (as for Crimea: 10 km² of an outline, 1 km of a
+  line, or the point itself), so the Guiana Highlands and South America itself carry the Essequibo note.
+  Peaks carry no note of their own; their range's panel has it.
+- Applied in the pipeline (`pipeline/features/naming.py`, `claims`); the countries line is unchanged.
+- These features may appear in quizzes.
+
 ## Not yet decided
 
 Other contested names (seas such as the Sea of Japan or the Persian Gulf, disputed regions) have no
-entry yet and stay out of quizzes until they do.
+entry yet and stay out of quizzes until they do. On the South America map these include the smaller
+border disputes in Natural Earth's disputed-areas layer: the Tigri Area (Courantyne headwaters, Guyana
+and Suriname), the Lawa headwaters (French Guiana and Suriname), the Corner of Artigas and the Brazilian
+Island (Brazil and Uruguay), the Southern Patagonian Ice Field (Chile and Argentina; Natural Earth lists it
+as a country of its own) and Bird Island (Isla Aves, Venezuela's).

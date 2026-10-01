@@ -156,6 +156,7 @@ export function TerrainPanel({ region, terrain: t, onPick }: Props) {
       )}
 
       <footer className="note">
+        {t.claims?.map((c) => <p key={c}>{c}</p>)}
         {notes.map((n, i) => (
           <p key={n.key}>
             <sup>{i + 1}</sup> {n.text}

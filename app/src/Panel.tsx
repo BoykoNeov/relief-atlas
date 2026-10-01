@@ -177,6 +177,7 @@ export function Panel({ region, selected, onPick }: Props) {
       )}
 
       <footer className="note">
+        {f.claims?.map((c) => <p key={c}>{c}</p>)}
         {noted.map((p, i) => (
           <p key={p.id}>
             <sup>{i + 1}</sup> {peakName(p)}: {metres(peakHeight(p)!.value)} from {SOURCE_NAMES[peakHeight(p)!.source]};

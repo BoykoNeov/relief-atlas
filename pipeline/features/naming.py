@@ -8,6 +8,11 @@ the feature that lies in Crimea. A feature that also lies in that country outsid
 Crimea's land is Natural Earth's provinces Crimea (UA-43) and Sevastopol (UA-40), which its
 countries layer files under Russia. Used by gmba.py, rivers.py and terrain.py; peaks carry no
 countries.
+
+Claimed land (owner's choice, 2026-10-01, ADR 0012): a feature keeps the English name and the countries
+its sources give, and the panel notes the other side's claim and name (`claims`): the Falklands, South
+Georgia and the South Sandwich Islands, which Argentina claims, and Guyana west of the Essequibo River,
+which Venezuela claims. The claimed land is Natural Earth's disputed-areas layer.
 """
 
 from __future__ import annotations
@@ -33,7 +38,7 @@ MIN_KM = 1
 GEOD = Geod(ellps="WGS84")
 
 
-def _admin(path_key: str, where: str, columns: list[str]):
+def _admin(path_key: str, where: str | None, columns: list[str]):
     z = raw_file(manifest()[path_key])
     return pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=columns, where=where)
 
@@ -56,6 +61,46 @@ def outside_crimea() -> dict:
     for name, geom in zip(c["ADMIN"], c.geometry.values):
         out[name] = shapely.difference(shapely.make_valid(geom), crimea())
         shapely.prepare(out[name])
+    return out
+
+
+# Natural Earth's disputed areas (BRK_NAME) with a rule in docs/naming.md, and the panel's note for a
+# feature lying in them.
+CLAIMS = {
+    "Falkland Is.": "Argentina claims the Falkland Islands and calls them the Islas Malvinas.",
+    "S. Georgia": "Argentina claims South Georgia and the South Sandwich Islands (in Spanish, Islas Georgias "
+                  "del Sur y Sandwich del Sur).",
+    "S. Sandwich Is.": "Argentina claims South Georgia and the South Sandwich Islands (in Spanish, Islas "
+                       "Georgias del Sur y Sandwich del Sur).",
+    "West of Essequibo River": "Venezuela claims the part of Guyana west of the Essequibo River, which it "
+                               "calls Guayana Esequiba.",
+}
+
+
+@lru_cache(maxsize=1)
+def claimed() -> list[tuple]:
+    """(land, note) for each disputed area in CLAIMS."""
+    d = _admin("ne_10m_admin_0_disputed_areas", None, ["BRK_NAME"])
+    missing = set(CLAIMS) - set(d["BRK_NAME"])
+    if missing:
+        raise ValueError(f"Natural Earth disputed areas {sorted(missing)} not found")
+    out = []
+    for name, geom in zip(d["BRK_NAME"], d.geometry.values):
+        if name in CLAIMS:
+            land = shapely.make_valid(geom)
+            shapely.prepare(land)
+            out.append((land, CLAIMS[name]))
+    return out
+
+
+def claims(geom) -> list[str]:
+    """The notes on claimed land for a feature (EPSG:4326): one per claim more than a sliver of it lies in."""
+    if geom is None:
+        return []
+    out = []
+    for land, note in claimed():
+        if shapely.intersects(land, geom) and lies_in(geom, land) and note not in out:
+            out.append(note)
     return out
 
 

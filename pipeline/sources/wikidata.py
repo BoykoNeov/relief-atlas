@@ -147,6 +147,25 @@ def point(wkt: str) -> list[float]:
     return [float(lon), float(lat)]
 
 
+# Wikidata's "mul" label is an item's name in every language that has none of its own; names spelt
+# the same in many languages are moved there (the Pantanal has no English label, only "mul"). Snapshots
+# that ask for it (South America's, ADR 0012) store it as fetched; readers take it as English where
+# English is missing, and drop it.
+MUL = "mul"
+
+
+def english_from_mul(snapshot):
+    """`snapshot`'s items (a list, or a dict with `items` and `others`) with "mul" labels taken as English
+    where an item has no English label, in place; returns `snapshot`."""
+    items = snapshot if isinstance(snapshot, list) else [*snapshot["items"], *snapshot.get("others", {}).values()]
+    for it in items:
+        labels = it.get("labels") or {}
+        if MUL in labels:
+            labels.setdefault("en", labels[MUL])
+            del labels[MUL]
+    return snapshot
+
+
 def needs_label(item: dict) -> bool:
     return item["sitelinks"] > 0 or item["height_m"] is not None or not item["geonames"]
 

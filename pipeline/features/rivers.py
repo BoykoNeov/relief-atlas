@@ -196,8 +196,10 @@ def read_natural_earth(src: dict | list[dict], bbox=None, overrides: dict | None
 
 
 def read_wikidata(src: dict) -> dict:
+    from pipeline.sources.wikidata import english_from_mul
+
     with raw_file(src).open(encoding="utf-8") as f:
-        return json.load(f)
+        return english_from_mul(json.load(f))
 
 
 def hydrorivers_ids(cfg: dict) -> list[str]:
@@ -576,6 +578,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
             "tributaries": [ref(q) for q in tribs[:TOP_TRIBUTARIES]],
             "tributaries_total": len(tribs),
             "countries": naming.countries([label(others.get(q)) or q for q in it["countries"]], r["geometry"]),
+            **({"claims": c} if (c := naming.claims(r["geometry"])) else {}),
             "sitelinks": it["sitelinks"],
             "label": label_point(geom),
             "source_ids": {"wikidata": r["wikidata"], "ne": r.get("ne_ids", []),

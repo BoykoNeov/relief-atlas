@@ -189,8 +189,10 @@ def wanted_qids(snapshot: str) -> list[str]:
 
 
 def read_wikidata(src: dict) -> dict:
+    from pipeline.sources.wikidata import english_from_mul
+
     with raw_file(src).open(encoding="utf-8") as f:
-        return json.load(f)
+        return english_from_mul(json.load(f))
 
 
 # --- building ------------------------------------------------------------------------------------
@@ -404,6 +406,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "facts": f["facts"],
             "countries": naming.countries([country(q) for q in it.get("countries") or []],
                                           f["outline"] if f["outline"] is not None else shapely.Point(f["label"])),
+            **({"claims": c} if (c := naming.claims(f["outline"] if f["outline"] is not None
+                                                     else shapely.Point(f["label"]))) else {}),
             "sitelinks": it.get("sitelinks", 0),
             "source_ids": {"wikidata": f["wikidata"], "ne": f["ne_id"], "geonames": f["geonames"]},
             "range": f["range"],
