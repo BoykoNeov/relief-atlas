@@ -415,7 +415,7 @@ def test_europe_supplement_read_with_its_fixes():
     # The "Vrbas" line was linked to an item with no English label.
     assert by_id[1159114745] == "Q126712"
     # Pieces of main-file lines that are other rivers: the Tara above Šćepan Polje, the Werra above
-    # Hann. Münden (the supplement's Weser); the Breg, cut off the Danube, is dropped and traced.
+    # Hann. Münden; the Breg, cut off the Danube, is dropped and traced.
     pieces = ne[ne["piece_of"] > 0]
     assert set(pieces.loc[pieces["piece_of"] == 1159128273, "wikidataid"]) == {"Q730378"}
     assert set(pieces.loc[pieces["piece_of"] == 1159122705, "wikidataid"]) == {"Q6424"}

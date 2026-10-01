@@ -5658,7 +5658,7 @@ rivers:
     note: >-
       The Breg from Furtwangen to Donaueschingen, where it and the Brigach form the Danube (Wikidata's
       mouth point, 1.4 km off), up the larger branch. Wikidata's source point lies 3 km from the nearest
-      stream, which drains to the Rhine in HydroRIVERS. The Europe file's Danube line, which starts at
+      stream, which drains to the Rhine in HydroRIVERS. Natural Earth's Danube line, which starts at
       the Breg's source, is cut at Donaueschingen (river_overrides.yaml).
   - wikidata: Q81773
     name: Hérault

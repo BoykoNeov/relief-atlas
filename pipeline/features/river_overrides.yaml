@@ -1288,12 +1288,12 @@ split:
       trace of the Black Drin ran 95% along it.
     checked: 2026-10-01
   - ne_id: 1159122705
-    name: "Werra (the Europe file's Weser above Hann. Münden)"
+    name: "Werra (Natural Earth's Weser above Hann. Münden)"
     at: [9.64847, 51.4213]
     piece: [10.978, 50.487]
     wikidata: Q6424
     why: >
-      The Europe file's Weser line runs on above Hann. Münden, where the Werra and the Fulda form the
+      Natural Earth's Weser line runs on above Hann. Münden, where the Werra and the Fulda form the
       Weser (Wikidata's Werra mouth point, 0.3 km from the line), up the Werra to its source. A trace
       of the Werra ran 90% along it.
     checked: 2026-10-01
@@ -1374,12 +1374,12 @@ split:
       to its head near Preševo. A trace of the South Morava ran 84% along it.
     checked: 2026-10-01
   - ne_id: 1159118769
-    name: "Danube: the Breg (the Europe file's Danube above Donaueschingen)"
+    name: "Danube: the Breg (Natural Earth's Danube above Donaueschingen)"
     at: [8.52028, 47.95097]
     piece: [8.179, 48.094]
     wikidata: null
     why: >
-      The Europe file's Danube line starts at the Breg's source and runs down the Breg to
+      Natural Earth's Danube line starts at the Breg's source and runs down the Breg to
       Donaueschingen, where the Breg and the Brigach form the Danube (Wikidata's Breg mouth point, 1.8
       km from the line). The piece above it is the Breg. It is dropped and the Breg traced from
       HydroRIVERS instead: a piece keeps its line's width and first zoom, here the Danube's.
