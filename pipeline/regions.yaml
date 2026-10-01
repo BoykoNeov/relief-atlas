@@ -320,7 +320,7 @@ regions:
         - source: ne_10m_admin_1
           admin: Caribbean Netherlands
           iso: [NL-BQ1]
-    bbox: [-112.0, -62.0, -24.0, 16.0]   # rough; to be measured from the app's views
+    bbox: [-112.0, -62.0, -24.0, 16.0]   # Easter Island 109.4 W .. South Sandwich Is. 26.2 W, 59.5 S .. Isla Aves 15.7 N; the app draws the land beyond it pale
     peaks:
       geonames: [geonames_ar, geonames_aw, geonames_bo, geonames_bq, geonames_br, geonames_cl, geonames_co,
                  geonames_cw, geonames_ec, geonames_fk, geonames_gf, geonames_gs, geonames_gy, geonames_pa,
