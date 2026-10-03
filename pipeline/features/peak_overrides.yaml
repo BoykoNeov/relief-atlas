@@ -2403,7 +2403,7 @@ same_peak:
   - keys: [geonames:3968984, wikidata:Q21807156, wikidata:Q375528]
     why: >-
       Macizo de Larancagua (5,520 m) and GeoNames' Cerro Laram Khaua with its bot item (no
-      height), 120 m apart: Larancagua is the Spanish spelling of the Aymara Laram Q'awa.
+      height), 120 m apart: Wikidata's Quechua label for Larancagua is Laram Q'awa.
   - keys: [geonames:3928478, wikidata:Q31508380, wikidata:Q2812161]
     why: >-
       Solimana (6,093 m) and GeoNames' Nevado Solimana with its bot item (6,093 m), 50 m
@@ -2439,8 +2439,10 @@ same_peak:
       Sitaq (5,304 m) and GeoNames' Nevado Citac with its bot item (5,304 m), 10 m apart.
   - keys: [geonames:3835062, wikidata:Q6409298, wikidata:Q312932]
     why: >-
-      Caldera del Atuel (5,189 m, the volcanic complex, at the point and height of Sosneado,
-      its summit) and GeoNames' Cerro Sosneado with its item, 90 m apart.
+      Cerro Sosneado (GeoNames, with its item; no height) and Wikidata's Caldera del Atuel,
+      classed a mountain, with a height of 5,189 m, at Sosneado's point (90 m away). The
+      caldera lies beside Sosneado (English Wikipedia); the peak is named Cerro Sosneado
+      (name).
   - keys: [geonames:6664085, wikidata:Q31719207, wikidata:Q15059216]
     why: >-
       Kikash (5,338 m) and GeoNames' Cerro Quicash with its bot item (5,338 m), 1.7 km apart.
@@ -2505,8 +2507,9 @@ same_peak:
       apart.
   - keys: [geonames:3948797, wikidata:Q31573041, wikidata:Q13635671]
     why: >-
-      Jatunhuma (6,093 m), also called Pico Tres, and GeoNames' Nevado Pico Tres with its bot
-      item (no height), 40 m apart. Callangate, 450 m away, stays.
+      Jatunhuma (6,093 m) and GeoNames' Nevado Pico Tres with its bot item (no height), 40 m
+      apart: English Wikipedia gives Pico Tres as another name of Jatunhuma. Callangate, 450 m
+      away, stays.
   - keys: [geonames:3873016, wikidata:Q1055833, geonames:3950109, wikidata:Q23657918]
     why: >-
       Cerro El Roble (2,222 m) and GeoNames' Cerro del Roble with its bot item (2,222 m), 600
@@ -2514,7 +2517,7 @@ same_peak:
   - keys: [geonames:3902605, wikidata:Q21793761, wikidata:Q18394311]
     why: >-
       Thuru (5,179 m) and GeoNames' Cerro Toro with its bot item (no height), 40 m apart:
-      thuru is the Aymara spelling.
+      English Wikipedia gives Toro as another spelling of Thuru.
   - keys: [geonames:3894699, wikidata:Q1089657, geonames:3943165, wikidata:Q34885172]
     why: >-
       Chupiquiña (5,789 m) and GeoNames' Nevado Chupiquiña with its bot item (no height), 990
@@ -2562,7 +2565,8 @@ same_peak:
       Pico Oriental twice in GeoNames (2,548 m), 10 m apart.
   - keys: [geonames:3638402, wikidata:Q31556147, geonames:3648105, wikidata:Q213704, ne:1159108707]
     why: >-
-      La Columna is Pico Bolívar's old name (4,978 m), 190 m apart.
+      GeoNames' La Columna with its bot item and Pico Bolívar (4,978 m both), 190 m apart:
+      Wikidata gives La Columna as another name of Pico Bolívar.
   - keys: [wikidata:Q3373724, wikidata:Q6067725]
     why: >-
       Payún (3,838 m, a French-article item) and Payún Liso (no height), 440 m apart: one
@@ -4587,6 +4591,11 @@ draw_at:
 # of its records. The name must be one the peak's own records give (a GeoNames name or alternate
 # name, a Wikidata label, a Natural Earth name), or the build stops; the entry picks, never invents.
 # The build prints a note when the rule already gives the name, so the entry can be removed.
-# None needed now. The first, Mount Hermon for "Mount Hermon Summit", went when Hermon's own
+# The first, Mount Hermon for "Mount Hermon Summit", went when Hermon's own
 # Wikidata item entered the Asia snapshot (ADR 0010, stage 6).
-name: []
+name:
+  - key: geonames:3835062
+    name: Cerro Sosneado
+    why: >-
+      The caldera item, the best-known record, would name the summit Caldera del Atuel;
+      Sosneado is the volcano at this point.
