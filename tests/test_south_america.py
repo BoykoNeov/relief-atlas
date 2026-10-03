@@ -5,10 +5,12 @@ when the data is not fetched."""
 
 from __future__ import annotations
 
+import json
+
 import pytest
 import shapely
 
-from pipeline.config import load_region
+from pipeline.config import OUT, load_region
 from pipeline.features import gmba, naming, rivers
 from pipeline.features.peaks import raw_file
 
@@ -103,3 +105,29 @@ def test_mul_label_is_english_only_where_english_is_missing():
     assert snap["others"]["Q2"]["labels"] == {"en": "Bolivia"}
     items = [{"labels": {"mul": "Aconcagua"}}]                      # peaks: a bare list of items
     assert english_from_mul(items) == [{"labels": {"en": "Aconcagua"}}]
+
+
+# --- peaks (ADR 0012, stage 2) -----------------------------------------------------------------------
+
+PEAKS_OUT = OUT / "south_america" / "peaks.json"
+
+
+@pytest.mark.skipif(not PEAKS_OUT.exists(), reason="South America peaks not built")
+def test_volcanic_cones_and_reviewed_duplicates():
+    with PEAKS_OUT.open(encoding="utf-8") as f:
+        index = json.load(f)
+    by_wd = {}
+    for p in index["peaks"]:
+        by_wd.setdefault(p["source_ids"]["wikidata"], []).append(p)
+    with (OUT / "south_america" / "mountains.json").open(encoding="utf-8") as f:
+        ranges = {m["name"]: m["id"] for m in json.load(f)["features"]}
+    # GeoNames files Lanín as a volcanic cone (CONE); it counts as a peak and tops its range.
+    [lanin] = by_wd["Q389121"]
+    assert lanin["source_ids"]["geonames"] == 3849737 and lanin["kind"] == "volcano"
+    assert index["ranges"][ranges["Northern Patagonian Andes (nn)"]]["highest_point"] == lanin["id"]
+    # A peak in Wikidata twice, the bot item made from GeoNames' Spanish record merged by hand.
+    assert len(by_wd["Q2812161"]) == 1 and "Q31508380" not in by_wd  # Solimana
+    # Mocho-Choshuenco is drawn at El Mocho, its higher summit; Choshuenco is a peak of its own.
+    [mocho] = by_wd["Q3132346"]
+    assert mocho["source_ids"]["geonames"] == 11900882
+    assert [p for p in index["peaks"] if p["source_ids"]["geonames"] == 3870941]

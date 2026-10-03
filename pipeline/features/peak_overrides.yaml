@@ -2390,6 +2390,251 @@ same_peak:
       Sernek Dağı and Sernek Dağı (no height), two items made by a bot from GeoNames, their points
       140 m apart on one top (Copernicus 1,983 m). GeoNames' two records, rounded to whole minutes,
       are 1.4 and 4.4 km away.
+  # South America (ADR 0012, stage 2). Reviewed as Asia's stage 3: pairs in which one record is among
+  # the five highest peaks of a range, within 3 km and 40 m of height (or 1.5 km where one has no
+  # height), and every Natural Earth elevation point that matched no other record, all read after
+  # GeoNames' volcanic cones were counted as peaks. Most are a peak in Wikidata twice: an item with
+  # articles, often under its Quechua or Aymara spelling (Sitaq, Ch'ila, Putkaqucha), and an item made
+  # by a bot from GeoNames' Spanish record (Nevado Citac, Cerro Chila, Nevado Putcacocha). Distinct
+  # named summits of one mountain stay (Siula Grande and Chico, Simón Bolívar and Cristóbal Colón,
+  # Macho and Huayna Jatunari), as do different names at one point where nothing shows them to be
+  # one mountain (Lanín and GeoNames' Cerro Paimún, Yarupac and Cerro Caudalosa). The last four
+  # entries are duplicates the volcanic cones brought on the Africa and Asia maps.
+  - keys: [geonames:3968984, wikidata:Q21807156, wikidata:Q375528]
+    why: >-
+      Macizo de Larancagua (5,520 m) and GeoNames' Cerro Laram Khaua with its bot item (no
+      height), 120 m apart: Larancagua is the Spanish spelling of the Aymara Laram Q'awa.
+  - keys: [geonames:3928478, wikidata:Q31508380, wikidata:Q2812161]
+    why: >-
+      Solimana (6,093 m) and GeoNames' Nevado Solimana with its bot item (6,093 m), 50 m
+      apart.
+  - keys: [geonames:6380596, wikidata:Q31695169, wikidata:Q1928597]
+    why: >-
+      Chopicalqui (6,354 m) and GeoNames' Nevados Chopicallqui with its bot item (6,354 m),
+      110 m apart.
+  - keys: [wikidata:Q1632785, wikidata:Q31741697]
+    why: >-
+      Huandoy (6,395 m) and Nevado Huanday, a bot item without height, 1.4 km apart: one name
+      spelt two ways.
+  - keys: [geonames:3670563, wikidata:Q233351, ne:1159106509, geonames:9255318, wikidata:Q23730859]
+    why: >-
+      Nevado del Ruiz (5,389 m) and GeoNames' Nevado Del Ruiz Volcano with its bot item (no
+      height), 960 m apart.
+  - keys: [geonames:6307315, wikidata:Q31665003, wikidata:Q25054151]
+    why: >-
+      Lasu Tumi (5,200 m) and GeoNames' Nevado Lazo Tumi with its bot item (5,165 m), 110 m
+      apart.
+  - keys: [geonames:3948751, wikidata:Q31572803, wikidata:Q13190358]
+    why: >-
+      Pomanota (5,516 m) and GeoNames' Nevado Pumanota with its bot item (no height), 60 m
+      apart.
+  - keys: [geonames:3945256, wikidata:Q31560576, wikidata:Q8537841]
+    why: >-
+      Casiri (5,647 m) and GeoNames' Cerro Casiri with its bot item (5,631 m), 90 m apart.
+  - keys: [geonames:3953247, wikidata:Q31597219, wikidata:Q13189360]
+    why: >-
+      Ch'ila (5,654 m) and GeoNames' Cerro Chila with its bot item (5,655 m), 50 m apart.
+  - keys: [geonames:3942995, wikidata:Q31554072, wikidata:Q13190818]
+    why: >-
+      Sitaq (5,304 m) and GeoNames' Nevado Citac with its bot item (5,304 m), 10 m apart.
+  - keys: [geonames:3835062, wikidata:Q6409298, wikidata:Q312932]
+    why: >-
+      Caldera del Atuel (5,189 m, the volcanic complex, at the point and height of Sosneado,
+      its summit) and GeoNames' Cerro Sosneado with its item, 90 m apart.
+  - keys: [geonames:6664085, wikidata:Q31719207, wikidata:Q15059216]
+    why: >-
+      Kikash (5,338 m) and GeoNames' Cerro Quicash with its bot item (5,338 m), 1.7 km apart.
+  - keys: [geonames:6306765, wikidata:Q13191166, wikidata:Q31544774]
+    why: >-
+      Waqurunchu (5,723 m) and Cerro Huagaruncho, a bot item without height, 50 m apart.
+  - keys: [geonames:6306773, wikidata:Q34885434, wikidata:Q20084417]
+    why: >-
+      Ñawsaqucha (5,152 m) and GeoNames' Nevado Ñausacocha with its bot item (5,152 m), one
+      point.
+  - keys: [geonames:3928950, wikidata:Q31509767, wikidata:Q2652409]
+    why: >-
+      Sara Sara (5,505 m) and GeoNames' Nevado Sara Sara with its bot item (5,505 m), 740 m
+      apart.
+  - keys: [geonames:6402714, wikidata:Q31712899, wikidata:Q119078]
+    why: >-
+      Jirishanca (6,094 m) and GeoNames' Nevado Jirishjanca with its bot item (6,094 m).
+      Jirishanca's Wikidata point lies 40 m from Yerupajá Chico's, 1.7 km off; Yerupajá Chico
+      stays.
+  - keys: [geonames:6674023, wikidata:Q31731714, wikidata:Q13190390]
+    why: >-
+      Putkaqucha (5,236 m) and GeoNames' Nevado Putcacocha with its bot item (5,236 m), 210 m
+      apart.
+  - keys: [geonames:11792711, wikidata:Q25204278]
+    why: >-
+      Uma Jalsu (4,362 m) and GeoNames' Cerro Uma Jaiso (no height), 60 m apart.
+  - keys: [geonames:3697852, wikidata:Q34894648, wikidata:Q5180171]
+    why: >-
+      Coñocranra and GeoNames' Cerro Coñocrangra with its bot item (no height), 1.4 km apart:
+      one name spelt two ways. Cerro Rima Rima and Cerro Tres Cruces nearby stay.
+  - keys: [geonames:3968614, wikidata:Q31648761, wikidata:Q13190535]
+    why: >-
+      Rajuntay (5,530 m) and GeoNames' Nevado Raujunte with its bot item (no height), 190 m
+      apart.
+  - keys: [geonames:6365332, wikidata:Q31674954, geonames:6382640, wikidata:Q34891998]
+    why: >-
+      Cerro Cofradía twice in GeoNames (one spelt Cofrada), 4,590 m, one point.
+  - keys: [geonames:3932931, wikidata:Q31522848, wikidata:Q6151343]
+    why: >-
+      Pariacaca (5,750 m) and GeoNames' Cerro Pariachaca with its bot item (5,771 m), 2.9 km
+      apart, GeoNames' point rounded to whole minutes.
+  - keys: [geonames:6402923, wikidata:Q31713656, wikidata:Q13189844]
+    why: >-
+      Cule (5,580 m) and GeoNames' Cerro Cule with its bot item (5,580 m), 110 m apart.
+  - keys: [geonames:3658769, wikidata:Q181476, geonames:3754875, wikidata:Q31568308]
+    why: >-
+      Cotopaxi (5,897 m) and a second GeoNames Cotopaxi with its bot item (no height), 1.4 km
+      apart.
+  - keys: [geonames:3660732, wikidata:Q988603, geonames:3754870, wikidata:Q23886073]
+    why: >-
+      El Altar (5,319 m) and GeoNames' Cerro Altar with its bot item (no height), 440 m apart.
+  - keys: [geonames:6393177, wikidata:Q31709583, wikidata:Q13189509]
+    why: >-
+      Halancoma (5,367 m) and GeoNames' Nevado Halancoma with its bot item (5,367 m), 240 m
+      apart.
+  - keys: [geonames:6393674, wikidata:Q31710398, wikidata:Q8537710]
+    why: >-
+      Chicon (5,530 m) and GeoNames' Nevado Chicon with its bot item (5,530 m), 630 m apart.
+  - keys: [geonames:3930003, wikidata:Q34885343, wikidata:Q730030]
+    why: >-
+      Salcantay (6,271 m) and GeoNames' Nevado Salcantay with its bot item (6,271 m), 200 m
+      apart.
+  - keys: [geonames:3948797, wikidata:Q31573041, wikidata:Q13635671]
+    why: >-
+      Jatunhuma (6,093 m), also called Pico Tres, and GeoNames' Nevado Pico Tres with its bot
+      item (no height), 40 m apart. Callangate, 450 m away, stays.
+  - keys: [geonames:3873016, wikidata:Q1055833, geonames:3950109, wikidata:Q23657918]
+    why: >-
+      Cerro El Roble (2,222 m) and GeoNames' Cerro del Roble with its bot item (2,222 m), 600
+      m apart.
+  - keys: [geonames:3902605, wikidata:Q21793761, wikidata:Q18394311]
+    why: >-
+      Thuru (5,179 m) and GeoNames' Cerro Toro with its bot item (no height), 40 m apart:
+      thuru is the Aymara spelling.
+  - keys: [geonames:3894699, wikidata:Q1089657, geonames:3943165, wikidata:Q34885172]
+    why: >-
+      Chupiquiña (5,789 m) and GeoNames' Nevado Chupiquiña with its bot item (no height), 990
+      m apart.
+  - keys: [geonames:3926710, wikidata:Q35723395, wikidata:Q1427739]
+    why: >-
+      Tutupaca (5,815 m) and GeoNames' Volcán Tutupaca with its bot item (5,815 m), 110 m
+      apart.
+  - keys: [geonames:3948540, wikidata:Q31571936, wikidata:Q13189658]
+    why: >-
+      Achacollo (5,690 m) and GeoNames' Nevado Achacollo with its bot item (5,690 m), 3.5 km
+      apart. Nevado Barroso stays.
+  - keys: [geonames:3645251, ne:1159108449]
+    why: >-
+      Natural Earth's Cerro El Copey (957 m), Margarita's highest point, and GeoNames' Montaña
+      de Copey with its bot item (960 m), 2.5 km apart; Copernicus 807 m at GeoNames' point,
+      804 m within 400 m of Natural Earth's.
+  - keys: [geonames:11810615, wikidata:Q2919771, ne:1159106447]
+    why: >-
+      Natural Earth's "Serra do Barbado" (2,033 m) and Pico do Barbado (2,033 m), 840 m apart.
+  - keys: [geonames:3473481, wikidata:Q22049613, wikidata:Q10329055]
+    why: >-
+      Mestre Álvaro (833 m) and GeoNames' Morro Mestre Alvares with its bot item (no height),
+      260 m apart.
+  - keys: [geonames:3661853, wikidata:Q22051385, geonames:9255303, wikidata:Q1264913]
+    why: >-
+      Pico 31 de Março (2,973 m) and GeoNames' Pico Trinta e Um de Março with its bot item (no
+      height), 130 m apart.
+  - keys: [geonames:3631575, wikidata:Q739484, ne:1159106505, wikidata:Q22074208]
+    why: >-
+      Pico da Neblina (2,994 m) and "Pica de Nablina", a misspelt bot item without height, 490
+      m apart. Pico do Cadoma stays.
+  - keys: [geonames:3742161, wikidata:Q31566613, geonames:3806399, wikidata:Q31606663]
+    why: >-
+      Topo Golfo Triste twice in GeoNames (1,544 m), 10 m apart.
+  - keys: [geonames:3742165, wikidata:Q31566629, geonames:3804360, wikidata:Q31605130]
+    why: >-
+      Topo Las Yaguas twice in GeoNames (one spelt Yuagas; 1,405 m), 10 m apart.
+  - keys: [geonames:3481177, wikidata:Q31539396, geonames:3631611, wikidata:Q7191016, ne:1159108809]
+    why: >-
+      Pico Naiguatá twice (2,765 m with Natural Earth's point; GeoNames' second record, 2,724
+      m, with its bot item), 10 m apart.
+  - keys: [geonames:3631305, wikidata:Q31552413, geonames:3803985, wikidata:Q31604523]
+    why: >-
+      Pico Oriental twice in GeoNames (2,548 m), 10 m apart.
+  - keys: [geonames:3638402, wikidata:Q31556147, geonames:3648105, wikidata:Q213704, ne:1159108707]
+    why: >-
+      La Columna is Pico Bolívar's old name (4,978 m), 190 m apart.
+  - keys: [wikidata:Q3373724, wikidata:Q6067725]
+    why: >-
+      Payún (3,838 m, a French-article item) and Payún Liso (no height), 440 m apart: one
+      volcano.
+  - keys: [geonames:3841000, wikidata:Q21835779, wikidata:Q111650386]
+    why: >-
+      Cerro Pircas (Sierra del Tontal) (4,380 m) and GeoNames' Cerro Pircas with its bot item
+      (no height), 370 m apart.
+  - keys: [geonames:11900882, wikidata:Q3132346]
+    why: >-
+      Mocho-Choshuenco (2,422 m, the height of El Mocho, its higher summit) and GeoNames'
+      Volcán El Mocho (no height), 1.5 km from GeoNames' Volcán Choshuenco, the lower summit,
+      which Wikidata links it to (cut below). GeoNames' model height 2,406 m at El Mocho,
+      2,124 m at Choshuenco.
+  - keys: [geonames:3629252, wikidata:Q31550729, ne:1159108759]
+    why: >-
+      Natural Earth's Cerro La Raya (2,070 m) and GeoNames' Cerro Raya with its bot item (no
+      height), 5.0 km apart; Copernicus 2,002 m within 400 m of GeoNames' point, 1,137 m of
+      Natural Earth's.
+  - keys: [geonames:3950266, wikidata:Q31578897, wikidata:Q337974]
+    why: >-
+      Sabancaya (5,976 m) and GeoNames' Nevado Sabancaya with its bot item (no height), 210 m
+      apart.
+  - keys: [geonames:6307121, wikidata:Q31664191, wikidata:Q20085598]
+    why: >-
+      Utkhu Warqu (5,149 m) and GeoNames' Nevado Utcohuarco with its bot item (5,149 m), 360 m
+      apart.
+  - keys: [geonames:6306777, wikidata:Q31662384, wikidata:Q25052546]
+    why: >-
+      Tamboragra (4,996 m) and GeoNames' Cerro Tambo Ragra with its bot item (4,996 m), 2.8 km
+      apart, GeoNames' point rounded to whole minutes.
+  - keys: [geonames:6674200, wikidata:Q31732945, wikidata:Q20645203]
+    why: >-
+      Qalla Qhata (5,200 m) and GeoNames' Cerro Jallacata with its bot item (5,200 m), 580 m
+      apart: one name spelt two ways.
+  - keys: [geonames:3891011, wikidata:Q23645847, wikidata:Q3132346]
+    why: >-
+      GeoNames' Cerro El Mocho with its bot item (no height), 470 m from Volcán El Mocho,
+      Mocho-Choshuenco's summit (second run).
+  - keys: [geonames:3966704, wikidata:Q31642352, wikidata:Q13189119]
+    why: >-
+      Antachayri (5,600 m) and GeoNames' Nevado Antachire with its bot item (no height), 40 m
+      apart.
+  - keys: [geonames:6393721, wikidata:Q31710501, wikidata:Q7530445]
+    why: >-
+      Sirihuani (5,359 m) and GeoNames' Nevado Sirihuani with its bot item (5,359 m), 60 m
+      apart.
+  - keys: [geonames:6393155, wikidata:Q31709530, wikidata:Q8537789]
+    why: >-
+      Padreyoc (5,771 m) and GeoNames' Cerro Padreyoc with its bot item (5,771 m), 230 m
+      apart.
+  - keys: [geonames:3481162, wikidata:Q31539313, geonames:3631423, wikidata:Q31552464]
+    why: >-
+      Pico Occidental twice in GeoNames (2,456 m), one point.
+  - keys: [geonames:155838, wikidata:Q25226860, ne:1159105227]
+    why: >-
+      Mount Loolmalasin (3,682 m) as a volcanic cone in GeoNames with its Wikidata item, and
+      Natural Earth's point, 4.8 km apart. Drawn at Natural Earth's point (draw_at):
+      Copernicus 3,577 m within 400 m of it, 2,833 m of GeoNames' (rounded to whole minutes)
+      and 3,059 m of Wikidata's.
+  - keys: [geonames:2518864, wikidata:Q22084497, geonames:2509638, wikidata:Q1143757]
+    why: >-
+      Cumbre Vieja (1,944 m), the volcanic ridge, at the height of its summit Volcán de la
+      Deseada (1,944 m), now in as a volcanic cone, 390 m apart.
+  - keys: [geonames:2513382, wikidata:Q23982070, wikidata:Q23649179]
+    why: >-
+      Nambroque, as a volcanic cone in GeoNames, and an item labelled only Pico Nambroque
+      (Dutch; 1,922 m), 60 m apart.
+  - keys: [geonames:11223742, geonames:6324580]
+    why: >-
+      Komezuka on Aso (1,238 m) and GeoNames' Kome Zuka, now in as a volcanic cone, 80 m
+      apart.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -2724,6 +2969,13 @@ not_a_peak:
     why: >-
       Al Ḩajar al Gharbī (773 m), an item made by a bot from GeoNames, the range's record above, at a
       point rounded to whole minutes 67 km from it (Copernicus 951 m at most).
+  # ADR 0012 stage 2: a bot item whose height is GeoNames' model height.
+  - key: wikidata:Q31560986
+    why: >-
+      Montaña de Copey, an item made by a bot from GeoNames' record (3645251), whose height
+      (790 m) is GeoNames' model height, not a stated one: it was shown as Margarita's highest
+      point instead of 960 m (Cerro El Copey's own item) and Natural Earth's 957 m. GeoNames'
+      record stays, joined to Natural Earth's point (same_peak).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -3130,6 +3382,12 @@ not_same_peak:
       (no height), two items made by a bot from GeoNames, 4.6 km apart. GeoNames' Kūh-e Darz, linked
       to the first, now stands at the second's point (1,674 m at most); the name rule joined them
       there. Kūh-e Derz is drawn at its own point (draw_at), Kūh-e Darz stays at its own.
+  # South America (ADR 0012, stage 2): a complex's item linked to its lower summit.
+  - keys: [wikidata:Q3132346, geonames:3870941]
+    why: >-
+      Mocho-Choshuenco's Wikidata item links GeoNames' Volcán Choshuenco, its lower summit (no
+      height), 1.5 km from El Mocho, the higher one; the complex is drawn at El Mocho,
+      Choshuenco is a peak of its own.
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -4285,6 +4543,44 @@ draw_at:
       Central Semyachik (979 m). Off its summit at both points; Wikidata's is nearer: Copernicus
       1,121 m there (142 m above), 1,386 m at GeoNames' Vulkan Tsentral’nyy Semlyachik (407 m
       above), 3.6 km away.
+  # ADR 0012 stage 2: a volcano merged by hand.
+  - key: ne:1159105227
+    why: >-
+      Mount Loolmalasin (3,682 m). Copernicus 3,577 m within 400 m of Natural Earth's point,
+      2,833 m of GeoNames' (rounded to whole minutes), 3,059 m of Wikidata's.
+  # ADR 0012 stage 2: peaks merged by hand, drawn at the record nearest the summit.
+  - key: ne:1159105227
+    why: >-
+      Mount Loolmalasin (3,682 m). Copernicus 3,577 m within 400 m of Natural Earth's point,
+      2,833 m of GeoNames' (rounded to whole minutes), 3,059 m of Wikidata's.
+  - key: wikidata:Q15059216
+    why: >-
+      Kikash (5,338 m). Copernicus 5,253 m at Wikidata's point, 4,595 m at GeoNames' Cerro
+      Quicash (rounded to whole minutes), 1.7 km away.
+  - key: wikidata:Q5180171
+    why: >-
+      Coñocranra. Copernicus 5,161 m at Wikidata's point, 4,650 m at GeoNames' Cerro
+      Coñocrangra (rounded to whole minutes), 1.4 km away.
+  - key: wikidata:Q6151343
+    why: >-
+      Pariacaca (5,750 m). Copernicus 5,612 m at Wikidata's point, 5,248 m at GeoNames' Cerro
+      Pariachaca (rounded to whole minutes), 2.9 km away.
+  - key: geonames:3754870
+    why: >-
+      El Altar (5,319 m). Copernicus 5,109 m at GeoNames' Cerro Altar, 4,775 m at the
+      volcano's own GeoNames record (rounded to whole minutes), 440 m away.
+  - key: geonames:3873016
+    why: >-
+      Cerro El Roble (2,222 m). Copernicus 2,217 m at this GeoNames record, 2,157 m at
+      GeoNames' Cerro del Roble, 600 m away.
+  - key: geonames:2518864
+    why: >-
+      Cumbre Vieja (1,944 m, the height of its summit). Copernicus 1,941 m at Volcán de la
+      Deseada, the summit, 1,918 m at GeoNames' Cumbre Vieja, 390 m away.
+  - key: wikidata:Q25052546
+    why: >-
+      Tamboragra (4,996 m). Copernicus 4,918 m at Wikidata's point, 4,598 m at GeoNames' Cerro
+      Tambo Ragra (rounded to whole minutes), 2.8 km away.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any

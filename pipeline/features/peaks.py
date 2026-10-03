@@ -64,9 +64,11 @@ GEONAMES_COLS = ["geonameid", "name", "asciiname", "alternatenames", "lat", "lon
                  "timezone", "modified"]
 # ADR 0007; MTS (range) and HLL (hill) are not peaks. VLC (volcano) added in ADR 0009: Kilimanjaro,
 # Mount Cameroon and Teide are volcanoes in GeoNames, and their Wikidata items link to those records.
-PEAK_CODES = {"PK", "MT", "VLC"}
+# CONE (volcanic cone) added in ADR 0012 stage 2: GeoNames files Lanín, Llaima, Villarrica, Láscar and
+# Ol Doinyo Lengai as cones, and the Wikidata items linked to them were skipped as not peaks.
+PEAK_CODES = {"PK", "MT", "VLC", "CONE"}
 VOLCANO_CLASSES = ["Q8072", "Q169358", "Q212057", "Q1330974", "Q1325302"]  # manifest wikidata_peaks_africa
-KIND = {"PK": "peak", "MT": "mountain", "VLC": "volcano", "Q8502": "mountain", "Q207326": "summit",
+KIND = {"PK": "peak", "MT": "mountain", "VLC": "volcano", "CONE": "volcano", "Q8502": "mountain", "Q207326": "summit",
         **{q: "volcano" for q in VOLCANO_CLASSES}}
 NO_DEM = -9999  # GeoNames: no model value
 
