@@ -330,7 +330,7 @@ regions:
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
         spellings or two languages) were checked by hand among each range's highest peaks. So was
-        every peak drawn more than 3 km from where Wikidata places it. Other lesser peaks are not
+        every peak drawn more than 2 km from where Wikidata places it. Other lesser peaks are not
         checked yet in South America, so some of them may appear twice or be drawn away from their
         summit.
     rivers:
