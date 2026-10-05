@@ -123,7 +123,13 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
     """{section: {key: entry}}, keys as in feature_ids.csv; `same` is keyed on its Wikidata ID."""
     with path.open(encoding="utf-8") as f:
         o = yaml.safe_load(f) or {}
-    out = {s: {override_key(e): e for e in o.get(s) or []} for s in ("drop", "type", "name", "wikidata", "range", "coord")}
+    out = {}
+    for s in ("drop", "type", "name", "wikidata", "range", "coord", "hide_fact"):
+        out[s] = {}
+        for e in o.get(s) or []:
+            if override_key(e) in out[s]:
+                raise ValueError(f"terrain_overrides.yaml: two `{s}` entries for {override_key(e)}; make them one")
+            out[s][override_key(e)] = e
     out["same"] = {e["wikidata"]: e for e in o.get("same") or []}
     out["point_notes"] = {e["point"]: e["public_note"].strip() for e in o.get("drop") or [] if "point" in e}
     return out
@@ -248,6 +254,25 @@ def facts(it: dict) -> dict:
     return out
 
 
+def hide_facts(f: dict, entry: dict) -> None:
+    """Leave out the stated values a reviewed `hide_fact` entry names. A value it names that the
+    feature no longer has (the item changed since the review) stops the build: the entry needs a
+    fresh look. The mapped area is ours, computed from the outline, and is never hidden."""
+    for key, values in entry["hide"].items():
+        if key == "mapped_area_km2":
+            raise ValueError(f"terrain_overrides.yaml hides {f['name']}'s mapped area, which is computed, not stated")
+        stated = [x["value"] for x in f["facts"].get(key, [])]
+        stale = [v for v in values if v not in stated]
+        if stale:
+            raise ValueError(f"terrain_overrides.yaml hides {key} {stale} of {f['name']}, which it no longer "
+                             f"states ({stated}): review the `hide_fact` entry")
+        kept = [x for x in f["facts"][key] if x["value"] not in values]
+        if kept:
+            f["facts"][key] = kept
+        else:
+            del f["facts"][key]
+
+
 def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDES) -> dict:
     cfg = region["terrain"]
     src = manifest()
@@ -342,6 +367,10 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "facts": facts(it), "it": it, "type_fix": fix, "coord_fix": moved,
         })
     feats = [f for f in feats if f["name"]]
+    for f in feats:
+        f["fact_fix"] = fixed(overrides, "hide_fact", f["keys"])
+        if f["fact_fix"]:
+            hide_facts(f, f["fact_fix"])
 
     for f in feats:
         link = fixed(overrides, "range", f["keys"])
@@ -354,7 +383,11 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     # Reviewed merges (`same`, corrected Wikidata links) may join features that had IDs of their own.
     reviewed = frozenset({("wikidata", q) for q in overrides["same"]}
                          | {("wikidata", e["wikidata"]) for e in overrides["wikidata"].values()})
-    for f, i in zip(feats, assign_linked([f["keys"] for f in feats], id_file, may_merge=reviewed)):
+    # An outline relinked away from the feature it was filed under (`apart`) is filed anew under
+    # `natural_earth_apart`, so it gets an ID of its own and the feature keeps its ID (ADR 0004).
+    apart = {k for k, e in overrides["wikidata"].items() if e.get("apart")}
+    filed = [[(f"{s}_apart", i) if (s, i) in apart else (s, i) for s, i in f["keys"]] for f in feats]
+    for f, i in zip(feats, assign_linked(filed, id_file, may_merge=reviewed)):
         f["id"] = i
     # Parent: a background region whose outline contains the feature's label point.
     for f in feats:
@@ -391,6 +424,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             note.append(f["type_fix"]["public_note"])
         if f.get("coord_fix"):
             note.append(f["coord_fix"]["public_note"].strip())
+        if f["fact_fix"]:
+            note.append(" ".join(f["fact_fix"]["public_note"].split()))
         index.append({
             "id": f["id"],
             "type": f["type"],

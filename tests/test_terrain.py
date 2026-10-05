@@ -126,3 +126,34 @@ def test_atlas_terrain(atlas):
     assert by_name["Chott el Djerid"]["min_zoom"] <= 4.0
     geo = index["_geojson"]["features"]
     assert {g["properties"]["id"] for g in geo} == {f["id"] for f in index["features"] if f["outline"]}
+
+
+def _feature(**facts):
+    return {"name": "X", "facts": {k: [{"value": v, "source": "wikidata", "note": "stated"} for v in vs]
+                                   for k, vs in facts.items()}}
+
+
+def test_hide_fact_leaves_out_only_the_named_values():
+    f = _feature(area_km2=[879, 140000], elevation_m=[100])
+    terrain.hide_facts(f, {"hide": {"area_km2": [879]}})
+    assert [x["value"] for x in f["facts"]["area_km2"]] == [140000] and f["facts"]["elevation_m"]
+    terrain.hide_facts(f, {"hide": {"area_km2": [140000]}})
+    assert "area_km2" not in f["facts"]
+
+
+def test_hide_fact_stops_on_a_value_no_longer_stated():
+    with pytest.raises(ValueError, match="no longer"):
+        terrain.hide_facts(_feature(area_km2=[880]), {"hide": {"area_km2": [879]}})
+
+
+def test_hide_fact_never_hides_the_mapped_area():
+    with pytest.raises(ValueError, match="computed"):
+        terrain.hide_facts(_feature(mapped_area_km2=[5]), {"hide": {"mapped_area_km2": [5]}})
+
+
+def test_two_entries_for_one_feature_stop_the_build(tmp_path):
+    p = tmp_path / "o.yaml"
+    p.write_text("hide_fact:\n  - {wikidata: Q1, hide: {area_km2: [1]}}\n  - {wikidata: Q1, hide: {area_km2: [2]}}\n",
+                 encoding="utf-8")
+    with pytest.raises(ValueError, match="two `hide_fact` entries"):
+        terrain.read_overrides(p)

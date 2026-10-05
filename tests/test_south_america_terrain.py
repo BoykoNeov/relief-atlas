@@ -70,3 +70,32 @@ def test_reviewed_features_kept(index):
     assert by_qid["Q76122"]["outline_source"] == "ne_10m_playas" and by_qid["Q76122"]["type"] == "chott"
     # A drainage basin and the plain in it are different features.
     assert by_qid["Q244451"]["type"] == "basin" and not by_qid["Q10350372"]["outline"]
+
+
+@needs_terrain
+def test_planalto_central_split_from_the_brazilian_highlands(index):
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    highlands, planalto = by_qid["Q118899"], by_qid["Q3906192"]
+    # Each measured from its own outline, no longer the sum of both (4,931,018 km²).
+    assert highlands["facts"]["mapped_area_km2"][0]["value"] == 3883556
+    assert planalto["facts"]["mapped_area_km2"][0]["value"] == 1047462
+    assert planalto["name"] == "Planalto Central" and planalto["type"] == "plateau"
+    # The Highlands keep their ID; the outline cut off is filed anew (natural_earth_apart).
+    assert highlands["id"] == "f297886" and planalto["id"] != highlands["id"]
+    assert planalto["source_ids"]["ne"] == 1159104049 and highlands["source_ids"]["ne"] == 1159104225
+
+
+@needs_terrain
+def test_caatinga_is_scrubland(index):
+    caatinga = next(f for f in index["features"] if f["source_ids"]["wikidata"] == "Q375816")
+    assert caatinga["type"] == "scrubland" and caatinga["outline"]
+    assert "semi-arid scrub" in caatinga["note"]
+
+
+@needs_terrain
+def test_wrong_stated_areas_hidden(index):
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    coro, pantanal = by_qid["Q1244809"], by_qid["Q157603"]
+    assert "area_km2" not in coro["facts"] and coro["facts"]["elevation_m"]
+    assert "area_km2" not in pantanal["facts"]
+    assert "not shown" in coro["note"] and "not shown" in pantanal["note"]

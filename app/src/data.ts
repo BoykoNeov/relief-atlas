@@ -137,7 +137,7 @@ export interface RiverIndex {
   rivers: River[];
 }
 
-export type TerrainType = "desert" | "erg" | "hamada" | "plateau" | "plain" | "chott" | "basin" | "depression";
+export type TerrainType = "desert" | "erg" | "hamada" | "plateau" | "plain" | "chott" | "basin" | "depression" | "scrubland";
 
 /** A plain, plateau, desert, erg, hamada or chott (ADR 0008). */
 export interface Terrain {
@@ -368,6 +368,7 @@ export const TERRAIN_KINDS: Record<TerrainType, string> = {
   chott: "chott (salt lake)",
   basin: "basin",
   depression: "depression",
+  scrubland: "semi-arid scrubland",
 };
 
 /** Label class (CLAUDE.md label table): r1 for background regions, w3 for salt lakes, r2 for

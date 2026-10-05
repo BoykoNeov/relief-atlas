@@ -11,7 +11,9 @@
 #   wikidata: Natural Earth links the outline to the wrong Wikidata item (or to a redirect), or to
 #          none where one exists; `wikidata` is the right one. Keyed on `ne_id`. The item is fetched
 #          whatever its class, so this also serves items of classes the snapshot does not query.
-#          Outlines of one layer linked to one item are drawn as one feature.
+#          Outlines of one layer linked to one item are drawn as one feature. `apart: true` when the
+#          outline was filed in feature_ids.csv under the feature it is taken from: it is filed anew
+#          under `natural_earth_apart` and gets an ID of its own (ADR 0004).
 #   range: the GMBA range (`gmba`: its GMBA_V2_ID) that is the same feature as this plateau, where
 #          the two share no Wikidata ID. Both are kept and linked (terrain.py); a range with the same
 #          Wikidata ID is linked without an entry.
@@ -21,6 +23,10 @@
 #   coord: Wikidata's point for a named point is in the wrong place; `coord` ([lon, lat]) is where the
 #          label goes, from a source cleared in docs/licensing.md, named in `why` and in `public_note`
 #          (shown in the app).
+#   hide_fact: stated values that are wrong for the feature (`hide`: {fact: [values]}, values as the
+#          build rounds them), left out of the panel, which shows `public_note` instead. One entry per
+#          feature. A named value the feature no longer states stops the build. The mapped area is
+#          computed from the outline and is never hidden. No value of our own is put in its place.
 
 drop:
   - ne_id: 1159104343
@@ -345,6 +351,19 @@ type:
       the other option.
     public_note: Natural Earth classes this as a desert; it is the plain of the Indus's five eastern tributaries.
     checked: 2026-09-29
+  # South America (ADR 0012, stage 6).
+  - wikidata: Q375816
+    name: Caatinga
+    type: scrubland
+    why: >
+      Natural Earth classes its Caatinga outline (560,962 km², north-east Brazil) as a Desert; Wikidata
+      classes the item only as a WWF ecoregion, none of our types. The Caatinga is semi-arid thorn scrub
+      and dry forest (Wikidata's description: "type of desert vegetation and an ecoregion"; Portuguese:
+      "bioma endêmico do semiárido brasileiro"), not a desert. Shown as semi-arid scrubland, a type
+      added for it, owner's choice (2026-10-05); keeping it a desert with a note, or dropping it, were
+      the other options.
+    public_note: Natural Earth classes this as a desert; it is semi-arid scrub and dry forest.
+    checked: 2026-10-05
 
 same:
   - wikidata: Q16670408
@@ -453,6 +472,21 @@ wikidata:
       Nordostchinesische Ebene) are those of Q1206587, the Northeast China Plain (27 sitelinks), which
       was drawn a second time as a point inside it. Asia map (ADR 0010, stage 5).
     checked: 2026-09-29
+  - ne_id: 1159104049
+    name: Planalto Central
+    wikidata: Q3906192
+    apart: true
+    why: >
+      Natural Earth links two outlines to the Brazilian Highlands (Q118899): BRAZILIAN HIGHLANDS
+      (NE 1159104225, 3,883,556 km²) and PLANALTO CENTRAL (this one, 1,047,462 km², 84% inside the
+      first; its English name field also says Brazilian Highlands). Drawn as one feature, its mapped
+      area was their sum, 4,931,018 km², not their union, 4,052,796 km². Planalto Central, Brazil's
+      central plateau, has an item of its own (Q3906192, class plateau, labels in Portuguese and German
+      only), so this outline is drawn as that feature, inside the Highlands. It was filed under the
+      Highlands' ID (f297886), so it is filed anew (`apart`). Owner's choice (2026-10-05); one feature
+      measured as one shape, or dropping this outline, were the other options. South America map
+      (ADR 0012, stage 6).
+    checked: 2026-10-05
 
 range:
   - ne_id: 1730071943
@@ -552,6 +586,12 @@ name:
       English label "Patagonic meset", a mistranslation. Spanish label "Meseta patagónica"; GMBA's
       range linked to the same item (GMBA 14184) is "Meseta Patagónica".
     checked: 2026-10-05
+  - wikidata: Q3906192
+    name: Planalto Central
+    why: >
+      No English or French label. Its Portuguese label, "Planalto Central", is Natural Earth's name for
+      the outline drawn as this feature (see `wikidata` above) and the name Brazilian sources use.
+    checked: 2026-10-05
 
 coord:
   - wikidata: Q973450
@@ -568,3 +608,31 @@ coord:
       Wikidata places this desert at the Kumtag dunes by Shanshan, 400 km to the north-west; the label
       uses GeoNames' location (GeoNames 1280798).
     checked: 2026-09-29
+
+hide_fact:
+  # South America (ADR 0012, stage 6).
+  - wikidata: Q1244809
+    name: Médanos de Coro National Park
+    hide: {area_km2: [9128]}
+    why: >
+      Wikidata states 9,128 km² (imported from German Wikipedia, no other source). Spanish Wikipedia
+      gives the park 91,280 hectares (912.8 km²) in its infobox and 80,866 ha in its text; English
+      Wikipedia's infobox has 91 km². Wikidata's value is ten times the larger figure, likely hectares
+      read as hundreds of hectares. Owner's choice (2026-10-05): wrong stated values are hidden.
+    public_note: >
+      Wikidata's stated area, 9,128 km², is about ten times the park's (Spanish Wikipedia gives 91,280
+      hectares), so it is not shown.
+    checked: 2026-10-05
+  - wikidata: Q157603
+    name: Pantanal
+    hide: {area_km2: [879, 1878]}
+    why: >
+      Wikidata states two areas, both in hectares: 187,818 ha (1,878 km²), qualified as applying to the
+      World Heritage Site (Q9259), the Pantanal Conservation Area, and 87,871 ha (879 km²) with no
+      qualifier or source, likely another protected area. The Pantanal wetland is usually given as
+      140,000 to 195,000 km² (English Wikipedia). Neither is the Pantanal's area. Owner's choice
+      (2026-10-05): wrong stated values are hidden.
+    public_note: >
+      Wikidata's stated areas (879 and 1,878 km², the larger that of the World Heritage Site within it)
+      are far below the wetland's, so they are not shown.
+    checked: 2026-10-05
