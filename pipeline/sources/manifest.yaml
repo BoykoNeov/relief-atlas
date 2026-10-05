@@ -2904,9 +2904,11 @@ sources:
     snapshot: true
     query: fetch_terrain
     path: wikidata/south_america/terrain.json
-    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
+    # As wikidata_terrain, and salt pan (Q935277): Natural Earth outlines only seven of its salt flats
+    # (ADR 0012, stage 7).
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003, Q935277]
     countries: *south_america_countries
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 1562361
-    sha256: 0a42cdc5599272f38d29153711d5e7b7ce6da88222a5f73493f6af229a9c0745
-    fetched: 2026-10-01
+    bytes: 1581316
+    sha256: 4c784c9dc7632b477e768340f52461950918f5573bb87185b7978d0e55b982d3
+    fetched: 2026-10-05

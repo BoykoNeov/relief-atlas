@@ -9,7 +9,8 @@ Sources, as listed under `terrain` in pipeline/regions.yaml:
   Natural Earth playas   salt lake (chott) outlines, by the same rule. The chotts are not in its
                          lakes layer. Unnamed polygons without a Wikidata ID are skipped: there is
                          nothing to call them or check them against.
-  Wikidata snapshot      everything else, as named points: items of the snapshot's classes whose
+  Wikidata snapshot      everything else, as named points: items of the snapshot's classes, or added
+                         one by one in terrain_overrides.yaml (`add`), whose
                          coordinate lies in the extent and that have at least MIN_SITELINKS Wikipedia
                          articles (below that they are mostly bot imports from GeoNames). With focus
                          land, the coordinate must also lie on it (within FOCUS_REACH_DEG). A region's
@@ -67,8 +68,9 @@ NE_CLASSES = {"Desert": "desert", "Plateau": "plateau", "Plain": "plain", "Basin
 # Outline layers, as keys of a region's `terrain` config (pipeline/regions.yaml).
 NE_LAYERS = ("natural_earth", "playas")
 # Wikidata classes (the snapshot's `classes`) to our types, most specific first: Hamada du Draa is
-# desert + plateau + hamada, so it is a hamada; Grand Erg Occidental is desert + erg, so an erg.
-TYPE_ORDER = [("Q1335003", "chott"), ("Q319120", "erg"), ("Q757301", "hamada"), ("Q75520", "plateau"),
+# desert + plateau + hamada, so it is a hamada; Grand Erg Occidental is desert + erg, so an erg. A salt
+# pan (Q935277) is a chott, as Natural Earth's playas are (ADR 0012, stage 7).
+TYPE_ORDER = [("Q1335003", "chott"), ("Q935277", "chott"), ("Q319120", "erg"), ("Q757301", "hamada"), ("Q75520", "plateau"),
               ("Q160091", "plain"), ("Q193071", "plain"), ("Q8514", "desert")]
 MIN_INSIDE = 0.25    # share of an outline's area inside the extent for it to be drawn
 FOCUS_REACH_DEG = 0.1  # a point feature this close to the focus land counts as on it (coastal plains)
@@ -131,6 +133,11 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
                 raise ValueError(f"terrain_overrides.yaml: two `{s}` entries for {override_key(e)}; make them one")
             out[s][override_key(e)] = e
     out["same"] = {e["wikidata"]: e for e in o.get("same") or []}
+    out["add"] = {}
+    for e in o.get("add") or []:
+        if e["wikidata"] in out["add"]:
+            raise ValueError(f"terrain_overrides.yaml: two `add` entries for {e['wikidata']}; make them one")
+        out["add"][e["wikidata"]] = e
     out["point_notes"] = {e["point"]: e["public_note"].strip() for e in o.get("drop") or [] if "point" in e}
     return out
 
@@ -182,7 +189,8 @@ def one_per_item(ne: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
 
 def wanted_qids(snapshot: str) -> list[str]:
     """Wikidata IDs of every outline drawn by the regions using the snapshot `snapshot` (manifest
-    ID). Called by pipeline/sources/wikidata.py."""
+    ID), and of the items terrain_overrides.yaml adds to them (`add`). Called by
+    pipeline/sources/wikidata.py."""
     with REGIONS.open(encoding="utf-8") as f:
         regions = yaml.safe_load(f)["regions"]
     src, overrides = manifest(), read_overrides()
@@ -191,6 +199,7 @@ def wanted_qids(snapshot: str) -> list[str]:
         if r.get("terrain", {}).get("wikidata") == snapshot:
             ne = outlined({"id": name, **r}, src, overrides)
             qids |= {q for q in ne["WIKIDATAID"] if isinstance(q, str) and q}
+            qids |= {q for q, e in overrides["add"].items() if e["region"] == name}
     return sorted(qids, key=lambda q: int(q[1:]))
 
 
@@ -301,6 +310,10 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     if blank:
         raise ValueError(f"Wikidata items {blank} have no class and no label, likely redirects: add a `wikidata` "
                          f"entry to terrain_overrides.yaml naming the item they redirect to")
+    added = {q for q, e in overrides["add"].items() if e["region"] == region["id"]}
+    if added - items.keys():
+        raise ValueError(f"Wikidata snapshot lacks {sorted(added - items.keys())}, added in terrain_overrides.yaml: "
+                         f"delete {raw_file(src[cfg['wikidata']])} and run pipeline/sources/fetch.py {cfg['wikidata']}")
     range_by_wd, range_by_gmba = ranges_by(region)
 
     same = {e["ne_id"]: q for q, e in overrides["same"].items()}
@@ -367,6 +380,13 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "facts": facts(it), "it": it, "type_fix": fix, "coord_fix": moved,
         })
     feats = [f for f in feats if f["name"]]
+    # An item added by a reviewed entry is there to be drawn: one that is not (no type, no coordinate,
+    # off the map's land, too few articles, no name) needs the entry looked at again.
+    lost = added - {k[1] for f in feats for k in f["keys"] if k[0] == "wikidata"}
+    if lost:
+        raise ValueError(f"terrain_overrides.yaml adds {sorted(lost)} to {region['id']}, but they are not drawn: "
+                         f"each needs a type (a `type` entry if Wikidata's class is none of ours), a coordinate "
+                         f"on the map's land, {MIN_SITELINKS} sitelinks and a name")
     for f in feats:
         f["fact_fix"] = fixed(overrides, "hide_fact", f["keys"])
         if f["fact_fix"]:

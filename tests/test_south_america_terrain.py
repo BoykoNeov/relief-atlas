@@ -99,3 +99,39 @@ def test_wrong_stated_areas_hidden(index):
     assert "area_km2" not in coro["facts"] and coro["facts"]["elevation_m"]
     assert "area_km2" not in pantanal["facts"]
     assert "not shown" in coro["note"] and "not shown" in pantanal["note"]
+
+
+@needs_terrain
+def test_held_regions_added_with_their_types(index):
+    # Items of classes the snapshot does not query, added one by one (`add`; stage 7).
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    expected = {"Q278512": "savanna", "Q1475482": "savanna", "Q1061324": "desert", "Q2310805": "plateau",
+                "Q533861": "scrubland", "Q647777": "erg"}
+    for q, kind in expected.items():
+        assert by_qid[q]["type"] == kind and not by_qid[q]["outline"], q
+    assert by_qid["Q647777"]["name"] == "Lençóis Maranhenses"
+    assert "national park" in by_qid["Q647777"]["note"]
+    # Areas of parts and of a World Heritage Site are hidden; the park's own area stays.
+    assert [x["value"] for x in by_qid["Q647777"]["facts"]["area_km2"]] == [1566]
+    assert "area_km2" not in by_qid["Q278512"]["facts"]
+
+
+@needs_terrain
+def test_items_without_an_english_label_named(index):
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    names = {"Q10968168": "Meseta de Caparú", "Q6011358": "Meseta de Antioquia", "Q16606527": "Mesa de los Santos",
+             "Q21803677": "Pampa Colorada", "Q117471952": "Gerais do Vieira", "Q119107529": "Llano de Chajnantor"}
+    for q, name in names.items():
+        assert by_qid[q]["name"] == name, q
+
+
+@needs_terrain
+def test_salt_flats_drawn_once(index):
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    qids = [f["source_ids"]["wikidata"] for f in index["features"] if f["source_ids"]["wikidata"]]
+    assert len(qids) == len(set(qids))
+    # Wikidata's salt pans: Salinas Grandes of central Argentina, not Jujuy's of the same name.
+    assert by_qid["Q1966071"]["type"] == "chott" and by_qid["Q1367981"]["type"] == "chott"
+    # Natural Earth's unlinked outlines are linked to their items, not drawn again beside them.
+    assert by_qid["Q2919456"]["outline"] and by_qid["Q2919456"]["source_ids"]["ne"] == 1159111113
+    assert by_qid["Q22389150"]["outline"] and by_qid["Q22389150"]["source_ids"]["ne"] == 1159111717

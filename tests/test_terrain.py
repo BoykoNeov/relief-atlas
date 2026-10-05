@@ -157,3 +157,40 @@ def test_two_entries_for_one_feature_stop_the_build(tmp_path):
                  encoding="utf-8")
     with pytest.raises(ValueError, match="two `hide_fact` entries"):
         terrain.read_overrides(p)
+
+
+def test_salt_pan_is_a_chott():
+    # Salinas Grandes (Argentina): Wikidata classes it only as a salt pan (ADR 0012, stage 7).
+    assert terrain.wikidata_type({"instance_of": ["Q935277"]}) == "chott"
+    assert terrain.wikidata_type({"instance_of": ["Q935277", "Q40080"]}) == "chott"  # salt pan + beach
+
+
+def _with_add(tmp_path, *entries):
+    """terrain_overrides.yaml with `add` entries appended."""
+    path = tmp_path / "terrain_overrides.yaml"
+    lines = [f"  - {{wikidata: {q}, region: {r}, why: test}}" for q, r in entries]
+    text = terrain.OVERRIDES.read_text(encoding="utf-8")
+    path.write_text(text + ("\n" if "\nadd:" in text else "\nadd:\n") + "\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+@needs_data
+def test_an_added_item_missing_from_the_snapshot_stops_the_build(tmp_path):
+    with pytest.raises(ValueError, match="lacks"):
+        terrain.build(REGION, id_file=tmp_path / "ids.csv", overrides_file=_with_add(tmp_path, ("Q99999999", "atlas")))
+
+
+@needs_data
+def test_an_added_item_not_drawn_stops_the_build(tmp_path):
+    # The Hoggar is in the Atlas snapshot but dropped (a mountain range): adding it cannot draw it.
+    shutil.copy(ID_FILE, tmp_path / "ids.csv")
+    with pytest.raises(ValueError, match="not drawn"):
+        terrain.build(REGION, id_file=tmp_path / "ids.csv", overrides_file=_with_add(tmp_path, ("Q26399", "atlas")))
+
+
+@needs_data
+def test_an_item_added_to_another_map_is_ignored(tmp_path, atlas):
+    shutil.copy(ID_FILE, tmp_path / "ids.csv")
+    index = terrain.build(REGION, id_file=tmp_path / "ids.csv",
+                          overrides_file=_with_add(tmp_path, ("Q99999999", "south_america")))
+    assert [f["id"] for f in index["features"]] == [f["id"] for f in atlas[0]["features"]]

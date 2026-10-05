@@ -27,6 +27,11 @@
 #          build rounds them), left out of the panel, which shows `public_note` instead. One entry per
 #          feature. A named value the feature no longer states stops the build. The mapped area is
 #          computed from the outline and is never hidden. No value of our own is put in its place.
+#   add:   a Wikidata item drawn as a named point although its class is none the snapshot queries
+#          (a region, an ecoregion, a savanna, a national park). `region` is the map it is fetched for
+#          (pipeline/sources/wikidata.py fetches it whatever its class) and drawn on; its type comes from
+#          a `type` entry unless Wikidata's class gives one. An added item that is not drawn (no
+#          coordinate, off the map's land, no name) stops the build.
 
 drop:
   - ne_id: 1159104343
@@ -275,6 +280,15 @@ drop:
       a plateau as well (ADR 0003). Asia's Hachimantai and Mount Kirigamine were kept as plateaus
       because they are not in the peak data under those names.
     checked: 2026-10-05
+  # South America's salt pans (ADR 0012, stage 7).
+  - wikidata: Q22539060
+    name: Laguna Miñiques
+    why: >
+      Wikidata classes it as a salt pan as well as a lake. English Wikipedia: a lake at the foot of
+      Cerro Miscanti, fed from Laguna Miscanti by seepage, its waters brackish. A lake, not a salt
+      flat or salt lake. Laguna Lejía (a salt lake, English Wikipedia) and Lake Salinas (a salt lake)
+      are kept.
+    checked: 2026-10-05
 
 type:
   - ne_id: 1730072127
@@ -364,6 +378,65 @@ type:
       the other options.
     public_note: Natural Earth classes this as a desert; it is semi-arid scrub and dry forest.
     checked: 2026-10-05
+  # South America, items added below (`add`; ADR 0012, stage 7).
+  - wikidata: Q278512
+    name: Cerrado
+    type: savanna
+    why: >
+      Wikidata classes it as a savanna and a WWF ecoregion. It is the tropical savanna of central Brazil
+      (English description "tropical savanna ecoregion of Brazil"), with a wet season, not semi-arid.
+      Shown as tropical savanna, a type added for it, owner's choice (2026-10-05); a plain, as the
+      Rupununi savannah, or semi-arid scrubland were the other options.
+    public_note: Wikidata classes this as a savanna and an ecoregion.
+    checked: 2026-10-05
+  - wikidata: Q1475482
+    name: Gran Sabana
+    type: savanna
+    why: >
+      Wikidata classes it as a region, a natural region and a vegetational formation. English
+      Wikipedia: a region of savanna on the Guiana Shield in south-eastern Venezuela. Shown as tropical
+      savanna, as the Cerrado, owner's choice (2026-10-05).
+    public_note: Wikidata classes this as a region; it is an upland savanna.
+    checked: 2026-10-05
+  - wikidata: Q1061324
+    name: Patagonian Desert
+    type: desert
+    why: >
+      Wikidata classes it as a region and a WWF ecoregion; its English description is "desert in
+      Argentina and Falkland Islands", its English and German labels say desert. Spanish and French
+      call it the Patagonian steppe; it is a cold desert and steppe, the largest desert of Argentina.
+    public_note: Wikidata classes this as a region and an ecoregion; it is a cold desert and steppe.
+    checked: 2026-10-05
+  - wikidata: Q2310805
+    name: Puna de Atacama
+    type: plateau
+    why: >
+      Wikidata classes it as a highland, none of our types; its English description is "high plateau
+      in the Andes", Spanish "altiplanicie desértica compartida entre Argentina y Chile". It is part of
+      the Altiplano (Wikidata P361), drawn as its own feature, as the Altiplano Cundiboyacense is.
+    public_note: Wikidata classes this as a highland; it is a high plateau of the Andes.
+    checked: 2026-10-05
+  - wikidata: Q533861
+    name: Tatacoa Desert
+    type: scrubland
+    why: >
+      Wikidata classes it as drylands; its English description is "arid zone in Colombia". English
+      Wikipedia: a semi-arid area of dry tropical forest, called a desert though it is not one. Shown
+      as semi-arid scrubland, as the Caatinga (stage 6).
+    public_note: Wikidata classes this as drylands; despite its name it is semi-arid dry forest, not a desert.
+    checked: 2026-10-05
+  - wikidata: Q647777
+    name: Lençóis Maranhenses
+    type: erg
+    why: >
+      Wikidata has only the national park (classes national park, World Heritage Site), no item for the
+      dune field it protects (English description "known for its rolling dunes and fresh water
+      lagoons"). Shown as an erg (sand sea), owner's choice (2026-10-05); leaving it out was the other
+      option. Rainfall is high: it is a dune field, not a desert.
+    public_note: >
+      The source item is the national park, which protects this coastal dune field. It is not a
+      desert: the lagoons between the dunes fill in the rainy season.
+    checked: 2026-10-05
 
 same:
   - wikidata: Q16670408
@@ -418,6 +491,22 @@ same:
     checked: 2026-09-29
 
 wikidata:
+  - ne_id: 1159111113
+    name: Salinas de Ambargasta
+    wikidata: Q2919456
+    why: >
+      Natural Earth's playa outline "Salinas de Ambargasta" has no Wikidata ID. Q2919456 (Salinas de
+      Ambargasta, salt pan and lake, 5 sitelinks) has the name and its point lies inside the outline.
+      Without this entry the salt pan class (ADR 0012, stage 7) would draw it a second time as a point.
+    checked: 2026-10-05
+  - ne_id: 1159111717
+    name: Salar de Punta Negra
+    wikidata: Q22389150
+    why: >
+      Natural Earth's playa outline "Salar de Punta Negra" has no Wikidata ID. Q22389150 (Salar Punta
+      Negra, salt pan, English Wikipedia "Salar de Punta Negra") has the name and its point lies inside
+      the outline. As Ambargasta, linked so it is not drawn twice.
+    checked: 2026-10-05
   - ne_id: 1159104207
     name: Sahel
     wikidata: Q66065
@@ -592,6 +681,64 @@ name:
       No English or French label. Its Portuguese label, "Planalto Central", is Natural Earth's name for
       the outline drawn as this feature (see `wikidata` above) and the name Brazilian sources use.
     checked: 2026-10-05
+  # No English or French label (ADR 0012, stage 7): each named from its own label, as Planalto Central.
+  - wikidata: Q10968168
+    name: Meseta de Caparú
+    why: >
+      Labels: Spanish "Meseta de Caparú" (Spanish Wikipedia's title), German "Huanchaca-Plateau".
+      The sandstone tableland of Noel Kempff Mercado National Park, known in English as the Huanchaca
+      Plateau, which is none of its labels; GeoNames 3914866 files it as a range, "Serranía de
+      Huanchaca". The Spanish label is used; the German one shows among its names. Not drawn as a peak.
+    checked: 2026-10-05
+  - wikidata: Q6011358
+    name: Meseta de Antioquia
+    why: >
+      Spanish label only (Spanish Wikipedia: "Altiplano norte de Antioquia", the plateau of Santa Rosa
+      de Osos). The label is used.
+    checked: 2026-10-05
+  - wikidata: Q16606527
+    name: Mesa de los Santos
+    why: >
+      Spanish label only, also Spanish Wikipedia's title: the plateau above the Chicamocha canyon in
+      Santander, Colombia. Not drawn as a peak.
+    checked: 2026-10-05
+  - wikidata: Q21803677
+    name: Pampa Colorada
+    why: >
+      German label only (German Wikipedia's article on the plain in Potosí, Bolivia). Another Pampa
+      Colorada (Q23660512) is drawn in Chile, a different plain.
+    checked: 2026-10-05
+  - wikidata: Q117471952
+    name: Gerais do Vieira
+    why: >
+      Portuguese label only (Portuguese Wikipedia's article on the plateau of the Chapada Diamantina, in
+      Andaraí, Bahia). The label is used.
+    checked: 2026-10-05
+  - wikidata: Q119107529
+    name: Llano de Chajnantor
+    why: >
+      Spanish label only, also Spanish Wikipedia's title: the plateau at 5,104 m in Chile where the ALMA
+      observatory stands, on the Puna de Atacama.
+    checked: 2026-10-05
+  - wikidata: Q20022191
+    name: Salar del Huasco
+    why: >
+      English label "Salar del Huasco National Park"; the item is the salt flat and the former park
+      (classes national park, salt pan, Ramsar site). English Wikipedia's title and French label are
+      "Salar del Huasco", the salt flat.
+    checked: 2026-10-05
+  - ne_id: 1159111717
+    name: Salar de Punta Negra
+    why: >
+      Natural Earth's name, English Wikipedia's title and the French and German labels. Since the
+      outline is linked to Q22389150 (stage 7), its English label "Salar Punta Negra" would show.
+    checked: 2026-10-05
+  - wikidata: Q647777
+    name: Lençóis Maranhenses
+    why: >
+      Every label is the national park's ("Lençóis Maranhenses National Park"); the item is drawn as the
+      dune field (see `type`), whose name is the park's without "National Park".
+    checked: 2026-10-05
 
 coord:
   - wikidata: Q973450
@@ -635,4 +782,61 @@ hide_fact:
     public_note: >
       Wikidata's stated areas (879 and 1,878 km², the larger that of the World Heritage Site within it)
       are far below the wetland's, so they are not shown.
+    checked: 2026-10-05
+  # South America (ADR 0012, stage 7).
+  - wikidata: Q278512
+    name: Cerrado
+    hide: {area_km2: [3674]}
+    why: >
+      Wikidata's only area, 367,356 hectares (3,674 km²), is qualified as applying to the World Heritage
+      Site (Q9259), the Cerrado Protected Areas. The Cerrado covers about 2 million km² (English
+      Wikipedia). Hidden, as the Pantanal's (stage 6).
+    public_note: >
+      Wikidata's stated area, 3,674 km², is that of the World Heritage Site within it, so it is not
+      shown.
+    checked: 2026-10-05
+  - wikidata: Q647777
+    name: Lençóis Maranhenses
+    hide: {area_km2: [1493, 73]}
+    why: >
+      Wikidata states the park's area, 1,566 km², and two parts of it qualified by `applies to part`:
+      149,259 ha in the Cerrado biome and 7,303 ha in another. The build ignores qualifiers, so the
+      parts would read as areas of the whole. Only the whole is kept.
+    public_note: >
+      Wikidata also gives the areas of the park's parts by biome (1,493 and 73 km²); only the park's
+      whole area is shown.
+    checked: 2026-10-05
+
+add:
+  # South America (ADR 0012, stage 7): items held in stage 5, classed only as region, ecoregion,
+  # highland, drylands or savanna, or a national park; each with a `type` entry above.
+  - wikidata: Q278512
+    name: Cerrado
+    region: south_america
+    why: Tropical savanna of central Brazil, 43 sitelinks; classed savanna and WWF ecoregion.
+    checked: 2026-10-05
+  - wikidata: Q1475482
+    name: Gran Sabana
+    region: south_america
+    why: Upland savanna of south-eastern Venezuela, 19 sitelinks; classed region.
+    checked: 2026-10-05
+  - wikidata: Q1061324
+    name: Patagonian Desert
+    region: south_america
+    why: The desert and steppe of Patagonia, 50 sitelinks; classed region and ecoregion.
+    checked: 2026-10-05
+  - wikidata: Q2310805
+    name: Puna de Atacama
+    region: south_america
+    why: High plateau of the Andes in Argentina and Chile, 22 sitelinks; classed highland.
+    checked: 2026-10-05
+  - wikidata: Q533861
+    name: Tatacoa Desert
+    region: south_america
+    why: Semi-arid zone of the upper Magdalena valley, Colombia, 26 sitelinks; classed drylands.
+    checked: 2026-10-05
+  - wikidata: Q647777
+    name: Lençóis Maranhenses
+    region: south_america
+    why: Coastal dune field of Maranhão, Brazil, 48 sitelinks; only its national park has an item.
     checked: 2026-10-05
