@@ -6723,8 +6723,12 @@ rivers:
   - wikidata: Q1743110
     name: Cachapoal River
     mouth: 61507882
+    flows_into: Q1032656
     checked: 2026-10-05
     checked_by: claude
+    note: >-
+      Wikidata gives Lake Rapel as its mouth; the Cachapoal and the Tinguiririca meet there to form the
+      Rapel, so it is nested under the Rapel.
   - wikidata: Q2179099
     name: Caine River
     mouth: 61265934
@@ -6976,8 +6980,12 @@ rivers:
   - wikidata: Q3367367
     name: Upano River
     mouth: 60582481
+    flows_into: Q3087412
     checked: 2026-10-05
     checked_by: claude
+    note: >-
+      Wikidata gives the Namangoza as its mouth, which no line draws: the Upano and the Paute form it,
+      and it joins the Zamora to form the Santiago, under which it is nested.
   - wikidata: Q3371657
     name: Pachitea River
     mouth: 60940726
@@ -7043,8 +7051,11 @@ rivers:
     name: Tinguiririca River
     mouth: 61507944
     source: [-70.3396, -34.965]
+    flows_into: Q1032656
     checked: 2026-10-05
     checked_by: claude
+    note: >-
+      Wikidata gives Lake Rapel as its mouth; nested under the Rapel, as the Cachapoal.
   - wikidata: Q3087418
     name: Inambari River
     mouth: 61117393
@@ -7331,8 +7342,12 @@ rivers:
   - wikidata: Q2179076
     name: Chimoré River
     mouth: 61232711
+    flows_into: Q1860767
     checked: 2026-10-05
     checked_by: claude
+    note: >-
+      Wikidata gives the Mamorecillo as its mouth, which no line draws; it ends 3 km from Natural
+      Earth's Ichilo line and is nested under the Ichilo.
   - wikidata: Q2250520
     name: Corriente River
     mouth: 61458017
@@ -7456,8 +7471,12 @@ rivers:
   - wikidata: Q5243968
     name: Paute River
     mouth: 60582480
+    flows_into: Q3087412
     checked: 2026-10-05
     checked_by: claude
+    note: >-
+      Wikidata gives the Namangoza as its mouth, which no line draws; nested under the Santiago, as the
+      Upano.
   - wikidata: Q5395210
     name: Ireng River
     mouth: 60220752

@@ -816,11 +816,23 @@ wikidata:
     name: Ichilo (Natural Earth's "Yapacaní")
     wikidata: Q1860767
     moved_from: Q1851423
+    flows_into: Q117615
     why: >
       Natural Earth's "Yapacaní" line (270 km, Bolivia) runs north from the Andes past Puerto
       Villarroel to where the Ichilo and the Grande form the Mamoré (Wikidata's Mamoré source point):
       the Ichilo, traced from HydroRIVERS within 3 km of it for 214 km. The Yapacaní's points (Wikidata,
       GeoNames) lie 20 to 37 km east, at its mouth on the Grande; it is traced in river_gapfill.yaml.
+      Wikidata gives the Mamorecillo as the Ichilo's mouth, which no line draws; the line ends where the
+      Mamoré begins, so it is nested under the Mamoré.
+    checked: 2026-10-05
+  - ne_id: 1159109743
+    name: Cojedes (nested under the Portuguesa)
+    wikidata: Q3647352
+    flows_into: Q3647941
+    why: >
+      Natural Earth's Cojedes line is linked to the right item, which gives no mouth. Its line ends at
+      Wikidata's Cojedes point, where it meets the Portuguesa (the rest of the line, split off), so it
+      is nested under the Portuguesa.
     checked: 2026-10-05
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
