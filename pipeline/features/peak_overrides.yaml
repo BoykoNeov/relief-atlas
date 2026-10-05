@@ -2704,6 +2704,51 @@ same_peak:
       Wila Qullu (K'ulta) (5,144 m) and Wila Qullu (5,125 m, one article), at a point rounded to
       whole minutes 2.3 km away (Copernicus 4,879 m at most there, 5,161 m at the first). Wila Quta
       (Oruro), also 5,144 m, stands on a top of its own 1.9 km east (5,143 m) and stays apart.
+  # ADR 0010 stage N: Asia peaks drawn 2 to 3 km from their Wikidata point.
+  - keys: [wikidata:Q5952045, geonames:1843919]
+    why: >-
+      Hwangmaesan (1,108 m) and GeoNames' second Hwangmae-san (1,108 m), 62 m from Wikidata's point
+      (Copernicus 1,110 m). The first, 2.8 km off (837 m at most), stays joined. Drawn at the second
+      (draw_at).
+  - keys: [wikidata:Q26858305, geonames:1212]
+    why: >-
+      Kūh-e Lāsh Sarā (GeoNames' 2,913 m) and GeoNames' Kūh-e Lāsh Sarā (2,913 m; alternate name
+      Kūh-e Dashtān, the name of its own bot-made item), 34 m from Wikidata's point (Copernicus
+      2,908 m). GeoNames' Kūh-e Halī Chāl, 2.4 km off (2,460 m at most), stays joined. Drawn at the
+      record (draw_at).
+  - keys: [wikidata:Q26884557, geonames:7103524]
+    why: >-
+      Kāfar Kūh and Kāfer Kūh (GeoNames, both 3,486 m), one name spelt two ways: their two bot-made
+      items share one point, 14 m from the second record (Copernicus 3,479 m). GeoNames' Kūh-e Kāfar
+      Kūh, 2.1 km off (3,273 m at most), stays joined. Drawn at Kāfer Kūh (draw_at).
+  - keys: [wikidata:Q5288594, geonames:1152439]
+    why: >-
+      Doi Mae Tho (2,031 m) and GeoNames' Doi Lang Ka (2,001 m), 67 m from Wikidata's point
+      (Copernicus 2,026 m). English Wikipedia gives Doi Langka Luang and Doi Lang Ka as other names
+      of Doi Mae Tho, at this point. Its link to GeoNames' Doi Mae Tho of 1,767 m is cut
+      (not_same_peak).
+  - keys: [wikidata:Q216059, geonames:1785844]
+    why: >-
+      Mount Tai (1,545 m) and GeoNames' Yuhuang Ding, the summit's name (no height; alternate names
+      T'ai Shan, Gora Tayshan), at Wikidata's point, rounded to whole minutes. Neither that point
+      (1,450 m at most), Yuhuang Ding's item (1,471 m) nor GeoNames' Taishan (1,532 m; 1,197 m at
+      most, 2.6 km off), which stays joined, is on the summit, where Copernicus has 1,532 m, 0.9 km
+      from the item; no record lies on it. Drawn at the item's point (draw_at), the nearest.
+  - keys: [wikidata:Q31473701, wikidata:Q108741247]
+    why: >-
+      Pik Fikkera and Fikker Peak (both 6,725 m), two Wikidata items 50 m apart (Copernicus 6,710
+      m), now that Pik Fikkera is drawn at its own point (draw_at).
+  # Found by the duplicate-pair review run again after the moves above.
+  - keys: [wikidata:Q6923625, geonames:2128014]
+    why: >-
+      Mount Shokanbetsu (1,492 m) and GeoNames' Shokambetsu-dake (no height), one name spelt two
+      ways, 520 m from Wikidata's point, where Mount Shokanbetsu is now drawn (draw_at), at a point
+      rounded to whole minutes.
+  - keys: [wikidata:Q2549314, wikidata:Q2860906]
+    why: >-
+      Iyang-Argapura (3,088 m), the volcanic complex, and Mountain Argopuro (3,088 m), its summit,
+      740 m apart, now that its link to Gunung Semen is cut. Drawn at GeoNames' Gunung Argopuro, on
+      the summit (Copernicus 3,082 m).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -3486,6 +3531,17 @@ not_same_peak:
       GeoNames' Cerro Ramadas in Jujuy (5,500 m; Copernicus 5,362 m; alternate name Cerro Ramada) is
       linked to Cerro Ramada of the Cordillera de la Ramada, 1,140 km south. The record keeps the
       ID; the item is joined to Cerro de La Ramada (same_peak).
+  # ADR 0010 stage N: Asia peaks drawn 2 to 3 km from their Wikidata point.
+  - keys: [wikidata:Q5288594, geonames:1116793]
+    why: >-
+      Doi Mae Tho (2,031 m; Copernicus 2,026 m at its point) is linked to GeoNames' Doi Mae Tho of
+      1,767 m (Copernicus 1,760 m), a top of its own 2.2 km away. The item is joined to Doi Lang Ka
+      at its point (same_peak).
+  - keys: [wikidata:Q2549314, geonames:1627838]
+    why: >-
+      Iyang-Argapura (3,088 m; Copernicus 3,057 m at its point) is linked to GeoNames' Gunung Semen
+      (no height; alternate names Gunung Semeru, Goenoeng Semeroe), 2.7 km away on a lower top
+      (2,957 m). The item is joined to Mountain Argopuro, its summit (same_peak).
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -4888,6 +4944,617 @@ draw_at:
     why: >-
       Cerro Pintado (3,660 m), at its Venezuelan GeoNames record (Copernicus 3,650 m); see its entry
       under same_peak.
+  # ADR 0010 stage N: Asia peaks drawn 2 to 3 km from their Wikidata point.
+  # Most are Iranian items made by a bot from GeoNames, whose record has since moved, as in stage 8.
+  - key: wikidata:Q31475855
+    why: >-
+      Aksay (5,298 m). Copernicus 5,240 m at Wikidata's point, 4,585 m at GeoNames' Aghbai Oqsoy,
+      2.2 km away.
+  - key: wikidata:Q4779782
+    why: >-
+      Api (7,132 m). Copernicus 7,082 m at Wikidata's point, 5,760 m at GeoNames', 2.0 km away.
+  - key: wikidata:Q4808266
+    why: >-
+      Asralt Khairkhan (2,799 m). Copernicus 2,801 m at Wikidata's point, 2,322 m at GeoNames'
+      Asralt Hayrhan (rounded to whole minutes), 2.2 km away.
+  - key: wikidata:Q815632
+    why: >-
+      Bukit Beriti Besar (1,958 m). Copernicus 1,918 m at Wikidata's point, 1,657 m at GeoNames',
+      2.8 km away.
+  - key: wikidata:Q31774371
+    why: >-
+      Dabbar (1,984 m, GeoNames' height). Copernicus 1,952 m at Wikidata's point, 1,865 m at
+      GeoNames', 2.7 km away.
+  - key: wikidata:Q26873967
+    why: >-
+      Davān Kūh (1,853 m, GeoNames' height). Copernicus 1,869 m at Wikidata's point, 2,111 m at
+      GeoNames' Kūh-e Davān, 2.1 km away.
+  - key: wikidata:Q31768849
+    why: >-
+      Ganja Sar (4,429 m, GeoNames' height). Copernicus 4,387 m at Wikidata's point, 4,226 m at
+      GeoNames', 2.8 km away.
+  - key: wikidata:Q27430883
+    why: >-
+      Gora Zhalgyztau (2,372 m, GeoNames' height). Copernicus 2,370 m at Wikidata's point, 2,073 m
+      at GeoNames', 3.0 km away.
+  - key: wikidata:Q31729255
+    why: >-
+      Jabal Ḩalāt Maḩyūl (1,022 m). Copernicus 1,065 m at Wikidata's point, 1,194 m at GeoNames'
+      Jabal Ḩalāt al Maḩyūl, 2.6 km away.
+  - key: wikidata:Q31757005
+    why: >-
+      Kosht Zom (4,758 m, GeoNames' height). Copernicus 4,758 m at Wikidata's point, 4,199 m at
+      GeoNames' Koshto Zom, 2.6 km away.
+  - key: wikidata:Q6442085
+    why: >-
+      Kuhe Haji Ebrahim (3,587 m). Copernicus 3,585 m at Wikidata's point, 3,394 m at GeoNames'
+      Kūh-e Ḩājjī Ebrāhīm, 2.1 km away.
+  - key: wikidata:Q26913797
+    why: >-
+      Kūh-e Amrelah (2,987 m, GeoNames' height). Copernicus 2,992 m at Wikidata's point, 2,466 m at
+      GeoNames' Kūh-e Amrūleh, 2.1 km away.
+  - key: wikidata:Q26915384
+    why: >-
+      Kūh-e Arjenā (2,639 m, GeoNames' height). Copernicus 2,632 m at Wikidata's point, 2,490 m at
+      GeoNames', 2.1 km away.
+  - key: wikidata:Q26929406
+    why: >-
+      Kūh-e Arjomand (2,806 m, GeoNames' height). Copernicus 2,826 m at Wikidata's point, 2,632 m at
+      GeoNames' Kūh-e Dīvār Mesī, 2.8 km away.
+  - key: wikidata:Q26914850
+    why: >-
+      Kūh-e Barzeh (2,286 m, GeoNames' height). Copernicus 2,264 m at Wikidata's point, 2,610 m at
+      GeoNames', 2.8 km away.
+  - key: wikidata:Q26871114
+    why: >-
+      Kūh-e Besh Bolāgh (2,255 m, GeoNames' height). Copernicus 2,238 m at Wikidata's point, 2,049 m
+      at GeoNames' Kūh-e Sārī Darreh, 3.0 km away.
+  - key: wikidata:Q26858027
+    why: >-
+      Kūh-e Bolbol Dīngār (1,210 m, GeoNames' height). Copernicus 1,257 m at Wikidata's point, 1,024
+      m at GeoNames', 2.2 km away.
+  - key: wikidata:Q26858029
+    why: >-
+      Kūh-e Boyūg Dash (2,782 m, GeoNames' height). Copernicus 2,804 m at Wikidata's point, 2,951 m
+      at GeoNames' Kūh-e Boyūk Dash, 2.3 km away.
+  - key: wikidata:Q26920151
+    why: >-
+      Kūh-e Bādāmī (2,028 m, GeoNames' height). Copernicus 2,022 m at Wikidata's point, 1,666 m at
+      GeoNames', 2.3 km away.
+  - key: wikidata:Q26915874
+    why: >-
+      Kūh-e Bālā Rūd (2,844 m, GeoNames' height). Copernicus 2,846 m at Wikidata's point, 2,465 m at
+      GeoNames' Kūh-e Sabzevār, 2.6 km away.
+  - key: wikidata:Q26898457
+    why: >-
+      Kūh-e Bāsūrī (2,530 m, GeoNames' height). Copernicus 2,493 m at Wikidata's point, 2,690 m at
+      GeoNames' Kūh-e Owbāl, 2.5 km away.
+  - key: wikidata:Q26925968
+    why: >-
+      Kūh-e Bībī Zeynab (2,491 m, GeoNames' height). Copernicus 2,479 m at Wikidata's point, 2,561 m
+      at GeoNames', 2.2 km away.
+  - key: wikidata:Q26932810
+    why: >-
+      Kūh-e Bīdar ‘Alī (2,893 m, GeoNames' height). Copernicus 2,890 m at Wikidata's point, 2,597 m
+      at GeoNames', 2.3 km away.
+  - key: wikidata:Q26929659
+    why: >-
+      Kūh-e Bīz Bolāghī (2,851 m, GeoNames' height). Copernicus 2,862 m at Wikidata's point, 3,035 m
+      at GeoNames' Kūh-e Bolāghī, 2.0 km away.
+  - key: wikidata:Q26915265
+    why: >-
+      Kūh-e Chahār Shākh (2,526 m, GeoNames' height). Copernicus 2,516 m at Wikidata's point, 2,354
+      m at GeoNames', 2.2 km away.
+  - key: wikidata:Q26919287
+    why: >-
+      Kūh-e Chahār Zendān (1,239 m, GeoNames' height). Copernicus 1,238 m at Wikidata's point, 1,354
+      m at GeoNames', 2.6 km away.
+  - key: wikidata:Q26872226
+    why: >-
+      Kūh-e Chaman (2,792 m, GeoNames' height). Copernicus 2,793 m at Wikidata's point, 2,575 m at
+      GeoNames', 3.0 km away.
+  - key: wikidata:Q26920320
+    why: >-
+      Kūh-e Chehel Mardān (1,242 m, GeoNames' height). Copernicus 1,230 m at Wikidata's point, 1,102
+      m at GeoNames', 2.1 km away.
+  - key: wikidata:Q26897604
+    why: >-
+      Kūh-e Chehel Tan (2,338 m, GeoNames' height). Copernicus 2,338 m at Wikidata's point, 2,792 m
+      at GeoNames', 2.8 km away.
+  - key: wikidata:Q26936303
+    why: >-
+      Kūh-e Chelīkīā (786 m, GeoNames' height). Copernicus 786 m at Wikidata's point, 1,184 m at
+      GeoNames', 2.7 km away.
+  - key: wikidata:Q26920514
+    why: >-
+      Kūh-e Chenārī (2,605 m, GeoNames' height). Copernicus 2,600 m at Wikidata's point, 2,133 m at
+      GeoNames' Kūh-e Tonb-e Boneh, 2.6 km away.
+  - key: wikidata:Q26857207
+    why: >-
+      Kūh-e Cherāghchī (2,892 m, GeoNames' height). Copernicus 2,893 m at Wikidata's point, 2,646 m
+      at GeoNames' Kūh-e Cherāghchū, 2.9 km away.
+  - key: wikidata:Q26897438
+    why: >-
+      Kūh-e Cheshmeh Derāz (3,210 m, GeoNames' height). Copernicus 3,225 m at Wikidata's point,
+      3,126 m at GeoNames', 2.2 km away.
+  - key: wikidata:Q26897832
+    why: >-
+      Kūh-e Chāl Balūţak (836 m, GeoNames' height). Copernicus 854 m at Wikidata's point, 1,098 m at
+      GeoNames' Kūh-e Chāleh Balūtak, 2.2 km away.
+  - key: wikidata:Q26897576
+    why: >-
+      Kūh-e Chārqūt (3,106 m, GeoNames' height). Copernicus 3,111 m at Wikidata's point, 2,831 m at
+      GeoNames' Kūh-e Chārqūn, 2.7 km away.
+  - key: wikidata:Q26933427
+    why: >-
+      Kūh-e Chūngakī (2,427 m, GeoNames' height). Copernicus 2,400 m at Wikidata's point, 2,502 m at
+      GeoNames' Kūh-e Sard va Khūn, 2.4 km away.
+  - key: wikidata:Q26915871
+    why: >-
+      Kūh-e Darreh Bāgh (2,703 m, GeoNames' height). Copernicus 2,705 m at Wikidata's point, 2,641 m
+      at GeoNames', 2.3 km away.
+  - key: wikidata:Q26896838
+    why: >-
+      Kūh-e Darreh Bīd (3,064 m, GeoNames' height). Copernicus 3,077 m at Wikidata's point, 3,393 m
+      at GeoNames', 2.7 km away.
+  - key: wikidata:Q26887393
+    why: >-
+      Kūh-e Darreh Vār (2,370 m, GeoNames' height). Copernicus 2,364 m at Wikidata's point, 2,442 m
+      at GeoNames', 2.0 km away.
+  - key: wikidata:Q26896746
+    why: >-
+      Kūh-e Dehkūyeh (1,735 m, GeoNames' height). Copernicus 1,719 m at Wikidata's point, 1,324 m at
+      GeoNames' Kūh-e Namak, 2.2 km away.
+  - key: wikidata:Q26887370
+    why: >-
+      Kūh-e Dez (2,289 m, GeoNames' height). Copernicus 2,319 m at Wikidata's point, 2,600 m at
+      GeoNames', 2.2 km away.
+  - key: wikidata:Q26916883
+    why: >-
+      Kūh-e Do Shākh (1,984 m, GeoNames' height). Copernicus 2,008 m at Wikidata's point, 2,111 m at
+      GeoNames', 2.5 km away.
+  - key: wikidata:Q26887166
+    why: >-
+      Kūh-e Dorān (3,497 m, GeoNames' height). Copernicus 3,496 m at Wikidata's point, 3,406 m at
+      GeoNames' Kūh-e Dehrān, 2.8 km away.
+  - key: wikidata:Q26870040
+    why: >-
+      Kūh-e Elīkān (2,127 m, GeoNames' height). Copernicus 2,129 m at Wikidata's point, 1,876 m at
+      GeoNames', 2.4 km away.
+  - key: wikidata:Q26871188
+    why: >-
+      Kūh-e Eshgaft-e Tūlī (2,118 m, GeoNames' height). Copernicus 2,118 m at Wikidata's point,
+      2,031 m at GeoNames', 2.8 km away.
+  - key: wikidata:Q26902614
+    why: >-
+      Kūh-e Galanjeh (2,763 m, GeoNames' height). Copernicus 2,762 m at Wikidata's point, 3,013 m at
+      GeoNames', 2.2 km away.
+  - key: wikidata:Q26855777
+    why: >-
+      Kūh-e Gangolū (2,765 m, GeoNames' height). Copernicus 2,776 m at Wikidata's point, 2,546 m at
+      GeoNames' Kūh-e Kheyr Khalār, 2.8 km away.
+  - key: wikidata:Q26857395
+    why: >-
+      Kūh-e Garmekhānī (2,303 m, GeoNames' height). Copernicus 2,301 m at Wikidata's point, 2,088 m
+      at GeoNames', 2.1 km away.
+  - key: wikidata:Q26885134
+    why: >-
+      Kūh-e Gel Gīlak (2,796 m, GeoNames' height). Copernicus 2,784 m at Wikidata's point, 2,599 m
+      at GeoNames', 2.0 km away.
+  - key: wikidata:Q26885074
+    why: >-
+      Kūh-e Gowrgūnak (3,309 m, GeoNames' height). Copernicus 3,296 m at Wikidata's point, 2,964 m
+      at GeoNames' Kūh-e Gorgūnak, 2.2 km away.
+  - key: wikidata:Q26905696
+    why: >-
+      Kūh-e Gūdāgh (1,615 m, GeoNames' height). Copernicus 1,602 m at Wikidata's point, 1,864 m at
+      GeoNames' Kūh-e Gūy Dāgh, 2.6 km away.
+  - key: wikidata:Q26884985
+    why: >-
+      Kūh-e Haft Savārān (2,773 m, GeoNames' height). Copernicus 2,764 m at Wikidata's point, 2,429
+      m at GeoNames', 2.4 km away.
+  - key: wikidata:Q26875316
+    why: >-
+      Kūh-e Haft Tanān (3,486 m, GeoNames' height). Copernicus 3,464 m at Wikidata's point, 3,686 m
+      at GeoNames', 2.5 km away.
+  - key: wikidata:Q26866744
+    why: >-
+      Kūh-e Hashlān (2,190 m, GeoNames' height). Copernicus 2,194 m at Wikidata's point, 1,843 m at
+      GeoNames' Kūh-e Kalameh Būchkaleh, 2.5 km away.
+  - key: wikidata:Q26884898
+    why: >-
+      Kūh-e Hashtād Sar (2,746 m, GeoNames' height). Copernicus 2,740 m at Wikidata's point, 2,856 m
+      at GeoNames', 2.4 km away.
+  - key: wikidata:Q26924151
+    why: >-
+      Kūh-e Jowz (1,994 m, GeoNames' height). Copernicus 2,038 m at Wikidata's point, 2,488 m at
+      GeoNames', 2.0 km away.
+  - key: wikidata:Q26884700
+    why: >-
+      Kūh-e Jāshīr Kesh (2,875 m, GeoNames' height). Copernicus 2,854 m at Wikidata's point, 2,695 m
+      at GeoNames', 2.0 km away.
+  - key: wikidata:Q26855630
+    why: >-
+      Kūh-e Jūchāl (3,211 m, GeoNames' height). Copernicus 3,201 m at Wikidata's point, 2,926 m at
+      GeoNames', 2.5 km away.
+  - key: wikidata:Q26931655
+    why: >-
+      Kūh-e Kalkhāndar (1,958 m, GeoNames' height). Copernicus 1,962 m at Wikidata's point, 1,891 m
+      at GeoNames' Kūh-e Kaleh Kandar, 2.8 km away.
+  - key: wikidata:Q26913456
+    why: >-
+      Kūh-e Kalvālī (1,869 m, GeoNames' height). Copernicus 1,832 m at Wikidata's point, 1,649 m at
+      GeoNames', 2.0 km away.
+  - key: wikidata:Q26884448
+    why: >-
+      Kūh-e Kamar Basteh (3,250 m, GeoNames' height). Copernicus 3,216 m at Wikidata's point, 2,996
+      m at GeoNames', 2.8 km away.
+  - key: wikidata:Q26872254
+    why: >-
+      Kūh-e Kelīdar (2,708 m, GeoNames' height). Copernicus 2,711 m at Wikidata's point, 2,464 m at
+      GeoNames' Kūh-e Shāh Tīgh, 2.2 km away.
+  - key: wikidata:Q26885399
+    why: >-
+      Kūh-e Khargūshī (2,078 m, GeoNames' height). Copernicus 2,088 m at Wikidata's point, 2,178 m
+      at GeoNames' Kūh-e Kalleh Khargūsh, 2.2 km away.
+  - key: wikidata:Q26920319
+    why: >-
+      Kūh-e Khersak (1,268 m, GeoNames' height). Copernicus 1,252 m at Wikidata's point, 1,173 m at
+      GeoNames', 2.3 km away.
+  - key: wikidata:Q26883924
+    why: >-
+      Kūh-e Kheyr ol Masjed (2,842 m, GeoNames' height). Copernicus 2,826 m at Wikidata's point,
+      2,649 m at GeoNames', 3.0 km away.
+  - key: wikidata:Q26858295
+    why: >-
+      Kūh-e Kol Farākh (2,735 m, GeoNames' height). Copernicus 2,755 m at Wikidata's point, 3,261 m
+      at GeoNames' Kūh-e Farākh, 2.6 km away.
+  - key: wikidata:Q26883799
+    why: >-
+      Kūh-e Kolang (1,920 m, GeoNames' height). Copernicus 1,949 m at Wikidata's point, 2,234 m at
+      GeoNames', 2.5 km away.
+  - key: wikidata:Q26919866
+    why: >-
+      Kūh-e Kowrzūt (1,013 m, GeoNames' height). Copernicus 1,003 m at Wikidata's point, 1,194 m at
+      GeoNames', 2.4 km away.
+  - key: wikidata:Q26884141
+    why: >-
+      Kūh-e Kāsegān (2,573 m, GeoNames' height). Copernicus 2,547 m at Wikidata's point, 2,729 m at
+      GeoNames', 2.4 km away.
+  - key: wikidata:Q26934298
+    why: >-
+      Kūh-e Kūlīs (2,032 m, GeoNames' height). Copernicus 2,022 m at Wikidata's point, 2,363 m at
+      GeoNames', 2.3 km away.
+  - key: wikidata:Q26933995
+    why: >-
+      Kūh-e Lāy-e Dīzāk (2,270 m, GeoNames' height). Copernicus 2,261 m at Wikidata's point, 2,166 m
+      at GeoNames' Kūh-e Lā-ye Rīz Av, 2.0 km away.
+  - key: wikidata:Q26933014
+    why: >-
+      Kūh-e Mehrābād (2,205 m, GeoNames' height). Copernicus 2,206 m at Wikidata's point, 2,012 m at
+      GeoNames', 2.2 km away.
+  - key: wikidata:Q26873461
+    why: >-
+      Kūh-e Māylā (2,236 m, GeoNames' height). Copernicus 2,246 m at Wikidata's point, 2,172 m at
+      GeoNames', 2.1 km away.
+  - key: wikidata:Q26882344
+    why: >-
+      Kūh-e Mīl Gāzar (1,957 m, GeoNames' height). Copernicus 1,957 m at Wikidata's point, 1,881 m
+      at GeoNames' Kūh-e Mīl-e Gāzeh, 2.0 km away.
+  - key: wikidata:Q26931779
+    why: >-
+      Kūh-e Nabātī (1,575 m, GeoNames' height). Copernicus 1,561 m at Wikidata's point, 1,321 m at
+      GeoNames', 2.9 km away.
+  - key: wikidata:Q26882059
+    why: >-
+      Kūh-e Namak (2,237 m, GeoNames' height). Copernicus 2,251 m at Wikidata's point, 2,008 m at
+      GeoNames', 3.0 km away.
+  - key: wikidata:Q26933635
+    why: >-
+      Kūh-e Naz̧mābād (2,436 m, GeoNames' height). Copernicus 2,422 m at Wikidata's point, 2,255 m
+      at GeoNames', 2.1 km away.
+  - key: wikidata:Q26920076
+    why: >-
+      Kūh-e Naşīr Koshteh (1,887 m, GeoNames' height). Copernicus 1,917 m at Wikidata's point, 1,714
+      m at GeoNames', 2.3 km away.
+  - key: wikidata:Q26866793
+    why: >-
+      Kūh-e Nojūbarān (2,345 m, GeoNames' height). Copernicus 2,328 m at Wikidata's point, 2,710 m
+      at GeoNames', 2.9 km away.
+  - key: wikidata:Q26934357
+    why: >-
+      Kūh-e Nok Boland (3,290 m, GeoNames' height). Copernicus 3,285 m at Wikidata's point, 3,165 m
+      at GeoNames' Kūh-e Nowk Boland, 2.6 km away.
+  - key: wikidata:Q26924023
+    why: >-
+      Kūh-e Nāleh Gabr (1,955 m, GeoNames' height). Copernicus 1,963 m at Wikidata's point, 1,818 m
+      at GeoNames', 2.4 km away.
+  - key: wikidata:Q26917114
+    why: >-
+      Kūh-e Par-e Sorkh (726 m, GeoNames' height). Copernicus 712 m at Wikidata's point, 658 m at
+      GeoNames' Kūh-e Par-e Sīāh, 2.7 km away.
+  - key: wikidata:Q26880470
+    why: >-
+      Kūh-e Parvārdān (2,738 m, GeoNames' height). Copernicus 2,710 m at Wikidata's point, 2,488 m
+      at GeoNames' Kūh-e Seh Kapeh, 2.4 km away.
+  - key: wikidata:Q26878197
+    why: >-
+      Kūh-e Qalāt (2,637 m, GeoNames' height). Copernicus 2,649 m at Wikidata's point, 2,416 m at
+      GeoNames', 2.2 km away.
+  - key: wikidata:Q26905208
+    why: >-
+      Kūh-e Qal‘eh Sāreh (2,070 m, GeoNames' height). Copernicus 2,066 m at Wikidata's point, 2,301
+      m at GeoNames' Kūh-e Qal‘eh Sohreh, 2.1 km away.
+  - key: wikidata:Q26871427
+    why: >-
+      Kūh-e Qarah Tūporāq (2,537 m, GeoNames' height). Copernicus 2,533 m at Wikidata's point, 2,609
+      m at GeoNames' Kūh-e Qarah Tarpāq, 2.4 km away.
+  - key: wikidata:Q26933012
+    why: >-
+      Kūh-e Qebleh (2,637 m, GeoNames' height). Copernicus 2,657 m at Wikidata's point, 2,429 m at
+      GeoNames', 2.3 km away.
+  - key: wikidata:Q26879912
+    why: >-
+      Kūh-e Qāţer Lang (2,858 m, GeoNames' height). Copernicus 2,863 m at Wikidata's point, 2,797 m
+      at GeoNames' Kūh-e Kamākan, 2.9 km away.
+  - key: wikidata:Q26874431
+    why: >-
+      Kūh-e Ranj (2,655 m, GeoNames' height). Copernicus 2,638 m at Wikidata's point, 2,565 m at
+      GeoNames', 2.1 km away.
+  - key: wikidata:Q26879627
+    why: >-
+      Kūh-e Sakht Deh (1,701 m, GeoNames' height). Copernicus 1,680 m at Wikidata's point, 1,640 m
+      at GeoNames', 2.0 km away.
+  - key: wikidata:Q26899991
+    why: >-
+      Kūh-e Salāsar (1,611 m, GeoNames' height). Copernicus 1,627 m at Wikidata's point, 1,451 m at
+      GeoNames', 2.8 km away.
+  - key: wikidata:Q26855785
+    why: >-
+      Kūh-e Sar Cheshmeh (2,685 m, GeoNames' height). Copernicus 2,681 m at Wikidata's point, 2,465
+      m at GeoNames', 2.0 km away.
+  - key: wikidata:Q26933106
+    why: >-
+      Kūh-e Sar Parī (2,506 m, GeoNames' height). Copernicus 2,496 m at Wikidata's point, 2,350 m at
+      GeoNames', 2.3 km away.
+  - key: wikidata:Q26879330
+    why: >-
+      Kūh-e Sar Qal‘eh (2,930 m, GeoNames' height). Copernicus 2,924 m at Wikidata's point, 2,607 m
+      at GeoNames', 2.9 km away.
+  - key: wikidata:Q26872262
+    why: >-
+      Kūh-e Shātaq (2,275 m, GeoNames' height). Copernicus 2,282 m at Wikidata's point, 2,189 m at
+      GeoNames', 2.0 km away.
+  - key: wikidata:Q26874434
+    why: >-
+      Kūh-e Sīb Khalaj (2,904 m, GeoNames' height). Copernicus 2,886 m at Wikidata's point, 3,024 m
+      at GeoNames', 2.8 km away.
+  - key: wikidata:Q26858331
+    why: >-
+      Kūh-e Sīlūz (3,958 m, GeoNames' height). Copernicus 3,921 m at Wikidata's point, 3,581 m at
+      GeoNames', 2.0 km away.
+  - key: wikidata:Q26914183
+    why: >-
+      Kūh-e Sīmīk (1,280 m, GeoNames' height). Copernicus 1,247 m at Wikidata's point, 1,375 m at
+      GeoNames', 2.8 km away.
+  - key: wikidata:Q26878646
+    why: >-
+      Kūh-e Sīāh (986 m, GeoNames' height). Copernicus 993 m at Wikidata's point, 1,146 m at
+      GeoNames', 2.5 km away.
+  - key: wikidata:Q26925416
+    why: >-
+      Kūh-e Sīāh Sīr Mūnī (2,020 m, GeoNames' height). Copernicus 2,029 m at Wikidata's point, 2,338
+      m at GeoNames' Kūh-e Sīr Mūnī, 2.7 km away.
+  - key: wikidata:Q26871270
+    why: >-
+      Kūh-e Sūrmandeh (2,965 m, GeoNames' height). Copernicus 2,956 m at Wikidata's point, 3,305 m
+      at GeoNames' Kūh-e Dowlat Qarīn, 2.5 km away.
+  - key: wikidata:Q26914588
+    why: >-
+      Kūh-e Takht (2,111 m, GeoNames' height). Copernicus 2,102 m at Wikidata's point, 2,191 m at
+      GeoNames', 2.4 km away.
+  - key: wikidata:Q26874458
+    why: >-
+      Kūh-e Tāmar (2,649 m, GeoNames' height). Copernicus 2,635 m at Wikidata's point, 2,880 m at
+      GeoNames', 2.2 km away.
+  - key: wikidata:Q26932372
+    why: >-
+      Kūh-e Tāveh Owtāj (2,419 m, GeoNames' height). Copernicus 2,411 m at Wikidata's point, 2,314 m
+      at GeoNames', 2.1 km away.
+  - key: wikidata:Q26935001
+    why: >-
+      Kūh-e Tūmānā (3,677 m, GeoNames' height). Copernicus 3,655 m at Wikidata's point, 3,252 m at
+      GeoNames', 2.8 km away.
+  - key: wikidata:Q26858359
+    why: >-
+      Kūh-e Valīk Bon (2,327 m, GeoNames' height). Copernicus 2,348 m at Wikidata's point, 1,822 m
+      at GeoNames' Kūh-e Valīkeh Bon, 2.5 km away.
+  - key: wikidata:Q26924141
+    why: >-
+      Kūh-e Yāl Kamālī (2,505 m, GeoNames' height). Copernicus 2,556 m at Wikidata's point, 2,277 m
+      at GeoNames' Kūh-e Yāl Kamāl, 2.2 km away.
+  - key: wikidata:Q26855619
+    why: >-
+      Kūh-e Zanjīrband (3,198 m, GeoNames' height). Copernicus 3,220 m at Wikidata's point, 3,289 m
+      at GeoNames', 2.0 km away.
+  - key: wikidata:Q26913875
+    why: >-
+      Kūh-e Zard (2,615 m, GeoNames' height). Copernicus 2,634 m at Wikidata's point, 2,471 m at
+      GeoNames' Kūh-e Meleh Zard, 2.8 km away.
+  - key: wikidata:Q26874904
+    why: >-
+      Kūh-e Āb Bād Kohneh (2,047 m, GeoNames' height). Copernicus 2,042 m at Wikidata's point, 1,787
+      m at GeoNames', 2.1 km away.
+  - key: wikidata:Q26933447
+    why: >-
+      Kūh-e Āb Sardān (2,610 m, GeoNames' height). Copernicus 2,589 m at Wikidata's point, 2,697 m
+      at GeoNames' Kūh-e Sargerd Jowkār, 2.2 km away.
+  - key: wikidata:Q26899562
+    why: >-
+      Kūh-e Ābūraglī (2,079 m, GeoNames' height). Copernicus 2,083 m at Wikidata's point, 2,484 m at
+      GeoNames' Kūh-e Āb-e Lūrkī, 2.5 km away.
+  - key: wikidata:Q26871373
+    why: >-
+      Kūh-e Āqā Mīr (1,950 m, GeoNames' height). Copernicus 1,942 m at Wikidata's point, 2,225 m at
+      GeoNames' Kūh-e Āqā Mīr Dāghī, 2.4 km away.
+  - key: wikidata:Q26919322
+    why: >-
+      Kūh-e Ţalḩeh (1,530 m, GeoNames' height). Copernicus 1,508 m at Wikidata's point, 1,435 m at
+      GeoNames', 2.9 km away.
+  - key: wikidata:Q26929672
+    why: >-
+      Kūh-e Ţavīleh (2,570 m, GeoNames' height). Copernicus 2,574 m at Wikidata's point, 2,640 m at
+      GeoNames', 2.3 km away.
+  - key: wikidata:Q26912818
+    why: >-
+      Kūh-e Ḩasan ow Ḩoseyn (2,217 m, GeoNames' height). Copernicus 2,214 m at Wikidata's point,
+      2,088 m at GeoNames' Kūh-e Ḩasan Ḩoseyn, 2.2 km away.
+  - key: wikidata:Q26884901
+    why: >-
+      Kūh-e Ḩātam (2,205 m, GeoNames' height). Copernicus 2,187 m at Wikidata's point, 1,496 m at
+      GeoNames', 3.0 km away.
+  - key: wikidata:Q26932278
+    why: >-
+      Kūh-e ‘Abdol Qezel (2,139 m, GeoNames' height). Copernicus 2,125 m at Wikidata's point, 2,017
+      m at GeoNames', 2.1 km away.
+  - key: wikidata:Q26879177
+    why: >-
+      Kūhhā-ye Sendān Dāgh (2,810 m, GeoNames' height). Copernicus 2,808 m at Wikidata's point,
+      2,661 m at GeoNames' Kūh-e Sendān Dāghī, 2.1 km away.
+  - key: wikidata:Q28809721
+    why: >-
+      Mangdang Shan (1,363 m, GeoNames' height). Copernicus 1,359 m at Wikidata's point, 1,265 m at
+      GeoNames', 2.1 km away.
+  - key: wikidata:Q21080497
+    why: >-
+      Mount Atashkadeh (2,485 m). Copernicus 2,471 m at Wikidata's point, 2,318 m at GeoNames' Kūh-e
+      Āteshkadeh, 2.6 km away.
+  - key: wikidata:Q26929369
+    why: >-
+      Mount Qebleh (Kazerun County) (1,806 m). Copernicus 1,808 m at Wikidata's point, 1,636 m at
+      GeoNames' Kūh-e Qebleh, 2.9 km away.
+  - key: wikidata:Q6923625
+    why: >-
+      Mount Shokanbetsu (1,492 m). Copernicus 1,488 m at Wikidata's point, 1,165 m at GeoNames'
+      Shokanbetsu-dake (rounded to whole minutes), 2.2 km away.
+  - key: wikidata:Q532698
+    why: >-
+      Mount Sipylus (1,513 m). Copernicus 1,508 m at Wikidata's point, 1,306 m at GeoNames' Spil
+      Dağı, 2.1 km away.
+  - key: wikidata:Q962205
+    why: >-
+      Mount Yamanlar (1,076 m). Copernicus 1,078 m at Wikidata's point, 758 m at GeoNames' Yamanlar
+      Dağı, 2.4 km away.
+  - key: wikidata:Q26861988
+    why: >-
+      Narreh Khar Kūh (1,325 m, GeoNames' height). Copernicus 1,329 m at Wikidata's point, 1,064 m
+      at GeoNames', 2.4 km away.
+  - key: wikidata:Q27259869
+    why: >-
+      O-bong (1,812 m, GeoNames' height). Copernicus 1,813 m at Wikidata's point, 1,978 m at
+      GeoNames', 2.4 km away.
+  - key: wikidata:Q31784658
+    why: >-
+      Opinbendas (4,535 m, GeoNames' height). Copernicus 4,561 m at Wikidata's point, 4,705 m at
+      GeoNames', 2.1 km away.
+  - key: wikidata:Q31473701
+    why: >-
+      Pik Fikkera (6,725 m). Copernicus 6,710 m at Wikidata's point, 6,264 m at GeoNames' (rounded
+      to whole minutes), 2.9 km away.
+  - key: wikidata:Q2468340
+    why: >-
+      Pik Mayakovskiy (6,095 m). Copernicus 6,045 m at Wikidata's point, 5,536 m at GeoNames' Qullai
+      Mayakovskiy, 2.3 km away.
+  - key: wikidata:Q26880124
+    why: >-
+      Qal‘eh Darak (1,195 m, GeoNames' height). Copernicus 1,242 m at Wikidata's point, 1,119 m at
+      GeoNames', 2.4 km away.
+  - key: wikidata:Q26903255
+    why: >-
+      Qimmat Marmūn (2,903 m, GeoNames' height). Copernicus 2,891 m at Wikidata's point, 2,832 m at
+      GeoNames', 2.3 km away.
+  - key: wikidata:Q26916937
+    why: >-
+      Qollāt-e Shāh Qandāb (1,968 m, GeoNames' height). Copernicus 1,957 m at Wikidata's point,
+      2,522 m at GeoNames' Kūh-e Qollāt, 2.2 km away.
+  - key: wikidata:Q28832530
+    why: >-
+      Ranpijiari (5,006 m, GeoNames' height). Copernicus 4,992 m at Wikidata's point, 4,710 m at
+      GeoNames', 2.8 km away.
+  - key: wikidata:Q26902385
+    why: >-
+      Takhteh Kūh (2,722 m, GeoNames' height). Copernicus 2,709 m at Wikidata's point, 2,484 m at
+      GeoNames' Kūh-e Qolleh Sīāh, 2.3 km away.
+  - key: wikidata:Q26935004
+    why: >-
+      Tappeh-ye Gāv Khoft (2,924 m, GeoNames' height). Copernicus 2,922 m at Wikidata's point, 2,750
+      m at GeoNames' Kūh-e Gāv Khoft, 2.5 km away.
+  - key: wikidata:Q31784611
+    why: >-
+      Taus Tik (4,075 m, GeoNames' height). Copernicus 4,094 m at Wikidata's point, 3,665 m at
+      GeoNames', 2.8 km away.
+  - key: wikidata:Q7800246
+    why: >-
+      Tiantangzhai (1,729 m). Copernicus 1,719 m at Wikidata's point, 1,110 m at GeoNames' (rounded
+      to whole minutes), 2.2 km away.
+  - key: wikidata:Q1560829
+    why: >-
+      Ulugh Muztagh (6,973 m). Copernicus 6,982 m at Wikidata's point, 5,924 m at GeoNames' Muztag
+      Feng, 2.6 km away.
+  - key: wikidata:Q27260183
+    why: >-
+      Ŏjung-san (982 m, GeoNames' height). Copernicus 981 m at Wikidata's point, 847 m at GeoNames',
+      2.3 km away.
+  - key: wikidata:Q134044709
+    why: >-
+      Arakam Tse (5,904 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,712 m
+      there, 6,261 m at GeoNames', 2.8 km away.
+  - key: wikidata:Q31784370
+    why: >-
+      Disteghil (5,318 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,598 m
+      there, 4,660 m at GeoNames', 2.4 km away. Wikidata's point is on a higher top.
+  - key: wikidata:Q31774363
+    why: >-
+      Kohār (1,752 m, GeoNames' height). Off its summit at both points; Wikidata's is nearer:
+      Copernicus 1,859 m there, 2,148 m at GeoNames' Khar, 2.2 km away.
+  - key: wikidata:Q20190950
+    why: >-
+      Koser Gunge (6,401 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,932 m
+      there, 5,726 m at GeoNames', 2.5 km away. Its two Wikidata points lie 330 m apart; the first
+      is drawn.
+  - key: wikidata:Q49041899
+    why: >-
+      Kırkçeyrek Hill (1,754 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 2,724 m there, 2,975 m at GeoNames' Kırkçeyrek Tepesi, 2.3 km away. Both
+      points lie far above the stated height, which may be what is wrong.
+  - key: wikidata:Q26898851
+    why: >-
+      Kūh-e Bābā Zāhed (810 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 898 m there, 1,100 m at GeoNames', 2.3 km away.
+  - key: wikidata:Q26920098
+    why: >-
+      Kūh-e Karamī (1,868 m, GeoNames' height). Off its summit at both points; Wikidata's is nearer:
+      Copernicus 1,946 m there, 1,625 m at GeoNames', 2.2 km away.
+  - key: wikidata:Q31514540
+    why: >-
+      Kışlak Mountain (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,453 m, 1,656 m within 400 m); Wikidata's is on a top (2,129 m), 2.6 km away.
+  - key: wikidata:Q31385630
+    why: >-
+      Kızıl Dağ (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,817 m, 2,000 m within 400 m); Wikidata's is on a top (2,155 m), 2.5 km away.
+  - key: wikidata:Q28832339
+    why: >-
+      Luping Shan (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      22 m, 74 m within 400 m); Wikidata's is on a top (562 m), 2.0 km away.
+  - key: geonames:1843919
+    why: Hwangmaesan (1,108 m), at GeoNames' second Hwangmae-san; see its entry under same_peak.
+  - key: geonames:1212
+    why: Kūh-e Lāsh Sarā, at GeoNames' Kūh-e Lāsh Sarā (2,913 m); see its entry under same_peak.
+  - key: geonames:7103524
+    why: Kāfar Kūh, at GeoNames' Kāfer Kūh (3,486 m); see its entry under same_peak.
+  - key: wikidata:Q28795647
+    why: Mount Tai (1,545 m), at the point of Yuhuang Ding's item; see its entry under same_peak.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
