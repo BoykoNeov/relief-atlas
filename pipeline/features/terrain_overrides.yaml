@@ -383,8 +383,9 @@ type:
     name: Cerrado
     type: savanna
     why: >
-      Wikidata classes it as a savanna and a WWF ecoregion. It is the tropical savanna of central Brazil
-      (English description "tropical savanna ecoregion of Brazil"), with a wet season, not semi-arid.
+      Wikidata classes it as a savanna and a WWF ecoregion. English Wikipedia: "a vast ecoregion of
+      tropical savanna in central Brazil", average precipitation 80-200 cm a year over 90% of it, so not
+      semi-arid.
       Shown as tropical savanna, a type added for it, owner's choice (2026-10-05); a plain, as the
       Rupununi savannah, or semi-arid scrubland were the other options.
     public_note: Wikidata classes this as a savanna and an ecoregion.
@@ -394,17 +395,18 @@ type:
     type: savanna
     why: >
       Wikidata classes it as a region, a natural region and a vegetational formation. English
-      Wikipedia: a region of savanna on the Guiana Shield in south-eastern Venezuela. Shown as tropical
-      savanna, as the Cerrado, owner's choice (2026-10-05).
-    public_note: Wikidata classes this as a region; it is an upland savanna.
+      Wikipedia: a region of south-eastern Venezuela "which is part of the Guianan savanna ecoregion".
+      Shown as tropical savanna, as the Cerrado, owner's choice (2026-10-05).
+    public_note: Wikidata classes this as a region; it is part of the Guianan savanna ecoregion.
     checked: 2026-10-05
   - wikidata: Q1061324
     name: Patagonian Desert
     type: desert
     why: >
       Wikidata classes it as a region and a WWF ecoregion; its English description is "desert in
-      Argentina and Falkland Islands", its English and German labels say desert. Spanish and French
-      call it the Patagonian steppe; it is a cold desert and steppe, the largest desert of Argentina.
+      Argentina and Falkland Islands", its English and German labels say desert. English Wikipedia:
+      "also known as the Patagonian Steppe", "the largest desert in Argentina", "a large cold winter
+      desert"; Spanish and French labels call it the Patagonian steppe.
     public_note: Wikidata classes this as a region and an ecoregion; it is a cold desert and steppe.
     checked: 2026-10-05
   - wikidata: Q2310805
@@ -421,8 +423,9 @@ type:
     type: scrubland
     why: >
       Wikidata classes it as drylands; its English description is "arid zone in Colombia". English
-      Wikipedia: a semi-arid area of dry tropical forest, called a desert though it is not one. Shown
-      as semi-arid scrubland, as the Caatinga (stage 6).
+      Wikipedia: "not a barren desert but rather a tropical dry forest"; Spanish Wikipedia: "una región
+      semiárida", "no es justamente un desierto, sino un bosque seco tropical". Shown as semi-arid
+      scrubland, as the Caatinga (stage 6).
     public_note: Wikidata classes this as drylands; despite its name it is semi-arid dry forest, not a desert.
     checked: 2026-10-05
   - wikidata: Q647777
@@ -432,10 +435,12 @@ type:
       Wikidata has only the national park (classes national park, World Heritage Site), no item for the
       dune field it protects (English description "known for its rolling dunes and fresh water
       lagoons"). Shown as an erg (sand sea), owner's choice (2026-10-05); leaving it out was the other
-      option. Rainfall is high: it is a dune field, not a desert.
-    public_note: >
+      option. English Wikipedia: about 1,200 mm of rain a year, "while deserts, by definition, receive
+      less than 250 millimetres"; in the rainy season the valleys among the dunes fill with lagoons.
+    public_note: >-
       The source item is the national park, which protects this coastal dune field. It is not a
-      desert: the lagoons between the dunes fill in the rainy season.
+      desert: it gets about 1,200 mm of rain a year, and lagoons fill the valleys between the dunes in
+      the rainy season.
     checked: 2026-10-05
 
 same:
@@ -686,8 +691,9 @@ name:
     name: Meseta de Caparú
     why: >
       Labels: Spanish "Meseta de Caparú" (Spanish Wikipedia's title), German "Huanchaca-Plateau".
-      The sandstone tableland of Noel Kempff Mercado National Park, known in English as the Huanchaca
-      Plateau, which is none of its labels; GeoNames 3914866 files it as a range, "Serranía de
+      The sandstone tableland of Noel Kempff Mercado National Park, "the Huanchaca Plateau (Huanchaca
+      Meseta or Serrania de Huanchaca)" in English Wikipedia's article on the park, a name none of its
+      labels give; GeoNames 3914866 files it as a range, "Serranía de
       Huanchaca". The Spanish label is used; the German one shows among its names. Not drawn as a peak.
     checked: 2026-10-05
   - wikidata: Q6011358
@@ -717,8 +723,9 @@ name:
   - wikidata: Q119107529
     name: Llano de Chajnantor
     why: >
-      Spanish label only, also Spanish Wikipedia's title: the plateau at 5,104 m in Chile where the ALMA
-      observatory stands, on the Puna de Atacama.
+      Spanish label only, also Spanish Wikipedia's title: "una planicie desértica" at 5,104 m on the
+      western side of the Puna de Atacama, in Chile, site of the ALMA observatory. Wikidata classes it as
+      a plain and a plateau; shown as a plateau, the more specific class (terrain.py).
     checked: 2026-10-05
   - wikidata: Q20022191
     name: Salar del Huasco
