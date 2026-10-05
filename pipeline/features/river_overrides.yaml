@@ -258,6 +258,25 @@ wikidata:
       linked to its own item) for 1,530 of 1,615 km.
     checked: 2026-09-28
 
+  # Asia, found in ADR 0009 stage 4 and fixed in ADR 0010 stage 9: a line linked to a redirect.
+  - ne_id: 1159110725
+    name: Little Yenisey (Natural Earth's "Shishhid Gol", in Mongolia)
+    wikidata: Q1511505
+    why: >
+      Natural Earth links its "Shishhid Gol" line (248 km, Mongolia) to Q15277375, now a redirect to
+      Q1511505, the Little Yenisey (31 sitelinks, 680 km stated), so it was drawn as the Shishged with
+      no facts. The Shishged is the Little Yenisey's upper course in Mongolia: the line runs on from the
+      upper end of Natural Earth's Kyzyl-Khem line (Q1511505) at the border (98.00 E, 51.51 N), 3 km
+      from Wikidata's Little Yenisey point there, up to the Darkhad depression. It joins the Little
+      Yenisey's feature, keeping that feature's ID.
+    checked: 2026-10-05
+  - ne_id: 1159110715
+    name: Little Yenisey (Natural Earth's "Shishhid Gol" lake centreline)
+    wikidata: Q1511505
+    why: >
+      The 11 km lake centreline between the two parts of the line above, linked to the same redirect.
+    checked: 2026-10-05
+
   # Europe (ADR 0011, stage 2). Natural Earth's lines without a Wikidata ID, drawn under its own
   # names, three of which lost a letter ("Lule lv", "Tornelven", "Sane").
   - ne_id: 1159123705
@@ -456,6 +475,365 @@ wikidata:
     why: >
       Natural Earth's "Kala" lake centreline lies on the Kalajoki's line, unlinked
     checked: 2026-10-01
+  # South America (ADR 0012, stage 3). Every Natural Earth line on the map was drawn against Wikidata's
+  # points for its river and that river's tributaries, HydroRIVERS' path down from the river's source
+  # point, and the towns and GeoNames stream records along it, and checked by eye. Lines linked to the
+  # wrong river, to a bot item with one sitelink or none, or to nothing:
+  - ne_id: 1159109999
+    name: Aconcagua (Natural Earth's "Rapel")
+    wikidata: Q738745
+    moved_from: Q1032656
+    why: >
+      Natural Earth's "Rapel" line (161 km) runs from the Andes past Los Andes, San Felipe, La Calera
+      and Quillota to the sea at Concón (-71.55, -32.92): the Aconcagua, whose Wikidata mouth point
+      lies 0.9 km from the line. The Rapel's own points lie 112 to 124 km south, at its mouth near
+      Navidad.
+    checked: 2026-10-05
+  - ne_id: 1159127627
+    name: Tambo (Arequipa and Moquegua; Natural Earth's "Tambo" linked to the Ucayali's Tambo)
+    wikidata: Q60852769
+    moved_from: Q1480564
+    why: >
+      Natural Earth's "Tambo" line (252 km) is the Tambo of southern Peru, which reaches the Pacific
+      at -71.84, -17.17 (Wikidata's mouth point for Q60852769, 1 km from the line's end; GeoNames' Río
+      Tambo at the same place). It was linked to Q1480564, the Tambo that forms the Ucayali, whose
+      points lie 670 to 690 km north. That Tambo is a piece of Natural Earth's Ucayali line (split).
+    checked: 2026-10-05
+  - ne_id: 1159121723
+    name: Teles Pires (Natural Earth's "Jamanxim")
+    wikidata: Q745263
+    moved_from: Q2565753
+    why: >
+      Natural Earth's "Jamanxim" line (1,276 km against the Jamanxim's stated 510 km) rises south of
+      Lucas do Rio Verde and passes Sorriso and Sinop, the towns of the Teles Pires, to the Tapajós's
+      source point, where the Teles Pires and the Juruena meet (Wikidata, -58.14, -7.35). The
+      Jamanxim's own points lie 127 to 346 km east; its mouth is on the Tapajós 340 km downstream.
+      Wikidata gives the Teles Pires 1,370 km.
+    checked: 2026-10-05
+  - ne_id: 1159109833
+    name: Do Sangue (Natural Earth's "Teles Pires")
+    wikidata: Q5286238
+    moved_from: Q745263
+    why: >
+      Natural Earth's "Teles Pires" line (465 km) is not the Teles Pires (that is its "Jamanxim" line,
+      above). It rises north of Tangará da Serra and joins the Juruena line between Juína and the
+      Arinos's mouth, as the Do Sangue does (Wikidata's point for it, at its mouth on the Juruena,
+      -58.34, -10.95, 29 km from the line's end). Natural Earth's lines here lie 20 to 25 km west of HydroRIVERS' rivers (its
+      Juruena line too), so the line runs beside the Do Sangue's course rather than on it.
+    checked: 2026-10-05
+  - ne_id: 1159128161
+    name: Verde (Goiás; one row of Natural Earth's "Verde" linked to a Mexican river)
+    wikidata: Q7921060
+    moved_from: Q28457542
+    why: >
+      Natural Earth links four "Verde" rows to Q28457542, a Río Verde of Oaxaca, Mexico; three are in
+      Mexico, and this one, in Goiás, Brazil (299 km), brought all four onto the South America map. It
+      is the Verde that joins the Paranaíba at 19.1 S, 50.7 W (Q7921060, whose one point lies 11 km
+      from the line's end). The Mexican rows keep their link and are no longer drawn here.
+    checked: 2026-10-05
+  - ne_id: 1159118169
+    name: Paraguay (Natural Earth's "Paraná" linked to a bot item)
+    wikidata: Q179396
+    why: >
+      Natural Earth's line linked to Q21847787 (a "watercourse in Argentina" with one sitelink) is
+      3,349 km long: the Cuiabá past Cuiabá to its mouth, the Paraguay past Asunción to its mouth
+      (Wikidata's Paraguay mouth point, -58.61, -27.29), and the lower Paraná to its delta. So the
+      Paraguay River (82 sitelinks) was not on the map, and the Paraná's line stopped at the
+      Paraguay's mouth. The line now carries the Paraguay; the Cuiabá and the lower Paraná are cut off
+      (split). The Paraguay's own upper course, above the Cuiabá's mouth, is drawn by no line.
+    checked: 2026-10-05
+  - ne_id: 1159109807
+    name: Pastaza (Natural Earth's "Santiago")
+    wikidata: Q685475
+    moved_from: Q3087412
+    why: >
+      Natural Earth's "Santiago" line (663 km against 285 km stated) rises near Riobamba, passes Baños
+      and east of Puyo, and joins the Marañón 3.6 km from Wikidata's Pastaza mouth point (-76.40, -4.92);
+      Wikidata's Pastaza head point at Baños lies 0.1 km from it. The Santiago's points lie 112 to 120 km west; it joins the Marañón at -77.64,
+      -4.44.
+    checked: 2026-10-05
+  - ne_id: 1159121287
+    name: Chira (Natural Earth's "Tumbes")
+    wikidata: Q2166295
+    moved_from: Q3236437
+    why: >
+      Natural Earth's "Tumbes" line (296 km) passes Querecotillo and Sullana and reaches the Pacific
+      at -81.19, -4.89, 3.3 km from Wikidata's Chira mouth point. The Tumbes's points lie 32 to 92 km
+      north, at Tumbes.
+    checked: 2026-10-05
+  - ne_id: 1159121829
+    name: Araguari (Natural Earth's "Amapari")
+    wikidata: Q2091306
+    moved_from: Q3432297
+    why: >
+      Natural Earth's "Amapari" line (508 km) runs from the Tumucumaque hills south-east to the
+      Atlantic at -49.92, 1.25, Wikidata's point for the Araguari, passing Porto Grande (1.2 km) and
+      Ferreira Gomes (2.3 km). The Amapari joins it from the west at -51.54, 0.72 (Wikidata and
+      GeoNames, two branches of 15,000 km² each in HydroRIVERS), and Serra do Navio and Pedra Branca
+      do Amapari, its towns, lie 22 and 29 km from the line: the line's upper course is the
+      Araguari's own, not the Amapari.
+    checked: 2026-10-05
+  - ne_id: 1159128533
+    name: Mamoré (Natural Earth's "Guaporé" below the Guaporé's mouth)
+    wikidata: Q117615
+    moved_from: Q916349
+    why: >
+      This Natural Earth row (234 km) runs from the Guaporé's mouth (Wikidata, -65.03, -11.89;
+      GeoNames' Río Iténez) down past Guajará-Mirim to where the Mamoré and the Beni form the Madeira:
+      the lower Mamoré. The Guaporé's other row ends at its mouth.
+    checked: 2026-10-05
+  - ne_id: 1159109863
+    name: Apaporis (Natural Earth's "Ajajú")
+    wikidata: Q73940
+    moved_from: Q4699515
+    why: >
+      Natural Earth's "Ajajú" line (921 km) runs to the Japurá at -69.46, -1.20, 20 km from Wikidata's
+      Apaporis mouth point. Below Wikidata's point where the Apaporis begins (-72.73, 1.18, also the
+      Ajajú's only point) it is the Apaporis (17 sitelinks); above it the Ajajú, cut off (split).
+    checked: 2026-10-05
+  - ne_id: 1159124767
+    name: Chico (Chubut, below Lake Colhué Huapí; Natural Earth's "Chico" linked to a bot item)
+    wikidata: Q5096447
+    moved_from: Q21842561
+    why: >
+      Natural Earth's "Chico" row is linked to Q21842561, an item with no sitelinks. Its 288 km part
+      runs from Lake Colhué Huapí to the Chubut: the Chico of Q5096447 (source point at the lake's
+      outlet, -68.60, -45.61; mouth point on the Chubut, -66.45, -43.80). Its other part is the
+      Senguerr (split).
+    checked: 2026-10-05
+  - ne_id: 1159127575
+    name: Chubut (its upper course; Natural Earth's "Chico" linked to a bot item)
+    wikidata: Q955354
+    moved_from: Q21842561
+    why: >
+      This "Chico" row (155 km), linked to the same bot item, is the upper Chubut: it passes El Maitén
+      (0.4 km), GeoNames' Río Alto Chubut (1.4 km) and Wikidata's Chubut source point (0.4 km), and
+      ends 4.6 km from the Gualjaina's mouth, where Natural Earth's Chubut line turns south up the
+      Gualjaina (split). The Chubut's own line therefore did not reach its source (93 km off).
+    checked: 2026-10-05
+  - ne_id: 1159112855
+    name: Colorado of the United States (linked to Argentina's Colorado)
+    wikidata: Q1265
+    moved_from: Q270627
+    why: >
+      Natural Earth links its Colorado line in the United States and Mexico (1,480 km, to the Gulf of
+      California) to Q270627, Argentina's Colorado, so the South America map drew it. It is the
+      Colorado River of the United States and Mexico (Q1265). No map draws it now.
+    checked: 2026-10-05
+  - ne_id: 1159116483
+    name: Pilcomayo (linked to a bot item)
+    wikidata: Q270569
+    why: >
+      Natural Earth's Pilcomayo line (1,366 km, from near Potosí to the Paraguay) is linked to
+      Q21806688, a "river in Bolivia" with one sitelink. Q270569 is the Pilcomayo (52 sitelinks), whose
+      mouth point lies 7 km from the line's end.
+    checked: 2026-10-05
+  - ne_id: 1159121939
+    name: Salado of Buenos Aires (linked to a bot item)
+    wikidata: Q270655
+    why: >
+      Natural Earth's "Salado" line (535 km, Buenos Aires province, to Samborombón Bay) is linked to
+      Q21827666, a bot item with one sitelink. Q270655 is that Salado (17 sitelinks), whose mouth point
+      lies 1.0 km from the line and source point 18 km from its head.
+    checked: 2026-10-05
+  - ne_id: 1159129075
+    name: Itonamas (Natural Earth's "San Miguel", linked to a bot item)
+    wikidata: Q1451369
+    why: >
+      Natural Earth's "San Miguel" line (722 km, Bolivia) is linked to Q21806680, a bot item with one
+      sitelink. It runs past GeoNames' Río San Miguel and Río San Pablo to the Itonamas's mouth on the
+      Guaporé (Wikidata, -64.37, -12.54): the Itonamas, which is called the San Miguel in its upper
+      course (Q1451369, 15 sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159109951
+    name: San Martín (Bolivia; Natural Earth's "San Martin", unlinked)
+    wikidata: Q3394888
+    why: >
+      Natural Earth's "San Martin" line (495 km, Bolivia) has no Wikidata ID. It passes GeoNames' Río
+      San Martín and Wikidata's point for the San Martín River (Q3394888), a tributary of the Baures.
+    checked: 2026-10-05
+  - ne_id: 1159109911
+    name: Verde (Mato Grosso do Sul; linked to a bot item)
+    wikidata: Q10362725
+    moved_from: Q21791781
+    why: >
+      Natural Earth links two unrelated "Verde" rows to Q21791781, a bot item whose one point lies in
+      Bolivia, 690 km away. This row (342 km) runs to the Paraná at -51.87, -21.19, the point of the
+      Verde of Mato Grosso do Sul (Q10362725).
+    checked: 2026-10-05
+  - ne_id: 1159109965
+    name: Verde (Paraguayan Chaco; linked to a bot item)
+    wikidata: null
+    why: >
+      The other row linked to Q21791781 (529 km) crosses the Paraguayan Chaco to the Paraguay River at
+      -57.78, -23.01, where GeoNames has a Río Verde. Wikidata's Paraguayan "Verde River" (Q7921052)
+      lies 300 km north, and no item for this one was found (2026-10-05), so it is drawn under Natural
+      Earth's name.
+    checked: 2026-10-05
+  - ne_id: 1159126877
+    name: De Contas (linked to a bot item)
+    wikidata: Q5244330
+    why: >
+      Natural Earth's "Contas" line (448 km, Bahia, past Jequié to Itacaré) is linked to Q22074156, a
+      bot item with one sitelink. Q5244330 is the De Contas River (8 sitelinks), whose two points lie
+      22 and 25 km from the line's head, in the Chapada Diamantina where the river rises.
+    checked: 2026-10-05
+  - ne_id: 1159127879
+    name: Ribeira de Iguape (linked to another Ribeira)
+    wikidata: Q7322298
+    why: >
+      Natural Earth's "Ribeira" line (325 km, Paraná and São Paulo) is linked to Q7322288, a Ribeira of
+      Paraíba 2,360 km away. It is the Ribeira de Iguape (Q7322298), whose one point lies 14 km from
+      the line, near its mouth at Iguape.
+    checked: 2026-10-05
+  - ne_id: 1159127679
+    name: Piauí (Piauí state; linked to the Piauí of Sergipe)
+    wikidata: Q7190391
+    why: >
+      Natural Earth's "Piauí" line (489 km) runs north past São Raimundo Nonato in Piauí state; it is
+      linked to Q7190395, the Piauí River of Sergipe, whose point lies 600 km east. Q7190391 is the
+      Piauí of Piauí state (no point in Wikidata).
+    checked: 2026-10-05
+  - ne_id: 1159116437
+    name: Paraíba do Sul (Natural Earth's "Paraiba", unlinked)
+    wikidata: Q1807293
+    why: >
+      Natural Earth's "Paraiba" line (786 km) has no Wikidata ID. It runs past Taubaté, Resende, Volta
+      Redonda, Três Rios and Campos dos Goytacazes to the sea: the Paraíba do Sul (Q1807293, 29
+      sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159121971
+    name: Das Velhas (Natural Earth's "Velhas", unlinked)
+    wikidata: Q2386882
+    why: >
+      Natural Earth's "Velhas" line (505 km) has no Wikidata ID. It runs past Sabará, Santa Luzia and
+      Lagoa Santa to the São Francisco: the Das Velhas River (Q2386882), whose point lies 0.3 km from
+      the line's end.
+    checked: 2026-10-05
+  - ne_id: 1159128121
+    name: Ji-Paraná (Natural Earth's "Jiparaná", unlinked)
+    wikidata: Q386983
+    why: >
+      Natural Earth's "Jiparaná" line (771 km) has no Wikidata ID. It passes Pimenta Bueno, Cacoal and
+      Ji-Paraná to the Madeira at Wikidata's Ji-Paraná mouth point (-62.90, -8.05).
+    checked: 2026-10-05
+  - ne_id: 1159112101
+    name: São Francisco (Natural Earth's "Indaiá")
+    wikidata: Q142148
+    moved_from: Q10362010
+    why: >
+      Natural Earth's "Indaiá" line (286 km, first drawn at the São Francisco's zoom) rises in the
+      Serra da Canastra and passes Lagoa da Prata to the Três Marias reservoir: the upper São
+      Francisco, whose main line starts below the reservoir. Wikidata's São Francisco source point
+      lies 29 km from its head, in the same hills; the Indaiá's own point lies 50 km east.
+    checked: 2026-10-05
+  - ne_id: 1159116265
+    name: De los Patos (Natural Earth's "Mendoza")
+    wikidata: Q6115911
+    moved_from: Q2363673
+    why: >
+      Natural Earth's "Mendoza" line (169 km) runs in San Juan province, from the Andes north-east to
+      Wikidata's point for the Río de los Patos (10 km from its end), where the San Juan line begins.
+      The Mendoza's point lies 136 km south-east.
+    checked: 2026-10-05
+  - ne_id: 1159128147
+    name: São Lourenço (Natural Earth's "Itiquira")
+    wikidata: Q7665603
+    moved_from: Q10362057
+    why: >
+      Natural Earth's "Itiquira" line (349 km) passes Rondonópolis, on the São Lourenço, and runs west
+      to the Cuiabá. The Itiquira's points (Wikidata, GeoNames) lie on a river 40 to 65 km south.
+      Wikidata's one point for the São Lourenço lies on the Cuiabá's line 130 km below the line's end.
+    checked: 2026-10-05
+  - ne_id: 1159127669
+    name: Ipojuca (Natural Earth's "Una")
+    wikidata: Q2127926
+    moved_from: Q2618598
+    why: >
+      Natural Earth's "Una" line (232 km, Pernambuco) passes Belo Jardim, Caruaru, Bezerros, Gravatá
+      and Escada to the sea at Ipojuca: the Ipojuca's course (Wikidata's mouth point 0.9 km from the
+      line, its source point 18 km from the line's head). The Una's point lies 52 km south, at Barreiros.
+    checked: 2026-10-05
+  - ne_id: 1159128141
+    name: Uatumã (Natural Earth's "Nhamundá")
+    wikidata: Q9072195
+    moved_from: Q9299577
+    why: >
+      Natural Earth's "Nhamundá" line (488 km) passes GeoNames' mouth of the Uatumã (0.7 km), São
+      Sebastião do Uatumã (2.2 km) and Urucará (1.0 km) to the Amazon; the Pitinga, a tributary of the
+      Uatumã, lies beside it. Nhamundá town lies 99 km east and the Nhamundá's points 100 to 200 km
+      off.
+    checked: 2026-10-05
+  # Found by measuring the HydroRIVERS traces of stage 3 against Natural Earth's lines, also its unnamed
+  # ones (left out of the map while unnamed, ADR 0009): where a line draws most of a river, it is
+  # linked to it instead of the river being traced.
+  - ne_id: 1159121959
+    name: Guaviare (Natural Earth's "Guainía" row, linked to the Rio Negro)
+    wikidata: Q1047596
+    moved_from: Q118771
+    why: >
+      Natural Earth names this row "Guainía" and links it to the Rio Negro, but its 876 km part runs
+      from San José del Guaviare, 1 km from Wikidata's Guaviare source point, to the Orinoco at
+      Wikidata's Guaviare mouth point (-67.72, 4.06): the Guaviare (40 sitelinks), traced from
+      HydroRIVERS within 3 km of it for 354 km. The Rio Negro's own row draws the Guainía. The row's
+      other part, above San José del Guaviare, is the Guayabero (split).
+    checked: 2026-10-05
+  - ne_id: 1159109755
+    name: Caura (an unnamed Natural Earth line)
+    wikidata: Q1121956
+    why: >
+      An unnamed, unlinked Natural Earth line (474 km, Venezuela) runs to the Orinoco at Wikidata's
+      Caura mouth point (-64.89, 7.64); a HydroRIVERS trace of the Caura (18 sitelinks) from its source
+      point lay within 3 km of it for 452 km. It was left out as unnamed.
+    checked: 2026-10-05
+  - ne_id: 1159109729
+    name: Catatumbo (an unnamed Natural Earth line)
+    wikidata: Q1948210
+    why: >
+      An unnamed, unlinked Natural Earth line (322 km, Colombia and Venezuela) ends at Lake Maracaibo,
+      12 km from Wikidata's Catatumbo mouth point; a HydroRIVERS trace of the Catatumbo (33 sitelinks)
+      lay within 3 km of it for 209 km. It was left out as unnamed.
+    checked: 2026-10-05
+  - ne_id: 1159124743
+    name: Paraopeba (an unnamed Natural Earth line)
+    wikidata: Q2598070
+    why: >
+      An unnamed, unlinked Natural Earth line (265 km, Minas Gerais) runs north to the Três Marias
+      reservoir, the Paraopeba's mouth (Wikidata, its point at -45.18, -18.82); a HydroRIVERS trace of
+      the Paraopeba lay within 3 km of it for 265 km. Its lake centreline across the reservoir is
+      dropped.
+    checked: 2026-10-05
+  - ne_id: 1159124149
+    name: Cebollatí (an unnamed Natural Earth line)
+    wikidata: Q1308798
+    why: >
+      An unnamed, unlinked Natural Earth row: its 159 km part runs from near Wikidata's Cebollatí
+      source point to Lake Mirim at the Cebollatí's mouth point (-53.62, -33.15), and a HydroRIVERS
+      trace of the Cebollatí lay within 3 km of it for 154 km. Its other part is the São Gonçalo
+      channel (split) and its lake centreline across Lake Mirim is dropped.
+    checked: 2026-10-05
+  - ne_id: 1159127657
+    name: Ichilo (Natural Earth's "Yapacaní")
+    wikidata: Q1860767
+    moved_from: Q1851423
+    flows_into: Q117615
+    why: >
+      Natural Earth's "Yapacaní" line (270 km, Bolivia) runs north from the Andes past Puerto
+      Villarroel to where the Ichilo and the Grande form the Mamoré (Wikidata's Mamoré source point):
+      the Ichilo, traced from HydroRIVERS within 3 km of it for 214 km. The Yapacaní's points (Wikidata,
+      GeoNames) lie 20 to 37 km east, at its mouth on the Grande; it is traced in river_gapfill.yaml.
+      Wikidata gives the Mamorecillo as the Ichilo's mouth, which no line draws; the line ends where the
+      Mamoré begins, so it is nested under the Mamoré.
+    checked: 2026-10-05
+  - ne_id: 1159109743
+    name: Cojedes (nested under the Portuguesa)
+    wikidata: Q3647352
+    flows_into: Q3647941
+    why: >
+      Natural Earth's Cojedes line is linked to the right item, which gives no mouth. Its line ends at
+      Wikidata's Cojedes point, where it meets the Portuguesa (the rest of the line, split off), so it
+      is nested under the Portuguesa.
+    checked: 2026-10-05
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -1384,6 +1762,339 @@ split:
       km from the line). The piece above it is the Breg. It is dropped and the Breg traced from
       HydroRIVERS instead: a piece keeps its line's width and first zoom, here the Danube's.
     checked: 2026-10-01
+  # South America (ADR 0012, stage 3). Every Natural Earth line on the map was drawn against Wikidata's
+  # points for its river and that river's tributaries, HydroRIVERS' path down from the river's source
+  # point, and the towns and GeoNames stream records along it. Cut points are Wikidata's (a river's
+  # source or mouth point, or a tributary's mouth point) unless the entry says otherwise.
+  - ne_id: 1159118169
+    name: "Cuiabá (Natural Earth's \"Paraná\" line above the Cuiabá's mouth)"
+    at: [-57.648055555, -19.01]       # the Cuiabá's mouth (Wikidata)
+    piece: [-55.075, -14.319]         # the line's own upper end
+    wikidata: Q998087
+    why: >
+      The line (relinked to the Paraguay above) starts in the hills north of Cuiabá and passes the
+      city: above Wikidata's Cuiabá mouth point it is the Cuiabá (20 sitelinks, 828 km stated).
+    checked: 2026-10-05
+  - ne_id: 1159118169
+    name: "Paraná (Natural Earth's \"Paraná\" line below the Paraguay's mouth)"
+    piece: [-60.6393, -32.9468]       # Rosario (GeoNames)
+    wikidata: Q127892
+    why: >
+      The line's second part (991 km) starts at the Paraguay's mouth (Wikidata, -58.61, -27.29) and
+      runs past Santa Fe and Rosario into the Paraná delta: the lower Paraná, which Natural Earth's
+      Paraná line (Q127892) did not reach.
+    checked: 2026-10-05
+  - ne_id: 1159118169
+    name: "Paraná (a delta channel of Natural Earth's \"Paraná\" line)"
+    piece: [-59.186, -33.807]         # the part's own lower end
+    wikidata: Q127892
+    why: >
+      The line's third part (175 km) is a channel of the Paraná delta between San Nicolás and the Río
+      de la Plata. No source names it; like the delta lines Natural Earth draws for the Niger, it stays
+      the river's.
+    checked: 2026-10-05
+  - ne_id: 1159129199
+    name: "Paranaíba (Natural Earth's Paraná above the Grande's mouth)"
+    piece: [-50.49, -19.02]           # the part's own upper end, where Natural Earth's Paranaíba line ends
+    wikidata: Q776155
+    why: >
+      This part (116 km) of the Paraná line runs from the end of Natural Earth's Paranaíba line down
+      towards the Grande's mouth, where Wikidata puts the Paraná's source (-51.00, -20.09) and the
+      Paranaíba's mouth: it is the lowest Paranaíba.
+    checked: 2026-10-05
+  - ne_id: 1159129191
+    name: "Paranaíba (Natural Earth's Paraná lake centreline above the Grande's mouth)"
+    at: [-51.0006, -20.085]           # the Paraná's source, the Paranaíba's and the Grande's mouth (Wikidata)
+    piece: [-50.997, -19.668]         # the part's own upper end
+    wikidata: Q776155
+    why: >
+      The Paraná's lake centreline (Ilha Solteira reservoir) continues the part above: north of the
+      Paraná's source point it is the Paranaíba.
+    checked: 2026-10-05
+  - ne_id: 1159111139
+    name: "Apurímac (Natural Earth's Ucayali above the Mantaro's mouth)"
+    at: [-73.982196, -12.26075]       # the Ene's source, the Apurímac's mouth (Wikidata)
+    piece: [-71.669, -15.336]         # the line's own upper end
+    wikidata: Q214921
+    why: >
+      Natural Earth's Ucayali line (2,186 km against 1,460 km stated) runs on above the Ucayali's
+      source point at Atalaya, up the Tambo, the Ene and the Apurímac to the Apurímac's head south-west
+      of Cusco. Above the Ene's source point, where the Apurímac and the Mantaro meet, it is the
+      Apurímac (42 sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159111139
+    name: "Ene (Natural Earth's Ucayali between the Mantaro's and the Perené's mouths)"
+    at: [-74.2325, -11.169166666]     # the Ene's mouth, the Tambo's source (Wikidata)
+    piece: [-73.982196, -12.26075]    # the cut above, now the line's upper end
+    wikidata: Q934733
+    why: >
+      Between the Ene's source and mouth points (Wikidata) the line is the Ene (25 sitelinks, 160 km
+      stated).
+    checked: 2026-10-05
+  - ne_id: 1159111139
+    name: "Tambo (Natural Earth's Ucayali above Atalaya)"
+    at: [-73.756111111, -10.700833333]   # the Ucayali's source, the Tambo's and Urubamba's mouths (Wikidata)
+    piece: [-74.2325, -11.169166666]     # the cut above, now the line's upper end
+    wikidata: Q1480564
+    why: >
+      Between the Tambo's source point, where the Ene and the Perené meet, and the Ucayali's source
+      point at Atalaya, where the Tambo and the Urubamba meet, the line is the Tambo (24 sitelinks, 159
+      km stated). Natural Earth's own "Tambo" line is the Tambo of southern Peru (relinked above).
+    checked: 2026-10-05
+  - ne_id: 1159113723
+    name: "Juruena (Natural Earth's Tapajós above the Teles Pires's mouth)"
+    at: [-58.1383, -7.3502]           # the Tapajós's source, the Juruena's mouth (Wikidata)
+    piece: [-58.659, -10.975]         # the line's own upper end
+    wikidata: Q472816
+    why: >
+      Natural Earth's Tapajós line runs on above the Tapajós's source point, where the Juruena and the
+      Teles Pires meet, up the Juruena past the Arinos's mouth to where Natural Earth's own Juruena
+      line begins: that 491 km is the lower Juruena.
+    checked: 2026-10-05
+  - ne_id: 1159116319
+    name: "Uraricoera (Natural Earth's Branco above Boa Vista)"
+    at: [-60.488662719, 3.02258387]   # the Branco's source, the Uraricoera's mouth (Wikidata)
+    piece: [-63.78, 2.846]            # the line's own upper end
+    wikidata: Q3357334
+    why: >
+      Natural Earth's Branco line (1,121 km against 584 km stated) runs on above the Branco's source
+      point, where the Uraricoera and the Tacutu meet, west up the Uraricoera to the Venezuelan
+      border. Wikidata's Uraricoera point is the same confluence.
+    checked: 2026-10-05
+  - ne_id: 1159123137
+    name: "Lawa (Natural Earth's Maroni above the Tapanahony's mouth)"
+    at: [-54.435396, 4.363528]        # the Lawa's mouth (Wikidata)
+    piece: [-54.051, 3.635]           # the line's own upper end, where Natural Earth's Litani line ends
+    wikidata: Q1516727
+    why: >
+      Natural Earth's Maroni line starts where its Litani line ends and runs down past GeoNames' Lawa
+      to the sea. Above Wikidata's Lawa point, where the Lawa and the Tapanahony form the Maroni, it is
+      the Lawa (8 sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159116415
+    name: "Beni (Natural Earth's Madre de Dios below Riberalta)"
+    at: [-66.079, -10.989]            # the Madre de Dios's mouth (Wikidata)
+    piece: [-65.395, -10.392]         # the line's own lower end, where Natural Earth's Madeira begins
+    wikidata: Q142604
+    why: >
+      Natural Earth's Madre de Dios line runs on past its mouth on the Beni at Riberalta down the
+      Beni to the Madeira. Natural Earth's Beni line stops at the Madre de Dios's mouth.
+    checked: 2026-10-05
+  - ne_id: 1159113305
+    name: "Xingu (Natural Earth's Culuene below the Xingu's source)"
+    at: [-53.546, -11.939]            # the Xingu's source (Wikidata), the Culuene's only point
+    piece: [-53.444, -11.444]         # the line's own lower end, where Natural Earth's Xingu line begins
+    wikidata: Q49544
+    why: >
+      Natural Earth's Culuene line runs on 67 km below Wikidata's Xingu source point (the Culuene's
+      point too) to where its Xingu line begins: that stretch is the Xingu.
+    checked: 2026-10-05
+  - ne_id: 1159111859
+    name: "Tercero (Natural Earth's Carcarañá above the Saladillo's mouth)"
+    at: [-62.324, -32.915]            # the Carcarañá's source (Wikidata)
+    piece: [-62.945, -32.627]         # the line's own upper end, where Natural Earth's Tercero line ends
+    wikidata: Q2839193
+    why: >
+      Natural Earth's Carcarañá line starts at Bell Ville, where its Tercero line ends, 80 km above
+      Wikidata's Carcarañá source point, where the Tercero and the Saladillo meet. That stretch is the
+      Tercero (Wikidata gives the Tercero's mouth at the same point).
+    checked: 2026-10-05
+  - ne_id: 1159109863
+    name: "Ajajú (Natural Earth's \"Ajajú\" line above the Apaporis's start)"
+    at: [-72.723, 1.19]               # HydroRIVERS' confluence, 0.7 km from Wikidata's Apaporis start point
+    piece: [-74.57, 2.138]            # the line's own upper end
+    wikidata: Q4699515
+    why: >
+      Above Wikidata's point where the Apaporis begins (relinked above) the line is the Ajajú.
+    checked: 2026-10-05
+  - ne_id: 1159109821
+    name: "Roosevelt (Natural Earth's Aripuanã above the Roosevelt's mouth)"
+    at: [-60.6758, -7.575219444]      # the Roosevelt's mouth (Wikidata)
+    piece: [-60.518, -9.453]          # the line's own upper end
+    wikidata: Q1478117
+    why: >
+      Natural Earth's Aripuanã line leaves the Aripuanã at the Roosevelt's mouth and runs up the
+      Roosevelt; HydroRIVERS' path down from the Aripuanã's source point (307 km from the line's head)
+      joins the line there. Above it the line is the Roosevelt (14 sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159120345
+    name: "Uribante (Natural Earth's Apure above Guasdualito)"
+    at: [-70.692, 7.299]              # the Apure's source (Wikidata)
+    piece: [-72.176, 7.887]           # the line's own upper end
+    wikidata: Q7900562
+    why: >
+      Natural Earth's Apure line runs on above Wikidata's Apure source point, where the Uribante and
+      the Sarare meet near Guasdualito, west up the Uribante into the Andes of Táchira, past both of
+      Wikidata's Uribante points.
+    checked: 2026-10-05
+  - ne_id: 1159109743
+    name: "Apure (Natural Earth's \"Cojedes\" line below San Fernando de Apure)"
+    piece: [-66.331, 7.649]           # the part's own lower end, at the Orinoco
+    wikidata: Q853315
+    why: >
+      The second part (175 km) of Natural Earth's "Cojedes" line runs from where its Apure line ends,
+      at San Fernando de Apure, to the Orinoco 8.7 km from Wikidata's Apure mouth point: it is the
+      lower Apure, which the Apure line did not reach.
+    checked: 2026-10-05
+  - ne_id: 1159109743
+    name: "Portuguesa (Natural Earth's \"Cojedes\" line below the Cojedes's mouth)"
+    at: [-68.203888888, 8.768888888]  # the Cojedes's only point (Wikidata), where it meets the Portuguesa
+    piece: [-67.545, 7.958]           # the part's own lower end, at the Apure
+    wikidata: Q3647941
+    why: >
+      Below Wikidata's Cojedes point, where HydroRIVERS joins two branches of 11,500 and 14,100 km²,
+      the line runs past Camaguán to the Apure at Wikidata's Portuguesa point: the Portuguesa (12
+      sitelinks, 600 km stated).
+    checked: 2026-10-05
+  - ne_id: 1159116289
+    name: "Arias (Natural Earth's Salado above the Arias's mouth)"
+    at: [-65.41787, -25.15002]        # the Arias's point (Wikidata, Q21849812, mouth the Salado)
+    piece: [-65.865, -24.208]         # the line's own upper end
+    wikidata: Q21849812
+    why: >
+      Natural Earth's Salado line starts north of Salta and runs down to the Salado's course at the
+      Arias's point. HydroRIVERS' path down from the Salado's own source point (in the Calchaquí
+      valleys, 32 km from the line) joins the line there; above it the line is the Arias (Q21849812,
+      labelled Río Arias, 4 sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159127125
+    name: "Salí (Natural Earth's Dulce above Termas de Río Hondo)"
+    at: [-64.887, -27.522]            # the Dulce's source (Wikidata), at the Río Hondo dam (GeoNames' Río Salí mouth)
+    piece: [-65.662, -26.229]         # the line's own upper end
+    wikidata: Q7407003
+    why: >
+      The Dulce is called the Salí above Termas de Río Hondo, where Wikidata puts its source and
+      GeoNames the Salí's mouth. Natural Earth's line runs on up the Salí past San Miguel de Tucumán;
+      that stretch is the Salí (Q7407003, 2 sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159109715
+    name: "Cauca (Natural Earth's Cauca below its mouth: the Brazo de Loba)"
+    at: [-74.468, 8.893]              # the Cauca's mouth (Wikidata)
+    piece: [-74.75, 9.426]            # the line's own lower end
+    wikidata: null
+    why: >
+      Natural Earth's Cauca line runs on 78 km past Wikidata's Cauca mouth point, down the Brazo de
+      Loba (an arm of the Magdalena; Natural Earth's Magdalena line takes the Brazo de Mompox) to
+      Magangué. That piece is not the Cauca; dropped, as pieces below a river's mouth are in Europe.
+    checked: 2026-10-05
+  - ne_id: 1159109807
+    name: "Chambo (Natural Earth's \"Santiago\" line above Baños)"
+    at: [-78.47189, -1.40471]         # the Chambo's mouth (Wikidata), the Pastaza's head
+    piece: [-78.62, -1.997]           # the line's own upper end
+    wikidata: Q5069697
+    why: >
+      The line (relinked to the Pastaza above) starts south of Riobamba; above Wikidata's Chambo mouth
+      point near Baños, where the Chambo and the Patate form the Pastaza, it is the Chambo (7
+      sitelinks).
+    checked: 2026-10-05
+  - ne_id: 1159113559
+    name: "Grande of Mendoza (Natural Earth's Colorado above the Barrancas's mouth)"
+    at: [-69.76, -36.872]             # the Colorado's source (Wikidata), the Grande's point
+    piece: [-70.302, -35.288]         # the line's own upper end
+    wikidata: Q597990
+    why: >
+      Natural Earth's Colorado line starts in the Andes of Mendoza, 214 km above Wikidata's Colorado
+      source point, where the Grande and the Barrancas meet (the Grande's point is the same). That
+      stretch is the Grande (14 sitelinks, 275 km stated).
+    checked: 2026-10-05
+  - ne_id: 1159116247
+    name: "Gualjaina (Natural Earth's Chubut above the Gualjaina's mouth)"
+    at: [-70.38475, -42.61335]        # the Gualjaina's mouth (GeoNames' Río Gualjaina; Wikidata's Q21840184)
+    piece: [-70.899, -43.393]         # the part's own upper end
+    wikidata: Q21840184
+    why: >
+      Natural Earth's Chubut line does not reach the Chubut's upper course (its "Chico" row draws it,
+      relinked above): above the Gualjaina's mouth it turns south past GeoNames' Río Tecka up the
+      Gualjaina (Q21840184, 3 sitelinks, mouth the Chubut, 200 km stated).
+    checked: 2026-10-05
+  - ne_id: 1159116247
+    name: "Gualjaina (a 43 km part of Natural Earth's Chubut near Tecka)"
+    piece: [-71.22, -43.582]          # the part's own end
+    wikidata: Q21840184
+    why: >
+      A 43 km part of the Chubut row starting where the part above begins, near Tecka: the head of the
+      Gualjaina system, given to the Gualjaina as the part above.
+    checked: 2026-10-05
+  - ne_id: 1159124767
+    name: "Senguerr (the other part of Natural Earth's \"Chico\" row)"
+    piece: [-71.364, -44.964]         # the part's own upper end, at Lake Fontana
+    wikidata: Q951274
+    why: >
+      This part (313 km) runs from Lake Fontana, at Wikidata's Senguerr source point (1.3 km), to Lake
+      Colhué Huapí near the Senguerr's mouth point: the Senguerr (10 sitelinks).
+    checked: 2026-10-05
+  # Found by measuring the HydroRIVERS traces of stage 3 against Natural Earth's lines.
+  - ne_id: 1159121959
+    name: "Guayabero (Natural Earth's \"Guainía\" row above San José del Guaviare)"
+    piece: [-74.407, 3.732]           # the part's own upper end
+    wikidata: Q3458640
+    why: >
+      The row's first part (300 km) runs from the Andes to San José del Guaviare, where Wikidata puts
+      the Guaviare's source: the Guayabero (12 sitelinks), whose only point (-73.93, 2.54) lies 7 km
+      from it.
+    checked: 2026-10-05
+  - ne_id: 1159124149
+    name: "São Gonçalo channel (part of the unnamed Cebollatí row)"
+    piece: [-52.246, -31.982]         # the part's own end at Lagoa dos Patos
+    wikidata: null
+    why: >
+      The row's 46 km part joins Lake Mirim to the Lagoa dos Patos: the São Gonçalo channel (Q581307,
+      which Wikidata describes as a canal), not the Cebollatí. Dropped.
+    checked: 2026-10-05
+  - ne_id: 1159116415
+    name: "Manú (Natural Earth's Madre de Dios above Boca Manú)"
+    at: [-70.92, -12.266]             # the Madre de Dios's source (Wikidata), at the Manú's mouth
+    piece: [-72.165, -12.182]         # the line's own upper end
+    wikidata: Q2749258
+    why: >
+      Above Wikidata's Madre de Dios source point, where the Manú and the Alto Madre de Dios meet at
+      Boca Manú, Natural Earth's line runs north-west up the Manú (13 sitelinks); a HydroRIVERS trace
+      of the Manú lay within 3 km of it for 126 km. The Alto Madre de Dios comes from the south-west.
+    checked: 2026-10-05
+  - ne_id: 1159116455
+    name: "Pelotas (Natural Earth's Uruguay above the Canoas's mouth)"
+    at: [-51.456, -27.608]            # the Uruguay's source (Wikidata), the Pelotas's point
+    piece: [-49.737, -28.511]         # the line's own upper end
+    wikidata: Q2008077
+    why: >
+      Natural Earth's Uruguay line starts 247 km above Wikidata's Uruguay source point, where the
+      Pelotas and the Canoas meet (the Pelotas's own point is the same); it runs up the Pelotas, east
+      to the Serra Geral, while GeoNames' Rio Canoas lies on the other branch, traced in
+      river_gapfill.yaml.
+    checked: 2026-10-05
+  - ne_id: 1159127321
+    name: "Grande of Bolivia: its line above the Caine's mouth (the Caine and the Rocha)"
+    at: [-65.3456, -18.4178]          # the Grande's source and the Caine's point (Wikidata)
+    piece: [-66.323, -17.577]         # the part's own upper end
+    wikidata: null
+    why: >
+      Natural Earth's Grande line starts near Quillacollo, above Cochabamba, and runs down the Rocha
+      and the Caine to Wikidata's Grande source point, where the Caine meets the river from the south
+      (HydroRIVERS: 10,484 and 11,477 km²). That piece is dropped and the Caine and the Rocha traced
+      instead, as the Breg is in Europe: a piece keeps its line's width and first zoom, here the
+      Grande's.
+    checked: 2026-10-05
+  - ne_id: 1159127115
+    name: "Jorquera (Natural Earth's Copiapó above the Copiapó's head)"
+    at: [-69.963, -28.0451]           # the Jorquera's mouth (Wikidata), where the Copiapó begins
+    piece: [-69.267, -27.228]         # the line's own upper end
+    wikidata: Q2029465
+    why: >
+      Natural Earth's Copiapó line runs on above Wikidata's Jorquera mouth point, where the Jorquera,
+      the Pulido and the Manflas form the Copiapó, up the Jorquera to its head; a HydroRIVERS trace of
+      the Jorquera from its source point lay within 3 km of it for 65 km.
+    checked: 2026-10-05
+  - ne_id: 1159109951
+    name: "San Martín (Bolivia): its line below its meeting with the Río Blanco"
+    at: [-63.7167, -13.1333]          # the San Martín's only point (Wikidata), 0.1 km from the line
+    piece: [-64.296, -12.483]         # the line's own lower end, at the Guaporé
+    wikidata: null
+    why: >
+      Natural Earth's San Martín line (relinked above) runs on below the San Martín's point, where it
+      meets the Río Blanco, down the river Wikidata calls the Baures and counts in its Río Blanco to
+      the Guaporé. That stretch is drawn by the Río Blanco's trace (river_gapfill.yaml); the piece is
+      dropped.
+    checked: 2026-10-05
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)
@@ -2191,3 +2902,23 @@ drop:
       Not the Elbe: the Orlice, a tributary joining it at Hradec Králové from the east (no part of it
       on the Elbe's path down from its source). The main file draws the Elbe.
     checked: 2026-10-01
+  # South America (ADR 0012, stage 3).
+  - ne_id: 1159124755
+    name: Lake Colhué Huapí (lake centreline linked to a bot item)
+    why: >
+      A 21 km lake centreline across Lake Colhué Huapí, from the Senguerr's end to the Chico's start,
+      linked to Q21842562, an item with no sitelinks, and drawn as a river named after the lake.
+      Rivers end where they enter a lake (ADR 0009, stage 5).
+    checked: 2026-10-05
+  - ne_id: 1159124729
+    name: Paraopeba (unnamed lake centreline across the Três Marias reservoir)
+    why: >
+      A 40 km unnamed lake centreline from the end of the Paraopeba's line across the Três Marias
+      reservoir. Rivers end where they enter a lake (ADR 0009, stage 5).
+    checked: 2026-10-05
+  - ne_id: 1159124137
+    name: Cebollatí (unnamed lake centreline across Lake Mirim)
+    why: >
+      A 154 km unnamed lake centreline along Lake Mirim, from the Cebollatí's mouth to the São Gonçalo
+      channel. Rivers end where they enter a lake (ADR 0009, stage 5).
+    checked: 2026-10-05
