@@ -135,3 +135,12 @@ def test_salt_flats_drawn_once(index):
     # Natural Earth's unlinked outlines are linked to their items, not drawn again beside them.
     assert by_qid["Q2919456"]["outline"] and by_qid["Q2919456"]["source_ids"]["ne"] == 1159111113
     assert by_qid["Q22389150"]["outline"] and by_qid["Q22389150"]["source_ids"]["ne"] == 1159111717
+
+
+@needs_terrain
+def test_salt_flats_and_salt_lakes(index):
+    # Salt flats are shown as such, with the local word explained; lakes that hold water are salt lakes.
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    uyuni = by_qid["Q76122"]
+    assert uyuni["type"] == "chott" and "salt flat" in uyuni["note"] and "Spanish" in uyuni["note"]
+    assert by_qid["Q2599681"]["type"] == "salt_lake" and by_qid["Q3848305"]["type"] == "salt_lake"

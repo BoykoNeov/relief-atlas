@@ -1,0 +1,48 @@
+# Local words for landforms that appear in feature names (terrain.py; ADR 0012, stage 8). A terrain
+# feature whose name contains one of `match` as a whole word (case and accents ignored) gets `note`
+# in its panel description, so "Salar de Uyuni" says what a salar is. One entry per word, each with
+# the source of its meaning. Words are added when a feature name needs one, not in advance.
+
+words:
+  - word: chott
+    match: [chott, shatt, shott]
+    note: >-
+      Chott (Arabic shatt, "bank, coast") is the Maghreb's word for a salt lake that stays dry for much
+      of the year and takes some water in winter.
+    source: English Wikipedia, "Chott" (2026-10-05)
+  - word: salar
+    match: [salar, salina, salinas]
+    note: >-
+      Salar and salina are the Spanish words for a salt pan, the usual terms in South America.
+    source: English Wikipedia, "Dry lake" ("In South America, the usual term for a dry lake bed is salar or salina, Spanish for salt pan") (2026-10-05)
+  - word: pan
+    match: [pan, pans]
+    note: >-
+      Pan is the word for a salt pan or dry lake bed used in most of South Africa.
+    source: English Wikipedia, "Dry lake" ("Pan is the term used in most of South Africa") (2026-10-05)
+  - word: kavir
+    match: [kavir]
+    note: >-
+      Kavir is the Persian word for a salt flat in Iran.
+    source: English Wikipedia, "Dry lake" ("In Iran salt flats are called kavir") (2026-10-05)
+  - word: namak
+    match: [namak]
+    note: >-
+      Namak is Persian for salt (Daryâče-ye Namak, "salt lake").
+    source: English Wikipedia, "Namak Lake" ("Daryâče-ye Namak, i.e., salt lake") (2026-10-05)
+  - word: hamun
+    match: [hamun]
+    note: >-
+      Hamun is the word for the shallow lakes, usually seasonal, of the deserts of south-east Iran and
+      the neighbouring parts of Afghanistan and Pakistan, filled by snowmelt in spring.
+    source: English Wikipedia, "Hamun Lake" ("Hāmūn is a generic term for shallow lakes (or lagoons), usually seasonal, ...") (2026-10-05)
+  - word: nuur
+    match: [nur, nuur]
+    note: >-
+      Nuur (also nur) is Mongolian for lake.
+    source: English Wikipedia, "Lop Nur" ("from an Oirat Mongolic name meaning 'Lop Lake'") (2026-10-05)
+  - word: rann
+    match: [rann]
+    note: >-
+      Rann means "desert" in Hindi.
+    source: English Wikipedia, "Rann of Kutch" ("The word Rann means 'desert' in Hindi") (2026-10-05)

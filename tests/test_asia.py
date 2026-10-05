@@ -277,7 +277,7 @@ def test_asia_terrain_reviewed_fixes(tmp_path):
     assert uplands["id"] == "f165408" and uplands["type"] == "plateau" and uplands["range"] == "f029119"
     # Ulken-Karoy's two arms are one lake, under the lower of their two old IDs.
     lake = by_qid["Q11878046"]
-    assert lake["id"] == "f165403" and lake["type"] == "chott" and lake["outline"]
+    assert lake["id"] == "f165403" and lake["type"] == "salt_lake" and lake["outline"]  # holds water (ADR 0012, stage 8)
     assert not [f for f in index["features"] if f["id"] == "f165404"]
     assert "Q1519076" not in by_qid   # Sardarapat Memorial
     # Stage 5: duplicates, a wrong name, an old name for a range.

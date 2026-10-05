@@ -6,7 +6,7 @@ Sources, as listed under `terrain` in pipeline/regions.yaml:
                          their area; the extent is the region's focus land if it has one, focus.py). Mountain outlines come from GMBA only (ADR 0003), so Range/mtn
                          is never read. Reviewed fixes of its classes and names live in
                          terrain_overrides.yaml.
-  Natural Earth playas   salt lake (chott) outlines, by the same rule. The chotts are not in its
+  Natural Earth playas   salt flat and salt lake (chott) outlines, by the same rule. The chotts are not in its
                          lakes layer. Unnamed polygons without a Wikidata ID are skipped: there is
                          nothing to call them or check them against.
   Wikidata snapshot      everything else, as named points: items of the snapshot's classes, or added
@@ -24,7 +24,12 @@ elevation data (2026-09-27) found that only plains enclosed by mountains get a r
 stay points (ADR 0008).
 
 The type shown comes from Wikidata's classes (the most specific one, TYPE_ORDER), else Natural
-Earth's class, unless terrain_overrides.yaml says otherwise.
+Earth's class, unless terrain_overrides.yaml says otherwise. The type `chott` is shown as a salt flat
+whatever its region; salt lakes that hold water are `salt_lake`, by reviewed `type` entries (ADR 0012,
+stage 8).
+
+A feature whose name contains a local word for a landform (salar, chott, pan, kavir...) gets that
+word's meaning in its panel note, from local_words.yaml.
 
 The Sahara is a background region: it has no click area of its own and is the parent of every
 feature, outlined or not, whose label point lies inside its outline.
@@ -44,7 +49,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import geopandas as gpd
@@ -61,6 +68,8 @@ from pipeline.features.ids import ID_FILE, assign_linked
 from pipeline.features.peaks import file_sha256, manifest, min_zooms, raw_file
 
 OVERRIDES = Path(__file__).with_name("terrain_overrides.yaml")
+LOCAL_WORDS = Path(__file__).with_name("local_words.yaml")
+SALT = {"chott": "salt flat", "salt_lake": "salt lake"}  # salt types, as the panel names them
 LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
 
 NE_CLASSES = {"Desert": "desert", "Plateau": "plateau", "Plain": "plain", "Basin": "basin",
@@ -140,6 +149,22 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         out["add"][e["wikidata"]] = e
     out["point_notes"] = {e["point"]: e["public_note"].strip() for e in o.get("drop") or [] if "point" in e}
     return out
+
+
+def read_local_words(path: Path = LOCAL_WORDS) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return yaml.safe_load(f)["words"]
+
+
+def plain(text: str) -> str:
+    """Lower case without accents: "Kavīr-e Namak" -> "kavir-e namak"."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).lower()
+
+
+def local_word_notes(name: str, words: list[dict]) -> list[str]:
+    """The notes of the local words that appear in `name` as whole words, in the file's order."""
+    tokens = set(re.findall(r"[a-z]+", plain(name)))
+    return [w["note"] for w in words if tokens & set(w["match"])]
 
 
 def ne_key(row) -> tuple[str, str]:
@@ -286,6 +311,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     cfg = region["terrain"]
     src = manifest()
     overrides = read_overrides(overrides_file)
+    words = read_local_words()
     snap = read_wikidata(src[cfg["wikidata"]])
     items = {it["qid"]: it for it in snap["items"]}
     others = snap.get("others", {})
@@ -427,8 +453,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     for f in sorted(feats, key=lambda f: f["id"]):
         it = f["it"]
         note = []
-        if f["outline"] is not None and f["type"] == "chott":
-            note.append("Approximate extent: Natural Earth's small-scale outline of the salt flat.")
+        if f["outline"] is not None and f["type"] in SALT:
+            note.append(f"Approximate extent: Natural Earth's small-scale outline of the {SALT[f['type']]}.")
         elif f["outline"] is not None:
             note.append("Approximate extent: Natural Earth outline. Plateaus, plains and deserts have no agreed "
                         "boundaries.")
@@ -436,8 +462,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
                 note.append(f"About {round(100 * f['inside'])}% of it lies inside this map.")
         elif f["wikidata"] in overrides["point_notes"]:
             note.append(overrides["point_notes"][f["wikidata"]])
-        elif f["type"] == "chott":
-            note.append("Shown by location only: no outline of this salt lake in the sources used so far.")
+        elif f["type"] in SALT:
+            note.append(f"Shown by location only: no outline of this {SALT[f['type']]} in the sources used so far.")
         else:
             note.append("No agreed boundary and no open outline exists, so only its location is shown.")
         if f["type_fix"]:
@@ -446,6 +472,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             note.append(f["coord_fix"]["public_note"].strip())
         if f["fact_fix"]:
             note.append(" ".join(f["fact_fix"]["public_note"].split()))
+        note += local_word_notes(f["name"], words)
         index.append({
             "id": f["id"],
             "type": f["type"],

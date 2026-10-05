@@ -442,6 +442,50 @@ type:
       desert: it gets about 1,200 mm of rain a year, and lagoons fill the valleys between the dunes in
       the rainy season.
     checked: 2026-10-05
+  # Salt lakes that hold water (ADR 0012, stage 8). Every other salt type is shown as a salt flat; each
+  # salt feature on the five maps was read in its Wikipedia article (Wikidata where it has none). The
+  # chotts of the Maghreb are dry for much of the year, Namak Lake has water on 1 of its 1,800 km²,
+  # Lop Nur is largely dried up: salt flats.
+  - wikidata: Q11878046
+    name: Ulken-Karoy
+    type: salt_lake
+    why: >
+      English Wikipedia, "Ulken-Karoy": "a salt lake in Akzhar District, North Kazakhstan Region".
+    public_note: A salt lake that holds water, not a salt flat.
+    checked: 2026-10-05
+  - wikidata: Q276776
+    name: South Aral Sea
+    type: salt_lake
+    why: >
+      English Wikipedia, "South Aral Sea": "a lake in the basin of the former Aral Sea", split into
+      basins as it shrinks; the western basin holds water. Saline (its outline is in Natural Earth's
+      playas layer).
+    public_note: A salt lake that holds water, not a salt flat.
+    checked: 2026-10-05
+  - ne_id: 1159111877
+    name: Biger Nuur
+    type: salt_lake
+    why: >
+      Natural Earth's playa outline has no Wikidata link and there is no English article. Wikidata's
+      Biger Lake (Q9171586, "salt lake in Mongolia", classes salt lake and lake) is the same lake.
+    public_note: A salt lake that holds water, not a salt flat.
+    checked: 2026-10-05
+  - wikidata: Q2599681
+    name: Lejía Lake
+    type: salt_lake
+    why: >
+      English Wikipedia, "Laguna Lejía": "a salt lake ... It is shallow and has no outlet, covering a
+      surface area of about 1.9 square kilometres in the present-day."
+    public_note: A shallow salt lake that holds water, not a salt flat.
+    checked: 2026-10-05
+  - wikidata: Q3848305
+    name: Lake Salinas
+    type: salt_lake
+    why: >
+      English Wikipedia, "Lake Salinas": "a salt lake in the Arequipa Region in Peru"; Wikidata classes
+      it as a salt lake as well as a salt pan.
+    public_note: A salt lake, not a salt flat.
+    checked: 2026-10-05
 
 same:
   - wikidata: Q16670408

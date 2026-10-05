@@ -114,7 +114,8 @@ def test_atlas_terrain(atlas):
     for name in ("Chott Melrhir", "Chott Merouane", "Chott el Guettar", "Chott Tigri"):
         assert not by_name[name]["outline"] and by_name[name]["outline_source"] is None, name
     assert "Chott Merouane" in by_name["Chott Melrhir"]["note"]
-    assert "salt lake" in by_name["Chott Merouane"]["note"]
+    assert "salt flat" in by_name["Chott Merouane"]["note"]
+    assert "Maghreb" in by_name["Chott el Djerid"]["note"]  # the local word explained (local_words.yaml)
     assert "zh" not in by_name["Chott el Fejej"]["names"]  # Natural Earth gives it Djerid's name
     # Below sea level is a fact, not a missing value.
     assert by_name["Chott Melrhir"]["facts"]["elevation_m"][0]["value"] == -35
@@ -194,3 +195,12 @@ def test_an_item_added_to_another_map_is_ignored(tmp_path, atlas):
     index = terrain.build(REGION, id_file=tmp_path / "ids.csv",
                           overrides_file=_with_add(tmp_path, ("Q99999999", "south_america")))
     assert [f["id"] for f in index["features"]] == [f["id"] for f in atlas[0]["features"]]
+
+
+def test_local_words_match_whole_words_without_accents():
+    words = terrain.read_local_words()
+    assert any("Kavir" in n for n in terrain.local_word_notes("Kavīr-e Namak-e Sīrjān", words))
+    assert len(terrain.local_word_notes("Kavīr-e Namak-e Sīrjān", words)) == 2  # kavir and namak
+    assert any("Spanish" in n for n in terrain.local_word_notes("Salar de Uyuni", words))
+    assert terrain.local_word_notes("Pantanal", words) == []  # "pan" only as a word of its own
+    assert terrain.local_word_notes("Nuristan", words) == []
