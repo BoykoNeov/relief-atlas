@@ -2893,9 +2893,9 @@ sources:
     query: fetch_rivers
     path: wikidata/south_america/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 598687
-    sha256: 482ecde0c8920131661c945dac560731fa282396ced96bf7a56ce13e87696280
-    fetched: 2026-10-01
+    bytes: 678655
+    sha256: 315d778c068e3609c83f59e002d5a6ea2d13a8b290a37b20556e3d301e420a3a
+    fetched: 2026-10-05
 
   wikidata_terrain_south_america:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in South America
