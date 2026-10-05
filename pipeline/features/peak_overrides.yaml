@@ -2639,7 +2639,7 @@ same_peak:
     why: >-
       Komezuka on Aso (1,238 m) and GeoNames' Kome Zuka, now in as a volcanic cone, 80 m
       apart.
-  # ADR 0012 stage N: South America peaks drawn more than 3 km from their Wikidata point.
+  # ADR 0012 stage 4: South America peaks drawn more than 3 km from their Wikidata point.
   - keys: [wikidata:Q17776762, geonames:3902103]
     why: >-
       Ulla Qhaya (5,617 m) and GeoNames' Nevado Ulla Khaya (no height; its bot-made item says 5,428
@@ -2704,7 +2704,7 @@ same_peak:
       Wila Qullu (K'ulta) (5,144 m) and Wila Qullu (5,125 m, one article), at a point rounded to
       whole minutes 2.3 km away (Copernicus 4,879 m at most there, 5,161 m at the first). Wila Quta
       (Oruro), also 5,144 m, stands on a top of its own 1.9 km east (5,143 m) and stays apart.
-  # ADR 0010 stage N: Asia peaks drawn 2 to 3 km from their Wikidata point.
+  # ADR 0010 stage 10: Asia peaks drawn 2 to 3 km from their Wikidata point.
   - keys: [wikidata:Q5952045, geonames:1843919]
     why: >-
       Hwangmaesan (1,108 m) and GeoNames' second Hwangmae-san (1,108 m), 62 m from Wikidata's point
@@ -3502,7 +3502,7 @@ not_same_peak:
       Mocho-Choshuenco's Wikidata item links GeoNames' Volcán Choshuenco, its lower summit (no
       height), 1.5 km from El Mocho, the higher one; the complex is drawn at El Mocho,
       Choshuenco is a peak of its own.
-  # ADR 0012 stage N: South America peaks drawn more than 3 km from their Wikidata point.
+  # ADR 0012 stage 4: South America peaks drawn more than 3 km from their Wikidata point.
   - keys: [wikidata:Q23706207, geonames:3776421]
     why: >-
       Cerro El Picacho (3,500 m; Copernicus 3,537 m at its point, in Santander) is linked to
@@ -3531,7 +3531,7 @@ not_same_peak:
       GeoNames' Cerro Ramadas in Jujuy (5,500 m; Copernicus 5,362 m; alternate name Cerro Ramada) is
       linked to Cerro Ramada of the Cordillera de la Ramada, 1,140 km south. The record keeps the
       ID; the item is joined to Cerro de La Ramada (same_peak).
-  # ADR 0010 stage N: Asia peaks drawn 2 to 3 km from their Wikidata point.
+  # ADR 0010 stage 10: Asia peaks drawn 2 to 3 km from their Wikidata point.
   - keys: [wikidata:Q5288594, geonames:1116793]
     why: >-
       Doi Mae Tho (2,031 m; Copernicus 2,026 m at its point) is linked to GeoNames' Doi Mae Tho of
@@ -4735,7 +4735,7 @@ draw_at:
     why: >-
       Tamboragra (4,996 m). Copernicus 4,918 m at Wikidata's point, 4,598 m at GeoNames' Cerro
       Tambo Ragra (rounded to whole minutes), 2.8 km away.
-  # ADR 0012 stage N: South America peaks drawn more than 3 km from their Wikidata point.
+  # ADR 0012 stage 4: South America peaks drawn more than 3 km from their Wikidata point.
   # 35 of the 47 Wikidata entries are drawn off Venezuelan or Bolivian GeoNames records: in
   # Venezuela mostly items made by a bot from GeoNames (15 of 21), whose records GeoNames has
   # since moved, some renamed (all 21 last changed on 2023-05-13); in Bolivia mostly items with
@@ -4946,7 +4946,7 @@ draw_at:
     why: >-
       Cerro Pintado (3,660 m), at its Venezuelan GeoNames record (Copernicus 3,650 m); see its entry
       under same_peak.
-  # ADR 0010 stage N: Asia peaks drawn 2 to 3 km from their Wikidata point.
+  # ADR 0010 stage 10: Asia peaks drawn 2 to 3 km from their Wikidata point.
   # 116 of the 154 are Iranian items made by a bot from GeoNames, whose record has since moved, as
   # in stage 8.
   - key: wikidata:Q31475855

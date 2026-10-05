@@ -177,7 +177,7 @@ regions:
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
         spellings or two languages) were checked by hand among each range's highest peaks. So was
-        every peak drawn more than 3 km from where Wikidata places it. Other lesser peaks are not
+        every peak drawn more than 2 km from where Wikidata places it. Other lesser peaks are not
         checked yet in Asia, so some of them may appear twice or be drawn away from their summit.
     rivers:
       natural_earth: ne_10m_rivers
@@ -329,25 +329,31 @@ regions:
       natural_earth: ne_10m_elevation_points
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
-        spellings or two languages) were checked by hand among each range's highest peaks. Other
-        lesser peaks are not checked yet in South America, so some of them may appear twice or be
-        drawn away from their summit.
+        spellings or two languages) were checked by hand among each range's highest peaks. So was
+        every peak drawn more than 3 km from where Wikidata places it. Other lesser peaks are not
+        checked yet in South America, so some of them may appear twice or be drawn away from their
+        summit.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_south_america
-      # For the gap-fill rivers whose mouths lie on South America's land (ADR 0012, stage 3).
+      # Rivers with articles in 10 or more Wikipedias whose mouths lie on South America's land and
+      # that no Natural Earth line draws (ADR 0012, stage 3).
       hydrorivers: hydrorivers_sa
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map, as it draws and names them: none has been
-        checked by hand yet in South America, and rivers it lacks are not added yet.
+        Rivers come from Natural Earth's small-scale map, each line checked by hand, and from
+        HydroRIVERS for well-known rivers it lacks (articles in 10 or more Wikipedias), each trace
+        checked by eye. Smaller rivers are not drawn, and Natural Earth's lines are generalised: some
+        lie a few kilometres beside the river's course.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_south_america
       note: >
-        Plains, plateaus and deserts in South America are shown as the sources list them: none has been
-        checked by hand yet.
+        Plains, plateaus and deserts in South America have been checked by hand. Some well-known ones
+        are missing because the sources do not class them as plains, plateaus or deserts (the
+        Patagonian Desert, the Puna de Atacama), and salt flats other than the seven Natural Earth
+        outlines (Salinas Grandes) are not added yet.
     basemap:
       min_zoom: 1
       max_zoom: 6

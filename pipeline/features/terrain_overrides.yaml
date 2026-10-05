@@ -218,7 +218,7 @@ drop:
       range in eastern Pamir Mountains", with Kongur Tagh and Muztagh Ata. A mountain range under an
       old name; mountains come from GMBA only (ADR 0003), which draws Kongur Shan.
     checked: 2026-09-29
-  # South America (ADR 0012): a review of all 61 features of the first build.
+  # South America (ADR 0012, stage 5): a review of all 61 features of the first build.
   - ne_id: 1730072941
     name: Campos Sertão (Natural Earth regions, class Plateau)
     why: >
@@ -524,7 +524,7 @@ name:
       Both sources keep Fejej, the eastern arm, apart from Djerid; Wikidata (Q5105409) has no Chinese
       label to check this one against.
     checked: 2026-09-27
-  # South America (ADR 0012).
+  # South America (ADR 0012, stage 5).
   - wikidata: Q1799654
     name: Salisbury Plain
     why: >

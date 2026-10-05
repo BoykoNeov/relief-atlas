@@ -203,9 +203,31 @@ The owner asked for Asia's peaks drawn far from their summit, reviewed as Europe
 
 **Not reviewed: peaks 2 to 3 km from their Wikidata point** (454 in Asia, 40 of them a range's five highest). Europe's band held real errors (ADR 0011 stage 5). Reviewing it is the owner's decision.
 
+## Stage 9: the Shishged (2026-10-05)
+
+Natural Earth's two "Shishhid Gol" rows (Mongolia, 248 km and an 11 km lake centreline) were linked to Q15277375, now a redirect to the Little Yenisey (Q1511505), so the river was drawn with no facts. They are the Little Yenisey's upper course: the line continues Natural Earth's Kyzyl-Khem line at the border, 3 km from Wikidata's point there. Relinked in `river_overrides.yaml`, they join that feature: the separate "Shishged" is gone, and the Little Yenisey's line, facts and label point grow. The snapshot already had the item, so it was not fetched again. Done alongside South America's river review (ADR 0012, stage 3). Asia: 596 rivers (one fewer); the other maps' rivers unchanged byte for byte.
+
+## Stage 10: peaks drawn 2 to 3 km from their Wikidata point (2026-10-05)
+
+Reviewed by stage 8's rules, as Europe's same band (ADR 0011, stage 5). 455 peaks (one more than stage 8 counted: the cones added in ADR 0012 stage 2), 40 of them a range's five highest, 256 with a stated height.
+
+- **On their summit, left:** 71.
+- **Off while Wikidata's point is on the summit:** 147. 140 are drawn at Wikidata's point (`draw_at`); 116 of this stage's 154 `draw_at` entries are Iranian bot items, as in stage 8; others are Api, Ulugh Muztagh, Pik Mayakovskiy, Asralt Khairkhan, Mount Sipylus, Tiantangzhai. Three are joined to a record of the same name at Wikidata's point (Hwangmaesan, Kūh-e Lāsh Sarā, Kāfar Kūh). Two links are cut: Doi Mae Tho was drawn at GeoNames' Doi Mae Tho of 1,767 m, a top of its own 2.2 km away, and is joined to GeoNames' Doi Lang Ka, a name English Wikipedia gives it, at Wikidata's point; Iyang-Argapura was drawn at GeoNames' Gunung Semen (other names Gunung Semeru), and is merged with Mountain Argopuro, its summit, drawn at GeoNames' Gunung Argopuro (Copernicus 3,082 m against 3,088 m). Khimsa (its item gives both 3,138 and 3,033 m; drawn on a top of 3,032 m) and Kūh-e Ghorasneh (another-named record of its height at its Wikidata point, as Kalmab Bastak in stage 8) are left.
+- **Off at both points:** 33. Seven are drawn at Wikidata's point, at least 100 m nearer the stated height (Arakam Tse, Disteghil, Kohār, Koser Gunge, Kırkçeyrek Hill, Kūh-e Bābā Zāhed, Kūh-e Karamī); both of Kırkçeyrek Hill's points lie about 1,000 m above its stated 1,754 m, so its height may be what is wrong. Mount Tai is merged with GeoNames' Yuhuang Ding, its summit's name, and drawn at the point of Yuhuang Ding's own item (1,471 m within 400 m; Copernicus has 1,532 m 0.9 km away, where no record lies). 25 are left, among them Jannu, Bukhansan, Mount Ashitaka, Ksudach, Youyi Feng and Shota Rustaveli Peak.
+- **No stated height:** 198. Three are drawn at Wikidata's point by the slope rule (Kışlak Mountain, Kızıl Dağ, Luping Shan); 195 are left.
+- **On Copernicus tiles not published:** 6, left.
+
+Found on the way, merged: Pik Fikkera with Fikker Peak, a second item 50 m away (the build stopped until it was reviewed), Mount Shokanbetsu with GeoNames' Shokambetsu-dake. Kept apart: Kūh-e Āqā Mīr, now 4 m from Kūh-e Khalaj (Copernicus confirms Āqā Mīr's 1,950 m there), Mount Yamanlar and Kara Tepe, Kūh-e Barzeh and Kūh-e Barzeh Dāghī. A second run found nothing new.
+
+In `peak_overrides.yaml`: 8 merges, 2 `not_same_peak`, 154 `draw_at`, nothing dropped.
+
+**Result:** 135,685 peaks (6 fewer), 59,623 with a stated height; 154 moved, none changed range; four ranges' five highest changed. Renamed: Yuhuang Ding is shown as Mount Tai, Hwangmae-san as Hwangmaesan, Shokambetsu-dake as Mount Shokanbetsu; their shown heights are 1,545 m and 1,492 m for the two merged. Merged peaks keep the lower ID, so Mount Tai (highest point of two ranges) and Mount Shokanbetsu now carry another ID for the same summit. 299 peaks are left 2 to 3 km off, all read; 27 with a stated height are off it with no record on the summit. The ID file gains two `geonames_apart` lines (Doi Mae Tho's 1,767 m record, Gunung Semen). The other maps' peaks were rebuilt and compared byte for byte: unchanged.
+
+**Seen, not fixed:** bot items whose stated height is GeoNames' model height (Doi Tung, Jebel Ghawil, Gunung Perbakti; Gora Dzharadzhur and Masnis Dağı without Copernicus data); Gunong Berumput and GeoNames' Berumput Gunong, 2.8 km and 60 m apart; Spe Syngo Sar, 5,112 m in Wikidata, 6,335 m in GeoNames. The 3,178 peaks 1 to 2 km off are not measured.
+
 ## Consequences
 
 - Africa and the Atlas are unchanged by the shared-code changes: every output (ranges, focus land, peaks, rivers, terrain, basemap) rebuilt and compared byte for byte with the previous build. The one difference, Africa's `rivers.json`, is the Nyabarongo note added to `river_gapfill.yaml` after that build, not a code change.
 - Features in both maps (Socotra's ranges and peaks) keep one internal ID; the ID file stays append-only. It gains 244,241 lines (138,310 features; a peak found in several sources has one line per source ID) and grows from 1.3 MB to 7.7 MB.
-- The notes in the panel for peaks, rivers and terrain say Asia is not reviewed yet (`regions.yaml`). The rivers note was narrowed in stage 2, the peaks note in stages 3 and 8.
-- Later stages, as for Africa: duplicate peaks (the highest done in stage 3; the rest, about 2,100 likely pairs, not yet), a gap-fill river list for Asia (done in stage 2), terrain classes and duplicates (the items listed under Terrain, done in stage 4; a wider review done in stage 5), peaks missed by the country match (found in stage 4, fixed in stage 6), peaks drawn far from their summit (those over 3 km done in stage 8; those 2 to 3 km off not yet), and overlapping group labels on the opening view (Cyprus and Western Asia; done in stage 5).
+- The notes in the panel for peaks, rivers and terrain say Asia is not reviewed yet (`regions.yaml`). The rivers note was narrowed in stage 2, the peaks note in stages 3, 8 and 10.
+- Later stages, as for Africa: duplicate peaks (the highest done in stage 3; the rest, about 2,100 likely pairs, not yet), a gap-fill river list for Asia (done in stage 2), terrain classes and duplicates (the items listed under Terrain, done in stage 4; a wider review done in stage 5), peaks missed by the country match (found in stage 4, fixed in stage 6), peaks drawn far from their summit (those over 3 km done in stage 8, those 2 to 3 km off in stage 10), and overlapping group labels on the opening view (Cyprus and Western Asia; done in stage 5).
