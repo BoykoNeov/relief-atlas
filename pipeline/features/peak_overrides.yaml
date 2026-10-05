@@ -4736,8 +4736,10 @@ draw_at:
       Tamboragra (4,996 m). Copernicus 4,918 m at Wikidata's point, 4,598 m at GeoNames' Cerro
       Tambo Ragra (rounded to whole minutes), 2.8 km away.
   # ADR 0012 stage N: South America peaks drawn more than 3 km from their Wikidata point.
-  # Most are Venezuelan and Bolivian items: bot-made ones whose GeoNames record has since moved
-  # (some renamed), and items with articles linked to a record rounded to whole minutes.
+  # 35 of the 47 Wikidata entries are drawn off Venezuelan or Bolivian GeoNames records: in
+  # Venezuela mostly items made by a bot from GeoNames (15 of 21), whose records GeoNames has
+  # since moved, some renamed (all 21 last changed on 2023-05-13); in Bolivia mostly items with
+  # articles (13 of 14), linked to a record rounded to whole minutes (11).
   - key: wikidata:Q1424979
     why: >-
       Alcedo Volcano (1,130 m). Copernicus 1,173 m at Wikidata's point, 801 m at GeoNames' Volcán
@@ -4945,7 +4947,8 @@ draw_at:
       Cerro Pintado (3,660 m), at its Venezuelan GeoNames record (Copernicus 3,650 m); see its entry
       under same_peak.
   # ADR 0010 stage N: Asia peaks drawn 2 to 3 km from their Wikidata point.
-  # Most are Iranian items made by a bot from GeoNames, whose record has since moved, as in stage 8.
+  # 116 of the 154 are Iranian items made by a bot from GeoNames, whose record has since moved, as
+  # in stage 8.
   - key: wikidata:Q31475855
     why: >-
       Aksay (5,298 m). Copernicus 5,240 m at Wikidata's point, 4,585 m at GeoNames' Aghbai Oqsoy,
