@@ -258,6 +258,25 @@ wikidata:
       linked to its own item) for 1,530 of 1,615 km.
     checked: 2026-09-28
 
+  # Asia, found in ADR 0009 stage 4 and fixed in ADR 0010 stage 9: a line linked to a redirect.
+  - ne_id: 1159110725
+    name: Little Yenisey (Natural Earth's "Shishhid Gol", in Mongolia)
+    wikidata: Q1511505
+    why: >
+      Natural Earth links its "Shishhid Gol" line (248 km, Mongolia) to Q15277375, now a redirect to
+      Q1511505, the Little Yenisey (31 sitelinks, 680 km stated), so it was drawn as the Shishged with
+      no facts. The Shishged is the Little Yenisey's upper course in Mongolia: the line runs on from the
+      upper end of Natural Earth's Kyzyl-Khem line (Q1511505) at the border (98.00 E, 51.51 N), 3 km
+      from Wikidata's Little Yenisey point there, up to the Darkhad depression. It joins the Little
+      Yenisey's feature, keeping that feature's ID.
+    checked: 2026-10-05
+  - ne_id: 1159110715
+    name: Little Yenisey (Natural Earth's "Shishhid Gol" lake centreline)
+    wikidata: Q1511505
+    why: >
+      The 11 km lake centreline between the two parts of the line above, linked to the same redirect.
+    checked: 2026-10-05
+
   # Europe (ADR 0011, stage 2). Natural Earth's lines without a Wikidata ID, drawn under its own
   # names, three of which lost a letter ("Lule lv", "Tornelven", "Sane").
   - ne_id: 1159123705
