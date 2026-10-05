@@ -218,6 +218,57 @@ drop:
       range in eastern Pamir Mountains", with Kongur Tagh and Muztagh Ata. A mountain range under an
       old name; mountains come from GMBA only (ADR 0003), which draws Kongur Shan.
     checked: 2026-09-29
+  # South America (ADR 0012): a review of all 61 features of the first build.
+  - ne_id: 1730072941
+    name: Campos Sertão (Natural Earth regions, class Plateau)
+    why: >
+      Natural Earth's English name for this outline is "Grande Sertão Veredas National Park", a
+      national park; its own name (NAME) and its names in most other languages are "Campos Sertão"
+      (Portuguese "Sertão de Campos"), a name found in neither Wikidata nor GeoNames. It has no
+      Wikidata ID. The outline (164,838 km², 47.2-43.6 W, 18.6-11.7 S, western Bahia and north-west
+      Minas Gerais) lies wholly inside Natural Earth's Brazilian Highlands outline, and the park
+      inside it. What the outline is could not be told from the sources, so it is not drawn (as
+      "Terkhiin Tsagaan Lake" in Asia).
+    checked: 2026-10-05
+  - wikidata: Q22470325
+    name: Pampa Pabellón Tailling
+    why: >
+      A tailings deposit of the Collahuasi copper mine (Spanish label "Depósito de relaves Pampa
+      Pabellón", class "tranque de relaves" as well as plain; Spanish Wikipedia and a Cebuano bot
+      article). Mine waste, not a landform.
+    checked: 2026-10-05
+  - wikidata: Q1759733
+    name: Pampa Aullagas
+    why: >
+      A town and municipality of Oruro, Bolivia, by Lake Poopó: Wikidata classes it as a human
+      settlement as well as a plain (GeoNames 3923542, a plain record), and its Spanish Wikipedia
+      article is about the municipality. A settlement, not a landform to show (as Achada Santo
+      António in Africa).
+    checked: 2026-10-05
+  - wikidata: Q1489743
+    name: Papel Pampa
+    why: >
+      A town in La Paz, Bolivia (English Wikipedia: "a town in the La Paz Department"). Wikidata
+      classes it as a human settlement and a plain, and links two GeoNames records 70 km apart: the
+      town (3908566, class PPL, where it was drawn) and a plain of the same name (3908568, at 67.13 W
+      17.99 S). Its articles are about the town.
+    checked: 2026-10-05
+  - wikidata: Q21796012
+    name: Eje Pampa
+    why: >
+      A bot item made from GeoNames' plain record 3907779 (65.06 W 18.53 S, 2,783 m). Its only article
+      besides Cebuano's bot one is German Wikipedia's, on Eje Pampa the village (Ortschaft) on the Río
+      Novillero, at 1,655 m and 11.7 km away. Nothing describes the plain.
+    checked: 2026-10-05
+  - wikidata: Q22033522
+    name: Sierra de Sol
+    why: >
+      A tepui (table mountain) by Uei Tepui, 40 km from Mount Roraima (Spanish Wikipedia: "una meseta
+      montañosa"; Wikidata: plateau and mountain; GeoNames 3809729: class MT, 1,509 m). It is already
+      drawn as a peak from the same records, under the same internal ID; a mountain is not drawn as
+      a plateau as well (ADR 0003). Asia's Hachimantai and Mount Kirigamine were kept as plateaus
+      because they are not in the peak data under those names.
+    checked: 2026-10-05
 
 type:
   - ne_id: 1730072127
@@ -473,6 +524,34 @@ name:
       Both sources keep Fejej, the eastern arm, apart from Djerid; Wikidata (Q5105409) has no Chinese
       label to check this one against.
     checked: 2026-09-27
+  # South America (ADR 0012).
+  - wikidata: Q1799654
+    name: Salisbury Plain
+    why: >
+      Wikidata's English label is English Wikipedia's article title, "Salisbury Plain, South Georgia",
+      which adds the island to tell it from the English plain. Its French and German labels and the
+      article's own text say "Salisbury Plain".
+    checked: 2026-10-05
+  - wikidata: Q11328199
+    name: Barlovento
+    why: >
+      Wikidata's English label is English Wikipedia's article title, "Barlovento, Venezuela"; the
+      article begins "Barlovento is a sub-region of Miranda state". Spanish label "Llanura de
+      Barlovento".
+    checked: 2026-10-05
+  - wikidata: Q3306831
+    name: Meseta del Lago Strobel
+    why: >
+      No English label, so the French one was shown, "Meseta du lac Strobel", half French. Spanish
+      label "Meseta del lago Strobel"; Spanish Wikipedia writes "La Meseta del Lago Strobel", as the
+      label of its neighbour Meseta del Lago Buenos Aires (Q6011378) does.
+    checked: 2026-10-05
+  - wikidata: Q6011384
+    name: Meseta Patagónica
+    why: >
+      English label "Patagonic meset", a mistranslation. Spanish label "Meseta patagónica"; GMBA's
+      range linked to the same item (GMBA 14184) is "Meseta Patagónica".
+    checked: 2026-10-05
 
 coord:
   - wikidata: Q973450

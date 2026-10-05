@@ -1,0 +1,72 @@
+"""South America's terrain review (ADR 0012): reviewed entries in terrain_overrides.yaml checked against
+a build of the real data. Skips when the sources are not fetched or the GMBA step has not run."""
+
+from __future__ import annotations
+
+import shutil
+
+import pytest
+
+from pipeline.config import OUT, load_region
+from pipeline.features import rivers, terrain
+from pipeline.features.ids import ID_FILE
+from pipeline.features.peaks import raw_file
+
+SOURCES = rivers.manifest()
+SOUTH_AMERICA = load_region("south_america")
+
+
+def fetched(*sources: str) -> bool:
+    return all(raw_file(SOURCES[s]).exists() for s in sources)
+
+
+needs_terrain = pytest.mark.skipif(
+    not fetched("ne_10m_regions_polys", "ne_10m_playas", "wikidata_terrain_south_america")
+    or not (OUT / "south_america" / "mountains.json").exists(),
+    reason="South America terrain sources not fetched or GMBA step not run",
+)
+
+
+@pytest.fixture(scope="module")
+def index(tmp_path_factory):
+    id_file = tmp_path_factory.mktemp("ids") / "feature_ids.csv"
+    shutil.copy(ID_FILE, id_file)
+    before = id_file.read_bytes()
+    built = terrain.build(SOUTH_AMERICA, id_file=id_file)
+    assert id_file.read_bytes() == before, (
+        "South America build added IDs: run `python -m pipeline.features.terrain south_america` and commit "
+        "feature_ids.csv")
+    return built
+
+
+@needs_terrain
+def test_not_landforms_or_drawn_elsewhere_are_left_out(index):
+    qids = {f["source_ids"]["wikidata"] for f in index["features"]}
+    ne_ids = {f["source_ids"]["ne"] for f in index["features"]}
+    # A mine's tailings, two towns, a village's article on a bot item, a tepui drawn as a peak.
+    assert not qids & {"Q22470325", "Q1759733", "Q1489743", "Q21796012", "Q22033522"}
+    # Natural Earth's "Grande Sertão Veredas National Park" ("Campos Sertão") outline.
+    assert 1730072941 not in ne_ids
+    names = {f["name"] for f in index["features"]}
+    assert not names & {"Grande Sertão Veredas National Park", "Pampa Pabellón Tailling", "Sierra de Sol"}
+
+
+@needs_terrain
+def test_names_fixed(index):
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    assert by_qid["Q1799654"]["name"] == "Salisbury Plain"
+    assert by_qid["Q11328199"]["name"] == "Barlovento"
+    assert by_qid["Q3306831"]["name"] == "Meseta del Lago Strobel"
+    patagonica = by_qid["Q6011384"]
+    assert patagonica["name"] == "Meseta Patagónica" and patagonica["range"]   # linked to GMBA's range
+
+
+@needs_terrain
+def test_reviewed_features_kept(index):
+    by_qid = {f["source_ids"]["wikidata"]: f for f in index["features"] if f["source_ids"]["wikidata"]}
+    # The South Sandwich Islands' plain and plateau, South Georgia's plateau: real, named landforms.
+    assert {"Q4923421", "Q4959398", "Q6426025"} <= by_qid.keys()
+    # The Salar de Uyuni is drawn once, from the playas layer (stage 1).
+    assert by_qid["Q76122"]["outline_source"] == "ne_10m_playas" and by_qid["Q76122"]["type"] == "chott"
+    # A drainage basin and the plain in it are different features.
+    assert by_qid["Q244451"]["type"] == "basin" and not by_qid["Q10350372"]["outline"]
