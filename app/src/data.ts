@@ -137,7 +137,7 @@ export interface RiverIndex {
   rivers: River[];
 }
 
-export type TerrainType = "desert" | "erg" | "hamada" | "plateau" | "plain" | "chott" | "basin" | "depression" | "scrubland" | "savanna" | "salt_lake";
+export type TerrainType = "desert" | "erg" | "hamada" | "plateau" | "plain" | "chott" | "basin" | "depression" | "scrubland" | "savanna" | "salt_lake" | "seasonal_lake";
 
 /** A plain, plateau, desert, erg, hamada or chott (ADR 0008). */
 export interface Terrain {
@@ -367,6 +367,7 @@ export const TERRAIN_KINDS: Record<TerrainType, string> = {
   plain: "plain",
   chott: "salt flat",
   salt_lake: "salt lake",
+  seasonal_lake: "seasonal lake",
   basin: "basin",
   depression: "depression",
   scrubland: "semi-arid scrubland",
@@ -377,7 +378,7 @@ export const TERRAIN_KINDS: Record<TerrainType, string> = {
  * features a school atlas would label (10+ Wikipedias), r3 for the rest. */
 export function terrainLabelClass(t: Terrain): "r1" | "r2" | "r3" | "w3" {
   if (t.background) return "r1";
-  if (t.type === "chott" || t.type === "salt_lake") return "w3";
+  if (t.type === "chott" || t.type === "salt_lake" || t.type === "seasonal_lake") return "w3";
   return t.sitelinks >= 10 ? "r2" : "r3";
 }
 

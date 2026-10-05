@@ -486,6 +486,43 @@ type:
       it as a salt lake as well as a salt pan.
     public_note: A salt lake, not a salt flat.
     checked: 2026-10-05
+  # Seasonal lakes of mostly fresh water, in Natural Earth's playas layer: not salt flats (owner's
+  # choice, 2026-10-05; ADR 0012, stage 8). Hamun-i-Mashkel, Hamun-i-Lora and Hamun-e Jaz Murian stay
+  # salt flats, as read in stage 8.
+  - ne_id: 1159111423
+    name: Hamun Lake
+    type: seasonal_lake
+    why: >
+      Natural Earth's playa outline has no Wikidata link. English Wikipedia, "Hamun Lake": "a seasonal
+      lake and wetlands in the endorheic Sīstān Basin"; after the 1999-2001 drought "the wetlands have
+      been replaced mostly by lifeless salt flats". English Wikipedia, "Sistan Basin": rivers flow
+      "into freshwater lakes and marshes".
+    public_note: >-
+      A seasonal lake and wetland of mostly fresh water, not a salt flat. It shrinks or dries out in
+      drought years.
+    checked: 2026-10-05
+  - ne_id: 1159111535
+    name: Hamun-e Saberi
+    type: seasonal_lake
+    why: >
+      Natural Earth's playa outline has no Wikidata link and there is no English article. English
+      Wikipedia, "Hamun Lake": one of the string of shallow lakes (Puzak, Sabari, Helmand) that make up
+      "a seasonal lake and wetlands"; "Sistan Basin": "The Hamun-e Sabari is split between Afghanistan
+      and Iran", in a basin whose rivers flow "into freshwater lakes and marshes".
+    public_note: >-
+      A seasonal lake and wetland of mostly fresh water, not a salt flat. It shrinks or dries out in
+      drought years.
+    checked: 2026-10-05
+  - wikidata: Q5674509
+    name: Kaftar Lake
+    type: seasonal_lake
+    why: >
+      Wikidata classes it as an intermittent lake (Q10313934, "lake that disappears seasonally").
+      Persian Wikipedia, "دریاچه کافتر": "among the freshwater lakes" (از دریاچه‌های آب شیرین); 80% of it
+      dried up in the 2008 drought, and it has since dried out completely.
+    public_note: >-
+      A seasonal lake of fresh water, not a salt flat. It has dried out in recent droughts.
+    checked: 2026-10-05
 
 same:
   - wikidata: Q16670408

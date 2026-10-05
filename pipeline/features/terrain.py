@@ -6,7 +6,7 @@ Sources, as listed under `terrain` in pipeline/regions.yaml:
                          their area; the extent is the region's focus land if it has one, focus.py). Mountain outlines come from GMBA only (ADR 0003), so Range/mtn
                          is never read. Reviewed fixes of its classes and names live in
                          terrain_overrides.yaml.
-  Natural Earth playas   salt flat and salt lake (chott) outlines, by the same rule. The chotts are not in its
+  Natural Earth playas   salt flat, salt lake and seasonal lake (chott) outlines, by the same rule. The chotts are not in its
                          lakes layer. Unnamed polygons without a Wikidata ID are skipped: there is
                          nothing to call them or check them against.
   Wikidata snapshot      everything else, as named points: items of the snapshot's classes, or added
@@ -25,8 +25,8 @@ stay points (ADR 0008).
 
 The type shown comes from Wikidata's classes (the most specific one, TYPE_ORDER), else Natural
 Earth's class, unless terrain_overrides.yaml says otherwise. The type `chott` is shown as a salt flat
-whatever its region; salt lakes that hold water are `salt_lake`, by reviewed `type` entries (ADR 0012,
-stage 8).
+whatever its region; salt lakes that hold water are `salt_lake`, and seasonal lakes of mostly fresh
+water `seasonal_lake`, by reviewed `type` entries (ADR 0012, stage 8).
 
 A feature whose name contains a local word for a landform (salar, chott, pan, kavir...) gets that
 word's meaning in its panel note, from local_words.yaml.
@@ -69,7 +69,7 @@ from pipeline.features.peaks import file_sha256, manifest, min_zooms, raw_file
 
 OVERRIDES = Path(__file__).with_name("terrain_overrides.yaml")
 LOCAL_WORDS = Path(__file__).with_name("local_words.yaml")
-SALT = {"chott": "salt flat", "salt_lake": "salt lake"}  # salt types, as the panel names them
+LAKE_TYPES = {"chott": "salt flat", "salt_lake": "salt lake", "seasonal_lake": "seasonal lake"}  # as the panel names them
 LANGS = ["en", "fr", "de", "es", "pt", "ru", "zh", "ar"]
 
 NE_CLASSES = {"Desert": "desert", "Plateau": "plateau", "Plain": "plain", "Basin": "basin",
@@ -453,8 +453,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     for f in sorted(feats, key=lambda f: f["id"]):
         it = f["it"]
         note = []
-        if f["outline"] is not None and f["type"] in SALT:
-            note.append(f"Approximate extent: Natural Earth's small-scale outline of the {SALT[f['type']]}.")
+        if f["outline"] is not None and f["type"] in LAKE_TYPES:
+            note.append(f"Approximate extent: Natural Earth's small-scale outline of the {LAKE_TYPES[f['type']]}.")
         elif f["outline"] is not None:
             note.append("Approximate extent: Natural Earth outline. Plateaus, plains and deserts have no agreed "
                         "boundaries.")
@@ -462,8 +462,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
                 note.append(f"About {round(100 * f['inside'])}% of it lies inside this map.")
         elif f["wikidata"] in overrides["point_notes"]:
             note.append(overrides["point_notes"][f["wikidata"]])
-        elif f["type"] in SALT:
-            note.append(f"Shown by location only: no outline of this {SALT[f['type']]} in the sources used so far.")
+        elif f["type"] in LAKE_TYPES:
+            note.append(f"Shown by location only: no outline of this {LAKE_TYPES[f['type']]} in the sources used so far.")
         else:
             note.append("No agreed boundary and no open outline exists, so only its location is shown.")
         if f["type_fix"]:

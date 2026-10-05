@@ -279,6 +279,12 @@ def test_asia_terrain_reviewed_fixes(tmp_path):
     lake = by_qid["Q11878046"]
     assert lake["id"] == "f165403" and lake["type"] == "salt_lake" and lake["outline"]  # holds water (ADR 0012, stage 8)
     assert not [f for f in index["features"] if f["id"] == "f165404"]
+    # Seasonal lakes of mostly fresh water, not salt flats (ADR 0012, stage 8): Hamun Lake, Hamun-e
+    # Saberi, Kaftar Lake. Hamun-i-Mashkel stays a salt flat.
+    by_ne = {f["source_ids"]["ne"]: f for f in index["features"] if f["source_ids"]["ne"]}
+    for lake in (by_ne[1159111423], by_ne[1159111535], by_qid["Q5674509"]):
+        assert lake["type"] == "seasonal_lake" and "seasonal lake" in lake["note"], lake["name"]
+    assert by_ne[1159111165]["type"] == "chott"
     assert "Q1519076" not in by_qid   # Sardarapat Memorial
     # Stage 5: duplicates, a wrong name, an old name for a range.
     assert not by_qid.keys() & {"Q6028913", "Q55703380", "Q104841350", "Q646625", "Q11641630", "Q4939992"}
