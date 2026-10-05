@@ -2639,6 +2639,71 @@ same_peak:
     why: >-
       Komezuka on Aso (1,238 m) and GeoNames' Kome Zuka, now in as a volcanic cone, 80 m
       apart.
+  # ADR 0012 stage N: South America peaks drawn more than 3 km from their Wikidata point.
+  - keys: [wikidata:Q17776762, geonames:3902103]
+    why: >-
+      Ulla Qhaya (5,617 m) and GeoNames' Nevado Ulla Khaya (no height; its bot-made item says 5,428
+      m), 1.3 km from Wikidata's point, on a top of 5,619 m in Copernicus. Ulla Qhaya was drawn at
+      the record Wikidata links, GeoNames' Nevado Pupuya (5,617 m, the same height), rounded to
+      whole minutes 5 km off (5,075 m at most), which stays joined. Wikidata's point is on a higher
+      top (5,816 m). Drawn at Ulla Khaya (draw_at).
+  - keys: [wikidata:Q7191008, geonames:3753680]
+    why: >-
+      Pico El León (4,740 m) and GeoNames' second Pico El León (4,740 m; its bot-made item says
+      4,179 m), 606 m from Wikidata's point (Copernicus 4,663 m). Wikidata links the first, rounded
+      to whole minutes 4.5 km off (4,515 m at most), which stays joined. Drawn at Wikidata's point
+      (draw_at; 4,672 m).
+  - keys: [wikidata:Q7191011, geonames:3753622]
+    why: >-
+      Pico El Toro (4,755 m) and GeoNames' Pico El Toro of 4,755 m (its bot-made item says 4,444 m),
+      76 m from Wikidata's point (Copernicus 4,664 m; Pico Bolívar reads 132 m low). Its link to
+      another Pico El Toro is cut (not_same_peak).
+  - keys: [wikidata:Q31565460, geonames:3946695]
+    why: >-
+      Cerro Blanco (2,080 m) and GeoNames' Cerro Blanco (no height), 518 m from Wikidata's point.
+      Its link to another Cerro Blanco is cut (not_same_peak); drawn at Wikidata's point (draw_at).
+  - keys: [wikidata:Q6924051, geonames:3870106]
+    why: >-
+      Mount Tarn (825 m) and GeoNames' Monte Tarn (825 m; alternate name Mount Tarn), 3.2 km from
+      Wikidata's point (Copernicus 799 m at the record, 220 m at Wikidata's point). Its link to
+      Aguja Desmochada is cut (not_same_peak).
+  - keys: [wikidata:Q5064980, geonames:3849119]
+    why: >-
+      Cerro Ramada and GeoNames' Cerro de La Ramada (no height; its bot-made item says 6,384 m, the
+      height English Wikipedia gives). English Wikipedia places the summit at 32°05′S 70°01′W, 3.1
+      km from the record, where Copernicus has 6,377 m; the record's point has 6,057 m at most, and
+      Wikidata's, rounded to whole minutes 18 km north, is on Mercedario's flank. No record lies on
+      the summit. Its link to Cerro Ramadas in Jujuy is cut (not_same_peak).
+  - keys: [wikidata:Q257173, geonames:3757989]
+    why: >-
+      Cerro Pintado (3,660 m) and GeoNames' Colombian Cerro Pintado, a copy with the same name and
+      height 13.6 km north of the summit, at Wikidata's point (Copernicus 3,268 m at most). The
+      Venezuelan record Wikidata links is on the summit (3,650 m), where the peak is drawn
+      (draw_at).
+  # Found by the duplicate-pair review run again after the moves above.
+  - keys: [wikidata:Q31507152, wikidata:Q3513679]
+    why: >-
+      Cerro Tacune (no height of its own; GeoNames' 5,500 m) and Takuni (5,500 m; its Spanish and
+      French label is Tacune, and GeoNames lists Tacune among the record's names), 830 m apart now
+      that Cerro Tacune is drawn at its own point (draw_at).
+  - keys: [wikidata:Q5064930, wikidata:Q3518260]
+    why: >-
+      Cerro Huachamacari (1,900 m) and Tepuy Huachamakari (no height, labelled only in French), one
+      name spelt two ways, their points 1 km apart on the tepui (Copernicus 1,708 and 1,774 m).
+  - keys: [wikidata:Q23706207, wikidata:Q7190483]
+    why: >-
+      Cerro El Picacho (3,500 m) and Picacho Mountain (no height), their Wikidata points 290 m apart
+      on one top (Copernicus 3,537 m), now that its link to a Cerro El Picacho in Boyacá is cut.
+  - keys: [wikidata:Q3489891, wikidata:Q3861638]
+    why: >-
+      Sommet Tabulaire (830 m) and Mont Itoupé (826 m), the massif and its summit, their points 500
+      m apart (Copernicus 821 and 822 m); GeoNames' Sommet Tabulaire lists Mont Itoupé among its
+      names.
+  - keys: [wikidata:Q18233206, wikidata:Q1651900]
+    why: >-
+      Wila Qullu (K'ulta) (5,144 m) and Wila Qullu (5,125 m, one article), at a point rounded to
+      whole minutes 2.3 km away (Copernicus 4,879 m at most there, 5,161 m at the first). Wila Quta
+      (Oruro), also 5,144 m, stands on a top of its own 1.9 km east (5,143 m) and stays apart.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -3392,6 +3457,35 @@ not_same_peak:
       Mocho-Choshuenco's Wikidata item links GeoNames' Volcán Choshuenco, its lower summit (no
       height), 1.5 km from El Mocho, the higher one; the complex is drawn at El Mocho,
       Choshuenco is a peak of its own.
+  # ADR 0012 stage N: South America peaks drawn more than 3 km from their Wikidata point.
+  - keys: [wikidata:Q23706207, geonames:3776421]
+    why: >-
+      Cerro El Picacho (3,500 m; Copernicus 3,537 m at its point, in Santander) is linked to
+      GeoNames' Cerro El Picacho in Boyacá (no height; 2,956 m at most), 182 km away.
+  - keys: [wikidata:Q20014004, geonames:3921447]
+    why: >-
+      Chajnantor (5,640 m; Copernicus 5,639 m at its point, in Chile) is linked to GeoNames' Cerro
+      Chajnantor in Bolivia (no height; 5,412 m), 51 km away.
+  - keys: [geonames:3946693, wikidata:Q31565460]
+    why: >-
+      GeoNames' Cerro Blanco of 1,412 m (Copernicus 1,397 m) is linked to a Cerro Blanco of 2,080 m
+      21 km away (2,067 m at its point). The record keeps the ID; the item is joined to the Cerro
+      Blanco at its point (same_peak).
+  - keys: [geonames:3753789, wikidata:Q7191011]
+    why: >-
+      GeoNames' Pico El Toro of 3,600 m (Copernicus 3,505 m) is linked to Pico El Toro of 4,755 m,
+      26 km away. The record keeps the ID; the item is joined to the record at its point
+      (same_peak).
+  - keys: [geonames:12510897, wikidata:Q6924051]
+    why: >-
+      GeoNames' Aguja Desmochada, a Fitz Roy needle (no height; Copernicus 2,786 m), is linked to
+      Mount Tarn (825 m) near Punta Arenas, 520 km away. The record keeps the ID; the item is joined
+      to Monte Tarn (same_peak).
+  - keys: [geonames:3849120, wikidata:Q5064980]
+    why: >-
+      GeoNames' Cerro Ramadas in Jujuy (5,500 m; Copernicus 5,362 m; alternate name Cerro Ramada) is
+      linked to Cerro Ramada of the Cordillera de la Ramada, 1,140 km south. The record keeps the
+      ID; the item is joined to Cerro de La Ramada (same_peak).
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -4585,6 +4679,215 @@ draw_at:
     why: >-
       Tamboragra (4,996 m). Copernicus 4,918 m at Wikidata's point, 4,598 m at GeoNames' Cerro
       Tambo Ragra (rounded to whole minutes), 2.8 km away.
+  # ADR 0012 stage N: South America peaks drawn more than 3 km from their Wikidata point.
+  # Most are Venezuelan and Bolivian items: bot-made ones whose GeoNames record has since moved
+  # (some renamed), and items with articles linked to a record rounded to whole minutes.
+  - key: wikidata:Q1424979
+    why: >-
+      Alcedo Volcano (1,130 m). Copernicus 1,173 m at Wikidata's point, 801 m at GeoNames' Volcán
+      Alcedo, 3.4 km away.
+  - key: wikidata:Q760727
+    why: >-
+      Calzada (5,874 m). Copernicus 5,800 m at Wikidata's point, 5,119 m at GeoNames' Cerro Calzada
+      (rounded to whole minutes), 3.1 km away. Its summit, 540 m from Wikidata's point, carries
+      GeoNames' Chearoco record (5,837 m), which stays joined to Ch'iyar Juqhu.
+  - key: wikidata:Q2934672
+    why: >-
+      Cambirela (1,043 m). Copernicus 1,049 m at Wikidata's point, 913 m at GeoNames' Morro do
+      Cambirela, 3.4 km away.
+  - key: wikidata:Q5048949
+    why: >-
+      Casitahua (3,501 m). Copernicus 3,512 m at Wikidata's point, 3,583 m at GeoNames' Casitagua,
+      3.6 km away.
+  - key: wikidata:Q31564985
+    why: >-
+      Cerro Akumá (850 m). Copernicus 855 m at Wikidata's point, 474 m at GeoNames' Cerro Acurima
+      (rounded to whole minutes), 16.1 km away. GeoNames' record now has another name, Acurima.
+  - key: wikidata:Q31565002
+    why: >-
+      Cerro Akurimá (990 m). Copernicus 1,001 m at Wikidata's point, 1,232 m at GeoNames' Acurima
+      (rounded to whole minutes), 8.0 km away. GeoNames' record is named Acurima.
+  - key: wikidata:Q31564552
+    why: >-
+      Cerro Apawaray (1,000 m). Copernicus 1,012 m at Wikidata's point, 749 m at GeoNames' Sierra
+      Apaguaray (rounded to whole minutes), 4.4 km away.
+  - key: wikidata:Q859712
+    why: >-
+      Cerro Bonete (6,759 m). Copernicus 6,747 m at Wikidata's point, 5,877 m at GeoNames', 19.7 km
+      away. GeoNames' record has the same height.
+  - key: wikidata:Q31609247
+    why: >-
+      Cerro Capibara (1,380 m). Copernicus 1,392 m at Wikidata's point, 1,212 m at GeoNames', 4.7 km
+      away.
+  - key: wikidata:Q31561371
+    why: >-
+      Cerro Chirikayén (1,420 m). Copernicus 1,434 m at Wikidata's point, 1,243 m at GeoNames' Cerro
+      Chiricayen (rounded to whole minutes), 6.1 km away.
+  - key: wikidata:Q31609524
+    why: >-
+      Cerro El Indio (1,570 m). Copernicus 1,575 m at Wikidata's point, 1,334 m at GeoNames' Cerro
+      Chiricayen, 5.3 km away. GeoNames' record now has another name; Chirikayén has its own.
+  - key: wikidata:Q31562999
+    why: >-
+      Cerro Kabaireima (800 m). Copernicus 800 m at Wikidata's point, 588 m at GeoNames' Cerro
+      Cabaireima (rounded to whole minutes), 6.4 km away.
+  - key: wikidata:Q31561098
+    why: >-
+      Cerro Koinabayaka (630 m). Copernicus 641 m at Wikidata's point, 307 m at GeoNames' Sierra
+      Coinabayaca (rounded to whole minutes), 3.9 km away.
+  - key: wikidata:Q31610000
+    why: >-
+      Cerro Kusú (1,100 m). Copernicus 1,119 m at Wikidata's point, 1,310 m at GeoNames' Cerro Cusu,
+      5.3 km away.
+  - key: wikidata:Q1055888
+    why: >-
+      Cerro Lípes (5,933 m). Copernicus 5,917 m at Wikidata's point, 4,912 m at GeoNames' Cerro
+      Lípez (rounded to whole minutes), 3.9 km away.
+  - key: wikidata:Q286476
+    why: >-
+      Cerro Marahuaca (2,832 m). Copernicus 2,821 m at Wikidata's point, 646 m at GeoNames' (rounded
+      to whole minutes), 11.4 km away.
+  - key: wikidata:Q31553404
+    why: >-
+      Cerro Mariparú (700 m). Copernicus 708 m at Wikidata's point, 803 m at GeoNames' Serranía
+      Mariparú (rounded to whole minutes), 5.9 km away.
+  - key: wikidata:Q31605584
+    why: >-
+      Cerro Morrocoy (800 m). Copernicus 823 m at Wikidata's point, 650 m at GeoNames', 3.4 km away.
+  - key: wikidata:Q31552830
+    why: >-
+      Cerro Muruchipán (690 m). Copernicus 698 m at Wikidata's point, 500 m at GeoNames' (rounded to
+      whole minutes), 5.0 km away.
+  - key: wikidata:Q31549592
+    why: >-
+      Cerro Sentipuí (1,090 m). Copernicus 1,098 m at Wikidata's point, 627 m at GeoNames' Serranía
+      Sentipuí (rounded to whole minutes), 10.9 km away.
+  - key: wikidata:Q31549510
+    why: >-
+      Cerro Simuruyén (750 m). Copernicus 752 m at Wikidata's point, 593 m at GeoNames' (rounded to
+      whole minutes), 7.2 km away.
+  - key: wikidata:Q31548844
+    why: >-
+      Cerro Tokpochi (1,590 m). Copernicus 1,590 m at Wikidata's point, 597 m at GeoNames' Cerro
+      Topochí (rounded to whole minutes), 3.5 km away.
+  - key: wikidata:Q31504394
+    why: >-
+      Cerro Toro (1,317 m, GeoNames' height). Copernicus 1,330 m at Wikidata's point, 982 m at
+      GeoNames', 3.6 km away.
+  - key: wikidata:Q617676
+    why: >-
+      Ch'iyar Juqhu (6,104 m). Copernicus 5,996 m at Wikidata's point, 5,837 m at GeoNames'
+      Chearoco, 3.6 km away. GeoNames' Chearoco record (6,127 m) stands on Calzada's summit (5,837
+      m), 3.6 km north-west.
+  - key: wikidata:Q139838
+    why: >-
+      Kunturiri (5,762 m). Copernicus 5,747 m at Wikidata's point, 5,200 m at GeoNames' Nevado
+      Condoriri (rounded to whole minutes), 6.2 km away.
+  - key: wikidata:Q5364380
+    why: >-
+      Mount Mama Uqllu (5,281 m). Copernicus 5,185 m at Wikidata's point, 3,659 m at GeoNames'
+      Puntiagudo (rounded to whole minutes), 7.2 km away. GeoNames' Puntiagudo has the same height
+      and lists Mama Uqllu among its names.
+  - key: wikidata:Q1650918
+    why: >-
+      Phaq'u Kiwuta (5,589 m). Copernicus 5,583 m at Wikidata's point, 4,726 m at GeoNames' Cerro
+      Paco Keuta (rounded to whole minutes), 9.4 km away.
+  - key: wikidata:Q3646551
+    why: >-
+      Pico Bonpland (4,883 m). Copernicus 4,846 m at Wikidata's point, 4,300 m at GeoNames', 3.5 km
+      away.
+  - key: wikidata:Q248770
+    why: >-
+      Reventador (3,562 m). Copernicus 3,527 m at Wikidata's point, 1,584 m at GeoNames' Volcán
+      Reventador, 66.6 km away. GeoNames' record has the same height.
+  - key: wikidata:Q13190628
+    why: >-
+      Salluyu (5,650 m). Copernicus 5,670 m at Wikidata's point, 5,928 m at GeoNames' Nevado Salluyo
+      (rounded to whole minutes), 3.8 km away.
+  - key: wikidata:Q3489891
+    why: >-
+      Sommet Tabulaire (830 m). Copernicus 821 m at Wikidata's point, 713 m at GeoNames', 4.5 km
+      away.
+  - key: wikidata:Q18536472
+    why: >-
+      Suni Q'awa (5,018 m). Copernicus 5,019 m at Wikidata's point, 4,750 m at GeoNames' Cerro
+      Sunicagua (rounded to whole minutes), 3.9 km away.
+  - key: wikidata:Q8344265
+    why: >-
+      Tunari (5,023 m). Copernicus 5,010 m at Wikidata's point, 4,416 m at GeoNames' Cerro Tunari
+      (rounded to whole minutes), 3.2 km away.
+  - key: wikidata:Q21840766
+    why: >-
+      Volcán Juncal (4,177 m). Copernicus 4,203 m at Wikidata's point, 4,490 m at GeoNames' Cerro
+      Juncal, 3.7 km away.
+  - key: wikidata:Q18233206
+    why: >-
+      Wila Qullu (K'ulta) (5,144 m). Copernicus 5,161 m at Wikidata's point, 4,878 m at GeoNames'
+      Cerro Wila Kollu, 8.0 km away.
+  - key: wikidata:Q5064930
+    why: >-
+      Cerro Huachamacari (1,900 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      1,708 m there, 773 m at GeoNames' (rounded to whole minutes), 5.3 km away. Copernicus reads
+      tepui tops low (Roraima 2,409 m at most within 3 km of either of its points).
+  - key: wikidata:Q3518268
+    why: >-
+      Yuruaní Tepuy (2,400 m). Off its summit at both points; Wikidata's is nearer: Copernicus 2,043
+      m there, 1,698 m at GeoNames' Cerro Yuruaní (rounded to whole minutes), 5.2 km away.
+      Copernicus reads tepui tops low (Roraima 2,409 m at most within 3 km of either of its points).
+  - key: wikidata:Q21804683
+    why: >-
+      Cerro Armasalla (4,207 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      4,295 m there, 4,611 m at GeoNames' Cerro Armasaya, 3.4 km away.
+  - key: wikidata:Q31507152
+    why: >-
+      Cerro Tacune (5,500 m, GeoNames' height). Off its summit at both points; Wikidata's is nearer:
+      Copernicus 5,073 m there, 4,733 m at GeoNames', 3.1 km away. GeoNames' Cerro Carabaya (no
+      height) is 374 m from Wikidata's point.
+  - key: wikidata:Q3652287
+    why: >-
+      Cerro del León (5,760 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      5,455 m there, 4,578 m at GeoNames' (rounded to whole minutes), 3.7 km away. Copernicus has
+      5,769 m 1.3 km from Wikidata's point, 5,359 m within 2 km of GeoNames'.
+  - key: wikidata:Q130145
+    why: >-
+      Kunturiri (5,648 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,293 m
+      there, 5,096 m at GeoNames' Pico Condoriri (rounded to whole minutes), 5.7 km away. Copernicus
+      has 5,627 m 1 km from Wikidata's point, 5,359 m within 2 km of GeoNames'.
+  - key: wikidata:Q13190444
+    why: >-
+      Qhawana (5,300 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,414 m
+      there, 4,803 m at GeoNames' Cerro Cahuana (rounded to whole minutes), 4.6 km away.
+  - key: wikidata:Q1651015
+    why: >-
+      Quri Ch'uma (5,312 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,517 m
+      there, 4,482 m at GeoNames' Cerro Inmaculado (rounded to whole minutes), 6.6 km away.
+      Wikidata's point is 205 m above the stated height.
+  - key: wikidata:Q1759338
+    why: >-
+      Rumiñahui (4,721 m). Off its summit at both points; Wikidata's is nearer: Copernicus 4,606 m
+      there, 3,745 m at GeoNames' (rounded to whole minutes), 5.6 km away.
+  - key: wikidata:Q7191008
+    why: >-
+      Pico El León (4,740 m). Off its summit at both points; Wikidata's is nearer: Copernicus 4,672
+      m there, 4,515 m at GeoNames' (rounded to whole minutes), 4.5 km away. Copernicus reads this
+      range's summits low (Pico Bolívar 4,846 m within 400 m, against 4,978 m). See its entry under
+      same_peak.
+  - key: wikidata:Q31551164
+    why: >-
+      Cerro Platillón (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,360 m, 1,395 m within 400 m); Wikidata's is on a top (1,920 m), 3.2 km away.
+  - key: wikidata:Q31565460
+    why: >-
+      Cerro Blanco (2,080 m). Copernicus 2,067 m at Wikidata's point; GeoNames' Cerro Blanco there,
+      518 m away, is on its slope (1,864 m). See its entries under same_peak and not_same_peak.
+  - key: geonames:3902103
+    why: >-
+      Ulla Qhaya (5,617 m), at GeoNames' Nevado Ulla Khaya (Copernicus 5,619 m); see its entry under
+      same_peak.
+  - key: geonames:3630130
+    why: >-
+      Cerro Pintado (3,660 m), at its Venezuelan GeoNames record (Copernicus 3,650 m); see its entry
+      under same_peak.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
