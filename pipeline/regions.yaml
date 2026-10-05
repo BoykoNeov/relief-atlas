@@ -335,6 +335,8 @@ regions:
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_south_america
+      # For the gap-fill rivers whose mouths lie on South America's land (ADR 0012, stage 3).
+      hydrorivers: hydrorivers_sa
       zoom_shift: 2
       note: >
         Rivers come from Natural Earth's small-scale map, as it draws and names them: none has been

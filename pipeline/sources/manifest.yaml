@@ -172,6 +172,20 @@ sources:
     sha256: 538c87868636c63cb3933b121ab4da07577c67ba73ed3b06f39e7770da9542f4
     fetched: 2026-09-28
 
+  hydrorivers_sa:
+    name: HydroRIVERS v1.0, South America, shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_sa_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_sa_shp.zip
+    extract: true
+    bytes: 95257204
+    last_modified: 2026-10-03T15:01:57Z
+    sha256: 38bfdcdfcc0698b1b37c1700434bcd65e792244d704153f055969f356d5cc7d5
+    fetched: 2026-10-05
+
   ne2_50m_lc_sr:
     name: Natural Earth II, 1:50m, land cover + shaded relief, no water
     licence: Public domain
