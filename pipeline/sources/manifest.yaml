@@ -2893,8 +2893,8 @@ sources:
     query: fetch_rivers
     path: wikidata/south_america/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 678655
-    sha256: 315d778c068e3609c83f59e002d5a6ea2d13a8b290a37b20556e3d301e420a3a
+    bytes: 1122779
+    sha256: 550ecb21d10e1e5f1373ecd4878f808f1e42ae3c3e81975eeab2df2a5e5015a2
     fetched: 2026-10-05
 
   wikidata_terrain_south_america:

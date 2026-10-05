@@ -764,6 +764,64 @@ wikidata:
       Uatumã, lies beside it. Nhamundá town lies 99 km east and the Nhamundá's points 100 to 200 km
       off.
     checked: 2026-10-05
+  # Found by measuring the HydroRIVERS traces of stage 3 against Natural Earth's lines, also its unnamed
+  # ones (left out of the map while unnamed, ADR 0009): where a line draws most of a river, it is
+  # linked to it instead of the river being traced.
+  - ne_id: 1159121959
+    name: Guaviare (Natural Earth's "Guainía" row, linked to the Rio Negro)
+    wikidata: Q1047596
+    moved_from: Q118771
+    why: >
+      Natural Earth names this row "Guainía" and links it to the Rio Negro, but its 876 km part runs
+      from San José del Guaviare, 1 km from Wikidata's Guaviare source point, to the Orinoco at
+      Wikidata's Guaviare mouth point (-67.72, 4.06): the Guaviare (40 sitelinks), traced from
+      HydroRIVERS within 3 km of it for 354 km. The Rio Negro's own row draws the Guainía. The row's
+      other part, above San José del Guaviare, is the Guayabero (split).
+    checked: 2026-10-05
+  - ne_id: 1159109755
+    name: Caura (an unnamed Natural Earth line)
+    wikidata: Q1121956
+    why: >
+      An unnamed, unlinked Natural Earth line (474 km, Venezuela) runs to the Orinoco at Wikidata's
+      Caura mouth point (-64.89, 7.64); a HydroRIVERS trace of the Caura (18 sitelinks) from its source
+      point lay within 3 km of it for 452 km. It was left out as unnamed.
+    checked: 2026-10-05
+  - ne_id: 1159109729
+    name: Catatumbo (an unnamed Natural Earth line)
+    wikidata: Q1948210
+    why: >
+      An unnamed, unlinked Natural Earth line (322 km, Colombia and Venezuela) ends at Lake Maracaibo,
+      12 km from Wikidata's Catatumbo mouth point; a HydroRIVERS trace of the Catatumbo (33 sitelinks)
+      lay within 3 km of it for 209 km. It was left out as unnamed.
+    checked: 2026-10-05
+  - ne_id: 1159124743
+    name: Paraopeba (an unnamed Natural Earth line)
+    wikidata: Q2598070
+    why: >
+      An unnamed, unlinked Natural Earth line (265 km, Minas Gerais) runs north to the Três Marias
+      reservoir, the Paraopeba's mouth (Wikidata, its point at -45.18, -18.82); a HydroRIVERS trace of
+      the Paraopeba lay within 3 km of it for 265 km. Its lake centreline across the reservoir is
+      dropped.
+    checked: 2026-10-05
+  - ne_id: 1159124149
+    name: Cebollatí (an unnamed Natural Earth line)
+    wikidata: Q1308798
+    why: >
+      An unnamed, unlinked Natural Earth row: its 159 km part runs from near Wikidata's Cebollatí
+      source point to Lake Mirim at the Cebollatí's mouth point (-53.62, -33.15), and a HydroRIVERS
+      trace of the Cebollatí lay within 3 km of it for 154 km. Its other part is the São Gonçalo
+      channel (split) and its lake centreline across Lake Mirim is dropped.
+    checked: 2026-10-05
+  - ne_id: 1159127657
+    name: Ichilo (Natural Earth's "Yapacaní")
+    wikidata: Q1860767
+    moved_from: Q1851423
+    why: >
+      Natural Earth's "Yapacaní" line (270 km, Bolivia) runs north from the Andes past Puerto
+      Villarroel to where the Ichilo and the Grande form the Mamoré (Wikidata's Mamoré source point):
+      the Ichilo, traced from HydroRIVERS within 3 km of it for 214 km. The Yapacaní's points (Wikidata,
+      GeoNames) lie 20 to 37 km east, at its mouth on the Grande; it is traced in river_gapfill.yaml.
+    checked: 2026-10-05
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -1953,6 +2011,78 @@ split:
       This part (313 km) runs from Lake Fontana, at Wikidata's Senguerr source point (1.3 km), to Lake
       Colhué Huapí near the Senguerr's mouth point: the Senguerr (10 sitelinks).
     checked: 2026-10-05
+  # Found by measuring the HydroRIVERS traces of stage 3 against Natural Earth's lines.
+  - ne_id: 1159121959
+    name: "Guayabero (Natural Earth's \"Guainía\" row above San José del Guaviare)"
+    piece: [-74.407, 3.732]           # the part's own upper end
+    wikidata: Q3458640
+    why: >
+      The row's first part (300 km) runs from the Andes to San José del Guaviare, where Wikidata puts
+      the Guaviare's source: the Guayabero (12 sitelinks), whose only point (-73.93, 2.54) lies 7 km
+      from it.
+    checked: 2026-10-05
+  - ne_id: 1159124149
+    name: "São Gonçalo channel (part of the unnamed Cebollatí row)"
+    piece: [-52.246, -31.982]         # the part's own end at Lagoa dos Patos
+    wikidata: null
+    why: >
+      The row's 46 km part joins Lake Mirim to the Lagoa dos Patos: the São Gonçalo channel (Q581307,
+      which Wikidata describes as a canal), not the Cebollatí. Dropped.
+    checked: 2026-10-05
+  - ne_id: 1159116415
+    name: "Manú (Natural Earth's Madre de Dios above Boca Manú)"
+    at: [-70.92, -12.266]             # the Madre de Dios's source (Wikidata), at the Manú's mouth
+    piece: [-72.165, -12.182]         # the line's own upper end
+    wikidata: Q2749258
+    why: >
+      Above Wikidata's Madre de Dios source point, where the Manú and the Alto Madre de Dios meet at
+      Boca Manú, Natural Earth's line runs north-west up the Manú (13 sitelinks); a HydroRIVERS trace
+      of the Manú lay within 3 km of it for 126 km. The Alto Madre de Dios comes from the south-west.
+    checked: 2026-10-05
+  - ne_id: 1159116455
+    name: "Pelotas (Natural Earth's Uruguay above the Canoas's mouth)"
+    at: [-51.456, -27.608]            # the Uruguay's source (Wikidata), the Pelotas's point
+    piece: [-49.737, -28.511]         # the line's own upper end
+    wikidata: Q2008077
+    why: >
+      Natural Earth's Uruguay line starts 247 km above Wikidata's Uruguay source point, where the
+      Pelotas and the Canoas meet (the Pelotas's own point is the same); it runs up the Pelotas, east
+      to the Serra Geral, while GeoNames' Rio Canoas lies on the other branch, traced in
+      river_gapfill.yaml.
+    checked: 2026-10-05
+  - ne_id: 1159127321
+    name: "Grande of Bolivia: its line above the Caine's mouth (the Caine and the Rocha)"
+    at: [-65.3456, -18.4178]          # the Grande's source and the Caine's point (Wikidata)
+    piece: [-66.323, -17.577]         # the part's own upper end
+    wikidata: null
+    why: >
+      Natural Earth's Grande line starts near Quillacollo, above Cochabamba, and runs down the Rocha
+      and the Caine to Wikidata's Grande source point, where the Caine meets the river from the south
+      (HydroRIVERS: 10,484 and 11,477 km²). That piece is dropped and the Caine and the Rocha traced
+      instead, as the Breg is in Europe: a piece keeps its line's width and first zoom, here the
+      Grande's.
+    checked: 2026-10-05
+  - ne_id: 1159127115
+    name: "Jorquera (Natural Earth's Copiapó above the Copiapó's head)"
+    at: [-69.963, -28.0451]           # the Jorquera's mouth (Wikidata), where the Copiapó begins
+    piece: [-69.267, -27.228]         # the line's own upper end
+    wikidata: Q2029465
+    why: >
+      Natural Earth's Copiapó line runs on above Wikidata's Jorquera mouth point, where the Jorquera,
+      the Pulido and the Manflas form the Copiapó, up the Jorquera to its head; a HydroRIVERS trace of
+      the Jorquera from its source point lay within 3 km of it for 65 km.
+    checked: 2026-10-05
+  - ne_id: 1159109951
+    name: "San Martín (Bolivia): its line below its meeting with the Río Blanco"
+    at: [-63.7167, -13.1333]          # the San Martín's only point (Wikidata), 0.1 km from the line
+    piece: [-64.296, -12.483]         # the line's own lower end, at the Guaporé
+    wikidata: null
+    why: >
+      Natural Earth's San Martín line (relinked above) runs on below the San Martín's point, where it
+      meets the Río Blanco, down the river Wikidata calls the Baures and counts in its Río Blanco to
+      the Guaporé. That stretch is drawn by the Río Blanco's trace (river_gapfill.yaml); the piece is
+      dropped.
+    checked: 2026-10-05
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)
@@ -2767,4 +2897,16 @@ drop:
       A 21 km lake centreline across Lake Colhué Huapí, from the Senguerr's end to the Chico's start,
       linked to Q21842562, an item with no sitelinks, and drawn as a river named after the lake.
       Rivers end where they enter a lake (ADR 0009, stage 5).
+    checked: 2026-10-05
+  - ne_id: 1159124729
+    name: Paraopeba (unnamed lake centreline across the Três Marias reservoir)
+    why: >
+      A 40 km unnamed lake centreline from the end of the Paraopeba's line across the Três Marias
+      reservoir. Rivers end where they enter a lake (ADR 0009, stage 5).
+    checked: 2026-10-05
+  - ne_id: 1159124137
+    name: Cebollatí (unnamed lake centreline across Lake Mirim)
+    why: >
+      A 154 km unnamed lake centreline along Lake Mirim, from the Cebollatí's mouth to the São Gonçalo
+      channel. Rivers end where they enter a lake (ADR 0009, stage 5).
     checked: 2026-10-05

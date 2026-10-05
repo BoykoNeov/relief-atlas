@@ -6378,3 +6378,1137 @@ rivers:
       Starts in Stockport, where the Tame and the Goyt meet (Wikidata's source point); HydroRIVERS
       ends it near Warrington, where its estuary widens, 35 km above Wikidata's mouth point at
       Liverpool.
+
+  # South America (ADR 0012, stage 3): Wikidata rivers in South America's countries (and France, the
+  # United Kingdom and the Netherlands, for French Guiana, the Falklands and Bonaire) with articles in 10
+  # or more Wikipedias (Cebuano's counted), whose mouth point (or any point, for an item with no mouth
+  # point) is on South America's land and that no Natural Earth line carries (a query of 2026-10-05):
+  # 214. Mouth segments picked by script from the segments near Wikidata's mouth point, scored on
+  # distance, stated length and basin area (with a source point, the one on the path down from it), or
+  # found by walking down from Wikidata's points to the drawn river it names as its mouth; then every
+  # trace was drawn and read, measured against the lines on the map (Natural Earth's unnamed ones too)
+  # and against Natural Earth's lakes, and fixed where needed (each entry's note says why). Not traced:
+  # the Guaviare, Caura, Catatumbo, Paraopeba, Cebollatí and Ichilo, which Natural Earth draws unlinked
+  # or under another name (relinked in river_overrides.yaml); the Guayabero, Manú, Pelotas and Jorquera,
+  # pieces of Natural Earth lines (split); the Solimões (the Amazon's own line); Lake Calafquén and the
+  # Guaíba (lakes); the Pará (an estuary channel); the Shanaya Tipishca (6 km, below HydroRIVERS'
+  # resolution); the Enco (an 11 km link between lakes, beside its points); Caño Cristales, the Barima
+  # and Laq'a Jawira (not found with confidence); the Desaguadero of Bolivia (held for the owner: its
+  # English label is "yuca guasi"; an unnamed Natural Earth line draws it). See ADR 0012, stage 3.
+  - wikidata: Q4534
+    name: Andalien River
+    mouth: 61527718
+    source: [-72.8242, -36.7917]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q191635
+    name: Iguazu River
+    mouth: 61386373
+    source: [-49.0031, -25.3917]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q737831
+    name: Loa River
+    mouth: 61319619
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q209590
+    name: Urubamba River
+    mouth: 61036692
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q773333
+    name: Mantaro River
+    mouth: 61100142
+    source: [-76.2786, -10.9214]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1479360
+    name: Maule River
+    mouth: 61516431
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1541246
+    name: Oyapock
+    mouth: 60189196
+    source: [-53.2856, 2.1874]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q73584
+    name: Acre River
+    mouth: 60941011
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1059928
+    name: Arauca River
+    mouth: 60046025
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1343252
+    name: Guayas River
+    mouth: 60557376
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Guayas south of Guayaquil, where its estuary widens, 29 km above Wikidata's
+      mouth point. Above Guayaquil the larger branch is the Babahoyo, which the line follows, as
+      Wikidata's 389 km does.
+  - wikidata: Q1185369
+    name: Demerara River
+    mouth: 60067709
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1343245
+    name: Rímac River
+    mouth: 61090678
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q738973
+    name: Mapocho River
+    mouth: 61502159
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q766588
+    name: Pinturas River
+    mouth: 61591907
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1482729
+    name: Jaguarão River
+    mouth: 61491193
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on into Lake Mirim; the line ends where it enters it, as rivers do elsewhere (ADR
+      0009, stage 5).
+  - wikidata: Q1477896
+    name: Abuna River
+    mouth: 60988173
+    source: [-67.7073, -10.7094]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q571363
+    name: Santa Lucía River
+    mouth: 61512484
+    source: [-55.0692, -34.1798]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q738867
+    name: Maipo River
+    mouth: 61501314
+    source: [-69.8194, -34.1915]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1279982
+    name: Río Cuareim
+    mouth: 61461005
+    source: [-55.8849, -30.7699]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1636709
+    name: Tigre River
+    mouth: 60695892
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2179215
+    name: Valdivia River
+    mouth: 61552151
+    source: [-73.2636, -39.8336]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q636898
+    name: Baker River
+    mouth: 61596631
+    source: [-72.8297, -47.0233]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q737769
+    name: Lauca River
+    mouth: 61280005
+    source: [-69.2515, -18.1892]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Wikidata's points lie in Chile, at the Lauca's head, and at Lake Coipasa; HydroRIVERS ends it in
+      the Coipasa flats, 22 km from Wikidata's mouth point.
+  - wikidata: Q738478
+    name: Limarí River
+    mouth: 61467935
+    source: [-71.1658, -30.5908]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2631575
+    name: Futaleufú River
+    mouth: 61573357
+    source: [-71.6488, -43.1072]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3646562
+    name: Itata River
+    mouth: 61524629
+    source: [-72.035, -37.1656]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q738445
+    name: Elqui River
+    mouth: 61456098
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1285293
+    name: Apa River
+    mouth: 61331154
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1581250
+    name: Yí River
+    mouth: 61496483
+    source: [-55.1519, -33.1031]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2363673
+    name: Rio Mendoza
+    mouth: 61486067
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2896921
+    name: Berbice River
+    mouth: 60087125
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 54 km beyond where HydroRIVERS' larger branch from the mouth ends, in
+      a basin it does not join to the Berbice; the line follows the larger branch.
+  - wikidata: Q496570
+    name: Potaro River
+    mouth: 60126963
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1426113
+    name: Toltén River
+    mouth: 61547907
+    source: [-72.229, -39.2753]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2035609
+    name: Medellín River
+    mouth: 60075502
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1278695
+    name: Bogotá River
+    mouth: 60183719
+    source: [-73.6667, 5.25]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1574564
+    name: Matanza River
+    mouth: 61511403
+    source: [-58.8797, -34.9561]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1641291
+    name: Chapare River
+    mouth: 61212772
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2143215
+    name: Choapa River
+    mouth: 61479579
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2460373
+    name: Jaguaribe River
+    mouth: 60698168
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2983856
+    name: Patía River
+    mouth: 60266404
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS takes the Patía to the sea through the delta's northern mouth (78.43 W, 2.60 N), 39 km
+      north of Wikidata's mouth point; the line ends there.
+  - wikidata: Q3041714
+    name: Itapecuru River
+    mouth: 60587404
+    source: [-45.8737, -6.4831]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3097778
+    name: San Juan River
+    mouth: 60194304
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q397928
+    name: Aguarico River
+    mouth: 60462185
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q544930
+    name: Nanay River
+    mouth: 60645479
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q768797
+    name: Laja River
+    mouth: 61532038
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q799966
+    name: Tacuarembó River
+    mouth: 61488430
+    source: [-55.6571, -30.9459]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1243669
+    name: Azopardo River
+    mouth: 61619717
+    source: [-68.8114, -54.5064]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3132206
+    name: Sinú River
+    mouth: 60012573
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q32292
+    name: Daymán River
+    mouth: 61478166
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q574399
+    name: Petrohué River
+    mouth: 61562621
+    source: [-72.3997, -41.1408]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q648085
+    name: Perené River
+    mouth: 61055246
+    source: [-75.2823, -10.9508]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q661805
+    name: Arinos River
+    mouth: 61025708
+    source: [-55.675, -14.4191]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q737718
+    name: Lluta River
+    mouth: 61266023
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1032656
+    name: Rapel River
+    mouth: 61504231
+    source: [-71.5894, -34.0409]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1131396
+    name: Coppename River
+    mouth: 60105880
+    source: [-56.5307, 4.3938]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1739871
+    name: Zulia River
+    mouth: 60016557
+    source: [-72.8125, 7.2792]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1743110
+    name: Cachapoal River
+    mouth: 61507882
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2179099
+    name: Caine River
+    mouth: 61265934
+    source: [-66.2292, -17.7167]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2293631
+    name: Esmeraldas River
+    mouth: 60353070
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2314768
+    name: Approuague
+    mouth: 60174418
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Wikidata's basin area (11.1 km²) is a slip; the mouth is HydroRIVERS' outlet of 9,156 km², where
+      the estuary begins, 14 km above Wikidata's mouth point.
+  - wikidata: Q3048453
+    name: Curaray River
+    mouth: 60555528
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3066318
+    name: Inírida River
+    mouth: 60203807
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3321287
+    name: Maullín River
+    mouth: 61563356
+    source: [-73.0017, -41.2594]
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Maullín 25 km above Wikidata's mouth point, where its estuary begins.
+  - wikidata: Q615486
+    name: Jacuí River
+    mouth: 61457989
+    source: [-52.2684, -28.2523]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1191119
+    name: San Salvador River
+    mouth: 61499857
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1690695
+    name: Abacaxis River
+    mouth: 60660187
+    source: [-58.8211, -6.7537]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1819755
+    name: Mataquito River
+    mouth: 61514286
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2016080
+    name: Paru River
+    mouth: 60501494
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2038594
+    name: Yacuma River
+    mouth: 61153003
+    source: [-67.2014, -14.4178]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2090082
+    name: Cayenne River
+    mouth: 60151171
+    source: [-52.5192, 4.6989]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2571362
+    name: Tebicuary River
+    mouth: 61402690
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2743394
+    name: Paraíba do Norte River
+    mouth: 60849674
+    source: [-37.3537, -7.9727]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3199332
+    name: Kourou
+    mouth: 60138207
+    source: [-52.7936, 4.511]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3236437
+    name: Tumbes River
+    mouth: 60636465
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q48631
+    name: Queguay Grande River
+    mouth: 61485687
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q259398
+    name: Atuel River
+    mouth: 61523932
+    source: [-70.0931, -34.5544]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q738407
+    name: Huasco River
+    mouth: 61433824
+    source: [-70.49, -28.752]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1104914
+    name: Coca River
+    mouth: 60430244
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2167056
+    name: Saramacca River
+    mouth: 60103042
+    source: [-56.0807, 3.7834]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3087412
+    name: Santiago River
+    mouth: 60693512
+    source: [-78.2197, -3.0019]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3123467
+    name: Morona River
+    mouth: 60709187
+    source: [-77.7054, -2.8861]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3444760
+    name: Atabapo River
+    mouth: 60198497
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458777
+    name: San Jorge River
+    mouth: 60016432
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q8051453
+    name: Yelcho River
+    mouth: 61570698
+    source: [-72.4392, -43.175]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q253986
+    name: Tefé River
+    mouth: 60624682
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q610021
+    name: Tuichi River
+    mouth: 61179177
+    source: [-68.7563, -14.7013]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q640606
+    name: Mana River
+    mouth: 60111852
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q671309
+    name: Primero River
+    mouth: 61469307
+    source: [-64.4319, -31.3732]
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on into Mar Chiquita; the line ends where it enters it, as rivers do elsewhere
+      (ADR 0009, stage 5).
+  - wikidata: Q941885
+    name: Utcubamba River
+    mouth: 60764059
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1115486
+    name: Commewijne River
+    mouth: 60100857
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1457291
+    name: Rocha River
+    mouth: 61252795
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1487312
+    name: Mazaruni River
+    mouth: 60082145
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1569182
+    name: Arapey Grande River
+    mouth: 61470776
+    source: [-56.0208, -31.0958]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1884867
+    name: Tacuarí River
+    mouth: 61492356
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on into Lake Mirim; the line ends where it enters it, as rivers do elsewhere (ADR
+      0009, stage 5).
+  - wikidata: Q2336915
+    name: Guáitara River
+    mouth: 60320116
+    source: [-77.8996, 0.8116]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2566165
+    name: Madidi River
+    mouth: 61112412
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2604892
+    name: Zamora River
+    mouth: 60599342
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3044639
+    name: Aragua River
+    mouth: 60007025
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on into Lake Valencia; the line ends where it enters it, as rivers do elsewhere
+      (ADR 0009, stage 5).
+  - wikidata: Q3273587
+    name: Tuy River
+    mouth: 60005186
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3322687
+    name: Daule River
+    mouth: 60542563
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3367367
+    name: Upano River
+    mouth: 60582481
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3371657
+    name: Pachitea River
+    mouth: 60940726
+    source: [-74.6833, -10.85]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458768
+    name: Ranchería River
+    mouth: 60000681
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3645528
+    name: Río Blanco
+    mouth: 61109738
+    source: [-62.2558, -15.9011]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Its two Wikidata points are not marked source or mouth: one in the Chiquitos uplands, taken as the
+      start, and one at the Guaporé (1.6 km off), its mouth. Tracing up the larger branch from the mouth
+      followed the San Martín, which Natural Earth draws. Its lower course is also called the Baures
+      (Q19460405, 2 sitelinks); Wikidata's Río Blanco runs to the Guaporé, so the line covers both.
+  - wikidata: Q908330
+    name: Abaeté River
+    mouth: 61259252
+    source: [-46.1262, -19.3501]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1429070
+    name: Cisnes River
+    mouth: 61582367
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1549684
+    name: Aysén River
+    mouth: 61586398
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1785999
+    name: Olimar Grande River
+    mouth: 61497547
+    source: [-54.9825, -32.928]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2038584
+    name: Piray River
+    mouth: 61218948
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2154369
+    name: Guamá River
+    mouth: 60496577
+    source: [-47.2079, -2.4162]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2565753
+    name: Jamanxim River
+    mouth: 60713999
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2711611
+    name: Tinguiririca River
+    mouth: 61507944
+    source: [-70.3396, -34.965]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3087418
+    name: Inambari River
+    mouth: 61117393
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3130790
+    name: Paraguaçu River
+    mouth: 61117809
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Wikidata's one point lies in the Baía de Todos os Santos; HydroRIVERS ends the Paraguaçu below
+      Cachoeira and São Félix, where the bay's arm begins (54,759 km² upstream).
+  - wikidata: Q3176167
+    name: Canoas River
+    mouth: 61419036
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3176938
+    name: Takutu River
+    mouth: 60246042
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3352970
+    name: Capibaribe River
+    mouth: 60902237
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3432357
+    name: Camaquã River
+    mouth: 61475335
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458570
+    name: Palena River
+    mouth: 61575734
+    source: [-71.4248, -43.8985]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q6553441
+    name: Ñuble River
+    mouth: 61526629
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q6978442
+    name: Tambopata River
+    mouth: 61112561
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q7650614
+    name: Luján River
+    mouth: 61509564
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q587901
+    name: Tibagi River
+    mouth: 61343978
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on into the Capivara reservoir on the Paranapanema; the line ends where it enters
+      it, as rivers do elsewhere (ADR 0009, stage 5).
+  - wikidata: Q738003
+    name: San Pedro de Inacaliri River
+    mouth: 61328550
+    source: [-68.3296, -21.9863]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q843257
+    name: Rahue River
+    mouth: 61555555
+    source: [-72.6882, -40.7889]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1132558
+    name: Las Piedras River
+    mouth: 61109266
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1521504
+    name: Rio dos Sinos
+    mouth: 61456788
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1613504
+    name: Otún River
+    mouth: 60152312
+    source: [-75.4201, 4.7735]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1632447
+    name: San José River
+    mouth: 61510962
+    source: [-56.8668, -33.7093]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1851423
+    name: Yapacaní River
+    mouth: 61214109
+    source: [-64.0854, -18.5083]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1862264
+    name: Pinheiros River
+    mouth: 61353869
+    source: [-46.7229, -23.6491]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Starts where its two headstreams, from the Guarapiranga and the Billings reservoirs, meet (647 and
+      644 km² in HydroRIVERS); 19 km to the Tietê at Wikidata's mouth point (Wikidata: 25 km). The first
+      pick was the Tietê's own segment there.
+  - wikidata: Q2915363
+    name: Collón Curá River
+    mouth: 61556572
+    source: [-70.8396, -39.8958]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458561
+    name: Capanaparo River
+    mouth: 60060522
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458630
+    name: Gualeguaychú River
+    mouth: 61495529
+    source: [-58.5717, -32.2189]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458822
+    name: Vichada River
+    mouth: 60148840
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3668952
+    name: Camaná River
+    mouth: 61229753
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q6115383
+    name: Manduvirá River
+    mouth: 61376016
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q8050149
+    name: Yata River
+    mouth: 61029901
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q182396
+    name: Nickerie River
+    mouth: 60098487
+    source: [-57.0037, 4.3416]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q224880
+    name: Moche River
+    mouth: 60906739
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q378214
+    name: Mauri River
+    mouth: 61245166
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q450127
+    name: Imperial River
+    mouth: 61544601
+    source: [-72.9729, -38.7521]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Starts at Nueva Imperial, where the Cautín and the Chol Chol meet (Wikidata's Cautín point, 1 km
+      off); tracing up the larger branch from the sea followed the Chol Chol. 51 km (Wikidata: 55 km).
+  - wikidata: Q598072
+    name: Curuá River
+    mouth: 60752386
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q703126
+    name: Chuí Stream
+    mouth: 61502587
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q737952
+    name: Salado River (Loa)
+    mouth: 61335065
+    source: [-68.0193, -22.3411]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q775151
+    name: Tapanahony River
+    mouth: 60177679
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q960348
+    name: Heath River
+    mouth: 61109271
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q963938
+    name: Abaucán
+    mouth: 61457180
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q975231
+    name: Piranhas River
+    mouth: 60740555
+    source: [-38.6757, -7.5757]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q975675
+    name: Potengi River
+    mouth: 60774621
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1073682
+    name: Chinchipe River
+    mouth: 60758871
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1090505
+    name: Cottica River
+    mouth: 60107470
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1152939
+    name: San Juan River
+    mouth: 61507903
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1152947
+    name: San Luis River
+    mouth: 61501145
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on into Lake Mirim; the line ends where it enters it, as rivers do elsewhere (ADR
+      0009, stage 5).
+  - wikidata: Q1318493
+    name: Pamplonita River
+    mouth: 60027092
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1500276
+    name: Parapetí River
+    mouth: 61247445
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1567873
+    name: Kaka River
+    mouth: 61193566
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1572075
+    name: Meia Ponte River
+    mouth: 61268224
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1613341
+    name: Guatapurí River
+    mouth: 60004686
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q1852743
+    name: Paranã River
+    mouth: 61109479
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2029409
+    name: Manflas River
+    mouth: 61428034
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2029448
+    name: Pulido River
+    mouth: 61426815
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2179076
+    name: Chimoré River
+    mouth: 61232711
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2250520
+    name: Corriente River
+    mouth: 61458017
+    source: [-57.8766, -28.7112]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2382586
+    name: San Antonio River
+    mouth: 61386224
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2566587
+    name: Chillón River
+    mouth: 61087020
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2601193
+    name: Mocoretá River
+    mouth: 61468261
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q2887963
+    name: Orteguaza River
+    mouth: 60363861
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3066325
+    name: Nechí River
+    mouth: 60031205
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3099243
+    name: Aluminé River
+    mouth: 61552346
+    source: [-70.9583, -39.0883]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Its Wikidata points are not marked source or mouth: one at Lake Aluminé's outlet (taken as the
+      start) and one at its meeting with the river from the north-east, where the Collón Curá begins.
+      The first pick took that other branch (2,358 against 6,445 km²).
+  - wikidata: Q3176390
+    name: Iaco River
+    mouth: 60955017
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3176397
+    name: Chandless River
+    mouth: 60961945
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3277906
+    name: Mahury
+    mouth: 60154000
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458541
+    name: Baudó River
+    mouth: 60147654
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458553
+    name: Caguán River
+    mouth: 60410413
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458663
+    name: Içana River
+    mouth: 60380565
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458736
+    name: Papurí River
+    mouth: 60370045
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3458765
+    name: Quindío River
+    mouth: 60178182
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q3648711
+    name: illapel River
+    mouth: 61480227
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q4672121
+    name: Acaray River
+    mouth: 61384194
+    source: [-55.4354, -24.7492]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q4782884
+    name: Aquidabán River
+    mouth: 61347244
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q4924432
+    name: Jauaperi River
+    mouth: 60507814
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q4985505
+    name: Bueno River
+    mouth: 61554706
+    source: [-72.5631, -40.2778]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q5026906
+    name: Camopi
+    mouth: 60239017
+    source: [-53.3109, 2.3406]
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q5054716
+    name: Cautín River
+    mouth: 61544667
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q5243968
+    name: Paute River
+    mouth: 60582480
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q5395210
+    name: Ireng River
+    mouth: 60220752
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q5638602
+    name: Serrano River
+    mouth: 61607961
+    source: [-72.9004, -51.233]
+    source_by_hand: true
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      Starts at Lake del Toro's outlet: HydroRIVERS carries the river on across the lake in a straight
+      17 km segment and up beyond it (219 km traced against 38 km stated).
+  - wikidata: Q6092297
+    name: Itacaiúnas River
+    mouth: 60750932
+    checked: 2026-10-05
+    checked_by: claude
+    note: >-
+      HydroRIVERS runs on into the Tocantins at Marabá, which Natural Earth's lakes layer paints as a
+      lake; the line ends where it enters it, as rivers do elsewhere (ADR 0009, stage 5).
+  - wikidata: Q6127753
+    name: Jamari River
+    mouth: 60923500
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q6735264
+    name: Maici River
+    mouth: 60816775
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q6978463
+    name: Jequetepeque River
+    mouth: 60861017
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q7681814
+    name: Tampok
+    mouth: 60225688
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q10362109
+    name: Jubones River
+    mouth: 60613563
+    checked: 2026-10-05
+    checked_by: claude
+  - wikidata: Q13652911
+    name: New River
+    mouth: 60234454
+    source: [-57.9303, 1.8006]
+    checked: 2026-10-05
+    checked_by: claude

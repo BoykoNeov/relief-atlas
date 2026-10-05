@@ -80,3 +80,23 @@ def test_built_map():
     for f in geo["features"]:
         b = shapely.geometry.shape(f["geometry"]).bounds
         assert w <= b[0] and b[2] <= e and s <= b[1] and b[3] <= n, f["properties"]["id"]
+
+
+def test_stage_3_gapfill_entries_are_checked_and_unique():
+    entries = [e for e in rivers.read_gapfill() if str(e.get("mouth", "")).startswith("6")]
+    assert len(entries) > 150
+    assert all(e.get("checked") and e.get("checked_by") == "claude" for e in entries)
+    qids = [e["wikidata"] for e in entries]
+    assert len(qids) == len(set(qids))
+    # Rivers Natural Earth draws (relinked instead) are not traced, nor is the held Desaguadero.
+    assert not set(qids) & {"Q1047596", "Q1121956", "Q1948210", "Q2598070", "Q1308798", "Q1860767", "Q1343322"}
+
+
+def test_stage_3_lines_found_by_tracing(lines):
+    whole = lines[lines["piece_of"] == 0]
+    linked = {int(n): q for n, q in zip(whole["ne_id"], whole["wikidataid"]) if not isinstance(q, float)}
+    assert linked[1159121959] == "Q1047596"   # "Guainía" row: the Guaviare
+    assert linked[1159109755] == "Q1121956"   # unnamed line: the Caura
+    assert linked[1159127657] == "Q1860767"   # "Yapacaní": the Ichilo
+    pieces = set(lines.loc[lines["piece_of"] > 0, "wikidataid"])
+    assert {"Q3458640", "Q2749258", "Q2008077", "Q2029465"} <= pieces   # Guayabero, Manú, Pelotas, Jorquera
