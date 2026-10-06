@@ -1135,6 +1135,8 @@ rivers:
     mouth: 10880657   # last segment before the Ganale Dorya
     checked: 2026-09-29
     checked_by: claude
+    note: >-
+      Traced 650 km; Wikidata says 450 km. Its basin (24,861 km²) matches Wikidata's 24,862 km².
 
   # Stage 5 (2026-09-29): the same query taken down to 10 sitelinks: 258 Wikidata rivers in African
   # countries with 10 to 14 sitelinks that no line on the map carries (a query of 2026-09-29), done
@@ -2960,8 +2962,6 @@ rivers:
   # land and that no Natural Earth line carries (a query of 2026-09-28). Mouth segments picked by
   # script from the segments near Wikidata's mouth point, scored on distance, stated length and
   # basin area; with a source point, the one on the path down from it.
-    note: >-
-      Traced 650 km; Wikidata says 450 km. Its basin (24,861 km²) matches Wikidata's 24,862 km².
 
   - wikidata: Q203409
     name: Rioni
