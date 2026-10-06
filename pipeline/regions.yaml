@@ -281,9 +281,15 @@ regions:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_europe
+      # As Africa (ADR 0009, stage 4), owner's choice 2026-10-06: a named point needs an article in a
+      # Wikipedia other than Cebuano's (three points left out: Llanos de Líbar, Fellaheiði, Hautes
+      # Chaumes of Moussey).
+      min_wikipedias: 1
       note: >
-        Plains, plateaus and lowlands in Europe are shown as the sources list them: none has been
-        checked by hand yet.
+        Plains, plateaus and lowlands in Europe were checked by hand for features listed twice, of the
+        wrong kind or under a wrong name. A feature shown only by its location needs an article in at
+        least one Wikipedia. Some well-known ones are missing because the sources do not class them as
+        plains or plateaus (Salisbury Plain, for example).
     basemap:
       min_zoom: 1
       max_zoom: 6
