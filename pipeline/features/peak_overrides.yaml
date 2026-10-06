@@ -5712,6 +5712,1417 @@ draw_at:
     why: >-
       Michinmahuida (2,404 m), at GeoNames' second Volcán Michinmahuida (Copernicus 2,451 m); see
       its entry under same_peak.
+  # Clean-up 2026-10-06, sa-near: South America's peaks drawn 1 to 2 km from their Wikidata point.
+  # 87 off their summit while Wikidata's point is on it, 25 off at both points with
+  # Wikidata's nearer, 236 without a height by the slope rule (ADR 0011 stage 4); most are
+  # items made by a bot, linked to a GeoNames record rounded to whole minutes.
+  - key: wikidata:Q21807836
+    why: >-
+      Alto de Amaya (2,331 m). Copernicus 2,378 m at Wikidata's point, 1,935 m at GeoNames' (rounded
+      to whole minutes), 1.6 km away.
+  - key: wikidata:Q21796594
+    why: >-
+      Alto de Rumicancha (2,748 m). Copernicus 2,793 m at Wikidata's point, 2,590 m at GeoNames',
+      1.5 km away.
+  - key: wikidata:Q312862
+    why: >-
+      Aracar (6,082 m). Copernicus 6,087 m at Wikidata's point, 5,675 m at GeoNames' Cerro Aracar
+      (rounded to whole minutes), 1.1 km away.
+  - key: wikidata:Q21804697
+    why: >-
+      Cerro Asantata (4,349 m). Copernicus 4,375 m at Wikidata's point, 4,113 m at GeoNames'
+      (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q21846153
+    why: >-
+      Cerro Barauca (5,327 m). Copernicus 5,250 m at Wikidata's point, 4,932 m at GeoNames', 1.8 km
+      away.
+  - key: wikidata:Q21804930
+    why: >-
+      Cerro Bravo San Juan (2,175 m). Copernicus 2,220 m at Wikidata's point, 1,784 m at GeoNames'
+      (rounded to whole minutes), 1.1 km away.
+  - key: wikidata:Q21805037
+    why: >-
+      Cerro Cajsani (4,063 m). Copernicus 4,108 m at Wikidata's point, 3,866 m at GeoNames' (rounded
+      to whole minutes), 1.5 km away.
+  - key: wikidata:Q21805510
+    why: >-
+      Cerro Chankha (3,752 m). Copernicus 3,754 m at Wikidata's point, 3,441 m at GeoNames' (rounded
+      to whole minutes), 2.0 km away.
+  - key: wikidata:Q21805594
+    why: >-
+      Cerro Chawi Chawi (3,053 m). Copernicus 3,093 m at Wikidata's point, 2,678 m at GeoNames'
+      (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q21805710
+    why: >-
+      Cerro Chillata (4,018 m). Copernicus 4,054 m at Wikidata's point, 3,752 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21803460
+    why: >-
+      Cerro Chuchurafini (3,249 m). Copernicus 3,277 m at Wikidata's point, 3,034 m at GeoNames'
+      (rounded to whole minutes), 1.1 km away.
+  - key: wikidata:Q21803710
+    why: >-
+      Cerro Colpita (4,607 m). Copernicus 4,601 m at Wikidata's point, 4,525 m at GeoNames' (rounded
+      to whole minutes), 1.3 km away.
+  - key: wikidata:Q21803720
+    why: >-
+      Cerro Combia (3,838 m). Copernicus 3,887 m at Wikidata's point, 3,754 m at GeoNames' (rounded
+      to whole minutes), 1.3 km away.
+  - key: wikidata:Q21803866
+    why: >-
+      Cerro Corulio (4,864 m). Copernicus 4,911 m at Wikidata's point, 4,651 m at GeoNames' (rounded
+      to whole minutes), 1.3 km away.
+  - key: wikidata:Q21804002
+    why: >-
+      Cerro Cumbrani (3,753 m). Copernicus 3,793 m at Wikidata's point, 3,263 m at GeoNames'
+      (rounded to whole minutes), 2.0 km away.
+  - key: wikidata:Q31983240
+    why: >-
+      Cerro El Copey (960 m). Copernicus 910 m at Wikidata's point, 807 m at GeoNames' Montaña de
+      Copey, 1.8 km away. Margarita's highest point. GeoNames' Cerro Las Minas (no height) lies 45 m
+      from Wikidata's point.
+  - key: wikidata:Q23645786
+    why: >-
+      Cerro El Llano (1,601 m). Copernicus 1,602 m at Wikidata's point, 1,477 m at GeoNames', 1.1 km
+      away.
+  - key: wikidata:Q1324394
+    why: >-
+      Cerro El Muerto (6,542 m). Copernicus 6,496 m at Wikidata's point, 6,312 m at GeoNames' Nevado
+      El Muerto (rounded to whole minutes), 1.0 km away.
+  - key: wikidata:Q31546907
+    why: >-
+      Cerro Febres (885 m, GeoNames' height). Copernicus 916 m at Wikidata's point, 664 m at
+      GeoNames', 1.2 km away.
+  - key: wikidata:Q21802865
+    why: >-
+      Cerro Fhiruru (3,526 m). Copernicus 3,552 m at Wikidata's point, 3,244 m at GeoNames' (rounded
+      to whole minutes), 1.6 km away.
+  - key: wikidata:Q21800900
+    why: >-
+      Cerro Gualcani (4,903 m). Copernicus 4,955 m at Wikidata's point, 5,210 m at GeoNames' Cerro
+      Huallcani, 1.6 km away. GeoNames' point lies on ground above the stated height.
+  - key: wikidata:Q21803034
+    why: >-
+      Cerro Guineas (2,819 m). Copernicus 2,826 m at Wikidata's point, 2,712 m at GeoNames', 1.7 km
+      away.
+  - key: wikidata:Q21800878
+    why: >-
+      Cerro Huaichani (4,513 m). Copernicus 4,530 m at Wikidata's point, 4,439 m at GeoNames'
+      (rounded to whole minutes), 1.7 km away.
+  - key: wikidata:Q21800894
+    why: >-
+      Cerro Huallatani (4,954 m). Copernicus 4,968 m at Wikidata's point, 4,881 m at GeoNames'
+      (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q21800910
+    why: >-
+      Cerro Huana Corne (4,152 m). Copernicus 4,192 m at Wikidata's point, 3,933 m at GeoNames', 1.9
+      km away.
+  - key: wikidata:Q31741711
+    why: >-
+      Cerro Huancapeti (4,976 m, GeoNames' height). Copernicus 4,959 m at Wikidata's point, 4,680 m
+      at GeoNames' (rounded to whole minutes), 1.3 km away.
+  - key: wikidata:Q21800986
+    why: >-
+      Cerro Huari Marca (4,620 m). Copernicus 4,649 m at Wikidata's point, 4,446 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21801050
+    why: >-
+      Cerro Huaylluma (4,345 m). Copernicus 4,404 m at Wikidata's point, 4,275 m at GeoNames'
+      (rounded to whole minutes), 1.3 km away.
+  - key: wikidata:Q21801064
+    why: >-
+      Cerro Huaypo (3,925 m). Copernicus 3,976 m at Wikidata's point, 3,802 m at GeoNames' (rounded
+      to whole minutes), 1.6 km away.
+  - key: wikidata:Q21801093
+    why: >-
+      Cerro Huichun Chullpa (3,876 m). Copernicus 3,916 m at Wikidata's point, 3,472 m at GeoNames'
+      (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q21801127
+    why: >-
+      Cerro Huituloma (4,144 m). Copernicus 4,187 m at Wikidata's point, 3,833 m at GeoNames'
+      (rounded to whole minutes), 2.0 km away.
+  - key: wikidata:Q21801170
+    why: >-
+      Cerro Ichu Orko (4,477 m). Copernicus 4,494 m at Wikidata's point, 4,033 m at GeoNames'
+      (rounded to whole minutes), 1.7 km away.
+  - key: wikidata:Q21801366
+    why: >-
+      Cerro Jachcha Ancasi (4,499 m). Copernicus 4,523 m at Wikidata's point, 4,589 m at GeoNames',
+      1.2 km away. GeoNames' point lies on ground above the stated height.
+  - key: wikidata:Q21801371
+    why: >-
+      Cerro Jachcha Hornuni (3,033 m). Copernicus 3,093 m at Wikidata's point, 2,657 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21801456
+    why: >-
+      Cerro Jancollo (4,061 m). Copernicus 4,086 m at Wikidata's point, 3,965 m at GeoNames'
+      (rounded to whole minutes), 1.3 km away.
+  - key: wikidata:Q21801654
+    why: >-
+      Cerro Jiskhachay (4,355 m). Copernicus 4,383 m at Wikidata's point, 4,114 m at GeoNames'
+      (rounded to whole minutes), 1.1 km away.
+  - key: wikidata:Q21802026
+    why: >-
+      Cerro Kkotamita (4,093 m). Copernicus 4,140 m at Wikidata's point, 3,842 m at GeoNames'
+      (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q21798865
+    why: >-
+      Cerro Llustha Jakke (3,675 m). Copernicus 3,714 m at Wikidata's point, 3,521 m at GeoNames'
+      (rounded to whole minutes), 1.0 km away.
+  - key: wikidata:Q21798881
+    why: >-
+      Cerro Lomapunta (3,555 m). Copernicus 3,574 m at Wikidata's point, 3,416 m at GeoNames'
+      (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q21837448
+    why: >-
+      Cerro Mitre (1,469 m). Copernicus 1,475 m at Wikidata's point, 1,585 m at GeoNames', 1.3 km
+      away. GeoNames' point lies on ground above the stated height.
+  - key: wikidata:Q21799250
+    why: >-
+      Cerro Mogote Amarillo (4,272 m). Copernicus 4,306 m at Wikidata's point, 4,073 m at GeoNames'
+      (rounded to whole minutes), 1.9 km away.
+  - key: wikidata:Q2946759
+    why: >-
+      Cerro Naranjos (3,092 m). Copernicus 3,053 m at Wikidata's point, 2,733 m at GeoNames'
+      (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q21799564
+    why: >-
+      Cerro Nina Kkollu (4,490 m). Copernicus 4,514 m at Wikidata's point, 4,138 m at GeoNames'
+      (rounded to whole minutes), 1.9 km away.
+  - key: wikidata:Q21795400
+    why: >-
+      Cerro Pablo Colque (4,507 m). Copernicus 4,543 m at Wikidata's point, 4,314 m at GeoNames'
+      (rounded to whole minutes), 1.4 km away.
+  - key: wikidata:Q21795667
+    why: >-
+      Cerro Parani Kkota (3,912 m). Copernicus 3,968 m at Wikidata's point, 3,672 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21795944
+    why: >-
+      Cerro Pilone (1,123 m). Copernicus 1,153 m at Wikidata's point, 956 m at GeoNames' (rounded to
+      whole minutes), 1.5 km away.
+  - key: wikidata:Q31550957
+    why: >-
+      Cerro Pupú (1,230 m). Copernicus 1,247 m at Wikidata's point, 1,130 m at GeoNames' (rounded to
+      whole minutes), 1.8 km away.
+  - key: wikidata:Q21796480
+    why: >-
+      Cerro Quitarajhe (4,292 m). Copernicus 4,334 m at Wikidata's point, 4,130 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q31550729
+    why: >-
+      Cerro Raya (2,070 m, Natural Earth's height). Copernicus 2,064 m at Wikidata's point, 2,002 m
+      at GeoNames', 1.1 km away. The height is Natural Earth's Cerro La Raya's; see its entry under
+      same_peak.
+  - key: wikidata:Q21796643
+    why: >-
+      Cerro Sahuaya (3,679 m). Copernicus 3,729 m at Wikidata's point, 3,497 m at GeoNames' (rounded
+      to whole minutes), 2.0 km away.
+  - key: wikidata:Q21794186
+    why: >-
+      Cerro Sankapata (3,807 m). Copernicus 3,841 m at Wikidata's point, 3,523 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21794571
+    why: >-
+      Cerro Sillutincara (3,657 m). Copernicus 3,693 m at Wikidata's point, 3,194 m at GeoNames'
+      (rounded to whole minutes), 1.4 km away.
+  - key: wikidata:Q577482
+    why: >-
+      Cerro Solo (6,190 m). Copernicus 6,205 m at Wikidata's point, 5,524 m at GeoNames', 1.8 km
+      away.
+  - key: wikidata:Q21793676
+    why: >-
+      Cerro Tocoroni (3,046 m). Copernicus 3,063 m at Wikidata's point, 2,681 m at GeoNames'
+      (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q21791562
+    why: >-
+      Cerro Trompe (4,157 m). Copernicus 4,163 m at Wikidata's point, 4,044 m at GeoNames', 1.4 km
+      away.
+  - key: wikidata:Q21791628
+    why: >-
+      Cerro Turco (4,742 m). Copernicus 4,762 m at Wikidata's point, 4,600 m at GeoNames' (rounded
+      to whole minutes), 1.0 km away.
+  - key: wikidata:Q31547982
+    why: >-
+      Cerro Umatá (1,450 m). Copernicus 1,452 m at Wikidata's point, 1,322 m at GeoNames' Uruma-
+      tepuí (rounded to whole minutes), 1.0 km away. GeoNames' record was last changed on
+      2023-05-13, as the Venezuelan records moved or renamed in stage 4.
+  - key: wikidata:Q21791900
+    why: >-
+      Cerro Volcanani (2,867 m). Copernicus 2,875 m at Wikidata's point, 2,779 m at GeoNames'
+      (rounded to whole minutes), 1.0 km away.
+  - key: wikidata:Q21791962
+    why: >-
+      Cerro Wilapampa (3,868 m). Copernicus 3,914 m at Wikidata's point, 3,555 m at GeoNames'
+      (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q21792112
+    why: >-
+      Cerro Yunga Cruz (3,879 m). Copernicus 3,923 m at Wikidata's point, 3,224 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21792113
+    why: >-
+      Cerro Yunguillas (2,168 m). Copernicus 2,184 m at Wikidata's point, 2,105 m at GeoNames'
+      (rounded to whole minutes), 1.1 km away.
+  - key: wikidata:Q34897386
+    why: >-
+      Cerro de Arena (639 m, GeoNames' height). Copernicus 628 m at Wikidata's point, 514 m at
+      GeoNames', 1.7 km away.
+  - key: wikidata:Q21802809
+    why: >-
+      Cerro de la Esperanza (4,813 m). Copernicus 4,823 m at Wikidata's point, 4,712 m at GeoNames'
+      (rounded to whole minutes), 1.3 km away.
+  - key: wikidata:Q18614639
+    why: >-
+      Ch'uch'u (5,100 m). Copernicus 5,135 m at Wikidata's point, 4,857 m at GeoNames' Cerro Chucho
+      (rounded to whole minutes), 1.7 km away.
+  - key: wikidata:Q21803497
+    why: >-
+      Chullunkhäni (La Paz) (4,824 m). Copernicus 4,813 m at Wikidata's point, 4,613 m at GeoNames'
+      Cerro Chulluncani (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q31470129
+    why: >-
+      Cumbres de La Vuelta del Mundo (3,181 m). Copernicus 3,197 m at Wikidata's point, 2,984 m at
+      GeoNames', 1.3 km away.
+  - key: wikidata:Q21801368
+    why: >-
+      Jach'a Ch'uñu Uma (3,960 m). Copernicus 3,948 m at Wikidata's point, 3,705 m at GeoNames'
+      Cerro Jachcha Chuñu Uma (rounded to whole minutes), 1.3 km away.
+  - key: wikidata:Q21801550
+    why: >-
+      Jatun Collo (1,467 m). Copernicus 1,490 m at Wikidata's point, 1,367 m at GeoNames' (rounded
+      to whole minutes), 1.2 km away.
+  - key: wikidata:Q18536507
+    why: >-
+      Layqa Qullu (6,166 m). Copernicus 6,080 m at Wikidata's point, 6,372 m at GeoNames' Pico Layca
+      Kkollu (rounded to whole minutes), 1.8 km away. GeoNames' point lies on ground above the
+      stated height.
+  - key: wikidata:Q2305072
+    why: >-
+      Monte Caburaí (1,465 m). Copernicus 1,440 m at Wikidata's point, 1,393 m at GeoNames' Caburai-
+      tepe (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q22052355
+    why: >-
+      Morro do Pau do Pião (618 m, GeoNames' height). Copernicus 633 m at Wikidata's point, 541 m at
+      GeoNames' Morro Alto, 1.2 km away.
+  - key: wikidata:Q31842388
+    why: >-
+      Mount Constance (475 m). Copernicus 455 m at Wikidata's point, 414 m at GeoNames' (rounded to
+      whole minutes), 1.3 km away.
+  - key: wikidata:Q21801849
+    why: >-
+      Nevado Kgallinsani (4,124 m). Copernicus 4,182 m at Wikidata's point, 3,811 m at GeoNames'
+      (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q2328821
+    why: >-
+      Pedra da Mina (2,798 m). Copernicus 2,793 m at Wikidata's point, 2,531 m at GeoNames' (rounded
+      to whole minutes), 1.5 km away.
+  - key: wikidata:Q18536516
+    why: >-
+      Pichaqa (4,512 m). Copernicus 4,524 m at Wikidata's point, 4,349 m at GeoNames' Cerro Pichaca
+      (rounded to whole minutes), 1.4 km away.
+  - key: wikidata:Q21801451
+    why: >-
+      Pico Jampaturi (5,271 m). Copernicus 5,323 m at Wikidata's point, 4,943 m at GeoNames'
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q31539363
+    why: >-
+      Pico La Nariz (1,489 m). Copernicus 1,504 m at Wikidata's point, 1,364 m at GeoNames', 1.5 km
+      away.
+  - key: wikidata:Q21793738
+    why: >-
+      Pico Tomosa (4,175 m). Copernicus 4,229 m at Wikidata's point, 3,793 m at GeoNames' (rounded
+      to whole minutes), 1.4 km away.
+  - key: wikidata:Q21802960
+    why: >-
+      Punta Grande (5,371 m). Copernicus 5,381 m at Wikidata's point, 4,808 m at GeoNames' (rounded
+      to whole minutes), 1.9 km away.
+  - key: wikidata:Q1110295
+    why: >-
+      Qala Phusa (5,915 m). Copernicus 5,844 m at Wikidata's point, 5,460 m at GeoNames' Nevado
+      Cololo (rounded to whole minutes), 1.7 km away. GeoNames' Nevado Cololo gives 5,465 m, and
+      Copernicus has 5,460 m within 400 m of its point; whether it is another top, to be cut apart,
+      is held for the owner.
+  - key: wikidata:Q1189752
+    why: >-
+      Quetrupillán (2,360 m). Copernicus 2,369 m at Wikidata's point, 2,267 m at GeoNames' Volcán
+      Quetrupillán, 1.4 km away.
+  - key: wikidata:Q22050012
+    why: >-
+      Serra da Água Limpa (1,915 m). Copernicus 1,908 m at Wikidata's point, 1,721 m at GeoNames'
+      (rounded to whole minutes), 1.8 km away.
+  - key: wikidata:Q21796436
+    why: >-
+      Serrania Quimsa Warmini (2,348 m). Copernicus 2,391 m at Wikidata's point, 1,782 m at
+      GeoNames' (rounded to whole minutes), 2.0 km away.
+  - key: wikidata:Q18539479
+    why: >-
+      Silla Pata (5,442 m). Copernicus 5,458 m at Wikidata's point, 5,529 m at GeoNames' Cerro Silla
+      Pata (rounded to whole minutes), 1.6 km away. GeoNames' point lies on ground above the stated
+      height.
+  - key: wikidata:Q931485
+    why: >-
+      Taapaca (5,860 m). Copernicus 5,835 m at Wikidata's point, 5,494 m at GeoNames' Cerro Taapacá
+      (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q31539869
+    why: >-
+      Topo La Cortadera (913 m). Copernicus 928 m at Wikidata's point, 846 m at GeoNames', 1.3 km
+      away.
+  - key: wikidata:Q31588340
+    why: >-
+      Topo La Cruz (1,929 m). Copernicus 1,920 m at Wikidata's point, 1,576 m at GeoNames', 1.6 km
+      away. Cerro Platillón (no height), drawn at its Wikidata point since stage 4, is 129 m away.
+  - key: wikidata:Q21804731
+    why: >-
+      Cerro Audiencia (3,544 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      3,637 m there, 3,253 m at GeoNames' (rounded to whole minutes), 1.4 km away.
+  - key: wikidata:Q21804816
+    why: >-
+      Cerro Barros (5,137 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,208
+      m there, 4,963 m at GeoNames' (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q21804950
+    why: >-
+      Cerro Cabaga (4,644 m). Off its summit at both points; Wikidata's is nearer: Copernicus 4,728
+      m there, 4,430 m at GeoNames' (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q21805007
+    why: >-
+      Cerro Caigua (1,343 m). Off its summit at both points; Wikidata's is nearer: Copernicus 1,444
+      m there, 976 m at GeoNames' (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21805658
+    why: >-
+      Cerro Chicote Grande (3,814 m). Off its summit at both points; Wikidata's is nearer:
+      Copernicus 4,004 m there, 3,376 m at GeoNames' (rounded to whole minutes), 1.9 km away.
+  - key: wikidata:Q21803863
+    why: >-
+      Cerro Cortaderai (2,064 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      2,135 m there, 1,858 m at GeoNames' (rounded to whole minutes), 1.7 km away.
+  - key: wikidata:Q21802708
+    why: >-
+      Cerro El Farellon (2,788 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      2,949 m there, 2,341 m at GeoNames' (rounded to whole minutes), 1.9 km away.
+  - key: wikidata:Q21800877
+    why: >-
+      Cerro Huaicani (2,227 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      2,293 m there, 1,748 m at GeoNames' (rounded to whole minutes), 1.9 km away.
+  - key: wikidata:Q31623679
+    why: >-
+      Cerro Huatana (1,327 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 1,388 m there, 1,536 m at GeoNames', 1.3 km away.
+  - key: wikidata:Q21798453
+    why: >-
+      Cerro Kusilluni (2,523 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      2,719 m there, 1,922 m at GeoNames' (rounded to whole minutes), 1.8 km away.
+  - key: wikidata:Q5763132
+    why: >-
+      Cerro Murallón (2,656 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      2,762 m there, 2,402 m at GeoNames', 1.1 km away.
+  - key: wikidata:Q21796448
+    why: >-
+      Cerro Quipeta (4,623 m). Off its summit at both points; Wikidata's is nearer: Copernicus 4,737
+      m there, 4,280 m at GeoNames' (rounded to whole minutes), 1.8 km away.
+  - key: wikidata:Q31508515
+    why: >-
+      Cerro Soirococha (5,297 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 4,773 m there, 4,155 m at GeoNames' (rounded to whole minutes), 2.0 km
+      away.
+  - key: wikidata:Q21794649
+    why: >-
+      Cerro Sora Sora (3,123 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      3,195 m there, 2,637 m at GeoNames' (rounded to whole minutes), 1.8 km away.
+  - key: wikidata:Q21792163
+    why: >-
+      Cerro Zongo Marca (3,727 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      3,850 m there, 3,439 m at GeoNames' (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q21804599
+    why: >-
+      Cerro de Antahuacana (1,842 m). Off its summit at both points; Wikidata's is nearer:
+      Copernicus 1,903 m there, 1,414 m at GeoNames' (rounded to whole minutes), 1.6 km away.
+  - key: wikidata:Q21803485
+    why: >-
+      Chullpani (3,900 m). Off its summit at both points; Wikidata's is nearer: Copernicus 3,810 m
+      there, 3,446 m at GeoNames' Cerro Chullpani (rounded to whole minutes), 1.5 km away.
+  - key: wikidata:Q1188034
+    why: >-
+      Humboldt peak (4,940 m). Off its summit at both points; Wikidata's is nearer: Copernicus 4,877
+      m there, 4,423 m at GeoNames' Pico Humboldt (rounded to whole minutes), 1.4 km away.
+      Copernicus reads Pico Bolívar, about 5 km away, 132 m low.
+  - key: wikidata:Q1139395
+    why: >-
+      Illampu (6,485 m). Off its summit at both points; Wikidata's is nearer: Copernicus 6,191 m
+      there, 5,853 m at GeoNames' Nevado Illampu (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q3089010
+    why: >-
+      Monte San Lorenzo (3,706 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      3,621 m there, 3,352 m at GeoNames' Cerro Cochrane (rounded to whole minutes), 1.2 km away.
+  - key: wikidata:Q31555650
+    why: >-
+      Nevado Choquetacarpo (5,520 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 5,069 m there, 4,960 m at GeoNames' (rounded to whole minutes), 1.3 km
+      away.
+  - key: wikidata:Q31515686
+    why: >-
+      Nudo de Quenamari (5,294 m, GeoNames' height). Off its summit at both points; Wikidata's is
+      nearer: Copernicus 4,909 m there, 4,767 m at GeoNames' (rounded to whole minutes), 1.9 km
+      away.
+  - key: wikidata:Q25248205
+    why: >-
+      Rocotopunta (5,400 m). Off its summit at both points; Wikidata's is nearer: Copernicus 5,613 m
+      there, 5,065 m at GeoNames' Cerro Rocotopunta, 1.1 km away.
+  - key: wikidata:Q31608018
+    why: >-
+      Topo San Tiburcio (1,349 m). Off its summit at both points; Wikidata's is nearer: Copernicus
+      1,423 m there, 1,168 m at GeoNames', 1.3 km away.
+  - key: wikidata:Q1376373
+    why: >-
+      Volcán Wolf (1,707 m). Off its summit at both points; Wikidata's is nearer: Copernicus 1,645 m
+      there, 1,008 m at GeoNames', 1.9 km away. Wikidata's point is rounded to whole minutes;
+      GeoNames' is 700 m below the stated height, as where earlier reviews drew eight peaks at a
+      rounded Wikidata point (ADR 0012 stage 9).
+  - key: wikidata:Q21846560
+    why: >-
+      Alto Blanco (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,801 m, 5,129 m within 400 m); Wikidata's is on a top (5,631 m), 1.6 km away.
+  - key: wikidata:Q21835258
+    why: >-
+      Alto Patapampa (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,610 m, 4,742 m within 400 m); Wikidata's is on a top (4,865 m), 1.0 km away.
+  - key: wikidata:Q21846995
+    why: >-
+      Alto de Cachiyuyo (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,162 m, 2,294 m within 400 m); Wikidata's is on a top (2,339 m), 1.1 km away.
+  - key: wikidata:Q21838114
+    why: >-
+      Alto de Lagunillas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,794 m, 3,928 m within 400 m); Wikidata's is on a top (4,167 m), 1.7 km away.
+  - key: wikidata:Q21831379
+    why: >-
+      Alto de Talacasto (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,537 m, 1,924 m within 400 m); Wikidata's is on a top (2,253 m), 1.5 km away.
+  - key: wikidata:Q21848252
+    why: >-
+      Alto de la Aguadita (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,953 m, 3,045 m within 400 m); Wikidata's is on a top (3,134 m), 1.3 km away.
+  - key: wikidata:Q21841386
+    why: >-
+      Alto de los Corrales (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,697 m, 1,759 m within 400 m); Wikidata's is on a top (1,909 m), 1.2 km away.
+  - key: wikidata:Q23885654
+    why: >-
+      Bellavista (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,996 m, 3,199 m within 400 m); Wikidata's is on a top (3,500 m), 1.3 km away.
+  - key: wikidata:Q31593009
+    why: >-
+      Cangrejal (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus 312
+      m, 508 m within 400 m); Wikidata's is on a top (715 m), 1.1 km away.
+  - key: wikidata:Q23885250
+    why: >-
+      Capariloma (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,869 m, 3,919 m within 400 m); Wikidata's is on a top (3,971 m), 1.4 km away.
+  - key: wikidata:Q21807798
+    why: >-
+      Cerro Alsuni (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,383 m, 4,459 m within 400 m); Wikidata's is on a top (4,483 m), 1.2 km away.
+  - key: wikidata:Q31570285
+    why: >-
+      Cerro Alto de la Mina (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,048 m, 1,268 m within 400 m); Wikidata's is on a top (1,629 m), 1.6 km away.
+  - key: wikidata:Q21807831
+    why: >-
+      Cerro Amarillo (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,543 m, 4,671 m within 400 m); Wikidata's is on a top (4,774 m), 1.0 km away.
+  - key: wikidata:Q31564174
+    why: >-
+      Cerro Arutani (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      458 m, 545 m within 400 m); Wikidata's is on a top (826 m), 1.8 km away.
+  - key: wikidata:Q31567571
+    why: >-
+      Cerro Ascase (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,828 m, 3,900 m within 400 m); Wikidata's is on a top (3,941 m), 1.0 km away.
+  - key: wikidata:Q21804706
+    why: >-
+      Cerro Astillero (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,741 m, 2,887 m within 400 m); Wikidata's is on a top (3,212 m), 1.5 km away.
+  - key: wikidata:Q21846140
+    why: >-
+      Cerro Bandurria (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,020 m, 1,112 m within 400 m); Wikidata's is on a top (1,407 m), 2.0 km away.
+  - key: wikidata:Q22457644
+    why: >-
+      Cerro Barrancas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,551 m, 2,691 m within 400 m); Wikidata's is on a top (2,893 m), 1.6 km away.
+  - key: wikidata:Q21846326
+    why: >-
+      Cerro Bayo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,251 m, 4,372 m within 400 m); Wikidata's is on a top (4,464 m), 1.6 km away.
+  - key: wikidata:Q21846379
+    why: >-
+      Cerro Bayo Norte (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,258 m, 4,453 m within 400 m); Wikidata's is on a top (4,680 m), 1.1 km away.
+  - key: wikidata:Q23652442
+    why: >-
+      Cerro Boquete (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,264 m, 1,418 m within 400 m); Wikidata's is on a top (1,766 m), 1.7 km away.
+  - key: wikidata:Q31564327
+    why: >-
+      Cerro Cabolalto (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 562 m, 641 m within 400 m); Wikidata's is on a top (722 m), 1.6 km away.
+  - key: wikidata:Q21846992
+    why: >-
+      Cerro Cachiyuyal (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,751 m, 3,921 m within 400 m); Wikidata's is on a top (4,087 m), 1.7 km away.
+  - key: wikidata:Q31562079
+    why: >-
+      Cerro Canoas (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      737 m, 855 m within 400 m); Wikidata's is on a top (1,033 m), 1.3 km away.
+  - key: wikidata:Q22457654
+    why: >-
+      Cerro Catedral (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,275 m, 4,724 m within 400 m); Wikidata's is on a top (5,286 m), 1.7 km away.
+  - key: wikidata:Q31560019
+    why: >-
+      Cerro Ccapo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,760 m, 4,112 m within 400 m); Wikidata's is on a top (4,541 m), 1.6 km away.
+  - key: wikidata:Q31559879
+    why: >-
+      Cerro Ccatansa (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,462 m, 4,561 m within 400 m); Wikidata's is on a top (4,715 m), 1.4 km away.
+  - key: wikidata:Q21805368
+    why: >-
+      Cerro Chacaloma (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,326 m, 4,426 m within 400 m); Wikidata's is on a top (4,742 m), 1.9 km away.
+  - key: wikidata:Q21805377
+    why: >-
+      Cerro Chachacomani (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,206 m, 4,340 m within 400 m); Wikidata's is on a top (4,502 m), 1.1 km away.
+  - key: wikidata:Q31743101
+    why: >-
+      Cerro Chairiujo (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,441 m, 3,498 m within 400 m); Wikidata's is on a top (3,639 m), 1.5 km away.
+  - key: wikidata:Q31558566
+    why: >-
+      Cerro Chalcacocha (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,234 m, 3,452 m within 400 m); Wikidata's is on a top (3,718 m), 1.6 km away.
+  - key: wikidata:Q31557655
+    why: >-
+      Cerro Chayacca (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,024 m, 3,245 m within 400 m); Wikidata's is on a top (3,429 m), 1.1 km away.
+  - key: wikidata:Q31743010
+    why: >-
+      Cerro Chile Bajo (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 821 m, 977 m within 400 m); Wikidata's is on a top (1,132 m), 1.1 km away.
+  - key: wikidata:Q23649833
+    why: >-
+      Cerro Chincolco (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,424 m, 1,639 m within 400 m); Wikidata's is on a top (1,748 m), 1.9 km away.
+  - key: wikidata:Q23649882
+    why: >-
+      Cerro Chivato (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,419 m, 2,533 m within 400 m); Wikidata's is on a top (2,711 m), 1.1 km away.
+  - key: wikidata:Q21842723
+    why: >-
+      Cerro Chulín (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,923 m, 4,189 m within 400 m); Wikidata's is on a top (4,255 m), 1.0 km away.
+  - key: wikidata:Q23649066
+    why: >-
+      Cerro Colorado (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,731 m, 1,987 m within 400 m); Wikidata's is on a top (2,061 m), 1.1 km away.
+  - key: wikidata:Q23649067
+    why: >-
+      Cerro Colorado (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,286 m, 4,556 m within 400 m); Wikidata's is on a top (4,857 m), 1.5 km away.
+  - key: wikidata:Q31552754
+    why: >-
+      Cerro Conccaca (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,234 m, 4,364 m within 400 m); Wikidata's is on a top (4,505 m), 1.5 km away.
+  - key: wikidata:Q21803756
+    why: >-
+      Cerro Condoriri (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,374 m, 4,459 m within 400 m); Wikidata's is on a top (4,532 m), 1.3 km away.
+  - key: wikidata:Q23648736
+    why: >-
+      Cerro Cono (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      869 m, 963 m within 400 m); Wikidata's is on a top (1,006 m), 1.1 km away.
+  - key: wikidata:Q31551274
+    why: >-
+      Cerro Contarana (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,566 m, 4,631 m within 400 m); Wikidata's is on a top (4,661 m), 1.1 km away.
+  - key: wikidata:Q21841513
+    why: >-
+      Cerro Cristal (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,007 m, 2,130 m within 400 m); Wikidata's is on a top (2,195 m), 1.6 km away.
+  - key: wikidata:Q21803981
+    why: >-
+      Cerro Cuevas (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,856 m, 4,062 m within 400 m); Wikidata's is on a top (4,423 m), 1.9 km away.
+  - key: wikidata:Q31560666
+    why: >-
+      Cerro Culebra (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,872 m, 2,113 m within 400 m); Wikidata's is on a top (2,149 m), 1.0 km away.
+  - key: wikidata:Q21804012
+    why: >-
+      Cerro Cunachi (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,543 m, 4,589 m within 400 m); Wikidata's is on a top (4,665 m), 1.1 km away.
+  - key: wikidata:Q31548999
+    why: >-
+      Cerro Cunccalayoc (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,659 m, 4,016 m within 400 m); Wikidata's is on a top (4,383 m), 1.2 km away.
+  - key: wikidata:Q23647697
+    why: >-
+      Cerro Curiquinca (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 5,035 m, 5,327 m within 400 m); Wikidata's is on a top (5,720 m), 1.1 km away.
+  - key: wikidata:Q21841231
+    why: >-
+      Cerro Cóndor (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,146 m, 4,242 m within 400 m); Wikidata's is on a top (4,513 m), 1.6 km away.
+  - key: wikidata:Q21804071
+    why: >-
+      Cerro Derrumbado (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,168 m, 1,353 m within 400 m); Wikidata's is on a top (1,566 m), 1.1 km away.
+  - key: wikidata:Q23647298
+    why: >-
+      Cerro Desfiladero (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,527 m, 4,672 m within 400 m); Wikidata's is on a top (5,193 m), 1.8 km away.
+  - key: wikidata:Q23646857
+    why: >-
+      Cerro Dos Hermanas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,909 m, 5,069 m within 400 m); Wikidata's is on a top (5,545 m), 1.5 km away.
+  - key: wikidata:Q31548254
+    why: >-
+      Cerro Duala (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      724 m, 853 m within 400 m); Wikidata's is on a top (972 m), 1.3 km away.
+  - key: wikidata:Q31742236
+    why: >-
+      Cerro El Inca (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,099 m, 3,336 m within 400 m); Wikidata's is on a top (3,495 m), 1.2 km away.
+  - key: wikidata:Q21842179
+    why: >-
+      Cerro El Peñón (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,884 m, 3,087 m within 400 m); Wikidata's is on a top (3,462 m), 1.5 km away.
+  - key: wikidata:Q23645654
+    why: >-
+      Cerro El Veinte y Dos (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 504 m, 739 m within 400 m); Wikidata's is on a top (758 m), 1.1 km away.
+  - key: wikidata:Q21802815
+    why: >-
+      Cerro Espíritu Santo (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,459 m, 4,548 m within 400 m); Wikidata's is on a top (4,690 m), 1.4 km away.
+  - key: wikidata:Q21842463
+    why: >-
+      Cerro Eureka (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,088 m, 4,229 m within 400 m); Wikidata's is on a top (4,342 m), 1.7 km away.
+  - key: wikidata:Q21842475
+    why: >-
+      Cerro Faja Grande (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,612 m, 3,902 m within 400 m); Wikidata's is on a top (4,318 m), 1.1 km away.
+  - key: wikidata:Q31742111
+    why: >-
+      Cerro Fajado (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      588 m, 855 m within 400 m); Wikidata's is on a top (1,349 m), 1.1 km away.
+  - key: wikidata:Q21839757
+    why: >-
+      Cerro Frutayo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,116 m, 2,365 m within 400 m); Wikidata's is on a top (2,746 m), 1.3 km away.
+  - key: wikidata:Q21839843
+    why: >-
+      Cerro Gato (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,114 m, 1,188 m within 400 m); Wikidata's is on a top (1,259 m), 1.2 km away.
+  - key: wikidata:Q21839942
+    why: >-
+      Cerro Gorra (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,063 m, 2,288 m within 400 m); Wikidata's is on a top (2,416 m), 1.3 km away.
+  - key: wikidata:Q21840009
+    why: >-
+      Cerro Grande (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,006 m, 4,128 m within 400 m); Wikidata's is on a top (4,246 m), 1.3 km away.
+  - key: wikidata:Q21840415
+    why: >-
+      Cerro Hornillos (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,092 m, 4,178 m within 400 m); Wikidata's is on a top (4,324 m), 1.7 km away.
+  - key: wikidata:Q31544951
+    why: >-
+      Cerro Huacotisipunta (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,385 m, 2,508 m within 400 m); Wikidata's is on a top (2,985 m), 1.5 km away.
+  - key: wikidata:Q31544298
+    why: >-
+      Cerro Huallane (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,412 m, 4,459 m within 400 m); Wikidata's is on a top (4,645 m), 1.4 km away.
+  - key: wikidata:Q31543039
+    why: >-
+      Cerro Huancuillca (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,838 m, 2,987 m within 400 m); Wikidata's is on a top (3,135 m), 1.2 km away.
+  - key: wikidata:Q31542768
+    why: >-
+      Cerro Huapane (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,394 m, 4,417 m within 400 m); Wikidata's is on a top (4,545 m), 1.3 km away.
+  - key: wikidata:Q31542606
+    why: >-
+      Cerro Huarahuarco (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,473 m, 4,555 m within 400 m); Wikidata's is on a top (4,624 m), 1.0 km away.
+  - key: wikidata:Q31542399
+    why: >-
+      Cerro Huaranjayoc (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,168 m, 4,244 m within 400 m); Wikidata's is on a top (4,387 m), 1.6 km away.
+  - key: wikidata:Q31556805
+    why: >-
+      Cerro Huha (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,107 m, 1,771 m within 400 m); Wikidata's is on a top (2,557 m), 1.6 km away.
+  - key: wikidata:Q21801200
+    why: >-
+      Cerro Inca (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,595 m, 4,628 m within 400 m); Wikidata's is on a top (4,703 m), 1.2 km away.
+  - key: wikidata:Q31538877
+    why: >-
+      Cerro Iyaya (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,746 m, 3,779 m within 400 m); Wikidata's is on a top (3,859 m), 1.6 km away.
+  - key: wikidata:Q31538516
+    why: >-
+      Cerro Jalanja (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,676 m, 3,727 m within 400 m); Wikidata's is on a top (3,806 m), 1.0 km away.
+  - key: wikidata:Q31537993
+    why: >-
+      Cerro Jashcaorcco (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,278 m, 1,595 m within 400 m); Wikidata's is on a top (1,877 m), 1.4 km away.
+  - key: wikidata:Q31537475
+    why: >-
+      Cerro Jayana (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,070 m, 4,320 m within 400 m); Wikidata's is on a top (4,569 m), 1.5 km away.
+  - key: wikidata:Q34848087
+    why: >-
+      Cerro Jesús María (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 319 m, 491 m within 400 m); Wikidata's is on a top (873 m), 1.8 km away.
+  - key: wikidata:Q31536588
+    why: >-
+      Cerro Kacracha (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,682 m, 3,840 m within 400 m); Wikidata's is on a top (4,019 m), 1.6 km away.
+  - key: wikidata:Q31536543
+    why: >-
+      Cerro Kasa (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,022 m, 4,259 m within 400 m); Wikidata's is on a top (4,507 m), 1.4 km away.
+  - key: wikidata:Q21801945
+    why: >-
+      Cerro Kheñwa Sandora (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,718 m, 3,754 m within 400 m); Wikidata's is on a top (3,930 m), 1.5 km away.
+  - key: wikidata:Q31556139
+    why: >-
+      Cerro La Corona (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 496 m, 721 m within 400 m); Wikidata's is on a top (1,006 m), 1.5 km away.
+  - key: wikidata:Q23878815
+    why: >-
+      Cerro La Huaca (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,744 m, 1,855 m within 400 m); Wikidata's is on a top (2,109 m), 1.4 km away.
+  - key: wikidata:Q23639759
+    why: >-
+      Cerro La Playa (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,319 m, 1,484 m within 400 m); Wikidata's is on a top (1,763 m), 1.4 km away.
+  - key: wikidata:Q31740991
+    why: >-
+      Cerro La Punta (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,739 m, 1,981 m within 400 m); Wikidata's is on a top (2,154 m), 1.3 km away.
+  - key: wikidata:Q31741260
+    why: >-
+      Cerro Ladis (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,409 m, 1,600 m within 400 m); Wikidata's is on a top (1,771 m), 1.1 km away.
+  - key: wikidata:Q21798504
+    why: >-
+      Cerro Laguna (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,110 m, 1,310 m within 400 m); Wikidata's is on a top (1,390 m), 1.3 km away.
+  - key: wikidata:Q23640477
+    why: >-
+      Cerro Lagunillas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 77 m, 159 m within 400 m); Wikidata's is on a top (389 m), 1.6 km away.
+  - key: wikidata:Q21838233
+    why: >-
+      Cerro Lampallo (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,548 m, 4,651 m within 400 m); Wikidata's is on a top (4,813 m), 1.0 km away.
+  - key: wikidata:Q31535312
+    why: >-
+      Cerro Lana (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,526 m, 4,597 m within 400 m); Wikidata's is on a top (4,686 m), 1.4 km away.
+  - key: wikidata:Q21838616
+    why: >-
+      Cerro Las Varas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,613 m, 3,922 m within 400 m); Wikidata's is on a top (4,298 m), 1.6 km away.
+  - key: wikidata:Q21838818
+    why: >-
+      Cerro Lepún (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,137 m, 1,237 m within 400 m); Wikidata's is on a top (1,308 m), 1.1 km away.
+  - key: wikidata:Q21838853
+    why: >-
+      Cerro Limitayoj (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,394 m, 4,477 m within 400 m); Wikidata's is on a top (4,708 m), 1.1 km away.
+  - key: wikidata:Q31533827
+    why: >-
+      Cerro Linda Ccasa (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,651 m, 3,680 m within 400 m); Wikidata's is on a top (3,792 m), 1.3 km away.
+  - key: wikidata:Q21838876
+    why: >-
+      Cerro Lipán (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,963 m, 4,043 m within 400 m); Wikidata's is on a top (4,107 m), 1.3 km away.
+  - key: wikidata:Q21838910
+    why: >-
+      Cerro Llanaleri (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,630 m, 4,675 m within 400 m); Wikidata's is on a top (4,952 m), 1.7 km away.
+  - key: wikidata:Q34850696
+    why: >-
+      Cerro Lúcumo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      172 m, 192 m within 400 m); Wikidata's is on a top (552 m), 1.6 km away.
+  - key: wikidata:Q34850772
+    why: >-
+      Cerro Machadón (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,642 m, 2,866 m within 400 m); Wikidata's is on a top (3,088 m), 1.2 km away.
+  - key: wikidata:Q23305838
+    why: >-
+      Cerro Magdalena (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,281 m, 3,497 m within 400 m); Wikidata's is on a top (3,937 m), 1.9 km away.
+  - key: wikidata:Q31530105
+    why: >-
+      Cerro Maracollo (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,000 m, 4,128 m within 400 m); Wikidata's is on a top (4,262 m), 1.8 km away.
+  - key: wikidata:Q22459249
+    why: >-
+      Cerro Minas (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      674 m, 813 m within 400 m); Wikidata's is on a top (1,083 m), 1.4 km away.
+  - key: wikidata:Q31528426
+    why: >-
+      Cerro Minay (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,767 m, 2,062 m within 400 m); Wikidata's is on a top (2,204 m), 1.2 km away.
+  - key: wikidata:Q31527415
+    why: >-
+      Cerro Morosccasa (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,536 m, 3,801 m within 400 m); Wikidata's is on a top (4,183 m), 1.4 km away.
+  - key: wikidata:Q21837658
+    why: >-
+      Cerro Morro (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      913 m, 1,054 m within 400 m); Wikidata's is on a top (1,233 m), 1.9 km away.
+  - key: wikidata:Q23877487
+    why: >-
+      Cerro Nangara (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,682 m, 1,837 m within 400 m); Wikidata's is on a top (2,177 m), 1.6 km away.
+  - key: wikidata:Q21849953
+    why: >-
+      Cerro Negro (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,331 m, 3,615 m within 400 m); Wikidata's is on a top (4,035 m), 1.5 km away.
+  - key: wikidata:Q22461518
+    why: >-
+      Cerro Norte Pircas Negras (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,369 m, 4,633 m within 400 m); Wikidata's is on a top (4,906 m), 1.9 km away.
+  - key: wikidata:Q21836741
+    why: >-
+      Cerro Oire (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,529 m, 4,619 m within 400 m); Wikidata's is on a top (4,789 m), 1.5 km away.
+  - key: wikidata:Q31524995
+    why: >-
+      Cerro Paccorayacc (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,656 m, 3,902 m within 400 m); Wikidata's is on a top (4,171 m), 1.5 km away.
+  - key: wikidata:Q22462236
+    why: >-
+      Cerro Pajonal (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,376 m, 1,549 m within 400 m); Wikidata's is on a top (1,701 m), 1.1 km away.
+  - key: wikidata:Q34854417
+    why: >-
+      Cerro Pan de Azúcar (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,114 m, 4,142 m within 400 m); Wikidata's is on a top (4,246 m), 1.5 km away.
+  - key: wikidata:Q21795656
+    why: >-
+      Cerro Parabanó (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,455 m, 1,510 m within 400 m); Wikidata's is on a top (1,555 m), 1.0 km away.
+  - key: wikidata:Q31523012
+    why: >-
+      Cerro Parccaysuyoj (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,627 m, 3,657 m within 400 m); Wikidata's is on a top (3,719 m), 1.3 km away.
+  - key: wikidata:Q21795776
+    why: >-
+      Cerro Payrumani (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,572 m, 3,875 m within 400 m); Wikidata's is on a top (3,997 m), 1.3 km away.
+  - key: wikidata:Q21835136
+    why: >-
+      Cerro Paño (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,804 m, 5,083 m within 400 m); Wikidata's is on a top (5,449 m), 1.5 km away.
+  - key: wikidata:Q21835304
+    why: >-
+      Cerro Pedernal (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,693 m, 4,849 m within 400 m); Wikidata's is on a top (5,301 m), 1.2 km away.
+  - key: wikidata:Q21795839
+    why: >-
+      Cerro Perolani (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,161 m, 2,582 m within 400 m); Wikidata's is on a top (3,076 m), 1.0 km away.
+  - key: wikidata:Q21795840
+    why: >-
+      Cerro Perolani (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,958 m, 4,169 m within 400 m); Wikidata's is on a top (4,458 m), 1.1 km away.
+  - key: wikidata:Q22464214
+    why: >-
+      Cerro Perro Muerto (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 861 m, 958 m within 400 m); Wikidata's is on a top (1,391 m), 1.6 km away.
+  - key: wikidata:Q21795811
+    why: >-
+      Cerro Peña Blanca (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,188 m, 1,422 m within 400 m); Wikidata's is on a top (1,662 m), 1.1 km away.
+  - key: wikidata:Q31520915
+    why: >-
+      Cerro Pichu Picho (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,506 m, 4,579 m within 400 m); Wikidata's is on a top (4,681 m), 1.5 km away.
+  - key: wikidata:Q21835650
+    why: >-
+      Cerro Piedra Pómez (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,350 m, 4,686 m within 400 m); Wikidata's is on a top (4,800 m), 1.0 km away.
+  - key: wikidata:Q21835826
+    why: >-
+      Cerro Plataforma (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,430 m, 1,623 m within 400 m); Wikidata's is on a top (1,832 m), 1.3 km away.
+  - key: wikidata:Q21796022
+    why: >-
+      Cerro Pocomani (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,971 m, 4,089 m within 400 m); Wikidata's is on a top (4,312 m), 1.5 km away.
+  - key: wikidata:Q31519006
+    why: >-
+      Cerro Potojani (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,248 m, 4,287 m within 400 m); Wikidata's is on a top (4,342 m), 1.1 km away.
+  - key: wikidata:Q21835972
+    why: >-
+      Cerro Potreritos (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,203 m, 3,467 m within 400 m); Wikidata's is on a top (3,841 m), 1.0 km away.
+  - key: wikidata:Q31737653
+    why: >-
+      Cerro Potrero (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      265 m, 393 m within 400 m); Wikidata's is on a top (579 m), 1.4 km away.
+  - key: wikidata:Q31731267
+    why: >-
+      Cerro Prominente (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 770 m, 817 m within 400 m); Wikidata's is on a top (938 m), 1.1 km away.
+  - key: wikidata:Q31518117
+    why: >-
+      Cerro Puca Orco (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,518 m, 4,577 m within 400 m); Wikidata's is on a top (4,636 m), 1.5 km away.
+  - key: wikidata:Q31516720
+    why: >-
+      Cerro Pumpuni (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,122 m, 4,165 m within 400 m); Wikidata's is on a top (4,331 m), 1.9 km away.
+  - key: wikidata:Q22466546
+    why: >-
+      Cerro Punilla (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,685 m, 3,059 m within 400 m); Wikidata's is on a top (3,411 m), 1.6 km away.
+  - key: wikidata:Q21836207
+    why: >-
+      Cerro Puntudo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,430 m, 2,596 m within 400 m); Wikidata's is on a top (3,071 m), 1.9 km away.
+  - key: wikidata:Q31514893
+    why: >-
+      Cerro Quiqche (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,684 m, 3,705 m within 400 m); Wikidata's is on a top (3,802 m), 1.5 km away.
+  - key: wikidata:Q31514194
+    why: >-
+      Cerro Rauca (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,358 m, 4,403 m within 400 m); Wikidata's is on a top (4,488 m), 1.0 km away.
+  - key: wikidata:Q21833316
+    why: >-
+      Cerro Redondo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,089 m, 1,126 m within 400 m); Wikidata's is on a top (1,307 m), 1.2 km away.
+  - key: wikidata:Q31737095
+    why: >-
+      Cerro Rocosito (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 177 m, 203 m within 400 m); Wikidata's is on a top (649 m), 1.9 km away.
+  - key: wikidata:Q31513178
+    why: >-
+      Cerro Rumi Cruz (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,120 m, 4,152 m within 400 m); Wikidata's is on a top (4,213 m), 1.3 km away.
+  - key: wikidata:Q31513147
+    why: >-
+      Cerro Rumihuasi (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,918 m, 4,090 m within 400 m); Wikidata's is on a top (4,298 m), 1.0 km away.
+  - key: wikidata:Q34911578
+    why: >-
+      Cerro San Christóbal (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,173 m, 1,406 m within 400 m); Wikidata's is on a top (1,760 m), 1.5 km away.
+  - key: wikidata:Q23873977
+    why: >-
+      Cerro San Francisco (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,732 m, 2,885 m within 400 m); Wikidata's is on a top (3,074 m), 1.1 km away.
+  - key: wikidata:Q21794146
+    why: >-
+      Cerro San José (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,883 m, 3,973 m within 400 m); Wikidata's is on a top (4,130 m), 1.3 km away.
+  - key: wikidata:Q31550284
+    why: >-
+      Cerro Sanáua (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      342 m, 487 m within 400 m); Wikidata's is on a top (589 m), 1.1 km away.
+  - key: wikidata:Q31509502
+    why: >-
+      Cerro Sayhuacasa (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,026 m, 4,222 m within 400 m); Wikidata's is on a top (4,368 m), 1.1 km away.
+  - key: wikidata:Q23871658
+    why: >-
+      Cerro Sindi (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,755 m, 2,893 m within 400 m); Wikidata's is on a top (3,166 m), 1.5 km away.
+  - key: wikidata:Q22470825
+    why: >-
+      Cerro Sotcaya (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,304 m, 4,376 m within 400 m); Wikidata's is on a top (4,525 m), 1.6 km away.
+  - key: wikidata:Q31578375
+    why: >-
+      Cerro Suchoj (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,122 m, 4,176 m within 400 m); Wikidata's is on a top (4,248 m), 1.4 km away.
+  - key: wikidata:Q21831335
+    why: >-
+      Cerro Suripugio Grande (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,288 m, 4,390 m within 400 m); Wikidata's is on a top (4,671 m), 1.4 km away.
+  - key: wikidata:Q21794732
+    why: >-
+      Cerro Surpo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,579 m, 4,656 m within 400 m); Wikidata's is on a top (4,933 m), 1.6 km away.
+  - key: wikidata:Q21831347
+    why: >-
+      Cerro Tacanaite (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,113 m, 4,274 m within 400 m); Wikidata's is on a top (4,461 m), 1.3 km away.
+  - key: wikidata:Q23871795
+    why: >-
+      Cerro Tambo Negro (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 941 m, 1,075 m within 400 m); Wikidata's is on a top (1,327 m), 1.3 km away.
+  - key: wikidata:Q21831420
+    why: >-
+      Cerro Tambolar (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,146 m, 2,295 m within 400 m); Wikidata's is on a top (2,649 m), 1.5 km away.
+  - key: wikidata:Q22471259
+    why: >-
+      Cerro Tarapacá (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,324 m, 2,350 m within 400 m); Wikidata's is on a top (2,437 m), 1.1 km away.
+  - key: wikidata:Q21831472
+    why: >-
+      Cerro Tecka (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,259 m, 1,360 m within 400 m); Wikidata's is on a top (1,458 m), 1.1 km away.
+  - key: wikidata:Q21793527
+    why: >-
+      Cerro Tetilla (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,153 m, 4,216 m within 400 m); Wikidata's is on a top (4,276 m), 1.1 km away.
+  - key: wikidata:Q31505763
+    why: >-
+      Cerro Tianapunta (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,512 m, 4,577 m within 400 m); Wikidata's is on a top (4,650 m), 1.6 km away.
+  - key: wikidata:Q21831625
+    why: >-
+      Cerro Tolar (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,962 m, 4,043 m within 400 m); Wikidata's is on a top (4,180 m), 1.3 km away.
+  - key: wikidata:Q21831644
+    why: >-
+      Cerro Toloma (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,715 m, 4,891 m within 400 m); Wikidata's is on a top (4,934 m), 1.2 km away.
+  - key: wikidata:Q21831770
+    why: >-
+      Cerro Totay (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,188 m, 4,294 m within 400 m); Wikidata's is on a top (4,359 m), 1.2 km away.
+  - key: wikidata:Q21793826
+    why: >-
+      Cerro Trapiche (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,232 m, 4,288 m within 400 m); Wikidata's is on a top (4,411 m), 1.5 km away.
+  - key: wikidata:Q31735662
+    why: >-
+      Cerro Ururupa (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,082 m, 4,108 m within 400 m); Wikidata's is on a top (4,335 m), 1.6 km away.
+  - key: wikidata:Q31548071
+    why: >-
+      Cerro Urá (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus 333
+      m, 496 m within 400 m); Wikidata's is on a top (761 m), 1.1 km away.
+  - key: wikidata:Q23870005
+    why: >-
+      Cerro Utuana (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,524 m, 1,641 m within 400 m); Wikidata's is on a top (1,718 m), 1.0 km away.
+  - key: wikidata:Q23870043
+    why: >-
+      Cerro Verde (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      992 m, 1,179 m within 400 m); Wikidata's is on a top (1,562 m), 1.5 km away.
+  - key: wikidata:Q22473549
+    why: >-
+      Cerro Vidal Gormaz (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 5,017 m, 5,154 m within 400 m); Wikidata's is on a top (5,419 m), 1.5 km away.
+  - key: wikidata:Q21791820
+    why: >-
+      Cerro Vilaque (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,276 m, 4,326 m within 400 m); Wikidata's is on a top (4,571 m), 2.0 km away.
+  - key: wikidata:Q21832420
+    why: >-
+      Cerro Villicún (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,284 m, 1,509 m within 400 m); Wikidata's is on a top (1,681 m), 1.0 km away.
+  - key: wikidata:Q31500578
+    why: >-
+      Cerro Viscochanayoc (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,581 m, 3,752 m within 400 m); Wikidata's is on a top (4,128 m), 1.4 km away.
+  - key: wikidata:Q21832455
+    why: >-
+      Cerro Vizcacha (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,247 m, 4,462 m within 400 m); Wikidata's is on a top (4,517 m), 1.0 km away.
+  - key: wikidata:Q22473748
+    why: >-
+      Cerro Vizcacha (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 951 m, 1,029 m within 400 m); Wikidata's is on a top (1,120 m), 1.2 km away.
+  - key: wikidata:Q23234337
+    why: >-
+      Cerro Yaretas de Vizcachas (no height). GeoNames' point is rounded to whole minutes, on a
+      slope (Copernicus 1,451 m, 1,674 m within 400 m); Wikidata's is on a top (2,106 m), 1.5 km
+      away.
+  - key: wikidata:Q31497942
+    why: >-
+      Cerro Zallayllac (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,156 m, 3,378 m within 400 m); Wikidata's is on a top (3,548 m), 1.2 km away.
+  - key: wikidata:Q23649666
+    why: >-
+      Cerro de Chuquicamata (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,788 m, 2,821 m within 400 m); Wikidata's is on a top (2,956 m), 1.3 km away.
+  - key: wikidata:Q23877356
+    why: >-
+      Cerro de Mónica (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,584 m, 2,735 m within 400 m); Wikidata's is on a top (2,916 m), 1.5 km away.
+  - key: wikidata:Q21849906
+    why: >-
+      Cerro de la Montonera (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,325 m, 4,370 m within 400 m); Wikidata's is on a top (4,523 m), 1.7 km away.
+  - key: wikidata:Q21849987
+    why: >-
+      Cerro de los Venados (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,025 m, 3,265 m within 400 m); Wikidata's is on a top (3,409 m), 1.1 km away.
+  - key: wikidata:Q21807735
+    why: >-
+      Cerro de Águila (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,492 m, 2,638 m within 400 m); Wikidata's is on a top (3,068 m), 2.0 km away.
+  - key: wikidata:Q21801201
+    why: >-
+      Cerro del Inca (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,647 m, 4,877 m within 400 m); Wikidata's is on a top (5,015 m), 1.1 km away.
+  - key: wikidata:Q34897818
+    why: >-
+      Cerro del Águila (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,741 m, 1,871 m within 400 m); Wikidata's is on a top (2,041 m), 1.2 km away.
+  - key: wikidata:Q21843928
+    why: >-
+      Cerro la Cañada Amarilla (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,518 m, 2,660 m within 400 m); Wikidata's is on a top (2,774 m), 1.1 km away.
+  - key: wikidata:Q21842389
+    why: >-
+      Cerro la Esperanza (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,182 m, 2,408 m within 400 m); Wikidata's is on a top (2,500 m), 1.2 km away.
+  - key: wikidata:Q21846034
+    why: >-
+      Cerro los Azules (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,158 m, 3,414 m within 400 m); Wikidata's is on a top (3,729 m), 1.5 km away.
+  - key: wikidata:Q21846196
+    why: >-
+      Cerros Barrancas Blancas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 4,323 m, 4,350 m within 400 m); Wikidata's is on a top (4,601 m), 1.5 km away.
+  - key: wikidata:Q23884513
+    why: >-
+      Chiquilpe (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,949 m, 3,131 m within 400 m); Wikidata's is on a top (3,285 m), 1.2 km away.
+  - key: wikidata:Q31555766
+    why: >-
+      Choquemarca (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,810 m, 3,890 m within 400 m); Wikidata's is on a top (3,984 m), 1.3 km away.
+  - key: wikidata:Q23884626
+    why: >-
+      Churuloma (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,736 m, 2,774 m within 400 m); Wikidata's is on a top (2,814 m), 1.6 km away.
+  - key: wikidata:Q23884708
+    why: >-
+      Collaquí (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,167 m, 2,368 m within 400 m); Wikidata's is on a top (2,403 m), 1.1 km away.
+  - key: wikidata:Q21803937
+    why: >-
+      Cruz Loma (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,393 m, 2,501 m within 400 m); Wikidata's is on a top (2,730 m), 1.4 km away.
+  - key: wikidata:Q23697220
+    why: >-
+      Cuchilla de Aguas Claras (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,040 m, 1,143 m within 400 m); Wikidata's is on a top (1,401 m), 1.2 km away.
+  - key: wikidata:Q21837265
+    why: >-
+      Cumbre de Mejicana (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 5,056 m, 5,316 m within 400 m); Wikidata's is on a top (5,749 m), 1.5 km away.
+  - key: wikidata:Q23880078
+    why: >-
+      Frontera (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,199 m, 2,402 m within 400 m); Wikidata's is on a top (2,584 m), 1.1 km away.
+  - key: wikidata:Q21839967
+    why: >-
+      Gran Cerro Negro (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,544 m, 1,725 m within 400 m); Wikidata's is on a top (2,301 m), 2.0 km away.
+  - key: wikidata:Q23880199
+    why: >-
+      Guachalo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,526 m, 3,573 m within 400 m); Wikidata's is on a top (3,655 m), 1.8 km away.
+  - key: wikidata:Q21840920
+    why: >-
+      La Columma (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,363 m, 1,560 m within 400 m); Wikidata's is on a top (1,849 m), 1.8 km away.
+  - key: wikidata:Q31555610
+    why: >-
+      La Montañita (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      758 m, 872 m within 400 m); Wikidata's is on a top (1,092 m), 1.1 km away.
+  - key: wikidata:Q21842229
+    why: >-
+      Loma El Salto (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,390 m, 1,409 m within 400 m); Wikidata's is on a top (1,593 m), 1.4 km away.
+  - key: wikidata:Q23878982
+    why: >-
+      Loma Llambalanga (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,166 m, 2,390 m within 400 m); Wikidata's is on a top (2,632 m), 1.3 km away.
+  - key: wikidata:Q21835360
+    why: >-
+      Loma Pelada (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,480 m, 1,571 m within 400 m); Wikidata's is on a top (1,687 m), 1.2 km away.
+  - key: wikidata:Q23884723
+    why: >-
+      Loma del Colorado (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 3,631 m, 3,807 m within 400 m); Wikidata's is on a top (4,005 m), 2.0 km away.
+  - key: wikidata:Q21837252
+    why: >-
+      Loma del Medio (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,654 m, 1,839 m within 400 m); Wikidata's is on a top (2,081 m), 1.9 km away.
+  - key: wikidata:Q21798984
+    why: >-
+      Magariños (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,201 m, 4,381 m within 400 m); Wikidata's is on a top (4,502 m), 1.1 km away.
+  - key: wikidata:Q21837105
+    why: >-
+      Mari Bonita (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,924 m, 5,071 m within 400 m); Wikidata's is on a top (5,183 m), 1.4 km away.
+  - key: wikidata:Q21836910
+    why: >-
+      Mogote del Pabellón (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,022 m, 2,065 m within 400 m); Wikidata's is on a top (2,404 m), 1.2 km away.
+  - key: wikidata:Q21845900
+    why: >-
+      Mogote Áspero (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,582 m, 2,748 m within 400 m); Wikidata's is on a top (2,930 m), 1.1 km away.
+  - key: wikidata:Q23657496
+    why: >-
+      Monte Hart Dyke (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 560 m, 768 m within 400 m); Wikidata's is on a top (907 m), 1.0 km away.
+  - key: wikidata:Q22366705
+    why: >-
+      Monte Taurus (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      235 m, 426 m within 400 m); Wikidata's is on a top (662 m), 1.1 km away.
+  - key: wikidata:Q25237619
+    why: >-
+      Morakabang Mountain (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,558 m, 1,616 m within 400 m); Wikidata's is on a top (1,668 m), 1.6 km away.
+  - key: wikidata:Q23645605
+    why: >-
+      Morro El Torno (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,412 m, 1,646 m within 400 m); Wikidata's is on a top (1,766 m), 1.1 km away.
+  - key: wikidata:Q23638321
+    why: >-
+      Morro Las Hornillas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 767 m, 987 m within 400 m); Wikidata's is on a top (1,284 m), 1.1 km away.
+  - key: wikidata:Q21836348
+    why: >-
+      Morro Queñoal (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      4,396 m, 4,435 m within 400 m); Wikidata's is on a top (4,456 m), 1.5 km away.
+  - key: wikidata:Q22051562
+    why: >-
+      Mount Weiassip (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,947 m, 2,181 m within 400 m); Wikidata's is on a top (2,277 m), 1.3 km away.
+  - key: wikidata:Q23877458
+    why: >-
+      Murc (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus 2,813 m,
+      2,965 m within 400 m); Wikidata's is on a top (3,311 m), 1.8 km away.
+  - key: wikidata:Q6041372
+    why: >-
+      Nevado Olivares (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 5,195 m, 5,561 m within 400 m); Wikidata's (two points 30 m apart) is on a top
+      (6,215 m), 1.5 km away.
+  - key: wikidata:Q23877654
+    why: >-
+      Pacca (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus 2,804
+      m, 2,838 m within 400 m); Wikidata's is on a top (2,887 m), 1.3 km away.
+  - key: wikidata:Q31552781
+    why: >-
+      Pico Navay (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      378 m, 499 m within 400 m); Wikidata's is on a top (837 m), 1.7 km away.
+  - key: wikidata:Q22024590
+    why: >-
+      Pico das Covas (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 582 m, 684 m within 400 m); Wikidata's is on a top (834 m), 1.6 km away.
+  - key: wikidata:Q22539797
+    why: >-
+      Pico del Roble (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 205 m, 540 m within 400 m); Wikidata's is on a top (830 m), 1.4 km away.
+  - key: wikidata:Q23643811
+    why: >-
+      Puntilla Guanaco (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 608 m, 681 m within 400 m); Wikidata's is on a top (861 m), 1.2 km away.
+  - key: wikidata:Q23873523
+    why: >-
+      Rayoloma (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,277 m, 3,520 m within 400 m); Wikidata's is on a top (3,609 m), 1.1 km away.
+  - key: wikidata:Q23871356
+    why: >-
+      San Miguel (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,053 m, 3,083 m within 400 m); Wikidata's is on a top (3,147 m), 1.3 km away.
+  - key: wikidata:Q23871384
+    why: >-
+      San Rafael (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,058 m, 3,268 m within 400 m); Wikidata's is on a top (3,325 m), 1.1 km away.
+  - key: wikidata:Q23871483
+    why: >-
+      Santo Domingo (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      2,819 m, 2,851 m within 400 m); Wikidata's is on a top (2,898 m), 1.3 km away.
+  - key: wikidata:Q22027388
+    why: >-
+      Serra da Batateira (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 858 m, 941 m within 400 m); Wikidata's is on a top (1,044 m), 2.0 km away.
+  - key: wikidata:Q22020414
+    why: >-
+      Serra da Gameleira (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 546 m, 562 m within 400 m); Wikidata's is on a top (636 m), 1.7 km away.
+  - key: wikidata:Q22023822
+    why: >-
+      Serra do Cantinho (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 298 m, 432 m within 400 m); Wikidata's is on a top (581 m), 1.5 km away.
+  - key: wikidata:Q18484507
+    why: >-
+      Serra do Lima (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      237 m, 454 m within 400 m); Wikidata's is on a top (685 m), 1.5 km away.
+  - key: wikidata:Q22037214
+    why: >-
+      Serra do Papagaio (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,802 m, 1,872 m within 400 m); Wikidata's is on a top (2,075 m), 1.8 km away.
+  - key: wikidata:Q22038774
+    why: >-
+      Serra dos Ouros (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 987 m, 1,107 m within 400 m); Wikidata's is on a top (1,444 m), 1.5 km away.
+  - key: wikidata:Q21794271
+    why: >-
+      Serrania San Pedro (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,264 m, 2,362 m within 400 m); Wikidata's is on a top (2,671 m), 2.0 km away.
+  - key: wikidata:Q31560427
+    why: >-
+      Serranía Desayuno (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 304 m, 446 m within 400 m); Wikidata's is on a top (792 m), 1.5 km away.
+  - key: wikidata:Q23871594
+    why: >-
+      Shiñigually (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,954 m, 4,135 m within 400 m); Wikidata's is on a top (4,188 m), 1.0 km away.
+  - key: wikidata:Q22623043
+    why: >-
+      Sierra Punta Alta (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 1,317 m, 1,429 m within 400 m); Wikidata's is on a top (1,795 m), 1.8 km away.
+  - key: wikidata:Q21841424
+    why: >-
+      Sierra la Cortadera (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 2,042 m, 2,267 m within 400 m); Wikidata's is on a top (2,319 m), 1.4 km away.
+  - key: wikidata:Q23871646
+    why: >-
+      Sillacaja (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      3,924 m, 4,027 m within 400 m); Wikidata's is on a top (4,247 m), 1.4 km away.
+  - key: wikidata:Q23869713
+    why: >-
+      Tarabita (no height). GeoNames' point is rounded to whole minutes, on a slope (Copernicus
+      1,931 m, 2,085 m within 400 m); Wikidata's is on a top (2,280 m), 1.5 km away.
+  - key: wikidata:Q25248638
+    why: >-
+      Waranau Mountain (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 439 m, 781 m within 400 m); Wikidata's is on a top (831 m), 1.0 km away.
+  - key: wikidata:Q25250087
+    why: >-
+      Warantipu Mountain (no height). GeoNames' point is rounded to whole minutes, on a slope
+      (Copernicus 657 m, 754 m within 400 m); Wikidata's is on a top (861 m), 1.2 km away.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
