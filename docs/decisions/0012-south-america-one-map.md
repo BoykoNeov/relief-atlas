@@ -304,3 +304,170 @@ The owner's choice (2026-10-06), before a round of clean-ups on every continent:
 Tests: the name test now expects the set order and the capital; a river label test added; 146 pass.
 
 **Still open:** duplicates among lesser peaks; the peaks 1 to 2 km from their Wikidata point (not measured).
+
+## Stage 13: peaks drawn 1 to 2 km from their Wikidata point (2026-10-06)
+
+The owner chose (2026-10-06) to review every South American peak drawn 1 to 2 km from its Wikidata point, the band stage 9 left unmeasured: 1,508 peaks, 50 of them among a range's five highest, 279 with a stated height. Reviewed by the rules of stages 4 and 9, as Asia's and Europe's bands (ADR 0010, stages 8 and 10; ADR 0011, stages 3 to 5): Copernicus GLO-30 (highest cell within 400 m) at the drawn point, at Wikidata's point, at each GeoNames record the item links and at peak records within 2 km of Wikidata's point; within 60 m of the stated height counts as on the summit, and above 5,000 m up to 150 m below.
+
+One fix to the review script: a point within 400 m of a whole degree has its 400 m window on two or four Copernicus tiles, and the earlier reviews read only the point's own tile, so "the highest cell within 400 m" could miss the other side. The window is now read across every tile it touches. 55 of the 1,508 rows were read again; one result changed (Cerro Jankho Laya, now on its summit at its GeoNames point: 4,908 m within 400 m against 5,054 m). The two candidate records near a whole degree within 1.5 km of a Wikidata point were read again too (nothing changed). The earlier bands (stages 4 and 9, and Asia's and Europe's) were measured with the one-tile window and were not read again.
+
+- **On their summit, left:** 89, 21 of them a range's five highest.
+- **Off while Wikidata's point is on the summit:** 92. 87 are drawn at Wikidata's point (`draw_at`), 12 of them a range's five highest: Pedra da Mina, Monte Caburaí, Qala Phusa, Layqa Qullu, Cerro Raya, Cerro El Copey (Margarita's highest point), Topo La Cruz, Cerro Umatá, Cerro Barauca, Alto de Amaya, Cerro Bravo San Juan, Serra da Água Limpa. As in stage 9, most are Bolivian (63) and most are items made by a bot (70 with at most one sitelink), linked to a GeoNames record rounded to whole minutes (67). Cerro Umatá is drawn at GeoNames' Uruma-tepuí, a Venezuelan record last changed on 2023-05-13, as the records moved or renamed in stage 4. Five are left:
+  - Jirishanca: Wikidata's point lies 43 m from GeoNames' Nevado Yerupajá Chico (6,121 m), another peak, as its stage 2 entry already says; the "summit" there is Yerupajá Chico's (as Hinterer Brunnenkogel, ADR 0011 stage 3).
+  - Punta La Piedra: its Wikidata point and its GeoNames point are exactly those of Cerro Quemado, another item and record, so the point looks copied (as Jabal al-Lawz, ADR 0010 stage 8).
+  - Cerro Jancha Punta, by the stage 9 rule: Wikidata's point is rounded to whole minutes, GeoNames' is not and lies on a top above the stated height (4,486 m at the point, 4,498 m within 400 m, against 4,146 m).
+  - Del Veladero and Cerro Charpera: held (below).
+- **Off at both points:** 98. 25 are drawn at Wikidata's point, at least 100 m nearer the stated height, six of them a range's five highest: Humboldt peak (4,877 m against 4,940 m; Copernicus reads Pico Bolívar, about 5 km away, 132 m low), Illampu (6,191 m against 6,485 m), Monte San Lorenzo (3,621 m against 3,706 m), Volcán Wolf, Cerro Caigua and Cerro Cortaderai. Volcán Wolf's Wikidata point is rounded to whole minutes; GeoNames' is 700 m below the stated height (1,008 m against 1,707 m), so it is drawn there, as the eight such peaks stage 9 counts. Alto Linga is left by the stage 9 rule (GeoNames' point not rounded and on a top, 2,534 m at the point and 2,548 m within 400 m, against 1,659 m; Wikidata's rounded). 71 are left because GeoNames' point is nearer the stated height or Wikidata's is not 100 m nearer, among them Pukintika and Nevado Sunchuli, where Wikidata's rounded point is only 73 m and 85 m nearer. Morro do Sumaré is held (below).
+- **No stated height:** 1,229. The slope rule (GeoNames' point rounded to whole minutes and on a slope, Wikidata's precise and on a top; ADR 0011 stage 4) fits 244, far more than the bands above (none in stage 9): a point rounded to whole minutes lies up to 1.3 km from the true one, which is this band. 234 of the 244 are one-sitelink bot items (Argentina 64, Peru 60, Chile 34, Bolivia 29, Ecuador 26). Each was looked at; in every one drawn, Wikidata's top stands above all ground within 400 m of GeoNames' point (Gran Cerro Negro 2,301 m against 1,725 m; Cerro Huha 2,557 m against 1,771 m). 236 are drawn at Wikidata's point. Eight are not: three pairs of items share both points (Cerro Khellhuiri and Cerro Campanani, Cerro Quemado and Punta La Piedra above; copied, left), and five are held (below). 985 are left.
+
+In `peak_overrides.yaml`: 348 `draw_at` (87 + 25 + 236), nothing merged, cut or dropped.
+
+**Result:** 38,004 peaks (3 fewer), 9,360 with a stated height; 345 moved, none renamed, no shown height changed, no range's highest point or five highest changed, 316 get a new first zoom. Three slope-rule peaks drawn at their Wikidata point lie outside every range and leave the map (Serra da Gameleira, Cerro Tarapacá, Cerro Tianapunta), as four did in stage 4. One changed range: Cerro Alsuni. No ID changes. 1,160 peaks are left 1 to 2 km off, all read. 78 with a stated height are left off it, with no record of their own on the summit (the 71, Alto Linga, Cerro Jancha Punta, Jirishanca, Punta La Piedra, Del Veladero, Cerro Charpera, Morro do Sumaré); the 25 drawn at the nearer point are off their summit too. Among peaks left, only one other record within 2 km of a Wikidata point lies on a top of the stated height: GeoNames' Cerro Huayna Potosí, 1.4 km from Cerro Chancamina's point, another name; left. The other maps' peaks were rebuilt and compared byte for byte: unchanged.
+
+**Found on the way.** The duplicate-pair review run on the rebuild found 27 pairs not read before, 3 by the five-highest rule. All but one are two names: kept apart, as in stage 9 (Cerro El Copey 45 m from GeoNames' Cerro Las Minas, no height; Topo La Cruz 129 m from Cerro Platillón, drawn at its Wikidata point since stage 4; Pedra da Mina 1.5 km from Morro do Tartarugão; Nevado Choquetacarpo 1.2 km from Puka Puka). Cerro Nina Kkollu (4,490 m, a bot item) and Nina Qullu (4,540 m), the Spanish and Aymara spellings of one name, are 1.2 km apart, each on a top of its own height (Copernicus 4,491 and 4,545 m at their points): kept apart.
+
+**Held for the owner:**
+- Qala Phusa (5,915 m) is drawn on its summit at Wikidata's point and stays joined to GeoNames' Nevado Cololo, its Spanish name. GeoNames gives Cololo 5,465 m at a point rounded to whole minutes, and Copernicus has 5,460 m within 400 m of it. By the rule of ADR 0010 stage 10 (Doi Mae Tho) a record whose own height Copernicus confirms at its point is another top and is cut apart; but a rounded point and a name the mountain itself goes by suggest one mountain with a wrong height. Cut it (a second "Nevado Cololo" of 5,465 m appears 1.7 km away) or keep it joined (as now).
+- Del Veladero (6,436 m): Wikidata gives two points, the first rounded to whole minutes (5,922 m within 400 m), the second precise and on the summit (6,288 m). `draw_at` takes an item's first point, and no record lies on the summit, so it stays at GeoNames' rounded point (5,754 m). Options: let `draw_at` name a point (a code change), or leave it.
+- Cerro Charpera (2,462 m, GeoNames' height): Wikidata's point is rounded to whole minutes and lands on the stated height (2,468 m within 400 m); GeoNames' point is not rounded but is on a slope (2,433 m at the point, 2,694 m within 400 m). The stage 9 rule covers a GeoNames point on a top, and the rounded points drawn in stage 4 all had GeoNames' point far below the stated height; neither fits. Left at GeoNames' point.
+- Morro do Sumaré: its stated 169 m (GeoNames) lies far below both points (774 m within 400 m of GeoNames' point, 587 m of Wikidata's). By the nearer rule it would move to Wikidata's point, the lower one, as Kırkçeyrek Hill (ADR 0010 stage 10); with a stated height this wrong, "nearer" decides nothing. Left.
+- Wawa Pichincha: its stated 4,035 m (Wikidata) is below both points; GeoNames' Pichincha Volcano that it links gives 4,784 m, and Wikidata's point is on a top of 4,762 m. By the stated height GeoNames' point (4,101 m) is nearer, so the rules leave it; by GeoNames' height Wikidata's point is the summit.
+- Monte Blanco and Cerro Santa Bárbara (no height): the slope rule would draw them 72 m from Wisk'achani (5,018 m) and 32 m from Cerro El Cajón, other names. Left (a move onto another peak was taken back for Kūh-e Kalmab Bastak, ADR 0010 stage 8).
+- Cerro de los Zorros, Cerro Morado and Cerro Huichaira (no height): they fit the slope rule, but the ground within 400 m of GeoNames' point is as high as Wikidata's top or higher (4,075 against 4,059 m; 4,766 against 4,764 m; 4,930 against 4,926 m), so Wikidata's point is not clearly the summit. Left.
+
+**Seen, not fixed:** Olca's stated 5,705 m (Wikidata) against GeoNames' 5,407 m, which Copernicus confirms at the drawn point (5,372 m); Wikidata's height looks wrong. Cerro Petaca's stated 2,700 m lies far above both points (1,537 and 1,489 m at most). Chupiquiña counts as on its summit only by a stated height that is GeoNames' model height (as Cerro Chaxas in stage 4). Cerro Khellhuiri and Cerro Campanani, and Cerro Quemado and Punta La Piedra, are each two GeoNames records at one point with two bot items at one other point: perhaps one mountain under two names, for the duplicate review. Nevado Sunchuli's Wikidata point is exactly GeoNames' Nevado Isquillani (no height). The peaks less than 1 km off are not measured.
+
+## Stage 14: duplicates among lesser peaks; the Salí held (2026-10-06)
+
+### Duplicate peaks below each range's five highest
+
+Stage 2 checked only pairs that included one of a range's five highest peaks. This review took every peak in South America, at Africa's stage-3 reach (ADR 0009). Candidate pairs were:
+
+- names that match at a similarity of 0.85 or more within 1.5 km, or within 3 km with heights within 40 m;
+- every pair within 100 m;
+- pairs within 500 m, or within 3 km and 40 m of height, where one record is not in GeoNames;
+- similar names 1.5 to 5 km apart where one record is among a range's five highest (Africa's stage 3 also read these).
+
+Name matching for this review, in the review script only (the build's matching rules are unchanged):
+
+- Words for mountain or peak were dropped, as in stage 2, with the South American words added: Cerro, Nevado, Volcán, Pico, Morro, Serra, Sierra, Loma, Cuchilla, Punta, Alto, Topo, Pedra, Orqo/Urqu/Orcco/Orjo, Qullu/Kkollu/Collo, Hirka/Jirca, Rasu, Tepui.
+- Wikidata disambiguators were dropped ("Ticlla (Castilla)").
+- A second comparison folded the Spanish spellings of Quechua and Aymara names onto one form (qu/c/k/kk/q, hu/gu to w, j to h, v/b to w, e to i, o to u). Without it, "Quimsa Kkollu" scored 0.73 against "Kimsa Qullu". The first sheet lacked the disambiguators and some of these words; reading it found about 70 such pairs, and the sheet was made again.
+
+**Count.** 1,488 pairs, all read. 20 were within the five-highest review's reach; 19 of those had been read in stage 2, and the 20th was read again here. The script was run again on the rebuild: 10 new pairs, all different names, all kept apart. Copernicus GLO-30 was read over the network, window by window (highest cell within 300 m, plus the profile between the two tops), for every merge more than 250 m apart, neither point rounded to whole minutes, whose evidence was the name alone (155 pairs) or a height match between round values or 1.5 to 3 km apart (82 pairs), for every pair 1.5 to 5 km apart, and for every merge that moved a peak more than 300 m.
+
+**Merged: 716 pairs, 712 fewer peaks** (`same_peak`, one entry per pair). Most are stage 2's pattern: an item made for the Quechua or Aymara name, with Chinese and English labels and a height often rounded to 200 m (Waqullani, Kimsa Kunka, Tinya Warkhu), beside GeoNames' Spanish record and its bot-made item (Cerro Huacullani, Cerro Tinyahuarco). They stand at one point or within a few hundred metres, and GeoNames often lists the Quechua name as an alternate. Rules applied:
+
+- *One name listed twice, or spelt two ways, within 1.5 km* (ADR 0009 stage 3; ADR 0012 stage 2). This covers two GeoNames records of one name, often one of them rounded to whole minutes (Cerro El Hueso, Cerro Quellhuayocsenja), and spellings such as Pacchiauqui and Paxsi Awki, or Huercaorjo and Huerca Orjo.
+- *GeoNames gives the other record's name as an alternate* (Cerro Mesa Chungara and Chungara; Cerro Chipe and T'ula Qullu).
+- *Within 3 km with stated heights within 40 m* (ADR 0009 stage 3). Examples: Cerro Colqueccahua and Qullqi Q'awa (2.4 km, 5,210 and 5,207 m); Cerro Atun Ichunacunca and Hatun Ichhuna Kunka (2.4 km, 4,977 and 5,000 m).
+- *A mountain listed next to its own summit or massif*, where Copernicus shows no separate top (ADR 0009 stage 3):
+  - Antisana and GeoNames' Cerro Antisana, 2.7 km, on its slope;
+  - Cerro El Plata and GeoNames' Cerro del Plata, 1.8 km, on its slope;
+  - Cerro Campanario and Cerro de Campanario, 1.6 km;
+  - Payún Liso and GeoNames' Cerro Payún, rounded to whole minutes, whose bot item's own point is on Payún Liso.
+- *Read case by case:*
+  - Pichu Pichu and GeoNames' Cerro Pichupichu: 5,665 and 5,664 m, 4.8 km apart, the GeoNames point rounded and 300 m below. Treated like stage 2's Pariacaca.
+  - Sierra Negra and GeoNames' Volcán Sierra Negra, whose alternate name is Volcán Santo Tomás: 4.9 km apart on one caldera rim.
+  - The Wikidata item of Montaña de Palmarito, whose Spanish label is Cerro La Mucutía, and GeoNames' Cerro La Mucutía, 1.2 km apart.
+  - Carnicero and GeoNames' Nevado Carnicero. Wikidata's Jurau item links that GeoNames record and has its point exactly. With the merge, the peak shows "Carnicero", not "Nevado Jurau". Whether Jurau is another mountain is not settled (below).
+
+**Kept apart (no entry needed):**
+
+- different names, 605 pairs (stage 2: different names at one point);
+- names that differ by a qualifier, 11 pairs:
+  - Cerro Lari and Cerro Lari Chico, 80 m apart, even though GeoNames lists "Cerro Lari" as an alternate of the second;
+  - Unión and Unión Alto; Overa and Alto Overa; Narizón and Narizón Alto;
+  - Cerro Volcánico Oeste and Este; Atawallpa and Atawallpa Much'u;
+  - Ojo de Maricunga and Maricunga; El Cobre and Alto del Cobre; Campana and Campanilla;
+- stated heights more than 40 m apart where the names match only by spelling and the records are more than 500 m apart, 16 pairs (ADR 0009 stage 3: Katandaganya and Gatandaganya). Examples: Cerro Musapampa twice, 0.8 km, 918 and 825 m; Guillma and Guilma;
+- each record on its own top in Copernicus, 11 pairs. Here a merge rested on the name alone, the two local tops were 100 m or more above the lowest point between them, and each record lay within 300 m of its top. Precedent: stage 2's Jeju records, "each on its own top in Copernicus". Examples:
+  - Cerro Jahui and Nevado Jahui (5,116 and 5,140 m, 170 m lower between);
+  - Salla Qullu and Cerro Salla;
+  - Cerro Uco and Nevado Uco;
+  - Pico Piedras Blancas and GeoNames' Alto de Piedras Blancas, 1.4 km apart (192 m lower between);
+- seven pairs 1.5 to 5 km apart, read in Copernicus: separate tops (Larancagua, 213 m lower between; Sabancaya's second GeoNames record, 721 m; Ñausacocha, 469 m; Cansona); GeoNames' point marking the massif, not the summit (Monte Alvear, as Mont Tonkoui in Africa); and points beyond reach with nothing to join them (Piuquenes; Pedra do Sino and Pico do Sino).
+
+**Dropped (`not_a_peak`): 1.** Cerro Zapalla's bot-made item carries GeoNames' model height, 1,949 m, as a stated height (stage 2's Montaña de Copey). Its record merges with GeoNames' Cerro Zapallo, which lists Zapalla as an alternate and stands on the summit (2,402 m within 300 m). Kept, the item would have named the merged peak Zapalla and shown 1,949 m. Zapalla leaves the Cerro de la Ollita's five highest.
+
+**A name-rule join (`not_same_peak`): 1.** Once Puka Q'asa (Angaraes) merged with GeoNames' Cerro Pucaccasa, the merged peak stood 0.85 km from Wayra Q'asa (Angaraes). Rule 2 then joined them through the shared "Q'asa (Angaraes)", a similarity of 0.75 or more within 1 km. They are kept apart. The ID file let this join through without stopping, because the group held a reviewed key. Every merged peak was therefore compared with the intended clusters; this was the only extra join.
+
+**Where merged peaks are drawn: 81 `draw_at`.** A merge takes its location from a GeoNames record. Every peak whose point moved more than 300 m was read in Copernicus, as in stage 2. Where the absorbed peak had stood on a higher top, it is drawn at that record. The test: more than 50 m higher within 300 m.
+
+- 76 entries, chosen by that test and not read one by one as stage 2's six were; mostly the Quechua item's point on the summit and GeoNames' point off it, often rounded. Examples: Amparay, 2.1 km, 5,365 m against 4,653 m; Tuqtu, 2.8 km; T'illu, 5,286 m against 4,911 m.
+- Pichu Pichu, Sierra Negra, Payún Liso and Cerro El Plata, at Wikidata's point.
+- Sincholagua, at its first GeoNames record (4,865 m against 4,543 m at the record with the stated height).
+
+Two moves were measured and the merge held instead (below).
+
+**Bot items' model heights.** A bot item's height equal to its GeoNames record's model height was not counted as a stated height in the 40 m test, by stage 2's Montaña de Copey. Bot items whose height is not the model height were counted. Some of those are far off: Cerro Towa's bot item gives 4,139 m beside Thuwa's 5,063 m at one point.
+
+**Result.** 38,007 peaks become 37,295 (712 fewer); 9,360 to 8,984 with a stated height.
+
+- 522 kept peaks show another name, almost all the Quechua or Aymara item's label in place of GeoNames' Spanish name. Some are Wikidata labels with a disambiguator: "Chunta (Ayacucho)" and "Janq'u Q'awa (Puno)" are now shown on the merged peak, as they were on the item's own peak before.
+- 227 show another height, by the display rule (Wikidata first).
+- No range's highest point changed (Payún Liso keeps it, under the lower ID of the merged peak). 94 kept peaks are drawn more than 300 m from where they were, all onto the record on the summit or the stage-2 moves above.
+- Nine ranges' five highest lists changed only by IDs, except the Cerro de la Ollita, which loses Zapalla.
+- Merges keep the lower ID; the ID file gains no lines.
+- The other maps' peaks and rivers, and South America's rivers, were rebuilt and compared byte for byte: unchanged. The South America note in regions.yaml now says duplicates were checked among all peaks, a few pairs still open.
+
+**Held for the owner:**
+
+1. **Names alike, stated heights more than 40 m apart, within 500 m of each other or with GeoNames giving the other's name: 82 pairs.** 47 have GeoNames' alternate; 18 differ by 60 m or less; the median difference is 113 m. Most are GeoNames' stated height beside the Quechua item's rounded one (Cerro Sagramachay 4,746 m and Saqra Mach'ay 4,600 m, at one point). The precedents point both ways: Phofung (67 m) and Naiguatá (41 m) were merged, Katandaganya (252 m) and the two Quilengas (59 m) kept apart.
+   - Examples: Yucamane and GeoNames' Volcán Yucamane (5,550 and 5,508 m, 0.3 km); Cerro Pajonal and Pajonal (5,500 and 5,142 m); Putucusi and Montaña Phutuq K'usi (2,560 and 2,620 m); Kimsa Qullu and Cerro Quimsa Kkollu (4,624 and 4,551 m, 10 m apart).
+   - Six involve a range's five highest: Tunshu, Tarapo/Tarapu (5,977 and 5,000 m), Selado, Cunurana/Khunurana, Chingurani/Chunkarani and Quellu Apacheta/Q'illu Apachita.
+   - Options: merge where GeoNames names both or the two stand at one point, and show Wikidata's height (often a rounded value) with GeoNames' as a footnote; or keep apart, as now.
+2. **Paruma twice in Wikidata** (5,420 m in the item with 19 sitelinks, 5,720 m in GeoNames, 5,762 m in a second item), 0.6 km apart, 42 m: the same as above, on one volcano.
+3. **Stated heights agree, but each record stands on its own top in Copernicus: 10 pairs.** The height rule (within 3 km and 40 m, or within 1.5 km) merges them; the own-top rule keeps them apart. The heights are round values on both sides. Examples: Chuquiananta (5,300 m both, 1.2 km, 117 m lower between); Caurapequeña and Qarwa P'iq'iña (5,100 m both, 1.6 km, 282 m); Volcán Huequi and GeoNames' Volcán Huequil (1,318 m both, 2.2 km, 416 m); Siete Caballeros; Cerro Mesa Chungara and Chungara, which GeoNames names as one (5,000 m both, 0.9 km, 134 m).
+4. **Cerro Santa Rosa and Santa Rosa, both in the Cordillera Raura's five highest:** GeoNames' 5,706 m and Wikidata's 5,655 m, 3.1 km apart. GeoNames' point lies on the slope of Wikidata's top (22 m lower between; 4,947 m at most there). Just beyond both reaches.
+5. **Cerro Platillón and Pico Platillón** (2.0 km). GeoNames lists Pico Platillón as an alternate of Cerro Platillón. Pico Platillón's only height, 1,573 m, is a bot item's model height, yet it makes the range's five highest. Copernicus finds a separate knob (167 m lower between).
+6. **Cerro Pullalli and Cerro Pullallu**: 4,865 and 4,868 m, two exact GeoNames points 3.0 km apart, each near its own top (4,730 and 4,827 m). The merge was within reach, but it would have moved Pullalli 3 km.
+7. **Two Cerro Campana, 2.6 km apart**: 302 and 312 m stated, but Copernicus reads 931 m at the first point and 320 m at the second.
+8. **Clusters:**
+   - Cerro Jillarata and Cerro Jilarata, two GeoNames records at one point, merged. Jilarata's item, 1.3 km away at 4,355 m, is held against Jillarata's bot height of 4,266 m.
+   - Ccaccahuaycho: Jajahuaycho's item stands at GeoNames' Ccaccanuaycho (90 m, merged). GeoNames' Cerro Ccaccahuaycho, 2.2 km away, gives the same 5,200 m and lists Jajahuaycho as an alternate.
+   - Cerro Uco and Uqhu, 1.4 km apart, both 5,100 m. Uqhu stands on Nevado Uco's top, a separate top.
+9. **Different names at one point that may be one mountain:**
+   - Nevado Queva (6,140 m) and Volcán Quehuar, 0.2 km;
+   - Ch'iqu (5,475 m) and GeoNames' Volcán Chico, at one point;
+   - Jurau: Wikidata's item links GeoNames' Nevado Carnicero and has its point, so it is part of Carnicero. Is Jurau another mountain, with no point of its own in any source?
+10. **A blanket rule for bot items' model heights** (all bot items whose height equals GeoNames' model height): not counted. Stage 2 dropped one, and this review one more, each where a merge would have shown it.
+
+**Checked against the sa-near branch** (348 `draw_at` entries for peaks drawn 1 to 2 km off): no key in common. Two of its keys fall in peaks merged here, and both still work after the merge:
+- Wikidata's Mount Weiassip item (Q22051562), now part of Wei-Assipu-tepui;
+- Wikidata's Cerro Huancapeti item (Q31741711), now part of Wank'ap'iti, which is therefore drawn at that item's point (Copernicus 4,959 m) instead of GeoNames' rounded point (4,623 m at most). Wank'ap'iti alone in this branch still shows the lower point; no `draw_at` was added here, so the two branches cannot give one peak two.
+
+Pairs sa-near flagged: Cerro Nina Kkollu and Nina Qullu, 2.6 km apart with heights 50 m apart, beyond this review's reach; Cerro Khellhuiri and Cerro Campanani, Cerro Quemado and Punta La Piedra, different names at one point, kept apart. Copernicus reads within 400 m of a whole degree were done again with sa-near's corrected reader (seven profiles): no decision changed.
+
+**Seen, not fixed:**
+
+- 540 merged peaks now take another Wikidata item as their main one (usually the Quechua item). Measured from it, 40 are drawn 1 to 2 km off, 3 are 2 to 3 km off and 3 more than 3 km off (Cerro San Andrés, Cerro Caranga: bot items' points 5 km from their own records; Cerro Jatun Lique). The sa-near review measured the 1 to 2 km band against the old main items; these are not measured.
+- 40 peaks renamed by a merge now show a Wikidata label with a disambiguator ("Qillqa (Lampa)", "Kunturi (Tarucani)"), where they showed GeoNames' plain name.
+- Morro do Sumaré shows GeoNames' 169 m, though Copernicus reads 770 m there; the 1 to 2 km band of peaks off their Wikidata point is sa-near's.
+
+### The Salí's missing parent: held
+
+**The sources say the Salí is the Dulce's upper course under another name, not a tributary:**
+
+- English Wikipedia, "Dulce River (Argentina)": "The Dulce River's source is in Tucumán Province under the name of Salí River", and it "changes names when reaching Santiago del Estero".
+- English Wikipedia, "Salí River": "The Salí continues to Santiago del Estero Province with the name of Dulce River, and dies at the Mar Chiquita salt lagoon".
+- Spanish Wikipedia, "Río Dulce (Argentina)": it rises as the Río Anta in Salta, is known in Tucumán as the Río Salí, forms the Río Hondo reservoir on the border, and "una vez que ingresa en la provincia de Santiago del Estero, recibe el nombre por el cual es más conocido, esto es Río Dulce". Its 812 km include the upper course.
+
+**Wikidata:**
+
+- The Dulce (Q2565430) has the Spanish aliases "Río Salí" and "Salí". Its length is 650 km, its mouth Mar Chiquita.
+- The Dulce's source point is at the Río Hondo dam (-64.887, -27.522), yet its tributaries are the Lules (mouth point near San Miguel de Tucumán, far above the dam), the Marapa, the Balderrama and the Calera: the Salí's tributaries.
+- The Salí (Q7407003) has an English label only and two sitelinks (English and Croatian Wikipedia). It has no mouth, source, "part of", "said to be the same as" or coordinates. It has never been a tributary in any source.
+
+**In the code:** a `split` piece cannot carry `flows_into`. `apply_splits` and `natural_earth_rivers` never read it, and `relinked_into` reads only `wikidata`-section entries, which relink a whole line. No split entry has one now (142 entries). Nothing was changed.
+
+**Options for the owner:**
+
+- (a) Leave it: the Salí stays a river of its own with no parent, keeping the line's rank (as now).
+- (b) Nest it under the Dulce by a small code change, so that a split entry's `flows_into` is honoured. This touches no other entry, but it calls an upper course a tributary.
+- (c) Undo stage 3's cut and draw the whole line as the Dulce, as Wikidata's aliases and both Wikipedias describe it, noting the name Salí above Río Hondo. The Salí item (two sitelinks) would no longer be drawn.
+- (d) A new "upper course of" relation, shown in both panels, defined by the owner.
+
+Nothing in river_overrides.yaml or river_gapfill.yaml was changed.
+
+**Merge (2026-10-06).** The clean-up stages of this date on all four maps were built side by side, one task per branch (eight: Africa's far-drawn peaks and the Kagera; Asia's lesser duplicates with the terrain rule, and its peaks 1 to 2 km off; Europe's peaks, and its terrain and rivers; South America's lesser duplicates with the Salí, and its peaks 1 to 2 km off), all from the commit after ADR 0012 stage 12, and merged one by one. Internal IDs were assigned after the merge, by rebuilding every map in turn (the ID file gains 966 lines), so no two branches could hand out the same number. Where two branches reviewed the same peaks (the Caucasus and the Urals are on the Asia and Europe maps), some entries were written twice: 48 `same_peak`, 13 `draw_at` and one `not_same_peak`. They agree, and are kept as written. The panel notes two branches both changed were joined by hand. Every map was rebuilt and compared feature by feature with its outputs before the merge: the changes are those the stages report, and the Atlas region's are two peaks moved (Jebel Ayachi, Mont Bissa, as Africa's stage 7 says) and the zooms they change. Tests: 196 passed. App (dev server, headless Chrome, 1600 × 950): each continent opens; Europe's Bílina and Gimone, traced in its stage 8, open their panels (Rivers › Elbe › Bílina, 82 km; Rivers › Garonne › Gimone, 136 km). The console's one warning is the peak icon's, as on every continent. On this map also: stage 14's merges give 540 peaks a different main Wikidata item, so stage 13's measurements no longer fit them; measured from the new item, 40 are drawn 1 to 2 km off, 3 are 2 to 3 km off and 3 more than 3 km off, not reviewed. About 40 merged peaks now show a Wikidata label with a place in brackets ("Qillqa (Lampa)"). No `draw_at` key of stage 13 clashes with stage 14's.

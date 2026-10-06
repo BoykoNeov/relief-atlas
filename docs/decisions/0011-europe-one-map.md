@@ -209,3 +209,220 @@ Mouths were picked by script (as in Asia, ADR 0010 stage 2), then by walking dow
 - The ID file stays append-only; the Urals and the Caucasus keep one internal ID each. Since stage 3 a peak record cut off from a wrong link gets a new ID under `geonames_apart` or `wikidata_apart`; since stage 4 only if it was part of the feature it is cut from.
 - The notes in the panel for peaks, rivers and terrain say Europe is not reviewed yet (`regions.yaml`). The peaks note was narrowed and the rivers note updated in stage 2; the peaks note narrowed again in stages 4 and 5; the rivers note rewritten in stage 6.
 - Later stages, as for Africa and Asia: duplicate peaks (the highest done in stage 2; lesser peaks not yet); peaks drawn far from their summit (58 of the highest reviewed in stage 3, four still off their summit; the other peaks over 3 km in stage 4, eleven still off their summit; those 2 to 3 km off in stage 5, the owner's choice; those 1 to 2 km off not measured); the five canals and the unlinked river lines (done in stage 2); rivers Natural Earth lacks (the Terek done in stage 2; Natural Earth's Europe file and every river with 30 or more sitelinks in stage 6; those with 20 to 29 not yet); terrain classes and duplicates; the stricter rule for terrain points (a real Wikipedia article, ADR 0009 stage 4), which the owner chose for Africa only.
+
+## Stage 7: duplicates among lesser peaks; peaks drawn 1 to 2 km from their Wikidata point (2026-10-06)
+
+### Part A: duplicates among the lesser peaks
+
+**The review.** Every Europe peak, at Africa's stage-3 reach (ADR 0009 stage 3), with Europe's word lists (ADR 0010
+stage 3, ADR 0012 stage 2). Names were compared over every name of each record: GeoNames' alternate names and every
+Wikidata label and alias, fetched for the 13,726 items concerned (labels in scripts the app does not show, Chinese and
+Arabic, left out; generic words for mountain and peak dropped, keeping the name when nothing else is left). Candidate
+pairs:
+- names matching at 0.85 or more within 1.5 km, or within 3 km and 40 m of height;
+- every pair within 100 m;
+- pairs within 500 m, or within 3 km and 40 m of height, of which one record is not in GeoNames;
+- similar names 1.5 to 5 km from one of a range's five highest peaks.
+
+13,732 pairs (642 more had been read in stage 2 and were skipped, unless a record had been renamed since). The
+earlier rules settled 10,701 without reading: heights more than 40 m apart (1,950), qualified names on both sides
+(Gross/Klein, Nordre/Søre, Mali/Veliki…; 123), and different names (8,628). The other 3,031 were read, with
+Copernicus GLO-30 heights at each record's point where a merge would move a peak more than 300 m.
+
+**The scale.** 1,587 pairs are one peak, 17 times Africa's 93, for three reasons: GeoNames lists many Alpine and
+Carpathian tops twice, an old record and a newer one (Mitter-Berg and Mitterberg, Romanian Dealul/Vârful pairs);
+Wikidata's Norwegian place-name items (Q101…) and Lsjbot items sit at GeoNames' Sami and Norwegian records; and the
+"mul" labels fetched in stage 12 of ADR 0012 named items that had shown no name (Slovak, Basque, Faroese).
+
+**Entries.** 1,542 `same_peak` (3,113 peaks become 1,542). 6 `not_a_peak`: four ranges filed as peaks beside their
+summits (the Cambunian mountains beside Kamvounia, Štitar Planina, Sierra de La Tesla, Orjen), as Karancs Hills in
+stage 2. 57 `draw_at`: a merged peak drawn at the record on its summit where the build's rule would draw it off
+(Copernicus, highest cell within 400 m; a point rounded to whole minutes is not used where the default point is a top
+above the stated height, ADR 0012 stage 9). 7 `name` entries, where the merged peak's rule-given name is a label with
+Wikipedia's disambiguation or GeoNames' comma form ("Puig Pelat, Vilaplana", "Studenica, Kosovo",
+"Aibmevarri,stuora", "Obicz - Beskid Niski 788 mnpm"…).
+
+**Checks.** Every cluster was simulated with the build's own `describe()` before writing: no merged cluster spans more
+than 40 m of height; none holds two `draw_at` keys, a dropped record or a `not_same_peak` pair. 52 merged peaks are
+drawn more than 60 m from their stated height with no record on it (listed in `drawA.txt`), left. A second pair run on
+the rebuild found 104 new pairs; none merged.
+
+**Result.** 94,307 → 92,733 peaks; 402 renamed, 242 moved, 432 displayed heights changed (the merged peak shows the
+value most of its records give), 7 ranges' highest point changed (the Cambunian mountains' range now names Kamvounia;
+the others are the same summit under its surviving ID), 29 ranges' five highest changed.
+
+**Held (28 pairs).** Same name 2 to 5 km apart where one has no height (Bel Kamen, Crni Vrh, Crven Kamen, Mala
+Ljubišnja, Porta, Keipen, Tikva); one name in two languages 2 to 2.6 km apart with heights 15 to 40 m apart (Ağcaqaya
+Dağı/Adjaga, Hahnen/Hanen, Trois/Tres Comtes, Piz Mez/Murter, Crni/Cerni Vis, Tossal/Tuc de la Mina, Punta di/Piz Rims,
+Smrek/Smrk, Zadná hoľa/Homôľka, Zladovska planina/Zelenčev Vrh); which record an item is (Pointe d'Ormelune, Anayet,
+Starmachowski Groń, Bora and the Latorița Mountains); qualifiers (Kongsnuten: GeoNames' Søre, the item's Store, 20 m
+apart; Veliki Maljenik/Malinik; Gaulis/Austre Gaulis, 1,327 and 1,328 m, 1.8 km apart); Mithi/Minthi.
+
+**Held as classes, not reviewed here.**
+- 98 pairs of one name within 300 m whose heights differ by more than 40 m, kept apart by the stage-3 rule; several
+  look like one peak with one wrong height (Gora Agepsta 3,357 / Agepsta 3,257 m, Piz d'Aela 3,214 / Piz Ela 3,339 m,
+  Piz Combul 2,424 / 2,901 m, Frieder 1,780 / 2,050 m, Bentsjordtinden 1,169 / 938 m).
+- 119 existing peaks in which the build's name rule, before this review, joined records whose names differ by
+  qualifiers on both sides (Großer/Kleiner Piz Buin, Hinter/Vorder Gassenstock, Infierno Occidental/Oriental/Central;
+  list in `qualjoins.txt`). Undoing them is a different review (it splits features and IDs).
+
+### Part B: peaks drawn 1 to 2 km from their Wikidata point
+
+**The review.** After part A, 1,928 peaks were drawn 1 to 2 km from their Wikidata point (211 among a range's five
+highest, 1,277 with a stated height). Each was read as in stages 4 and 5: Copernicus heights (highest cell within
+400 m) at the drawn point, at each Wikidata point, at each GeoNames record the item links and at peak records near
+Wikidata's point. The reader was fixed for points within 400 m of a whole degree (it read one tile only); the 137
+points measured before the fix were read again and 56 changed.
+
+- **416 drawn on their summit:** left.
+- **685 off their summit while Wikidata's point is on it.** 647 drawn at Wikidata's point (`draw_at`: Aizkorri,
+  Blegoš, Clisham, Großer Bösenstein, Hochseiler, Mogielica, Lamachan Hill…). 21 cut from the GeoNames record they were
+  drawn at (`not_same_peak`, the item first): 8 records of another top with their own height confirmed at their point
+  (Kukurtlu from Gora Kukurtli-Kolbashi, 4,624 m; Kser, Pic de les Valletes, Pic d'Arnousse from Monte Astún, Hochjoch
+  from Giogo Basso, Punta Moitzus, Alpenbühel, Sonntagsbühel) and 13 under another name (Ahornberg at Karlstein, Potoški Stol at
+  Mali Stol, Hinterer Polster at Polster, Hinterer Schober at Schober…). Two are joined to the record at their Wikidata
+  point (Monte Toraggio to Mont Torrage, its French name; Puig des Maurous to Puig dels Moros, its Catalan name). Two
+  GeoNames records stand on another peak's summit with its height (Alpenbühel's on Weisswände, Sonntagsbühel's on
+  Dammeggernock; GeoNames has the names of Sonntagsbühel and Dammeggernock swapped): cut and joined to that peak, as
+  Stellenkopf on Sadnig. Left: 7 whose drawn point is itself at the stated height, under a higher top within 400 m
+  (Hahnenkamm, Schermberg, Vigla, Kracker, Mittagspitze, Töllmarkogel, Tagweide); 2 by the rounded-point rule (ADR 0012
+  stage 9: Galberečakke, Korakovouni); Rauddalstindane, whose summit point is Wikidata's second, not the first a
+  `draw_at` entry uses.
+- **166 off at both points.** 52 drawn at Wikidata's point, at least 100 m nearer the stated height (ADR 0010 stage 8:
+  Capo Betta, Vorderer Brunnenkogel, Gora Semenov-Bashi, Kheva…). Lonzaköpfl cut from GeoNames' Lonza Höhe (2,498 m).
+  113 left, among them 5 where the stated height may be what is wrong (Raro: both points near 1,980 m, Wikidata 2,589 m;
+  Zerneuer Kopf, a bot item carrying GeoNames' model height; Canteduc, Monte Carpasina, Shniku).
+- **646 without a stated height:** by the stage-4 rule, 212 drawn at Wikidata's point (GeoNames' point rounded and on a
+  slope, Wikidata's precise and on a top); 434 left, 3 of them because the higher ground lies by GeoNames' point (Store
+  Jukleggi) or the top is Wikidata's second point (Ciecień).
+- **15 on a Copernicus tile that is not published:** left.
+
+**Found on the way.** The duplicate-pair review was run on the rebuild around every moved peak (twice). Merged: the
+copy left by a cut on Tolminski Kuk (GeoNames' Kser, 2,086 m, 60 m away); Jaworzynka with Javorina; Gora Shuligul with
+Vârful Şuligu; Arbanaška planina with Vijogor, its summit; Pade with Vârful Padeș; Tjatja with Tsahtsa and Skanatjåkko
+with Skanátjåhkkå (Sami spellings); two Kýčera items; Gruda with Velika Gruda (GeoNames' consecutive records). Five
+`not_same_peak` entries keep name joins from forming once peaks moved (Seeköpfl and Seekopf, Pointe-Basse and Pointe
+Haute de Mary, Hinterer and Vorderer Polster, the two Pic d'Arnousse items, Alpenbühel and Weisswände).
+
+Seen, not merged (different names, outside the pair rules): Olševa 150 m from GeoNames' Govca, both 1,929 m;
+Hymettus 170 m from Évzonos, its summit; Valisera 160 m from GeoNames' Mittags Spitze, both 2,716 m; Schneehüenerstock
+2 m from GeoNames' Unghürstöckli, both 2,773 m.
+
+**Peaks pushed over 2 km by part A.** Part A's merges moved ten peaks from under 2 km to 2 to 3 km from their
+Wikidata point (the merged peak takes another record's point). Read by the stage 4-5 rules: nine are drawn on their
+summit (Monte Musi, Spalska Gora, Jara, Pico Tempestades, Monte Croccia, Piet, Mont Tauch, Monte Bove, Bukova
+Glavica), left; Rocher d'Arguille (merged with GeoNames' Bec d'Arguille, 2,885 and 2,889 m, 3 km apart) is off at both
+points and drawn at Wikidata's, 199 m nearer (ADR 0010 stage 8). Peaks that left the over-2 km bands did so because a
+merge gave them another record's point; those now 1 to 2 km off were in the part B reading.
+
+Seen, left (a record of the stated height near Wikidata's point, but under another name or 0.6 to 1.5 km away):
+Vaiuga (GeoNames' record on a top of its own 2,443 m; Wikidata 2,361 m), Flåtten, Maurerkogel, Poikilo, Dirndln,
+Gamshöhe, Seekarkopf, Pointe de Porcilelle, Bregu i Tashecit, and the left Mittagspitze, Töllmarkogel, Hahnenkamm.
+
+**Entries.** 913 `draw_at`, 29 `not_same_peak` (24 cuts, 5 name joins prevented), 13 `same_peak`.
+
+**Result.** 92,733 → 92,734 peaks; 928 moved, 3 heights now shown (merged items), 1 renamed (Jaworzynka as Javorina).
+21 new features (the records cut off); 10 peaks left the map, drawn on their summit outside every GMBA range (Sedlova
+Polyana, Fjórðungsalda, Lisvotjåkko, Varåive, Särvfjället, Middagsvalen, Frösörun, Svedbergfjellet, Monte das Raposas,
+Cabeço do Monte de Vento), as Gelvenjåhka in stage 5. 12 peaks changed range. Two ranges' highest point changed:
+Holica moved into the Volcanic Lowland of Vihorlat, so the Laborets'-Uzhans'ke nyz'kohirya now has no peak with a
+height and no highest point; Pico de Escaleta (2,469 m), now drawn on its summit, is inside the Massif du Burat and
+higher than Era Entecada. 9 ranges' five highest changed. 991 peaks are still drawn 1 to 2 km from their Wikidata point: 416 on their
+summit, 434 without a height, 113 off at both points, 10 left by the rules above, 3 held, 15 without DEM data.
+
+**Held.**
+- (Moiazza is held, below; it is not left.)
+- Oberstdorfer Hammerspitze: drawn at GeoNames' Hammerspitze (2,259 m) on a 2,161 m top; Wikidata's point is 7 m from
+  GeoNames' Südl. Hammerspitze (2,258 m). Which top is it?
+- Sasso di Magnello (Wikidata 2,731 m, GeoNames 2,526 m): Wikidata's point is 60 m from GeoNames' Madone (2,748 m).
+- Sierra de la Culebra (1,243 m, Peña Mira's height): one Wikidata point in Spain off any top, the other on Portugal's
+  Serra da Coroa (1,271 m top).
+- Moiazza (a range's highest, 2,878 m): off at both points; GeoNames' Cima Moiazza Sud, of the stated height, lies
+  860 m from Wikidata's point. Join it there (as Huetstock in stage 5), or leave?
+
+**Other maps.** Rebuilt after both parts. The Atlas's, Africa's and South America's peaks files are byte for byte
+unchanged (Ceuta, Melilla and the Canaries took no entry). Asia's differ only where it shares peaks with Europe (the
+Caucasus and Urals): 135,684 → 135,596 peaks; 89 IDs gone, each a merge also made on Europe's map; 1 new (Gora
+Kukurtli-Kolbashi, cut from Kukurtlu); 23 renamed by the merges (Donguzorun now shows as Babis Mta, its item's English
+label and English Wikipedia's title; Gora Gadyl as Gora Bashkara; Gora Lyolbar as Lalveri…); 18 moved (Kukurtlu,
+Gora Semenov-Bashi, Bolshoy Bermamyt, Kheva…); 26 heights now shown or changed; 4 ranges' five highest changed (Gora
+Kukurtli-Kolbashi enters three); no range's highest point changed. One Asia-only peak, Arsiani, changed its first zoom
+only (8.5 for 9), because Kanli Dağı beside it was merged with Kanli and moved 1.5 km.
+
+**Tests.** `tests/test_europe_peaks_lesser.py` and `tests/test_europe_peaks_1_2km.py`; the whole suite passes (150).
+
+**IDs.** `feature_ids.csv` is not committed; the 21 new features (f298414 onwards in the trial builds) get their IDs
+when the map is built again after merging. The Asia comparison above was made with Europe built first.
+
+**Commits.** 2d9e2df (part A), ac01cfd and f128976 (part B), on `cleanup-europe-peaks`, not pushed.
+
+## Stage 8: terrain points with a real article, a terrain review, rivers with 20 to 29 sitelinks (2026-10-06)
+
+The owner's choices (2026-10-06), in a round of clean-ups on every continent: the stricter rule for terrain points on the Europe map, the terrain review Asia and South America had, and the rivers with 20 to 29 sitelinks left in stage 6, by the same method.
+
+### Terrain points need a real Wikipedia article
+
+The rule chosen for Africa (ADR 0009, stage 4: an article in a Wikipedia other than Cebuano's, whose articles on these features a bot made from GeoNames) is set for Europe (`min_wikipedias: 1` in `regions.yaml`). Europe's terrain snapshot, fetched again on 2026-10-06 with "mul" labels (ADR 0012, stage 12), already lists each item's Wikipedias, so nothing had to be fetched for it. It takes out the three points stage 1 named, each with a Cebuano bot article and a Wikimedia Commons category as its only sitelinks:
+
+| point | Wikidata | sitelinks | Wikipedias |
+|---|---|---|---|
+| Llanos de Líbar (plain, Cortes de la Frontera, Spain) | Q23984630 | 2 | ceb |
+| Fellaheiði (plateau, east Iceland) | Q27007177 | 2 | ceb |
+| Hautes Chaumes of Moussey (plateau, Vosges) | Q31679695 | 2 | ceb |
+
+None is a well-known feature. `terrain.json` lists them under `stats.points_left_out_few_wikipedias`. Seen: the snapshot's `wikipedias` also lists Abstract Wikipedia ("abstract"), which the rule counts as a Wikipedia; no Europe point is kept only by it.
+
+### Terrain review
+
+All 379 features of the 2026-10-06 build were read against their Wikidata items (classes, descriptions, labels, "part of"), the Wikipedia articles linked to them, GeoNames' records and Natural Earth's own fields, and checked by rule as Asia's were (ADR 0010, stage 5): pairs of labels within 40 km sharing a name word or within 2 km, points inside outlines, names or descriptions whose type word contradicts the class, terrain items also drawn as peaks (same Wikidata item, or a peak of a similar name within 5 km), terrain items inside or beside a GMBA range of the same name, and each point against the coordinate of its Wikipedia article (288 compared; none is misplaced as the Kumtag Desert was: the largest gap, the Haller Ebene's 107 km, is English Wikipedia's coordinate being wrong). Each change below follows an earlier stage's rule for the same kind of case, cited in its entry in `terrain_overrides.yaml` (`checked: 2026-10-06`):
+
+- **Not drawn (6).** Lake Mattmark, a reservoir (as Laguna Miñiques, a lake); the Ust' Pinega Formation, an Ediacaran rock formation (not a landform, as the Pampa Pabellón tailings); Sredorek, a village whose articles are all about the village, drawn at a second Wikidata point 47 km away (as Pampa Aullagas and Papel Pampa); Le Parmelan, the Plateau de Beauregard and Sarajevo's Ozren, mountains Wikidata also classes as plateaus, which are already drawn as peaks from the same items (as Sierra de Sol; the first two even under the same internal ID).
+- **Classes (2).** Dolný vrch and Koniarska planina, karst plateaus ("planina") of the Slovak Karst that Wikidata classes as plains: plateaus (as the Ob Plateau).
+- **Natural Earth outlines linked (2).** Natural Earth's "Baltic Plains" outline (113,250 km², the coastal lowlands of Estonia, Latvia and Lithuania) has no Wikidata ID and the wrong English name, "North-Estonian Coastal Plain" (its German name is the East European Plain's); its own, French and Russian names are the Baltic Lowland, Wikidata Q16688137, whose point lies inside it. Its Stavropol Upland outline (41,465 km²) has no Wikidata ID; Q2316805 is the Stavropol Upland (14 sitelinks, classed upland, so Natural Earth's class Plateau stays). Both linked by `wikidata` entries, as the Manchurian Plain and the Kazakh Uplands in Asia; the first is named "Baltic Plains", Natural Earth's own name, since the item has no English or French label.
+- **Names (6).** "Category:Ostrauer Scheibe" (a Commons page title) as Ostrauer Scheibe, its German label; "Santa Eugènia de Berga, Catalonia" (a municipality's name on the item for the natural region) as Plain of Vic, English Wikipedia's title; "Tavoliere salentinno" (misspelt) as Tavoliere salentino; "Federation of the Seven Communities" (the historical federation, on the item for the plateau) as Altopiano dei Sette Comuni, its Italian label; "Blidinje Nature Park" as Blidinje, its "mul" and French label (English Wikipedia: "Blidinje plateau"), as Salar del Huasco; and the Baltic Plains above.
+- **A plateau that is also a GMBA range (1).** The Antrim Mountains (Antrim Hills; Wikidata classes the item as a plateau, English Wikipedia as a range) are GMBA's Antrim Plateau, 3 km from the item's point. GMBA links its range to an Antrim Plateau in Western Australia (Q21897086), so the two share no Wikidata ID; a `range` entry links them, as Zomba and Tagant in Africa. Other plateaus that Wikidata also classes as ranges or mountains (Regglberg, Tschögglberg, Hrušica, the Javornik Hills, Mežakla, Banjšice, Bijela Gora, Stuorraguolban, the Kraków-Częstochowa Upland, the High Fens) lie inside larger GMBA ranges or none, with no GMBA range of their own: kept, as Hachimantai in Asia.
+- **Stated values hidden (1).** Kroppefjäll's areas of 8, 10 and 1 km², the forest, land and water parts of the nature reserve, which the build read as areas of the whole (11 km², kept), as Lençóis Maranhenses's.
+
+**Checked and kept**, with the rule: Fagradalsfjall and Brennisteinsfjöll (volcanoes Wikidata also classes as plateaus, not in the peak data: as Hachimantai); Slavonia, Lubusz Land, Teltow, Barnim and the Sarcidano (historical regions Wikidata also classes as plains or plateaus: as Kordofan and Barlovento); Zominthos and the Kops Plateau (plateaus with archaeological sites); the Plateau d'Assy, Katharo, the Alpe del Vicerè, Piani d'Erna and Piani di Artavaggio (plateaus Wikidata also classes as settlements or frazioni, whose articles describe the plateau); Kambos on Chios (Greek Wikipedia describes the plain); the Pannonian Basin, Great Hungarian Plain and Puszta, the North European and North German Plains, the Meseta and its two halves, the Causses and the single causses, Ekeberg and Ekebergsletta (different features, or a part beside its whole, as the Amazon basin and lowland); Geitlandshraun, a lava field Wikidata classes as a desert (French Wikipedia: "un désert de lave"); the Lieberose, Błędów, Siedlec and Starczynów deserts (open sand areas their names and articles call deserts).
+
+**Seen, not changed:** the two Dniester Hills: Q5285859 ("Dniester Hills" in English, Podișul Nistrului, the Dniester Plateau, in Romanian) and Q14426322 (the Northern Moldavian Plateau, whose English Wikipedia article is titled "Dniester Hills"); both are drawn under different names. Many Russian, Belarusian and Ukrainian items carry GeoNames-style transliterations as English labels (Polotskaya Nizina, Sarpinskaya Nizmennost', Zilairskoye Plato); not renamed. Velika Rudoka, a summit of the Šar Mountains: see the held list. Montagne de Suerme's stated area (38.27 ha, a protected area's) shows as 0 km² after rounding. GMBA's Antrim Plateau is linked to an Australian plateau (Q21897086): a mountains-data error, not fixed here.
+
+**Snapshot.** The two linked items are fetched only because an outline names them, so Europe's terrain snapshot was taken again (2026-10-06): 1,069,677 bytes before, 1,070,172 after (sha256 ff600ded7ebc01af733acd91b20ace2a79f5165cea61704dcc8d604a75445704), recorded in `manifest.yaml`. Nothing else in it changed what the build draws.
+
+**Result:** 379 features before, 370 after (3 points left out by the Wikipedia rule, 6 not drawn by the review): 13 outlined, 357 points; 185 plateaus, 175 plains, 10 deserts. The Stavropol Upland now has its Wikidata facts (14 sitelinks, Russia) and shows from zoom 4. The other maps' terrain files are byte for byte the same.
+
+**Held for the owner:**
+- *Velika Rudoka* (Q20568528), a summit of the Šar Mountains on the Kosovo–North Macedonia border, is drawn as a plateau: Wikidata classes the item as a plateau, and its peak record is left out because GeoNames files it (786200) as a plateau (PLAT). Options: drop it from terrain and add it as a peak (a new kind of entry), or keep it as it is.
+- *Hrgud* (Q3443036, Bosnia and Herzegovina), a mountain Wikidata classes as a plain; it is not drawn as a peak. Options: drop it (no rule draws a peak from terrain data), or keep it.
+- *Fucine Lake* (Q914789) *and Feneos lake* (Q12880051), former lakes, now plains (English Wikipedia: the Fucine was drained in the 19th century), classed as plains under the lakes' names. Options: keep (they are plains now), rename to the plains' names (Piana del Fucino; Feneos plain), or drop.
+- *Somontano de Barbastro* (Q1367756), a comarca (administrative district) classed as a plain. Options: keep as a region (as Kordofan) or drop.
+- *Catalaunian Plains* (Q2955921), the ancient name of the plain of the battle of 451, near Châlons; perhaps the same land as the Champagne plain. Options: keep, or drop as a historical name.
+- *Small urban open spaces* classed as plains: Ekebergsletta (Q5350379, Oslo), Letná Plain (Q121080487, Prague), Arsk Field (Q1025310, Kazan). Options: keep, or drop as places in a city, not landforms.
+- *North European Plain outline* (Natural Earth): 2.06 million km², reaching 66° E, linked to the North European Plain item (Q560549) rather than the European Plain (Q877091), and labelled in Komi where the panel has no English. Options: leave, relink to the European Plain, or cut it at the Urals (a new kind of fix).
+- *Missing well-known features*: Salisbury Plain (Q1472049) is classed as calcareous grassland, so no query finds it. Options: add it by an `add` entry (new for Europe), or leave it out.
+
+### Rivers with 20 to 29 sitelinks
+
+Stage 6 traced every river with 30 or more sitelinks whose mouth is on Europe's land and that neither Natural Earth file draws; this stage takes those with 20 to 29 (owner's choice, 2026-10-06), by the same method: candidates from a Wikidata query (sitelinks, mouth points, basins, lengths; a mouth on Europe's focus land, as `gapfill_in` decides), mouths picked on HydroRIVERS by script in four ways (nearest outlet of the basin, walk down from Wikidata's source point, the last segment before the drawn river it flows into, the segment nearest the mouth point) and by hand where they disagreed, every trace measured against every drawn line, against the other new traces and against Natural Earth's lakes, and every trace checked by eye on a contact sheet (`checked: 2026-10-06`, `checked_by: claude`, a `note` wherever something was decided).
+
+**Candidates: 501** (the query of 2026-10-06; a provisional one of the same week gave 498, and three rivers, the Crasna, Cirocha and Žitava, went from 19 to 20 sitelinks between them). Four rivers have 30 or more sitelinks now but are not drawn: the Akhtuba (a distributary of the Volga), the Fontanka and Moyka (city channels) and the Nieuwe Maas (a delta channel), left out in stage 6 for those reasons.
+
+- **Traced: 458**, in one block at the end of `river_gapfill.yaml` (250 with 23 to 29 sitelinks, 208 with 20 to 22). Hand decisions: 77 mouths or sources set by hand, each with its note (rivers that end where they enter a reservoir or mouth lake, as ADR 0009 stage 5: the Bolshoy Cheremshan, Konka, Maly Irgiz, Yeruslan, Kubena, Tereshka, Ivalo, Trubizh, Kosva, Tiasmyn, Zay, Sit, Toce and others; rivers that start at their source lake's outlet: the Salaca, Polist, Würm; rivers whose larger branch upstream is a side river, so the line takes the river's own branch: the Kotorosl from Lake Nero, the Sele, Crathis, Wiltz, Ondava, Albula, Demer, Erne, Nera; Wikidata source points that are wrong or lie in another basin: the Idrijca, Vefsna, Verzasca).
+- **Drawn already by a Natural Earth line under another river's name: 7.** Parts moved to the river they are (`split`, as the Tara and the Black Drin in stage 6): the Gudbrandsdalslågen (the first part of the Vorma line, Lesja to Lake Mjøsa), the Ruza (the second part of the Moskva line), the Drammenselva (a part of the Begna line), the Vytegra (the Kovzha line north of the watershed), the Österdal River (the Dalälven lines above Djurås, five entries) and the Bolva (the Desna line above Bryansk); and the Europe file's "Narcea" line, which is the Nalón (relinked). These rivers are not traced.
+- **Natural Earth pieces dropped: 13.** Pieces beyond a river's mouth, now drawn by a new trace or by the river they run down: the Glan's (down the Nahe), the Sacco's (down the Liri and Garigliano), the Grote Gete's (down the Gete, Demer, Dyle and Rupel), the Piedra's (down the Jalón), the Ouanne's (down the Loing), the Salto's (down the Velino and Nera), the Auvézère's (down the Isle), the Annalee's (three pieces of the Erne) and the Kovzha line's centreline across Lake Onega; the Limmat line's Linth canal part (the Linth's trace draws it); and the Rhine line's Vorderrhein part, dropped and the Vorderrhein traced, as the Breg in stage 6.
+- **Left out: 34**, by kind: delta channels, distributaries, city channels and a strait (Donaukanal, Little Danube, Oude Maas, Noord, Hollands Diep, Great Neva, Nogat, Świna, Norrström, Tammerkoski; as the Nieuwe Maas); rivers whose course HydroRIVERS does not have or joins to another river (Crasna to the Someș and Mrežnica to the Dobra above their mouths, Jijia, Emscher, Tsna, Vodla, Wda, Olona, Suna, Pina, Abens, Gizeldon, Lanë, Ilisos, which shares the Cephissus's mouth, Rospuda, Tuntsajoki, Lauwers, Allia, Ibaizabal); short outflows of lakes Natural Earth does not draw, where the larger branch runs on through the lake (Ölfusá, Sog, River Corrib, Akerselva, Loiret).
+- **Held: 2** (below).
+
+A stage-6 entry fixed on the way: the Samara's trace ran 188 km up the Vovcha, its larger branch at their meeting (13,035 km² against 6,628). The Vovcha, a candidate here, is traced, and the Samara now takes its own branch from its head near Dobropillia (a point picked by hand; 243 km drawn, 320 km stated).
+
+**Measured and left.** Overlaps of 10 or 11 km with drawn lines, as stage 6 left such: the Bille with the Elbe at Hamburg, the Teberda with the Kuban, the Sava Dolinka with the Sava (Natural Earth's Sava line starts about 10 km up the Sava Dolinka). Many traces lie along unnamed Natural Earth lines, which are not drawn (the Oril for 165 km of one 237 km line; the Syun, Tiasmyn, Kosa, Pyoza, Usta, Vad, Savala and Para look the same): South America's stage 3 would link such lines, stage 6 did not, and this stage follows stage 6. Two items have no English label, the Topľa and the Odra (Croatia); the snapshot's "mul" labels name them.
+
+**Snapshot.** Europe's rivers snapshot was fetched again (2026-10-06), since the new rivers and the relinked items must be in it: 8,001,156 bytes before, 10,302,494 after (sha256 aeefe6aff0de4f15ff477fded91604ec24d0e538f6ba1a212c84d08045170773), recorded in `manifest.yaml`. It lists 24,289 items against 18,632: 5,661 added (the new rivers and their tributaries), 4 gone (tributaries of the Narcea, no longer fetched since no line is the Narcea), and 666 items' records changed upstream since the morning's fetch of stage 12 (the Samur's sitelinks, 38 to 39, is the only change the build shows).
+
+**Result.** 670 rivers before, 1,134 after: 466 to 472 from Natural Earth (the Narcea gone, the Nalón and the six moved rivers added), 204 to 662 traced. 157 rivers list new tributaries; six take a new river as their parent (the Swale the Ure, the Uzh the Laborec, the Barduelva the Målselva, the Someșul Cald the Someșul Mic, the Otta the Gudbrandsdalslågen, the Jiloca the Jalón). No new river reaches another map: the Atlas, Africa, Asia and South America river files are byte for byte the same.
+
+**Held for the owner:**
+- *Angrapa* (Q5613, 28 sitelinks). Its trace runs 68 km along the Europe file's line that stage 6 relinked to the Pissa, which starts near Gołdap, not at the Pissa's source: that line looks like the Gołdapa and the lower Angrapa. Options: cut the line where the Pissa joins and give the lower part to the Angrapa (then trace the Angrapa above it), or leave both as they are.
+- *Vorkuta* (Q1199347, 27 sitelinks). HydroRIVERS joins it to Natural Earth's Usa line 93 km above Wikidata's mouth point. Options: trace it to where HydroRIVERS joins it (Wikidata's point is then wrong, as the Okpara's in Africa), or leave it out.
+
+**Merge (2026-10-06).** The clean-up stages of this date on all four maps were built side by side, one task per branch (eight: Africa's far-drawn peaks and the Kagera; Asia's lesser duplicates with the terrain rule, and its peaks 1 to 2 km off; Europe's peaks, and its terrain and rivers; South America's lesser duplicates with the Salí, and its peaks 1 to 2 km off), all from the commit after ADR 0012 stage 12, and merged one by one. Internal IDs were assigned after the merge, by rebuilding every map in turn (the ID file gains 966 lines), so no two branches could hand out the same number. Where two branches reviewed the same peaks (the Caucasus and the Urals are on the Asia and Europe maps), some entries were written twice: 48 `same_peak`, 13 `draw_at` and one `not_same_peak`. They agree, and are kept as written. The panel notes two branches both changed were joined by hand. Every map was rebuilt and compared feature by feature with its outputs before the merge: the changes are those the stages report, and the Atlas region's are two peaks moved (Jebel Ayachi, Mont Bissa, as Africa's stage 7 says) and the zooms they change. Tests: 196 passed. App (dev server, headless Chrome, 1600 × 950): each continent opens; Europe's Bílina and Gimone, traced in its stage 8, open their panels (Rivers › Elbe › Bílina, 82 km; Rivers › Garonne › Gimone, 136 km). The console's one warning is the peak icon's, as on every continent. On this map also: Asia's stage 11 merged 68 peaks in the Caucasus, Lesser Caucasus and Urals, and its stage 12 moved 13 there. The river and terrain snapshots fetched again for stage 8 (in that branch's own copy of the data) were copied into the main data unchanged; their bytes and sha256 are the manifest's. The Narcea is no longer drawn: the Natural Earth line linked to it is the Nalón (stage 8), and the Narcea itself is not traced.
