@@ -5551,8 +5551,15 @@ rivers:
   - wikidata: Q1047677
     name: Samara River
     mouth: 20413724
-    checked: 2026-10-01
+    source: [37.2042, 48.4562]
+    source_by_hand: true
+    checked: 2026-10-06
     checked_by: claude
+    note: >-
+      Clean-up 2026-10-06, europe-terrain: traced in stage 6 up the larger branch, which at the Vovcha's
+      mouth is the Vovcha (13,035 km² against 6,628), so the line ran 188 km along the Vovcha, traced now
+      from its own source point. Wikidata has no source point for the Samara; the line takes its own
+      branch from its head near Dobropillia (a point picked by hand); 243 km drawn, 320 km stated.
   - wikidata: Q640263
     name: Ardèche
     mouth: 20518895
@@ -7591,3 +7598,2909 @@ rivers:
       Traced up the larger branch from Wikidata's mouth point on the Tuira at El Real (0.2 km). It
       passes Lajas Blancas (GeoNames, 0.2 km) and the Canglón's mouth (0.3 km), and shares no
       segment with the Tuira's trace. 142 km drawn, 231 km stated.
+
+  # Clean-up 2026-10-06, europe-terrain: Wikidata rivers with 20 to 29 sitelinks whose mouth is on Europe's
+  # land and that neither Natural Earth file draws (owner's choice, 2026-10-06), by the method of ADR 0011
+  # stage 6: mouths picked by script and by hand, every trace measured against the drawn lines, the other
+  # new traces and Natural Earth's lakes, and checked by eye (each entry's note says what was decided).
+  - wikidata: Q461361
+    name: Amblève
+    mouth: 20362035
+    source: [6.2059, 50.3524]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q224686
+    name: Bolshoy Cheremshan
+    mouth: 20266077
+    source: [52.0614, 54.3333]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Kuybyshev Reservoir (Natural Earth's lake), as rivers end where they
+      enter a lake; HydroRIVERS runs on along its old course.
+  - wikidata: Q316393
+    name: Brigach
+    mouth: 20427640
+    source: [8.2808, 48.1067]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q3358068
+    name: Dospat
+    mouth: 20582798
+    source: [23.7981, 41.895]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1577326
+    name: Istra
+    mouth: 20237605
+    source_not_used: [36.5928, 56.33]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 10.8 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q279943
+    name: Lužnice
+    mouth: 20392296
+    source: [14.7372, 48.5956]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q168696
+    name: Nahe
+    mouth: 20374795
+    source: [7.0258, 49.5408]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1635431
+    name: Navesti River
+    mouth: 20189528
+    source: [25.7876, 58.8024]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q499668
+    name: Nidelva
+    mouth: 20106714
+    source: [10.528, 63.2577]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q989796
+    name: Obra
+    mouth: 20308516
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q642694
+    name: Otra
+    mouth: 20195605
+    source: [7.4274, 59.62]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1460130
+    name: Pyana
+    mouth: 20239359
+    source: [45.8328, 55.0753]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1127173
+    name: Rance
+    mouth: 20410742
+    source: [-2.5383, 48.2964]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Rance at the head of its estuary; Wikidata's mouth point lies 11 km on, at
+      Saint-Malo.
+  - wikidata: Q10675
+    name: River Lea
+    mouth: 20335509
+    source: [-0.4612, 51.9103]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q19700
+    name: River Taff
+    mouth: 20336717
+    source: [-3.4667, 51.8876]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q19699
+    name: River Usk
+    mouth: 20334067
+    source_not_used: [-3.7181, 51.9008]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies on a stream that drains west to Carmarthen Bay in HydroRIVERS, so
+      the line takes the larger branch upstream from the mouth at Newport.
+  - wikidata: Q904765
+    name: Sana
+    mouth: 20502929
+    source: [16.834, 44.3174]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1421605
+    name: Seret
+    mouth: 20408311
+    source: [25.1122, 49.8044]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1415681
+    name: Suceava River
+    mouth: 20440266
+    source: [25.1217, 47.7183]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q45094
+    name: Svitava
+    mouth: 20394695
+    source: [16.4361, 49.7886]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q177480
+    name: Tauber
+    mouth: 20380164
+    source: [10.1149, 49.25]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14339
+    name: Thur
+    mouth: 20438000
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q221200
+    name: Wisłoka
+    mouth: 20367230
+    source: [21.3919, 49.4369]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q300661
+    name: Aa River
+    mouth: 20348943
+    source: [1.9342, 50.6069]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2469194
+    name: Aidar
+    mouth: 20405448
+    source: [38.8609, 50.2209]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1254708
+    name: Drawa
+    mouth: 20299676
+    source_not_used: [16.1492, 53.7194]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 6.0 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q1164831
+    name: Dubna
+    mouth: 20219731
+    source: [38.5273, 56.4667]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q876978
+    name: Gail
+    mouth: 20465984
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q287568
+    name: Garigliano
+    mouth: 20586437
+    source: [13.8629, 41.4098]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1364331
+    name: Ilet
+    mouth: 20235773
+    source: [49.6483, 56.6794]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1598984
+    name: Jihlava
+    mouth: 20400638
+    source: [15.2794, 49.2623]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q776961
+    name: Kalchyk
+    mouth: 20451692
+    source: [37.1389, 47.3556]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1160441
+    name: Meurthe
+    mouth: 20405071
+    source: [7.0139, 48.0569]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1950176
+    name: Motława
+    mouth: 20264246
+    source: [18.7053, 54.0669]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1126328
+    name: Mulyanka
+    mouth: 20198589
+    source: [56.4002, 57.7668]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2028483
+    name: Orb
+    mouth: 20540976
+    source: [3.2486, 43.8297]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q318762
+    name: Our
+    mouth: 20376460
+    source: [6.3458, 50.3772]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's basin (187 km²) is far below HydroRIVERS' 681 km² at the mouth.
+  - wikidata: Q387736
+    name: River Don
+    mouth: 20211501
+    source: [-3.3329, 57.1457]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q195364
+    name: River Eden
+    mouth: 20251984
+    source_not_used: [-2.2964, 54.3897]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies on a stream that drains east in HydroRIVERS, so the line takes the
+      larger branch upstream from the Solway Firth. Wikidata's basin (51.82 km²) is far below
+      HydroRIVERS' 2,331 km².
+  - wikidata: Q1434473
+    name: Rupel
+    mouth: 20345609
+    source: [4.4197, 51.0736]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1327760
+    name: Sestra
+    mouth: 20162708
+    source: [30.0733, 60.359]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1514215
+    name: Sim
+    mouth: 20261078
+    source: [57.7372, 54.7214]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q619805
+    name: Stryi River
+    mouth: 20388252
+    source: [23.2762, 48.7804]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q516459
+    name: Sutla
+    mouth: 20483640
+    source: [15.7971, 46.2517]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q854899
+    name: Sysola
+    mouth: 20136030
+    source: [51.8283, 59.9314]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1464330
+    name: Trebišnjica
+    mouth: 20549611
+    source: [18.4971, 42.7334]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q255784
+    name: Verdon
+    mouth: 20530164
+    source: [6.5475, 44.3217]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q707598
+    name: Vesdre
+    mouth: 20359438
+    source: [6.2167, 50.59]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q639374
+    name: Wupper
+    mouth: 20347148
+    source: [7.5972, 51.0953]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1342701
+    name: Zhizdra
+    mouth: 20266595
+    source: [34.6575, 53.859]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q153394
+    name: Ahr
+    mouth: 20360061
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q20360
+    name: Arga
+    mouth: 20563415
+    source: [-1.467, 43.0316]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q702925
+    name: Arroux
+    mouth: 20468255
+    source: [4.5561, 47.1483]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q71530
+    name: Aterno-Pescara
+    mouth: 20560092
+    source: [13.2529, 42.5196]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q854608
+    name: Bečva
+    mouth: 20387654
+    source: [17.9544, 49.47]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2911647
+    name: Bosut
+    mouth: 20504989
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q945287
+    name: Bârlad River
+    mouth: 20489722
+    source: [27.0689, 46.8276]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1472085
+    name: Iijoki
+    mouth: 20065206
+    source: [29.3218, 65.8196]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1473998
+    name: Kondurcha
+    mouth: 20282978
+    source: [51.5791, 54.4077]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1146058
+    name: Kotorosl
+    mouth: 20203703
+    source: [39.4312, 57.1646]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and HydroRIVERS' larger branch runs on through Lake Nero and up
+      the Sara (214 km); the line starts in Lake Nero, the Kotorosl's source (a point picked by hand
+      where HydroRIVERS' Sara meets the lake's outflow), 104 km (Wikidata 126 km).
+  - wikidata: Q852308
+    name: Laborec
+    mouth: 20411571
+    source: [21.8045, 49.3782]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q283969
+    name: Lambro
+    mouth: 20500667
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14335
+    name: Linth
+    mouth: 20448700
+    source: [8.9606, 46.8499]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q519866
+    name: Mat
+    mouth: 20576902
+    source: [20.1538, 41.4361]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1756535
+    name: Minija
+    mouth: 20244527
+    source: [22.2585, 55.8414]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1142038
+    name: Mūša
+    mouth: 20226281
+    source_not_used: [23.2169, 56.2106]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 6.0 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q736290
+    name: Ombrone
+    mouth: 20555522
+    source: [11.5056, 43.3714]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q644669
+    name: Ondava
+    mouth: 20413012
+    source: [21.3667, 49.425]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point (21.34 E 49.43 N) drains to the Topľa in HydroRIVERS, and a trace from
+      it ran down the Topľa; the line starts at the head of the Ondava's own branch, 1.4 km from
+      Ondavka (a point picked by hand), and passes Svidník (0.2 km) and Stropkov (0.6 km), 128 km
+      (Wikidata 146 km).
+  - wikidata: Q577026
+    name: Opava
+    mouth: 20377412
+    source: [17.3797, 50.1256]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q667106
+    name: Osyotr
+    mouth: 20251619
+    source: [37.8229, 54.4285]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1784849
+    name: Pronya
+    mouth: 20264194
+    source: [39.0126, 53.9599]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q19722
+    name: River Nene
+    mouth: 20300952
+    source: [-1.2103, 52.2318]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q700453
+    name: Saalach
+    mouth: 20432875
+    source: [12.4717, 47.3611]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2465149
+    name: Sava Bohinjka
+    mouth: 20471830
+    source: [13.8866, 46.2782]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2492884
+    name: Smotrych River
+    mouth: 20409981
+    source: [26.7577, 49.3317]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q426309
+    name: Spercheios
+    mouth: 20638951
+    source: [21.9305, 38.9612]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2160
+    name: Vologda River
+    mouth: 20175961
+    source: [38.9292, 59.4722]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1708483
+    name: Wiltz
+    mouth: 20375226
+    source: [5.7167, 50.0]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and at Kautenbach HydroRIVERS' larger branch is the Clerve (225
+      km² against 201), drawn as its own river; the line takes the Wiltz's own branch from its head in
+      Belgium (a point picked by hand), 33 km (Wikidata 42 km).
+  - wikidata: Q185615
+    name: Cem River
+    mouth: 20562256
+    source: [19.7108, 42.5189]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q660005
+    name: Crathis
+    mouth: 20620771
+    source: [16.4042, 39.2896]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and at Cosenza HydroRIVERS' larger branch is the Busento (142 km²
+      against 134); the line takes the Crati's own branch from the east, from the head of its larger
+      branch in the Sila (a point picked by hand).
+  - wikidata: Q1127096
+    name: Drac
+    mouth: 20500981
+    source: [6.4158, 44.655]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q788452
+    name: Dragonja
+    mouth: 20493353
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q20380
+    name: Jalón River
+    mouth: 20575381
+    source: [-2.4244, 41.0928]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1714829
+    name: Jägala River
+    mouth: 20172967
+    source: [25.7373, 59.1137]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1462981
+    name: Kolva
+    mouth: 20053980
+    source: [58.0047, 68.2047]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1742282
+    name: Konka River
+    mouth: 20436233
+    source: [36.4461, 47.33]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Kakhovka Reservoir as Natural Earth's lakes layer draws it (drained
+      since 2023); HydroRIVERS runs on along its old course.
+  - wikidata: Q1137565
+    name: Lama
+    mouth: 20223936
+    source: [36.1877, 55.9592]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q674219
+    name: Lepenac
+    mouth: 20569330
+    source: [20.8702, 42.2048]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q249062
+    name: Loing
+    mouth: 20415330
+    source: [3.2328, 47.5533]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q258400
+    name: Loisach
+    mouth: 20428327
+    source: [10.8723, 47.3715]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q13055910
+    name: Maly Irgiz
+    mouth: 20317268
+    source: [49.3602, 52.4871]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Saratov Reservoir (Natural Earth's lake); HydroRIVERS runs on along its
+      old course.
+  - wikidata: Q510480
+    name: Medveditsa
+    mouth: 20212139
+    source: [35.1817, 57.5475]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1753659
+    name: Oster River
+    mouth: 20350145
+    source: [32.6906, 50.9575]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1362517
+    name: Ostravice
+    mouth: 20377622
+    source: [18.4676, 49.455]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q299994
+    name: Oyat
+    mouth: 20156468
+    source: [35.3406, 60.4081]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1243742
+    name: Panaro
+    mouth: 20506246
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1570197
+    name: River Don
+    mouth: 20281063
+    source: [-1.762, 53.519]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1426007
+    name: Salaca
+    mouth: 20201626
+    source: [25.1562, 57.7937]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Starts at the outlet of Lake Burtnieks, its source lake (Natural Earth's lake); HydroRIVERS'
+      first segment lies in the lake.
+  - wikidata: Q247494
+    name: Serchio
+    mouth: 20529851
+    source: [10.3297, 44.2708]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1248298
+    name: Sesia
+    mouth: 20500666
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1075168
+    name: Someșul Mic
+    mouth: 20451096
+    source: [23.362, 46.739]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2416434
+    name: Sudost
+    mouth: 20314107
+    source: [33.7841, 53.3481]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1225928
+    name: Sèvre Niortaise
+    mouth: 20472769
+    source: [-0.1025, 46.2922]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1785181
+    name: Tosna
+    mouth: 20168101
+    source: [30.7914, 59.0467]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q391098
+    name: Tsilma
+    mouth: 20061255
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends at the Pechora below Ust-Tsilma; the last 10 km are below the Pizhma's mouth.
+  - wikidata: Q14608
+    name: Tâmega River
+    mouth: 20589693
+    source: [-7.5464, 42.1232]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q600166
+    name: Urup
+    mouth: 20509771
+    source: [40.9764, 43.6764]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q15653
+    name: Vouga River
+    mouth: 20598967
+    source: [-7.5721, 40.8647]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Vouga where it enters the Ria de Aveiro; Wikidata's mouth point lies 12 km
+      on, at the lagoon's outlet.
+  - wikidata: Q395784
+    name: Agout
+    mouth: 20529352
+    source: [2.9342, 43.6544]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q169766
+    name: Barcău River
+    mouth: 20454949
+    source: [22.1171, 47.2824]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      The Barcău is the Berettyó in Hungary. Wikidata's basin (2,025 km²) is below HydroRIVERS' 7,872
+      km² at the mouth.
+  - wikidata: Q14340
+    name: Birs
+    mouth: 20440572
+    source: [7.1953, 47.2136]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q745809
+    name: Blavet
+    mouth: 20432951
+    source: [-3.2442, 48.4486]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q161455
+    name: Dahme
+    mouth: 20311100
+    source_not_used: [13.4742, 51.8269]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 24.8 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q670414
+    name: Dora Riparia
+    mouth: 20502093
+    source: [6.7408, 44.9136]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1259101
+    name: Drino
+    mouth: 20608334
+    source: [20.3709, 39.911]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q701645
+    name: Düssel
+    mouth: 20343288
+    source: [7.0769, 51.2969]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1349493
+    name: Erdre
+    mouth: 20449278
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q522489
+    name: Evinos
+    mouth: 20650134
+    source: [22.124, 38.6929]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q649519
+    name: Golo
+    mouth: 20559005
+    source: [8.8683, 42.3353]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1574679
+    name: Idrijca
+    mouth: 20477044
+    source_not_used: [13.8834, 46.0166]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies by a side stream that joins 3 km above the mouth (a trace from it
+      measured 24 km); the line takes the larger branch upstream, 54 km (Wikidata 60 km).
+  - wikidata: Q3346
+    name: Ilmenau
+    mouth: 20286066
+    source: [10.5537, 52.9476]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2279699
+    name: Insar
+    mouth: 20257416
+    source: [44.5356, 53.9431]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1276917
+    name: Kilmez
+    mouth: 20215700
+    source: [52.5272, 57.6239]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2560306
+    name: Kunya
+    mouth: 20212280
+    source: [30.9842, 56.1572]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q3436243
+    name: Ledava
+    mouth: 20467754
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 4 km from a stream of the Mur's own basin; the line takes the
+      larger branch upstream from where the Ledava meets the Kobiljski potok, 1 km above the Mur.
+  - wikidata: Q14558
+    name: Lima River
+    mouth: 20575882
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2639341
+    name: Luhan
+    mouth: 20408768
+    source: [38.1228, 48.3164]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q692549
+    name: Magra
+    mouth: 20523422
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q653678
+    name: Metauro
+    mouth: 20528672
+    source: [12.2966, 43.6593]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1464482
+    name: Munster Blackwater
+    mouth: 20323107
+    source: [-9.241, 52.192]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q932761
+    name: Nera
+    mouth: 20560276
+    source: [13.1833, 42.8896]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and at Terni HydroRIVERS' larger branch is the Velino; the line
+      takes the Nera's own branch from its head above Castelsantangelo sul Nera (a point picked by
+      hand), 106 km (Wikidata 116 km).
+  - wikidata: Q904509
+    name: Nerl
+    mouth: 20229325
+    source: [38.7867, 56.9744]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q799468
+    name: Nugush
+    mouth: 20294181
+    source: [57.4408, 53.688]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1189970
+    name: Pakhra
+    mouth: 20241977
+    source: [36.8053, 55.4592]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2071851
+    name: Parsęta
+    mouth: 20268602
+    source: [16.586, 53.7209]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2055907
+    name: Pasłęka
+    mouth: 20262823
+    source: [20.3456, 53.604]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2276055
+    name: Polist
+    mouth: 20197350
+    source: [30.3937, 57.2312]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Starts at the outlet of Lake Polisto, its source lake (Natural Earth's lake); HydroRIVERS' first
+      segment lies in the lake.
+  - wikidata: Q1503349
+    name: Radbuza
+    mouth: 20380173
+    source: [12.6985, 49.4969]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q868968
+    name: River Conwy
+    mouth: 20289005
+    source: [-3.8164, 52.9951]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2557007
+    name: River Nith
+    mouth: 20251041
+    source: [-4.3045, 55.3233]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2119511
+    name: Ropotamo
+    mouth: 20563801
+    source: [27.4467, 42.1861]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q927195
+    name: Soła
+    mouth: 20371917
+    source_not_used: [19.0547, 49.4908]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 65.5 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q1514207
+    name: Tyosha
+    mouth: 20240093
+    source: [44.4958, 54.9708]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q978571
+    name: Uvac
+    mouth: 20532823
+    source: [19.881, 43.2284]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1415694
+    name: Uvod
+    mouth: 20225272
+    source: [40.459, 57.1364]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS joins the Uvod to the Klyazma 12 km above Wikidata's mouth point.
+  - wikidata: Q1074370
+    name: Vipava
+    mouth: 20483182
+    source: [13.9635, 45.8448]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1773449
+    name: Vit
+    mouth: 20532843
+    source: [24.4781, 42.7611]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1519869
+    name: Yeruslan
+    mouth: 20364392
+    source: [47.7719, 51.3102]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Volgograd Reservoir (Natural Earth's lake); HydroRIVERS runs on along
+      its old course.
+  - wikidata: Q1810813
+    name: Łeba
+    mouth: 20255634
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q585833
+    name: Blies
+    mouth: 20395421
+    source: [7.0461, 49.5297]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2466394
+    name: Chagodoscha
+    mouth: 20181523
+    source: [34.198, 59.4589]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q568686
+    name: Corrèze
+    mouth: 20500105
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1238549
+    name: Dommel
+    mouth: 20330688
+    source: [5.4445, 51.1292]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1263309
+    name: Dubysa
+    mouth: 20249668
+    source: [23.1312, 55.8639]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1311008
+    name: Eisch
+    mouth: 20381042
+    source: [5.852, 49.6066]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q688240
+    name: Emme
+    mouth: 20449575
+    source: [7.9144, 46.7589]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q990106
+    name: Epte
+    mouth: 20396784
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q534813
+    name: Essonne
+    mouth: 20410065
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1624768
+    name: Hollandse IJssel
+    mouth: 20325247
+    source: [5.0908, 52.0325]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q708447
+    name: Hunte
+    mouth: 20290313
+    source: [8.3425, 52.26]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q267911
+    name: Ilz
+    mouth: 20409452
+    source: [13.4124, 48.9385]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2493333
+    name: Iren
+    mouth: 20208941
+    source: [56.9192, 56.4726]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q935535
+    name: Isle
+    mouth: 20505587
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q786845
+    name: Iza River
+    mouth: 20428494
+    source: [24.4514, 47.6334]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1332574
+    name: Jūra
+    mouth: 20250078
+    source: [21.7821, 55.746]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1570703
+    name: Kubena
+    mouth: 20170230
+    source_not_used: [40.2284, 60.9502]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters Lake Kubenskoye; HydroRIVERS runs on across the lake.
+  - wikidata: Q260422
+    name: Lesse
+    mouth: 20368508
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q869635
+    name: Mera
+    mouth: 20476817
+    source: [9.5711, 46.3972]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1197635
+    name: Mezha
+    mouth: 20237957
+    source: [32.9766, 56.5132]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1029502
+    name: Moloma
+    mouth: 20192457
+    source: [46.9331, 59.8331]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q704800
+    name: Mže
+    mouth: 20379427
+    source: [12.4871, 49.8415]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1777582
+    name: Ner
+    mouth: 20319188
+    source: [19.5899, 51.7151]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q706133
+    name: Nidda
+    mouth: 20371235
+    source: [9.2341, 50.532]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2369669
+    name: Okhta
+    mouth: 20165255
+    source: [30.1209, 60.304]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q3330
+    name: Oste
+    mouth: 20276069
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q945377
+    name: Ourcq
+    mouth: 20398120
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2087477
+    name: Pasha
+    mouth: 20156467
+    source: [34.5328, 60.0331]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1509279
+    name: Pechenga
+    mouth: 20010838
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1233866
+    name: Pineios
+    mouth: 20660435
+    source: [21.6444, 37.7858]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q304530
+    name: Pizhma
+    mouth: 20204004
+    source_not_used: [46.8894, 57.6097]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 5.1 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q2415273
+    name: Pola
+    mouth: 20197789
+    source: [31.9703, 57.0221]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS joins the Pola to the Lovat 15 km above Wikidata's mouth point on Lake Ilmen.
+  - wikidata: Q1421535
+    name: Pra
+    mouth: 20256830
+    source: [40.1551, 55.3589]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q584856
+    name: Prahova River
+    mouth: 20509949
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2324221
+    name: Pshish
+    mouth: 20503379
+    source: [39.5062, 44.1774]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q522077
+    name: Pčinja
+    mouth: 20573195
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q695498
+    name: Gurk
+    mouth: 20465063
+    source_not_used: [13.9498, 46.9099]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 5.6 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q374873
+    name: River Dart
+    mouth: 20365195
+    source: [-3.8757, 50.5425]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q47901
+    name: River Irwell
+    mouth: 20285314
+    source: [-2.1969, 53.7317]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q183161
+    name: River Kelvin
+    mouth: 20235262
+    source: [-3.9954, 55.9844]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2987365
+    name: River Kennet
+    mouth: 20337215
+    source: [-1.8451, 51.5028]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q114319
+    name: River Ribble
+    mouth: 20277784
+    source: [-2.3219, 54.1828]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2002578
+    name: Schugor
+    mouth: 20089543
+    source: [59.2353, 63.1859]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q599492
+    name: Seille
+    mouth: 20395418
+    source: [6.7961, 48.7247]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q937958
+    name: Sele
+    mouth: 20603584
+    source: [15.1667, 40.8292]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and where the Tanagro joins, HydroRIVERS' larger branch is the
+      Tanagro (1,800 km² against 323); the line takes the Sele's own branch from its head above
+      Caposele (a point picked by hand), 65 km (Wikidata 64 km).
+  - wikidata: Q1066857
+    name: Sitnica
+    mouth: 20550024
+    source: [21.1912, 42.4068]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1988475
+    name: Sochi
+    mouth: 20533113
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1515455
+    name: Słupia
+    mouth: 20259215
+    source_not_used: [17.912, 54.3234]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 23.1 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q1470306
+    name: Tereshka
+    mouth: 20325952
+    source: [47.2981, 52.9225]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Volgograd Reservoir (Natural Earth's lake); HydroRIVERS runs on along
+      its old course.
+  - wikidata: Q1721931
+    name: Thyamis
+    mouth: 20624344
+    source: [20.4706, 40.0349]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q517422
+    name: Tigoda
+    mouth: 20174641
+    source: [31.0, 59.0572]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2121259
+    name: Tirso
+    mouth: 20616866
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q678026
+    name: Tollense
+    mouth: 20273855
+    source: [13.1428, 53.4086]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1529011
+    name: Têt
+    mouth: 20554542
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2744506
+    name: Urumea River
+    mouth: 20539920
+    source: [-1.8476, 43.1413]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2092330
+    name: Vantaa River
+    mouth: 20160720
+    source_not_used: [24.8854, 60.7072]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 5.3 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q1313548
+    name: Vorona
+    mouth: 20339565
+    source: [43.5792, 53.2831]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q133452
+    name: Yeya River
+    mouth: 20463517
+    source: [40.6846, 45.9309]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q227187
+    name: Zrmanja
+    mouth: 20520341
+    source: [16.0845, 44.2052]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14661
+    name: Águeda River
+    mouth: 20591314
+    source: [-6.8556, 40.2672]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q305700
+    name: Abava River
+    mouth: 20212916
+    source: [23.0858, 56.7344]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q396520
+    name: Agri
+    mouth: 20609699
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q450584
+    name: Alz
+    mouth: 20420375
+    source: [12.48, 47.9328]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q644839
+    name: Argens
+    mouth: 20537272
+    source: [5.9072, 43.6542]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q791190
+    name: Basento
+    mouth: 20606737
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q542024
+    name: Baïse
+    mouth: 20519707
+    source: [0.3458, 43.085]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q68941
+    name: Bolshoy Ik
+    mouth: 20327430
+    source: [57.5653, 52.6856]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q907254
+    name: Brembo
+    mouth: 20490445
+    source: [9.9098, 46.039]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q991709
+    name: Buna
+    mouth: 20541341
+    source: [17.9043, 43.2569]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q852279
+    name: Busento
+    mouth: 20629592
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      At Cosenza the Busento and the Crati meet as branches of 142 and 134 km² in HydroRIVERS; the
+      Busento is the one from the south-west (its head near Monte Cocuzzo).
+  - wikidata: Q20619140
+    name: Bystry Tanyp
+    mouth: 20238651
+    source: [56.2207, 56.7576]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1032916
+    name: Canche
+    mouth: 20361196
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q928686
+    name: Cephissus
+    mouth: 20657602
+    source: [23.7775, 38.0898]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q8231
+    name: Emtsa
+    mouth: 20104514
+    source_not_used: [39.9353, 62.8869]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies on a stream that drains west to the Onega in HydroRIVERS, so the
+      line takes the larger branch upstream.
+  - wikidata: Q17956
+    name: Guadalhorce
+    mouth: 20682874
+    source: [-4.2282, 37.0436]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q23130
+    name: Gállego
+    mouth: 20576803
+    source: [-0.4187, 42.8051]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1660820
+    name: Ina
+    mouth: 20282319
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q819278
+    name: Jagst
+    mouth: 20392417
+    source: [10.3133, 48.94]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1033990
+    name: Kharkiv
+    mouth: 20373940
+    source: [36.4399, 50.4372]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1076536
+    name: Khorol River
+    mouth: 20386414
+    source: [33.9571, 50.7073]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q638497
+    name: Kovda
+    mouth: 20042365
+    source_not_used: [31.4358, 65.7978]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 30.5 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q1473319
+    name: Kysuca
+    mouth: 20392431
+    source: [18.4122, 49.3411]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q71562
+    name: Liri
+    mouth: 20582393
+    source: [13.283, 42.0029]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q17747
+    name: Odiel
+    mouth: 20671685
+    source: [-6.5019, 37.8097]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q45653
+    name: Orlice
+    mouth: 20368906
+    source: [16.0691, 50.1345]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Starts where the Divoká and the Tichá Orlice meet, Wikidata's point qualified as the confluence
+      (it has no source point); Wikidata's 32.5 km counts from there.
+  - wikidata: Q181067
+    name: Oude IJssel
+    mouth: 20324153
+    source: [6.8306, 51.7944]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1973550
+    name: Pededze
+    mouth: 20215443
+    source: [27.2426, 57.6757]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1471904
+    name: Podkumok
+    mouth: 20521915
+    source: [42.2289, 43.7644]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q279908
+    name: Rienz
+    mouth: 20462301
+    source: [12.2985, 46.6341]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1501247
+    name: River Lagan
+    mouth: 20258657
+    source: [-5.9744, 54.3455]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q155397
+    name: River Monnow
+    mouth: 20327781
+    source_not_used: [-3.0948, 52.0244]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 2.5 km from a stream that joins the Wye far upstream, so the line
+      takes the larger branch upstream from Monmouth.
+  - wikidata: Q598322
+    name: Sèvre Nantaise
+    mouth: 20449756
+    source: [-0.4417, 46.65]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14087
+    name: Tronto
+    mouth: 20550397
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q979109
+    name: Truyère
+    mouth: 20511444
+    source: [3.54, 44.7299]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1346326
+    name: Vire
+    mouth: 20389861
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2994250
+    name: Vop
+    mouth: 20252322
+    source: [33.2594, 55.6008]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q673896
+    name: Vorderrhein
+    mouth: 20459295
+    source: [8.6744, 46.6325]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1518515
+    name: Väike Emajõgi
+    mouth: 20196789
+    source: [26.4465, 58.0161]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q666946
+    name: Wiese
+    mouth: 20438626
+    source: [8.0253, 47.8566]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q833846
+    name: Wörnitz
+    mouth: 20405704
+    source: [10.2569, 49.2825]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q45248
+    name: Úhlava
+    mouth: 20380839
+    source_not_used: [13.2482, 49.176]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 26.1 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q378723
+    name: Adzva
+    mouth: 20043737
+    source_not_used: [61.5089, 67.9647]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies on a stream that drains north to the Barents Sea in HydroRIVERS, so
+      the line takes the larger branch upstream from the Usa. HydroRIVERS' basin at the mouth (5,981
+      km²) is below Wikidata's 10,600 km².
+  - wikidata: Q387849
+    name: Alcantara
+    mouth: 20660533
+    source: [14.9132, 37.9891]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q678634
+    name: Allaine
+    mouth: 20441272
+    source: [7.2106, 47.4286]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Below the Bourbeuse's mouth the river is the Allan in French; the line runs on to the Doubs,
+      Wikidata's mouth.
+  - wikidata: Q486100
+    name: Anapo
+    mouth: 20675791
+    source: [14.8373, 37.0866]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends in the Great Harbour of Syracuse; Wikidata's mouth point lies 11 km inland of it.
+  - wikidata: Q3339
+    name: Bille
+    mouth: 20282639
+    source: [10.4649, 53.6478]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q689024
+    name: Bode
+    mouth: 20327142
+    source: [10.7697, 51.74]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q132862
+    name: Buy
+    mouth: 20229276
+    source: [55.4344, 56.6586]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1648816
+    name: Chapaevka
+    mouth: 20291129
+    source: [51.3969, 52.3383]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2044660
+    name: Chorna River
+    mouth: 20512654
+    source: [33.8602, 44.4635]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q632961
+    name: Couesnon
+    mouth: 20408125
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14370
+    name: Deva
+    mouth: 20537931
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14071
+    name: Enz
+    mouth: 20398342
+    source: [8.575, 48.7769]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2616211
+    name: Fars
+    mouth: 20503197
+    source: [40.3525, 44.2597]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q998333
+    name: Gacka
+    mouth: 20506993
+    source: [15.3671, 44.7877]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Gacka where it sinks in Gacko polje (24 km); Wikidata's 61 km and mouth on
+      the Adriatic count its course underground.
+  - wikidata: Q23141
+    name: Guadalope
+    mouth: 20585900
+    source: [-0.6461, 40.4714]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q577085
+    name: Ilych
+    mouth: 20120931
+    source: [58.1491, 63.6102]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1671984
+    name: Iokanga
+    mouth: 20023916
+    source: [36.5019, 67.9536]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q633801
+    name: Ivalo River
+    mouth: 20016299
+    source: [25.0078, 68.4309]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters Lake Inari; HydroRIVERS runs on across the lake.
+  - wikidata: Q1482210
+    name: Jeker
+    mouth: 20354365
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1720921
+    name: Kaczawa
+    mouth: 20341284
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1734866
+    name: Kashinka
+    mouth: 20209843
+    source: [37.0452, 57.5658]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q263745
+    name: Kolp
+    mouth: 20175706
+    source: [35.1363, 59.9976]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q120179
+    name: Kolubara
+    mouth: 20512725
+    source: [19.8708, 44.2614]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1350321
+    name: Kudma
+    mouth: 20231350
+    source: [43.6583, 55.7369]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS joins the Kudma to the Volga 14 km above Wikidata's mouth point.
+  - wikidata: Q981156
+    name: Kuloy
+    mouth: 20052066
+    source: [41.9556, 64.5753]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q13762
+    name: Kwisa
+    mouth: 20334835
+    source: [15.4025, 50.8522]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1669018
+    name: Ludza
+    mouth: 20211368
+    source: [27.8036, 56.5299]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1236208
+    name: Marecchia
+    mouth: 20523503
+    source: [12.0852, 43.7439]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q16671
+    name: Mira River
+    mouth: 20662181
+    source: [-8.2087, 37.524]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1096129
+    name: Mirna
+    mouth: 20496550
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q571214
+    name: Nera River
+    mouth: 20507678
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q390987
+    name: Nerl
+    mouth: 20212934
+    source: [38.6223, 56.855]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1545935
+    name: Nete
+    mouth: 20346457
+    source: [4.5811, 51.1314]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q974519
+    name: Nive
+    mouth: 20535346
+    source: [-1.1806, 43.025]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q497783
+    name: Orkla
+    mouth: 20108129
+    source: [9.8767, 62.4994]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2596996
+    name: Palata River
+    mouth: 20242195
+    source_not_used: [29.4435, 55.7699]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 6.1 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q2720677
+    name: Radika
+    mouth: 20580385
+    source: [20.6434, 41.8169]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q122766
+    name: River Erne
+    mouth: 20260663
+    source: [-7.4667, 53.8083]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and where the Annalee joins, HydroRIVERS' larger branch is the
+      Annalee (874 km² against 614); the line takes the Erne's own branch from its head by Lough Gowna
+      (a point picked by hand), through Upper and Lower Lough Erne to Ballyshannon, 149 km (Wikidata
+      116 km).
+  - wikidata: Q3494200
+    name: Rusenski Lom
+    mouth: 20529394
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1094808
+    name: Salat
+    mouth: 20544106
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q71621
+    name: Sangro
+    mouth: 20565429
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q289638
+    name: Selizharovka
+    mouth: 20217142
+    source: [33.2768, 57.0309]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1284902
+    name: Serio
+    mouth: 20497814
+    source: [10.1035, 46.084]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q660909
+    name: Sihl
+    mouth: 20448947
+    source: [8.8414, 47.01]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q5566
+    name: Sile
+    mouth: 20491024
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Sile at the Venetian Lagoon at Portegrandi; Wikidata's mouth point lies 15
+      km on, at the sea.
+  - wikidata: Q684403
+    name: Stör
+    mouth: 20275496
+    source: [10.1124, 54.0295]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2044818
+    name: Teberda River
+    mouth: 20530128
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Its last 11 km run within 2 km of Natural Earth's Kuban line, beside it down the valley to
+      Karachayevsk.
+  - wikidata: Q53415
+    name: Tikhvinka River
+    mouth: 20169500
+    source: [34.5109, 59.5737]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1615667
+    name: Trubizh River
+    mouth: 20374651
+    source_not_used: [31.249, 50.867]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Kaniv Reservoir (Natural Earth's lake).
+  - wikidata: Q367366
+    name: Uday River
+    mouth: 20371838
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2626229
+    name: Urukh
+    mouth: 20535933
+    source: [43.428, 42.904]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2423900
+    name: Vishera
+    mouth: 20188214
+    source: [32.0028, 58.785]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1581489
+    name: Vyazma
+    mouth: 20243118
+    source: [34.1927, 55.465]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q153310
+    name: Wurm
+    mouth: 20347252
+    source: [6.0877, 50.7375]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1499030
+    name: Yazva
+    mouth: 20159325
+    source: [58.3319, 60.0653]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q165200
+    name: Albula
+    mouth: 20462391
+    source: [9.8521, 46.675]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and at Filisur HydroRIVERS' larger branch is the Landwasser (289
+      km² against 173), drawn as its own river; the line takes the Albula's own branch from its head
+      above Bergün (a point picked by hand), 41 km (Wikidata 40 km).
+  - wikidata: Q5079
+    name: Aulne
+    mouth: 20418267
+    source: [-3.4961, 48.4742]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q727618
+    name: Biferno
+    mouth: 20571338
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q866727
+    name: Bistricë
+    mouth: 20618730
+    source: [20.2191, 39.9379]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q276906
+    name: Bolshoi Zelenchuk
+    mouth: 20513227
+    source: [41.2725, 43.5489]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1019526
+    name: Bílina
+    mouth: 20357461
+    source: [13.3181, 50.5444]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14758
+    name: Carrión River
+    mouth: 20571925
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1091758
+    name: Cidlina
+    mouth: 20370559
+    source_not_used: [15.3483, 50.5187]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 5.2 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q498302
+    name: Clain
+    mouth: 20461144
+    source: [0.5914, 46.0264]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1719767
+    name: Clerve
+    mouth: 20374789
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q388802
+    name: Cère
+    mouth: 20505674
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1166701
+    name: Darro
+    mouth: 20673597
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1185344
+    name: Demer
+    mouth: 20349195
+    source: [5.5625, 50.8917]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata has no source point, and at Halen HydroRIVERS' larger branch is the Gete (934 km²
+      against 806); the line takes the Demer's own branch from its head near Tongeren (a point picked
+      by hand), 77 km (Wikidata 95 km).
+  - wikidata: Q907250
+    name: Dobra
+    mouth: 20494120
+    source: [14.9654, 45.3987]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1255178
+    name: Dragor
+    mouth: 20591242
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14529
+    name: Eo
+    mouth: 20535559
+    source: [-7.2606, 43.0657]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Eo at the head of the Ría de Ribadeo; Wikidata's mouth point lies 8 km on.
+  - wikidata: Q708840
+    name: Erft
+    mouth: 20343951
+    source: [6.6872, 50.4872]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1192623
+    name: Fiagdon
+    mouth: 20542063
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1569447
+    name: Haine
+    mouth: 20362757
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q668852
+    name: Hinterrhein
+    mouth: 20461060
+    source: [9.0482, 46.5025]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends at Reichenau, where it meets the Vorderrhein (Wikidata gives 573 km, a slip for 57.3).
+  - wikidata: Q277009
+    name: Ilesha
+    mouth: 20119020
+    source: [47.1792, 62.4297]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q316507
+    name: Ilm
+    mouth: 20345848
+    source: [10.8544, 50.6444]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q708857
+    name: Innerste
+    mouth: 20315602
+    source: [10.3694, 51.7881]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q702719
+    name: Jade
+    mouth: 20286058
+    source: [8.2694, 53.2812]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q655712
+    name: Kosva
+    mouth: 20183704
+    source: [58.9672, 59.4506]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Kama Reservoir (Natural Earth's lake).
+  - wikidata: Q2371196
+    name: Kotra
+    mouth: 20281864
+    source_not_used: [24.6396, 54.0125]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 5.2 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q674635
+    name: Landwasser
+    mouth: 20463233
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1094469
+    name: Lašva
+    mouth: 20521774
+    source: [17.4561, 44.2331]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q674636
+    name: Marano
+    mouth: 20524723
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14526
+    name: Navia
+    mouth: 20534218
+    source: [-7.1281, 42.7221]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2720684
+    name: Neya
+    mouth: 20200975
+    source: [42.7006, 58.5256]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q570008
+    name: Nežárka
+    mouth: 20394364
+    source: [15.0649, 49.1874]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q835333
+    name: Niers
+    mouth: 20330785
+    source: [6.3919, 51.0803]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q967067
+    name: Obaĺ
+    mouth: 20243781
+    source: [30.0128, 55.8325]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1244790
+    name: Odet
+    mouth: 20429795
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q286477
+    name: Ognon
+    mouth: 20446060
+    source: [6.7733, 47.8494]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q629663
+    name: Ogre River
+    mouth: 20218240
+    source: [26.1072, 56.9792]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2630027
+    name: Oril River
+    mouth: 20405643
+    source: [36.0831, 49.435]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1345836
+    name: Oude Rijn
+    mouth: 20317673
+    source: [4.9635, 52.0921]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q162993
+    name: Pleiße
+    mouth: 20341384
+    source: [12.4253, 50.6475]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1063794
+    name: Pliva
+    mouth: 20517734
+    source: [17.0147, 44.2399]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2454720
+    name: River Towy
+    mouth: 20327972
+    source: [-3.7564, 52.2531]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Towy where its estuary opens; Wikidata's mouth point lies 7 km on.
+  - wikidata: Q19717
+    name: River Ure
+    mouth: 20269503
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1538073
+    name: River Wharfe
+    mouth: 20274989
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2094628
+    name: Roya
+    mouth: 20528919
+    source: [7.5768, 44.1474]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1970811
+    name: Rutka
+    mouth: 20225196
+    source: [46.7108, 57.1131]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q24358
+    name: Salso
+    mouth: 20675020
+    source: [14.149, 37.8294]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q783281
+    name: Sava Dolinka
+    mouth: 20471732
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends at Radovljica, where it meets the Sava Bohinjka and the Sava begins.
+  - wikidata: Q779982
+    name: Shuya
+    mouth: 20131541
+    source: [32.4586, 62.2308]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1530753
+    name: Syun
+    mouth: 20238272
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2063591
+    name: Tech
+    mouth: 20557408
+    source_not_used: [2.3223, 42.4229]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 5.2 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q960750
+    name: Tiasmyn
+    mouth: 20396485
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Kremenchuk Reservoir (Natural Earth's lake); HydroRIVERS runs on along
+      its old course.
+  - wikidata: Q700692
+    name: Traisen
+    mouth: 20415355
+    source: [15.5677, 47.8779]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q206985
+    name: Tsivil
+    mouth: 20231353
+    source: [46.5033, 55.5469]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q143169
+    name: Ukhta
+    mouth: 20103499
+    source_not_used: [52.7708, 63.8733]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 61.2 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q1509288
+    name: Umba
+    mouth: 20042548
+    source: [34.2681, 67.5203]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1396754
+    name: Utroya
+    mouth: 20209291
+    source: [27.5239, 56.6252]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q81629
+    name: Valbona
+    mouth: 20564135
+    source: [19.8068, 42.4236]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q676509
+    name: Vuka
+    mouth: 20495488
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS' basin at the mouth (1,138 km²) is above Wikidata's 644 km².
+  - wikidata: Q704771
+    name: Wied
+    mouth: 20362866
+    source: [7.8531, 50.6043]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2603479
+    name: Zay
+    mouth: 20241697
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Kama's reservoir (Natural Earth's lake).
+  - wikidata: Q203369
+    name: Zilupe
+    mouth: 20212056
+    source_not_used: [28.0348, 56.0382]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 11.3 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q293570
+    name: Õhne River
+    mouth: 20195617
+    source: [25.7495, 58.0858]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q395923
+    name: Agrafiotis
+    mouth: 20637834
+    source: [21.5973, 39.2405]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2846182
+    name: Andoma
+    mouth: 20142797
+    source: [37.3157, 61.4692]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q679050
+    name: Armançon
+    mouth: 20427247
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q383268
+    name: Arros
+    mouth: 20532981
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q836787
+    name: Attert
+    mouth: 20378813
+    source: [5.7422, 49.7175]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2581531
+    name: Avia
+    mouth: 20563735
+    source: [-8.2747, 42.4549]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1242186
+    name: Bacchiglione
+    mouth: 20498469
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q4079867
+    name: Bakhmutka
+    mouth: 20401501
+    source: [38.0661, 48.3539]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q879306
+    name: Bièvre
+    mouth: 20404540
+    source: [2.0323, 48.786]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q524569
+    name: Bodva
+    mouth: 20419864
+    source_not_used: [20.7411, 48.6736]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 4.7 km from a stream of the Sajó's own upper basin, so the line
+      takes the larger branch upstream from where the Bodva meets the Sajó.
+  - wikidata: Q893903
+    name: Bormida
+    mouth: 20505966
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q848877
+    name: Bradano
+    mouth: 20605713
+    source: [15.773, 40.7899]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q698586
+    name: Bregenzerach
+    mouth: 20441384
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters Lake Constance; HydroRIVERS runs on across the lake.
+  - wikidata: Q4508169
+    name: Chegem
+    mouth: 20534556
+    source: [43.0586, 43.2112]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2995260
+    name: Cherek
+    mouth: 20531491
+    source: [43.5599, 43.2823]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1106976
+    name: Coghinas
+    mouth: 20593073
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2468269
+    name: Crișul Negru River
+    mouth: 20462544
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14582
+    name: Cávado River
+    mouth: 20579849
+    source: [-7.7717, 41.8672]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q707795
+    name: Dinkel
+    mouth: 20310565
+    source: [7.1285, 51.9867]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q118784
+    name: Dives
+    mouth: 20391553
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2142065
+    name: Divoká Orlice
+    mouth: 20370680
+    source: [16.431, 50.322]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it meets the Tichá Orlice and the Orlice begins (Wikidata's mouth point is a copy of
+      its source point).
+  - wikidata: Q1263131
+    name: Dubna
+    mouth: 20226451
+    source: [27.1621, 56.0438]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1686539
+    name: Egorlyk
+    mouth: 20467291
+    source: [42.0456, 44.7697]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q700083
+    name: Elz
+    mouth: 20419566
+    source: [8.1631, 48.1019]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q700078
+    name: Fils
+    mouth: 20406032
+    source: [9.6025, 48.5493]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1243685
+    name: Flumendosa
+    mouth: 20626871
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q708356
+    name: Franconian Saale
+    mouth: 20372188
+    source: [10.5944, 50.2992]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q13655
+    name: Freiberger Mulde
+    mouth: 20344449
+    source: [13.6717, 50.7072]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1194777
+    name: "Gave d'Oloron"
+    mouth: 20534224
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1010532
+    name: Gimone
+    mouth: 20527220
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q701688
+    name: Günz
+    mouth: 20413355
+    source: [10.3017, 48.0656]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q700566
+    name: Hase
+    mouth: 20304334
+    source: [8.2647, 52.1324]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q116808
+    name: Ishmi
+    mouth: 20578655
+    source: [19.694, 41.456]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q668478
+    name: Kander
+    mouth: 20462486
+    source: [7.765, 46.4647]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2619457
+    name: Kema
+    mouth: 20159223
+    source: [37.5861, 61.0675]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q723494
+    name: Kosa
+    mouth: 20161871
+    source: [53.4708, 59.4306]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q657615
+    name: Krzna
+    mouth: 20320919
+    source: [22.7663, 51.982]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q624225
+    name: Kunda River
+    mouth: 20172624
+    source: [26.5846, 59.1763]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1880545
+    name: Lėvuo
+    mouth: 20231760
+    source: [25.2826, 55.9492]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it meets the Mūša near Pasvalys (Wikidata's mouth point, 0.1 km).
+  - wikidata: Q828768
+    name: Mindel
+    mouth: 20412617
+    source: [10.44, 47.898]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1246029
+    name: Mornos
+    mouth: 20648741
+    source: [22.2755, 38.7818]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1957603
+    name: Målselva
+    mouth: 20012453
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1641987
+    name: Neda
+    mouth: 20669428
+    source: [21.9552, 37.4042]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2621535
+    name: Obsha
+    mouth: 20234415
+    source: [33.8407, 55.8584]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q729029
+    name: Odon
+    mouth: 20394138
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q695628
+    name: Ohre
+    mouth: 20314679
+    source_not_used: [10.8367, 52.6972]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 31.3 km from the nearest stream of the river's basin in
+      HydroRIVERS, so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q2000357
+    name: Para
+    mouth: 20264377
+    source: [41.198, 53.4263]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q701862
+    name: Pinka
+    mouth: 20454821
+    source: [15.9681, 47.5159]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1930857
+    name: Ploučnice
+    mouth: 20354512
+    source: [14.9629, 50.7259]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q762362
+    name: Pyoza
+    mouth: 20060183
+    source: [48.3194, 65.6669]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1066352
+    name: Topľa
+    mouth: 20405000
+    source: [21.0059, 49.2274]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q138595
+    name: Odra
+    mouth: 20492615
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1265868
+    name: Raška
+    mouth: 20541126
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q614840
+    name: River Annan
+    mouth: 20251672
+    source: [-3.4918, 55.4034]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q261603
+    name: River Arun
+    mouth: 20353642
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1941117
+    name: River Stour
+    mouth: 20324032
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends the Stour at the head of its estuary; Wikidata's mouth point lies 11 km on, at
+      Harwich.
+  - wikidata: Q1086646
+    name: Rječina
+    mouth: 20496450
+    source: [14.4242, 45.4251]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2312625
+    name: Savala
+    mouth: 20347812
+    source: [41.9891, 52.2711]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q645652
+    name: Schwentine
+    mouth: 20265494
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1323230
+    name: Setun
+    mouth: 20237969
+    source: [37.4189, 55.6303]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q946604
+    name: Sioule
+    mouth: 20471490
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2994977
+    name: Sit
+    mouth: 20194056
+    source: [37.0444, 57.8196]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters the Rybinsk Reservoir (Natural Earth's lake).
+  - wikidata: Q1784856
+    name: Siva
+    mouth: 20217891
+    source: [54.9822, 57.495]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1848929
+    name: Slovechna
+    mouth: 20331531
+    source: [28.2647, 51.3503]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1786479
+    name: Sluč
+    mouth: 20318958
+    source: [27.6688, 53.312]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q738230
+    name: Spaarne
+    mouth: 20312473
+    source: [4.6397, 52.3389]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1268187
+    name: Sutjeska
+    mouth: 20538259
+    source: [18.6791, 43.2141]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1975064
+    name: Svislax
+    mouth: 20284480
+    source: [24.13, 53.0261]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q182969
+    name: Tavignano
+    mouth: 20567366
+    source: [8.9272, 42.2542]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q679808
+    name: Toce
+    mouth: 20482074
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Ends where it enters Lake Maggiore (Natural Earth's lake); HydroRIVERS runs on across the lake.
+  - wikidata: Q1186856
+    name: Torysa
+    mouth: 20407725
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q704775
+    name: Ucker
+    mouth: 20278027
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q63348
+    name: Uftyuga
+    mouth: 20137601
+    source: [48.0714, 62.2211]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q14548
+    name: Ulla
+    mouth: 20555304
+    source: [-7.829, 42.7151]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q613482
+    name: Usta
+    mouth: 20216571
+    source: [46.9967, 57.5075]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1973485
+    name: Uzola
+    mouth: 20223449
+    source: [43.7794, 57.2847]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1146507
+    name: Vad
+    mouth: 20260546
+    source: [43.2113, 53.4974]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q180550
+    name: Vefsna
+    mouth: 20056009
+    source_not_used: [13.3929, 65.5355]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies on a side stream 37 km from the mouth (the line from it was 38 km
+      against a stated 163 km), so the line takes the larger branch upstream from the mouth (171 km).
+  - wikidata: Q601671
+    name: Verzasca
+    mouth: 20476578
+    source_not_used: [8.8561, 46.2311]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata gives two source points: the first lies 10 km above the mouth, and HydroRIVERS takes
+      the second down the Maggia; so the line takes the larger branch upstream from the mouth (29 km;
+      30 km stated).
+  - wikidata: Q2993908
+    name: Vovcha
+    mouth: 20408332
+    source: [37.5115, 48.248]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q277015
+    name: Vyya
+    mouth: 20113935
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q701650
+    name: Wertach
+    mouth: 20417600
+    source: [10.4219, 47.5286]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q258243
+    name: Würm
+    mouth: 20421770
+    source: [11.3564, 47.9978]
+    source_by_hand: true
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Starts at the outflow of Lake Starnberg (Wikidata's point for its beginning); the larger branch
+      upstream ran through the lake, which HydroRIVERS draws as a line and Natural Earth's lakes leave
+      out, and up its feeder (66 km against a stated 40 km).
+  - wikidata: Q2320653
+    name: Yayva
+    mouth: 20176307
+    source: [58.6489, 59.8222]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q1654758
+    name: Zapadnaya Litsa
+    mouth: 20011535
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q340080
+    name: Česma
+    mouth: 20490640
+    source: [17.0503, 45.7256]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q391727
+    name: Širvinta
+    mouth: 20250083
+    source: [25.3382, 55.0408]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q2300210
+    name: Švėtė
+    mouth: 20220419
+    source_not_used: [23.0542, 56.0969]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 6.1 km from the nearest stream of the river's basin in HydroRIVERS,
+      so the line takes the larger branch upstream from the mouth.
+  - wikidata: Q1093095
+    name: Cirocha
+    mouth: 20400102
+    source: [22.342, 49.1347]
+    checked: 2026-10-06
+    checked_by: claude
+  - wikidata: Q394119
+    name: Žitava
+    mouth: 20430851
+    source: [18.5606, 48.4518]
+    checked: 2026-10-06
+    checked_by: claude

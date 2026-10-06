@@ -878,6 +878,19 @@ wikidata:
       "Desaguadero River" (owner's choice, 2026-10-06). The Desaguadero of Argentina, a different
       river, is also drawn.
     checked: 2026-10-06
+  # Clean-up 2026-10-06, europe-terrain: found by measuring the traces of the rivers with 20 to 29 sitelinks
+  # against the drawn lines (as ADR 0011, stage 6).
+  - ne_id: 1159108099
+    name: Nalón (the Europe file's "Narcea")
+    wikidata: Q14516
+    moved_from: Q14520
+    why: >
+      The Europe file's "Narcea" line (91 km, linked to the Narcea, Q14520) is the Nalón: it starts at
+      5.28 W 43.16 N, 7 km from the Nalón's source point, and ends at the Nalón's ria at San Esteban de
+      Pravia. A HydroRIVERS trace of the Nalón ran along it for 112 of 122 km. The Narcea rises far to
+      the west (Wikidata's one point, 6.11 W 43.47 N, lies near where it joins the Nalón) and is drawn
+      by no line.
+    checked: 2026-10-06
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -2162,6 +2175,222 @@ split:
       Tocantins line ends, down the Tocantins past Marabá into the Tucuruí reservoir, where the
       Tocantins line starts again. So the Tocantins was drawn with a gap, its stretch there shown as
       the Araguaia. The piece goes to the Tocantins.
+    checked: 2026-10-06
+  # Clean-up 2026-10-06, europe-terrain: found by measuring the traces of the rivers with 20 to 29 sitelinks
+  # against the drawn lines (as ADR 0011, stage 6). Pieces beyond a river's mouth are dropped; a part
+  # that is another river goes to it, and that river is not traced (as the Tara and the Black Drin).
+  - ne_id: 1159116721
+    name: "Glan: the piece beyond its mouth"
+    at: [7.714, 49.776]
+    piece: [7.878, 49.973]
+    wikidata: null
+    why: >
+      The Europe file's Glan line runs on below the Glan's mouth (Wikidata's point, 0.7 km from the
+      line) down the Nahe to the Rhine at Bingen (30 km). The Nahe is traced.
+    checked: 2026-10-06
+  - ne_id: 1159116557
+    name: "Sacco: the piece beyond its mouth"
+    at: [13.543, 41.52]
+    piece: [13.7595, 41.2236]
+    wikidata: null
+    why: >
+      The Europe file's Sacco line runs on below the Sacco's meeting with the Liri (Wikidata's one
+      point, 0.8 km from the line) down the Liri and the Garigliano to the Tyrrhenian Sea (58 km).
+      The Liri and the Garigliano are traced.
+    checked: 2026-10-06
+  - ne_id: 1159111487
+    name: "Grote Gete: the piece beyond its mouth"
+    at: [5.107, 50.863]
+    piece: [4.3159, 51.1321]
+    wikidata: null
+    why: >
+      The Europe file's Grote Gete line runs on below the Grote Gete's mouth (Wikidata's point, where
+      it meets the Kleine Gete, 1.2 km from the line) down the Gete, the Demer, the Dyle and the Rupel
+      to the Scheldt (75 km). The Rupel is traced.
+    checked: 2026-10-06
+  - ne_id: 1159109489
+    name: "Vorma: a part of the line"
+    piece: [9.528, 61.7113]
+    wikidata: Q927499
+    why: >
+      Natural Earth's Vorma line has two parts. The second (33 km) is the Vorma, from Lake Mjøsa to the
+      Glomma. The first (189 km, from Lesjaskogsvatnet, 8.44 E 62.24 N, past Otta to Lillehammer on
+      Mjøsa) is the Gudbrandsdalslågen (Q927499, 204 km, mouth Mjøsa), which is moved to it and not
+      traced. A trace up the larger branch from Lillehammer turns up the Otta at Otta.
+    checked: 2026-10-06
+  - ne_id: 1159120659
+    name: "Limmat: a part of the line"
+    piece: [9.0385, 47.1907]
+    wikidata: null
+    why: >
+      The Europe file's Limmat line has two parts. The second (31 km) is the Limmat, from Zürich to the
+      Aare. The first (21 km, from Walensee to Lake Zürich) is the Linth canal, the Linth's lower
+      course, which the Linth's trace draws; dropped.
+    checked: 2026-10-06
+  - ne_id: 1159110267
+    name: "Moskva River: a part of the line"
+    piece: [35.7847, 55.8496]
+    wikidata: Q2088218
+    why: >
+      Natural Earth's Moskva line has two parts. The first (309 km) is the Moskva. The second (96 km,
+      from 35.21 E 55.90 N to the Moskva at 36.38 E 55.63 N) is the Ruza (Q2088218; Wikidata's source
+      point 35.24 E 55.89 N, mouth point 36.28 E 55.63 N); a HydroRIVERS trace of the Ruza ran along it
+      for 102 of 111 km. Moved to the Ruza, which is not traced.
+    checked: 2026-10-06
+  - ne_id: 1159118569
+    name: "Piedra: the piece beyond its mouth"
+    at: [-1.81, 41.319]
+    piece: [-1.654, 41.35]
+    wikidata: null
+    why: >
+      The Europe file's line linked to the Piedra runs on below the Piedra's mouth (Wikidata's point,
+      0.4 km from the line) down the Jalón towards Calatayud (14 km). The Jalón is traced.
+    checked: 2026-10-06
+  - ne_id: 1159114217
+    name: "Ouanne: the piece beyond its mouth"
+    at: [2.78, 47.954]
+    piece: [2.802, 48.397]
+    wikidata: null
+    why: >
+      The Europe file's Ouanne line runs on below the Ouanne's mouth at Conflans-sur-Loing (Wikidata's
+      one point, 1.7 km from the line) down the Loing to the Seine (56 km). The Loing is traced.
+    checked: 2026-10-06
+  - ne_id: 1159109783
+    name: "Salto: the piece beyond its mouth"
+    at: [12.894, 42.389]
+    piece: [12.417, 42.441]
+    wikidata: null
+    why: >
+      The Europe file's Salto line runs on below the Salto's mouth near Rieti (Wikidata's one point,
+      0.8 km from the line) down the Velino and the Nera to the Tiber (55 km). The Nera is traced.
+    checked: 2026-10-06
+  - ne_id: 1159112021
+    name: "Begna: a part of the line"
+    piece: [9.9548, 59.7719]
+    wikidata: Q537889
+    why: >
+      The Europe file's Begna line has three parts: the Begna (140 km), the Storelva below Hønefoss
+      (35 km), and the Drammenselva (43 km, from Tyrifjorden at Vikersund to the Drammensfjord at
+      Drammen). The last is moved to the Drammenselva (Q537889), which is not traced; a HydroRIVERS
+      trace of it ran along this part for 48 of 55 km. The Storelva part and the lake centreline
+      across Tyrifjorden (1159122977) stay the Begna's: not measured here.
+    checked: 2026-10-06
+  - ne_id: 1159111977
+    name: "Auvézère: the piece beyond its mouth"
+    at: [0.84, 45.195]
+    piece: [-0.26, 44.915]
+    wikidata: null
+    why: >
+      The Europe file's Auvézère line runs on below the Auvézère's mouth (Wikidata's one point, 0.8 km
+      from the line) down the Isle to the Dordogne at Libourne (105 km). The Isle is traced.
+    checked: 2026-10-06
+  - ne_id: 1159110403
+    name: "Rhine: a part of the line"
+    piece: [9.0431, 46.7572]
+    wikidata: null
+    why: >
+      Natural Earth's Rhine line starts at the Vorderrhein's source (Wikidata's Rhine source point,
+      8.68 E 46.63 N, is the Vorderrhein's at Lake Toma) and runs down the Vorderrhein to Reichenau,
+      where the Vorderrhein and the Hinterrhein form the Rhine; that is a part of its own (62 km). It
+      is dropped and the Vorderrhein traced, as the Breg in stage 6: a piece keeps its line's width and
+      first zoom, here the Rhine's.
+    checked: 2026-10-06
+  - ne_id: 1159108397
+    name: "Annalee: a part of the line"
+    piece: [-7.6128, 54.3119]
+    wikidata: null
+    why: >
+      The Europe file's Annalee line has three parts. The first (52 km) is the Annalee, to its meeting
+      with the Erne (Wikidata's one point, 7.41 W 54.05 N), and 13 km of the Erne below it (cut off in
+      the last entry of this block). The second (14 km, past Enniskillen between
+      Upper and Lower Lough Erne) and the third (13 km, from Belleek to Ballyshannon) are the Erne, below
+      the Annalee's mouth; dropped, as stage 6 dropped the Erne lakes' centrelines. The Erne is traced.
+    checked: 2026-10-06
+  - ne_id: 1159108397
+    name: "Annalee: a part of the line"
+    piece: [-8.1102, 54.4955]
+    wikidata: null
+    why: The third part of the Europe file's Annalee line, the Erne from Belleek to Ballyshannon; see the entry above.
+    checked: 2026-10-06
+  - ne_id: 1159112613
+    name: "Kovzha River: the piece north of the watershed"
+    at: [37.04918, 60.84105]
+    piece: [36.2837, 61.0983]
+    wikidata: Q2492910
+    why: >
+      Natural Earth's Kovzha line runs from Lake Beloye north along the Kovzha, over the watershed by
+      the Volga-Baltic canal and down the Vytegra to Lake Onega at Vytegra (the Vytegra's mouth point,
+      0.1 km from the line's end). The piece north of where the line leaves HydroRIVERS' path down the
+      Vytegra (measured; the Kovzha's source point lies 5.9 km from the line) is the Vytegra (Q2492910,
+      64 km; 54 km here), which is moved to it and not traced; a trace of it ran along this line for 63
+      of 88 km.
+    checked: 2026-10-06
+  - ne_id: 1729992317
+    name: "Kovzha River: a part of the line"
+    piece: [36.0991, 61.1514]
+    wikidata: null
+    why: >
+      The second part of the Europe file's Kovzha line (22 km) is a centreline across Lake Onega beyond
+      the Vytegra's mouth; dropped, as stage 6 dropped lake centrelines beyond a river's mouth.
+    checked: 2026-10-06
+  - ne_id: 1159120941
+    name: "Desna: the piece above the Bolva's mouth"
+    at: [34.3353, 53.2853]
+    piece: [33.9414, 54.3723]
+    wikidata: Q891677
+    why: >
+      Natural Earth's Desna line starts at the Bolva's source (Wikidata's point, 33.93 E 54.36 N, 1.4 km
+      from the line's end) and runs down the Bolva to Bryansk, where the Bolva meets the Desna
+      (Wikidata's Bolva mouth point, 1.5 km from the line). The Desna's own upper course is drawn by the
+      Europe file's Desna lines (stage 6). The piece above the cut (157 km) is the Bolva (Q891677), which
+      is moved to it and not traced; a trace of it ran along this line for 130 of 170 km.
+    checked: 2026-10-06
+  - ne_id: 1159114331
+    name: "Dalälven: a part of the line"
+    piece: [12.5776, 61.9018]
+    wikidata: Q298372
+    why: >
+      Natural Earth's two Dalälven lines (1159114331, 1159114315) start at the Österdalälven's head near
+      the Norwegian border and run down it through Lake Siljan to Djurås, where it meets the
+      Västerdalälven and the Dalälven begins (Wikidata's Dalälven source point, 15.13 E 60.55 N, and the
+      Österdal River's one point). Their parts above Djurås are the Österdal River (Q298372, 300 km),
+      which is moved to it in five entries and not traced; a trace of it ran along these lines for 269
+      of 299 km. This part (90 km) is its upper course to 13.21 E 61.66 N.
+    checked: 2026-10-06
+  - ne_id: 1159114331
+    name: "Dalälven: a part of the line"
+    piece: [14.0802, 61.1883]
+    wikidata: Q298372
+    why: The Österdal River from 13.72 E 61.41 N to Mora (72 km); see the first Dalälven entry above.
+    checked: 2026-10-06
+  - ne_id: 1159114331
+    name: "Dalälven: the piece above Djurås"
+    at: [15.1336, 60.5522]
+    piece: [14.973, 60.7281]
+    wikidata: Q298372
+    why: The Österdal River from Leksand to Djurås (29 km), cut at Djurås (0.5 km from the line); see the first Dalälven entry above.
+    checked: 2026-10-06
+  - ne_id: 1159114315
+    name: "Dalälven: a part of the line"
+    piece: [13.467, 61.5317]
+    wikidata: Q298372
+    why: The Österdal River from 13.21 E 61.66 N to 13.72 E 61.41 N (41 km); see the first Dalälven entry above.
+    checked: 2026-10-06
+  - ne_id: 1159114315
+    name: "Dalälven: a part of the line"
+    piece: [14.7825, 60.8678]
+    wikidata: Q298372
+    why: The Österdal River from Mora across Lake Siljan to Leksand (42 km); see the first Dalälven entry above.
+    checked: 2026-10-06
+  - ne_id: 1159108397
+    name: "Annalee: the piece beyond its mouth"
+    at: [-7.41, 54.048]
+    piece: [-7.4605, 54.1544]
+    wikidata: null
+    why: >
+      The first part of the Europe file's Annalee line runs on below the Annalee's meeting with the
+      Erne (Wikidata's one point, 0.9 km from the line) down the Erne towards Upper Lough Erne (13 km);
+      dropped, as the two parts above. The Erne is traced.
     checked: 2026-10-06
 drop:
   - ne_id: 1159114169

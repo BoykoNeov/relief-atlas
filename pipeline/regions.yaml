@@ -276,20 +276,27 @@ regions:
       # map and shared with it (Tundzha, Rezovska, Ergene in East Thrace; Serebryanka, Ay, Ilek, whose
       # mouths lie on the line with Asian Russia or Kazakhstan; the Kara, the boundary river, by
       # `also_on`) and two on this map only (Mzymta, Veleka); since stage 2 the Terek; since stage 6 every
-      # river with 30 or more sitelinks that neither Natural Earth file draws (194).
+      # river with 30 or more sitelinks that neither Natural Earth file draws (194); since the clean-up of
+      # 2026-10-06 those with 20 to 29 (458; owner's choice).
       hydrorivers: hydrorivers_eu
       zoom_shift: 2
       note: >
         Rivers come from Natural Earth's small-scale map and its Europe supplement, whose lines were
-        checked one by one, and from HydroRIVERS for every river with 30 or more Wikipedia and other
+        checked one by one, and from HydroRIVERS for every river with 20 or more Wikipedia and other
         Wikimedia pages that neither draws. Less-known rivers are not added yet.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_europe
+      # As Africa (ADR 0009, stage 4), owner's choice 2026-10-06: a named point needs an article in a
+      # Wikipedia other than Cebuano's (three points left out: Llanos de Líbar, Fellaheiði, Hautes
+      # Chaumes of Moussey).
+      min_wikipedias: 1
       note: >
-        Plains, plateaus and lowlands in Europe are shown as the sources list them: none has been
-        checked by hand yet.
+        Plains, plateaus and lowlands in Europe were checked by hand for features listed twice, of the
+        wrong kind or under a wrong name. A feature shown only by its location needs an article in at
+        least one Wikipedia. Some well-known ones are missing because the sources do not class them as
+        plains or plateaus (Salisbury Plain, for example).
     basemap:
       min_zoom: 1
       max_zoom: 6

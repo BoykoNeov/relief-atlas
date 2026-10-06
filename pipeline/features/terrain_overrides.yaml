@@ -289,6 +289,55 @@ drop:
       flat or salt lake. Laguna Lejía (a salt lake, English Wikipedia) and Lake Salinas (a salt lake)
       are kept.
     checked: 2026-10-05
+  # Clean-up 2026-10-06, europe-terrain: the review of Europe's terrain (all 379 features of the 2026-10-06 build).
+  - wikidata: Q680976
+    name: Lake Mattmark
+    why: >
+      The Mattmark reservoir in the Saas valley, Valais (English Wikipedia, "Mattmarksee": "a
+      reservoir", dam built 1960-1965, 1.76 km²). Wikidata classes it as a reservoir and a lake as well
+      as a plain. A lake, not a plain (as Laguna Miñiques in South America).
+    checked: 2026-10-06
+  - wikidata: Q4478604
+    name: Ust’ Pinega Formation
+    why: >
+      An Upper Ediacaran rock formation of the White Sea coast (English Wikipedia: "a geological
+      formation in northwestern Russia", 575 to 550 million years old, known for its fossils).
+      Wikidata classes it as a geological formation and a suite (a rock unit) as well as a plain. Not a
+      landform (as the tailings of Pampa Pabellón in South America).
+    checked: 2026-10-06
+  - wikidata: Q3085789
+    name: Sredorek
+    why: >
+      A village in Dolneni municipality, North Macedonia (English Wikipedia, "Sredorek, Dolneni": "a
+      village"; every article is about the village). Wikidata classes it as a village and a plain, and
+      gives two points 47 km apart: the village's (21.36 E, 41.41 N) and a second one (21.40 E,
+      40.99 N, where it was drawn). A settlement, not a landform to show (as Pampa Aullagas and Papel
+      Pampa in South America).
+    checked: 2026-10-06
+  - wikidata: Q3365602
+    name: Le Parmelan
+    why: >
+      A mountain of the Bornes massif (French Wikipedia; Wikidata: mountain, anticline, plateau,
+      karst). It is already drawn as a peak from the same records, under the same internal ID
+      (f239695, 1,856 m); a mountain is not drawn as a plateau as well (as Sierra de Sol in South
+      America).
+    checked: 2026-10-06
+  - wikidata: Q106493477
+    name: Plateau de Beauregard
+    why: >
+      Wikidata classes it as a mountain and a plateau (description "mountain", French label only). It
+      is already drawn as a peak from the same item, under the same internal ID (f243667, 1,734 m); not
+      drawn as a plateau as well (as Sierra de Sol in South America).
+    checked: 2026-10-06
+  - wikidata: Q21734976
+    name: Sarajevo's Ozren
+    why: >
+      A mountain east of Sarajevo (Wikidata: mountain and plateau, description "mountain in Bosnia and
+      Herzegovina"). It is already drawn as a peak from the same Wikidata item and GeoNames record
+      3203038 (f194813, 1,534 m), at the same point; not drawn as a plateau as well (as Sierra de Sol in
+      South America).
+    checked: 2026-10-06
+
 
 type:
   - ne_id: 1730072127
@@ -523,6 +572,27 @@ type:
     public_note: >-
       A seasonal lake of fresh water, not a salt flat. It has dried out in recent droughts.
     checked: 2026-10-05
+  # Clean-up 2026-10-06, europe-terrain: classes, as the Ob Plateau in Asia.
+  - wikidata: Q11818223
+    name: Dolný vrch
+    type: plateau
+    why: >
+      Wikidata classes it as a plain only. Slovak Wikipedia: "cca 17 km dlhá krasová planina s vysoko
+      položenou náhornou plošinou" (a karst plateau about 17 km long with a high-lying tableland),
+      Polish Wikipedia's title "Dolný vrch (płaskowyż)" (plateau). A plateau of the Slovak Karst.
+    public_note: Wikidata classes this as a plain; it is a karst plateau of the Slovak Karst.
+    checked: 2026-10-06
+  - wikidata: Q12030043
+    name: Koniarska planina
+    type: plateau
+    why: >
+      Wikidata classes it as a mountain range and a plain; the plain is the class shown. Polish
+      Wikipedia: "płaskowyż w Krasie Słowackim" (a plateau in the Slovak Karst), one of its plateaus
+      called "planina" in Slovak; Slovak Wikipedia: a geomorphological subunit of the Slovak Karst.
+      GMBA has no range of its own for it (it lies inside GMBA's Slovak Karst).
+    public_note: Wikidata classes this as a plain; it is a karst plateau of the Slovak Karst.
+    checked: 2026-10-06
+
 
 same:
   - wikidata: Q16670408
@@ -662,6 +732,20 @@ wikidata:
       measured as one shape, or dropping this outline, were the other options. South America map
       (ADR 0012, stage 6).
     checked: 2026-10-05
+  # Clean-up 2026-10-06, europe-terrain: a Natural Earth outline without a Wikidata ID, linked to the item
+  # its names give (as the Kazakh Uplands in Asia). The item was fetched into the Europe terrain snapshot
+  # for this (2026-10-06).
+  - ne_id: 1730071999
+    name: Stavropol Upland
+    wikidata: Q2316805
+    why: >
+      Natural Earth's outline (41,465 km², 41.3-45.1 E, 44.4-46.1 N; NAME "Stavropol’ Plateau", Russian
+      name Ставропольская возвышенность) has no Wikidata ID. Q2316805 is the Stavropol Upland
+      (Ставропольская возвышенность, 14 sitelinks), classed upland, none of our types, so Natural
+      Earth's class Plateau stays; its points (42.67 E, 44.93 N and 42.98 E, 45.00 N) lie inside the
+      outline.
+    checked: 2026-10-06
+
 
 range:
   - ne_id: 1730071943
@@ -701,6 +785,18 @@ range:
     gmba: 19945
     why: GMBA's High Plateaux of Katanga has no Wikidata ID; it lies within Natural Earth's Katanga Plateau outline.
     checked: 2026-09-28
+  # Clean-up 2026-10-06, europe-terrain: a plateau that is also a GMBA range under another item.
+  - wikidata: Q3626011
+    name: Antrim Mountains
+    gmba: 19047
+    why: >
+      English Wikipedia's "Antrim Hills" (the item's article): "The Antrim Hills or Antrim Mountains
+      are a mountain range in Northern Ireland", from Ballycastle to Ballyclare and Larne. GMBA's Antrim
+      Plateau (136 km², -6.30 to -5.87 E, 54.81 to 55.20 N) is the same upland; the item's point lies
+      3 km outside it. GMBA's range is linked to Q21897086, an Antrim Plateau in Western Australia, so
+      the two share no Wikidata ID (as Zomba and Tagant in Africa).
+    checked: 2026-10-06
+
 
 name:
   - wikidata: Q12077124
@@ -827,6 +923,59 @@ name:
       Every label is the national park's ("Lençóis Maranhenses National Park"); the item is drawn as the
       dune field (see `type`), whose name is the park's without "National Park".
     checked: 2026-10-05
+  # Clean-up 2026-10-06, europe-terrain: names.
+  - wikidata: Q140346816
+    name: Ostrauer Scheibe
+    why: >
+      Its English label is a Wikimedia Commons page title, "Category:Ostrauer Scheibe". German label
+      and German Wikipedia's title: "Ostrauer Scheibe", the loess-covered flat around Ostrau above Bad
+      Schandau.
+    checked: 2026-10-06
+  - wikidata: Q4894891
+    name: Plain of Vic
+    why: >
+      Its English label, "Santa Eugènia de Berga, Catalonia", is a municipality's name (Spanish and
+      Catalan labels likewise). The item is the natural region (description "natural region"; English
+      Wikipedia's title "Plain of Vic", "a 30 km long depression" in Osona; Catalan, Spanish and
+      Swedish Wikipedia "Plana de Vic").
+    checked: 2026-10-06
+  - wikidata: Q3902082
+    name: Tavoliere salentino
+    why: >
+      English label misspelt "Tavoliere salentinno"; Italian label and English Wikipedia's title
+      "Tavoliere salentino".
+    checked: 2026-10-06
+  - wikidata: Q223019
+    name: Altopiano dei Sette Comuni
+    why: >
+      Its English label, "Federation of the Seven Communities", is the historical federation of seven
+      comuni; the item is classed plateau, upland and alpine group, described as "plateau in Veneto and
+      Trentino". Italian label "altopiano dei Sette Comuni" (Italian Wikipedia's title "Altopiano dei
+      Sette Comuni"; English Wikipedia: "also known as the Altopiano dei Sette Comuni or Asiago
+      Plateau").
+    checked: 2026-10-06
+  - wikidata: Q2906584
+    name: Blidinje
+    why: >
+      Its English label is the nature park's, "Blidinje Nature Park"; the item is classed protected
+      area, nature park and plateau. Its "mul" and French labels are "Blidinje", and English
+      Wikipedia's title is "Blidinje plateau", "a karst plateau in Bosnia and Herzegovina" (as Salar
+      del Huasco in South America).
+    checked: 2026-10-06
+  - ne_id: 1730072149
+    name: Baltic Plains
+    drop_langs: [en, de]
+    why: >
+      Natural Earth's English name for this outline, "North-Estonian Coastal Plain", is wrong: the
+      outline (113,250 km², 21.0-28.2 E, 55.2-59.6 N) covers the coastal lowlands of Estonia, Latvia and
+      Lithuania, of which the North Estonian coastal plain is a small part, and its German name is the
+      East European Plain's. Its own name (NAME) is "Baltic Plains", its French and Russian names
+      "Plaines Baltes" and "Прибалтийская низменность" (the Baltic Lowland). No Wikidata ID: Wikidata's
+      Baltic Lowland (Q16688137, Russian and Czech articles only) has no English or French label and
+      gives Russia as its only country, so it is not linked; the panel would list Russia alone. The
+      wrong English and German names are left out of the feature's names (as Chott el Fejej's Chinese).
+    checked: 2026-10-06
+
 
 coord:
   - wikidata: Q973450
@@ -894,6 +1043,20 @@ hide_fact:
       Wikidata also gives the areas of the park's parts by biome (1,493 and 73 km²); only the park's
       whole area is shown.
     checked: 2026-10-05
+  # Clean-up 2026-10-06, europe-terrain: parts of the whole read as areas of the whole.
+  - wikidata: Q2045017
+    name: Kroppefjäll
+    hide: {area_km2: [8, 10, 1]}
+    why: >
+      Wikidata states the nature reserve's area, 1,120.62 ha (11 km²), and three parts of it qualified
+      by `applies to part`: 794.143 ha of forest, 994.51 ha of land and 126.097 ha of water. The build
+      ignores qualifiers, so the parts would read as areas of the whole. Only the whole is kept (as
+      Lençóis Maranhenses in South America).
+    public_note: >
+      Wikidata also gives the areas of the reserve's parts (forest 8, land 10 and water 1 km²); only its
+      whole area is shown.
+    checked: 2026-10-06
+
 
 add:
   # South America (ADR 0012, stage 7): items held in stage 5, classed only as region, ecoregion,
