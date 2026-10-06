@@ -268,4 +268,6 @@ The owner chose the next item: four river questions held in stage 3. Each was dr
 
 **App results** (dev server, headless Chrome, 1600 × 950): at zoom 2.5 the Amazon is drawn from where the Ucayali and the Marañón meet, with no line up into the Andes; at 3 the Ucayali and its upper course appear with the Marañón. A click on the Desaguadero opens "Desaguadero River", flowing into Poopó Lake, Peru and Bolivia, the Mauri listed as on the map; on the Purus, the breadcrumb "Rivers › Amazon River › Purus River" and "flows into Solimões"; on the Tuira, Panama, with the Chucunaque on the map. The console's one warning is the peak icon's, as on every continent.
 
+**Seen, not fixed:** the Salí, cut off the Dulce's line as its upper course (stage 3), has no parent: Wikidata gives it no mouth, and no drawn river lists it as a tributary. It keeps its line's rank, as before.
+
 **Still open:** duplicates among lesser peaks; the peaks 1 to 2 km from their Wikidata point (not measured); the other continents' Wikidata snapshots without "mul" labels (stage 1).
