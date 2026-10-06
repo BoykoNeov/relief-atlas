@@ -106,8 +106,10 @@ regions:
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
         spellings or two languages) were checked by hand where the records lie close together or
-        share a name. Two records with different names and no stated heights were kept apart, so a
-        peak known under two unrelated names may still appear twice.
+        share a name. So was every peak drawn more than 2 km from where Wikidata places it. Two
+        records with different names and no stated heights were kept apart, so a peak known under
+        two unrelated names may still appear twice, and peaks drawn closer to Wikidata's point are
+        not checked, so some of them may be drawn away from their summit.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_africa
