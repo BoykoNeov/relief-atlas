@@ -28063,6 +28063,18 @@ draw_at:
       minutes, on a slope (Copernicus 2,984 m, 3,221 m within 400 m); Wikidata's point is on a top
       (3,360 m), 1.9 km away. GeoNames' Gül Dağı, merged with it, is 570 m from Wikidata's point
       (3,349 m within 400 m).
+  # Clean-up 2026-10-06, sa-near (after the merge): peaks the duplicate merges left 1 km or more from their main item.
+  - key: wikidata:Q17679067
+    why: >-
+      Corihuasi (5,200 m; merged with GeoNames' Cerro Corihuas). Copernicus 5,149 m at Wikidata's
+      point, 5,524 m at GeoNames' Cerro Corihuas, 1.4 km away. GeoNames' point lies on ground above
+      the stated height.
+  - key: wikidata:Q22066468
+    why: >-
+      Pedra do Camorim ou Morro do Gonçalo (616 m, GeoNames' height; merged with GeoNames' Morro do
+      Camorim and Pedra do Camorim). Copernicus 633 m at Wikidata's point, 17 m from GeoNames'
+      Pedra do Camorim (613 m); 568 m at GeoNames' Morro do Camorim, 1.2 km away, on a slope (754 m
+      within 400 m).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
