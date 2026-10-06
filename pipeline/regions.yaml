@@ -176,9 +176,10 @@ regions:
       natural_earth: ne_10m_elevation_points
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
-        spellings or two languages) were checked by hand among each range's highest peaks. So was
-        every peak drawn more than 2 km from where Wikidata places it. Other lesser peaks are not
-        checked yet in Asia, so some of them may appear twice or be drawn away from their summit.
+        spellings or two languages) were checked by hand where the records lie close together or
+        share a name. So was every peak drawn more than 2 km from where Wikidata places it. Two
+        records with different names were kept apart, so a peak known under two unrelated names
+        may still appear twice, and lesser peaks may still be drawn away from their summit.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_asia
@@ -194,9 +195,11 @@ regions:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_asia
+      min_wikipedias: 1
       note: >
         Plains, plateaus and deserts in Asia are shown mostly as the sources list them: only a few
-        features listed twice or of the wrong kind have been checked by hand so far.
+        features listed twice or of the wrong kind have been checked by hand so far. A feature shown
+        only by its location needs an article in at least one Wikipedia.
     basemap:
       min_zoom: 1
       max_zoom: 6
