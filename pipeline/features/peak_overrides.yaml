@@ -28056,6 +28056,13 @@ draw_at:
       from its Wikidata point: off at both points, Wikidata's nearer by 199 m (ADR 0010 stage
       8). Copernicus 2,583 m within 400 m of Wikidata's point (rounded to whole minutes),
       2,384 m at GeoNames' Bec d'Arguille.
+  # Clean-up 2026-10-06, asia-near (after the merge): peaks the duplicate merges left 1 km or more from their main item.
+  - key: wikidata:Q34872891
+    why: >-
+      Gül Dağı (no height). GeoNames' Güldağı Tepesi, where it was drawn, is rounded to whole
+      minutes, on a slope (Copernicus 2,984 m, 3,221 m within 400 m); Wikidata's point is on a top
+      (3,360 m), 1.9 km away. GeoNames' Gül Dağı, merged with it, is 570 m from Wikidata's point
+      (3,349 m within 400 m).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
