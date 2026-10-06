@@ -34,6 +34,9 @@ def test_drawn_at_wikidata_point(peaks):
     # No height: GeoNames' point rounded and on a slope, Wikidata's precise and on a top.
     [bala] = by_wd["Q27206518"]
     assert bala["coord"] == [75.9758, 42.6017]
+    # Kūh-e Fāreghān at Natural Earth's point, the record of its stated height, on the summit.
+    [fareghan] = by_wd["Q26875277"]
+    assert fareghan["coord"] == [56.34998, 27.89008]
     # Gundai Mountain at its second GeoNames record, beside Wikidata's point.
     [gundai] = by_wd["Q15895145"]
     assert gundai["source_ids"]["geonames"] in (1677131, 1677132)

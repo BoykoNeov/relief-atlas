@@ -7899,11 +7899,6 @@ draw_at:
     why: >-
       Kūh-e Dūdkeshān (3,873 m, GeoNames' height). Off its summit at both points; Wikidata's
       is nearer: Copernicus 3,805 m there, 3,405 m at GeoNames', 1.5 km away.
-  - key: wikidata:Q26875277
-    why: >-
-      Kūh-e Fāreghān (3,240 m, Natural Earth's height). Off its summit at both points;
-      Wikidata's is nearer: Copernicus 2,998 m there, 2,648 m at GeoNames' (rounded to whole
-      minutes), 1.4 km away.
   - key: wikidata:Q26866771
     why: >-
       Kūh-e Khalaj (2,308 m, GeoNames' height). Off its summit at both points; Wikidata's is
@@ -9469,6 +9464,11 @@ draw_at:
     why: >-
       Mount Artos (3,554 m), joined to Çadır Dağı (same_peak). Copernicus 3,533 m at its
       point, 3,316 m at GeoNames' Çadır Dağı, 1.7 km away.
+  - key: ne:1159105813
+    why: >-
+      Kūh-e Fāreghān (3,240 m, Natural Earth's height), at Natural Earth's point (Copernicus
+      3,244 m within 400 m), 3.3 km from GeoNames' (rounded to whole minutes, 2,648 m at
+      most); Wikidata's point, 1.4 km from GeoNames', has 2,998 m.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
