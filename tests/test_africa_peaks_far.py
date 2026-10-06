@@ -57,15 +57,16 @@ def test_links_to_another_mountain_of_the_same_name_are_cut(peaks):
     assert bengoue["source_ids"]["geonames"] is None and bengoue["coord"] == [13.68563, 0.95543]
     [other] = by_gn[2401828]
     assert other["source_ids"]["wikidata"] is None and height(other) == 946
-    # Piton Babet, a coastal summit at Saint-Joseph, was drawn at a GeoNames record 54 km away.
-    [babet] = by_wd["Q3389357"]
-    assert babet["source_ids"]["geonames"] is None and babet["coord"] == [55.6225, -21.3811]
-    assert by_gn[936162][0]["source_ids"]["wikidata"] is None
 
 
 @pytest.mark.skipif(not PEAKS_OUT.exists(), reason="Africa peaks not built")
 def test_joined_to_the_record_at_wikidata_point(peaks):
     by_wd, by_gn = peaks
+    # Piton Babet, a coastal summit at Saint-Joseph, was drawn at its GeoNames record 54 km away;
+    # the record stays joined (whether it is another mountain is held for the owner).
+    [babet] = by_wd["Q3389357"]
+    assert babet["source_ids"]["geonames"] == 936162 and babet["coord"] == [55.6225, -21.3811]
+    assert by_gn[936162] == [babet]
     # Piton Grande Anse: joined to GeoNames' Piton de Grande Anse, 27 m from Wikidata's point.
     [anse] = by_wd["Q2401144"]
     assert anse["coord"] == [55.5509, -21.37236]

@@ -3601,12 +3601,6 @@ not_same_peak:
       Mont Bengoué, Gabon's highest (1,070 m; Copernicus 1,072 m at Wikidata's point), was drawn at
       GeoNames' Mont Bengoué, 3.4 km away, a top of its own whose height GeoNames gives as 946 m
       (Copernicus 928 m). The item is drawn at its own point; the record becomes a peak of its own.
-  - keys: [wikidata:Q3389357, geonames:936162]
-    why: >-
-      Piton Babet, a small coastal summit at Saint-Joseph, Réunion (111 m; Copernicus 112 m at
-      Wikidata's point, which French Wikipedia gives too), was drawn at GeoNames' Piton Babet (no
-      height, rounded to whole minutes) 54 km north-west, in the island's north on a slope
-      (Copernicus 478 m at its point, 973 m within 400 m).
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -5732,6 +5726,12 @@ draw_at:
       Michinmahuida (2,404 m), at GeoNames' second Volcán Michinmahuida (Copernicus 2,451 m); see
       its entry under same_peak.
   # Clean-up 2026-10-06, africa-peaks: Africa's peaks drawn far from their Wikidata point.
+  - key: wikidata:Q3389357
+    why: >-
+      Piton Babet, a small coastal summit at Saint-Joseph, Réunion (111 m). Copernicus 112 m at
+      Wikidata's point, which French Wikipedia gives too, 973 m within 400 m of GeoNames' Piton
+      Babet (no height, rounded to whole minutes), 54 km north-west on a slope. Whether that record
+      is another mountain is not known; it stays joined.
   - key: wikidata:Q860146
     why: >-
       Bikku Bitti (2,267 m). Copernicus 2,251 m at Wikidata's point, 2,067 m at GeoNames' (which
