@@ -2781,6 +2781,13 @@ same_peak:
       Fagerfjell (Norway; GeoNames and its bot-made item, 861 m) and Fagerfjellet (its definite
       form, an item labelled only in "mul", 978 m), 50 m apart. The heights disagree; both are kept
       with their sources. Both had been drawn; the new snapshot joins them by name.
+  # Clean-up 2026-10-06, africa-peaks: Africa's peaks drawn far from their Wikidata point.
+  - keys: [wikidata:Q2401144, geonames:13441963]
+    why: >-
+      Piton Grande Anse, Réunion (85 m), and GeoNames' Piton de Grande Anse (no height), 27 m from
+      Wikidata's point (Copernicus 112 m within 400 m). The peak was drawn at the record Wikidata
+      links, GeoNames' Piton Grande Anse (rounded to whole minutes), 2.5 km off (357 m within 400
+      m), which stays joined. Drawn at Piton de Grande Anse (draw_at).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -3588,6 +3595,18 @@ not_same_peak:
   - keys: [wikidata:Q137823231, wikidata:Q137823266]
     why: >-
       Les Fogueroses (above): El Paller kept apart from el Gegant.
+  # Clean-up 2026-10-06, africa-peaks: Africa's peaks drawn far from their Wikidata point.
+  - keys: [wikidata:Q3210770, geonames:2401828]
+    why: >-
+      Mont Bengoué, Gabon's highest (1,070 m; Copernicus 1,072 m at Wikidata's point), was drawn at
+      GeoNames' Mont Bengoué, 3.4 km away, a top of its own whose height GeoNames gives as 946 m
+      (Copernicus 928 m). The item is drawn at its own point; the record becomes a peak of its own.
+  - keys: [wikidata:Q3389357, geonames:936162]
+    why: >-
+      Piton Babet, a small coastal summit at Saint-Joseph, Réunion (111 m; Copernicus 112 m at
+      Wikidata's point, which French Wikipedia gives too), was drawn at GeoNames' Piton Babet (no
+      height, rounded to whole minutes) 54 km north-west, in the island's north on a slope
+      (Copernicus 478 m at its point, 973 m within 400 m).
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -5712,6 +5731,94 @@ draw_at:
     why: >-
       Michinmahuida (2,404 m), at GeoNames' second Volcán Michinmahuida (Copernicus 2,451 m); see
       its entry under same_peak.
+  # Clean-up 2026-10-06, africa-peaks: Africa's peaks drawn far from their Wikidata point.
+  - key: wikidata:Q860146
+    why: >-
+      Bikku Bitti (2,267 m). Copernicus 2,251 m at Wikidata's point, 2,067 m at GeoNames' (which
+      gives 2,267 m too), 6.5 km away.
+  - key: wikidata:Q257441
+    why: >-
+      Emi Koussi (3,445 m). Copernicus 3,432 m at Wikidata's point, 2,923 m at GeoNames' (3,415 m),
+      8.5 km away; Natural Earth's point (3,415 m), merged with it, is on the caldera's east side.
+  - key: wikidata:Q23971887
+    why: >-
+      Jabal Abū Şawīrā (1,033 m, GeoNames' height; a bot-made item). Copernicus 1,036 m at
+      Wikidata's point, 1,114 m at GeoNames' Jabal Abū Şūwayrā, 5.0 km away: GeoNames' height fits
+      the item's point, not its own.
+  - key: wikidata:Q23950764
+    why: >-
+      Jabal Haymur (903 m, GeoNames' height; a bot-made item). Copernicus 900 m at Wikidata's point,
+      780 m at GeoNames' Jabal Ḩaymur, 3.7 km away. GeoNames' Jabal Mukaymin (no height) is 187 m
+      from Wikidata's point; both are shown.
+  - key: wikidata:Q23971893
+    why: >-
+      Jabal al Maliḩah (1,159 m, GeoNames' height; a bot-made item). Copernicus 1,164 m at
+      Wikidata's point, 984 m at GeoNames' Jabal al Māliḩah, 4.9 km away.
+  - key: wikidata:Q3088347
+    why: >-
+      Jebel Ayachi (3,747 m). Copernicus 3,735 m at Wikidata's point, 3,419 m at GeoNames' (which
+      gives 3,747 m too), 6.8 km away. The Atlas region's older snapshot has the same point.
+  - key: wikidata:Q3321899
+    why: >-
+      Mount Kadam (3,063 m). Copernicus 3,027 m at Wikidata's point, 2,183 m at GeoNames' Kadam
+      (3,063 m), 4.6 km away.
+  - key: wikidata:Q6922403
+    why: >-
+      Ng'iro (2,848 m). Copernicus 2,843 m at Wikidata's point, 2,780 m at GeoNames' Mount Nyiru
+      (rounded to whole minutes), 7.5 km away.
+  - key: wikidata:Q4179179
+    why: >-
+      Ol Doinyo Eburru (2,856 m). Copernicus 2,822 m at Wikidata's point, 2,718 m at GeoNames', 5.3
+      km away.
+  - key: wikidata:Q788723
+    why: >-
+      Tarso Toussidé (3,315 m). Copernicus 3,302 m at Wikidata's point, 1,993 m at GeoNames' Pic
+      Toussidé (its summit's name, 3,315 m; rounded to whole minutes), 6.0 km away.
+  - key: wikidata:Q3603879
+    why: >-
+      Abuye Meda (4,000 m). Off its summit at both points; Wikidata's is nearer: Copernicus 3,246 m
+      there (rounded to whole minutes), 2,956 m at GeoNames' Mount Abuye Meda, 4.5 km away. Neither
+      point has ground near 4,000 m within 3 km (3,513 m at most), so the stated height may be what
+      is wrong.
+  - key: wikidata:Q31796182
+    why: >-
+      Hosere Sambo (1,132 m). Off its summit at both points; Wikidata's is nearer: Copernicus 1,399
+      m within 400 m there, 1,560 m at GeoNames' (no height), 2.1 km away. Both lie well above the
+      stated height, so it may be what is wrong.
+  - key: wikidata:Q23947385
+    why: >-
+      Jabal Maqnās (846 m, GeoNames' height; a bot-made item). Copernicus 844 m at Wikidata's point,
+      756 m at GeoNames', 2.3 km away.
+  - key: wikidata:Q23955191
+    why: >-
+      Jabal al ‘Aşāfīr (397 m, GeoNames' height; a bot-made item). Copernicus 391 m at Wikidata's
+      point, 246 m at GeoNames', 2.1 km away.
+  - key: wikidata:Q23932989
+    why: >-
+      Jabal ‘Uqdah (857 m, GeoNames' height; a bot-made item). Copernicus 855 m at Wikidata's point,
+      783 m at GeoNames', 2.2 km away.
+  - key: wikidata:Q3321693
+    why: >-
+      Mont Bissa (1,152 m). Copernicus 1,147 m at Wikidata's point, 969 m at GeoNames' Djebel Bissa
+      (no height), 2.6 km away. GeoNames' Kef el Ogab and Kef Essera Bourour (no heights, other
+      names) are 66 and 191 m from Wikidata's point; all are shown. The Atlas region's older
+      snapshot has the same point.
+  - key: wikidata:Q5494685
+    why: >-
+      Mount Guajara (2,715 m). Copernicus 2,713 m at Wikidata's point, 2,220 m at GeoNames' Montaña
+      de Guájara (rounded to whole minutes), 2.2 km away.
+  - key: wikidata:Q6924537
+    why: >-
+      Mount Welel (3,301 m). Copernicus 3,276 m at Wikidata's point, 2,718 m at GeoNames' Tulu Welel
+      (3,273 m; rounded to whole minutes), 2.5 km away.
+  - key: wikidata:Q1192102
+    why: >-
+      Pico do Areeiro (1,818 m). Copernicus 1,807 m at Wikidata's point, 1,531 m at GeoNames' Pico
+      do Arieiro (rounded to whole minutes), 2.1 km away.
+  - key: geonames:13441963
+    why: >-
+      Piton Grande Anse (85 m), at GeoNames' Piton de Grande Anse (Copernicus 112 m within 400 m);
+      see its entry under same_peak.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
