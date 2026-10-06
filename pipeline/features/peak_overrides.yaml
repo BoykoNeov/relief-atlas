@@ -17276,10 +17276,6 @@ draw_at:
       Mount Loolmalasin (3,682 m). Copernicus 3,577 m within 400 m of Natural Earth's point,
       2,833 m of GeoNames' (rounded to whole minutes), 3,059 m of Wikidata's.
   # ADR 0012 stage 2: peaks merged by hand, drawn at the record nearest the summit.
-  - key: ne:1159105227
-    why: >-
-      Mount Loolmalasin (3,682 m). Copernicus 3,577 m within 400 m of Natural Earth's point,
-      2,833 m of GeoNames' (rounded to whole minutes), 3,059 m of Wikidata's.
   - key: wikidata:Q15059216
     why: >-
       Kikash (5,338 m). Copernicus 5,253 m at Wikidata's point, 4,595 m at GeoNames' Cerro

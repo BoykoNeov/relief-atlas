@@ -18,7 +18,8 @@ type codes are finer than Wikidata's "mountain", which bots applied to all of th
 A peak's name is the English label of its best-known Wikidata item, else GeoNames' name, else a
 label in the Latin script, unless peak_overrides.yaml sets another of its sources' names (`set_name`).
 A peak is drawn at its GeoNames record, unless peak_overrides.yaml names another of its records
-(`draw_at`: GeoNames rounds some points to whole minutes).
+(`draw_at`: GeoNames rounds some points to whole minutes). A `draw_at` entry for a Wikidata item
+can name which of the item's points (`point`, counted from 1; the first if not given).
 
 Only peaks inside the region's mountain outlines are kept (the region's map extent reaches far
 beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
@@ -151,11 +152,22 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         if key(e["key"]) in names:
             raise ValueError(f"peak_overrides.yaml: two `name` entries for {e['key']}")
         names[key(e["key"])] = e["name"]
+    # Which of a Wikidata item's points to draw at; an entry may be written twice (the Caucasus
+    # and the Urals are reviewed on two maps), but not with two different points.
+    draw_point: dict[tuple, int] = {}
+    for e in o.get("draw_at") or []:
+        k, n = key(e["key"]), int(e.get("point", 1))
+        if n != 1 and k[0] != "wikidata":
+            raise ValueError(f"peak_overrides.yaml: `point` is for Wikidata items only: {e['key']}")
+        if draw_point.get(k, n) != n:
+            raise ValueError(f"peak_overrides.yaml: `draw_at` {e['key']} with two different points")
+        draw_point[k] = n
     return {
         "same_peak": [[key(k) for k in e["keys"]] for e in o.get("same_peak") or []],
         "not_same_peak": [[key(k) for k in e["keys"]] for e in o.get("not_same_peak") or []],
         "not_a_peak": {key(e["key"]) for e in o.get("not_a_peak") or []},
         "draw_at": {key(e["key"]) for e in o.get("draw_at") or []},
+        "draw_point": draw_point,
         "name": names,
     }
 
@@ -268,7 +280,8 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
             uf.union(a, b)
 
     def record(keys):
-        return describe(keys, peaks_gn, wd_by, ne_by, overrides.get("draw_at", set()))
+        return describe(keys, peaks_gn, wd_by, ne_by, overrides.get("draw_at", set()),
+                        overrides.get("draw_point", {}))
 
     recs = [record(k) for k in uf.groups()]
 
@@ -336,9 +349,10 @@ def wikimedia_label(s: str) -> bool:
     return s.startswith("Category:")
 
 
-def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozenset()) -> dict:
+def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozenset(),
+             draw_point: dict | None = None) -> dict:
     """One peak record from its merged source keys. `draw_at`: reviewed keys whose point is the
-    peak's (peak_overrides.yaml)."""
+    peak's (peak_overrides.yaml); `draw_point`: which of a Wikidata item's points, from 1."""
     keys = sorted(keys, key=key_order)
     g_rows = gn.loc[[k[1] for k in keys if k[0] == "geonames"]]
     w_items = [wd[k[1]] for k in keys if k[0] == "wikidata"]
@@ -357,7 +371,11 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozense
         if src == "geonames":
             coord = [float(gn.at[i, "lon"]), float(gn.at[i, "lat"])]
         elif src == "wikidata":
-            coord = wd[i]["coords"][0]
+            nth = (draw_point or {}).get(at[0], 1)
+            if nth > len(wd[i]["coords"]):
+                raise ValueError(f"peak_overrides.yaml: draw_at wikidata:{i} point {nth}, the item has "
+                                 f"{len(wd[i]['coords'])}")
+            coord = wd[i]["coords"][nth - 1]
         else:
             coord = [float(ne[int(i)].geometry.x), float(ne[int(i)].geometry.y)]
     elif g is not None:
