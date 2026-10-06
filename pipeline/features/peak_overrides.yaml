@@ -3179,10 +3179,6 @@ same_peak:
     why: >-
       Huancune and GeoNames' Nevado Huancune with its bot-made item (Cordillera del Barroso):
       one name listed twice, at one point; both 5,567 m.
-  - keys: [geonames:3943158, wikidata:Q31554580, wikidata:Q17778013]
-    why: >-
-      Chuquiananta and GeoNames' Nevado Chuquiananta with its bot-made item (Cordillera del
-      Barroso): one name listed twice, 1.2 km apart; both 5,300 m.
   - keys: [geonames:3943445, wikidata:Q31555618, wikidata:Q19421166]
     why: >-
       Churi Qullu and GeoNames' Cerro Choreccollo with its bot-made item (Cordillera del
@@ -3365,10 +3361,6 @@ same_peak:
     why: >-
       Puyhuanccocha and GeoNames' Cerro Puyhuanccocha with its bot-made item (Cordillera
       Raura): one name listed twice, 2.6 km apart; both 5,200 m.
-  - keys: [geonames:6402914, wikidata:Q31713625, wikidata:Q28163332]
-    why: >-
-      Siete Caballeros and GeoNames' Cerro Siete Caballeros with its bot-made item (Cordillera
-      Raura): one name listed twice, 1.0 km apart; both 5,000 m.
   - keys: [geonames:6402931, wikidata:Q34885284, wikidata:Q13189952]
     why: >-
       León Huaccanan and GeoNames' Nevado León Huaccanan with its bot-made item (Cordillera
@@ -3733,11 +3725,6 @@ same_peak:
     why: >-
       Ticlla (Lari) and GeoNames' Cerro Teclla with its bot-made item (Cordillera Chila): one
       name spelt two ways, 580 m apart; both 5,360 m.
-  - keys: [geonames:3955623, wikidata:Q31608444, wikidata:Q20085375]
-    why: >-
-      Chungara (Arequipa) and GeoNames' Cerro Mesa Chungara with its bot-made item (Cordillera
-      Chila): GeoNames gives Chungara (Arequipa) as another name, 900 m apart; both 5,000 m.
-      GeoNames gives Chungara as another name of Cerro Mesa Chungara; both 5,000 m.
   - keys: [geonames:3955625, wikidata:Q31608458, wikidata:Q20085375]
     why: >-
       Chungara (Arequipa) and GeoNames' Cerro Chungara with its bot-made item (Cordillera
@@ -3826,10 +3813,6 @@ same_peak:
     why: >-
       Chuqisapra and GeoNames' Nevado Choquezafra with its bot-made item (Cordillera de
       Vilcabamba): one name spelt two ways, at one point; both 5,152 m.
-  - keys: [geonames:6309452, wikidata:Q31670172, wikidata:Q18360261]
-    why: >-
-      Quenuaorco and GeoNames' Nevado Quenuaorco with its bot-made item (Cordillera de
-      Vilcabamba): one name listed twice, 1.2 km apart; both 4,900 m.
   - keys: [geonames:6309456, wikidata:Q31670210, wikidata:Q25203935]
     why: >-
       Asulqucha and GeoNames' Nevado Azulcocha with its bot-made item (Cordillera de
@@ -3945,10 +3928,6 @@ same_peak:
     why: >-
       Nina Ukru and GeoNames' Cerro Ninaucro with its bot-made item (Cordillera Pariacaca):
       GeoNames gives Nina Ukru as another name, 370 m apart; both 5,400 m.
-  - keys: [geonames:3966693, wikidata:Q31642303, wikidata:Q13190886]
-    why: >-
-      Suyruqucha and GeoNames' Nevado Suiricocha with its bot-made item (Cordillera
-      Pariacaca): GeoNames gives Suyruqucha as another name, 960 m apart; both 5,500 m.
   - keys: [geonames:3966702, wikidata:Q31642341, wikidata:Q17681460]
     why: >-
       Pachanqutu and GeoNames' Nevado Panchacoto with its bot-made item (Cordillera
@@ -4042,10 +4021,6 @@ same_peak:
     why: >-
       Rupha Wayi and GeoNames' Cerro Rupahuay with its bot-made item (Cordillera Huallanca):
       one name spelt two ways, 200 m apart; both 4,400 m.
-  - keys: [geonames:6665435, wikidata:Q31723532, wikidata:Q24898526]
-    why: >-
-      Millwa Qaqa and GeoNames' Cerro Millhuagaga with its bot-made item (Cordillera
-      Huallanca): one name spelt two ways, 1.5 km apart; both 4,600 m.
   - keys: [geonames:6665509, wikidata:Q31724168, wikidata:Q24898470]
     why: >-
       Munti Hirka and GeoNames' Cerro Montejirca with its bot-made item (Cordillera
@@ -4255,10 +4230,6 @@ same_peak:
     why: >-
       Sirka Sirka and GeoNames' Nevado Cercacerca with its bot-made item (Cordillera Central -
       Sur): one name listed twice, 1.4 km apart; both 5,200 m.
-  - keys: [geonames:3945172, wikidata:Q34837424, wikidata:Q19421355]
-    why: >-
-      Qarwa P'iq'iña and GeoNames' Caurapequeña with its bot-made item (Cordillera Central -
-      Sur): GeoNames gives Qarwa P'iq'iña as another name, 1.6 km apart; both 5,100 m.
   - keys: [geonames:3946458, wikidata:Q31564379, geonames:6391777, wikidata:Q31704800]
     why: >-
       GeoNames' Cerro Cabirey with its bot-made item and GeoNames' Cerro Ccahuiray with its
@@ -4470,10 +4441,6 @@ same_peak:
     why: >-
       Janq'u Q'awa and GeoNames' Cerro Ancocahua with its bot-made item (Cordillera Central -
       Sur): one name spelt two ways, 500 m apart; both 4,800 m.
-  - keys: [geonames:3956499, wikidata:Q31611449, wikidata:Q25055132]
-    why: >-
-      Aqhu Phichaqa and GeoNames' Cerro Ajopichaca with its bot-made item (Cordillera Central
-      - Sur): one name spelt two ways, 890 m apart; both 4,800 m.
   - keys: [geonames:3956543, wikidata:Q31611534, wikidata:Q25203508]
     why: >-
       Puka Punchu and GeoNames' Cerro Puca Puncho with its bot-made item (Cordillera Central -
@@ -5130,11 +5097,6 @@ same_peak:
     why: >-
       Kinwa Ukru and GeoNames' Cerro Quenhuaucro with its bot-made item (Cordillera Occidental
       - Central (nn)): GeoNames gives Kinwa Ukru as another name, 80 m apart; both 5,006 m.
-  - keys: [geonames:3963810, wikidata:Q31635429, wikidata:Q25052561]
-    why: >-
-      Yana Mach'ay and GeoNames' Cerro Yanamachay with its bot-made item (Cordillera
-      Occidental - Central (nn)): GeoNames gives Yana Mach'ay as another name, 1.4 km apart;
-      both 5,000 m.
   - keys: [geonames:3963844, wikidata:Q31635517, wikidata:Q25247747]
     why: >-
       Qawi and GeoNames' Nevado Jahui with its bot-made item (Cordillera Occidental - Central
@@ -5935,11 +5897,6 @@ same_peak:
       Cuernos del Diablo and GeoNames' Cerro Cuernos del Diablo with its bot-made item
       (Northern Patagonian Andes (nn)): one name listed twice, 1.1 km apart; only one has a
       stated height, 1,862 m.
-  - keys: [geonames:3969691, wikidata:Q3066185, geonames:3887619]
-    why: >-
-      Volcán Huequi (GeoNames' Volcán Huaqui and Wikidata) and GeoNames' Volcán Huequil
-      (Northern Patagonian Andes (nn)): GeoNames gives Volcán Huequi as another name, 2.2 km
-      apart; both 1,318 m.
   - keys: [geonames:11001563, wikidata:Q31567978, wikidata:Q940121]
     why: >-
       Sollipulli and GeoNames' Nevado de Sollipulli with its bot-made item (Northern
@@ -9096,11 +9053,6 @@ draw_at:
       Qullqi Q'awa (5,207 m), merged above, would be drawn at GeoNames' Cerro Colqueccahua
       (3942614), 2.36 km from Wikidata's Qullqi Q'awa (Q17805867). Copernicus 5,223 m at the
       second (5,224 m within 300 m), 4,965 m at the first (5,066 m).
-  - key: wikidata:Q17778013
-    why: >-
-      Chuquiananta (5,300 m), merged above, would be drawn at GeoNames' Nevado Chuquiananta
-      (3943158), 1.19 km from Wikidata's Chuquiananta (Q17778013). Copernicus 5,437 m at the
-      second (5,496 m within 300 m), 5,269 m at the first (5,332 m).
   - key: geonames:6391584
     why: >-
       Cerro Chima, merged above, would be drawn at GeoNames' Cerro Chima (3943815), 1.33 km
@@ -9116,11 +9068,6 @@ draw_at:
       Chacraccocha (5,000 m), merged above, would be drawn at GeoNames' Cerro Chacraccocha
       (3944638), 1.35 km from Wikidata's Chacraccocha (Q25053955). Copernicus 4,990 m at the
       second (5,001 m within 300 m), 4,837 m at the first (4,876 m).
-  - key: wikidata:Q19421355
-    why: >-
-      Qarwa P'iq'iña (5,100 m), merged above, would be drawn at GeoNames' Caurapequeña
-      (3945172), 1.62 km from Wikidata's Qarwa P'iq'iña (Q19421355). Copernicus 5,198 m at the
-      second (5,216 m within 300 m), 5,146 m at the first (5,160 m).
   - key: wikidata:Q17782513
     why: >-
       Warawarani (5,200 m), merged above, would be drawn at GeoNames' Cerro Buarahuarani
@@ -9207,16 +9154,6 @@ draw_at:
       Isku (5,000 m), merged above, would be drawn at GeoNames' Cerro Iscu (3963455), 0.68 km
       from Wikidata's Isku (Q25247594). Copernicus 5,081 m at the second (5,098 m within
       300 m), 4,867 m at the first (4,872 m).
-  - key: wikidata:Q25052561
-    why: >-
-      Yana Mach'ay (5,000 m), merged above, would be drawn at GeoNames' Cerro Yanamachay
-      (3963810), 1.41 km from Wikidata's Yana Mach'ay (Q25052561). Copernicus 5,148 m at the
-      second (5,148 m within 300 m), 5,009 m at the first (5,019 m).
-  - key: wikidata:Q13190886
-    why: >-
-      Suyruqucha (5,500 m), merged above, would be drawn at GeoNames' Nevado Suiricocha
-      (3966693), 0.96 km from Wikidata's Suyruqucha (Q13190886). Copernicus 5,554 m at the
-      second (5,563 m within 300 m), 5,380 m at the first (5,464 m).
   - key: wikidata:Q25203899
     why: >-
       Wamanripa (4,600 m), merged above, would be drawn at GeoNames' Cerro Huamanripa
@@ -9297,11 +9234,6 @@ draw_at:
       Cuyoc (5,550 m), merged above, would be drawn at GeoNames' Nevado Cuyoc (6402809),
       0.78 km from Wikidata's Cuyoc (Q13642397). Copernicus 5,455 m at the second (5,516 m
       within 300 m), 5,285 m at the first (5,388 m).
-  - key: wikidata:Q28163332
-    why: >-
-      Siete Caballeros (5,000 m), merged above, would be drawn at GeoNames' Cerro Siete
-      Caballeros (6402914), 1.03 km from Wikidata's Siete Caballeros (Q28163332). Copernicus
-      5,040 m at the second (5,137 m within 300 m), 4,963 m at the first (5,050 m).
   - key: wikidata:Q13189952
     why: >-
       León Huaccanan (5,215 m), merged above, would be drawn at GeoNames' Nevado León
@@ -9327,10 +9259,10 @@ draw_at:
       Utkhulasu (5,000 m), merged above, would be drawn at GeoNames' Cerro Utculazo (6673967),
       0.96 km from Wikidata's Utkhulasu (Q25105667). Copernicus 4,966 m at the second (4,969 m
       within 300 m), 4,900 m at the first (4,916 m).
-  - key: wikidata:Q13190941
+  - key: geonames:6674063
     why: >-
       T'illu (5,050 m), merged above, would be drawn at GeoNames' Cerro Tello (6674062),
-      1.37 km from Wikidata's T'illu (Q13190941). Copernicus 5,286 m at the second (5,286 m
+      1.37 km from GeoNames' Nevado Tello (6674063). Copernicus 5,286 m at the second (5,286 m
       within 300 m), 4,825 m at the first (4,911 m).
   - key: wikidata:Q24883645
     why: >-

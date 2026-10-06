@@ -329,7 +329,7 @@ regions:
       natural_earth: ne_10m_elevation_points
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
-        spellings or two languages) were checked by hand among all peaks; a few pairs are still
+        spellings or two languages) were checked by hand among all peaks; some pairs are still
         open. Every peak drawn more than 2 km from where Wikidata places it was checked too. Lesser
         peaks drawn closer to it are not checked yet in South America, so some of them may be drawn
         away from their summit.
