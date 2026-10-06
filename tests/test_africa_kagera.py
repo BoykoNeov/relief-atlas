@@ -40,11 +40,15 @@ def test_no_key_repeated_in_one_mapping(path):
     assert _StrictLoader.repeated == [], f"{path.name}: repeated keys (key, line): {_StrictLoader.repeated}"
 
 
+def check_weyib_note(path: Path = rivers.GAPFILL) -> None:
+    entries = rivers.read_gapfill(path)
+    # Only the Weyib carries its note (traced 650 km, Wikidata 450 km), wherever entries are added.
+    assert [e["wikidata"] for e in entries if "24,862" in (e.get("note") or "")] == ["Q1717927"]
+    assert "Gitega" in {e["wikidata"]: e for e in entries}["Q1878289"]["note"]   # Ruvyironza's own
+
+
 def test_weyib_and_ruvyironza_keep_their_own_notes():
-    by_qid = {e["wikidata"]: e for e in rivers.read_gapfill()}
-    assert "24,862 km²" in by_qid["Q1717927"]["note"]          # Weyib: traced 650 km, Wikidata 450 km
-    assert "Gitega" in by_qid["Q1878289"]["note"]              # Ruvyironza
-    assert "24,862" not in by_qid["Q1878289"]["note"]
+    check_weyib_note()
 
 
 @pytest.mark.skipif(not (OUT / "africa" / "rivers.json").exists(), reason="Africa rivers not built")
