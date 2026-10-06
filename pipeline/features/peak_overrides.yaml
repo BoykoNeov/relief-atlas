@@ -15694,6 +15694,12 @@ draw_at:
     why: >-
       Šipkovo (1,343 m): off at both points, Wikidata's nearer by 273 m. Copernicus 1,418 m
       within 400 m of Wikidata's point, 1,691 m at GeoNames' Šipkovo, 1.68 km away.
+  - key: wikidata:Q31394271
+    why: >-
+      Rocher d'Arguille (2,889 m; merged in part A with GeoNames' Bec d'Arguille), now 3.0 km
+      from its Wikidata point: off at both points, Wikidata's nearer by 199 m (ADR 0010 stage
+      8). Copernicus 2,583 m within 400 m of Wikidata's point (rounded to whole minutes),
+      2,384 m at GeoNames' Bec d'Arguille.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
