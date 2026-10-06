@@ -2585,8 +2585,8 @@ sources:
     query: fetch_rivers
     path: wikidata/europe/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 8001156
-    sha256: 3017c80f5df1b669465c95a7c682a5626899df29a88f6168c36e819523871500
+    bytes: 10302494
+    sha256: aeefe6aff0de4f15ff477fded91604ec24d0e538f6ba1a212c84d08045170773
     fetched: 2026-10-06
 
   wikidata_terrain_europe:
