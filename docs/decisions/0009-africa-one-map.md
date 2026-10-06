@@ -251,6 +251,6 @@ The owner's choice: the Atlas is hidden from the app but kept in the pipeline as
 ## Next stages (not decided, listed so they are not forgotten)
 
 - Peaks: two records of one peak under unrelated names and without stated heights are not caught by the stage-3 review (it needs a similar name, a shared height or a record outside GeoNames). A DEM snapping step (ADR 0007) would show which points share a summit.
-- Rivers: rivers with fewer than 10 sitelinks; the Kagera's first stretch below Lake Rweru; the Forcados, Escravos and Bonny, which no source the project uses draws; the name shown for an item with no English label, which depends on the order Wikidata lists its labels in (all stage 6).
+- Rivers: rivers with fewer than 10 sitelinks; the Kagera's first stretch below Lake Rweru; the Forcados, Escravos and Bonny, which no source the project uses draws (all stage 6). The name shown for an item with no English label depended on the order Wikidata lists its labels in; a set order since ADR 0012 stage 12.
 - Terrain points: only the Africa map requires a real Wikipedia article (stage 4); the Atlas region and Asia do not.
 - Terrain points whose Wikidata item is a region more than a landform (Kordofan, Kaokoveld) are kept as Wikidata classes them.

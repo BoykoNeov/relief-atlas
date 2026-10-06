@@ -68,6 +68,13 @@ def test_snap_joins_a_tributary_to_its_river():
     assert rivers.snap_to(far, main) == far
 
 
+def test_label_without_english_follows_a_set_order_of_languages():
+    # Not the order Wikidata lists the labels in, which changes between snapshots (ADR 0009 stage 6).
+    assert rivers.label({"labels": {"ar": "وادي", "fr": "Oued Daoura", "es": "Uad Daura"}}) == "Oued Daoura"
+    assert rivers.label({"labels": {"de": "Daura", "en": "Daoura River"}}) == "Daoura River"
+    assert rivers.label({"labels": {}}) is None and rivers.label(None) is None
+
+
 def test_display_name_must_come_from_the_items_labels():
     # A reviewed display name is one of the item's labels, or one with a trailing qualifier removed.
     mwenezi = {"labels": {"en": "Runde River", "fr": "Mwenezi (rivière)"}}

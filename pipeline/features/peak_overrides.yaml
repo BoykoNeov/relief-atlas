@@ -2756,6 +2756,31 @@ same_peak:
       bot-made item of its own), 36 m from Wikidata's point (Copernicus 2,451 m). GeoNames' Volcán
       Michinmahuida (2,450 m) that Wikidata links, 2.5 km off (1,746 m at most), stays joined. Both
       were drawn, as two peaks. Drawn at the second record (draw_at).
+  # Snapshots fetched again with "mul" labels (2026-10-06): pairs the new snapshots join.
+  - keys: [wikidata:Q7708830, wikidata:Q27480104, geonames:932229]
+    why: >-
+      Thaba Putsoa (Lesotho, 3,096 m): Wikidata moved its point 61 km, from 28.541, -29.563 (with
+      2,902 m) to 27.926, -29.731, 0.2 km from GeoNames' Thaba Putsoa (MT, 932229) and its bot-made
+      item. Both had been drawn, as two peaks; the new snapshot joins them.
+  - keys: [wikidata:Q24822146, wikidata:Q72535467, geonames:1214832]
+    why: >-
+      Gunung Kulabu (Sumatra; GeoNames MT 1214832 and its bot-made item) and Gunung Kelabu, an item
+      with no label until its "mul" one came in, 0.5 km apart; one spelling apart, neither with a
+      height. Both had been drawn, as two peaks; the new snapshot joins them by name.
+  - keys: [wikidata:Q17483560, wikidata:Q31629553, geonames:2973971]
+    why: >-
+      Tuc de Senó (Pyrenees, 2,556 m) and GeoNames' Pic de Souno with its bot-made item (2,512 m),
+      70 m apart; the bot-made item's "mul" label is Tuc de Senó, its French one pic de Souno: one
+      peak under its Catalan and French names. Both had been drawn; the new snapshot joins them.
+  - keys: [wikidata:Q139586257, geonames:13589812]
+    why: >-
+      Le Puech (Pyrenees): GeoNames' le Puech and an item labelled only "Le Puech" in "mul", 2 m
+      apart, both 1,669 m. Both had been drawn; the new snapshot joins them by name.
+  - keys: [wikidata:Q31492944, geonames:3157926, wikidata:Q136832023]
+    why: >-
+      Fagerfjell (Norway; GeoNames and its bot-made item, 861 m) and Fagerfjellet (its definite
+      form, an item labelled only in "mul", 978 m), 50 m apart. The heights disagree; both are kept
+      with their sources. Both had been drawn; the new snapshot joins them by name.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -3549,6 +3574,20 @@ not_same_peak:
       Iyang-Argapura (3,088 m; Copernicus 3,057 m at its point) is linked to GeoNames' Gunung Semen
       (no height; alternate names Gunung Semeru, Goenoeng Semeroe), 2.7 km away on a lower top
       (2,957 m). The item is joined to Mountain Argopuro, its summit (same_peak).
+  # Snapshots fetched again with "mul" labels (2026-10-06): names that came in join distinct peaks.
+  - keys: [wikidata:Q137823196, wikidata:Q133444714, wikidata:Q137823231, wikidata:Q137823266]
+    why: >-
+      Four rock needles of les Fogueroses (Catalonia), each with its own height: Agulla Mitjana
+      (915.9 m, with GeoNames' Agulla Mitjana, 916 m, on its point), Agulla Petita (925.8 m), El
+      Paller (921.0 m) and el Gegant (910.8 m), 100 to 420 m apart. The shared "de les Fogueroses"
+      makes the name rule join them; the Petita and the Mitjana were already joined before. The
+      Mitjana keeps the joined peak's ID; the Petita gets one of its own.
+  - keys: [geonames:13527093, wikidata:Q133444714, wikidata:Q137823231, wikidata:Q137823266]
+    why: >-
+      Les Fogueroses (above): GeoNames' Agulla Mitjana kept apart from the other three.
+  - keys: [wikidata:Q137823231, wikidata:Q137823266]
+    why: >-
+      Les Fogueroses (above): El Paller kept apart from el Gegant.
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read

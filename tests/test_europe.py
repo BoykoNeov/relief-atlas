@@ -270,11 +270,16 @@ def test_name_skips_wikimedia_labels_and_prefers_the_latin_script():
     wd = {"Q1": _wd("Q1", [[0, 0]], labels={"zh": "賴夫山", "de": "Reifhorn", "fr": "Reifhorn"}),
           "Q2": _wd("Q2", [[0, 0]], labels={"en": "Category:Seespitz (Koralpe)", "de": "Seespitz"}),
           "Q3": _wd("Q3", [[0, 0]], labels={"es": "punta Baja", "fr": "Hèche de Bounèu"}),
-          "Q4": _wd("Q4", [[0, 0]], labels={"ru": "Баба"})}
+          "Q4": _wd("Q4", [[0, 0]], labels={"ru": "Баба"}),
+          "Q5": _wd("Q5", [[0, 0]], labels={"es": "punta Baja"}),
+          "Q6": _wd("Q6", [[0, 0]], labels={"en": "eMpumalanga"})}
     name = lambda q: peaks.describe([("wikidata", q)], gn, wd, {})["name"]  # noqa: E731
     assert name("Q1") == "Reifhorn"
     assert name("Q2") == "Seespitz" and "en" not in peaks.describe([("wikidata", "Q2")], gn, wd, {})["names"]
-    assert name("Q3") == "punta Baja"                                  # the first Latin label, as before
+    # The first Latin label in the order en, fr, de, es..., not in the order Wikidata lists them.
+    assert name("Q3") == "Hèche de Bounèu"
+    assert name("Q5") == "Punta Baja"                                  # map names start with a capital
+    assert name("Q6") == "eMpumalanga"                                 # unless the second letter is one
     assert name("Q4") == "Баба"                                        # nothing is transliterated
 
 

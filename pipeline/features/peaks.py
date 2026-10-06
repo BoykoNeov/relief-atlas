@@ -378,11 +378,18 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozense
             if isinstance(v, str) and v.strip():
                 names.setdefault(lang, v.strip())
     # Without an English label, a label in the Latin script before one in another script: Reifhorn,
-    # not its Chinese label, which the snapshot lists first (ADR 0011 stage 3).
+    # not its Chinese label, which the snapshot lists first (ADR 0011 stage 3); among them, in LANGS'
+    # order, not in the order Wikidata lists them, which changes between snapshots.
     w_en = w["labels"].get("en") if w else None
+    ordered = [names[lang] for lang in LANGS if lang in names] + [v for lang, v in names.items() if lang not in LANGS]
     name = (w_en if w_en and not wikimedia_label(w_en) else None) or (g["name"] if g is not None else None) \
         or names.get("en") or (n.name if n is not None and isinstance(n.name, str) else None) \
-        or next((v for v in names.values() if latin(v)), None) or next(iter(names.values()), None)
+        or next((v for v in ordered if latin(v)), None) or next(iter(ordered), None)
+    # Wikidata's French labels, and some English ones, start in lower case ("djebel Mghila",
+    # "piton Moustabismen"); map names do not (as terrain.py's `capitalised`). A name whose second
+    # letter is a capital keeps its lower-case prefix (eMpumalanga).
+    if name and not name[1:2].isupper():
+        name = name[:1].upper() + name[1:]
 
     heights, rejected = [], []
     for it in sorted(w_items, key=lambda it: (it is not w, it["qid"])):

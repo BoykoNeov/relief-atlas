@@ -270,4 +270,37 @@ The owner chose the next item: four river questions held in stage 3. Each was dr
 
 **Seen, not fixed:** the Salí, cut off the Dulce's line as its upper course (stage 3), has no parent: Wikidata gives it no mouth, and no drawn river lists it as a tributary. It keeps its line's rank, as before.
 
-**Still open:** duplicates among lesser peaks; the peaks 1 to 2 km from their Wikidata point (not measured); the other continents' Wikidata snapshots without "mul" labels (stage 1).
+**Still open:** duplicates among lesser peaks; the peaks 1 to 2 km from their Wikidata point (not measured); the other continents' Wikidata snapshots without "mul" labels (stage 1; done in stage 12).
+
+## Stage 12: the other continents' snapshots fetched again with "mul" labels (2026-10-06)
+
+The owner's choice (2026-10-06), before a round of clean-ups on every continent: Africa's, Asia's and Europe's nine Wikidata snapshots (peaks, rivers, terrain) fetched again with "mul" among their label languages, as South America's (stage 1). The Atlas's three are not: the tests read its outputs. A new fetch brings every upstream edit since the last one, not only the labels, so each peak snapshot was compared item by item with the old one before anything was built on it:
+
+| | items | added | removed | points moved | of them over 1 km | heights changed | GeoNames links changed | reviewed items changed |
+|---|---|---|---|---|---|---|---|---|
+| Africa | 70,356 | 17 | 4 | 10 | 1 | 11 | 1 | 1 (Thaba Putsoa, below) |
+| Asia | 169,762 | 3 | 0 | 2 | 0 | 4 | 0 | 0 |
+| Europe | 151,512 | 17 | 7 | 9 | 1 | 11 | 1 | 0 |
+
+"Reviewed": items named in `peak_overrides.yaml`. Asia's terrain snapshot also gains each item's Wikipedias (`wikipedias`), which the stricter rule for terrain points needs (ADR 0009, stage 4); it was fetched before that field existed.
+
+**The name rule.** Without an English label, a river's name was the first label the snapshot listed, whichever language, and that order changes between fetches (ADR 0009, stage 6: the Ziz's mouth became "Oued Daoura"). Now the first in the order en, fr, de, es, pt, ru, zh, ar, as the snapshots' label languages; a peak still takes a label in the Latin script before one in another, now in that order too. Wikidata's French labels, and some English ones, start in lower case ("djebel Mghila", "piton Moustabismen"); a peak's name now starts with a capital, as terrain names already did, unless its second letter is one (eMpumalanga). Two South American peaks now show their French label where they showed their Spanish one (Olmedo, not Volcán Olmedo; Gendarme Argentino II).
+
+**Peaks the new snapshots join.** The ID file stops a build that would merge two drawn peaks without a reviewed entry (ADR 0004). Five did, each checked:
+
+- Thaba Putsoa (Lesotho): Wikidata moved its point 61 km and its height from 2,902 to 3,096 m; it now lies 0.2 km from GeoNames' Thaba Putsoa and its bot-made item. Merged (`same_peak`).
+- Gunung Kulabu and Gunung Kelabu (Sumatra), 0.5 km apart, the second named only now by its "mul" label. Merged.
+- Tuc de Senó and Pic de Souno (Pyrenees), the Catalan and French names of one peak, 70 m apart. Merged.
+- Le Puech (Pyrenees), GeoNames and an item named only now, 2 m apart, both 1,669 m. Merged.
+- Fagerfjell and Fagerfjellet (Norway), 50 m apart, 861 and 978 m. Merged; both heights kept with their sources.
+- Four rock needles of les Fogueroses (Catalonia), 100 to 420 m apart, each with its own height, two named only now: the shared "de les Fogueroses" let the name rule join all four. Kept apart (`not_same_peak`); the Agulla Petita, already joined to the Agulla Mitjana before, gets an ID of its own.
+
+**Result.** Every map rebuilt; compared with the outputs before, feature by feature:
+
+- Rivers: no river added, dropped or renamed on any map. Tributary lists in the panels change (12 in Africa, 9 in Asia, 62 in Europe, 9 in South America, 2 in the Atlas): names now in the set language order, and upstream edits. The Atlas's Ziz now flows into the river its French label names.
+- Terrain: Europe 379 (3 more, items named only now); Asia 317 (Dumlu Yaylası dropped: one sitelink left, below the two required); Africa, South America and the Atlas unchanged apart from sitelink counts and one label point.
+- Peaks: Africa 26,145 (5 new items on Réunion, Thaba Putsoa merged); Asia 135,684; Europe 94,307 (Perepau and Torrentbò, no longer in Wikidata's mountain classes, gone). Names changed: Europe 1,207 (1,005 only the capital, 76 named for the first time, 122 another name: "mul" labels over GeoNames' or another language's, and upstream edits; 4 case changes upstream), Africa 37, Asia 36, the Atlas 12, South America 9, almost all the capital.
+
+Tests: the name test now expects the set order and the capital; a river label test added; 146 pass.
+
+**Still open:** duplicates among lesser peaks; the peaks 1 to 2 km from their Wikidata point (not measured).

@@ -2434,10 +2434,10 @@ sources:
                 Q1013, Q1014, Q1016, Q1019, Q1020, Q912, Q1025, Q1027, Q17063, Q1028, Q1029, Q1030,
                 Q1032, Q1033, Q17070, Q1037, Q1039, Q1041, Q1042, Q1044, Q1045, Q258, Q958, Q1049,
                 Q924, Q945, Q948, Q1036, Q6250, Q953, Q954, Q29, Q45, Q805, Q142]
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 16308834
-    sha256: 14a6ed034b2af20bfe2e068df8a5306c9c68586f6be94cc16d39ec7604147ec3
-    fetched: 2026-09-27
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 16381319
+    sha256: 60b8d033f656d48e5e7947717831de2b218cea28906328fe2bcb680fa21a8056
+    fetched: 2026-10-06
 
   wikidata_rivers_africa:
     name: Wikidata rivers drawn on the Africa map, and their tributaries
@@ -2446,10 +2446,10 @@ sources:
     snapshot: true
     query: fetch_rivers
     path: wikidata/africa/rivers.json
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1060320
-    sha256: c48689ed73bd9bcd7770690ff25fcb2cbd72caf1703b87508af07fbd63df4035
-    fetched: 2026-09-29
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1062322
+    sha256: 51d5ba51f83ca0285018f0b6bbe98ce43f16fca3cf176ac765debfd8b2ad27b5
+    fetched: 2026-10-06
 
   wikidata_terrain_africa:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Africa and its islands
@@ -2460,10 +2460,10 @@ sources:
     path: wikidata/africa/terrain.json
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *africa_countries
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1389689
-    sha256: 85089ce2a152b7de9ddcabbff5cea1f8a24a07789edf39bb012fcd34f656c1b9
-    fetched: 2026-09-29
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1392954
+    sha256: ee4a9538c065785c991a5f2195f37af668f072d380d0fdcd598e0eb7fed39825
+    fetched: 2026-10-06
 
   # Which land is Africa (region africa, ADR 0009): its countries' outlines (CONTINENT = Africa)
   # select the rivers and terrain outlines drawn, and the land outside them is washed out on the map.
@@ -2526,10 +2526,10 @@ sources:
                 Q41, Q8646, Q252, Q801, Q668, Q796, Q794, Q810, Q17, Q813, Q424, Q423, Q884, Q817, Q232,
                 Q819, Q822, Q854, Q836, Q711, Q14773, Q826, Q833, Q837, Q842, Q928, Q843, Q219060, Q846,
                 Q159, Q851, Q334, Q858, Q869, Q863, Q574, Q874, Q43, Q865, Q265, Q881, Q805]
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 39828431
-    sha256: 8105aa71531aec71916ecd31ed987e449ce6622929d23f2c78dc35b557ec3fff
-    fetched: 2026-09-29
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 39838841
+    sha256: 019d64cdbcc424e36d033f9cfbb63da0fa4efee0975ee06b8ad378ac4274e0fc
+    fetched: 2026-10-06
 
   wikidata_rivers_asia:
     name: Wikidata rivers drawn on the Asia map, and their tributaries
@@ -2538,10 +2538,10 @@ sources:
     snapshot: true
     query: fetch_rivers
     path: wikidata/asia/rivers.json
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 2938576
-    sha256: b83cae9d2af7daa4faeec652d2cb0bab534afda8ab8b98598bd87ccf0fca251b
-    fetched: 2026-10-01
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 2946634
+    sha256: 81e5a06b22ebe19e38ff05f4f59c759360e38431106cf01d0797f59c753808b1
+    fetched: 2026-10-06
 
   wikidata_terrain_asia:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Asia
@@ -2552,10 +2552,10 @@ sources:
     path: wikidata/asia/terrain.json
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *asia_countries
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1038401
-    sha256: 5c11dee031dd2f2db08cee02ea5740c6d573bc168a740b82a4fdfc33bcb98be0
-    fetched: 2026-09-29
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1177516
+    sha256: 6f5af16c1a5cb727698f221615a59f9c060ecdfd7f4e4c6db83a71269e198e86
+    fetched: 2026-10-06
 
   wikidata_peaks_europe:
     name: Wikidata mountains, summits and volcanoes in Europe
@@ -2572,10 +2572,10 @@ sources:
                 Q33, Q142, Q183, Q1410, Q41, Q28, Q189, Q27, Q9676, Q38, Q1246, Q211, Q347, Q37, Q32, Q233,
                 Q217, Q235, Q236, Q55, Q221, Q20, Q36, Q45, Q218, Q159, Q238, Q403, Q214, Q215, Q29, Q34,
                 Q39, Q212, Q145, Q237, Q5689, Q785, Q25230, Q230, Q399, Q227, Q43]
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 35682054
-    sha256: 52626c8ff76e12cee7484732c128171c121c9bc13c1bb7e2d90e7667ead63be8
-    fetched: 2026-09-29
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 35781167
+    sha256: 3293b9919d53edb6732312ed8d0cec87b13be4fbb8b2233fe06e7e482347646d
+    fetched: 2026-10-06
 
   wikidata_rivers_europe:
     name: Wikidata rivers drawn on the Europe map, and their tributaries
@@ -2584,10 +2584,10 @@ sources:
     snapshot: true
     query: fetch_rivers
     path: wikidata/europe/rivers.json
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 7960760
-    sha256: 85469c5d60b8ddb9b5e4d4f4bebed9e314cfcb5d4d1d41af34b6b7fb3b533cbf
-    fetched: 2026-10-01
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 8001156
+    sha256: 3017c80f5df1b669465c95a7c682a5626899df29a88f6168c36e819523871500
+    fetched: 2026-10-06
 
   wikidata_terrain_europe:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Europe
@@ -2598,10 +2598,10 @@ sources:
     path: wikidata/europe/terrain.json
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *europe_countries
-    label_languages: [en, fr, de, es, pt, ru, zh, ar]
-    bytes: 1061622
-    sha256: ee3732f4b28193d05c5d681dae85980f9d583d9affdc5ba24646160cae5163a5
-    fetched: 2026-09-29
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1069677
+    sha256: 96aa41457c7a3908625f9f1ee520ab42459c97ba5374899405028abc352c64c1
+    fetched: 2026-10-06
 
   # South America (region south_america, ADR 0012). Checksums recorded after the first download.
   # Panama for the Darién highlands, which reach it (ADR 0012).

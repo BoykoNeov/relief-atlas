@@ -398,7 +398,9 @@ def label(item: dict | None) -> str | None:
     if not item:
         return None
     labels = item.get("labels") or {}
-    return labels.get("en") or next(iter(labels.values()), None)
+    # Without an English label, the first in LANGS' order, not in the order Wikidata lists them, which
+    # changes between snapshots (ADR 0009 stage 6).
+    return next((labels[lang] for lang in LANGS if labels.get(lang)), None) or next(iter(labels.values()), None)
 
 
 def checked_display_name(name: str, item: dict, where: str) -> str:
