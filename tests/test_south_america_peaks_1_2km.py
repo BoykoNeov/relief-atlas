@@ -50,7 +50,7 @@ def test_left_where_the_rules_do_not_move_them(by_wd):
     [jiri] = by_wd["Q119078"]
     [chico] = by_wd["Q8052685"]
     assert jiri["coord"] == [-76.90525, -10.23716] and chico["coord"] == [-76.90278, -10.25222]
-    # Pukintika: Wikidata's point is rounded, GeoNames' on a top above the stated height (stage 9 rule).
+    # Pukintika: off at both points; Wikidata's point, rounded, is only 73 m nearer the stated height.
     [puk] = by_wd["Q75624"]
     assert puk["coord"] == [-68.98053, -18.74273]
     # Two items sharing one Wikidata point and one GeoNames point: the point looks copied, not used.
