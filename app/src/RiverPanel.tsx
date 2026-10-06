@@ -151,12 +151,25 @@ export function RiverPanel({ region, river: r, onPick }: Props) {
             {region.rivers.attribution.hydrorivers && <p>{region.rivers.attribution.hydrorivers}</p>}
           </>
         ) : (
-          <p>
-            Line from Natural Earth 1:10m rivers (public domain).
-            {r.source_ids.ne_pieces?.length
-              ? " Natural Earth draws it, or part of it, as part of another river's line; it is shown under this river's name after review."
-              : ""}
-          </p>
+          <>
+            <p>
+              Line from Natural Earth 1:10m rivers (public domain).
+              {r.source_ids.ne_pieces?.length
+                ? " Natural Earth draws it, or part of it, as part of another river's line; it is shown under this river's name after review."
+                : ""}
+            </p>
+            {r.geometry_source === "natural_earth+hydrorivers" && (
+              <>
+                <p>
+                  Its upper course, which no Natural Earth line draws, is traced from HydroRIVERS (HydroSHEDS v1),
+                  mouth segment {r.source_ids.hyriv}, and checked{r.checked && <> on {r.checked}</>} against
+                  Wikidata's source point.
+                </p>
+                {region.rivers.attribution.hydrosheds && <p>{region.rivers.attribution.hydrosheds}</p>}
+                {region.rivers.attribution.hydrorivers && <p>{region.rivers.attribution.hydrorivers}</p>}
+              </>
+            )}
+          </>
         )}
         Length, basin, mouth and tributaries from Wikidata
         {r.source_ids.wikidata && (

@@ -540,7 +540,9 @@ wikidata:
       (Wikidata's Paraguay mouth point, -58.61, -27.29), and the lower Paraná to its delta. So the
       Paraguay River (82 sitelinks) was not on the map, and the Paraná's line stopped at the
       Paraguay's mouth. The line now carries the Paraguay; the Cuiabá and the lower Paraná are cut off
-      (split). The Paraguay's own upper course, above the Cuiabá's mouth, is drawn by no line.
+      (split). The Paraguay's own upper course, above the Cuiabá's mouth, is drawn by no Natural Earth
+      line; it is traced from HydroRIVERS and joined to this line (river_gapfill.yaml, `joins`; ADR
+      0012, stage 10).
     checked: 2026-10-05
   - ne_id: 1159109807
     name: Pastaza (Natural Earth's "Santiago")
@@ -1768,13 +1770,21 @@ split:
   # source or mouth point, or a tributary's mouth point) unless the entry says otherwise.
   - ne_id: 1159118169
     name: "Cuiabá (Natural Earth's \"Paraná\" line above the Cuiabá's mouth)"
-    at: [-57.648055555, -19.01]       # the Cuiabá's mouth (Wikidata)
+    at: [-57.459036, -17.901257]      # where the Cuiabá's water meets the Paraguay (English Wikipedia)
     piece: [-55.075, -14.319]         # the line's own upper end
     wikidata: Q998087
     why: >
       The line (relinked to the Paraguay above) starts in the hills north of Cuiabá and passes the
-      city: above Wikidata's Cuiabá mouth point it is the Cuiabá (20 sitelinks, 828 km stated).
-    checked: 2026-10-05
+      city: above the Paraguay it is the Cuiabá (20 sitelinks, 828 km stated). Wikidata's Cuiabá
+      mouth point (-57.648, -19.01) is not used: it is Corumbá, a town on the Paraguay 125 km below
+      the meeting. The cut is where English Wikipedia's "São Lourenço River (Mato Grosso)" puts that
+      river's mouth on the Paraguay (-57.459, -17.901): the Cuiabá joins the São Lourenço at -56.644,
+      -17.159 (its "Cuiabá River" article), and the joined river, "named the Cuiabá on some maps",
+      reaches the Paraguay there. HydroRIVERS' Paraguay and Cuiabá, traced down from their source
+      points, meet 0.5 km away (-57.460, -17.906). The joined stretch stays the Cuiabá's, as Wikidata
+      gives the Cuiabá's mouth as the Paraguay. Stage 3 cut at Corumbá, giving 163 km of the Paraguay
+      to the Cuiabá (ADR 0012, stage 10).
+    checked: 2026-10-06
   - ne_id: 1159118169
     name: "Paraná (Natural Earth's \"Paraná\" line below the Paraguay's mouth)"
     piece: [-60.6393, -32.9468]       # Rosario (GeoNames)
@@ -2095,6 +2105,18 @@ split:
       the Guaporé. That stretch is drawn by the Río Blanco's trace (river_gapfill.yaml); the piece is
       dropped.
     checked: 2026-10-05
+  # ADR 0012, stage 10.
+  - ne_id: 1159109637
+    name: "Tocantins (Natural Earth's Araguaia line below the Araguaia's mouth)"
+    at: [-48.72314, -5.3554]          # the Tocantins line's end, 2.3 km from Wikidata's Araguaia mouth
+    piece: [-48.937, -5.303]          # the line's own lower end, in the Tucuruí reservoir
+    wikidata: Q156054
+    why: >
+      Natural Earth's Araguaia line runs on 24 km below Wikidata's Araguaia mouth point, where its
+      Tocantins line ends, down the Tocantins past Marabá into the Tucuruí reservoir, where the
+      Tocantins line starts again. So the Tocantins was drawn with a gap, its stretch there shown as
+      the Araguaia. The piece goes to the Tocantins.
+    checked: 2026-10-06
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)

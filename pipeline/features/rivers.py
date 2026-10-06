@@ -7,7 +7,8 @@ Sources, as listed under `rivers` in pipeline/regions.yaml:
                         `natural_earth` names one file or a list: Europe adds Natural Earth's
                         Europe supplement, whose lines were checked one by one (ADR 0011, stage 6).
   HydroRIVERS           only for the rivers in river_gapfill.yaml, traced from a hand-picked mouth
-                        segment (see that file). Entries not yet `checked` are left out.
+                        segment (see that file). Entries not yet `checked` are left out. One entry
+                        (`joins`) adds the Paraguay's upper course to its Natural Earth line.
   Wikidata snapshot     stated length, basin area, mouth, tributaries, countries, names.
 
 Reviewed fixes to Natural Earth's lines (a wrong Wikidata link, a canal in the rivers layer, a piece
@@ -438,20 +439,25 @@ def natural_earth_rivers(ne: gpd.GeoDataFrame) -> list[dict]:
     return out
 
 
-def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> tuple[list, list]:
-    """Traced rivers for the checked entries; (rivers, unchecked entry names)."""
-    out, unchecked = [], []
+def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> tuple[list, list, list]:
+    """Traced rivers for the checked entries; (rivers, stretches that join a Natural Earth river
+    (`joins`), unchecked entry names)."""
+    out, joins, unchecked = [], [], []
     for e in entries:
         if e["mouth"] not in net.upland:
             continue  # a river of another region: its mouth is outside this region's extent
-        if e["wikidata"] in ne_all_qids:
+        if e.get("joins"):
+            if e["joins"] != "natural_earth" or e["wikidata"] not in ne_all_qids:
+                raise ValueError(f"river_gapfill.yaml: {e['name']} joins {e['joins']}, but Natural Earth "
+                                 f"has no line of {e['wikidata']}")
+        elif e["wikidata"] in ne_all_qids:
             raise ValueError(f"river_gapfill.yaml: {e['name']} ({e['wikidata']}) is in Natural Earth; remove it")
         path = trace(e, net)
         if not e.get("checked"):
             unchecked.append(e["name"])
             continue
         line = net.line(path)
-        out.append({
+        (joins if e.get("joins") else out).append({
             "wikidata": e["wikidata"],
             "hyriv": {"mouth": e["mouth"], "segments": len(path)},
             "geometry": line.simplify(SIMPLIFY_DEG, preserve_topology=True),
@@ -466,7 +472,25 @@ def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> 
             "note": " ".join(e["note"].split()) if e.get("note") else None,
             "display_name": e.get("display_name"),
         })
-    return out, unchecked
+    return out, joins, unchecked
+
+
+def join_trace(river: dict, stretch: dict) -> None:
+    """Add a traced stretch (`joins` in river_gapfill.yaml) to its river's Natural Earth line. The
+    stretch's lower end is joined to the nearest end of the line, which must lie within CUT_KM, so a
+    moved line or a wrong mouth segment fails loudly (ADR 0012, stage 10)."""
+    line, lower = stretch["geometry"], stretch["geometry"].coords[-1]
+    ends = [p for part in _parts(river["geometry"]) for p in (part.coords[0], part.coords[-1])]
+    near = min(ends, key=lambda p: GEOD.inv(*p, *lower)[2])
+    d = GEOD.inv(*near, *lower)[2] / 1000
+    if d > CUT_KM:
+        raise ValueError(f"river_gapfill.yaml: {stretch['ne_name']} ends {d:.1f} km from its Natural Earth line")
+    if d:
+        line = shapely.LineString([*line.coords, near])
+    river["geometry"] = linemerge([*_parts(river["geometry"]), line])
+    river["provenance"] = "natural_earth+hydrorivers"
+    river["hyriv"] = stretch["hyriv"]
+    river |= {k: stretch[k] for k in ("checked", "checked_by", "note")}
 
 
 def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -> dict:
@@ -487,11 +511,16 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     unnamed = [r for r in rivers if not r["wikidata"] and not isinstance(r["ne_name"], str) and not r["names"]]
     rivers = [r for r in rivers if not any(r is u for u in unnamed)]
     ne_all = set(ne["wikidataid"].dropna()) - {""}
-    traced, unchecked = [], []
+    traced, joined, unchecked = [], [], []
     if hydrorivers_ids(cfg):  # a region without it traces no rivers
         net = Network(read_hydrorivers([src[s] for s in hydrorivers_ids(cfg)], region["bbox"]))
         entries = [e for e in read_gapfill(gapfill_file) if e["mouth"] in net.upland]
-        traced, unchecked = gapfill_rivers(mouths_on_land(entries, net.segs.geometry, region), net, ne_all)
+        traced, joined, unchecked = gapfill_rivers(mouths_on_land(entries, net.segs.geometry, region), net, ne_all)
+    for stretch in joined:
+        river = next((r for r in rivers if r["wikidata"] == stretch["wikidata"]), None)
+        if river is None:
+            raise ValueError(f"river_gapfill.yaml: {stretch['ne_name']} joins a river not drawn on this map")
+        join_trace(river, stretch)
     rivers += traced
 
     missing = [r["wikidata"] for r in rivers if r["wikidata"] and r["wikidata"] not in items]
@@ -556,7 +585,9 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         geom = round_coords(r["geometry"])
         mapped = {"value": round(length_km(r["geometry"])), "source": "computed",
                   "note": "geodesic length of the drawn line"
-                          + (" (HydroRIVERS, traced)" if r["provenance"] == "hydrorivers" else " (Natural Earth)")}
+                          + {"hydrorivers": " (HydroRIVERS, traced)",
+                             "natural_earth+hydrorivers": " (Natural Earth, its upper course traced from HydroRIVERS)"
+                             }.get(r["provenance"], " (Natural Earth)")}
         facts = wikidata_facts(it) if r["wikidata"] else {}
         facts.setdefault("length_km", []).append(mapped)
         nested = {p["wikidata"] for p in rivers if p["parent"] == r["id"] and p["wikidata"]}
@@ -590,7 +621,8 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         features.append({"type": "Feature", "properties": {"id": r["id"], "rank": r["rank"], "min_zoom": r["min_zoom"]},
                          "geometry": mapping(geom)})
 
-    sources = [*natural_earth_ids(cfg), cfg["wikidata"]] + (hydrorivers_ids(cfg) if traced else [])
+    hydro = bool(traced or joined)
+    sources = [*natural_earth_ids(cfg), cfg["wikidata"]] + (hydrorivers_ids(cfg) if hydro else [])
     return {
         "region": region["id"],
         "rule": {
@@ -599,10 +631,11 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         },
         "sources": {s: {"manifest_id": s, "sha256": file_sha256(raw_file(src[s])),
                         "fetched": str(src[s].get("fetched"))} for s in sources},
-        "attribution": {"hydrosheds": HYDROSHEDS_STATEMENT, "hydrorivers": HYDRORIVERS_CITATION} if traced else {},
+        "attribution": {"hydrosheds": HYDROSHEDS_STATEMENT, "hydrorivers": HYDRORIVERS_CITATION} if hydro else {},
         **({"note": " ".join(cfg["note"].split())} if cfg.get("note") else {}),
         "stats": {"rivers": len(index), "natural_earth": len(index) - len(traced),
-                  "hydrorivers": len(traced), "unchecked": unchecked,
+                  "hydrorivers": len(traced), **({"joined": [s["ne_name"] for s in joined]} if joined else {}),
+                  "unchecked": unchecked,
                   "unnamed_left_out": [n for u in unnamed for n in u["ne_ids"]]},
         "rivers": index,
         "_geojson": {"type": "FeatureCollection", "features": features},
@@ -632,6 +665,8 @@ def main() -> int:
     s = index["stats"]
     print(f"{region['id']}: {s['rivers']} rivers ({s['natural_earth']} Natural Earth, "
           f"{s['hydrorivers']} gap-filled) -> {out_dir / 'rivers.json'}")
+    if s.get("joined"):
+        print(f"  traced and joined to a Natural Earth line: {', '.join(s['joined'])}")
     if s["unnamed_left_out"]:
         print(f"  left out, no name: Natural Earth lines {s['unnamed_left_out']}")
     if s["unchecked"]:

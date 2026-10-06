@@ -105,8 +105,8 @@ export interface River {
   /** Drawn river it flows into, and drawn rivers that flow into it. */
   parent: string | null;
   children: string[];
-  /** Where the line comes from (ADR 0006). */
-  geometry_source: "natural_earth" | "hydrorivers";
+  /** Where the line comes from (ADR 0006); both for the Paraguay, whose upper course is traced (ADR 0012, stage 10). */
+  geometry_source: "natural_earth" | "hydrorivers" | "natural_earth+hydrorivers";
   rank: number;
   /** First map zoom the river is drawn at (0: always). */
   min_zoom: number;

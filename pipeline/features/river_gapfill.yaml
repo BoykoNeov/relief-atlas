@@ -30,6 +30,10 @@
 #             the overview image afterwards.
 #   also_on:  regions the river is drawn on besides the one whose land its mouth is on (a river on
 #             a line between continents; owner's choice, ADR 0011)
+#   joins:    natural_earth for a stretch of a river Natural Earth draws only in part: the trace is
+#             added to that river's Natural Earth line, which must end within 3 km of the trace's
+#             lower end, or the build stops. Only the Paraguay's upper course (owner's choice; ADR
+#             0012, stage 10); every other entry must be a river Natural Earth lacks
 #   note:     anything a later reader needs to know
 #
 # Mouth segments were picked on 2026-09-27 by listing the HydroRIVERS segments near Wikidata's
@@ -7531,3 +7535,21 @@ rivers:
     source: [-57.9303, 1.8006]
     checked: 2026-10-05
     checked_by: claude
+
+  # The Paraguay's upper course (ADR 0012, stage 10): the one river traced where Natural Earth has the
+  # river but not all of it (owner's choice, 2026-10-06). `joins` adds the trace to the Natural Earth
+  # line of the same item instead of drawing a river of its own.
+  - wikidata: Q179396
+    name: Paraguay (upper course)
+    mouth: 61256537   # the last segment above where the Cuiabá's water joins (-57.460, -17.906)
+    source: [-56.735555561, -14.32]
+    joins: natural_earth
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Natural Earth's Paraguay line starts where the Cuiabá's water joins it, so the river's upper
+      642 km, from its source past Cáceres (2.4 km from the trace) and the Uberaba and Gaíva lakes,
+      was drawn by no line. An unnamed Natural Earth line follows it for its lowest 76 km, up to the
+      lakes, and then runs 164 km north-west into Bolivia, 84 km from Cáceres at its nearest, so it is
+      not used. English Wikipedia's source point (-56.502, -14.627) is 40 km from Wikidata's; traced
+      from it the river shares all but its top 13 segments.

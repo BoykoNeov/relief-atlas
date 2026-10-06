@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 
+import geopandas as gpd
 import pytest
 import shapely
 
@@ -64,8 +65,39 @@ def test_pieces_go_to_their_rivers(lines):
     # Cuiabá and runs on down the lower Paraná; the Tapajós's runs up the Juruena.
     for q in ["Q1480564", "Q934733", "Q214921", "Q998087", "Q127892", "Q472816", "Q3357334", "Q142604"]:
         assert got.get(q, 0) > 100, q
-    assert 800 < got["Q998087"] < 900          # Cuiabá
+    # Cuiabá: cut where its water meets the Paraguay, not at Corumbá, 163 km lower (stage 10).
+    assert 650 < got["Q998087"] < 700
     assert 1100 < got["Q127892"] < 1200        # lower Paraná and a delta channel
+    # The Araguaia line's 24 km below the Araguaia's mouth is the Tocantins (stage 10).
+    assert 20 < got["Q156054"] < 30
+
+
+def test_a_traced_stretch_joins_its_natural_earth_line():
+    ne_line = shapely.LineString([(0, 0), (0, 1)])
+    river = {"geometry": ne_line, "provenance": "natural_earth"}
+    stretch = {"geometry": shapely.LineString([(0.5, 2), (0.01, 1)]), "ne_name": "toy", "hyriv": {"mouth": 7, "segments": 3},
+               "checked": "2026-10-06", "checked_by": "claude", "note": None}
+    rivers.join_trace(river, stretch)            # 1.1 km apart: joined
+    assert river["geometry"].geom_type == "LineString" and river["geometry"].coords[-1] in {(0, 0), (0.5, 2)}
+    assert river["provenance"] == "natural_earth+hydrorivers" and river["hyriv"]["mouth"] == 7
+    far = {**stretch, "geometry": shapely.LineString([(0.5, 2), (0.05, 1)])}   # 5.6 km apart
+    with pytest.raises(ValueError, match="km from its Natural Earth line"):
+        rivers.join_trace({"geometry": ne_line}, far)
+
+
+def test_only_joins_entries_may_trace_a_natural_earth_river():
+    net = rivers.Network(gpd.GeoDataFrame(
+        {"HYRIV_ID": [1], "NEXT_DOWN": [0], "UPLAND_SKM": [10]},
+        geometry=[shapely.LineString([(0, 1), (0, 0)])], crs="EPSG:4326").set_index("HYRIV_ID", drop=False))
+    entry = {"wikidata": "Q1", "name": "toy", "mouth": 1, "checked": "2026-10-06"}
+    with pytest.raises(ValueError, match="is in Natural Earth"):
+        rivers.gapfill_rivers([entry], net, {"Q1"})
+    with pytest.raises(ValueError, match="Natural Earth has no line"):
+        rivers.gapfill_rivers([entry | {"joins": "natural_earth"}], net, set())
+    traced, joins, unchecked = rivers.gapfill_rivers([entry | {"joins": "natural_earth"}], net, {"Q1"})
+    assert not traced and len(joins) == 1 and not unchecked
+    joins_entries = [e for e in rivers.read_gapfill() if e.get("joins")]
+    assert [e["wikidata"] for e in joins_entries] == ["Q179396"]      # the Paraguay only (owner's choice)
 
 
 @pytest.mark.skipif(not (OUT / "south_america" / "rivers.json").exists(), reason="South America rivers not built")
@@ -75,7 +107,19 @@ def test_built_map():
     paraguay = by_q["Q179396"]
     assert by_q["Q270569"]["parent"] == paraguay["id"]          # Pilcomayo
     assert paraguay["parent"] == by_q["Q127892"]["id"]          # into the Paraná
+    assert by_q["Q998087"]["parent"] == paraguay["id"]          # Cuiabá
+    # The Paraguay is drawn from its source, its upper course traced and joined (stage 10).
+    assert paraguay["geometry_source"] == "natural_earth+hydrorivers" and paraguay["source_ids"]["hyriv"] == 61256537
+    assert index["attribution"]["hydrosheds"]
     geo = json.loads((OUT / "south_america" / "rivers.geojson").read_text(encoding="utf-8"))
+    lines = {f["properties"]["id"]: shapely.geometry.shape(f["geometry"]) for f in geo["features"]}
+    assert lines[paraguay["id"]].geom_type == "LineString" and rivers.length_km(lines[paraguay["id"]]) > 2000
+    assert rivers.distance_km(lines[paraguay["id"]], (-57.68, -16.07)) < 5                # Cáceres
+    # The Tocantins has no gap at Marabá: each part's end meets another within 1 km.
+    parts = list(lines[by_q["Q156054"]["id"]].geoms)
+    for p in parts:
+        assert min(rivers.GEOD.inv(*p.coords[e], *q.coords[f])[2] for q in parts if q is not p
+                   for e in (0, -1) for f in (0, -1)) < 1000
     w, s, e, n = SOUTH_AMERICA["bbox"]
     for f in geo["features"]:
         b = shapely.geometry.shape(f["geometry"]).bounds
