@@ -5982,6 +5982,3328 @@ same_peak:
       Kūh-e Dowrāhān (GeoNames' 1,322 m) and GeoNames' Dorāhān (no height), one name spelt two
       ways, 290 m apart now that Kūh-e Dowrāhān is drawn at its item's point (draw_at;
       Copernicus 1,413 m).
+  # Clean-up 2026-10-06, asia-dupes: duplicate peaks below each range's five highest (Asia),
+  # reviewed at Africa's stage-3 reach (ADR 0009 stage 3): names matching at a similarity of 0.85
+  # or more within 1.5 km, or within 3 km with heights within 40 m; every pair within 100 m; pairs
+  # within 500 m, or within 3 km and 40 m of height, of which one record is not in GeoNames; and
+  # similar names 1.5 to 5 km apart where one record is among a range's five highest. Words for
+  # mountain or peak (Kuh, Koh, Gora, Shan, Yama, Dake, Gunung, Bukit, Jabal...) dropped for this
+  # in the review script only. Merged: one name listed twice, two spellings or romanisations of one
+  # name (Koh-e/Kuh-e, Japanese and Korean readings, GeoNames' unvowelled Persian batch), a
+  # GeoNames record beside a Wikidata item labelled only in another script (Japanese, Korean,
+  # Georgian, Hebrew, Ukrainian...), one mountain under names in two languages (Kurdish and
+  # Arabic, Hebrew and Arabic), and a mountain or volcanic complex listed next to its own summit.
+  # Kept apart: heights more than 40 m apart, qualified names (north/south, I/II, great/small,
+  # Bei-/Nan-/Xi-, Nishi-/Higashi-, Yai/Noi), and different names at one point.
+  - keys: [geonames:2112481, wikidata:Q11398693]
+    why: >-
+      Kaba-san and Mount Kaba (Abukuma Mountains): one name with and without a word for
+      mountain, 690 m apart, both 709 m.
+  - keys: [geonames:1471655, geonames:6728003]
+    why: >-
+      Mountain Singgahmata and Gunung Singgah Mata (Aceh Highlands (nn)): two spellings of one
+      name, 80 m apart, both 1,524 m.
+  - keys: [geonames:11618126, wikidata:Q6919280]
+    why: >-
+      Ahoro Dake and Mount Ahoro (Akan Volcanic Complex): one name with and without a word for
+      mountain, 10 m apart, both 977 m.
+  - keys: [geonames:11760400, wikidata:Q6923356]
+    why: >-
+      Rusha Yama and Mount Rusha (Akan Volcanic Complex): one name with and without a word for
+      mountain, 30 m apart, both 848 m.
+  - keys: [wikidata:Q6620670, geonames:6941648]
+    why: >-
+      Sinu Chuli and Singu Chuli (Annapurna Himalaya): two spellings of one name, 1.7 km apart
+      (6,461 m and 6,501 m); Sinu Chuli (GeoNames) is Singu Chuli (Fluted Peak).
+  - keys: [geonames:6272508, geonames:6272446]
+    why: >-
+      Harf et Touaïlé (Anti-Lebanon Mountains): one name listed twice, 870 m apart (1,518 m
+      and 1,557 m).
+  - keys: [geonames:6272529, geonames:6272530]
+    why: >-
+      Jabal en Nqîb and Râs en Nqîb (Anti-Lebanon Mountains): a mountain listed next to its
+      own summit, 680 m apart (1,204 m and 1,182 m); Ras en Nqib, the head of Jabal en Nqib.
+  - keys: [geonames:7319181, geonames:126810]
+    why: >-
+      Kūh-e Qalamī (Bashagard Mountains): one name listed twice, 1.6 km apart (836 m and 844
+      m).
+  - keys: [geonames:1120528, geonames:1447551]
+    why: >-
+      Kōh-e Zūl (Bayan Mountains (nn)): one name listed twice, 290 m apart, both 3,130 m.
+  - keys: [geonames:7852014, geonames:7852015]
+    why: >-
+      Khao Ta In (Cardamom Mountains (nn)): one name listed twice, 1.3 km apart (478 m and 475
+      m).
+  - keys: [geonames:32562, geonames:404304]
+    why: >-
+      Kūh-e Tārbīsheh and Kūh-e Tarbīsheh (Central Alborz Mountains (nn)): two spellings of
+      one name, 90 m apart (3,229 m and 3,228 m).
+  - keys: [geonames:6602571, geonames:1678181]
+    why: >-
+      Jingjie Shan (Central Mountain Range (nn)): one name listed twice, 1.5 km apart (1,760 m
+      and 1,766 m).
+  - keys: [wikidata:Q3649133, geonames:479445]
+    why: >-
+      Gora Uilpata and Uilpata (Central North Caucasus (nn)): one name with and without a word
+      for mountain, 40 m apart (4,646 m and 4,649 m).
+  - keys: [geonames:7087927, geonames:7088372]
+    why: >-
+      Buttu Sinombo (Central Sulawesi Highlands): one name listed twice, 2.7 km apart (657 m
+      and 620 m).
+  - keys: [geonames:1153275, geonames:1323299]
+    why: >-
+      Loi Hsammöng (Daen Lao Range): one name listed twice, 750 m apart, both 1,918 m.
+  - keys: [geonames:1152537, geonames:1462576]
+    why: >-
+      Loi Kangmong (Daen Lao Range): one name listed twice, 1.1 km apart (1,610 m and 1,609
+      m).
+  - keys: [geonames:7101888, geonames:9584]
+    why: >-
+      Kūh-e Sūkhdāl (Eastern Alborz Mountains): one name listed twice, 440 m apart (2,024 m
+      and 2,058 m).
+  - keys: [geonames:2125635, wikidata:Q2666935]
+    why: >-
+      Gora Gamchen and Gamchen (Eastern Range): one name with and without a word for mountain,
+      210 m apart (2,577 m and 2,576 m).
+  - keys: [geonames:127030, geonames:127031]
+    why: >-
+      Kūh-e Khvānsār (Golestan Kuh): one name listed twice, 310 m apart (3,145 m and 3,134 m).
+  - keys: [geonames:1665664, geonames:6652692]
+    why: >-
+      Wulou Shan (Hai'an Range): one name listed twice, 2.4 km apart (380 m and 374 m).
+  - keys: [geonames:6697554, geonames:8674459]
+    why: >-
+      Johnen-dake and Mount Jōnen (Hida Mountains): two spellings of one name, 100 m apart,
+      both 2,857 m.
+  - keys: [geonames:9100752, wikidata:Q6920842]
+    why: >-
+      Fushimi Dake and Mount Fushimi (Hidaka Mountains): one name with and without a word for
+      mountain, 50 m apart, both 1,792 m.
+  - keys: [geonames:9100283, wikidata:Q6921739]
+    why: >-
+      Kyūsan Dake and Mount Kyusan (Hidaka Mountains): one name with and without a word for
+      mountain, 90 m apart, both 1,412 m.
+  - keys: [geonames:11526020, wikidata:Q6922459]
+    why: >-
+      Nozuka Dake and Mount Nozuka (Hidaka Mountains): one name with and without a word for
+      mountain, 10 m apart, both 1,353 m.
+  - keys: [geonames:11526767, wikidata:Q6923374]
+    why: >-
+      Rutori Dake and Mount Rutori (Hidaka Mountains): one name with and without a word for
+      mountain, 10 m apart, both 1,350 m.
+  - keys: [geonames:2130059, wikidata:Q8526566]
+    why: >-
+      Hiroo Dake and Mount Hiroo (Hidaka Mountains): one name with and without a word for
+      mountain, 40 m apart, both 1,231 m.
+  - keys: [geonames:2127620, wikidata:Q6924211]
+    why: >-
+      Tsurugi Yama and Mount Tsurugi (Hidaka Mountains): one name with and without a word for
+      mountain, 40 m apart, both 1,205 m.
+  - keys: [geonames:2128814, wikidata:Q6922474]
+    why: >-
+      Obihiro Dake and Mount Obihiro (Hidaka Mountains): one name with and without a word for
+      mountain, 10 m apart, both 1,089 m.
+  - keys: [geonames:2128493, wikidata:Q6922769]
+    why: >-
+      Pisenai Yama and Mount Pisenai (Hidaka Mountains): one name with and without a word for
+      mountain, 1.5 km apart, both 1,027 m.
+  - keys: [geonames:11525868, wikidata:Q6921581]
+    why: >-
+      Kannon Dake and Mount Kannon (Hidaka Mountains): one name with and without a word for
+      mountain, 30 m apart, both 932 m.
+  - keys: [geonames:2129485, wikidata:Q6921025]
+    why: >-
+      Hakamakoshi Yama and Mount Hakamagoshi (Hidaka Mountains): two spellings of one name,
+      190 m apart, both 872 m.
+  - keys: [geonames:1121348, geonames:1424567]
+    why: >-
+      Kōh-e Yakhdān and Kūh-e Yakhdān (Hisar Range): two spellings of one name, 60 m apart
+      (2,794 m and 2,781 m).
+  - keys: [geonames:2128555, wikidata:Q6922619]
+    why: >-
+      Otofuke-yama and Mount Otofuke (Ishikari Mountains): one name with and without a word
+      for mountain, 30 m apart, both 1,932 m.
+  - keys: [geonames:278394, geonames:6279390]
+    why: >-
+      Qornet Aaroûba (Jebel Liban): one name listed twice, 890 m apart (2,158 m and 2,120 m).
+  - keys: [geonames:272984, geonames:272983]
+    why: >-
+      Râs Jouar el Aasfar and Jouar el Aasfar (Jebel Liban): a mountain listed next to its own
+      summit, 280 m apart (1,971 m and 1,975 m).
+  - keys: [geonames:1876788, geonames:1875937]
+    why: >-
+      Hyangjŏk-san (Kangnam Mountains): one name listed twice, 130 m apart (760 m and 782 m);
+      GeoNames names both Hyangjŏk-san; the first record's bot-made item is labelled Kiu-san
+      (기우산) in Korean.
+  - keys: [geonames:1854603, wikidata:Q3321999]
+    why: >-
+      Ogura San and Mount Ogura (Kantō Mountains): one name with and without a word for
+      mountain, 40 m apart, both 2,112 m.
+  - keys: [geonames:10798872, wikidata:Q3548667]
+    why: >-
+      Kenashi Yama and Mount Kenashi (Kantō Mountains): one name with and without a word for
+      mountain, 550 m apart, both 1,964 m.
+  - keys: [geonames:1450225, geonames:1481603]
+    why: >-
+      Kōh-e Gow Murdah (Khakbad Ghar): one name listed twice, 2.2 km apart (3,520 m and 3,504
+      m).
+  - keys: [geonames:1450254, geonames:1450255]
+    why: >-
+      Kūh-e Chākar and Kōh-e Chākar (Khakbad Ghar): two spellings of one name, 1.6 km apart
+      (3,416 m and 3,403 m).
+  - keys: [geonames:1443349, geonames:1443343]
+    why: >-
+      Kōh-e Sōkhtālah (Khakbad Ghar): one name listed twice, 2.3 km apart (3,256 m and 3,276
+      m).
+  - keys: [geonames:1424842, geonames:1424843]
+    why: >-
+      Karāwêl and Karāwul (Khakbad Ghar): two spellings of one name, 2.3 km apart (1,791 m and
+      1,773 m).
+  - keys: [geonames:1453800, geonames:1466463]
+    why: >-
+      Tiṟay Ghar and Teray Ghar (Khakbad Ghar): two spellings of one name, 830 m apart, both
+      1,566 m.
+  - keys: [geonames:1151883, geonames:1463918]
+    why: >-
+      Doi Khun Nang Lae (Khun Tan Range): one name listed twice, 130 m apart (1,068 m and
+      1,059 m).
+  - keys: [geonames:1464919, geonames:1470325]
+    why: >-
+      Kōh-e Lakarmār and Kūh-e Lakaṟmāṟ (Khvajeh Mohammad Mountains (nn)): two spellings of
+      one name, 200 m apart, both 4,137 m.
+  - keys: [geonames:2127600, wikidata:Q6924241]
+    why: >-
+      Wenshiri Dake and Mount Uenshiri (Kitami Mountains): two spellings of one name, 60 m
+      apart, both 1,142 m.
+  - keys: [wikidata:Q6921026, geonames:2130189]
+    why: >-
+      Hako Dake and Mount Hako (Kitami Mountains): one name with and without a word for
+      mountain, 70 m apart (1,128 m and 1,129 m).
+  - keys: [geonames:129538, geonames:7011668]
+    why: >-
+      Kūh-e Kalāghūn and Kūh-e Kalāghān (Kuhbonan Mountains (nn)): two spellings of one name,
+      1.4 km apart (2,745 m and 2,719 m).
+  - keys: [geonames:2122940, wikidata:Q1321881]
+    why: >-
+      Vulkan Nemo and Nemo Peak (Kuril Islands): one name with and without a word for
+      mountain, 130 m apart (1,019 m and 1,018 m).
+  - keys: [geonames:1848981, wikidata:Q11151792]
+    why: >-
+      Waita San and Mount Waita (Kyushu Mountains): one name with and without a word for
+      mountain, 60 m apart, both 1,500 m.
+  - keys: [geonames:1853688, wikidata:Q11465511]
+    why: >-
+      Osuzu-yama and Mount Osuzu (Kyushu Mountains): one name with and without a word for
+      mountain, 50 m apart, both 1,405 m.
+  - keys: [geonames:6701667, geonames:6701746]
+    why: >-
+      Mountain Pucuk Alue Bade and Gunung Pucukaluebade (Leuser Range): two spellings of one
+      name, at one point, both 1,837 m.
+  - keys: [geonames:6701651, geonames:6701739]
+    why: >-
+      Gunung Pucuk Malelang and Gunung Pucukmalelang (Leuser Range): two spellings of one
+      name, at one point, both 1,503 m.
+  - keys: [geonames:6701657, geonames:6701741]
+    why: >-
+      Gunung Simpang Badak and Gunung Simpangbadak (Leuser Range): two spellings of one name,
+      at one point, both 890 m.
+  - keys: [geonames:6701665, geonames:6701744]
+    why: >-
+      Gunung Simpang Ampat and Gunung Simpangampat (Leuser Range): two spellings of one name,
+      at one point, both 872 m.
+  - keys: [geonames:7395248, geonames:7395249]
+    why: >-
+      Doi Tham Pha Kao (Luang Prabang Range (nn)): one name listed twice, 2.1 km apart (990 m
+      and 985 m).
+  - keys: [geonames:1656303, geonames:7541295]
+    why: >-
+      Phu Kho Si (Luang Prabang Range (nn)): one name listed twice, 110 m apart, both 883 m.
+  - keys: [geonames:1652529, geonames:7541294]
+    why: >-
+      Phu Thong Haeng (Luang Prabang Range (nn)): one name listed twice, 30 m apart, both 874
+      m.
+  - keys: [geonames:1693952, geonames:1696161]
+    why: >-
+      Pico de Loro and Mount Pico de Loro (Luzon (nn)): one name with and without a word for
+      mountain, 200 m apart, both 688 m.
+  - keys: [geonames:1109644, geonames:1182828]
+    why: >-
+      Bhairi Hol (Makran Coast Range): one name listed twice, 380 m apart (1,453 m and 1,445
+      m).
+  - keys: [geonames:6985208, geonames:6960161]
+    why: >-
+      Huidu Pani (Minahasa): one name listed twice, 2.2 km apart (774 m and 787 m).
+  - keys: [geonames:6957721, geonames:1604731]
+    why: >-
+      Gunong China (Nakhon Si Thammarat Range): one name listed twice, 780 m apart (725 m and
+      741 m).
+  - keys: [geonames:1171568, wikidata:Q3305550]
+    why: >-
+      Māhli-ka Parbat and Malika Parbat (Nanga Parbat): two spellings of one name, 1.8 km
+      apart, both 5,290 m.
+  - keys: [geonames:403631, geonames:7471150]
+    why: >-
+      Kūh-e Khūrzīn and Mount Khurzin (Northern Central Iranian Range (nn)): two spellings of
+      one name, 590 m apart, both 2,233 m.
+  - keys: [geonames:567727, wikidata:Q1971946]
+    why: >-
+      Gora Chugush and Chugush (Northwestern Caucasus (nn)): one name with and without a word
+      for mountain, 60 m apart, both 3,238 m.
+  - keys: [geonames:11863860, wikidata:Q8531044]
+    why: >-
+      Maru Yama and Mount Maru (Esan) (Oshima Peninsula): one name with and without a word for
+      mountain, 10 m apart, both 691 m.
+  - keys: [geonames:2114150, wikidata:Q167951]
+    why: >-
+      Zaō San and Mount Zaō (Ou Mountains): one name with and without a word for mountain, 90
+      m apart, both 1,841 m.
+  - keys: [geonames:2112228, wikidata:Q20043900]
+    why: >-
+      Kitaizumiga Take and Mount Kitaizumi (Ou Mountains): two spellings of one name, 190 m
+      apart, both 1,253 m.
+  - keys: [geonames:2112135, wikidata:Q30926121]
+    why: >-
+      Koshiki Dake and Mount Koshiki (Ou Mountains): one name with and without a word for
+      mountain, 130 m apart, both 1,016 m.
+  - keys: [geonames:1647660, geonames:8018886]
+    why: >-
+      Mountain Bangkuang and Gunung Bangkuang (Parahyangan Highlands): one name with and
+      without a word for mountain, at one point, both 1,782 m.
+  - keys: [geonames:1985111, geonames:1962084]
+    why: >-
+      Paisr Almena and Pasir Almenak (Parahyangan Highlands): two spellings of one name, 470 m
+      apart (1,474 m and 1,488 m).
+  - keys: [geonames:6588410, geonames:6588397]
+    why: >-
+      Pasir Gombong (Parahyangan Highlands): one name listed twice, 1.9 km apart (1,001 m and
+      1,016 m).
+  - keys: [geonames:8041508, geonames:8038886]
+    why: >-
+      Pasir Huni (Parahyangan Highlands): one name listed twice, 1.4 km apart (368 m and 404
+      m).
+  - keys: [geonames:8041373, geonames:8038875]
+    why: >-
+      Pasir Cibalu (Parahyangan Highlands): one name listed twice, 910 m apart (358 m and 366
+      m).
+  - keys: [geonames:6697529, wikidata:Q11643248]
+    why: >-
+      Heko-san and Mount Heko (Ryohaku Mountains): one name with and without a word for
+      mountain, 40 m apart, both 1,464 m.
+  - keys: [geonames:8661913, geonames:6697548]
+    why: >-
+      Houonji-san and Mount Hōonji (Ryohaku Mountains): two spellings of one name, 10 m apart
+      (1,356 m and 1,357 m).
+  - keys: [geonames:6697544, wikidata:Q11410675, geonames:8662883]
+    why: >-
+      Toritake-yama and Mount Toritate (Ryohaku Mountains): two spellings of one name, 60 m
+      apart, both 1,307 m. Tottate Yama and Mount Toritate (Ryohaku Mountains): two spellings
+      of one name, 270 m apart; only one has a height, 1,307 m; Tottate Yama (GeoNames) and
+      Mount Toritate: two readings of 取立山, which GeoNames lists among Tottate Yama's names.
+  - keys: [wikidata:Q65289635, geonames:865895]
+    why: >-
+      Gora Kashvetis-Gora and Kashveti (Saguramo Range): two spellings of one name, 210 m
+      apart (1,096 m and 1,100 m); Kashvetis-gora, "Kashveti's hill" in Georgian.
+  - keys: [wikidata:Q25380765, wikidata:Q61791525]
+    why: >-
+      Chumik and Chumik Kangri (Saltoro Mountains): one name with and without a word for
+      mountain, 280 m apart, both 6,754 m.
+  - keys: [geonames:26364, geonames:6648602]
+    why: >-
+      Kūh-e Shāh Bandar (Shahberd): one name listed twice, 680 m apart (2,625 m and 2,610 m).
+  - keys: [geonames:1861620, wikidata:Q6921426]
+    why: >-
+      Inamura-yama and Mount Inamura (Shikoku Mountains): one name with and without a word for
+      mountain, 1.4 km apart, both 1,506 m.
+  - keys: [geonames:111262, geonames:6653062]
+    why: >-
+      Mount Zarqan and Kūh-e Zarqān (South Central Zagros# (nn)): one name with and without a
+      word for mountain, 740 m apart, both 2,090 m.
+  - keys: [geonames:133578, geonames:388544]
+    why: >-
+      Kūh-e Gerdakī and Kūh-e Gerdekī (South Central Zagros# (nn)): two spellings of one name,
+      200 m apart (1,513 m and 1,510 m).
+  - keys: [geonames:6779094, geonames:482782]
+    why: >-
+      Tinovroso and Gora Tinovroso (South Eastern Caucasus (nn)): one name with and without a
+      word for mountain, at one point (3,367 m and 3,374 m).
+  - keys: [geonames:6743140, geonames:1967111]
+    why: >-
+      Bulu Mandale and Bulu Mandalle (South Sulawesi Highlands*): two spellings of one name,
+      2.1 km apart (1,215 m and 1,234 m).
+  - keys: [geonames:120312, wikidata:Q5722424]
+    why: >-
+      Kūh-e Qal‘eh Gorūkhteh and Qal'eh gorikhteh (Southern Zagros (nn)): two spellings of one
+      name, 800 m apart, both 1,934 m.
+  - keys: [wikidata:Q2008889, geonames:2121277]
+    why: >-
+      Gora Shishel' and Shishel (Sredinny Range): one name with and without a word for
+      mountain, 1.3 km apart (2,520 m and 2,525 m).
+  - keys: [wikidata:Q16677138, wikidata:Q263333]
+    why: >-
+      Snegovoï and Snegovoy Volcano (Sredinny Range): two spellings of one name, 290 m apart,
+      both 2,169 m.
+  - keys: [geonames:1107479, geonames:1107478]
+    why: >-
+      Mastiar Sar and Mastiara (Suleiman Range (nn)): two spellings of one name, 740 m apart
+      (2,110 m and 2,128 m); Mastiar Sar (sar, peak) and Mastiara.
+  - keys: [geonames:1453048, geonames:1373152]
+    why: >-
+      Nambotai (Suleiman Range (nn)): one name listed twice, 690 m apart (2,097 m and 2,114
+      m).
+  - keys: [geonames:1860891, wikidata:Q8524598]
+    why: >-
+      Kabuto Yama and Mount Kabuto (Tanba Kochi): one name with and without a word for
+      mountain, 610 m apart, both 309 m.
+  - keys: [geonames:1938680, geonames:1938678]
+    why: >-
+      Foho Maulicalau and Foho Maulicolau (Timor): two spellings of one name, 590 m apart
+      (1,547 m and 1,557 m).
+  - keys: [geonames:1946503, wikidata:Q20191048]
+    why: >-
+      Gunung Maubere and Maubere (Timor): one name with and without a word for mountain, at
+      one point, both 1,424 m.
+  - keys: [geonames:1946416, geonames:1946552]
+    why: >-
+      Foho Lauwardo and Foho Lauwado (Timor): two spellings of one name, 2.2 km apart (1,376 m
+      and 1,354 m).
+  - keys: [geonames:1639053, wikidata:Q1144495]
+    why: >-
+      Gunung Curi and Mount Curi (Timor): one name with and without a word for mountain, at
+      one point (1,351 m and 1,332 m).
+  - keys: [geonames:1945949, geonames:1945942, geonames:1946404]
+    why: >-
+      Gunung Uatolalo and Gunung Uatolaco (Timor): two spellings of one name, 720 m apart
+      (1,324 m and 1,339 m). Gunung Uatolaco (Timor): one name listed twice, 850 m apart
+      (1,339 m and 1,324 m). Gunung Uatolalo and Gunung Uatolaco (Timor): two spellings of one
+      name, 130 m apart, both 1,324 m.
+  - keys: [geonames:1937650, geonames:1937678]
+    why: >-
+      Foho Manumeralau and Foho Manumeralua (Timor): two spellings of one name, 2.3 km apart
+      (1,326 m and 1,301 m).
+  - keys: [geonames:1938084, geonames:1938083]
+    why: >-
+      Gunung Builo and Gunung Uilo (Timor): two spellings of one name, 720 m apart (1,234 m
+      and 1,235 m).
+  - keys: [geonames:1945334, wikidata:Q1813018]
+    why: >-
+      Gunung Legumau and Legumau (Timor): one name with and without a word for mountain, at
+      one point, both 1,221 m.
+  - keys: [geonames:1939189, geonames:1942278]
+    why: >-
+      Foho Lekilora and Foho Lekilord (Timor): two spellings of one name, 30 m apart, both 829
+      m.
+  - keys: [geonames:1946030, wikidata:Q18412850]
+    why: >-
+      Gunung Sarim and Sarim (Timor): one name with and without a word for mountain, at one
+      point, both 756 m.
+  - keys: [geonames:1939827, geonames:1939749]
+    why: >-
+      Foho Watubau and Foho Batubau (Timor): two spellings of one name, 1.9 km apart (726 m
+      and 752 m); watu and batu, stone.
+  - keys: [geonames:1734662, wikidata:Q15977974]
+    why: >-
+      Mount Rabong and Gunung Rabong (Titiwangsa Mountains): one name with and without a word
+      for mountain, 60 m apart, both 1,538 m.
+  - keys: [geonames:1758469, geonames:1758472]
+    why: >-
+      Bukit Langkap (Titiwangsa Mountains): one name listed twice, 370 m apart, both 310 m.
+  - keys: [geonames:1745043, geonames:6853449]
+    why: >-
+      Bukit Semut (Titiwangsa Mountains): one name listed twice, 390 m apart, both 152 m.
+  - keys: [geonames:1448361, geonames:1146366]
+    why: >-
+      Band-e Bughūr and Band-e Boghur (Towr Mountains (nn)): two spellings of one name, 610 m
+      apart (2,197 m and 2,234 m).
+  - keys: [geonames:1135033, geonames:1436912]
+    why: >-
+      Lāghar Kōh and Kūh Lāghar (Towr Mountains (nn)): two spellings of one name, 80 m apart,
+      both 1,581 m.
+  - keys: [geonames:7683316, geonames:7683317]
+    why: >-
+      Phu Po (Tranninh Plateau (nn)): one name listed twice, 2.2 km apart (637 m and 622 m).
+  - keys: [geonames:800234, geonames:11318736]
+    why: >-
+      Harsnak’ar and Harsnaqar (Tsaghkunyats Mountains): two spellings of one name, at one
+      point (2,497 m and 2,483 m).
+  - keys: [geonames:1427103, geonames:1425531]
+    why: >-
+      Pushtah-ye Adīrah (Turkestan Mountains): one name listed twice, 2.9 km apart (2,764 m
+      and 2,766 m).
+  - keys: [geonames:1679313, geonames:1679315]
+    why: >-
+      Aleng Shan and Aleng (Western Foothills): one name with and without a word for mountain,
+      10 m apart, both 1,055 m.
+  - keys: [geonames:6643837, geonames:1668247]
+    why: >-
+      Zhongling Shan (Western Foothills): one name listed twice, 2.4 km apart (504 m and 539
+      m).
+  - keys: [geonames:1144109, geonames:1427268]
+    why: >-
+      Kōh-e Darāz Kamar and Kūh-e Derāzkamar (Western Hindu Kush (nn)): two spellings of one
+      name, 220 m apart (3,377 m and 3,374 m).
+  - keys: [geonames:1427479, geonames:1130195]
+    why: >-
+      Qafzār (Western Hindu Kush (nn)): one name listed twice, 2.3 km apart (2,996 m and 3,002
+      m).
+  - keys: [geonames:1140624, geonames:1422467]
+    why: >-
+      Kōh-e Gōlah and Kūh-e Gowlah (Western Hindu Kush (nn)): two spellings of one name, 70 m
+      apart, both 2,300 m.
+  - keys: [geonames:1427403, geonames:1427378]
+    why: >-
+      Kōh-e Chahār Ţāq and Kūh-e Chahār Tāq (Western Hindu Kush (nn)): two spellings of one
+      name, 1.2 km apart (1,640 m and 1,666 m).
+  - keys: [geonames:2126249, wikidata:Q4362543]
+    why: >-
+      Pik Chekhova and Peak Chekhov (Western Sakhalin Mountains): two spellings of one name,
+      70 m apart, both 1,045 m.
+  - keys: [geonames:1668700, geonames:6595314]
+    why: >-
+      Song Ling and Songling Shan (Xueshan): one name with and without a word for mountain,
+      1.3 km apart (2,413 m and 2,400 m).
+  - keys: [geonames:6700041, geonames:6729240]
+    why: >-
+      Burni Batubelah and Burni Batu Belah (Aceh Highlands (nn)): two spellings of one name,
+      at one point.
+  - keys: [geonames:6700042, geonames:6729242]
+    why: >-
+      Mountain Batukundul and Gunung Batu Kundul (Aceh Highlands (nn)): two spellings of one
+      name, at one point.
+  - keys: [geonames:1871449, geonames:6366741]
+    why: >-
+      Sammu-san (Ahobiryong Mountains): one name listed twice, 40 m apart.
+  - keys: [geonames:1875773, geonames:6279222]
+    why: >-
+      Komal-bong (Ahobiryong Mountains): one name listed twice, 650 m apart.
+  - keys: [geonames:1876727, geonames:6366978]
+    why: >-
+      Hyŏngje-bong (Ahobiryong Mountains): one name listed twice, 10 m apart; GeoNames names
+      both Hyŏngje-bong; one bot-made item is labelled 현제봉 (Hyŏnje-bong) in Korean.
+  - keys: [geonames:542614, geonames:874395]
+    why: >-
+      Gora Krasnaya Skala (Aibga Ridge): one name listed twice, 20 m apart; only one has a
+      height, 1,713 m.
+  - keys: [wikidata:Q11598342, geonames:1853343]
+    why: >-
+      Ryūsō-zan and Mount Ryuso (Akaishi Mountains): one name with and without a word for
+      mountain, 630 m apart; only one has a height, 1,051 m.
+  - keys: [wikidata:Q133294293, geonames:11761045]
+    why: >-
+      Kiri Yama and Mount Kiri (Akan Volcanic Complex): one name with and without a word for
+      mountain, 20 m apart; only one has a height, 721 m.
+  - keys: [wikidata:Q133294116, geonames:11761003]
+    why: >-
+      Kunbetsu Dake and Mount Kumbetsu (Akan Volcanic Complex): two spellings of one name, 30
+      m apart; only one has a height, 699 m.
+  - keys: [wikidata:Q133293241, geonames:11760962]
+    why: >-
+      Neko Yama and Mount Neko (Akan Volcanic Complex): one name with and without a word for
+      mountain, 10 m apart; only one has a height, 553 m.
+  - keys: [wikidata:Q131918624, geonames:11760881]
+    why: >-
+      Eirei Zan and Mount Eirei (Akan Volcanic Complex): one name with and without a word for
+      mountain, 20 m apart; only one has a height, 521 m.
+  - keys: [wikidata:Q136540416, geonames:11762593]
+    why: >-
+      Omonai Yama and Mount Omonai (Akan Volcanic Complex): one name with and without a word
+      for mountain, 10 m apart; only one has a height, 483 m.
+  - keys: [wikidata:Q136689795, geonames:11762736]
+    why: >-
+      Sankaku Yama and Mount Sankaku (Akan Volcanic Complex): one name with and without a word
+      for mountain, 10 m apart; only one has a height, 453 m.
+  - keys: [wikidata:Q16371390, geonames:12041142]
+    why: >-
+      Gora Kurfuta and Kurputa (Alevis K'edi Range): two spellings of one name, 80 m apart;
+      only one has a height, 3,264 m.
+  - keys: [geonames:10703440, geonames:10704609]
+    why: >-
+      Kakrel Pahār and Kakrīl Pahār (Amarkantak Range): two spellings of one name, 870 m
+      apart.
+  - keys: [geonames:1956450, geonames:1653634]
+    why: >-
+      Phou Latang (Annamite Range (nn)): one name listed twice, 50 m apart; only one has a
+      height, 621 m.
+  - keys: [geonames:1567222, geonames:1892841]
+    why: >-
+      Núi Ta Lua (Annamite Range (nn)): one name listed twice, 660 m apart.
+  - keys: [geonames:6941653, geonames:1283149]
+    why: >-
+      Lamjuṅ Himāl and Lamjung Himal (Annapurna Himalaya): two spellings of one name, 160 m
+      apart; only one has a height, 6,983 m.
+  - keys: [geonames:270744, geonames:166985, geonames:270747]
+    why: >-
+      Jabal Mazār and Jabal el Maazar (Anti-Lebanon Mountains): two spellings of one name, 230
+      m apart; only one has a height, 1,635 m. Jabal el Maazar and Mazār (Anti-Lebanon
+      Mountains): a mountain listed next to its own summit, 350 m apart; only one has a
+      height, 1,635 m; Mazār (peak; Arabic شارة المزار), the top of Jabal el Maazar. Jabal
+      Mazār and Mazār (Anti-Lebanon Mountains): a mountain listed next to its own summit, 140
+      m apart.
+  - keys: [geonames:6277376, geonames:6277377]
+    why: >-
+      El Hosn (Anti-Lebanon Mountains): one name listed twice, 950 m apart; only one has a
+      height, 1,582 m.
+  - keys: [geonames:11260672, geonames:12241338]
+    why: >-
+      Ḩarf al Barrāk and Ḩarf al Burak (Anti-Lebanon Mountains): two spellings of one name,
+      700 m apart.
+  - keys: [geonames:11431197, geonames:11431204]
+    why: >-
+      Z̧alīl al Yūsufīyah and Ra’s Z̧alīl al Yūsufīyah (Anti-Lebanon Mountains): a mountain
+      listed next to its own summit, 1.2 km apart; Ra's (head) Zalil al Yusufiyah beside Zalil
+      al Yusufiyah.
+  - keys: [geonames:11431224, geonames:11431226]
+    why: >-
+      Z̧ahr al Qaḑīb (Anti-Lebanon Mountains): one name listed twice, 1.1 km apart.
+  - keys: [geonames:1337638, geonames:1348400]
+    why: >-
+      Tamōnkay (Arma Mountains): one name listed twice, 320 m apart; only one has a height,
+      1,618 m.
+  - keys: [geonames:1457451, geonames:1457361]
+    why: >-
+      Kōh-e Khêṟgālū and Gora Khirgalu (Baba Mountains): two spellings of one name, 1.5 km
+      apart; only one has a height, 3,224 m.
+  - keys: [geonames:7425909, geonames:7426182]
+    why: >-
+      Tall Bāwkirdān (Barakan Dagh): one name listed twice, 1.3 km apart.
+  - keys: [geonames:128916, geonames:128918]
+    why: >-
+      Kūh-e Kam Sefīd and Kam Sefīd (Bashagard Mountains): one name with and without a word
+      for mountain, 30 m apart; only one has a height, 1,400 m.
+  - keys: [geonames:137993, geonames:137989]
+    why: >-
+      Kūh-e Dāndāhūr and Kūh-e Dāndehūr (Bashagard Mountains): two spellings of one name, at
+      one point; only one has a height, 1,088 m.
+  - keys: [geonames:1461509, geonames:6284816]
+    why: >-
+      Khūlah-ye Shāh Bābā and Khulah-e Shāhbābā (Bayan Mountains (nn)): two spellings of one
+      name, 1.5 km apart; only one has a height, 3,156 m.
+  - keys: [geonames:1461544, geonames:6284821]
+    why: >-
+      Kōh-e Shīnwalad and Kūh-e Shīnwalad (Bayan Mountains (nn)): two spellings of one name,
+      1.2 km apart; only one has a height, 3,030 m.
+  - keys: [geonames:1461539, geonames:6284828]
+    why: >-
+      Kōh-e Tashlugh and Kūh-e Tashlugh (Bayan Mountains (nn)): two spellings of one name, 910
+      m apart; only one has a height, 3,029 m.
+  - keys: [geonames:1461505, geonames:6284819]
+    why: >-
+      Kōh-e Shāhnuqāl and Kūh-e Shāhnoqāl (Bayan Mountains (nn)): two spellings of one name,
+      1.1 km apart; only one has a height, 2,814 m.
+  - keys: [geonames:1461510, geonames:6284799]
+    why: >-
+      Kōh-e Kharparān and Kūh-e Kharparān (Bayan Mountains (nn)): two spellings of one name,
+      350 m apart; only one has a height, 2,660 m.
+  - keys: [geonames:1461520, geonames:6284782]
+    why: >-
+      Dê Girdāb Ghar and De Gerdāb Ghar (Bayan Mountains (nn)): two spellings of one name, 1.1
+      km apart; only one has a height, 2,515 m.
+  - keys: [geonames:1458152, geonames:8365397]
+    why: >-
+      Kōh-e Kadū and Kadū (Bayan Mountains (nn)): one name with and without a word for
+      mountain, 1.1 km apart.
+  - keys: [geonames:1461514, geonames:6284793]
+    why: >-
+      Kōh-e Jāmān and Kūh-e Jāmān (Bayan Mountains (nn)): two spellings of one name, 1.0 km
+      apart.
+  - keys: [geonames:310645, geonames:10632512]
+    why: >-
+      Kama Dağı and Kaman Dağı (Berit Mountain): two spellings of one name, 20 m apart.
+  - keys: [geonames:13710807, geonames:13710830]
+    why: >-
+      Avlan Dağı and Avladağı Tepesi (Bey Mountains): two spellings of one name, 790 m apart.
+  - keys: [geonames:1116459, geonames:1116460]
+    why: >-
+      Khao Wang Sai Ting and Khao Wang Sai Ding (Bilauktaung Range): two spellings of one
+      name, at one point.
+  - keys: [geonames:1116506, geonames:1152296]
+    why: >-
+      Khao Luang (Bilauktaung Range): one name listed twice, 1.3 km apart.
+  - keys: [geonames:11243690, geonames:11312962]
+    why: >-
+      Kūh-e Gūrī Dar and Kūh-e Kūrī Dar (Binalud Mountains): two spellings of one name, 1.4 km
+      apart.
+  - keys: [geonames:11313038, geonames:11313040]
+    why: >-
+      Kūh-e Takht-e Kīmīāndar (Binalud Mountains): one name listed twice, 1.4 km apart.
+  - keys: [geonames:383330, geonames:24283]
+    why: >-
+      Kūh-e Varāq Charmī and Kūh-e Rāq Charmī (Bisotun Range): two spellings of one name, at
+      one point; only one has a height, 2,025 m.
+  - keys: [geonames:1605664, geonames:1594915]
+    why: >-
+      Khao Tha Chut (Cardamom Mountains (nn)): one name listed twice, 1.2 km apart; only one
+      has a height, 691 m.
+  - keys: [geonames:7633784, geonames:33588]
+    why: >-
+      Kūh-e Helengdar (Central Alborz Mountains (nn)): one name listed twice, 700 m apart;
+      only one has a height, 2,543 m.
+  - keys: [geonames:406903, geonames:8437939]
+    why: >-
+      Kūh-e Kharāb Shahr (Central Alborz Mountains (nn)): one name listed twice, 1.2 km apart;
+      only one has a height, 1,560 m.
+  - keys: [geonames:9841, geonames:8306091]
+    why: >-
+      Kūh-e Tūkeh Sar (Central Alborz Mountains (nn)): one name listed twice, 20 m apart.
+  - keys: [geonames:7624687, geonames:8719208]
+    why: >-
+      Kūh-e Gerdāsang (Central Alborz Mountains (nn)): one name listed twice, 1.2 km apart.
+  - keys: [geonames:8439191, geonames:8442486]
+    why: >-
+      Kūh-e Sūlak (Central Alborz Mountains (nn)): one name listed twice, 1.5 km apart.
+  - keys: [geonames:11469555, geonames:11469596]
+    why: >-
+      Kūh-e Qalābon and Kūh-e Kalābon (Central Alborz Mountains (nn)): two spellings of one
+      name, 1.4 km apart.
+  - keys: [geonames:11469560, geonames:11469568]
+    why: >-
+      Kūh-e Mūnet (Central Alborz Mountains (nn)): one name listed twice, 1.4 km apart.
+  - keys: [geonames:7071047, geonames:7071046]
+    why: >-
+      Jhukri (Central Brahui): one name listed twice, 1.1 km apart; only one has a height,
+      1,248 m.
+  - keys: [wikidata:Q18816927, geonames:12045297]
+    why: >-
+      Gora Gyul’chi and Gyulchi (Central North Caucasus (nn)): two spellings of one name, 140
+      m apart; only one has a height, 4,491 m.
+  - keys: [geonames:10983805, geonames:10990473]
+    why: >-
+      Notak Koh (Chagai Hills): one name listed twice, 1.5 km apart.
+  - keys: [geonames:10990359, geonames:10994284]
+    why: >-
+      Kabul Koh (Chagai Hills): one name listed twice, 1.4 km apart.
+  - keys: [geonames:2040588, geonames:12092733]
+    why: >-
+      Songibŏsŏtchang-san and Songipŏsŏtchang-san (Changbai Mountains (nn)): two spellings of
+      one name, 360 m apart; only one has a height, 911 m.
+  - keys: [wikidata:Q74055575, geonames:1853826]
+    why: >-
+      Ōsa Yama and Mount Ōsa (Chugoku Mountains): one name with and without a word for
+      mountain, 20 m apart; only one has a height, 1,069 m.
+  - keys: [wikidata:Q11353662, geonames:1856041]
+    why: >-
+      Nagusa Yama and Mount Nagusa (Chugoku Mountains): one name with and without a word for
+      mountain, 140 m apart; only one has a height, 683 m.
+  - keys: [wikidata:Q11523698, geonames:1858091]
+    why: >-
+      Kuruhi-dake and Mount Kuruhi (Chugoku Mountains): one name with and without a word for
+      mountain, 1.3 km apart; only one has a height, 567 m.
+  - keys: [geonames:1851111, geonames:1898872]
+    why: >-
+      Takajō Zan and Takajo-san (Chugoku Mountains): two spellings of one name, 1.5 km apart.
+  - keys: [geonames:6941668, geonames:12785544]
+    why: >-
+      Tukuche Peak and Ṭukuche (Dhaulagiri Himalaya): two spellings of one name, 210 m apart;
+      only one has a height, 6,920 m.
+  - keys: [geonames:289338, geonames:415322]
+    why: >-
+      Jabal Albahar (Dhofar Mountains): one name listed twice, 1.2 km apart.
+  - keys: [geonames:7633552, geonames:32671]
+    why: >-
+      Kūh-e Galleh Vār (Doberar Ridge): one name listed twice, 220 m apart; only one has a
+      height, 3,063 m.
+  - keys: [geonames:8441742, geonames:8442059]
+    why: >-
+      Kūh-e Lārak (Doberar Ridge): one name listed twice, 1.1 km apart.
+  - keys: [geonames:8568461, geonames:8568506]
+    why: >-
+      Khao Pha Daeng (Dong Phaya Yen Mountains): one name listed twice, 1.0 km apart.
+  - keys: [geonames:7108083, geonames:33760]
+    why: >-
+      Kūh-e Chīn Gāl (Eastern Alborz Mountains): one name listed twice, at one point; only one
+      has a height, 3,468 m.
+  - keys: [geonames:7108591, geonames:39686]
+    why: >-
+      Kūh-e Tāvar Nar Āb and Kūh-e Tāvar Narāb (Eastern Alborz Mountains): two spellings of
+      one name, 540 m apart; only one has a height, 2,947 m.
+  - keys: [geonames:385266, geonames:39379]
+    why: >-
+      Kūh-e Shādar (Eastern Alborz Mountains): one name listed twice, 690 m apart; only one
+      has a height, 2,652 m.
+  - keys: [geonames:7108321, geonames:121167]
+    why: >-
+      Kūh-e Peyghambarān (Eastern Alborz Mountains): one name listed twice, 620 m apart; only
+      one has a height, 2,468 m.
+  - keys: [geonames:7108113, geonames:33810]
+    why: >-
+      Kūh-e Morghak (Eastern Alborz Mountains): one name listed twice, 350 m apart; only one
+      has a height, 2,410 m.
+  - keys: [geonames:7101900, geonames:39747]
+    why: >-
+      Kūh-e Yūndī (Eastern Alborz Mountains): one name listed twice, 1.4 km apart; only one
+      has a height, 1,527 m.
+  - keys: [geonames:7101923, geonames:39628]
+    why: >-
+      Kūh-e Chakhmāqī (Eastern Alborz Mountains): one name listed twice, 200 m apart; only one
+      has a height, 1,427 m.
+  - keys: [geonames:33834, geonames:7108207]
+    why: >-
+      Kūh-e Yekkeh Sīneh (Eastern Alborz Mountains): one name listed twice, 320 m apart.
+  - keys: [geonames:39632, geonames:7101924]
+    why: >-
+      Sar Qal‘eh (Eastern Alborz Mountains): one name listed twice, 20 m apart.
+  - keys: [geonames:2121279, wikidata:Q4524683]
+    why: >-
+      Gora Shish and Shish (Eastern Range): one name with and without a word for mountain, 1.2
+      km apart; only one has a height, 2,340 m.
+  - keys: [geonames:2120333, wikidata:Q4465422]
+    why: >-
+      Gora Tumrok and Tumrok (Eastern Range): one name with and without a word for mountain,
+      920 m apart; only one has a height, 2,103 m.
+  - keys: [wikidata:Q815401, geonames:2117453]
+    why: >-
+      Sopka Belen'kaya and Belenkaya (Eastern Range): one name with and without a word for
+      mountain, 140 m apart; only one has a height, 892 m.
+  - keys: [geonames:2124755, wikidata:Q4496185]
+    why: >-
+      Vulkan Kharchinskiy and Kharchinsky (Eastern Range): one name with and without a word
+      for mountain, 1.3 km apart.
+  - keys: [geonames:1503368, geonames:1506472]
+    why: >-
+      Golets Kirel'skiy (Eastern Sayan (nn)): one name listed twice, 770 m apart.
+  - keys: [geonames:1672586, geonames:6658511]
+    why: >-
+      Lüjia Shan (Eastern Taiwan Schist Range): one name listed twice, 1.3 km apart.
+  - keys: [wikidata:Q11371717, geonames:1847948]
+    why: >-
+      Niōji Dake and Mount Ninoji (Echigo Mountains): two spellings of one name, 160 m apart;
+      only one has a height, 1,420 m.
+  - keys: [geonames:30192, geonames:7572362]
+    why: >-
+      Kūh-e Now Āhang (Eshdeger Range): one name listed twice, 130 m apart.
+  - keys: [geonames:874714, wikidata:Q12093777]
+    why: >-
+      Gora Gagrskaya and Gagrska (Gagra Range): two spellings of one name, 50 m apart; only
+      one has a height, 1,642 m.
+  - keys: [geonames:11040315, geonames:11040317]
+    why: >-
+      Kūh-e Pīreh Gar and Kūh-e Pīr Gar (Gamshadzai Küh): two spellings of one name, 1.3 km
+      apart.
+  - keys: [wikidata:Q19059895, geonames:10329328]
+    why: >-
+      Kalanka Choti and Kalanka (Garhwal Himalaya (nn)): one name with and without a word for
+      mountain, 150 m apart; only one has a height, 6,931 m.
+  - keys: [geonames:2120388, geonames:13459621]
+    why: >-
+      Gora Gorgundya (Garmychan Range): one name listed twice, 400 m apart.
+  - keys: [geonames:747840, wikidata:Q21588998]
+    why: >-
+      Dumlu Tepe and Dumlu (Gavur Mountains): one name with and without a word for mountain,
+      760 m apart.
+  - keys: [geonames:8431277, geonames:13433627]
+    why: >-
+      Khosrovasar (Gegham Mountains): one name listed twice, 140 m apart.
+  - keys: [geonames:47798, geonames:8472212]
+    why: >-
+      Teykūh (Geno Mountain): one name listed twice, at one point.
+  - keys: [geonames:7617297, geonames:7617299]
+    why: >-
+      Kūh-e Mīān Tall (Hazaran (nn)): one name listed twice, 1.0 km apart; only one has a
+      height, 3,372 m.
+  - keys: [wikidata:Q11610985, geonames:9114306]
+    why: >-
+      Hijiri Yama and Mount Hijiri (Hida Mountains): one name with and without a word for
+      mountain, 10 m apart; only one has a height, 1,447 m.
+  - keys: [wikidata:Q6924075, geonames:11526901]
+    why: >-
+      Tengu Dake and Mount Tengu (Hidaka Mountains): one name with and without a word for
+      mountain, 30 m apart; only one has a height, 666 m.
+  - keys: [geonames:1425661, geonames:1471282]
+    why: >-
+      Kōh-e Khārak and Kūh-e Khārak (Hisar Range): two spellings of one name, 990 m apart;
+      only one has a height, 2,887 m.
+  - keys: [geonames:1470894, geonames:1470891]
+    why: >-
+      Sar-e Kishnal and Kōh-e Sar Kishnal (Hisar Range): one name with and without a word for
+      mountain, 690 m apart; only one has a height, 2,635 m.
+  - keys: [geonames:8265165, geonames:8313669]
+    why: >-
+      Kūh-e Shekhān Sūren Dāghī and Shekān Sūren Dāghī (Iri Dagh): two spellings of one name,
+      740 m apart.
+  - keys: [wikidata:Q97823981, geonames:11713185]
+    why: >-
+      Tenbō Zan and Mount Tenbo (Ishikari Mountains): one name with and without a word for
+      mountain, 10 m apart; only one has a height, 1,174 m.
+  - keys: [wikidata:Q133218029, geonames:2128232]
+    why: >-
+      Seta-yama and Mount Seta (Ishikari Mountains): one name with and without a word for
+      mountain, 20 m apart; only one has a height, 997 m.
+  - keys: [geonames:11710386, wikidata:Q139915120]
+    why: >-
+      Oketo Yama and Mount Oketo (Ishikari Mountains): one name with and without a word for
+      mountain, 40 m apart.
+  - keys: [geonames:11712554, wikidata:Q139960288]
+    why: >-
+      Tenpō Zan and Mount Tenpō (Ishikari Mountains): one name with and without a word for
+      mountain, 20 m apart.
+  - keys: [wikidata:Q11434371, geonames:1854087]
+    why: >-
+      Ōmuro Yama and Mount Ōmuro (Izu Hanto): one name with and without a word for mountain,
+      110 m apart; only one has a height, 580 m.
+  - keys: [geonames:34810, geonames:70675]
+    why: >-
+      Jabal Shibām (Jabal Haraz): one name listed twice, 750 m apart.
+  - keys: [geonames:34822, geonames:402466]
+    why: >-
+      Jabal al ‘Awī and Jabal al `Awī (Jabal Haraz): one name listed twice, 430 m apart.
+  - keys: [geonames:71873, geonames:403268]
+    why: >-
+      Jabal Qaydān (Jabal Haraz): one name listed twice, 840 m apart.
+  - keys: [geonames:73252, geonames:403312]
+    why: >-
+      Jabal Banī al Fulayḩī (Jabal Haraz): one name listed twice, 160 m apart.
+  - keys: [geonames:77296, geonames:403282]
+    why: >-
+      Jabal Banī Ḩajāj and Jabal Banī Ḩajjāj (Jabal Haraz): two spellings of one name, 250 m
+      apart.
+  - keys: [geonames:9986572, geonames:9998099]
+    why: >-
+      Kūh-e ‘Alīshāh (Jaghatai Mountains): one name listed twice, 910 m apart.
+  - keys: [geonames:6255427, geonames:1632743]
+    why: >-
+      Gunung Panggung and Mountain Panggung (Java (nn)): one name with and without a word for
+      mountain, 1.3 km apart; only one has a height, 725 m.
+  - keys: [geonames:8314255, geonames:8314257]
+    why: >-
+      Gunung Tumpaksengan (Java (nn)): one name listed twice, 1.5 km apart.
+  - keys: [geonames:8315727, wikidata:Q20894682]
+    why: >-
+      Gunung Linggo and Linggo Mountain (Java (nn)): one name with and without a word for
+      mountain, 10 m apart.
+  - keys: [geonames:12183817, geonames:12184005]
+    why: >-
+      Gunung Kakepah (Java (nn)): one name listed twice, 10 m apart.
+  - keys: [geonames:6273482, geonames:279135]
+    why: >-
+      El Qaïqoûbé and Qaïqoûbé (Jebel Liban): two spellings of one name, 640 m apart; only one
+      has a height, 800 m.
+  - keys: [geonames:269831, geonames:269830]
+    why: >-
+      Dahr Nassar and Dahr Nassâr (Jebel Liban): one name listed twice, 1.1 km apart; only one
+      has a height, 536 m.
+  - keys: [geonames:266069, geonames:280294]
+    why: >-
+      El Biyâda and El Bîyâda (Jebel Liban): one name listed twice, 310 m apart.
+  - keys: [geonames:274796, geonames:6276844]
+    why: >-
+      Dahr el Hâyek (Jebel Liban): one name listed twice, 790 m apart.
+  - keys: [geonames:1834460, geonames:11982768]
+    why: >-
+      Deokseongbong (Jiri Massif): one name listed twice, 170 m apart.
+  - keys: [geonames:141741, geonames:6156]
+    why: >-
+      Kūh-e Bolvānad and Kūh-e Bolvān (Kabir Küh): two spellings of one name, 940 m apart;
+      only one has a height, 1,265 m.
+  - keys: [geonames:1113586, geonames:1114948]
+    why: >-
+      Malek Sīāh Kūh and Kūh-e Malek Sīāh (Kacha Küh): two spellings of one name, 1.2 km
+      apart; only one has a height, 1,638 m.
+  - keys: [geonames:8521916, geonames:8529064]
+    why: >-
+      Kūh-e Garmūdar (Kahar Range): one name listed twice, 1.1 km apart.
+  - keys: [geonames:11438321, geonames:11441524]
+    why: >-
+      Kūh-e Dokhtar Qal‘eh (Kahar Range): one name listed twice, 490 m apart.
+  - keys: [geonames:402312, geonames:8637626]
+    why: >-
+      Kūh-e Sedārūk (Kalmand Range*): one name listed twice, 340 m apart; only one has a
+      height, 1,800 m.
+  - keys: [geonames:6282631, geonames:2040387]
+    why: >-
+      Ssukpat-san and Ssukpas-san (Kangnam Mountains): two spellings of one name, 1.1 km
+      apart; only one has a height, 1,286 m.
+  - keys: [geonames:6282785, geonames:2044858]
+    why: >-
+      Choidŏgi-san (Kangnam Mountains): one name listed twice, 100 m apart; only one has a
+      height, 912 m.
+  - keys: [geonames:1874546, geonames:13605114]
+    why: >-
+      Mangil-san and Mangil-bong (Kangnam Mountains): a mountain listed next to its own
+      summit, 690 m apart; only one has a height, 613 m; Mangil-bong (bong, peak) beside
+      Mangil-san (san, mountain).
+  - keys: [geonames:2042373, geonames:6398597]
+    why: >-
+      Odŏk-san (Kangnam Mountains): one name listed twice, 230 m apart.
+  - keys: [wikidata:Q11678143, geonames:1858244]
+    why: >-
+      Kuro-dake and Mount Kuro (Kantō Mountains): one name with and without a word for
+      mountain, 250 m apart; only one has a height, 1,793 m.
+  - keys: [wikidata:Q11565098, geonames:1850800]
+    why: >-
+      Takigo-yama and Mount Takigo (Kantō Mountains): one name with and without a word for
+      mountain, 350 m apart; only one has a height, 1,620 m.
+  - keys: [wikidata:Q11368313, geonames:10796482]
+    why: >-
+      Maru Dake and Mount Maru (Kantō Mountains): one name with and without a word for
+      mountain, 30 m apart; only one has a height, 1,156 m.
+  - keys: [wikidata:Q11567210, geonames:10418364]
+    why: >-
+      Karasuo Yama and Mount Karasuo (Kantō Mountains): one name with and without a word for
+      mountain, 60 m apart; only one has a height, 1,136 m.
+  - keys: [wikidata:Q140864079, geonames:10410285]
+    why: >-
+      Hikage Yama and Mount Hikage (Kantō Mountains): one name with and without a word for
+      mountain, at one point; only one has a height, 876 m.
+  - keys: [wikidata:Q11676363, geonames:10370642]
+    why: >-
+      Takasu Yama and Mount Takanosu (Kantō Mountains): two spellings of one name, 50 m apart;
+      only one has a height, 834 m; Takasu Yama (GeoNames) and Mount Takanosu: two readings of
+      鷹巣山, which GeoNames lists among Takasu Yama's names.
+  - keys: [wikidata:Q85879076, geonames:9191650]
+    why: >-
+      Ōgiri Yama and Mount Ōgiri (Kantō Mountains): one name with and without a word for
+      mountain, 160 m apart; only one has a height, 767 m.
+  - keys: [wikidata:Q1394906, geonames:10410343]
+    why: >-
+      Ōno Yama and Mount Ōno (Kantō Mountains): one name with and without a word for mountain,
+      10 m apart; only one has a height, 723 m.
+  - keys: [geonames:112805, geonames:6899871]
+    why: >-
+      Tehrān Kūh (Karkas Mountains): one name listed twice, 90 m apart.
+  - keys: [geonames:6899925, geonames:8553648]
+    why: >-
+      Kūh-e Lā Ganjeh (Karkas Mountains): one name listed twice, 1.0 km apart.
+  - keys: [geonames:1148586, geonames:7064014]
+    why: >-
+      Apō (Khakbad Ghar): one name listed twice, 930 m apart; only one has a height, 1,833 m.
+  - keys: [geonames:1436868, geonames:1477039]
+    why: >-
+      Tsakī Ghar and Tsakay Ghar (Khakbad Ghar): two spellings of one name, 940 m apart; only
+      one has a height, 1,582 m.
+  - keys: [wikidata:Q2224547, geonames:11469307]
+    why: >-
+      Kūh-e Sarakchāl and Saraktschāl (Kholeno/Azadkouh Massif): two spellings of one name,
+      130 m apart; only one has a height, 4,210 m.
+  - keys: [geonames:11742234, geonames:11742238]
+    why: >-
+      Rupāmoi Parbat (Khondmal Hills): one name listed twice, 1.4 km apart.
+  - keys: [geonames:8436343, geonames:12250021]
+    why: >-
+      Pethang Tse and Pethāṅtse (Khumbu Himal): two spellings of one name, 20 m apart; only
+      one has a height, 6,739 m.
+  - keys: [geonames:1116804, geonames:1330811]
+    why: >-
+      Doi Khun Mae Khayat (Khun Tan Range): one name listed twice, 1.4 km apart.
+  - keys: [geonames:8219201, geonames:8219589]
+    why: >-
+      Doi Pho (Khun Tan Range): one name listed twice, 1.2 km apart.
+  - keys: [geonames:8269698, geonames:8269703]
+    why: >-
+      Doi Mon Klang (Khun Tan Range): one name listed twice, 1.1 km apart.
+  - keys: [geonames:1136511, geonames:1469094]
+    why: >-
+      Kōh-e Khushkak and Kūh-e Khoshkak (Khvajeh Mohammad Mountains (nn)): two spellings of
+      one name, 210 m apart; only one has a height, 3,573 m.
+  - keys: [wikidata:Q11427374, geonames:1862104]
+    why: >-
+      Hossaka Yama and Mount Hossaka (Kii-sanchi): one name with and without a word for
+      mountain, 30 m apart; only one has a height, 757 m.
+  - keys: [wikidata:Q134463692, geonames:11823572]
+    why: >-
+      Ikusan Dake and Mount Ikusan (Kitami Mountains): one name with and without a word for
+      mountain, 30 m apart; only one has a height, 1,031 m.
+  - keys: [geonames:1478566, geonames:1481513]
+    why: >-
+      Desān and Desan (Kohlstan Himalaya): two spellings of one name, 80 m apart; only one has
+      a height, 3,901 m.
+  - keys: [geonames:301783, geonames:10140755]
+    why: >-
+      Sarıbulak Dağı (Koçkıran Mountains): one name listed twice, 1.4 km apart.
+  - keys: [geonames:2543, geonames:8304560]
+    why: >-
+      Bīsheh Dom Kūh (Kuh-e Dar Anjir Mountains): one name listed twice, at one point.
+  - keys: [geonames:8659316, geonames:8661789]
+    why: >-
+      Kūh-e Dārvand (Kuh-e Dar Anjir Mountains): one name listed twice, 820 m apart.
+  - keys: [geonames:7540146, geonames:140136]
+    why: >-
+      Kūh-e Bakht-e Lakht and Kūh-e Bakht-e Lokht (Kuhbonan Mountains (nn)): two spellings of
+      one name, at one point; only one has a height, 2,927 m.
+  - keys: [geonames:1807731, geonames:7072668]
+    why: >-
+      Huading Shan (Kuocang Shan): one name listed twice, at one point.
+  - keys: [wikidata:Q8557180, geonames:2124059]
+    why: >-
+      Kudriavy volcano and Koudriavy (Kuril Islands): two spellings of one name, 160 m apart;
+      only one has a height, 991 m.
+  - keys: [geonames:2118362, geonames:2131224]
+    why: >-
+      Gora Krutaya (Kuril Islands): one name listed twice, 1.1 km apart.
+  - keys: [geonames:2121693, wikidata:Q4390689]
+    why: >-
+      Gora Rasshua and Rasshua (Kuril Islands): one name with and without a word for mountain,
+      1.1 km apart.
+  - keys: [wikidata:Q11646193, geonames:1855010]
+    why: >-
+      Noma Dake and Mount Noma (Kyushu Mountains): one name with and without a word for
+      mountain, 60 m apart; only one has a height, 591 m.
+  - keys: [wikidata:Q11404986, geonames:1898234]
+    why: >-
+      Tonbo Yama and Mount Tonbo (Kyushu Mountains): one name with and without a word for
+      mountain, 10 m apart; only one has a height, 535 m.
+  - keys: [geonames:1853663, geonames:1854757]
+    why: >-
+      O-take and Ō Take (Kyushu Mountains): two spellings of one name, 1.1 km apart.
+  - keys: [geonames:1857190, geonames:1857191]
+    why: >-
+      Minami-dake (Kyushu Mountains): one name listed twice, 1.0 km apart.
+  - keys: [geonames:1858358, geonames:1858359]
+    why: >-
+      Kunimi-yama and Kunimi Yama (Kyushu Mountains): one name listed twice, 560 m apart.
+  - keys: [geonames:11242486, geonames:11242925]
+    why: >-
+      Onari Yama (Kyushu Mountains): one name listed twice, 40 m apart.
+  - keys: [geonames:1161311, geonames:6986185]
+    why: >-
+      Kūh-e Do Shākh and Kūh-e Doshākh (Küh-e Ahangaran): two spellings of one name, 10 m
+      apart.
+  - keys: [geonames:6855908, geonames:403570]
+    why: >-
+      Kūh-e Nesā (Küh-e Aliabad): one name listed twice, 40 m apart; only one has a height,
+      2,628 m.
+  - keys: [geonames:7102333, geonames:8717538]
+    why: >-
+      Kūh-e Sūland (Küh-e Bakharz): one name listed twice, 1.3 km apart; only one has a
+      height, 1,785 m.
+  - keys: [geonames:29802, geonames:7074973]
+    why: >-
+      Kūh-e Qal‘eh Bozeh (Küh-e Bakharz): one name listed twice, 740 m apart.
+  - keys: [geonames:389970, geonames:6985543]
+    why: >-
+      Kūh-e Shāhānī (Küh-e Fareghan): one name listed twice, 340 m apart.
+  - keys: [geonames:12175215, geonames:12175282]
+    why: >-
+      Kūh-e Qalāylān (Küh-e Gabri): one name listed twice, 960 m apart.
+  - keys: [geonames:7028377, geonames:49401]
+    why: >-
+      Kūh-e Dar Ḩamīd and Kūh-e Darhamī (Küh-e Masahun): two spellings of one name, 570 m
+      apart; only one has a height, 2,946 m.
+  - keys: [geonames:7028524, geonames:67631]
+    why: >-
+      Kūh-e Qal‘eh (Küh-e Masahun): one name listed twice, 40 m apart; only one has a height,
+      2,821 m.
+  - keys: [geonames:7497404, geonames:49474]
+    why: >-
+      Kūh-e Bar Khashū (Küh-e Masahun): one name listed twice, 320 m apart; only one has a
+      height, 2,536 m.
+  - keys: [geonames:49176, geonames:7028423]
+    why: >-
+      Kūh-e Kadīzeh (Küh-e Masahun): one name listed twice, 60 m apart.
+  - keys: [geonames:8461937, geonames:8462836]
+    why: >-
+      Kūh-e Marchīldār (Küh-e Masahun): one name listed twice, 1.4 km apart.
+  - keys: [geonames:7110094, geonames:127749]
+    why: >-
+      Kūh-e Khāl Khosrow (Küh-e Paiyeh): one name listed twice, 390 m apart; only one has a
+      height, 2,738 m.
+  - keys: [geonames:7590466, geonames:9932424]
+    why: >-
+      Kūh-e Chehel Chūb (Küh-e Qor Sang Vākandeh): one name listed twice, 1.3 km apart; only
+      one has a height, 1,760 m.
+  - keys: [geonames:7590460, geonames:9920240]
+    why: >-
+      Kūh-e Qor Gūsheh (Küh-e Qor Sang Vākandeh): one name listed twice, 1.4 km apart; only
+      one has a height, 1,650 m.
+  - keys: [geonames:9817154, geonames:9821284]
+    why: >-
+      Kūh-e ‘Alī Naj and Kūh-e Alī Naj (Küh-e Qor Sang Vākandeh): two spellings of one name,
+      410 m apart.
+  - keys: [geonames:6720654, geonames:12904187]
+    why: >-
+      Kūh-e Khatāb and Kūh-e Khaţ Āb (Küh-e Sefid): two spellings of one name, 1.5 km apart;
+      only one has a height, 1,621 m.
+  - keys: [geonames:8314226, geonames:8326967]
+    why: >-
+      Kūh-e Razlī (Küh-e Sefid): one name listed twice, 1.3 km apart.
+  - keys: [geonames:11253811, geonames:11313064]
+    why: >-
+      Kūh-e Kal Lor and Kūh-e Kol-e Lor (Küh-e Shah Jehan): two spellings of one name, 1.3 km
+      apart.
+  - keys: [geonames:7111375, geonames:34369]
+    why: >-
+      Yāl-e Khartāz (Küh-e Surkh): one name listed twice, 300 m apart; only one has a height,
+      2,379 m.
+  - keys: [geonames:20411, geonames:9530206]
+    why: >-
+      Kūh-e Mowblī (Küh-e Surkh): one name listed twice, 870 m apart; only one has a height,
+      1,696 m.
+  - keys: [geonames:114445, geonames:114447]
+    why: >-
+      Sīāh Kūh (Küh-e Tun): one name listed twice, 510 m apart; only one has a height, 2,353
+      m.
+  - keys: [geonames:6658595, geonames:6662149]
+    why: >-
+      Kūh-e Qārālār and Kūh-e Qārālar (Kūh-e Shāh Golak): two spellings of one name, 880 m
+      apart; only one has a height, 1,994 m.
+  - keys: [geonames:8522861, geonames:8524593]
+    why: >-
+      Guokui Ding (Lesser Khingan): one name listed twice, 110 m apart.
+  - keys: [geonames:8524015, geonames:8526162]
+    why: >-
+      Shouhu Shan (Lesser Khingan): one name listed twice, 1.1 km apart.
+  - keys: [geonames:6701654, geonames:6701740]
+    why: >-
+      Mountain Pucuk Saiak and Mountain Pucuksaiak (Leuser Range): two spellings of one name,
+      at one point.
+  - keys: [geonames:6701658, geonames:6701742]
+    why: >-
+      Gunung Alur Gani and Gunung Alurgani (Leuser Range): two spellings of one name, at one
+      point.
+  - keys: [geonames:1819228, geonames:1819229]
+    why: >-
+      Ngong Ping Shan and Ngong Ping (Lianhua Shan): one name with and without a word for
+      mountain, 1.1 km apart; only one has a height, 536 m.
+  - keys: [geonames:7541299, geonames:1609244]
+    why: >-
+      Doi Lak Muen and Doi Phu Lak Muen (Luang Prabang Range (nn)): one name with and without
+      a word for mountain, 1.1 km apart; only one has a height, 1,470 m.
+  - keys: [geonames:1941461, geonames:1654930]
+    why: >-
+      Phou Namkiang (Luang Prabang Range (nn)): one name listed twice, 280 m apart; only one
+      has a height, 922 m.
+  - keys: [geonames:1953897, geonames:1652220]
+    why: >-
+      Phou Vaisom (Luang Prabang Range (nn)): one name listed twice, 220 m apart; only one has
+      a height, 848 m.
+  - keys: [geonames:10782228, geonames:10783383]
+    why: >-
+      Guni Konda (Madugula Konda Range): one name listed twice, 780 m apart.
+  - keys: [geonames:11372613, geonames:11372616]
+    why: >-
+      Chik Betta (Male Mahadeshwara Hills): one name listed twice, 1.2 km apart.
+  - keys: [geonames:2127830, wikidata:Q140030634]
+    why: >-
+      Tengu-dake and Mount Tengu (Mashike Mountains): one name with and without a word for
+      mountain, 1.1 km apart.
+  - keys: [geonames:247248, geonames:11566477]
+    why: >-
+      Jabal an Nafīshīyah (Midian Mountains): one name listed twice, 570 m apart.
+  - keys: [wikidata:Q11626515, geonames:1859542]
+    why: >-
+      Kesamaru Yama and Mount Kesamaru (Mikuni Mountains): one name with and without a word
+      for mountain, 1.1 km apart; only one has a height, 1,961 m.
+  - keys: [wikidata:Q48759028, geonames:8743478]
+    why: >-
+      Tango San and Mount Tango (Mikuni Mountains): one name with and without a word for
+      mountain, 150 m apart; only one has a height, 1,808 m.
+  - keys: [wikidata:Q11450150, geonames:1851427]
+    why: >-
+      Sumon Dake and Mount Sumon (Mikuni Mountains): one name with and without a word for
+      mountain, 30 m apart; only one has a height, 1,537 m.
+  - keys: [wikidata:Q11646637, geonames:1859450]
+    why: >-
+      Kinjō San and Mount Kinjo (Mikuni Mountains): one name with and without a word for
+      mountain, 130 m apart; only one has a height, 1,369 m.
+  - keys: [wikidata:Q728107, geonames:1857211]
+    why: >-
+      Minagami Yama and Mount Minakami (Mikuni Mountains): two spellings of one name, 280 m
+      apart; only one has a height, 659 m.
+  - keys: [geonames:11129542, geonames:11129630]
+    why: >-
+      Karmravor (Mount Aragats): one name listed twice, 120 m apart.
+  - keys: [geonames:1684005, geonames:1684003]
+    why: >-
+      Talayan Mountain and Mount Talayan (Mount Busa Range): one name with and without a word
+      for mountain, 260 m apart; only one has a height, 790 m.
+  - keys: [geonames:1407896, geonames:1407897]
+    why: >-
+      Safr Mulūk Sar and Safr Mulūk (Nanga Parbat): one name with and without a word for
+      mountain, 390 m apart.
+  - keys: [geonames:1736983, geonames:1736984]
+    why: >-
+      Bukit Kanyi and Gunung Kanyi (Niut Mountains): one name with and without a word for
+      mountain, 1.0 km apart.
+  - keys: [geonames:6858695, geonames:6659814]
+    why: >-
+      Kūh-e Qolleh (North Central Zagros (nn)): one name listed twice, 580 m apart; only one
+      has a height, 2,252 m.
+  - keys: [geonames:36464, geonames:11014568]
+    why: >-
+      Mīchākūh-e Lorestān and Kūh-e Mīchāh-e Lorestān (North Central Zagros (nn)): two
+      spellings of one name, 1.2 km apart; only one has a height, 615 m.
+  - keys: [geonames:417479, geonames:6666956]
+    why: >-
+      Kūh-e Ḩājjīābād (North Central Zagros (nn)): one name listed twice, 390 m apart.
+  - keys: [geonames:873963, wikidata:Q4479669]
+    why: >-
+      Gora Ushkort and Ushkort (North Eastern Caucasus (nn)): one name with and without a word
+      for mountain, 1.2 km apart; only one has a height, 1,633 m.
+  - keys: [geonames:7325263, geonames:29945]
+    why: >-
+      Qolleh-ye Shāh Neshīn (North Eastern Iranian Ranges (nn)): one name listed twice, at one
+      point; only one has a height, 2,022 m.
+  - keys: [geonames:7052633, geonames:6967813]
+    why: >-
+      Kūh-e Qūchān (North Eastern Iranian Ranges (nn)): one name listed twice, 840 m apart;
+      only one has a height, 1,966 m.
+  - keys: [geonames:1159483, geonames:6965073]
+    why: >-
+      Kūh Sīāh and Sīāh Kūh (North Eastern Iranian Ranges (nn)): two spellings of one name,
+      220 m apart; only one has a height, 1,915 m.
+  - keys: [geonames:1159607, geonames:7041028]
+    why: >-
+      Kūh-e Shāh Rakht and Kūh-e Shāhrakht (North Eastern Iranian Ranges (nn)): two spellings
+      of one name, 160 m apart; only one has a height, 1,345 m.
+  - keys: [geonames:10419013, geonames:10419014]
+    why: >-
+      Kūh-e Zanūī-ye Manak and Kūh-e Zanūī-ye Manag (North Eastern Iranian Ranges (nn)): two
+      spellings of one name, 1.1 km apart.
+  - keys: [geonames:3828, geonames:6721478]
+    why: >-
+      Kūh-e Panjeh Zāgheh and Kūh-e Panj Zāgheh (Northern Central Iranian Range (nn)): two
+      spellings of one name, 150 m apart; only one has a height, 2,245 m.
+  - keys: [geonames:22148, geonames:6856132]
+    why: >-
+      Kūh-e Āleh (Northern Central Iranian Range (nn)): one name listed twice, 1.0 km apart;
+      only one has a height, 1,990 m.
+  - keys: [geonames:7347070, geonames:6983]
+    why: >-
+      Kūh-e Tūt Boneh (Northern Central Iranian Range (nn)): one name listed twice, 40 m
+      apart; only one has a height, 1,936 m.
+  - keys: [geonames:6567, geonames:6386]
+    why: >-
+      Kūh-e Yazdū (Northern Central Iranian Range (nn)): one name listed twice, 1.3 km apart;
+      only one has a height, 1,645 m.
+  - keys: [geonames:12030576, geonames:12030577]
+    why: >-
+      Kūh-e Ādūneh Taqī (Northern Central Iranian Range (nn)): one name listed twice, 1.2 km
+      apart.
+  - keys: [geonames:513946, wikidata:Q4339903]
+    why: >-
+      Gora Otorten and Otorten (Northern Urals): one name with and without a word for
+      mountain, 520 m apart; only one has a height, 1,182 m.
+  - keys: [geonames:391114, geonames:21050]
+    why: >-
+      Sar-i Sakō (Northern Zagros (nn)): one name listed twice, at one point; only one has a
+      height, 2,458 m.
+  - keys: [geonames:6747103, geonames:116917]
+    why: >-
+      Kūh-e Sar Takht (Northern Zagros (nn)): one name listed twice, 40 m apart; only one has
+      a height, 2,406 m.
+  - keys: [geonames:92804, geonames:7033912, geonames:7033914]
+    why: >-
+      Qimmat Pīrsiyah and Qimmat Pīrsīyah (Northern Zagros (nn)): two spellings of one name,
+      1.1 km apart; only one has a height, 2,321 m. Qimmat Pīrsīyah and Qimmat Birāsīyah
+      (Northern Zagros (nn)): two spellings of one name, 1.4 km apart; Pīrsīyah and Birāsīyah:
+      one name (an Arabic label of the third record, قمة تل براسيا, has Barasiya).
+  - keys: [geonames:131637, geonames:7323728]
+    why: >-
+      Kūh-e Hazār Māleh and Jabal Hazār Mālah (Northern Zagros (nn)): one mountain under names
+      in two languages, 960 m apart; only one has a height, 2,290 m; Kūh-e (Persian) and Jabal
+      (Arabic) Hazār Māleh, on the Iran-Iraq border.
+  - keys: [geonames:6727199, geonames:12175193]
+    why: >-
+      Kūh-e Kolāfarangī and Kūh-e Kolāh Farangī (Northern Zagros (nn)): two spellings of one
+      name, 1.4 km apart; only one has a height, 2,170 m.
+  - keys: [geonames:446892, geonames:447521]
+    why: >-
+      Sar-i Shatra (Northern Zagros (nn)): one name listed twice, 350 m apart; only one has a
+      height, 2,059 m.
+  - keys: [geonames:90626, geonames:90661]
+    why: >-
+      Chiyaye sipi and Jabal Chiyā Spī (Northern Zagros (nn)): two spellings of one name, 560
+      m apart; only one has a height, 2,020 m.
+  - keys: [geonames:96492, wikidata:Q125177913]
+    why: >-
+      Piramit Tepe and Tepê Piramît (Northern Zagros (nn)): two spellings of one name, 100 m
+      apart; only one has a height, 1,987 m.
+  - keys: [geonames:390882, geonames:7033948]
+    why: >-
+      Jabal Barhūnashkī (Northern Zagros (nn)): one name listed twice, 500 m apart; only one
+      has a height, 1,944 m.
+  - keys: [geonames:6720244, geonames:8231901]
+    why: >-
+      Kūh-e Varzard (Northern Zagros (nn)): one name listed twice, 1.1 km apart; only one has
+      a height, 1,784 m.
+  - keys: [geonames:6723654, geonames:142220]
+    why: >-
+      Kūh-e Bāghaleh and Kūh-e Bāghleh (Northern Zagros (nn)): two spellings of one name, 90 m
+      apart; only one has a height, 1,554 m.
+  - keys: [geonames:715, geonames:24338]
+    why: >-
+      Shāh Kūh (Northern Zagros (nn)): one name listed twice, at one point.
+  - keys: [geonames:21070, geonames:97247, wikidata:Q5672248, wikidata:Q5784459]
+    why: >-
+      Kūh-e Dālānpar-e Bozorg and Kūh-e Dālānpar Buzurg (Northern Zagros (nn)): two spellings
+      of one name, 1.2 km apart. a Wikidata item labelled only in Persian, دالانپر and
+      Dalanper (Northern Zagros (nn)): one name in two scripts or languages, at one point.
+      Kūh-e Dālānpar-e Bozorg ("great Dalanpar"), the summit of Dalanper (8 sitelinks), 160 m
+      from its item's point, as Iremel and Bol'shoy Iremel (ADR 0010 stage 3).
+  - keys: [geonames:137629, geonames:6747059]
+    why: >-
+      Kūh-e Takht-e Gīch (Northern Zagros (nn)): one name listed twice, 80 m apart.
+  - keys: [geonames:390782, geonames:446141]
+    why: >-
+      Chiyā-ē Kokhārash and Chiyā-i Kokhorash (Northern Zagros (nn)): two spellings of one
+      name, 980 m apart.
+  - keys: [geonames:391117, geonames:6672300]
+    why: >-
+      Sar-i Ākhāchakān and Sar-e Ākhāchakān (Northern Zagros (nn)): two spellings of one name,
+      650 m apart.
+  - keys: [geonames:441215, geonames:441314]
+    why: >-
+      Şeyhsaur Tepesi (Northern Zagros (nn)): one name listed twice, 810 m apart.
+  - keys: [geonames:446887, geonames:447519]
+    why: >-
+      Sar-i Mir Hamas (Northern Zagros (nn)): one name listed twice, 70 m apart.
+  - keys: [geonames:446889, geonames:447520]
+    why: >-
+      Sar-i Gilasūr (Northern Zagros (nn)): one name listed twice, 60 m apart.
+  - keys: [geonames:446898, geonames:7417056]
+    why: >-
+      Jabal Sarī Kaylī and Jabal Sarī Kiylī (Northern Zagros (nn)): two spellings of one name,
+      270 m apart.
+  - keys: [geonames:447216, geonames:7417017]
+    why: >-
+      Sar-i Shīwān and Jabal Shīwān (Northern Zagros (nn)): a mountain listed next to its own
+      summit, 100 m apart; Sar-i Shīwān (sar, top), the top of Jabal Shīwān.
+  - keys: [geonames:447307, geonames:447423]
+    why: >-
+      Sarī Sarbast and Sar-i Sarbast (Northern Zagros (nn)): two spellings of one name, 20 m
+      apart.
+  - keys: [geonames:8373290, geonames:8377505]
+    why: >-
+      Kūh-e Halān Dāl (Northern Zagros (nn)): one name listed twice, 830 m apart.
+  - keys: [geonames:10971580, geonames:10971686]
+    why: >-
+      Kūh-e Barū (Northern Zagros (nn)): one name listed twice, 1.5 km apart.
+  - keys: [geonames:11473042, geonames:11473650]
+    why: >-
+      Kūh-e Qūl-e Bīābānī and Kūh-e Qūl Bīābānī (Northern Zagros (nn)): two spellings of one
+      name, 1.1 km apart.
+  - keys: [geonames:504301, wikidata:Q4383155]
+    why: >-
+      Gora Ptysh and Monte Ptysh (Northwestern Caucasus (nn)): one name with and without a
+      word for mountain, 120 m apart.
+  - keys: [geonames:583962, geonames:874864]
+    why: >-
+      Gora Aishkha (Northwestern Caucasus (nn)): one name listed twice, 70 m apart.
+  - keys: [wikidata:Q55522044, geonames:13441356]
+    why: >-
+      Nanae Dake and Mount Nanae (Oshima Peninsula): one name with and without a word for
+      mountain, 130 m apart; only one has a height, 779 m.
+  - keys: [wikidata:Q11650250, geonames:2127826]
+    why: >-
+      Tengu-yama and Mount Tengu (Oshima Peninsula): one name with and without a word for
+      mountain, 610 m apart; only one has a height, 537 m.
+  - keys: [wikidata:Q107282051, geonames:11864435]
+    why: >-
+      Binbō Yama and Mount Binbo (Oshima Peninsula): one name with and without a word for
+      mountain, 30 m apart; only one has a height, 501 m.
+  - keys: [geonames:2038771, wikidata:Q139564386]
+    why: >-
+      Kasube-dake and Mount Kasube (Oshima Peninsula): one name with and without a word for
+      mountain, 570 m apart.
+  - keys: [geonames:2127496, wikidata:Q139740907]
+    why: >-
+      Yachinai-dake and Mount Hachinai (Oshima Peninsula): two spellings of one name, 610 m
+      apart; Yachinai-dake (GeoNames) and Mount Hachinai (八内岳): GeoNames lists Hachinai-dake
+      among its names.
+  - keys: [geonames:2127718, wikidata:Q139791758]
+    why: >-
+      Tōmaru-yama and Mount Tomaru (Oshima Peninsula): one name with and without a word for
+      mountain, 440 m apart.
+  - keys: [geonames:2127831, wikidata:Q139790995]
+    why: >-
+      Tengu-dake and Mount Tengu (Oshima Peninsula): one name with and without a word for
+      mountain, 520 m apart.
+  - keys: [geonames:2129866, wikidata:Q138848436]
+    why: >-
+      Iwanai-dake and Mount Iwanai (Oshima Peninsula): one name with and without a word for
+      mountain, 800 m apart.
+  - keys: [geonames:2129973, geonames:2131586]
+    why: >-
+      Hyakken-dake and Hyakuken-dake (Oshima Peninsula): two spellings of one name, 1.4 km
+      apart.
+  - keys: [geonames:2129985, wikidata:Q139719933]
+    why: >-
+      Horonai-yama and Mount Horonai (Oshima Peninsula): one name with and without a word for
+      mountain, 520 m apart.
+  - keys: [wikidata:Q11665043, geonames:2112703]
+    why: >-
+      Hitaitori Yama and Mount Hitatori (Ou Mountains): two spellings of one name, at one
+      point; only one has a height, 1,009 m.
+  - keys: [geonames:2111013, geonames:2113595]
+    why: >-
+      Shirako Mori and Shirakomori (Ou Mountains): two spellings of one name, 1.3 km apart.
+  - keys: [geonames:167335, geonames:173520]
+    why: >-
+      Jabal al Manqūrah and Al Manqūrah (Palmyra Mountains): a mountain listed next to its own
+      summit, 1.1 km apart; Al Manqūrah (peak) beside Jabal al Manqūrah.
+  - keys: [geonames:10744704, geonames:10792109]
+    why: >-
+      Kumarāju Konda and Kāmarāju Konda (Papikonda Range): two spellings of one name, 1.0 km
+      apart.
+  - keys: [geonames:8073764, wikidata:Q12484877]
+    why: >-
+      Gunung Tilu and Mount Tilu (Parahyangan Highlands): one name with and without a word for
+      mountain, at one point; only one has a height, 1,076 m.
+  - keys: [geonames:6585169, wikidata:Q30688984]
+    why: >-
+      Gunung Hawu and Mount Hawu (Parahyangan Highlands): one name with and without a word for
+      mountain, at one point; only one has a height, 827 m.
+  - keys: [geonames:1147849, geonames:1476586]
+    why: >-
+      Kōh-e Bābā and Kūh-e Bābā (Paropamisus Range (nn)): two spellings of one name, 700 m
+      apart; only one has a height, 2,357 m.
+  - keys: [wikidata:Q20757615, geonames:12341705]
+    why: >-
+      Cheo and Cheo Himal (Peri Himal): one name with and without a word for mountain, 170 m
+      apart; only one has a height, 6,820 m.
+  - keys: [geonames:12341680, wikidata:Q111181569]
+    why: >-
+      Purbuṅ Himāl and Purbung (Peri Himal): two spellings of one name, 200 m apart; only one
+      has a height, 6,465 m.
+  - keys: [geonames:8568473, geonames:8568474]
+    why: >-
+      Khao Ta Yaem (Phetchabun Mountains): one name listed twice, 1.2 km apart.
+  - keys: [geonames:1904459, geonames:1950503]
+    why: >-
+      Doi Pha Dai (Phi Pan Nam Range): one name listed twice, 1.0 km apart; only one has a
+      height, 788 m.
+  - keys: [geonames:1596317, geonames:13413698]
+    why: >-
+      Doi Khun Huai Hok and Khun Huai Hok (Phi Pan Nam Range): one name with and without a
+      word for mountain, 920 m apart.
+  - keys: [geonames:8231399, geonames:8231400]
+    why: >-
+      Doi Pha But (Phi Pan Nam Range): one name listed twice, 1.4 km apart.
+  - keys: [geonames:1955571, geonames:1657147]
+    why: >-
+      Phou Hongthou (Phou Mountain Range): one name listed twice, 90 m apart; only one has a
+      height, 1,497 m.
+  - keys: [geonames:1952712, geonames:1652393]
+    why: >-
+      Phou Tôngchôngchai and Phou Tôngchongchai (Phou Mountain Range): two spellings of one
+      name, 90 m apart; only one has a height, 1,387 m.
+  - keys: [geonames:1952440, geonames:1656221]
+    why: >-
+      Phou Kiouba (Phou Mountain Range): one name listed twice, 230 m apart; only one has a
+      height, 1,082 m.
+  - keys: [geonames:1952711, geonames:1653827]
+    why: >-
+      Phou Li (Phou Mountain Range): one name listed twice, 90 m apart; only one has a height,
+      923 m.
+  - keys: [geonames:1652987, geonames:1952080]
+    why: >-
+      Phou Xouang (Phou Mountain Range): one name listed twice, 110 m apart.
+  - keys: [geonames:1656380, geonames:1953449]
+    why: >-
+      Phou Môkkhô (Phou Mountain Range): one name listed twice, 70 m apart.
+  - keys: [geonames:8271905, geonames:8271906, geonames:8272045]
+    why: >-
+      Khuan Khlong Ya (Phuket Range): one name listed twice, 1.3 km apart. Khuan Khlong Ya
+      (Phuket Range): one name listed twice, 1.1 km apart.
+  - keys: [geonames:13412968, geonames:13412969]
+    why: >-
+      Khao Nom Sao (Phuket Range): one name listed twice, 1.2 km apart.
+  - keys: [geonames:13412971, geonames:13412972]
+    why: >-
+      Khao Huai Siat (Phuket Range): one name listed twice, 1.2 km apart.
+  - keys: [geonames:1412469, geonames:1415007]
+    why: >-
+      Lunda and Lund (Pir Panjal Range): two spellings of one name, 100 m apart.
+  - keys: [geonames:6719871, geonames:117046]
+    why: >-
+      Sar Gach Kūh and Kūh-e Sar Gach (Pish-e Kuh): two spellings of one name, 510 m apart;
+      only one has a height, 1,226 m.
+  - keys: [geonames:27512, geonames:6719890]
+    why: >-
+      Kūh-e Shādāb and Shādāb Kūh (Pish-e Kuh): two spellings of one name, at one point.
+  - keys: [geonames:6687248, geonames:128050]
+    why: >-
+      Kūh-e Khalīfeh (Posht-e-Küh): one name listed twice, 890 m apart; only one has a height,
+      1,025 m.
+  - keys: [geonames:41338, geonames:6689050]
+    why: >-
+      Kūh-e Daveh Dāshī and Kūh-e Doveh Dāsh (Qaflankuh Mountain Range): two spellings of one
+      name, 1.2 km apart.
+  - keys: [geonames:11615043, geonames:11615054]
+    why: >-
+      Kūh-e Mīl (Qaflankuh Mountain Range): one name listed twice, 1.2 km apart.
+  - keys: [geonames:447578, geonames:446805]
+    why: >-
+      Sar-i Binibardī (Qandil Mountains): one name listed twice, 220 m apart; only one has a
+      height, 3,115 m.
+  - keys: [geonames:446773, geonames:447595]
+    why: >-
+      Sar-i Satrīstān (Qandil Mountains): one name listed twice, 240 m apart; only one has a
+      height, 2,920 m.
+  - keys: [geonames:447571, geonames:447570]
+    why: >-
+      Mila-i Kārgōzīn (Qandil Mountains): one name listed twice, 930 m apart; only one has a
+      height, 2,820 m.
+  - keys: [geonames:446883, geonames:447709]
+    why: >-
+      Sar-i Zīlak (Qandil Mountains): one name listed twice, 590 m apart; only one has a
+      height, 2,491 m.
+  - keys: [geonames:446808, geonames:447567]
+    why: >-
+      Gird-i Matārēz (Qandil Mountains): one name listed twice, 80 m apart; only one has a
+      height, 1,563 m.
+  - keys: [geonames:417215, geonames:7426160]
+    why: >-
+      Qimmat Sarī Bardāsbī and Qimmat Tall Sarī Bardasibī (Qandil Mountains): two spellings of
+      one name, 650 m apart.
+  - keys: [geonames:446782, geonames:447593]
+    why: >-
+      Sar-i Mila Sirwē (Qandil Mountains): one name listed twice, 560 m apart.
+  - keys: [geonames:446810, geonames:447580]
+    why: >-
+      Qōsh-i Dōlamaydān and Qōch-i Dōlamaydān (Qandil Mountains): two spellings of one name,
+      170 m apart.
+  - keys: [geonames:446850, geonames:447500]
+    why: >-
+      Sar-i Garū-i Kōmī (Qandil Mountains): one name listed twice, 90 m apart.
+  - keys: [geonames:7103293, geonames:7103297]
+    why: >-
+      Qimmat Kirwad Bardah and Qimmat Kirwā Bayrdā (Qandil Mountains): two spellings of one
+      name, 1.3 km apart.
+  - keys: [geonames:7111340, geonames:7101967]
+    why: >-
+      Kūh-e Kamar Mard (Qarai Turk): one name listed twice, 1.1 km apart; only one has a
+      height, 2,259 m.
+  - keys: [geonames:11712306, geonames:11718784]
+    why: >-
+      Kūh-e Ghūrd Bālāy Yān (Rahmand): one name listed twice, 1.2 km apart.
+  - keys: [geonames:6275705, geonames:6275790]
+    why: >-
+      Hamjiryŏng and Hamjilyeong (Rangnim Mountains): two spellings of one name, 40 m apart;
+      only one has a height, 1,112 m.
+  - keys: [geonames:6281075, geonames:2040258]
+    why: >-
+      Taeam-bong and Taeam-san (Rangnim Mountains): a mountain listed next to its own summit,
+      550 m apart; only one has a height, 975 m; Taeam-bong (bong, peak) beside Taeam-san
+      (san, mountain).
+  - keys: [geonames:1866635, geonames:1878255]
+    why: >-
+      Ch’ŏnja-san (Rangnim Mountains): one name listed twice, 240 m apart; only one has a
+      height, 750 m.
+  - keys: [geonames:1868358, geonames:6366556]
+    why: >-
+      Tanmok-san (Rangnim Mountains): one name listed twice, at one point.
+  - keys: [geonames:1878576, geonames:6367004]
+    why: >-
+      Ch’ŏlsŏk-san (Rangnim Mountains): one name listed twice, 10 m apart.
+  - keys: [geonames:738323, wikidata:Q34820467]
+    why: >-
+      Üsküt Dağı and Üskütdağı Tepesi (Rize Mountains): two spellings of one name, 300 m
+      apart.
+  - keys: [geonames:746481, geonames:746482]
+    why: >-
+      Güldağı Tepesi and Gül Dağı (Rize Mountains): two spellings of one name, 1.4 km apart.
+  - keys: [geonames:292919, wikidata:Q6109799]
+    why: >-
+      Jabal al ‘Alam and Jabal Al Alam (Ru'us al-Jibal): two spellings of one name, 1.0 km
+      apart.
+  - keys: [geonames:1955848, geonames:1656472]
+    why: >-
+      Phou Khaokhoay and Phou Khaoknoay (Sam Sao Range): two spellings of one name, 70 m
+      apart; only one has a height, 1,039 m.
+  - keys: [wikidata:Q12484828, geonames:1629224]
+    why: >-
+      Gunung Sahuai and Mount Sahuai (Seram): one name with and without a word for mountain,
+      40 m apart; only one has a height, 1,006 m.
+  - keys: [geonames:8043410, geonames:8043411]
+    why: >-
+      Hatu Metan (Seram): one name listed twice, 1.3 km apart.
+  - keys: [geonames:6721851, geonames:26591]
+    why: >-
+      Parū Khān and Kūh-e Parūv Khān (Shahberd): two spellings of one name, 660 m apart; only
+      one has a height, 3,054 m.
+  - keys: [geonames:10974856, geonames:10975011]
+    why: >-
+      Kūh-e Yāy Qārī (Shahberd): one name listed twice, 610 m apart.
+  - keys: [geonames:247131, geonames:251037]
+    why: >-
+      Jabal Şāfiḩ (Shara Mountains): one name listed twice, 760 m apart.
+  - keys: [wikidata:Q20011680, geonames:1861230]
+    why: >-
+      Iwaguro-yama and Mount Iwaguro (Shikoku Mountains): one name with and without a word for
+      mountain, 580 m apart; only one has a height, 1,746 m.
+  - keys: [wikidata:Q11629550, geonames:1855352]
+    why: >-
+      Nishi-akaishi-yama and Mount Nishiakaishi (Shikoku Mountains): one name with and without
+      a word for mountain, 1.1 km apart; only one has a height, 1,626 m.
+  - keys: [wikidata:Q21653175, geonames:1926050]
+    why: >-
+      Sazareo Yama and Mount Sazareo (Shikoku Mountains): one name with and without a word for
+      mountain, 40 m apart; only one has a height, 1,404 m.
+  - keys: [wikidata:Q21653389, geonames:1852749]
+    why: >-
+      Senbon Yama and Mount Senbon (Shikoku Mountains): one name with and without a word for
+      mountain, 210 m apart; only one has a height, 1,084 m.
+  - keys: [wikidata:Q21653653, geonames:1849775]
+    why: >-
+      Tsubokami-yama and Mount Tsubogami (Shikoku Mountains): two spellings of one name, 770 m
+      apart; only one has a height, 971 m.
+  - keys: [wikidata:Q11437573, geonames:9197292]
+    why: >-
+      Ōtaki Yama and Mount Otaki (Shikoku Mountains): one name with and without a word for
+      mountain, 10 m apart; only one has a height, 946 m.
+  - keys: [wikidata:Q56660393, geonames:8428865]
+    why: >-
+      Ajara Yama and Mount Ajara (Shirakami Mountains): one name with and without a word for
+      mountain, 1.3 km apart; only one has a height, 709 m.
+  - keys: [geonames:1460781, geonames:1460786]
+    why: >-
+      Kōh-e Malow (Siah Mountains): one name listed twice, 1.3 km apart.
+  - keys: [geonames:1471498, geonames:1472305]
+    why: >-
+      Kōh-e ‘Alam Sang and Kūh-e `Alamsang (Siah Mountains): two spellings of one name, 330 m
+      apart.
+  - keys: [geonames:1697025, geonames:1714349]
+    why: >-
+      Mount Oriod (Sierra Madre): one name listed twice, 240 m apart; only one has a height,
+      1,188 m.
+  - keys: [geonames:7418923, geonames:7418922]
+    why: >-
+      Susungdalaga Mountain and Susong Dalaga Mountain (Sierra Madre): two spellings of one
+      name, 610 m apart; only one has a height, 587 m.
+  - keys: [wikidata:Q30891166, geonames:12531409]
+    why: >-
+      Gora Lysaya and Lysaya (Sikhote-Alin (nn)): one name with and without a word for
+      mountain, 180 m apart; only one has a height, 1,616 m.
+  - keys: [geonames:2051518, geonames:2051726]
+    why: >-
+      Gora Baranikha (Sikhote-Alin (nn)): one name listed twice, 270 m apart.
+  - keys: [geonames:6889324, geonames:10834167]
+    why: >-
+      Jechabong (Sobaek Mountains (nn)): one name listed twice, 60 m apart.
+  - keys: [geonames:1953957, geonames:1654659]
+    why: >-
+      Phou Gnotxam (Song Ma Range): one name listed twice, 560 m apart; only one has a height,
+      1,713 m.
+  - keys: [geonames:47474, geonames:7453594]
+    why: >-
+      Kūh-e Gol Mordī and Kūh-e Gol Mardī (South Central Zagros# (nn)): two spellings of one
+      name, 1.1 km apart; only one has a height, 2,612 m.
+  - keys: [geonames:7509756, geonames:126399]
+    why: >-
+      Kūh-e Darreh Bādāmī (South Central Zagros# (nn)): one name listed twice, 840 m apart;
+      only one has a height, 2,387 m.
+  - keys: [geonames:6652906, geonames:120113]
+    why: >-
+      Kūh-e Qal‘eh-ye Shīrāzī (South Central Zagros# (nn)): one name listed twice, 250 m
+      apart; only one has a height, 1,937 m.
+  - keys: [geonames:118080, geonames:8304606]
+    why: >-
+      Kūh-e Sabz (South Central Zagros# (nn)): one name listed twice, 840 m apart.
+  - keys: [geonames:123240, geonames:412534]
+    why: >-
+      Kūh-e Morvārīd (South Central Zagros# (nn)): one name listed twice, 180 m apart.
+  - keys: [wikidata:Q150081, geonames:1642302]
+    why: >-
+      Bukit Kaba and Mount Kaba (South Sumatra Highlands): one name with and without a word
+      for mountain, 1.2 km apart; only one has a height, 1,940 m.
+  - keys: [geonames:115309, geonames:38707]
+    why: >-
+      Shegān Kūh and Kūh-e Shegan (Southern Central Iranian Range (nn)): two spellings of one
+      name, 1.5 km apart; only one has a height, 2,085 m.
+  - keys: [geonames:6980000, geonames:8636053]
+    why: >-
+      Kūh-e Arreh and Kūh-e Areh (Southern Zagros (nn)): two spellings of one name, 1.1 km
+      apart; only one has a height, 2,310 m.
+  - keys: [geonames:6984108, geonames:406233]
+    why: >-
+      Kūh-e Qalāt Kheyrī (Southern Zagros (nn)): one name listed twice, 80 m apart; only one
+      has a height, 2,288 m.
+  - keys: [geonames:6918022, geonames:121440]
+    why: >-
+      Kūh-e Par-e Sholdān and Kūh-e Par Sholdān (Southern Zagros (nn)): two spellings of one
+      name, 720 m apart; only one has a height, 1,309 m.
+  - keys: [geonames:6869011, geonames:110971]
+    why: >-
+      Kūh-e Zīr Kūh (Southern Zagros (nn)): one name listed twice, 1.4 km apart; only one has
+      a height, 1,048 m.
+  - keys: [geonames:132468, geonames:8375855]
+    why: >-
+      Kūh-e Haft Chāh (Southern Zagros (nn)): one name listed twice, 590 m apart; only one has
+      a height, 1,016 m.
+  - keys: [geonames:120605, geonames:12249744]
+    why: >-
+      Qollāt-e Marv and Kūh-e Qollat Marū (Southern Zagros (nn)): two spellings of one name,
+      1.2 km apart.
+  - keys: [geonames:8527431, geonames:8528324]
+    why: >-
+      Kūh-e Kam Āhū (Southern Zagros (nn)): one name listed twice, 1.2 km apart.
+  - keys: [geonames:8612570, geonames:8615527]
+    why: >-
+      Kūh-e Owsheh'ī (Southern Zagros (nn)): one name listed twice, 310 m apart.
+  - keys: [geonames:9797367, geonames:9806984]
+    why: >-
+      Kūh-e Ghār Sīāh and Kūh-e Ghār-e Sīāh (Southern Zagros (nn)): two spellings of one name,
+      150 m apart.
+  - keys: [geonames:12229553, geonames:12229577]
+    why: >-
+      Kūh-e Tīr Kamān (Southern Zagros (nn)): one name listed twice, 730 m apart.
+  - keys: [geonames:1398081, geonames:1168926]
+    why: >-
+      Nishpa Ghar (Suleiman Range (nn)): one name listed twice, 430 m apart; only one has a
+      height, 1,909 m.
+  - keys: [geonames:10370721, geonames:10370722]
+    why: >-
+      Spin Ghar (Suleiman Range (nn)): one name listed twice, 150 m apart.
+  - keys: [geonames:11326874, geonames:11844978]
+    why: >-
+      Mandewa and Maṇḍawā (Sumesar Range): two spellings of one name, 120 m apart.
+  - keys: [wikidata:Q16895100, geonames:8718638]
+    why: >-
+      Kūh-e Mīāneh Chāl (GeoNames) and Mian-Seh-Chal (Wikidata, ميان سيه تشال, 4,348 m), 50 m
+      apart: one name.
+  - keys: [geonames:11912685, geonames:11915356]
+    why: >-
+      Neadüz Dağı (Talysh Mountains (nn)): one name listed twice, 1.1 km apart.
+  - keys: [geonames:11912689, geonames:11915357]
+    why: >-
+      Şatırlı Dağı (Talysh Mountains (nn)): one name listed twice, 570 m apart.
+  - keys: [geonames:1748519, wikidata:Q113012589]
+    why: >-
+      Bukit Retak and Retak Hill (Tambao Range): one name with and without a word for
+      mountain, 50 m apart; only one has a height, 1,618 m.
+  - keys: [geonames:1737818, wikidata:Q20463234]
+    why: >-
+      Bukit Tudal and Tudal Hill (Tambao Range): one name with and without a word for
+      mountain, 20 m apart; only one has a height, 359 m.
+  - keys: [wikidata:Q11627250, geonames:1853231]
+    why: >-
+      Saikōji-yama and Mount Saikoji (Tanba Kochi): one name with and without a word for
+      mountain, 110 m apart; only one has a height, 713 m.
+  - keys: [wikidata:Q11625348, geonames:9290614]
+    why: >-
+      Kokuzō Yama and Mount Kokuzō (Tanba Kochi): one name with and without a word for
+      mountain, 40 m apart; only one has a height, 596 m.
+  - keys: [geonames:1115573, geonames:1150142]
+    why: >-
+      Khao Phu Thong (Tengyo Range): one name listed twice, 1.1 km apart.
+  - keys: [wikidata:Q133309790, geonames:11825297]
+    why: >-
+      Kutonbetsu Yama and Mount Kutombetsu (Teshio Mountains): two spellings of one name, 10 m
+      apart; only one has a height, 649 m.
+  - keys: [geonames:11827185, wikidata:Q138964002]
+    why: >-
+      Tengu Yama and Mount Tengu (Teshio Mountains): one name with and without a word for
+      mountain, 10 m apart.
+  - keys: [geonames:1115982, geonames:1331008]
+    why: >-
+      Doi Mae Sa Nga Luang and Doi Mae Sa-Nga Luang (Thanon Thong Chai Range (nn)): two
+      spellings of one name, 430 m apart; only one has a height, 1,490 m.
+  - keys: [geonames:1463540, geonames:1153092]
+    why: >-
+      Khao Kamphaeng (Thanon Thong Chai Range (nn)): one name listed twice, 100 m apart; only
+      one has a height, 1,256 m.
+  - keys: [geonames:1116493, geonames:1331286]
+    why: >-
+      Khao Ong Kha (Thanon Thong Chai Range (nn)): one name listed twice, 480 m apart.
+  - keys: [wikidata:Q2635337, geonames:1945664]
+    why: >-
+      Gunung Aitana and Aitana (Timor): one name with and without a word for mountain, at one
+      point; only one has a height, 1,203 m.
+  - keys: [wikidata:Q1600884, geonames:1945668]
+    why: >-
+      Gunung Becomean and Monte Beco Mean (Timor): two spellings of one name, 20 m apart; only
+      one has a height, 971 m.
+  - keys: [geonames:1942878, geonames:1942879]
+    why: >-
+      Bukit Laualai and Gunung Laualiu (Timor): two spellings of one name, 280 m apart; only
+      one has a height, 831 m.
+  - keys: [geonames:8407190, geonames:8407456]
+    why: >-
+      Tubu Fatumetan (Timor): one name listed twice, 1.1 km apart.
+  - keys: [geonames:11762914, geonames:11764229]
+    why: >-
+      Mount Lebomaumeta and Mount Lebumaumeta (Timor): two spellings of one name, 1.3 km
+      apart.
+  - keys: [geonames:1735284, wikidata:Q14947528]
+    why: >-
+      Mount Batu Putih and Gunung Batu Putih (Titiwangsa Mountains): one name with and without
+      a word for mountain, 240 m apart; only one has a height, 2,131 m.
+  - keys: [geonames:1741068, wikidata:Q20458511]
+    why: >-
+      Gunung Tebu and Mount Tebu (Titiwangsa Mountains): one name with and without a word for
+      mountain, 130 m apart; only one has a height, 1,037 m.
+  - keys: [geonames:1732872, wikidata:Q16872978]
+    why: >-
+      Bukit Ma' Okil and Mount Ma'okil (Titiwangsa Mountains): one name with and without a
+      word for mountain, 20 m apart; only one has a height, 578 m.
+  - keys: [geonames:1604730, geonames:1735508]
+    why: >-
+      Buket Khuarimo (Titiwangsa Mountains): one name listed twice, at one point.
+  - keys: [geonames:1605236, geonames:1738423]
+    why: >-
+      Bukit Ulu Kaho South (Titiwangsa Mountains): one name listed twice, 1.0 km apart.
+  - keys: [geonames:1741882, wikidata:Q117349999]
+    why: >-
+      Gunung Tampin and Mount Tampin (Titiwangsa Mountains): one name with and without a word
+      for mountain, 10 m apart.
+  - keys: [geonames:1748242, geonames:7555011]
+    why: >-
+      Gunung Ruil and Bukit Ruil (Titiwangsa Mountains): one name with and without a word for
+      mountain, 1.3 km apart.
+  - keys: [geonames:6273573, geonames:1393661]
+    why: >-
+      Walgai (Toba Kakar Range): one name listed twice, 1.0 km apart; only one has a height,
+      2,393 m.
+  - keys: [geonames:1448368, geonames:1448442]
+    why: >-
+      Band-e Sinjū and Band-e Senju (Towr Mountains (nn)): two spellings of one name, 140 m
+      apart; only one has a height, 2,376 m.
+  - keys: [geonames:1132000, geonames:1446205]
+    why: >-
+      Kōh-e Nayī and Kūh-e Nayī (Towr Mountains (nn)): two spellings of one name, 100 m apart;
+      only one has a height, 1,396 m.
+  - keys: [geonames:1595397, geonames:1884320]
+    why: >-
+      Phu Khun Plot (Tranninh Plateau (nn)): one name listed twice, 450 m apart; only one has
+      a height, 757 m.
+  - keys: [geonames:11318553, geonames:11318720]
+    why: >-
+      Mensar (Tsaghkunyats Mountains): one name listed twice, 160 m apart; only one has a
+      height, 2,419 m.
+  - keys: [geonames:11320065, geonames:11320694]
+    why: >-
+      Avshen (Tsaghkunyats Mountains): one name listed twice, 940 m apart.
+  - keys: [geonames:11320402, geonames:11320697]
+    why: >-
+      Hol (Tsaghkunyats Mountains): one name listed twice, 200 m apart.
+  - keys: [geonames:11370354, geonames:11370411]
+    why: >-
+      K’oleri Glukh and Kaleri Glukh (Tsaghkunyats Mountains): two spellings of one name, 890
+      m apart.
+  - keys: [geonames:389347, geonames:11105747]
+    why: >-
+      Karkar and Karkarr (Vardenis Mountains): two spellings of one name, 130 m apart; only
+      one has a height, 3,208 m.
+  - keys: [geonames:394473, geonames:11105760]
+    why: >-
+      Siskatar (Vardenis Mountains): one name listed twice, 280 m apart; only one has a
+      height, 3,093 m.
+  - keys: [geonames:174981, geonames:13428080]
+    why: >-
+      Harsnasar (Vardenis Mountains): one name listed twice, 250 m apart.
+  - keys: [geonames:11227070, geonames:11330315]
+    why: >-
+      Kep’as (Vardenis Mountains): one name listed twice, 100 m apart.
+  - keys: [geonames:6728776, geonames:6728557]
+    why: >-
+      Zhuzi Shan and Zhuzi Mountain (Western Foothills): one name with and without a word for
+      mountain, 590 m apart; only one has a height, 1,103 m.
+  - keys: [geonames:1148236, geonames:7519964]
+    why: >-
+      ‘Āshuq Nāw (Western Hindu Kush (nn)): one name listed twice, 1.3 km apart; only one has
+      a height, 1,332 m.
+  - keys: [geonames:6969886, geonames:7069037]
+    why: >-
+      Podao Shan (Xianxia Ling): one name listed twice, 170 m apart.
+  - keys: [geonames:1678590, geonames:6643861]
+    why: >-
+      Jizhouliao Shan (Xueshan): one name listed twice, 910 m apart; only one has a height,
+      697 m.
+  - keys: [geonames:6594468, geonames:1666150]
+    why: >-
+      Cao Ling and Caoling Shan (Xueshan): one name with and without a word for mountain, 850
+      m apart; only one has a height, 553 m.
+  - keys: [wikidata:Q556797, geonames:77624]
+    why: >-
+      Jabal al ‘Awd and Jabal al-'Awd (Yemeni Mountains (nn)): one name listed twice, 1.0 km
+      apart; only one has a height, 2,942 m.
+  - keys: [geonames:71159, geonames:30674]
+    why: >-
+      Jabal Sāmi` and Jabal Sāmi‘ (Yemeni Mountains (nn)): one name listed twice, 390 m apart;
+      only one has a height, 2,679 m.
+  - keys: [geonames:408159, geonames:30727]
+    why: >-
+      Jabal Banī `Umar al `Ulyā and Jabal Banī ‘Umar al ‘Ulyā (Yemeni Mountains (nn)): one
+      name listed twice, 660 m apart; only one has a height, 2,545 m.
+  - keys: [geonames:406623, geonames:78025]
+    why: >-
+      Jabal al Aq‘as and Jabal al Aq`as (Yemeni Mountains (nn)): one name listed twice, 110 m
+      apart; only one has a height, 1,819 m.
+  - keys: [geonames:30658, geonames:72025]
+    why: >-
+      Jabal Qal`ah and Jabal al Qal‘ah (Yemeni Mountains (nn)): two spellings of one name, 1.2
+      km apart.
+  - keys: [geonames:30670, geonames:73045]
+    why: >-
+      Jabal Aş Şilw and Jabal aş Şalw (Yemeni Mountains (nn)): two spellings of one name, 600
+      m apart.
+  - keys: [geonames:34796, geonames:71296]
+    why: >-
+      Jabal aş Şafrā' (Yemeni Mountains (nn)): one name listed twice, 890 m apart.
+  - keys: [geonames:69588, geonames:407688]
+    why: >-
+      Jabal ar Rakiz (Yemeni Mountains (nn)): one name listed twice, 1.1 km apart.
+  - keys: [geonames:69886, geonames:407046]
+    why: >-
+      Jabal Rāh (Yemeni Mountains (nn)): one name listed twice, 1.1 km apart.
+  - keys: [geonames:70535, geonames:406621]
+    why: >-
+      Jabal Ḩabash (Yemeni Mountains (nn)): one name listed twice, 110 m apart.
+  - keys: [geonames:73927, geonames:406740]
+    why: >-
+      Jabal Liban (Yemeni Mountains (nn)): one name listed twice, 100 m apart.
+  - keys: [geonames:75280, geonames:407683]
+    why: >-
+      Jabal ‘Unub and Jabal `Unub (Yemeni Mountains (nn)): one name listed twice, 230 m apart.
+  - keys: [geonames:80258, geonames:406622]
+    why: >-
+      Jabal an Nattātah (Yemeni Mountains (nn)): one name listed twice, 200 m apart.
+  - keys: [geonames:7339993, geonames:7359165]
+    why: >-
+      Jabal al Māl and Jabal al Ma'l (Yemeni Mountains (nn)): two spellings of one name, 90 m
+      apart.
+  - keys: [geonames:1672151, wikidata:Q15913251]
+    why: >-
+      Maolan Shan and Maolan Mountain (Yushan Range): one name with and without a word for
+      mountain, 360 m apart.
+  - keys: [wikidata:Q11589518, geonames:2129679]
+    why: >-
+      Kamui-yama and Mount Kamui (Yūbari Mountains): one name with and without a word for
+      mountain, 740 m apart; only one has a height, 799 m.
+  - keys: [wikidata:Q125576704, geonames:12089803]
+    why: >-
+      Gora Kelasuri and a Wikidata item labelled only in Georgian, კელასური (Abkhaz Range):
+      one name in two scripts or languages, 30 m apart; only one has a height, 2,576 m;
+      Kelasuri (კელასური), Wikidata's Georgian label.
+  - keys: [wikidata:Q11615223, geonames:8991687]
+    why: >-
+      Hanatsuka San and Mount Hanazuka (Abukuma Mountains): two spellings of one name, 40 m
+      apart; only one has a height, 918 m.
+  - keys: [wikidata:Q11518389, geonames:8992406]
+    why: >-
+      Kohata Yama and a Wikidata item labelled only in Japanese, 木幡山 (Abukuma Mountains): one
+      name in two scripts or languages, 50 m apart; only one has a height, 666 m; Wikidata's
+      木幡山 is Kohata-yama.
+  - keys: [wikidata:Q11445594, geonames:2111693]
+    why: >-
+      Nantai-zan (GeoNames) and Mount Okukuji-Nantai (Wikidata), 20 m apart: Okukuji's Nantai,
+      one mountain.
+  - keys: [geonames:6708585, geonames:6714946]
+    why: >-
+      Gle Batee Puteh and Gle Teungkubatee-puteh (Aceh Highlands (nn)): two spellings of one
+      name, at one point; only one has a height, 130 m.
+  - keys: [geonames:1876669, geonames:6367350]
+    why: >-
+      GeoNames' Paedŏk-san, whose bot-made item is labelled Idŏk-san (이덕산), and Idŏk-san, 30 m
+      apart.
+  - keys: [wikidata:Q131911504, geonames:11762739]
+    why: >-
+      Kotoninupuri and Mount Kotoni (Akan Volcanic Complex): one name with and without a word
+      for mountain, 20 m apart; only one has a height, 952 m; nupuri, mountain in Ainu.
+  - keys: [wikidata:Q131911551, geonames:11618128]
+    why: >-
+      Samakkenupuri and Mount Samakke (Akan Volcanic Complex): one name with and without a
+      word for mountain, at one point; only one has a height, 898 m; nupuri, mountain in Ainu.
+  - keys: [geonames:7669393, geonames:6655896]
+    why: >-
+      Dadong Shan and DaDongShan (Alishan): two spellings of one name, 30 m apart; only one
+      has a height, 1,234 m.
+  - keys: [wikidata:Q6019333, geonames:739486]
+    why: >-
+      Soğanlı Dağı and Mount Soğanlı (Allahuekber Mountains): one name with and without a word
+      for mountain, 40 m apart; only one has a height, 2,885 m.
+  - keys: [geonames:6276043, geonames:274269]
+    why: >-
+      Dahr el Haoua and Dahr el Houé (Anti-Lebanon Mountains): two spellings of one name, at
+      one point; only one has a height, 2,024 m.
+  - keys: [wikidata:Q135640535, geonames:12055464]
+    why: >-
+      Har H̱abushit and Mount Havusheet (Anti-Lebanon Mountains): two spellings of one name,
+      40 m apart; only one has a height, 1,955 m.
+  - keys: [geonames:166446, geonames:8411752]
+    why: >-
+      Jabal an Nahr, whose Arabic label is النقار (an-Naqqār), and An Naqqār, at one point.
+  - keys: [geonames:113493, wikidata:Q5604614]
+    why: >-
+      Kūh-e Tekkeh Qayah Ḩesī and Mount Tekeh Qiyehsi (Araqli Qalehsi): two spellings of one
+      name, 90 m apart; only one has a height, 2,725 m.
+  - keys: [geonames:10830, geonames:41311]
+    why: >-
+      Kūh-e Gīdāgh and Kūh-e Gūydāgh (Araqli Qalehsi): two spellings of one name, at one
+      point.
+  - keys: [wikidata:Q66921533, wikidata:Q68924506]
+    why: >-
+      Jabal riman and ريمان (جبل) (Asir Mountains (nn)): one name in two scripts or languages,
+      at one point.
+  - keys: [geonames:7048900, geonames:7049057]
+    why: >-
+      Kūh-e Bon Tankī and Kwh bn tnky (Bashagard Mountains): two spellings of one name, at one
+      point, both 1,672 m.
+  - keys: [geonames:7009974, geonames:7011355]
+    why: >-
+      Kwh chah khan and Kūh-e Chāh Khān (Bashagard Mountains): two spellings of one name, at
+      one point.
+  - keys: [geonames:9073842, wikidata:Q25447574]
+    why: >-
+      Üçkuzə Dağı and a Wikidata item labelled only in Ukrainian, Учкуза (Bazarduzu Range):
+      one name in two scripts or languages, 60 m apart; only one has a height, 2,653 m; Üçkuzə
+      (Ukrainian label Учкуза).
+  - keys: [geonames:800232, wikidata:Q13667697]
+    why: >-
+      Mta Didrip'shi and Didripsh (Bzyb Range): two spellings of one name, 90 m apart, both
+      919 m.
+  - keys: [wikidata:Q5962191, geonames:114066]
+    why: >-
+      Kūh-e Sowmūmowz-e Bozorg (GeoNames) and Samamus (Wikidata), 30 m apart, 3,693 and 3,703
+      m; GeoNames lists Kūh-e Somāmūs and کوه سماموس among its names.
+  - keys: [geonames:32538, geonames:8441552]
+    why: >-
+      Kūh-e ‘Ebrat and Kūh-e ‘Abarat (Central Alborz Mountains (nn)): two spellings of one
+      name, at one point.
+  - keys: [wikidata:Q10942220, geonames:1678261]
+    why: >-
+      Qilai Zhushan and Qilai Main Peak (Central Mountain Range (nn)): two spellings of one
+      name, 40 m apart; only one has a height, 3,560 m; 䓫萊主山 and 奇萊主峰: Qilai Main Peak in two
+      spellings.
+  - keys: [geonames:1674236, geonames:1674235]
+    why: >-
+      Yiqiaomokao Shan and Yiqiaomo (Central Mountain Range (nn)): two spellings of one name,
+      at one point; only one has a height, 185 m.
+  - keys: [wikidata:Q2490642, geonames:812403]
+    why: >-
+      Gora Lyolbar and Lalveri (Central North Caucasus (nn)): two spellings of one name, 40 m
+      apart; only one has a height, 4,355 m.
+  - keys: [geonames:480794, wikidata:Q16378922]
+    why: >-
+      Tsurungal and a Wikidata item labelled only in Georgian, წურუნგალა (Central North
+      Caucasus (nn)): one name in two scripts or languages, 30 m apart (4,250 m and 4,222 m);
+      Tsurungala (წურუნგალა).
+  - keys: [geonames:801020, wikidata:Q16375748]
+    why: >-
+      Gora Siveraut and Сивераут (Central North Caucasus (nn)): one name in two scripts or
+      languages, 10 m apart, both 3,767 m.
+  - keys: [geonames:865727, wikidata:Q21656331]
+    why: >-
+      Gora Mekhtygen and Metegen (Central North Caucasus (nn)): two spellings of one name, 90
+      m apart; only one has a height, 3,154 m; Мехтыген and Метеген.
+  - keys: [wikidata:Q11458812, geonames:8601007]
+    why: >-
+      Kogorō Yama and a Wikidata item labelled only in Japanese, 小五郎山 (Chugoku Mountains): one
+      name in two scripts or languages, 60 m apart; only one has a height, 1,162 m; Wikidata's
+      小五郎山 is Kogorō-yama.
+  - keys: [wikidata:Q17173811, wikidata:Q6930278]
+    why: >-
+      two Wikidata items for 極楽寺山 (Mount Gokurakuji), at one point, both 693 m.
+  - keys: [wikidata:Q55521729, geonames:1851243]
+    why: >-
+      Taiko-yama and a Wikidata item labelled only in Japanese, 太鼓山 (Chugoku Mountains): one
+      name in two scripts or languages, 50 m apart; only one has a height, 683 m; Wikidata's
+      太鼓山 is Taiko-yama.
+  - keys: [wikidata:Q17230456, geonames:9197140]
+    why: >-
+      Minō Zan and a Wikidata item labelled only in Japanese, 三濃山 (Chugoku Mountains): one
+      name in two scripts or languages, 30 m apart; only one has a height, 509 m; Wikidata's
+      三濃山 is Minō-zan.
+  - keys: [geonames:33799, geonames:7100848]
+    why: >-
+      Kūh-e Bezehnū and Kūh-e Bozeh Now (Eastern Alborz Mountains): two spellings of one name,
+      at one point.
+  - keys: [geonames:2119316, wikidata:Q1112292]
+    why: >-
+      Gora Oval'naya Zimina, the higher summit of the Zimina volcanoes, at the point and
+      height of Zimin volcano, whose Russian aliases include Овальная Зимина, both 3,080 m.
+  - keys: [geonames:2121009, wikidata:Q4438741]
+    why: >-
+      Sredny and Srednyaya Sopka (Eastern Range): two spellings of one name, 40 m apart; only
+      one has a height, 2,668 m; Средний вулкан and Средняя сопка: Sredny volcano.
+  - keys: [wikidata:Q2180374, geonames:2124230]
+    why: >-
+      Gora Kozel'skaya and Kozelsky Volcano (Eastern Range): two spellings of one name, 20 m
+      apart; only one has a height, 2,189 m.
+  - keys: [geonames:1512213, wikidata:Q15696422]
+    why: >-
+      Gora Abatak and Абатак (Eastern Sayan (nn)): one name in two scripts or languages, 100 m
+      apart.
+  - keys: [wikidata:Q11621251, geonames:8998296]
+    why: >-
+      Hiruba Yama and a Wikidata item labelled only in Japanese, 蒜場山 (Echigo Mountains): one
+      name in two scripts or languages, 30 m apart; only one has a height, 1,363 m; Wikidata's
+      蒜場山 is Hiruba-yama.
+  - keys: [wikidata:Q11385632, geonames:8751029]
+    why: >-
+      Manaitakura Yama and a Wikidata item labelled only in Japanese, 俎倉山 (Echigo Mountains):
+      one name in two scripts or languages, 60 m apart; only one has a height, 857 m;
+      Wikidata's 俎倉山 is Manaitakura-yama.
+  - keys: [geonames:312448, geonames:10903901]
+    why: >-
+      Hasan Tepe and Hasan Dağı (Elazig Mountains): one name with and without a word for
+      mountain, 70 m apart; tepe and dağ.
+  - keys: [geonames:1636467, wikidata:Q56391565]
+    why: >-
+      Ile Mandiri and a Wikidata item labelled only in Indonesian, Gunung Ile Mandiri
+      (Flores): one name in two scripts or languages, 60 m apart.
+  - keys: [wikidata:Q61780536, wikidata:Q96108107]
+    why: >-
+      Sri Kailas West (6,803 m) and an item named only by its height, "P. 6803", 30 m apart.
+  - keys: [geonames:13510877, wikidata:Q27247084]
+    why: >-
+      Yŏndae-bong and a Wikidata item labelled only in Swedish, Yŏndae-bong (bergstopp i
+      Nordkorea, Hambuk, lat 41,39, long 129,43) (Hamgyong Mountains): one name in two scripts
+      or languages, 90 m apart.
+  - keys: [wikidata:Q11677135, geonames:6697598, geonames:8667753]
+    why: >-
+      Kshima-yarigatake and Mount Kashimayari (Hida Mountains): two spellings of one name, 90
+      m apart; only one has a height, 2,889 m. Nan Pō (南峰, "south peak"), Kashimayari's
+      highest summit (2,889 m), 50 m from its item's point.
+  - keys: [wikidata:Q11650770, geonames:8675037]
+    why: >-
+      Kuwano Mine and a Wikidata item labelled only in Japanese, 鍬ノ峰 (Hida Mountains): one
+      name in two scripts or languages, 80 m apart; only one has a height, 1,623 m; Wikidata's
+      鍬ノ峰 is Kuwa-no-mine.
+  - keys: [geonames:1858935, wikidata:Q11664985]
+    why: >-
+      Komaga-take (GeoNames, 1,487 m) and Mount Kubiki-koma (Kubiki-Komagatake, 1,487 m), 30 m
+      apart; GeoNames lists Kubiki Komagatake among its names.
+  - keys: [geonames:8436678, wikidata:Q12204742]
+    why: >-
+      Jabal al Rumah جبل الرماه and Al Romat Mountain (Hijaz Mountains): two spellings of one
+      name, 70 m apart.
+  - keys: [geonames:6836462, wikidata:Q7344041]
+    why: >-
+      Gunung Kembar Satu and a Wikidata item labelled only in Indonesian, Gunung Kembar I
+      (Java (nn)): one name in two scripts or languages, at one point; only one has a height,
+      3,037 m; Gunung Kembar Satu ("one") and Gunung Kembar I.
+  - keys: [wikidata:Q11737565, wikidata:Q126589]
+    why: >-
+      Kawi-Butak, the volcanic complex, at the point and height of Mount Butak, its highest
+      summit (2,868 m).
+  - keys: [geonames:272485, wikidata:Q21579283]
+    why: >-
+      Dhoûr el Kharsâne and a Wikidata item labelled only in Dutch, Dhoûr el Kharsâne (Jebel
+      Liban): one name in two scripts or languages, at one point.
+  - keys: [geonames:1840651, wikidata:Q19939620]
+    why: >-
+      Naedongsan and a Wikidata item labelled only in Japanese, 来東山 (Jiri Massif): one name in
+      two scripts or languages, 20 m apart, both 887 m.
+  - keys: [wikidata:Q12019098, geonames:386483]
+    why: >-
+      Har H̱esed and a Wikidata item labelled only in Dutch, Har Chesed (Judaean Mountains):
+      one name in two scripts or languages, 10 m apart; only one has a height, 948 m.
+  - keys: [geonames:295711, wikidata:Q137298857]
+    why: >-
+      Har Almon and Almon Mountain (Judaean Mountains): one name with and without a word for
+      mountain, 20 m apart (728 m and 725 m).
+  - keys: [wikidata:Q112166477, geonames:282277]
+    why: >-
+      Jibāl Rābā (GeoNames) and Bezeq mountain (Wikidata, Arabic label جبل رابا), 60 m apart:
+      Har Bezeq and Jabal Raba.
+  - keys: [wikidata:Q12019125, geonames:386441]
+    why: >-
+      Har Yanoaẖ and a Wikidata item labelled only in Dutch, Har Janoach (Judaean Mountains):
+      one name in two scripts or languages, 40 m apart; only one has a height, 661 m.
+  - keys: [wikidata:Q12019194, geonames:8066378]
+    why: >-
+      Har HaGalili and a Wikidata item labelled only in Dutch, Har ha-Glili (Judaean
+      Mountains): one name in two scripts or languages, 100 m apart; only one has a height,
+      551 m.
+  - keys: [wikidata:Q12058504, geonames:293853]
+    why: >-
+      Tel Qidda and a Wikidata item labelled only in Dutch, Tel Kada (Judaean Mountains): one
+      name in two scripts or languages, 10 m apart; only one has a height, 507 m.
+  - keys: [wikidata:Q12019065, geonames:8135703]
+    why: >-
+      Har Ayyelet and a Wikidata item labelled only in Dutch, Har Ajelet (Judaean Mountains):
+      one name in two scripts or languages, 60 m apart; only one has a height, 444 m.
+  - keys: [wikidata:Q86005768, geonames:293887]
+    why: >-
+      Har Qanna’im and a Wikidata item labelled only in Hebrew, הר קנאים (Judaean Mountains):
+      one name in two scripts or languages, 10 m apart; only one has a height, 442 m.
+  - keys: [geonames:276432, geonames:276600]
+    why: >-
+      Jebel Blâd Ech Chaqîf and Jabal Bilād ash Shaqīf (Judaean Mountains): two spellings of
+      one name, at one point.
+  - keys: [geonames:2042914, wikidata:Q27257358]
+    why: >-
+      Manam-san and a Wikidata item labelled only in Dutch, Manam-san (berg i Nordkorea, Norra
+      P'yŏngan) (Kangnam Mountains): one name in two scripts or languages, 20 m apart.
+  - keys: [geonames:2043014, wikidata:Q27257312]
+    why: >-
+      Kyegŭndŏk-san and a Wikidata item labelled only in Dutch, Kyegŭndŏk-san (Kangnam
+      Mountains): one name in two scripts or languages, 20 m apart.
+  - keys: [geonames:2043369, wikidata:Q27257336]
+    why: >-
+      Kŏmun-san and a Wikidata item labelled only in Dutch, Kŏmun-san (berg i Nordkorea, Norra
+      P'yŏngan) (Kangnam Mountains): one name in two scripts or languages, 60 m apart.
+  - keys: [wikidata:Q28684612, geonames:9116878]
+    why: >-
+      Morai San and a Wikidata item labelled only in Japanese, 茂来山 (Kantō Mountains): one name
+      in two scripts or languages, 80 m apart; only one has a height, 1,718 m; Wikidata's 茂来山
+      is Morai-san.
+  - keys: [wikidata:Q8214183, geonames:10410483]
+    why: >-
+      Tōno Dake and Mount Tō (Kantō Mountains): two spellings of one name, 20 m apart (1,490 m
+      and 1,491 m); Tōno Dake (GeoNames) and Mount Tō (塔ノ岳), which GeoNames lists among its
+      names.
+  - keys: [wikidata:Q27928485, geonames:1853361]
+    why: >-
+      Ryūga-take and Mount Ryu (Kantō Mountains): two spellings of one name, 60 m apart; only
+      one has a height, 1,485 m.
+  - keys: [geonames:8628976, geonames:10370637]
+    why: >-
+      Mount Koma and Komaga Take (Kantō Mountains): two spellings of one name, 50 m apart;
+      only one has a height, 1,356 m; Hakone's Komagatake.
+  - keys: [wikidata:Q11489306, geonames:1855232]
+    why: >-
+      Mount Nishimikabo (west Mikabo), the summit of Mount Mikabo (1,286 m), 40 m from its
+      item's point; GeoNames lists Mikabo-san among its names.
+  - keys: [wikidata:Q11438007, geonames:10418726]
+    why: >-
+      Ōkaiki Yama and Mount Daikaigi (Kantō Mountains): two spellings of one name, 20 m apart;
+      only one has a height, 1,246 m; Ōkaiki Yama (GeoNames) and Mount Daikaigi: two readings
+      of 大界木山, which GeoNames lists among Ōkaiki Yama's names.
+  - keys: [wikidata:Q17238521, geonames:1851769]
+    why: >-
+      Shishin-zan and a Wikidata item labelled only in Japanese, 思親山 (Kantō Mountains): one
+      name in two scripts or languages, 60 m apart; only one has a height, 1,031 m; Wikidata's
+      思親山 is Shishin-zan.
+  - keys: [wikidata:Q6421031, geonames:10409957]
+    why: >-
+      Jidango Yama and Mount Shidango (Kantō Mountains): two spellings of one name, 10 m
+      apart; only one has a height, 758 m.
+  - keys: [wikidata:Q11620050, geonames:10433564]
+    why: >-
+      Kegon Yama and 華嚴山 (Kantō Mountains): one name in two scripts or languages, 10 m apart;
+      only one has a height, 602 m; Wikidata's 華嚴山 is Kegon-yama.
+  - keys: [wikidata:Q106236168, geonames:10433658]
+    why: >-
+      Takatori Yama and a Wikidata item labelled only in Japanese, 高取山 (Kantō Mountains): one
+      name in two scripts or languages, 10 m apart; only one has a height, 522 m; Wikidata's
+      高取山 is Takatori-yama.
+  - keys: [geonames:745421, wikidata:Q6027697]
+    why: >-
+      İdris Dağı and Mount İdris (Karagüney Mountains): one name with and without a word for
+      mountain, 40 m apart.
+  - keys: [geonames:7096661, geonames:7506695]
+    why: >-
+      Bayduk and Bēduk (Khvajeh Mohammad Mountains (nn)): two spellings of one name, 60 m
+      apart.
+  - keys: [geonames:8675684, wikidata:Q137659993]
+    why: >-
+      Anbō San and a Wikidata item labelled only in Japanese, 安峰山 (Kiso Mountains): one name
+      in two scripts or languages, 90 m apart; Wikidata's 安峰山 is Anbō-san.
+  - keys: [wikidata:Q11497533, geonames:2128625]
+    why: >-
+      Orizume Dake and Mount Oritsume (Kitakami Mountains): two spellings of one name, 20 m
+      apart; only one has a height, 852 m.
+  - keys: [wikidata:Q11414709, geonames:2129014]
+    why: >-
+      Nakui Dake and a Wikidata item labelled only in Japanese, 名久井岳 (Kitakami Mountains): one
+      name in two scripts or languages, at one point; only one has a height, 615 m; Wikidata's
+      名久井岳 is Nakui-dake.
+  - keys: [wikidata:Q11386417, geonames:11151408]
+    why: >-
+      Tawara Yama and a Wikidata item labelled only in Japanese, 俵山 (Kyushu Mountains): one
+      name in two scripts or languages, 50 m apart; only one has a height, 1,095 m; Wikidata's
+      俵山 is Tawara-yama.
+  - keys: [wikidata:Q11438960, geonames:11223575]
+    why: >-
+      Tōmiga Hana (GeoNames) and Mount Daikanbō (大観峰), 20 m apart; GeoNames lists 大観峰 and
+      Daikan Pō among Tōmiga Hana's names.
+  - keys: [wikidata:Q11584247, geonames:1848784]
+    why: >-
+      Yahazu-dake and a Wikidata item labelled only in Japanese, 矢筈岳 (熊本県水俣市・鹿児島県出水市) (Kyushu
+      Mountains): one name in two scripts or languages, 40 m apart; only one has a height, 687
+      m; Wikidata's 矢筈岳 is Yahazu-dake.
+  - keys: [wikidata:Q11627790, geonames:9015358]
+    why: >-
+      Nishi Yama and a Wikidata item labelled only in Japanese, 西山 (宮若市・古賀市) (Kyushu
+      Mountains): one name in two scripts or languages, 40 m apart; only one has a height, 645
+      m; Wikidata's 西山 is Nishi-yama.
+  - keys: [wikidata:Q11487917, geonames:1862638]
+    why: >-
+      Hiko Dake and a Wikidata item labelled only in Japanese, 彦岳 (大分県) (Kyushu Mountains):
+      one name in two scripts or languages, 90 m apart (638 m and 639 m); Wikidata's 彦岳 is
+      Hiko-dake.
+  - keys: [wikidata:Q11567816, geonames:10352219]
+    why: >-
+      Kumagahata Yama and a Wikidata item labelled only in Japanese, 熊ヶ畑山 (Kyushu Mountains):
+      one name in two scripts or languages, 10 m apart; only one has a height, 533 m;
+      Wikidata's 熊ヶ畑山 is Kumagahata-yama.
+  - keys: [geonames:1899156, geonames:1855333]
+    why: >-
+      Kanmuri Dake and Mount Kanmuridake (Kyushu Mountains): two spellings of one name, 40 m
+      apart; only one has a height, 516 m.
+  - keys: [wikidata:Q48755584, geonames:11270145]
+    why: >-
+      Ryūga Take and a Wikidata item labelled only in Japanese, 龍ヶ岳 (Kyushu Mountains): one
+      name in two scripts or languages, 70 m apart; only one has a height, 469 m; Wikidata's
+      龍ヶ岳 is Ryūga-take.
+  - keys: [wikidata:Q11666513, geonames:11147622]
+    why: >-
+      Iida San and a Wikidata item labelled only in Japanese, 飯田山 (Kyushu Mountains): one name
+      in two scripts or languages, 30 m apart; only one has a height, 431 m; Wikidata's 飯田山 is
+      Iida-san.
+  - keys: [wikidata:Q11463544, geonames:11209542]
+    why: >-
+      Ohagi Yama and a Wikidata item labelled only in Japanese, 小萩山 (Kyushu Mountains): one
+      name in two scripts or languages, 40 m apart; only one has a height, 415 m; Wikidata's
+      小萩山 is Ohagi-yama.
+  - keys: [geonames:6727203, geonames:12178977]
+    why: >-
+      Kūh-e Kalvālī and Kūh-e Kalb ‘Alī (Küh-e Gabri): two spellings of one name, 80 m apart;
+      only one has a height, 1,869 m; Kalvālī and Kalb ‘Alī.
+  - keys: [geonames:112879, geonames:7497415]
+    why: >-
+      Kūh-e Tezerj and Kūh-e Tazaraj (Küh-e Masahun): two spellings of one name, 60 m apart
+      (2,774 m and 2,769 m).
+  - keys: [geonames:1622813, wikidata:Q56391543]
+    why: >-
+      Ile Ujelewungkedang and a Wikidata item labelled only in Indonesian, Gunung
+      Uyelewunkedang (Lembata Island): two spellings of one name, 30 m apart.
+  - keys: [geonames:1819997, wikidata:Q14918691]
+    why: >-
+      Cham Shan and Needle Hill, 90 m apart, both 532 m; GeoNames lists Needle Hill among Cham
+      Shan's names, Wikidata lists Cham Shan among Needle Hill's aliases.
+  - keys: [wikidata:Q11570033, geonames:1849143]
+    why: >-
+      Ushiga Dake and Mount Ushi (Mikuni Mountains): two spellings of one name, 50 m apart;
+      only one has a height, 1,962 m.
+  - keys: [geonames:8628974, geonames:9187913]
+    why: >-
+      Akagi Komagatake and Komaga Take (Mikuni Mountains): two spellings of one name, 10 m
+      apart (1,685 m and 1,666 m).
+  - keys: [geonames:8997519, wikidata:Q11464036]
+    why: >-
+      Ono Dake and a Wikidata item labelled only in Japanese, 小野岳 (Mikuni Mountains): one name
+      in two scripts or languages, 90 m apart, both 1,383 m; Wikidata's 小野岳 is Ono-dake.
+  - keys: [wikidata:Q11584245, geonames:1848783]
+    why: >-
+      Yahazu Dake and a Wikidata item labelled only in Japanese, 矢筈岳 (新潟県) (Mikuni Mountains):
+      one name in two scripts or languages, 20 m apart; only one has a height, 1,257 m;
+      Wikidata's 矢筈岳 is Yahazu-dake.
+  - keys: [wikidata:Q99779591, geonames:9190637]
+    why: >-
+      Hōshō San and a Wikidata item labelled only in Japanese, 宝生山 (Mikuni Mountains): one
+      name in two scripts or languages, 20 m apart; only one has a height, 1,154 m; Wikidata's
+      宝生山 is Hōshō-san.
+  - keys: [wikidata:Q11599765, geonames:8992078]
+    why: >-
+      Kasagamori Yama and a Wikidata item labelled only in Japanese, 笠ヶ森山 (Mikuni Mountains):
+      one name in two scripts or languages, 20 m apart; only one has a height, 1,013 m;
+      Wikidata's 笠ヶ森山 is Kasagamori-yama.
+  - keys: [wikidata:Q124693243, geonames:9190644]
+    why: >-
+      Senninga Take and a Wikidata item labelled only in Japanese, 仙人ヶ岳 (Mikuni Mountains):
+      one name in two scripts or languages, 30 m apart; only one has a height, 663 m;
+      Wikidata's 仙人ヶ岳 is Senninga-take.
+  - keys: [geonames:6922964, wikidata:Q7344596]
+    why: >-
+      Buyule Tinombala and a Wikidata item labelled only in Indonesian, Gunung Tinombala
+      (Minahasa): one name in two scripts or languages, 10 m apart; only one has a height,
+      2,242 m.
+  - keys: [geonames:1426967, geonames:1426962]
+    why: >-
+      Band-e Afghānbāy wa ("and") Band-e Fōlād and Band-e Afghānbāyo, 50 m apart, 1,446 and
+      1,453 m.
+  - keys: [geonames:119696, wikidata:Q20987925]
+    why: >-
+      Kūh-e Qārūn and Mount Qaruneh (North Central Zagros (nn)): two spellings of one name, at
+      one point; only one has a height, 2,529 m.
+  - keys: [geonames:865658, wikidata:Q130299091]
+    why: >-
+      Gora Arzi and Эрзи (North Eastern Caucasus (nn)): one name in two scripts or languages,
+      40 m apart, both 3,963 m.
+  - keys: [geonames:865674, wikidata:Q4506115]
+    why: >-
+      Gora Tsuzunkort and Цузункорт (North Eastern Caucasus (nn)): one name in two scripts or
+      languages, 20 m apart; only one has a height, 3,438 m.
+  - keys: [geonames:12040893, wikidata:Q137738747]
+    why: >-
+      Gora Khanakhoytau and Ханахойтау (North Eastern Caucasus (nn)): one name in two scripts
+      or languages, 70 m apart.
+  - keys: [geonames:13308817, wikidata:Q4429818]
+    why: >-
+      Sos'vinskij Kamen' and Сосьвинский Камень (Northern Urals): one name in two scripts or
+      languages, 30 m apart; only one has a height, 954 m.
+  - keys: [geonames:827178, wikidata:Q4207779]
+    why: >-
+      Gora Kazanskiy Kamen' and Казанский Камень (Главный Уральский хребет) (Northern Urals):
+      one name in two scripts or languages, 20 m apart.
+  - keys: [geonames:447753, geonames:447656]
+    why: >-
+      Jabal (Arabic) and Chiyā (Kurdish) Salīm, 30 m apart.
+  - keys: [geonames:446222, geonames:446368]
+    why: >-
+      Shākh-i Khidrakhul (Kurdish) and Qimmat Khidir Akhūl (Arabic), 20 m apart.
+  - keys: [geonames:92019, geonames:447655]
+    why: >-
+      Rashk-ī Kūzān and Rashk-i Gözān (Northern Zagros (nn)): two spellings of one name, 50 m
+      apart.
+  - keys: [geonames:92826, geonames:7417046]
+    why: >-
+      Chiyā-i Pēbū (Kurdish) and Qimmat Baybū (Arabic), 50 m apart.
+  - keys: [geonames:446880, geonames:447517]
+    why: >-
+      Qimmat Ghālah Rash (Arabic) and Chiyā-i Kilarash (Kurdish), 70 m apart.
+  - keys: [wikidata:Q11570139, geonames:8578985]
+    why: >-
+      Ushigata Yama and a Wikidata item labelled only in Japanese, 牛形山 (Ou Mountains): one
+      name in two scripts or languages, 90 m apart; only one has a height, 1,340 m; Wikidata's
+      牛形山 is Ushigata-yama.
+  - keys: [wikidata:Q109598506, geonames:2127675]
+    why: >-
+      Towada Yama and a Wikidata item labelled only in Japanese, 十和田山 (Ou Mountains): one name
+      in two scripts or languages, 30 m apart; only one has a height, 1,054 m; Wikidata's 十和田山
+      is Towada-yama.
+  - keys: [wikidata:Q11675124, geonames:9819512]
+    why: >-
+      Toriyazawagashira and a Wikidata item labelled only in Japanese, 鳥谷沢頭 (Ou Mountains):
+      one name in two scripts or languages, 30 m apart; only one has a height, 869 m;
+      Wikidata's 鳥谷沢頭 is Toriyazawagashira.
+  - keys: [wikidata:Q11602619, geonames:8992638]
+    why: >-
+      Sasamori Yama and a Wikidata item labelled only in Japanese, 笹森山 (福島県) (Ou Mountains):
+      one name in two scripts or languages, 80 m apart; only one has a height, 650 m;
+      Wikidata's 笹森山 is Sasamori-yama.
+  - keys: [wikidata:Q11667798, geonames:2129320]
+    why: >-
+      Manokami Yama and a Wikidata item labelled only in Japanese, 馬ノ神山 (Ou Mountains): one
+      name in two scripts or languages, 40 m apart; only one has a height, 549 m; Wikidata's
+      馬ノ神山 is Manokami-yama.
+  - keys: [wikidata:Q11464776, geonames:8461681]
+    why: >-
+      Tongari Dake and a Wikidata item labelled only in Japanese, 尖岳 (Ou Mountains): one name
+      in two scripts or languages, 50 m apart; only one has a height, 529 m; Wikidata's 尖岳 is
+      Tongari-dake.
+  - keys: [geonames:2112298, wikidata:Q85880011]
+    why: >-
+      Kawageta Yama and a Wikidata item labelled only in Japanese, 川桁山 (Ou Mountains): one
+      name in two scripts or languages, 30 m apart; Wikidata's 川桁山 is Kawageta-yama.
+  - keys: [geonames:412557, wikidata:Q21592876]
+    why: >-
+      Al ‘Arīḑah, whose Arabic label is شارة جبل ضمير (Shārat Jabal Ḑumayr), and an item of
+      that name, at one point.
+  - keys: [geonames:1460849, geonames:1124599]
+    why: >-
+      Siyāh Khāk and Gora Siakhkhak (Paropamisus Range (nn)): two spellings of one name, 60 m
+      apart (3,122 m and 3,161 m).
+  - keys: [geonames:36870, geonames:11366555]
+    why: >-
+      Kūh-e Topātūlā and Kūh-e Tūp Ātīlān (Qaflankuh Mountain Range): two spellings of one
+      name, at one point.
+  - keys: [geonames:447810, geonames:447618]
+    why: >-
+      Jabal Bardah Qūj and Bardaqūch (Qandil Mountains): two spellings of one name, 90 m
+      apart; only one has a height, 2,725 m.
+  - keys: [geonames:447502, geonames:446847]
+    why: >-
+      Chiyā-i Girdashuwān (Kurdish) and Qimmat Jabal Kūh Shuwān (Arabic), 50 m apart: Shuwān's
+      hill or mountain.
+  - keys: [geonames:447188, geonames:97079]
+    why: >-
+      Jabal (Arabic) and Chiyā (Kurdish) Daylah, at one point; only one has a height, 1,863 m.
+  - keys: [geonames:447633, geonames:447782]
+    why: >-
+      Jabal Awrās (Arabic) and Chiyā-i Warās (Kurdish), at one point.
+  - keys: [geonames:6730990, geonames:10713798]
+    why: >-
+      Qūrshākhlī and Kūh-e Qūrshā‘alī Dāgh (Qareh Dagh): two spellings of one name, 20 m
+      apart.
+  - keys: [wikidata:Q88285203, geonames:1244572]
+    why: >-
+      Haycock (English) and Hinidumakanda (Sinhala), 40 m apart, 660 and 661 m; GeoNames gives
+      Haycock the alternate name Hiniduma Kanda, Wikidata gives Hinidumakanda the alias
+      Haycock.
+  - keys: [geonames:6275724, geonames:6275808]
+    why: >-
+      Chŏkkogae-bong and 적고개봉 (Rangnim Mountains): one name in two scripts or languages, at
+      one point; only one has a height, 1,098 m.
+  - keys: [geonames:6275714, geonames:6275799]
+    why: >-
+      Chŏk-pong and Jeogbong (Rangnim Mountains): two spellings of one name, at one point;
+      only one has a height, 856 m; 적봉 romanised two ways.
+  - keys: [geonames:6275715, geonames:6275800]
+    why: >-
+      O-bong and 오봉 (Rangnim Mountains): one name in two scripts or languages, 80 m apart;
+      only one has a height, 825 m.
+  - keys: [wikidata:Q11396243, geonames:6697515]
+    why: >-
+      Kariyasu-yama and a Wikidata item labelled only in Japanese, 刈安山 (Ryohaku Mountains):
+      one name in two scripts or languages, 40 m apart (547 m and 548 m); Wikidata's 刈安山 is
+      Kariyasu-yama.
+  - keys: [geonames:8677151, wikidata:Q115706825]
+    why: >-
+      Ibuse Yama and Mount Ibushi (Ryohaku Mountains): two spellings of one name, 80 m apart.
+  - keys: [geonames:7091532, geonames:7091635]
+    why: >-
+      Kūh-e Kalāt and Kwh klat (Selseleh-ye-Pir-Shuran): two spellings of one name, at one
+      point, both 1,542 m.
+  - keys: [geonames:2015460, wikidata:Q16704957]
+    why: >-
+      Gora Taunga and Таунга (Sikhote-Alin (nn)): one name in two scripts or languages, 10 m
+      apart.
+  - keys: [geonames:6888491, geonames:1841672]
+    why: >-
+      Cheonhwangbong, Gyeryongsan's highest peak (849 m), at its point.
+  - keys: [wikidata:Q12870992, geonames:12045392]
+    why: >-
+      Gora Dzedo and a Wikidata item labelled only in Georgian, ძედო (South Central Caucasus
+      (nn)): one name in two scripts or languages, 50 m apart; only one has a height, 3,452 m;
+      Dzedo (ძედო).
+  - keys: [geonames:865596, wikidata:Q20623254]
+    why: >-
+      Gora Sokhs and Сохс (South Central Caucasus (nn)): one name in two scripts or languages,
+      80 m apart; only one has a height, 3,100 m.
+  - keys: [geonames:864892, wikidata:Q16379502]
+    why: >-
+      Gora Khubiara and a Wikidata item labelled only in Georgian, ხუბიარა (South Eastern
+      Caucasus (nn)): one name in two scripts or languages, 90 m apart, both 3,104 m; Khubiara
+      (ხუბიარა).
+  - keys: [wikidata:Q16369773, geonames:860701]
+    why: >-
+      Gora Zurgis-Dzvali and a Wikidata item labelled only in Georgian, ზურგისძვალი (South
+      Eastern Caucasus (nn)): one name in two scripts or languages, 40 m apart; only one has a
+      height, 2,766 m; Zurgis-Dzvali (ზურგისძვალი).
+  - keys: [geonames:9512588, wikidata:Q25447601]
+    why: >-
+      Gora Shakamdag and a Wikidata item labelled only in Ukrainian, Шакамдаг (South Eastern
+      Caucasus (nn)): one name in two scripts or languages, 10 m apart; only one has a height,
+      2,248 m.
+  - keys: [geonames:9517638, wikidata:Q25447568]
+    why: >-
+      Çadarbalıç Dağı and a Wikidata item labelled only in Ukrainian, Чадарбалич (South
+      Eastern Caucasus (nn)): one name in two scripts or languages, 60 m apart; only one has a
+      height, 2,024 m.
+  - keys: [geonames:9517651, wikidata:Q25447565]
+    why: >-
+      Çildağ and a Wikidata item labelled only in Ukrainian, Цилдаг (South Eastern Caucasus
+      (nn)): one name in two scripts or languages, 60 m apart; only one has a height, 1,839 m.
+  - keys: [geonames:9517653, wikidata:Q25447567]
+    why: >-
+      Haramtala Dağı and a Wikidata item labelled only in Ukrainian, Харантала (South Eastern
+      Caucasus (nn)): one name in two scripts or languages, 50 m apart; only one has a height,
+      1,528 m.
+  - keys: [geonames:9518696, wikidata:Q25447055]
+    why: >-
+      Tülər Dağı and a Wikidata item labelled only in Ukrainian, Тюляр (South Eastern Caucasus
+      (nn)): one name in two scripts or languages, 80 m apart; only one has a height, 1,097 m.
+  - keys: [geonames:6986868, geonames:6986921]
+    why: >-
+      Kūh-e Godār Ḩājjī and Kwh gdar hajy (Southern Zagros (nn)): two spellings of one name,
+      at one point, both 2,665 m; unvowelled spelling (Kwh gdar hajy).
+  - keys: [geonames:6986871, geonames:6986925]
+    why: >-
+      Kūh-e Golī Dar and Kwh gly dr (Southern Zagros (nn)): two spellings of one name, at one
+      point, both 2,408 m; unvowelled spelling (Kwh gly dr).
+  - keys: [geonames:6986863, geonames:6986911]
+    why: >-
+      Kūh-e Ghanj‘alī and کوه غنجعلی (Southern Zagros (nn)): one name in two scripts or
+      languages, at one point, both 2,281 m.
+  - keys: [geonames:6986856, geonames:6986901]
+    why: >-
+      Kūh-e Khebr and Kwh khbr (Southern Zagros (nn)): two spellings of one name, at one
+      point; unvowelled spelling (Kwh khbr).
+  - keys: [geonames:6986858, geonames:6986903]
+    why: >-
+      Kūh-e Zāghī and Kwh zaghy (Southern Zagros (nn)): two spellings of one name, at one
+      point; unvowelled spelling (Kwh zaghy).
+  - keys: [geonames:6986874, geonames:6986928]
+    why: >-
+      Kūh-e Golī Dar and Kwh gly dr (Southern Zagros (nn)): two spellings of one name, at one
+      point; unvowelled spelling (Kwh gly dr).
+  - keys: [geonames:6986879, geonames:6986933]
+    why: >-
+      Kūh-e Nar Āb and Kwh nr ab (Southern Zagros (nn)): two spellings of one name, at one
+      point; unvowelled spelling (Kwh nr ab).
+  - keys: [wikidata:Q24866175, geonames:9638661]
+    why: >-
+      Rei Zan and a Wikidata item labelled only in Japanese, 霊山 (Suzuka Mountains): one name
+      in two scripts or languages, 10 m apart; only one has a height, 766 m; Wikidata's 霊山 is
+      Rei-zan.
+  - keys: [wikidata:Q625254, geonames:1835514]
+    why: >-
+      Taihku-zan (GeoNames) and Taebaeksan, 90 m apart; GeoNames lists Mount Taebaeksan and
+      태백산 among its names.
+  - keys: [geonames:1833863, geonames:6365062]
+    why: >-
+      Dusolsan and Tusol-san (T'aeback-Sanmaek (nn)): two spellings of one name, 100 m apart;
+      only one has a height, 1,148 m.
+  - keys: [geonames:1839531, wikidata:Q4841233]
+    why: >-
+      Baegunsan and Baegunsan (Gangwon/Gyeonggi) (T'aeback-Sanmaek (nn)): two spellings of one
+      name, 90 m apart, both 904 m.
+  - keys: [geonames:6571784, wikidata:Q13609919]
+    why: >-
+      Geomdan-san and Geomdansan (Seongnam) (T'aeback-Sanmaek (nn)): two spellings of one
+      name, 20 m apart (538 m and 535 m).
+  - keys: [geonames:11876844, wikidata:Q27264557]
+    why: >-
+      Yeongchwisan and a Wikidata item labelled only in Dutch, Yŏngch'wi-san (berg i Sydkorea,
+      lat 34,83, long 127,72) (T'aeback-Sanmaek (nn)): two spellings of one name, 70 m apart;
+      only one has a height, 510 m.
+  - keys: [geonames:1835611, wikidata:Q27300474]
+    why: >-
+      Subulmusan and a Wikidata item labelled only in Dutch, Sup'ulmu-san (T'aeback-Sanmaek
+      (nn)): two spellings of one name, 50 m apart.
+  - keys: [geonames:1882362, wikidata:Q27245773]
+    why: >-
+      Chamgandŏk-san and a Wikidata item labelled only in Dutch, Chamgandŏk-san
+      (T'aeback-Sanmaek (nn)): one name in two scripts or languages, 20 m apart.
+  - keys: [geonames:1851294, wikidata:Q11430903]
+    why: >-
+      Tadaga-dake and a Wikidata item labelled only in Japanese, 多田ヶ岳 (Tanba Kochi): one name
+      in two scripts or languages, 30 m apart, both 712 m; Wikidata's 多田ヶ岳 is Tadaga-dake.
+  - keys: [wikidata:Q11405225, geonames:9290633]
+    why: >-
+      Senjōji San and a Wikidata item labelled only in Japanese, 千丈寺山 (Tanba Kochi): one name
+      in two scripts or languages, 20 m apart; only one has a height, 590 m; Wikidata's 千丈寺山
+      is Senjōji-san.
+  - keys: [geonames:1937935, wikidata:Q2210070]
+    why: >-
+      Foho Saboria and Saboria (Berg) (Timor): one name with and without a word for mountain,
+      at one point (2,512 m and 2,495 m).
+  - keys: [wikidata:Q1024860, geonames:1937460]
+    why: >-
+      Foho Cabalaki and Cablac (Timor): two spellings of one name, 50 m apart; only one has a
+      height, 2,085 m.
+  - keys: [geonames:1937964, wikidata:Q113237924]
+    why: >-
+      Foho Ailora and Ailora (Timor): one name with and without a word for mountain, 30 m
+      apart; only one has a height, 2,059 m.
+  - keys: [wikidata:Q1818840, geonames:1944876]
+    why: >-
+      Foho Leolaco and Leolaco (Timor): one name with and without a word for mountain, at one
+      point (1,920 m and 1,929 m).
+  - keys: [geonames:1638723, wikidata:Q25464163]
+    why: >-
+      Foho Lakaan and Mount Lakaan (Timor): one name with and without a word for mountain, at
+      one point; only one has a height, 1,562 m.
+  - keys: [wikidata:Q17310555, geonames:8405055]
+    why: >-
+      Tubu Bijaesoenam and Bisae Súnan (Timor): two spellings of one name, 70 m apart; only
+      one has a height, 1,560 m; Bijaesoenam (Dutch spelling) and Bisae Súnan.
+  - keys: [geonames:1938071, wikidata:Q112876727]
+    why: >-
+      Foho Hilire and Hillire (Timor): two spellings of one name, 20 m apart; only one has a
+      height, 1,437 m.
+  - keys: [wikidata:Q15118243, geonames:1939605]
+    why: >-
+      Mount Leber and Leber (Berg) (Timor): one name with and without a word for mountain, 60
+      m apart (1,408 m and 1,413 m).
+  - keys: [geonames:1936994, geonames:1945770]
+    why: >-
+      Mount Surolau and Foho Surolau (Timor): one name with and without a word for mountain,
+      at one point, both 1,338 m.
+  - keys: [geonames:1939712, wikidata:Q25379906]
+    why: >-
+      Mount Ucecai and Lolo Ucecai (Timor): one name with and without a word for mountain, 100
+      m apart, both 1,163 m.
+  - keys: [wikidata:Q17265551, geonames:1639847]
+    why: >-
+      Nuaf Puas and Puas (Timor): one name with and without a word for mountain, at one point
+      (1,117 m and 1,121 m); nuaf, mountain.
+  - keys: [wikidata:Q2034732, geonames:1946123]
+    why: >-
+      Gunung Ossola and Ossouala (Berg) (Timor): two spellings of one name, at one point
+      (1,080 m and 1,083 m).
+  - keys: [geonames:1945922, geonames:1946282]
+    why: >-
+      Gunung Lacoluhu and Gunung Lacoloho (Timor): two spellings of one name, 70 m apart, both
+      788 m.
+  - keys: [geonames:1939864, geonames:1628910]
+    why: >-
+      Samoro and Foho Samono (Timor): two spellings of one name, at one point (700 m and 702
+      m).
+  - keys: [geonames:1936662, geonames:1945742]
+    why: >-
+      Mount Kosabauk and Foho Kasabauk (Timor): two spellings of one name, 60 m apart, both
+      371 m.
+  - keys: [geonames:1938067, wikidata:Q112876535]
+    why: >-
+      Foho Hatocmelalu and Halocmelalu (Timor): two spellings of one name, 80 m apart.
+  - keys: [geonames:7554985, geonames:1777518]
+    why: >-
+      Gunung Cantik and Gunung Centuk (Titiwangsa Mountains): two spellings of one name, 60 m
+      apart; only one has a height, 1,806 m.
+  - keys: [geonames:11255531, geonames:11255436]
+    why: >-
+      Tsor and Dzor (Tsaghkunyats Mountains): two spellings of one name, at one point; only
+      one has a height, 2,629 m.
+  - keys: [geonames:1519453, wikidata:Q12560641]
+    why: >-
+      Pik Sayramskiy and Sairam peak (Ugam Range): two spellings of one name, 60 m apart.
+  - keys: [geonames:1637499, geonames:1757105]
+    why: >-
+      Gunong Lobang Ribut and Goenoeng Lobang Riboet (Upper Kapuas Mountains): two spellings
+      of one name, at one point; Dutch spelling (Goenoeng, Riboet).
+  - keys: [geonames:7669394, geonames:6728558]
+    why: >-
+      Song Shan and SonShan (Western Foothills): two spellings of one name, 20 m apart (971 m
+      and 989 m).
+  - keys: [geonames:1422608, wikidata:Q8553132]
+    why: >-
+      Koh e Haj e Kushtah and Kuh-e Hadschi-ye Koschte (Afghanistan) (Western Hindu Kush
+      (nn)): two spellings of one name, at one point, both 2,158 m; German transliteration
+      (Hadschi, Koschte).
+  - keys: [wikidata:Q5348985, geonames:1671189]
+    why: >-
+      Baxian Shan and Eight Immortals Mountain (Xueshan): one mountain under names in two
+      languages, 10 m apart (2,364 m and 2,366 m); Baxian Shan and Eight Immortals Mountain
+      (八仙山).
+  - keys: [geonames:6677640, wikidata:Q3322129]
+    why: >-
+      Fuding Feng (复鼎峰), Mount Taimu's main peak, at its point and height (917 m); GeoNames
+      lists Tamu Shan among Fuding Feng's names.
+  - keys: [geonames:1894203, geonames:1979059]
+    why: >-
+      Baegyangsan and Paegyang-san (Yeongnam Alps): two spellings of one name, 50 m apart;
+      only one has a height, 642 m.
+  - keys: [geonames:1894846, wikidata:Q12595747]
+    why: >-
+      Munsusan and Munsusan, Ulsan (Yeongnam Alps): one name listed twice, 70 m apart, both
+      600 m.
+  - keys: [wikidata:Q12608776, geonames:11111950]
+    why: >-
+      Yongcheonsan and a Wikidata item labelled only in Japanese, 龍天山 (Yeongnam Alps): one
+      name in two scripts or languages, 70 m apart; only one has a height, 545 m.
+  - keys: [wikidata:Q489229, geonames:11065541]
+    why: >-
+      Geumosan (금오산), the highest peak of Namsan (Gyeongju), 50 m from its item's point;
+      Wikidata lists 금오봉 (Geumobong) among Namsan's aliases.
+  - keys: [wikidata:Q97350786, geonames:6725112]
+    why: >-
+      Sancha Feng and Sancha Peak of Yushan South Mountain (玉山南山三叉峰), 10 m apart.
+  - keys: [geonames:389250, geonames:11211726]
+    why: >-
+      Yerablur (Armenian) and Gora Uchtapa (Azerbaijani), both "three hills", at one point;
+      GeoNames lists Gora Uchtapa among Yerablur's names; only one has a height, 2,124 m.
+  - keys: [geonames:1491412, wikidata:Q4409565]
+    why: >-
+      Gora Sokhchakh and Сахчах (Abakan Range): two spellings of one name, 440 m apart.
+  - keys: [geonames:316163, wikidata:Q6026643]
+    why: >-
+      Ahır Dağı and Mount Ahır (Ahir Mountains): one name with and without a word for
+      mountain, 340 m apart.
+  - keys: [wikidata:Q141280344, geonames:1851846]
+    why: >-
+      Shiratori-yama and a Wikidata item labelled only in Japanese, 白鳥山 (Akaishi Mountains):
+      one name in two scripts or languages, 130 m apart; only one has a height, 568 m;
+      Wikidata's 白鳥山 is Shiratori-yama.
+  - keys: [geonames:1249899, wikidata:Q4868555]
+    why: >-
+      Batgala (GeoNames) and Bible Rock, 190 m apart, both 670 m; GeoNames lists Bible Rock
+      and Batalegala among Batgala's names, Wikidata lists Batgala among Bible Rock's aliases.
+  - keys: [wikidata:Q3649091, geonames:12041143]
+    why: >-
+      Gora Rezakhokh and Резахох (Alevis K'edi Range): one name in two scripts or languages,
+      120 m apart; only one has a height, 3,285 m.
+  - keys: [wikidata:Q135640045, geonames:12055445]
+    why: >-
+      Har Shaqed and Mount Shaked (Anti-Lebanon Mountains): two spellings of one name, 380 m
+      apart; only one has a height, 2,012 m.
+  - keys: [wikidata:Q135623618, geonames:12055421]
+    why: >-
+      Har Shalhavit and a Wikidata item labelled only in Hebrew, הר שלהבית (Anti-Lebanon
+      Mountains): one name in two scripts or languages, 260 m apart; only one has a height,
+      1,983 m.
+  - keys: [wikidata:Q132666818, geonames:12055452]
+    why: >-
+      Har Namneman and a Wikidata item labelled only in Hebrew, הר נמנמן (Anti-Lebanon
+      Mountains): one name in two scripts or languages, 130 m apart; only one has a height,
+      1,642 m.
+  - keys: [geonames:273813, wikidata:Q140185561]
+    why: >-
+      Jabal Haouarta and a Wikidata item labelled only in Hebrew, ג'בל חוורתא (Anti-Lebanon
+      Mountains): one name in two scripts or languages, 180 m apart, both 1,409 m.
+  - keys: [geonames:12055465, wikidata:Q6919713]
+    why: >-
+      Har HaBatrim and Mount Betarim (Anti-Lebanon Mountains): two spellings of one name, 300
+      m apart.
+  - keys: [geonames:12055466, wikidata:Q6625989]
+    why: >-
+      Har Kaẖal and Mount Kahal (Anti-Lebanon Mountains): two spellings of one name, 150 m
+      apart.
+  - keys: [geonames:103392, wikidata:Q20414108]
+    why: >-
+      Jabal al Qahr and جبل القهر (Asir Mountains (nn)): one name in two scripts or languages,
+      210 m apart.
+  - keys: [geonames:1269214, wikidata:Q111913607]
+    why: >-
+      Jāpvo and Mount Japfu (Barail Range): two spellings of one name, 140 m apart.
+  - keys: [geonames:585943, wikidata:Q6589121]
+    why: >-
+      Xınalıq Dağı and a Wikidata item labelled only in Ukrainian, Хиналик (Bazarduzu Range):
+      one name in two scripts or languages, 480 m apart; only one has a height, 3,713 m.
+  - keys: [geonames:9073845, wikidata:Q25447573]
+    why: >-
+      Çürüklüktəpə Dağı and a Wikidata item labelled only in Ukrainian, Чурунліхтепе
+      (Bazarduzu Range): one name in two scripts or languages, 480 m apart; only one has a
+      height, 3,200 m.
+  - keys: [geonames:9073840, wikidata:Q56356042]
+    why: >-
+      Küpəl Dağı and a Wikidata item labelled only in Ukrainian, Купал (Bazarduzu Range): one
+      name in two scripts or languages, 320 m apart; only one has a height, 2,448 m.
+  - keys: [wikidata:Q10942222, geonames:1678260]
+    why: >-
+      Qilai Zhushan Nanfeng and Qilai South Peak (Central Mountain Range (nn)): two spellings
+      of one name, 120 m apart (3,327 m and 3,358 m); 䓫萊主山南峯 and 奇萊南峰: Qilai South Peak.
+  - keys: [wikidata:Q16378662, geonames:12045308]
+    why: >-
+      Gora Tsiteli and a Wikidata item labelled only in Georgian, წითელა (Central North
+      Caucasus (nn)): one name in two scripts or languages, 120 m apart; only one has a
+      height, 4,259 m; Tsitela (წითელა).
+  - keys: [wikidata:Q12866033, geonames:539581]
+    why: >-
+      Gora Kulaktau and a Wikidata item labelled only in Georgian, კულაკთაუ (Central North
+      Caucasus (nn)): one name in two scripts or languages, 110 m apart; only one has a
+      height, 4,143 m; Kulaktau (კულაკთაუ).
+  - keys: [wikidata:Q16377822, geonames:801486]
+    why: >-
+      Sharitau and a Wikidata item labelled only in Georgian, შარითაუ (Central North Caucasus
+      (nn)): one name in two scripts or languages, 180 m apart (3,689 m and 3,707 m); Sharitau
+      (შარითაუ).
+  - keys: [geonames:13445626, wikidata:Q2996559]
+    why: >-
+      Gora Adaykhokh and Adaj-Hoh (Central North Caucasus (nn)): two spellings of one name,
+      290 m apart.
+  - keys: [geonames:13388789, wikidata:Q27248011]
+    why: >-
+      Chŭng-san and a Wikidata item labelled only in Dutch, Chŭng-san (berg i Nordkorea,
+      Yanggang-do, lat 41,99, long 128,68) (Changbai Mountains (nn)): one name in two scripts
+      or languages, 360 m apart.
+  - keys: [wikidata:Q18338750, geonames:1855383]
+    why: >-
+      Ningyō-sen and a Wikidata item labelled only in Japanese, 人形仙 (Chugoku Mountains): one
+      name in two scripts or languages, 500 m apart; only one has a height, 1,004 m;
+      Wikidata's 人形仙 is Ningyō-sen.
+  - keys: [wikidata:Q11374717, geonames:1857914]
+    why: >-
+      Kyōragi San and a Wikidata item labelled only in Japanese, 京羅木山 (Chugoku Mountains): one
+      name in two scripts or languages, 210 m apart; only one has a height, 473 m; Wikidata's
+      京羅木山 is Kyōragi-san.
+  - keys: [geonames:6381238, wikidata:Q19943619]
+    why: >-
+      Mountain Lowe and a Wikidata item labelled only in Indonesian, Lawe (Dieng Plateau): two
+      spellings of one name, 280 m apart; only one has a height, 891 m.
+  - keys: [geonames:2122369, wikidata:Q4338691]
+    why: >-
+      Sopka Ostraya and Острая (гора, Камчатский край) (Eastern Range): one name in two
+      scripts or languages, 340 m apart; only one has a height, 764 m.
+  - keys: [wikidata:Q2166121, geonames:10329117]
+    why: >-
+      Raunthi and Ronti (Garhwal Himalaya (nn)): two spellings of one name, 140 m apart; only
+      one has a height, 6,063 m.
+  - keys: [geonames:2045357, wikidata:Q27253190]
+    why: >-
+      Omu-san and a Wikidata item labelled only in Dutch, Ŏmu-san (Hamgyong Mountains): one
+      name in two scripts or languages, 340 m apart; only one has a height, 1,644 m.
+  - keys: [geonames:13589492, wikidata:Q16371881]
+    why: >-
+      Madatapa (tapa, hill) and Mada (მადა; Turkish Mada Dağı), 170 m apart, 2,714 and 2,713
+      m.
+  - keys: [geonames:278402, wikidata:Q21579326]
+    why: >-
+      Er Rouaïmât and a Wikidata item labelled only in Dutch, Er Rouaïmât (Jebel Liban): one
+      name in two scripts or languages, 320 m apart.
+  - keys: [geonames:1843096, wikidata:Q22972712]
+    why: >-
+      Kapchang-san and Gapjangsan (Jiri Massif): two spellings of one name, 160 m apart, both
+      806 m.
+  - keys: [wikidata:Q5316834, wikidata:Q27266897]
+    why: >-
+      a Wikidata item labelled only in Dutch, Turyun-san and Duryunsan (Jiri Massif): two
+      spellings of one name, 170 m apart; only one has a height, 700 m; Duryunsan (頭輪山) and
+      Turyun-san, one name romanised two ways.
+  - keys: [wikidata:Q7479425, geonames:293925]
+    why: >-
+      Har Peqi‘in and a Wikidata item labelled only in Hebrew, הר פקיעין (Judaean Mountains):
+      one name in two scripts or languages, 230 m apart; only one has a height, 886 m.
+  - keys: [wikidata:Q12019088, geonames:8135690]
+    why: >-
+      Har Tsadoq and a Wikidata item labelled only in Dutch, Har Cadok (Judaean Mountains):
+      one name in two scripts or languages, 260 m apart; only one has a height, 833 m.
+  - keys: [wikidata:Q12019139, geonames:386436]
+    why: >-
+      Har Kishor and a Wikidata item labelled only in Dutch, Har Kišor (Judaean Mountains):
+      one name in two scripts or languages, 240 m apart; only one has a height, 741 m.
+  - keys: [wikidata:Q12019166, geonames:8134548]
+    why: >-
+      Har Pu‘a and a Wikidata item labelled only in Dutch, Har Pu'a (Judaean Mountains): one
+      name in two scripts or languages, 230 m apart; only one has a height, 700 m.
+  - keys: [wikidata:Q12019067, geonames:8134462]
+    why: >-
+      Har ‘Akhbera and a Wikidata item labelled only in Dutch, Har Akbara (Judaean Mountains):
+      one name in two scripts or languages, 330 m apart; only one has a height, 637 m.
+  - keys: [wikidata:Q12048843, geonames:9193540]
+    why: >-
+      Ramat ‘Alma and a Wikidata item labelled only in Dutch, Ramat Alma (Judaean Mountains):
+      one name in two scripts or languages, 370 m apart; only one has a height, 626 m.
+  - keys: [wikidata:Q12019175, geonames:9193703]
+    why: >-
+      Har Sar Shalom and a Wikidata item labelled only in Dutch, Har Sar Šalom (Judaean
+      Mountains): one name in two scripts or languages, 240 m apart; only one has a height,
+      616 m.
+  - keys: [wikidata:Q12019070, geonames:8264448]
+    why: >-
+      Har Allon and a Wikidata item labelled only in Hebrew, הר אלון (Judaean Mountains): one
+      name in two scripts or languages, 220 m apart; only one has a height, 515 m.
+  - keys: [wikidata:Q140438422, geonames:386287]
+    why: >-
+      Har Livnim and a Wikidata item labelled only in Hebrew, הר ליבנים (Judaean Mountains):
+      one name in two scripts or languages, 190 m apart; only one has a height, 425 m.
+  - keys: [wikidata:Q3891235, geonames:9185085]
+    why: >-
+      Misutaka Yama and Mount Osutaka (Kantō Mountains): two spellings of one name, 250 m
+      apart; only one has a height, 1,639 m; Misutaka Yama (GeoNames) and Mount Osutaka: two
+      readings of 御巣鷹山, which GeoNames lists among Misutaka Yama's names.
+  - keys: [geonames:865654, wikidata:Q20621480]
+    why: >-
+      Gora Kaydzhany and Кайджаны (Khokh Range): one name in two scripts or languages, 120 m
+      apart; only one has a height, 3,914 m.
+  - keys: [geonames:1852983, wikidata:Q3695989]
+    why: >-
+      Mount Sanjō (Sanjōgatake, 山上ヶ岳) and Mount Ōmine (大峰山), 110 m apart, both 1,719 m;
+      Wikidata's Russian alias of Mount Ōmine is Сандзёдакэ (Sanjōdake).
+  - keys: [wikidata:Q20044951, geonames:2113693]
+    why: >-
+      Jōbon San and a Wikidata item labelled only in Japanese, 上品山 (Kitakami Mountains): one
+      name in two scripts or languages, 160 m apart; only one has a height, 466 m; Wikidata's
+      上品山 is Jōbon-san.
+  - keys: [wikidata:Q11477202, geonames:1858489]
+    why: >-
+      Kuenohira Yama and a Wikidata item labelled only in Japanese, 崩平山 (Kyushu Mountains):
+      one name in two scripts or languages, 270 m apart; only one has a height, 1,288 m;
+      Wikidata's 崩平山 is Kuenohira-yama.
+  - keys: [wikidata:Q11644303, geonames:1847967]
+    why: >-
+      Shutendōji Yama and a Wikidata item labelled only in Japanese, 酒呑童子山 (Kyushu Mountains):
+      one name in two scripts or languages, 190 m apart; only one has a height, 1,180 m;
+      Wikidata's 酒呑童子山 is Shutendōji-yama.
+  - keys: [wikidata:Q11621900, geonames:1858316]
+    why: >-
+      Kurata Yama and a Wikidata item labelled only in Japanese, 蔵多山 (Kyushu Mountains): one
+      name in two scripts or languages, 190 m apart; only one has a height, 475 m; Wikidata's
+      蔵多山 is Kurata-yama.
+  - keys: [geonames:128560, wikidata:Q5703678]
+    why: >-
+      Kūh-e Karkasīn and a Wikidata item labelled only in Persian, قله کرکس (Küh-e Alvand):
+      one name in two scripts or languages, 110 m apart; only one has a height, 2,946 m; Kūh-e
+      Karkasīn and قله کرکس (Karkas peak).
+  - keys: [wikidata:Q5304983, geonames:10316290]
+    why: >-
+      Ḍrāgmorpā and Dragmarpo Ri (Langtang Himalaya): two spellings of one name, 270 m apart;
+      only one has a height, 6,599 m.
+  - keys: [wikidata:Q16371564, geonames:12044773]
+    why: >-
+      Gora Lagora and a Wikidata item labelled only in Georgian, ლაღორა (Lechkum Mountains):
+      one name in two scripts or languages, 110 m apart; only one has a height, 3,152 m;
+      Lagora (ლაღორა).
+  - keys: [geonames:167719, wikidata:Q21591731]
+    why: >-
+      Dārmiq Dāgh and a Wikidata item labelled only in Turkish, Darımıkdağı Tepesi (Limestone
+      Massif): two spellings of one name, 180 m apart.
+  - keys: [geonames:1608720, wikidata:Q27437475]
+    why: >-
+      Khao Miang and a Wikidata item labelled only in Swedish, Khao Miang (bergstopp) (Luang
+      Prabang Range (nn)): one name in two scripts or languages, 140 m apart; only one has a
+      height, 1,822 m.
+  - keys: [wikidata:Q11463253, geonames:1858917]
+    why: >-
+      Ko-manago-yama and Mount Komanako (Mikuni Mountains): two spellings of one name, 190 m
+      apart; only one has a height, 2,323 m; 小真名子山 (Komanako-yama).
+  - keys: [geonames:1859571, wikidata:Q11675837]
+    why: >-
+      Keichō-zan and 雞頂山 (Mikuni Mountains): one name in two scripts or languages, 360 m
+      apart, both 1,765 m; Wikidata's 雞頂山 is Keichō-zan.
+  - keys: [geonames:101595, wikidata:Q30342508]
+    why: >-
+      Jabal Ţimīyah and a Wikidata item labelled only in Cebuano, Jabal Ţimīyah (Najd (nn)):
+      one name in two scripts or languages, 320 m apart.
+  - keys: [geonames:7779139, wikidata:Q4103674]
+    why: >-
+      Gora Bargilam and Варгилам (North Eastern Caucasus (nn)): two spellings of one name, 280
+      m apart; only one has a height, 2,015 m.
+  - keys: [geonames:11982468, wikidata:Q20076021]
+    why: >-
+      Gora Gumtsydag and a Wikidata item labelled only in Ukrainian, Гумцидаг (North Eastern
+      Caucasus (nn)): one name in two scripts or languages, 130 m apart.
+  - keys: [geonames:11982473, wikidata:Q20076018]
+    why: >-
+      Gora Gul’penkala and a Wikidata item labelled only in Ukrainian, Гульпенкала (North
+      Eastern Caucasus (nn)): one name in two scripts or languages, 320 m apart.
+  - keys: [wikidata:Q16668740, geonames:12253639]
+    why: >-
+      Kumba and Кумба (Northern Urals): one name in two scripts or languages, 130 m apart;
+      only one has a height, 921 m.
+  - keys: [wikidata:Q114672292, geonames:8519960]
+    why: >-
+      Takada Ōdake and a Wikidata item labelled only in Japanese, 高田大岳 (Ou Mountains): one
+      name in two scripts or languages, 110 m apart; only one has a height, 1,559 m;
+      Wikidata's 高田大岳 is Takada-ōdake.
+  - keys: [wikidata:Q17214100, geonames:2128850]
+    why: >-
+      Nuidōishi-yama and a Wikidata item labelled only in Japanese, 縫道石山 (Ou Mountains): one
+      name in two scripts or languages, 470 m apart; only one has a height, 626 m; Wikidata's
+      縫道石山 is Nuidōishi-yama.
+  - keys: [geonames:447743, wikidata:Q26845439]
+    why: >-
+      Gird-a Sūr and كرده سور (Qandil Mountains): one name in two scripts or languages, 190 m
+      apart; only one has a height, 2,194 m.
+  - keys: [geonames:2042488, wikidata:Q12593995]
+    why: >-
+      Rangnim-san and Mount Langlim (Rangnim Mountains): two spellings of one name, 310 m
+      apart; only one has a height, 2,186 m; Rangnim-san, Nangnim-san and Langlim: 낭림산
+      romanised three ways, all among GeoNames' names for it.
+  - keys: [geonames:2041181, wikidata:Q27262045]
+    why: >-
+      Sarang-bong and a Wikidata item labelled only in Swedish, Sarang-bong (bergstopp i
+      Nordkorea, lat 41,00, long 126,93) (Rangnim Mountains): one name in two scripts or
+      languages, 210 m apart.
+  - keys: [wikidata:Q97138930, geonames:1862869]
+    why: >-
+      Nisshō Dake and Mount Hideri (Ryohaku Mountains): two spellings of one name, 160 m
+      apart; only one has a height, 1,751 m; Nisshō Dake (GeoNames) and Mount Hideri: two
+      readings of 日照岳; GeoNames lists Hideri-dake and 日照岳 among its names.
+  - keys: [wikidata:Q11355488, geonames:1853041]
+    why: >-
+      Sambōiwa-dake and Mount Sanpōiwa (Ryohaku Mountains): two spellings of one name, 180 m
+      apart; only one has a height, 1,736 m.
+  - keys: [wikidata:Q106641435, wikidata:Q139713896]
+    why: >-
+      Pik 100 years Russian Geographical Society and Пик 100 лет РГО (Sary Jaz Mountains): one
+      name in two scripts or languages, 100 m apart; only one has a height, 6,180 m.
+  - keys: [wikidata:Q11533676, geonames:1859911]
+    why: >-
+      Kashiwara Yama and a Wikidata item labelled only in Japanese, 柏原山 (Shikoku Mountains):
+      one name in two scripts or languages, 350 m apart; only one has a height, 569 m;
+      Wikidata's 柏原山 is Kashiwara-yama.
+  - keys: [wikidata:Q11528163, geonames:9197283]
+    why: >-
+      Higashiryūō Zan and a Wikidata item labelled only in Japanese, 東竜王山 (Shikoku Mountains):
+      one name in two scripts or languages, 200 m apart; only one has a height, 408 m;
+      Wikidata's 東竜王山 is Higashiryūō-zan.
+  - keys: [wikidata:Q16723122, geonames:12788473]
+    why: >-
+      Gora Yako-Yani and Яко-Яни (Sikhote-Alin (nn)): one name in two scripts or languages,
+      120 m apart; only one has a height, 1,690 m.
+  - keys: [geonames:12531605, wikidata:Q4428426]
+    why: >-
+      Gora Solontsovaya and Solontsovsky (paleovolcano) (Sikhote-Alin (nn)): two spellings of
+      one name, 300 m apart.
+  - keys: [geonames:12583196, wikidata:Q16683786]
+    why: >-
+      Gora Ostraya and Острая (Sikhote-Alin (nn)): one name in two scripts or languages, 210 m
+      apart.
+  - keys: [geonames:12583225, wikidata:Q13667722]
+    why: >-
+      Gora Sputnik and Спутник (гора) (Sikhote-Alin (nn)): one name in two scripts or
+      languages, 280 m apart.
+  - keys: [geonames:6798039, wikidata:Q12608663]
+    why: >-
+      Yongdu-san and a Wikidata item labelled only in Japanese, 龍頭山 (Sobaek Mountains (nn)):
+      one name in two scripts or languages, 150 m apart, both 871 m.
+  - keys: [wikidata:Q16378677, geonames:12044902]
+    why: >-
+      Gora Tsitelmta and a Wikidata item labelled only in Georgian, წითელი მთა (South Central
+      Caucasus (nn)): one name in two scripts or languages, 120 m apart; only one has a
+      height, 2,691 m; Tsiteli Mta (წითელი მთა).
+  - keys: [geonames:12041144, wikidata:Q131422075]
+    why: >-
+      Gora Kaukom and Qæwkom (South Central Caucasus (nn)): two spellings of one name, 170 m
+      apart.
+  - keys: [geonames:8723219, wikidata:Q25447556]
+    why: >-
+      Gora Tyurpyakhdere and a Wikidata item labelled only in Ukrainian, Тюрпяхдере (South
+      Eastern Caucasus (nn)): one name in two scripts or languages, 170 m apart; only one has
+      a height, 2,954 m.
+  - keys: [geonames:801262, wikidata:Q25447570]
+    why: >-
+      Gora Chereke and a Wikidata item labelled only in Ukrainian, Череке (South Eastern
+      Caucasus (nn)): one name in two scripts or languages, 120 m apart; only one has a
+      height, 2,383 m.
+  - keys: [geonames:9887951, wikidata:Q25447576]
+    why: >-
+      Çatırdağ and a Wikidata item labelled only in Ukrainian, Чадур (South Eastern Caucasus
+      (nn)): one name in two scripts or languages, 360 m apart; only one has a height, 2,056
+      m.
+  - keys: [geonames:9888002, wikidata:Q25447577]
+    why: >-
+      Qalpirəquayu Dağı and a Wikidata item labelled only in Ukrainian, Ялпіракуї (South
+      Eastern Caucasus (nn)): one name in two scripts or languages, 200 m apart; only one has
+      a height, 1,570 m.
+  - keys: [geonames:9517654, wikidata:Q25447566]
+    why: >-
+      Yarıdağ and a Wikidata item labelled only in Ukrainian, Яридаг (South Eastern Caucasus
+      (nn)): one name in two scripts or languages, 200 m apart; only one has a height, 1,458
+      m.
+  - keys: [geonames:8724238, wikidata:Q25447555]
+    why: >-
+      Cütağac Dağı and a Wikidata item labelled only in Ukrainian, Чутьагач (South Eastern
+      Caucasus (nn)): one name in two scripts or languages, 140 m apart; only one has a
+      height, 1,419 m.
+  - keys: [geonames:9890390, wikidata:Q25447596]
+    why: >-
+      Çildağ and a Wikidata item labelled only in Ukrainian, Чилдаг (South Eastern Caucasus
+      (nn)): one name in two scripts or languages, 190 m apart; only one has a height, 1,061
+      m.
+  - keys: [geonames:9887877, wikidata:Q25447579]
+    why: >-
+      Gora Chilyagirdag and a Wikidata item labelled only in Ukrainian, Чилягірдаг (South
+      Eastern Caucasus (nn)): one name in two scripts or languages, 210 m apart; only one has
+      a height, 960 m.
+  - keys: [geonames:11980278, wikidata:Q20076016]
+    why: >-
+      Quzudağ and Гуздаг (South Eastern Caucasus (nn)): one name in two scripts or languages,
+      490 m apart.
+  - keys: [geonames:1887245, wikidata:Q97230647]
+    why: >-
+      Mountain Pesawaran and a Wikidata item labelled only in Indonesian, Gunung Pesawaran
+      (South Sumatra Highlands): one name in two scripts or languages, 230 m apart; only one
+      has a height, 1,662 m.
+  - keys: [geonames:572875, wikidata:Q125188019]
+    why: >-
+      Gora Bol'shoy Shatak (Russian) and Оло Шатаҡ (Bashkir), both "Great Shatak", 450 m
+      apart.
+  - keys: [wikidata:Q2581201, geonames:2123750]
+    why: >-
+      Vulkan Leytungey and Leutongey (Sredinny Range): two spellings of one name, 120 m apart;
+      only one has a height, 1,333 m.
+  - keys: [geonames:6793411, wikidata:Q8528626]
+    why: >-
+      Chang-san and Jangsan (Gangwon) (T'aeback-Sanmaek (nn)): two spellings of one name, 240
+      m apart (1,409 m and 1,408 m).
+  - keys: [wikidata:Q4849457, geonames:1839427]
+    why: >-
+      Pakchi-san and Bakjisan (T'aeback-Sanmaek (nn)): two spellings of one name, 210 m apart
+      (1,391 m and 1,394 m).
+  - keys: [geonames:1835119, wikidata:Q12591468]
+    why: >-
+      Daeryongsan and a Wikidata item labelled only in Japanese, 大龍山 (T'aeback-Sanmaek (nn)):
+      one name in two scripts or languages, 110 m apart, both 899 m.
+  - keys: [wikidata:Q5517680, geonames:9866515]
+    why: >-
+      Gakheulbong and Gakkeulsan (T'aeback-Sanmaek (nn)): one name with and without a word for
+      mountain, 450 m apart; only one has a height, 838 m.
+  - keys: [geonames:1845389, wikidata:Q11274087]
+    why: >-
+      Ch'orok-pong and 草绿峰 (T'aeback-Sanmaek (nn)): one name in two scripts or languages, 190
+      m apart (531 m and 528 m).
+  - keys: [geonames:13529141, wikidata:Q27245837]
+    why: >-
+      Ch'amnamujŏng and a Wikidata item labelled only in Korean, 참나무정 (T'aeback-Sanmaek (nn)):
+      one name in two scripts or languages, 430 m apart.
+  - keys: [wikidata:Q140320768, geonames:8718616]
+    why: >-
+      Kūh-e Kālāhū and Kalu (Takht-e Suleyman Massif): two spellings of one name, 110 m apart;
+      only one has a height, 4,412 m.
+  - keys: [wikidata:Q109041928, wikidata:Q16048629]
+    why: >-
+      Kuh-e Aq Dagh and a Wikidata item labelled only in Persian, قله آق‌داغ (Talysh Mountains
+      (nn)): one name in two scripts or languages, 130 m apart.
+  - keys: [geonames:7894380, wikidata:Q28824592]
+    why: >-
+      Bujia and Bu’gyai Kangri (Tanggula Mountains (nn)): two spellings of one name, 360 m
+      apart.
+  - keys: [geonames:1946649, wikidata:Q123416184]
+    why: >-
+      Gunung Maneu and Maneo (Timor): two spellings of one name, 300 m apart (1,135 m and
+      1,133 m).
+  - keys: [geonames:389364, wikidata:Q16394028]
+    why: >-
+      Gora Muradoar and Mooradasar (Vardenis Mountains): two spellings of one name, 240 m
+      apart, both 3,214 m.
+  - keys: [geonames:7103996, wikidata:Q71524804]
+    why: >-
+      Gunung Bongsu and Bungsu (West Sumatra Highlands): two spellings of one name, 450 m
+      apart (1,254 m and 1,253 m).
+  - keys: [wikidata:Q16162652, geonames:1979385]
+    why: >-
+      Gudeoksan and a Wikidata item labelled only in Korean, 구덕산 (Yeongnam Alps): one name in
+      two scripts or languages, 460 m apart; only one has a height, 565 m.
+  - keys: [wikidata:Q31307517, geonames:11103838]
+    why: >-
+      Uşaqlı Dağı and Ushagly (Zangezur Mountains): two spellings of one name, 180 m apart;
+      only one has a height, 1,429 m.
+  - keys: [geonames:104448, wikidata:Q12245761]
+    why: >-
+      Jabal Mana' (جبل مانع) and منعاء (Mana'a), 710 m apart, both 2,782 m.
+  - keys: [wikidata:Q1544371, geonames:12534298]
+    why: >-
+      Great Trango (GeoNames, 6,286 m) and Great Trango Tower (Wikidata, 6,287 m), 1.9 km
+      apart.
+  - keys: [geonames:12119105, wikidata:Q16176952]
+    why: >-
+      Chŏngil-bong (GeoNames) and Jong-il Peak, both 1,798 m, 840 m apart.
+  - keys: [geonames:1637824, wikidata:Q2729991]
+    why: >-
+      Lewotobi (the twin volcano, 1,703 m, at a point rounded to whole minutes) and Ile
+      Lewotobi Perempuan, its higher summit (1,703 m), 2.3 km apart; Wikidata lists Lewotobi
+      Perempuan among Lewotobi's aliases.
+  - keys: [geonames:1645001, wikidata:Q385596]
+    why: >-
+      Ilin Egon and Mount Egon (Flores): one name with and without a word for mountain, 1.1 km
+      apart, both 1,703 m; ilin, mountain.
+  - keys: [geonames:1651571, wikidata:Q455404]
+    why: >-
+      Buku Amasing and Amasing Hill (Halmahera): one name with and without a word for
+      mountain, 930 m apart, both 1,030 m; buku, mountain.
+  - keys: [geonames:2044812, wikidata:Q708609]
+    why: >-
+      Ch'ilbo-san (GeoNames) and Chilbosan, both 1,103 m, 1.6 km apart.
+  - keys: [geonames:8667726, wikidata:Q12779170]
+    why: >-
+      Washiba-Kumonotaira, the volcano, at the height of Mount Washiba, its summit (2,924 m),
+      1.2 km apart.
+  - keys: [geonames:70907, wikidata:Q3481209]
+    why: >-
+      Jabal Shahārat al Amīr (GeoNames, 2,600 m) and Shaharah (2,600 m, 18 sitelinks), 760 m
+      apart: one mountain, full and short name.
+  - keys: [geonames:1834449, wikidata:Q19939702]
+    why: >-
+      Deoktaesan (GeoNames, 1,113 m) and Wikidata's 덕태산 (徳泰山), 1,113 m, 1.7 km apart.
+  - keys: [geonames:1923027, wikidata:Q8533780]
+    why: >-
+      Baegamsan (GeoNames) and Baegamsan (Jeolla), both 742 m, 1.7 km apart.
+  - keys: [geonames:6887762, wikidata:Q4858427]
+    why: >-
+      Parang-san and Barangsan, both 555 m, 1.9 km apart (Wikidata's point rounded).
+  - keys: [geonames:1456995, wikidata:Q16891589]
+    why: >-
+      Gow Kush and Gaw Kush (Wardak) (Khakbad Ghar): two spellings of one name, 660 m apart,
+      both 2,779 m.
+  - keys: [geonames:1631370, wikidata:Q12773636]
+    why: >-
+      Perbakti-Gagak, the volcanic complex, at the height of Gunung Perbakti, its summit
+      (1,699 m), 820 m apart.
+  - keys: [geonames:1836071, wikidata:Q482720]
+    why: >-
+      Songni-san (GeoNames, on the summit) and Songnisan (Wikidata, point rounded to whole
+      minutes), both 1,058 m, 2.8 km apart.
+  - keys: [wikidata:Q5620596, geonames:6794883]
+    why: >-
+      Guryongsan and Guryongsan (Gyeongsangbuk-do) (T'aeback-Sanmaek (nn)): one name listed
+      twice, 1.1 km apart (1,344 m and 1,346 m).
+  - keys: [geonames:6808060, wikidata:Q5259968]
+    why: >-
+      both 1,071 m, 2.45 km apart.
+  - keys: [geonames:1845613, wikidata:Q8528356]
+    why: >-
+      Jongjasan and Jongjasan (Gyeonggi), both 877 m, 900 m apart.
+  - keys: [wikidata:Q5091636, geonames:1896644]
+    why: >-
+      Cheonggye-san (GeoNames) and Cheonggyesan (Gwacheon/Seongnam), 1.8 km apart (583 m and
+      620 m).
+  - keys: [wikidata:Q13609916, geonames:1949592]
+    why: >-
+      Kyeryong-san and Gyeryongsan (South Gyeongsang Province) (T'aeback-Sanmaek (nn)): two
+      spellings of one name, 710 m apart (555 m and 566 m).
+  - keys: [geonames:1838695, wikidata:Q625677]
+    why: >-
+      Pugak-san and Bugaksan, both 342 m, 1.7 km apart.
+  - keys: [geonames:1645478, wikidata:Q16004150]
+    why: >-
+      Foho Diatuto and Mount Diatuto (Timor): one name with and without a word for mountain,
+      570 m apart, both 1,732 m.
+  - keys: [geonames:1779019, wikidata:Q12687236]
+    why: >-
+      Mount Bieh and a Wikidata item labelled only in Indonesian, Gunung Bieh (Titiwangsa
+      Mountains): one name in two scripts or languages, 910 m apart, both 2,073 m.
+  - keys: [geonames:389203, wikidata:Q31306554]
+    why: >-
+      Göydağ (Azerbaijani label), 610 m apart, 2,720 and 2,710 m.
+  - keys: [geonames:1717343, wikidata:Q118445172]
+    why: >-
+      Cleopatra Needle (GeoNames, 1,602 m) and Cleopatra's Needle (Wikidata, no height), 1.7
+      km apart.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -6334,6 +9656,109 @@ not_a_peak:
       300 m; the rounded point lies on its slope, 1,950 m); kept, the item would show 1,949 m
       as the merged peak's height and name it Zapalla. GeoNames' record stays, merged
       (same_peak).
+  # Clean-up 2026-10-06, asia-dupes: ranges, volcanic groups and plateaus filed as peaks (dropped
+  # where the record is the range itself, as Europe's, ADR 0011 stage 2), passes, a protected area
+  # and a forest reserve, found among the lesser-peak duplicate pairs.
+  - key: wikidata:Q16893757
+    why: >-
+      Kushi (Mountains) (Wikidata, 2,349 m), the range, 30 m from GeoNames' Kūshi (2,326 m),
+      which stays. Dropped where the record is the range itself, as Europe's (ADR 0011 stage
+      2); merged, the peak would be named after the range.
+  - key: wikidata:Q12231710
+    why: >-
+      Fifa Mountains (Wikidata, the range, no height), 1.1 km from GeoNames' Jabal Fayfā',
+      which stays. Dropped where the record is the range itself, as Europe's (ADR 0011 stage
+      2).
+  - key: wikidata:Q11442517
+    why: >-
+      Tenshi Mountains (Wikidata, 1,946 m), the range, at the point of its peak Tenshiga Take
+      (GeoNames, 1,330 m, 100 m away), which stays: the range record would draw a range as a
+      peak and give Tenshiga Take the range's height. Dropped as Asia's Guancen Mountains (ADR
+      0010 stage 3).
+  - key: wikidata:Q16871440
+    why: >-
+      Tobhata Mountains (Wikidata, the range, no height), 1.1 km from GeoNames' Tobhata Uul,
+      which stays. Dropped where the record is the range itself, as Europe's (ADR 0011 stage
+      2).
+  - key: wikidata:Q11574831
+    why: >-
+      Wikidata's 生石高原 (the Oishi plateau, filed as a mountain), 80 m from GeoNames' Oishiga
+      Mine, its top, which stays. Not a peak.
+  - key: wikidata:Q11366434
+    why: >-
+      Wikidata's 中津山地 (the Nakatsu Mountains), the range, at the point and height of its
+      summit Mount Bukka (747 m), which stays. Dropped as Asia's Guancen Mountains (ADR 0010
+      stage 3).
+  - key: wikidata:Q18391348
+    why: >-
+      Mounts Palay-Palay–Mataas-na-Gulod Protected Landscape, a protected area filed as a
+      mountain, at the point of Mount Pico de Loro, which stays. Not a peak (as Europe's
+      non-summits, ADR 0011 stage 2).
+  - key: geonames:303762
+    why: >-
+      Nurhak Dağları (GeoNames, "the Nurhak Mountains", the range), 100 m from Wikidata's
+      Mount Nurhak, which stays. Dropped where the record is the range itself, as Europe's
+      (ADR 0011 stage 2).
+  - key: geonames:1738436
+    why: >-
+      "Hutan Rizab Hulu Gombak", a forest reserve's name filed as a mountain, at the point of
+      Bukit Tantelawan, which stays. Not a peak (as Europe's non-summits, ADR 0011 stage 2).
+  - key: wikidata:Q25017802
+    why: >-
+      The Wikidata item of GeoNames 1738436 (the forest reserve), made by a bot.
+  - key: wikidata:Q123676032
+    why: >-
+      Cemalverdi Mountains (Wikidata, a range, no height), 40 m from GeoNames' Top Dağı, which
+      stays: a range filed as a point without height among its summits, dropped as Europe's
+      (ADR 0011 stage 2).
+  - key: wikidata:Q11352773
+    why: >-
+      Ipponsugi Pass (一本杉峠), a mountain pass filed as a mountain, 470 m from Mount Maruyama,
+      which stays. Not a peak (as Europe's saddles, ADR 0011 stage 2).
+  - key: wikidata:Q11517493
+    why: >-
+      Asahi Pass (朝日峠), a mountain pass filed as a mountain, 400 m from Wikidata's 朝日山, which
+      stays. Not a peak (as Europe's saddles, ADR 0011 stage 2).
+  - key: wikidata:Q18816911
+    why: >-
+      Суганский хребет (the Sugan Range), a range filed as a point without height among its
+      summits (410 m from Pik Schewtschenko), dropped as Europe's (ADR 0011 stage 2).
+  - key: wikidata:Q23925939
+    why: >-
+      Yufu-Tsurumi, the volcanic group (no height, 0 sitelinks), at Mount Yufu's point, which
+      stays: a group filed as a point without height among its summits, dropped as Europe's
+      ranges (ADR 0011 stage 2).
+  - key: wikidata:Q61076917
+    why: >-
+      Çimen Mountains (Wikidata, the range, no height), 290 m from GeoNames' Çimen Dağı, which
+      stays. Dropped where the record is the range itself, as Europe's (ADR 0011 stage 2).
+  - key: wikidata:Q11587632
+    why: >-
+      Hafuguchi Pass, a mountain pass filed as a mountain, 410 m from Mount Maeomuro, which
+      stays. Not a peak (as Europe's saddles, ADR 0011 stage 2).
+  - key: wikidata:Q11354741
+    why: >-
+      Sangoku Pass (三國峠), a mountain pass filed as a mountain, 120 m from 生藤山 (Mount Shōtō),
+      which stays. Not a peak (as Europe's saddles, ADR 0011 stage 2).
+  - key: wikidata:Q575665
+    why: >-
+      Tatun Volcano Group (Wikidata, the group, no height), 180 m from Qixingshan, its highest
+      peak, which stays: a group filed as a point without height among its summits, dropped as
+      Europe's ranges (ADR 0011 stage 2); merged, Qixingshan would take the group's name.
+  - key: wikidata:Q684628
+    why: >-
+      Тайваньские горы (Taiwan's mountains, a range item with no height) at a point rounded to
+      whole degrees (121, 24): a range filed as a point without height, dropped as Europe's
+      (ADR 0011 stage 2).
+  - key: wikidata:Q11435141
+    why: >-
+      Wikidata's 大川原高原 (the Ōkawara plateau, filed as a mountain, 1,020 m), 1.1 km from
+      Asahiga Maru (1,020 m), its top, which stays. Not a peak.
+  - key: wikidata:Q125305823
+    why: >-
+      Wikidata's ზილჩის სერი (the Zilcha ridge, 846 m), 1.4 km from Mta Zilcha K'osmat'k'a
+      (846 m), its summit, which stays: a ridge filed as a point at its summit's height,
+      dropped as Europe's ranges (ADR 0011 stage 2).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -14574,6 +17999,75 @@ draw_at:
       Kūh-e Fāreghān (3,240 m, Natural Earth's height), at Natural Earth's point (Copernicus
       3,244 m within 400 m), 3.3 km from GeoNames' (rounded to whole minutes, 2,648 m at
       most); Wikidata's point, 1.4 km from GeoNames', has 2,998 m.
+  # Clean-up 2026-10-06, asia-dupes: lesser-peak merges that would have moved a peak off its summit
+  # onto a GeoNames point (Copernicus GLO-30, highest cell within 300 m), drawn at the record on it.
+  - key: wikidata:Q11398693
+    why: >-
+      Mount Kaba (709 m), joined to GeoNames' Kaba-san, whose point is rounded to whole minutes
+      (Copernicus 635 m at most within 300 m); Wikidata's point is on the summit (707 m).
+  - key: wikidata:Q6922769
+    why: >-
+      Mount Pisenai (1,027 m), joined to GeoNames' Pisenai Yama, 1.5 km away (863 m at most);
+      Wikidata's point is on the summit (1,024 m).
+  - key: geonames:7471150
+    why: >-
+      Mount Khurzin (2,233 m): of its two GeoNames records, 590 m apart, this one is on the
+      summit (Copernicus 2,201 m at most within 300 m; the other 2,140 m).
+  - key: wikidata:Q31702183
+    why: >-
+      Mount Inamura (1,506 m), joined to GeoNames' Inamura-yama, whose point is rounded to whole
+      minutes (1,440 m at most); the point of that record's own Wikidata item is on the summit
+      (1,499 m; the main item's point 1,177 m).
+  - key: wikidata:Q5091636
+    why: >-
+      Cheonggyesan (620 m), joined to GeoNames' Cheonggye-san (583 m), whose point, rounded to
+      whole minutes, reads 467 m at most; Wikidata's point reads 533 m, the nearer to the summit,
+      and is where it was drawn before.
+  - key: wikidata:Q11523698
+    why: >-
+      Mount Kuruhi (567 m), joined to GeoNames' Kuruhi-dake, whose point is rounded to whole
+      minutes (310 m at most); Wikidata's point is on the summit (566 m).
+  - key: wikidata:Q11650250
+    why: >-
+      Mount Tengu (Oshima, 537 m), joined to GeoNames' Tengu-yama, whose point is rounded to whole
+      minutes (481 m at most); Wikidata's point is on the summit (532 m).
+  - key: wikidata:Q20011680
+    why: >-
+      Mount Iwaguro (1,746 m), joined to GeoNames' Iwaguro-yama, whose point is rounded to whole
+      minutes (1,661 m at most); Wikidata's point is on the summit (1,740 m).
+  - key: wikidata:Q11629550
+    why: >-
+      Mount Nishiakaishi (1,626 m), joined to GeoNames' Nishi-akaishi-yama, whose point is rounded
+      to whole minutes (1,480 m at most); Wikidata's point is on the summit (1,620 m).
+  - key: wikidata:Q21653653
+    why: >-
+      Mount Tsubogami (971 m), joined to GeoNames' Tsubokami-yama, whose point is rounded to whole
+      minutes (782 m at most); Wikidata's point is on the summit (978 m).
+  - key: wikidata:Q56660393
+    why: >-
+      Mount Ajara (709 m), joined to GeoNames' Ajara Yama, 1.3 km away (592 m at most); Wikidata's
+      point is on the summit (712 m).
+  - key: wikidata:Q11589518
+    why: >-
+      Mount Kamui (799 m), joined to GeoNames' Kamui-yama, whose point is rounded to whole minutes
+      (701 m at most); Wikidata's point is on the summit (795 m).
+  - key: wikidata:Q17214100
+    why: >-
+      Nuidōishi-yama (626 m), joined to GeoNames' record, whose point is rounded to whole minutes
+      (559 m at most); Wikidata's point reads 581 m.
+  - key: wikidata:Q16162652
+    why: >-
+      Gudeoksan (565 m), joined to GeoNames' Gudeoksan, 460 m away (484 m at most); Wikidata's
+      point is on the summit (549 m).
+  - key: wikidata:Q3481209
+    why: >-
+      Shaharah (2,600 m), joined to GeoNames' Jabal Shahārat al Amīr, 760 m away (2,323 m at
+      most); Wikidata's point reads 2,533 m, on the mountain's top.
+  - key: wikidata:Q11626515
+    why: >-
+      Mount Kesamaru (1,961 m), joined to GeoNames' Kesamaru Yama, 1.1 km away (1,878 m at most
+      within 300 m); Wikidata's point reads 1,892 m, the nearer to the summit, and is where it was
+      drawn before.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
@@ -14588,3 +18082,30 @@ name:
     why: >-
       The caldera item, the best-known record, would name the summit Caldera del Atuel;
       Sosneado is the volcano at this point.
+  # Clean-up 2026-10-06, asia-dupes: names for merged lesser peaks where the name rule would pick a
+  # duplicate's unvowelled or shortened label.
+  - key: geonames:6986856
+    name: Kūh-e Khebr
+    why: >-
+      Merged with GeoNames' unvowelled duplicate "Kwh khbr", whose bot-made item would name the
+      peak by the rule (two one-article items; the lower number wins).
+  - key: geonames:6986858
+    name: Kūh-e Zāghī
+    why: >-
+      Merged with GeoNames' unvowelled duplicate "Kwh zaghy", whose bot-made item would name the
+      peak by the rule.
+  - key: geonames:7048900
+    name: Kūh-e Bon Tankī
+    why: >-
+      Merged with GeoNames' unvowelled duplicate "Kwh bn tnky", whose bot-made item would name the
+      peak by the rule.
+  - key: geonames:7091532
+    name: Kūh-e Kalāt
+    why: >-
+      Merged with GeoNames' unvowelled duplicate "Kwh klat", whose bot-made item would name the
+      peak by the rule.
+  - key: geonames:1819228
+    name: Ngong Ping Shan
+    why: >-
+      Merged with GeoNames' second record, "Ngong Ping", whose bot-made item would name the peak
+      by the rule; Ngong Ping is the plateau below the hill.
