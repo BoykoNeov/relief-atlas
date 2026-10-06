@@ -7,8 +7,9 @@ Sources, as listed under `rivers` in pipeline/regions.yaml:
                         `natural_earth` names one file or a list: Europe adds Natural Earth's
                         Europe supplement, whose lines were checked one by one (ADR 0011, stage 6).
   HydroRIVERS           only for the rivers in river_gapfill.yaml, traced from a hand-picked mouth
-                        segment (see that file). Entries not yet `checked` are left out. One entry
-                        (`joins`) adds the Paraguay's upper course to its Natural Earth line.
+                        segment (see that file). Entries not yet `checked` are left out. Two entries
+                        (`joins`) add a stretch to a Natural Earth line: the Paraguay's upper course
+                        and the Kagera's first stretch below Lake Rweru.
   Wikidata snapshot     stated length, basin area, mouth, tributaries, countries, names.
 
 Reviewed fixes to Natural Earth's lines (a wrong Wikidata link, a canal in the rivers layer, a piece
@@ -569,6 +570,12 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     for e in [*(e for es in o["split"].values() for e in es), *o["wikidata"].values()]:
         if e.get("display_name") and e["wikidata"] in by_qid:
             by_qid[e["wikidata"]]["display_name"] = e["display_name"]
+    # A `drawn_as` entry's `note` is shown on the river whose line it is drawn as (the Salí, the
+    # Dulce's upper course under another name).
+    for e in o["drawn_as"].values():
+        if e.get("note") and e["drawn_as"] in by_qid:
+            r = by_qid[e["drawn_as"]]
+            r["note"] = " ".join(filter(None, [r.get("note"), " ".join(e["note"].split())]))
     shown = {r["wikidata"]: checked_display_name(r["display_name"], items.get(r["wikidata"], {}),
                                                  f"{r['ne_name']} ({r['wikidata']})")
              for r in rivers if r.get("display_name")}

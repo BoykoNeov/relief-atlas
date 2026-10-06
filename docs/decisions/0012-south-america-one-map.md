@@ -496,3 +496,11 @@ In `peak_overrides.yaml`: 2 `draw_at`. Neither collides with another `draw_at` e
 - **Pico La Vieja** (3,077 m). Its stated height is GeoNames' model height, carried by a bot-made item, so being near it proves nothing. Both points lie far above it: 3,925 m within 400 m of GeoNames' Cerro La Vieja, where the duplicate review draws it, and 3,431 m at the main item's point, rounded to whole minutes. The nearer rule would move it to the rounded point, but no review has moved a peak on a model height. Left.
 
 **Names.** About 40 merged peaks showed a Wikidata label with a place in brackets as their name ("Qillqa (Lampa)"). Each has a `name` entry: the label without its bracket where a source gives it, else the name shown before the merge (Nevado Quilca, Cerro Pucasaya); 12 in Asia and 4 in Europe likewise. No peak name on any map has a bracket or comma it did not have before the merge.
+
+## Stage 15: the Salí drawn as the Dulce (2026-10-07)
+
+The owner left the choice held in stage 14 to Claude. Option (c) is taken: the Salí is the Dulce's upper course under another name, as both Wikipedias and Wikidata's own aliases for the Dulce say (stage 14 lists the evidence). Stage 3's cut of Natural Earth's Dulce line at the Río Hondo dam is undone, so the line is drawn whole as the Dulce, 691 km drawn (Wikidata: 650 km). The Salí's item (Q7407003, two sitelinks, no mouth, source or point) is no longer drawn; its feature ID leaves the map.
+
+To keep the name, `drawn_as` (used for the Solimões, stage 11) now takes the Salí too (Q7407003 drawn as Q2565430), and a `drawn_as` entry may carry a `note`, shown on the river it is drawn as. The Dulce's panel says: "Above Termas de Río Hondo, in Tucumán, the river is called the Salí, and at its head in Salta the Anta (English and Spanish Wikipedia)." This is a small change in `rivers.py`; the Solimões entry has no note, so the Amazon is unchanged.
+
+Result: 348 South America rivers (349 before); only the Dulce changes besides (its line, label point, mapped length and note). Rejected: (a) leaving a river with no parent; (b) nesting an upper course as a tributary; (d) a new "upper course of" relation, more than one river needs.

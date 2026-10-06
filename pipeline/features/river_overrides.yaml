@@ -462,12 +462,6 @@ wikidata:
       Natural Earth's "Bityog" ends at the Bityug's Wikidata mouth point on the Don: the Bityug
       (Q878830), unlinked
     checked: 2026-10-01
-  - ne_id: 1159112973
-    name: Pissa line, 159 km
-    wikidata: Q5625
-    why: >
-      Natural Earth's "Pissa" passes the Pissa's Wikidata mouth point: the Pissa (Q5625), unlinked
-    checked: 2026-10-01
   - ne_id: 1159121923
     name: Ahtavan line, 21 km
     wikidata: Q254701
@@ -1693,14 +1687,6 @@ split:
       above the Aresa's mouth it runs north-west up the Aresa; the Ptsich's own course to the north is
       not drawn
     checked: 2026-10-01
-  - ne_id: 1159112973
-    name: "Pissa River: the piece beyond its mouth"
-    at: [21.90694, 54.63611]
-    piece: [21.55547, 54.63772]
-    wikidata: null
-    why: >
-      below the Pissa's mouth (Chernyakhovsk) it runs on west down the Pregolya
-    checked: 2026-10-01
   # Found by measuring the traces against the drawn lines (ADR 0011, stage 6).
   - ne_id: 1159128273
     name: "Tara (Natural Earth's Drina above Šćepan Polje)"
@@ -2023,16 +2009,6 @@ split:
       Arias's point. HydroRIVERS' path down from the Salado's own source point (in the Calchaquí
       valleys, 32 km from the line) joins the line there; above it the line is the Arias (Q21849812,
       labelled Río Arias, 4 sitelinks).
-    checked: 2026-10-05
-  - ne_id: 1159127125
-    name: "Salí (Natural Earth's Dulce above Termas de Río Hondo)"
-    at: [-64.887, -27.522]            # the Dulce's source (Wikidata), at the Río Hondo dam (GeoNames' Río Salí mouth)
-    piece: [-65.662, -26.229]         # the line's own upper end
-    wikidata: Q7407003
-    why: >
-      The Dulce is called the Salí above Termas de Río Hondo, where Wikidata puts its source and
-      GeoNames the Salí's mouth. Natural Earth's line runs on up the Salí past San Miguel de Tucumán;
-      that stretch is the Salí (Q7407003, 2 sitelinks).
     checked: 2026-10-05
   - ne_id: 1159109715
     name: "Cauca (Natural Earth's Cauca below its mouth: the Brazo de Loba)"
@@ -3219,6 +3195,20 @@ drop:
       A 154 km unnamed lake centreline along Lake Mirim, from the Cebollatí's mouth to the São Gonçalo
       channel. Rivers end where they enter a lake (ADR 0009, stage 5).
     checked: 2026-10-05
+  # Europe, ADR 0011 stage 9 (2026-10-07).
+  - ne_id: 1159112973
+    name: "Natural Earth's \"Pissa\": the Gołdapa and the lower Angrapa"
+    why: >
+      The Europe file's "Pissa" line (relinked to the Pissa in stage 6, its piece down the Pregolya
+      cut off) starts south-east of Gołdap (22.39 E, 54.18 N), passes 1.3 km from Gołdap and 0.5 km
+      from Ozyorsk, and runs down the Angrapa to the Pissa's mouth at Chernyakhovsk: it is the Gołdapa
+      and the Angrapa below it, not the Pissa, which rises at Lake Vištytis (Wikidata's source point,
+      25.9 km from the line) and passes Gusev (7.0 km from it). HydroRIVERS' Angrapa runs along it for
+      55 km. The line is dropped; the Angrapa and the Pissa are traced from HydroRIVERS
+      (river_gapfill.yaml). The Gołdapa is not drawn (too few sitelinks, as any other).
+    checked: 2026-10-07
+
+
 drawn_as:
   - wikidata: Q2844812
     name: Solimões
@@ -3231,3 +3221,22 @@ drawn_as:
       The Purus, Coari and Tefé, whose Wikidata mouth is the Solimões, are drawn as tributaries of the
       Amazon (owner's choice, ADR 0012, stage 11); their panels still name the Solimões as their mouth.
     checked: 2026-10-06
+  - wikidata: Q7407003
+    name: Salí
+    drawn_as: Q2565430
+    why: >
+      The Salí is the Dulce's upper course under another name, not a tributary. English Wikipedia's
+      "Dulce River (Argentina)": "The Dulce River's source is in Tucumán Province under the name of
+      Salí River", and it "changes names when reaching Santiago del Estero"; its "Salí River": "The
+      Salí continues to Santiago del Estero Province with the name of Dulce River". Spanish
+      Wikipedia's "Río Dulce (Argentina)": it rises as the Río Anta in Salta and is known in Tucumán
+      as the Río Salí. Wikidata's Dulce (Q2565430) has the aliases "Río Salí" and "Salí", is 650 km
+      long and lists the Salí's tributaries (Lules, Marapa, Balderrama, Calera) as its own; the
+      Salí's item (Q7407003, 2 sitelinks) has no mouth, source or point. ADR 0012 stage 3 had cut
+      Natural Earth's Dulce line at the Río Hondo dam and drawn the part above as the Salí, a river
+      with no parent; the line is drawn whole as the Dulce again (the owner left the choice to
+      Claude, 2026-10-07; ADR 0012, stage 15).
+    note: >-
+      Above Termas de Río Hondo, in Tucumán, the river is called the Salí, and at its head in Salta the
+      Anta (English and Spanish Wikipedia).
+    checked: 2026-10-07

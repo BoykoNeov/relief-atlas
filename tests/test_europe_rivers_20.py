@@ -15,6 +15,7 @@ from pipeline.features.peaks import raw_file
 SOURCES = rivers.manifest()
 EUROPE = load_region("europe")
 HEADER = "  # Clean-up 2026-10-06, europe-terrain: "
+NEXT = "  # Europe, ADR 0011 stage 9 (2026-10-07)"
 
 
 def fetched(*sources: str) -> bool:
@@ -24,7 +25,9 @@ def fetched(*sources: str) -> bool:
 def block() -> list[dict]:
     """The entries under this clean-up's comment line at the end of river_gapfill.yaml."""
     text = rivers.GAPFILL.read_text(encoding="utf-8")
-    return yaml.safe_load("rivers:\n" + text[text.index(HEADER):])["rivers"]
+    text = text[text.index(HEADER):]
+    end = text.find(NEXT)                                   # the next block (ADR 0011 stage 9)
+    return yaml.safe_load("rivers:\n" + (text[:end] if end >= 0 else text))["rivers"]
 
 
 def by_qid() -> dict[str, dict]:
@@ -47,8 +50,9 @@ def test_left_out_and_held_rivers_are_not_traced():
     assert not {"Q701695", "Q937294", "Q1551989", "Q957787", "Q1899552", "Q27780", "Q980095",
                 "Q1543131", "Q1479784", "Q222028"} & qids
     # Not found in HydroRIVERS with confidence: the Ilisos (the Cephissus's mouth), the Crasna (joined
-    # to the Someș), the Mrežnica (joined to the Dobra); held for the owner: the Angrapa, the Vorkuta.
-    assert not {"Q1658567", "Q1088466", "Q1951488", "Q5613", "Q1199347"} & qids
+    # to the Someș), the Mrežnica (joined to the Dobra). The Angrapa and the Vorkuta, held here, are
+    # traced since stage 9 (tests/test_owner_decisions_2026_10_07.py).
+    assert not {"Q1658567", "Q1088466", "Q1951488"} & qids
 
 
 def test_sources_decided_by_hand():

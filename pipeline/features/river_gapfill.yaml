@@ -36,7 +36,9 @@
 #   joins:    natural_earth for a stretch of a river Natural Earth draws only in part: the trace is
 #             added to that river's Natural Earth line, which must end within 3 km of the trace's
 #             lower end, or the build stops. Only the Paraguay's upper course (owner's choice; ADR
-#             0012, stage 10); every other entry must be a river Natural Earth lacks
+#             0012, stage 10) and the Kagera's first stretch below Lake Rweru (the owner asked for
+#             it to be drawn, 2026-10-07; ADR 0009, stage 9); every other entry must be a river
+#             Natural Earth lacks
 #   note:     anything a later reader needs to know
 #
 # Mouth segments were picked on 2026-09-27 by listing the HydroRIVERS segments near Wikidata's
@@ -2957,6 +2959,24 @@ rivers:
       that lies 6 km outside its basin (the Lake Tanganyika side of the divide), so the trace takes
       the larger branch up to the hills near Bururi (14.6 km off; the point is 12 km from the head).
       Passes Gitega (6.2 km off). Traced 112 km.
+
+  # The Kagera's first stretch (ADR 0009, stage 9; the owner asked for it to be drawn, 2026-10-07).
+  - wikidata: Q2750140
+    name: Kagera (from Lake Rweru to the Ruvubu's mouth)
+    mouth: 11063434   # last segment above the Ruvubu's water (18,489 km² against 12,230)
+    source: [30.3652, -2.3265]   # 0.5 km inside the first segment below the Nyabarongo's mouth (11061858)
+    source_by_hand: true
+    joins: natural_earth
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Natural Earth's Kagera line starts at the Ruvubu's mouth above the Rusumo Falls (since ADR 0009
+      stage 6, which gave the line's upper 254 km to the Ruvubu), so the Kagera's first stretch, from
+      Lake Rweru, where the traced Nyabarongo ends, down to there, was drawn by no line. Traced from
+      the Nyabarongo's end (Wikidata's Nyabarongo mouth point 2.7 km off, English Wikipedia's Kagera
+      source at Lake Rweru 2.8 km off) to 0.4 km from the Natural Earth line's upper end: 62 km
+      traced, 59 km drawn (English Wikipedia's Nyabarongo article: a 69 km upper course of the
+      Kagera). Natural Earth's lakes layer has no Lake Rweru (GeoNames' point 7.2 km off).
 
   # Asia (ADR 0010, stage 2): Wikidata rivers with 20 or more sitelinks whose mouth is on Asia's
   # land and that no Natural Earth line carries (a query of 2026-09-28). Mouth segments picked by
@@ -10504,3 +10524,39 @@ rivers:
     source: [18.5606, 48.4518]
     checked: 2026-10-06
     checked_by: claude
+
+  # Europe, ADR 0011 stage 9 (2026-10-07): the two rivers held in stage 8, and the Pissa, whose
+  # Natural Earth line was the Gołdapa and the lower Angrapa (dropped in river_overrides.yaml).
+  - wikidata: Q5613
+    name: Angrapa
+    mouth: 20258136   # where it meets the Pregolya's trace at Chernyakhovsk (1.3 km from Wikidata's mouth point)
+    source: [21.7186, 54.1975]
+    checked: 2026-10-07
+    checked_by: claude
+    note: >-
+      Traced from Wikidata's source point near Węgorzewo to its mouth at Chernyakhovsk, where it and
+      the Instruch form the Pregolya: 105 km traced, 96 km drawn (Wikidata: 172 km); its basin, 3,530 km², matches
+      Wikidata's 3,639 km². Natural Earth's "Pissa" line ran along its lower 55 km (dropped).
+  - wikidata: Q5625
+    name: Pissa
+    mouth: 20258137   # the last segment above the Angrapa, at Wikidata's mouth point
+    source: [22.7008, 54.4519]
+    checked: 2026-10-07
+    checked_by: claude
+    note: >-
+      Traced from Wikidata's source point at Lake Vištytis through Gusev to the Angrapa at
+      Chernyakhovsk: 84 km traced, 78 km drawn (Wikidata: 98 km), basin 1,250 km² (Wikidata: 1,440 km²). It has 17
+      sitelinks, below the 20 the stage-8 rule asks for; it is traced because it was drawn before,
+      on a Natural Earth line that turned out to be the Gołdapa and the lower Angrapa.
+  - wikidata: Q1199347
+    name: Vorkuta
+    mouth: 20036696   # the last segment above the Usa line, 1.4 km from Wikidata's mouth point
+    source_not_used: [63.901944, 67.994166]
+    checked: 2026-10-07
+    checked_by: claude
+    note: >-
+      From Vorkuta town HydroRIVERS runs down to Natural Earth's Usa line 1.4 km from Wikidata's mouth
+      point, so that point is right. (Stage 8 had measured another stream, which flows north from near
+      Wikidata's source point, 10.9 km outside this basin.) The line takes the larger branch upstream:
+      149 km traced, 143 km drawn (Wikidata: 182 km), passing the town 1.3 km off; basin 4,016 km² (Wikidata: 4,550 km²).
+

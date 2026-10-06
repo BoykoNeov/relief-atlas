@@ -337,6 +337,53 @@ drop:
       3203038 (f194813, 1,534 m), at the same point; not drawn as a plateau as well (as Sierra de Sol in
       South America).
     checked: 2026-10-06
+  # Europe, ADR 0011 stage 9 (2026-10-07): items held in stage 8, decided at the owner's request.
+  - wikidata: Q20568528
+    name: Velika Rudoka
+    why: >
+      A summit of the Šar Mountains on the Kosovo–North Macedonia border (English Wikipedia: a peak,
+      2,658 m), which Wikidata classes as a plateau and GeoNames (786200) files as a plateau (PLAT). A
+      summit is not drawn as a plateau. It is not drawn as a peak either: the peak data reads only
+      items and records filed as mountains or summits, and no reviewed entry adds a peak from other
+      classes (a new kind of entry, not made for one summit).
+    checked: 2026-10-07
+  - wikidata: Q3443036
+    name: Hrgud
+    why: >
+      A mountain in eastern Herzegovina (English Wikipedia: "a mountain"), which Wikidata classes as a
+      plain. A mountain is not drawn as a plain; it is not in the peak data (Wikidata's class, and no
+      GeoNames peak record linked).
+    checked: 2026-10-07
+  - wikidata: Q1367756
+    name: Somontano de Barbastro
+    why: >
+      A comarca, an administrative district of Huesca, Aragon (English Wikipedia: "a comarca"), also
+      classed as a plain. An administrative district is not a landform. Kordofan and the historical
+      regions kept in stage 8 are natural or historical regions, not districts.
+    checked: 2026-10-07
+  - wikidata: Q2955921
+    name: Catalaunian Plains
+    why: >
+      The ancient name of the place of the battle of 451 near Châlons (English Wikipedia's article is
+      the battle's site, whose location is disputed). A historical name, not a landform of today's
+      map; the chalk plain there is drawn as Champagne crayeuse (Q2400384).
+    checked: 2026-10-07
+  - wikidata: Q5350379
+    name: Ekebergsletta
+    why: >
+      An open field in Oslo, used for sports and events (Norwegian Wikipedia), classed as a plain. A
+      place in a city, not a landform.
+    checked: 2026-10-07
+  - wikidata: Q121080487
+    name: Letná Plain
+    why: A park and open space on the Letná plateau in Prague, classed as a plain; a place in a city, not a landform.
+    checked: 2026-10-07
+  - wikidata: Q1025310
+    name: Arsk Field
+    why: >
+      A historical open area of Kazan, now part of the city (Russian Wikipedia: "историческая местность
+      в Казани"), classed as a plain. A place in a city, not a landform.
+    checked: 2026-10-07
 
 
 type:
@@ -592,6 +639,15 @@ type:
       GMBA has no range of its own for it (it lies inside GMBA's Slovak Karst).
     public_note: Wikidata classes this as a plain; it is a karst plateau of the Slovak Karst.
     checked: 2026-10-06
+  # Europe, ADR 0011 stage 9 (2026-10-07).
+  - wikidata: Q1472049
+    name: Salisbury Plain
+    type: plateau
+    why: >
+      Wikidata classes it only as calcareous grassland, none of our types; its description and English
+      Wikipedia call it "a chalk plateau in southern England". Added below.
+    public_note: Wikidata classes this as calcareous grassland; English Wikipedia calls it a chalk plateau.
+    checked: 2026-10-07
 
 
 same:
@@ -745,6 +801,21 @@ wikidata:
       Earth's class Plateau stays; its points (42.67 E, 44.93 N and 42.98 E, 45.00 N) lie inside the
       outline.
     checked: 2026-10-06
+  # Europe, ADR 0011 stage 9 (2026-10-07).
+  - ne_id: 1159104317
+    name: European Plain
+    wikidata: Q877091
+    apart: true
+    why: >
+      Natural Earth's "Northern European Plain" outline (2.06 million km²) runs from Brittany (4.75 W)
+      to the Urals (66.3 E) and from 43.5 to 69.9 N: the whole European Plain, the North European and
+      East European plains together, not the North European Plain (Q560549; English Wikipedia: from
+      the Pyrenees to Poland and the Baltic states). Linked to the European Plain (Q877091, 33
+      sitelinks, classed plain). The North European Plain and the East European Plain are drawn as
+      named points inside it (a part beside its whole, as the Amazon basin and lowland).
+      The outline was filed under the North European Plain's ID, which that item keeps; the
+      outline is filed anew (`apart`).
+    checked: 2026-10-07
 
 
 range:
@@ -975,6 +1046,23 @@ name:
       gives Russia as its only country, so it is not linked; the panel would list Russia alone. The
       wrong English and German names are left out of the feature's names (as Chott el Fejej's Chinese).
     checked: 2026-10-06
+  # Europe, ADR 0011 stage 9 (2026-10-07): former lakes drawn as the plains they are now.
+  - wikidata: Q914789
+    name: Fucino
+    why: >
+      The item is the Fucine Lake, drained in the 19th century (English Wikipedia), classed as a former
+      lake and a plain; what is there now is the plain, the Piana del Fucino. Its "mul" and Italian
+      label is "Fucino", and its Italian aliases include "Piana del Fucino" and "Conca del Fucino". The
+      English label "Fucine Lake" stays among its names.
+    checked: 2026-10-07
+  - wikidata: Q12880051
+    name: Feneos Plain
+    why: >
+      The item is the lake that at times filled the Feneos basin (Corinthia), classed as a lake and a
+      plain; Russian label "Фенеос (равнина)" (Feneos, plain). Wikidata's separate item for the basin
+      (Q25081686, "Feneos basin", English alias "Feneos plain", one sitelink) is too little known to be
+      drawn itself (fewer than 2 sitelinks), so this item stands for the plain under that name.
+    checked: 2026-10-07
 
 
 coord:
@@ -1091,3 +1179,9 @@ add:
     region: south_america
     why: Coastal dune field of Maranhão, Brazil, 48 sitelinks; only its national park has an item.
     checked: 2026-10-05
+  # Europe, ADR 0011 stage 9 (2026-10-07): a well-known feature no class query finds.
+  - wikidata: Q1472049
+    name: Salisbury Plain
+    region: europe
+    why: Chalk plateau of Wiltshire, England, 18 sitelinks; classed calcareous grassland only.
+    checked: 2026-10-07

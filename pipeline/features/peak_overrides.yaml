@@ -2624,9 +2624,9 @@ same_peak:
   - keys: [geonames:155838, wikidata:Q25226860, ne:1159105227]
     why: >-
       Mount Loolmalasin (3,682 m) as a volcanic cone in GeoNames with its Wikidata item, and
-      Natural Earth's point, 4.8 km apart. Drawn at Natural Earth's point (draw_at):
-      Copernicus 3,577 m within 400 m of it, 2,833 m of GeoNames' (rounded to whole minutes)
-      and 3,059 m of Wikidata's.
+      Natural Earth's point, 4.8 km apart. Drawn at Wikidata's second point since ADR 0009 stage 9
+      (draw_at with `point`; Copernicus 3,639 m within 400 m of it), at Natural Earth's (3,577 m)
+      before.
   - keys: [geonames:2518864, wikidata:Q22084497, geonames:2509638, wikidata:Q1143757]
     why: >-
       Cumbre Vieja (1,944 m), the volcanic ridge, at the height of its summit Volcán de la
@@ -2788,6 +2788,15 @@ same_peak:
       Wikidata's point (Copernicus 112 m within 400 m). The peak was drawn at the record Wikidata
       links, GeoNames' Piton Grande Anse (rounded to whole minutes), 2.5 km off (357 m within 400
       m), which stays joined. Drawn at Piton de Grande Anse (draw_at).
+  # ADR 0009 stage 9 (2026-10-07): the peaks held in stage 7, decided at the owner's request.
+  - keys: [wikidata:Q732838, geonames:225999]
+    why: >-
+      Mount Elgon, the massif (Q732838, 4,321 m, with GeoNames' Mount Elgon records), and Wagagai,
+      its highest summit (GeoNames' Ugandan and Kenyan records, with their bot-made items), merged as
+      a massif listed next to its own summit (Kilimanjaro and Uhuru Peak, Mount Kenya and Batian).
+      Wikidata's point for Mount Elgon is on Wagagai's top (Copernicus 4,318 m within 400 m; the
+      stated 4,321 m is Wagagai's height). Drawn there (draw_at). Jacksons Summit, which GeoNames
+      also gives 4,321 m, is another top 4 km west (4,096 m within 400 m) and stays apart.
   # Clean-up 2026-10-06, sa-dupes: duplicates among South America's lesser peaks (ADR 0012), reviewed
   # at Africa's stage-3 reach (ADR 0009): every pair of peaks whose names match at a similarity of 0.85
   # or more (words for mountain or peak dropped, Cerro, Nevado, Volcán, Pico, Morro, Serra, Topo, Orqo/
@@ -17271,10 +17280,13 @@ draw_at:
       1,121 m there (142 m above), 1,386 m at GeoNames' Vulkan Tsentral’nyy Semlyachik (407 m
       above), 3.6 km away.
   # ADR 0012 stage 2: a volcano merged by hand.
-  - key: ne:1159105227
+  - key: wikidata:Q25226860
+    point: 2
     why: >-
-      Mount Loolmalasin (3,682 m). Copernicus 3,577 m within 400 m of Natural Earth's point,
-      2,833 m of GeoNames' (rounded to whole minutes), 3,059 m of Wikidata's.
+      Mount Loolmalasin (3,682 m). Copernicus 3,639 m within 400 m of Wikidata's second point
+      (rounded to whole minutes), 3,577 m of Natural Earth's (where it was drawn from ADR 0012 stage 2
+      to ADR 0009 stage 9), 3,555 m of Wikidata's third, 3,059 m of its first and 2,891 m of
+      GeoNames' (rounded).
   # ADR 0012 stage 2: peaks merged by hand, drawn at the record nearest the summit.
   - key: wikidata:Q15059216
     why: >-
@@ -18329,6 +18341,22 @@ draw_at:
     why: >-
       Piton Grande Anse (85 m), at GeoNames' Piton de Grande Anse (Copernicus 112 m within 400 m);
       see its entry under same_peak.
+  # ADR 0009 stage 9 (2026-10-07): the peaks held in stage 7, decided at the owner's request.
+  - key: wikidata:Q732838
+    why: >-
+      Mount Elgon (4,321 m), merged with Wagagai, its summit (same_peak). Copernicus 4,312 m at
+      Wikidata's point for Mount Elgon, 4,318 m within 400 m: Wagagai's top. GeoNames' Ugandan
+      Wagagai (4,234 m) is 786 m from it on 4,249 m; its Kenyan Wagagai, where Wagagai was drawn, is
+      3.4 km east on another top (4,297 m) near Sudek; GeoNames' Mount Elgon records read 3,941 and
+      4,001 m.
+  - key: wikidata:Q17605402
+    why: >-
+      Jebel Kissane (1,485 m), the mountain above Agdz in the Drâa valley. GeoNames' record (1,485 m)
+      lies 36 km east of the mountain French Wikipedia places by Agdz (a top of 1,512 m, where no
+      record lies), on ground of 1,645 m; Wikidata's point is 6.7 km east of that top (1,307 m within
+      400 m). Neither is on the summit; Wikidata's is the one on the mountain, so the peak is drawn
+      there. GeoNames' record stays joined: its name and height are this mountain's, its point is
+      misplaced (no second Jebel Kissane is known), as Piton Babet's.
   # Clean-up 2026-10-06, sa-near: South America's peaks drawn 1 to 2 km from their Wikidata point.
   # 87 off their summit while Wikidata's point is on it, 25 off at both points with
   # Wikidata's nearer, 236 without a height by the slope rule (ADR 0011 stage 4); most are

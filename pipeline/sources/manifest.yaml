@@ -2599,9 +2599,9 @@ sources:
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *europe_countries
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 1070172
-    sha256: ff600ded7ebc01af733acd91b20ace2a79f5165cea61704dcc8d604a75445704
-    fetched: 2026-10-06
+    bytes: 1071589
+    sha256: 8adaadd4c2bd65b135f8b6aa6de1ed2915ffa091118030fad355211ff4904b17
+    fetched: 2026-10-07   # again for the European Plain and Salisbury Plain (ADR 0011, stage 9)
 
   # South America (region south_america, ADR 0012). Checksums recorded after the first download.
   # Panama for the Darién highlands, which reach it (ADR 0012).

@@ -97,7 +97,7 @@ def test_only_joins_entries_may_trace_a_natural_earth_river():
     traced, joins, unchecked = rivers.gapfill_rivers([entry | {"joins": "natural_earth"}], net, {"Q1"})
     assert not traced and len(joins) == 1 and not unchecked
     joins_entries = [e for e in rivers.read_gapfill() if e.get("joins")]
-    assert [e["wikidata"] for e in joins_entries] == ["Q179396"]      # the Paraguay only (owner's choice)
+    assert sorted(e["wikidata"] for e in joins_entries) == ["Q179396", "Q2750140"]   # the Paraguay, the Kagera (owner's choices)
 
 
 @pytest.mark.skipif(not (OUT / "south_america" / "rivers.json").exists(), reason="South America rivers not built")
