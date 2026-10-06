@@ -28130,3 +28130,231 @@ name:
     name: Høghornet
     why: >-
       Høghornet, merged above; a bot item's label is "Høghornet,fremste".
+  # Clean-up 2026-10-06, after the merge: peaks whose name gained a place in brackets when a
+  # duplicate merge made a Wikidata item labelled so ("Qillqa (Lampa)") the best-known record. The
+  # name is the label without the bracket where a source gives it, else the name shown before the
+  # merge, one of the peak's GeoNames names.
+  - key: wikidata:Q17788047
+    name: "Cerro Ritipata"
+    why: >-
+      Shown as "Rit'ipata (Ayacucho)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q13190458
+    name: "Nevado Quilca"
+    why: >-
+      Shown as "Qillqa (Lampa)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17782511
+    name: "Cerro Pucasaya"
+    why: >-
+      Shown as "Pukasaya (Arequipa)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17775811
+    name: "Cerro Pillune"
+    why: >-
+      Shown as "Pillune (Castilla)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17780493
+    name: "Cerro Jollpa"
+    why: >-
+      Shown as "Qullpa (Castilla)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17782509
+    name: "Cerro Condori"
+    why: >-
+      Shown as "Kunturi (Tarucani)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085373
+    name: "Cerro Chonta"
+    why: >-
+      Shown as "Chunta (Ayacucho)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17805437
+    name: "Cerro Chila"
+    why: >-
+      Shown as "Ch'ila (Castilla-Caylloma)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q18944480
+    name: "Nevado Carhuarazo"
+    why: >-
+      Shown as "Ccarhuarazo (Huancavelica)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q18346857
+    name: "Cerro Ancoccahua"
+    why: >-
+      Shown as "Janq'u Q'awa (Puno)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q8537889
+    name: "Nevado Vizcahani"
+    why: >-
+      Shown as "Vizcachani (Camanti-Marcapata)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17780153
+    name: "Nevado Ananto"
+    why: >-
+      Shown as "Ananta (Arequipa)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17782773
+    name: "Cerro Colquere"
+    why: >-
+      Shown as "Colquere (Arequipa)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17782343
+    name: "Cerro Condori"
+    why: >-
+      Shown as "Condori (Condesuyos)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085511
+    name: "Cerro Pumrangra"
+    why: >-
+      Shown as "Puma Ranra (Condesuyos)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085388
+    name: "Cerro Jatun Casa"
+    why: >-
+      Shown as "Hatun Q'asa (Arequipa)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085583
+    name: "Cerro Ticlla"
+    why: >-
+      Shown as "Ticlla (Castilla)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q25203308
+    name: "Cerro Ticlla"
+    why: >-
+      Shown as "Ticlla (Cacamayo)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085356
+    name: "Cerro Apacheta"
+    why: >-
+      Shown as "Apacheta (Arequipa)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085582
+    name: "Cerro Teclla"
+    why: >-
+      Shown as "Ticlla (Lari)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085375
+    name: "Cerro Chungara"
+    why: >-
+      Shown as "Chungara (Arequipa)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085575
+    name: "Ticlla"
+    why: >-
+      Shown as "Ticlla (Caylloma-Tuti)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q17789779
+    name: "Cerro Chuaña"
+    why: >-
+      Shown as "Chuaña (Lari)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085490
+    name: "Cerro Puca"
+    why: >-
+      Shown as "Puka (Peru)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085629
+    name: "Cerro Yanaoco"
+    why: >-
+      Shown as "Yana Uqhu (Pasco)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q21073152
+    name: "Cerro Yanayana"
+    why: >-
+      Shown as "Yana Yana (Lima)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17805973
+    name: "Cerro Putca"
+    why: >-
+      Shown as "Putka (Lima)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q16958249
+    name: "Cerro Chumpe"
+    why: >-
+      Shown as "Chumpe (Junín)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q19412386
+    name: "Pukaqucha"
+    why: >-
+      Shown as "Pukaqucha (Junín-Lima)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q20085616
+    name: "Cerro Hueco"
+    why: >-
+      Shown as "Wiqu (Lima)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q16903561
+    name: "Cerro Huiracocha"
+    why: >-
+      Shown as "Wiraqucha (Junín)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085475
+    name: "Cerro Paria"
+    why: >-
+      Shown as "Parya (Ayacucho)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085569
+    name: "Cerro Suerococha"
+    why: >-
+      Shown as "Suerococha (Cajatambo)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q17779282
+    name: "Nevado Millpo"
+    why: >-
+      Shown as "Millpu (Cajatambo)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q19849783
+    name: "Chunta"
+    why: >-
+      Shown as "Chunta (Junín-Lima)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q20085498
+    name: "Cerro Puca Rumi"
+    why: >-
+      Shown as "Puka Rumi (Junín)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085647
+    name: "Cerro Yahuarcocha"
+    why: >-
+      Shown as "Yawarqucha (Huaytará)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085486
+    name: "Cerro Pucaccasa"
+    why: >-
+      Shown as "Puka Q'asa (Angaraes)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q20085604
+    name: "Cerro Huanacune"
+    why: >-
+      Shown as "Wanakuni (Puno)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q18642864
+    name: "Cerro Chaupi Orko"
+    why: >-
+      Shown as "Chawpi Urqu (Bolivia)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q16891589
+    name: "Gow Kush"
+    why: >-
+      Shown as "Gaw Kush (Wardak)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q4841233
+    name: "Baegunsan"
+    why: >-
+      Shown as "Baegunsan (Gangwon/Gyeonggi)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q8528356
+    name: "Jongjasan"
+    why: >-
+      Shown as "Jongjasan (Gyeonggi)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q12595747
+    name: "Munsusan"
+    why: >-
+      Shown as "Munsusan, Ulsan" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q5091636
+    name: "Cheonggye-san"
+    why: >-
+      Shown as "Cheonggyesan (Gwacheon/Seongnam)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q8533780
+    name: "Baegamsan"
+    why: >-
+      Shown as "Baegamsan (Jeolla)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q13609916
+    name: "Kyeryong-san"
+    why: >-
+      Shown as "Gyeryongsan (South Gyeongsang Province)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q13609919
+    name: "Geomdan-san"
+    why: >-
+      Shown as "Geomdansan (Seongnam)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q8528626
+    name: "Chang-san"
+    why: >-
+      Shown as "Jangsan (Gangwon)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q5620596
+    name: "Guryongsan"
+    why: >-
+      Shown as "Guryongsan (Gyeongsangbuk-do)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q8531044
+    name: "Maru Yama"
+    why: >-
+      Shown as "Mount Maru (Esan)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q4428426
+    name: "Gora Solontsovaya"
+    why: >-
+      Shown as "Solontsovsky (paleovolcano)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q8537082
+    name: "Inneres Stellihorn"
+    why: >-
+      Shown as "Stellihorn (Mattertal)" after the merge; the name it showed before, a GeoNames name of one of its records.
+  - key: wikidata:Q15273633
+    name: "Ruchen"
+    why: >-
+      Shown as "Ruchen (Jura Mountains)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q5131098
+    name: "Puig de l'Àliga"
+    why: >-
+      Shown as "Puig de l'Àliga (Sant Pere de Torelló)" after the merge; the label without its bracket, which a source gives.
+  - key: wikidata:Q8531548
+    name: "Puig de la Torre"
+    why: >-
+      Shown as "La Mussara (Vilaplana)" after the merge; the name it showed before, a GeoNames name of one of its records.
