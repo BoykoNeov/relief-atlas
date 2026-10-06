@@ -61,7 +61,9 @@ NE_CLASSES = {"River", "Lake Centerline", "River (Intermittent)", "Lake Centerli
 GAPFILL_RANK = 9
 # An entry may give another `rank` (a main arm of a large river); it then gets the min_zoom Natural
 # Earth gives that rank (measured on its African rivers, 2026-09-28: every river of a rank has one).
-RANK_MIN_ZOOM = {6: 5.0, 7: 6.0, 8: 7.0, 9: 7.1}
+# Ranks 1-5 measured on the whole file (2026-10-06), for `rank` on split entries: almost every row of
+# a rank has one min_zoom (rank 4: 76 of 82 rows; rank 5: 70 of 83).
+RANK_MIN_ZOOM = {1: 2.0, 2: 2.1, 3: 3.0, 4: 4.0, 5: 4.7, 6: 5.0, 7: 6.0, 8: 7.0, 9: 7.1}
 # Douglas-Peucker tolerance for traced HydroRIVERS lines: 0.005 deg gives a mean point spacing of
 # 3.4 km, the same as Natural Earth's Maghreb rivers (measured 2026-09-27), so the two look alike.
 SIMPLIFY_DEG = 0.005
@@ -105,13 +107,15 @@ def ne_path(src: dict) -> Path:
 
 
 def read_overrides(path: Path = OVERRIDES) -> dict:
-    """{section: {ne_id: entry}}; `split` maps an ne_id to its entries, in file order."""
+    """{section: {ne_id: entry}}; `split` maps an ne_id to its entries, in file order; `drawn_as` maps
+    a Wikidata item to its entry."""
     with path.open(encoding="utf-8") as f:
         o = yaml.safe_load(f) or {}
     out = {s: {int(e["ne_id"]): e for e in o.get(s) or []} for s in ("wikidata", "drop")}
     out["split"] = {}
     for e in o.get("split") or []:
         out["split"].setdefault(int(e["ne_id"]), []).append(e)
+    out["drawn_as"] = {e["wikidata"]: e for e in o.get("drawn_as") or []}
     return out
 
 
@@ -150,8 +154,8 @@ def cut_piece(geom, entry: dict):
 def apply_splits(ne: gpd.GeoDataFrame, splits: dict) -> gpd.GeoDataFrame:
     """Cut the pieces of `split` entries off their Natural Earth rows. A piece becomes a row of its
     own river (`wikidata`), or is dropped (null). It keeps the row's scale rank and first zoom, so the
-    map draws it as before, but not its names, and it claims no Natural Earth ID: the row keeps that
-    (`piece_of` names it)."""
+    map draws it as before, unless the entry gives a higher `rank` (ADR 0012, stage 11); never its
+    names, and it claims no Natural Earth ID: the row keeps that (`piece_of` names it)."""
     ne = ne.assign(piece_of=0)
     if not splits:
         return ne
@@ -161,9 +165,12 @@ def apply_splits(ne: gpd.GeoDataFrame, splits: dict) -> gpd.GeoDataFrame:
         geom = r["geometry"]
         for e in splits.get(int(r["ne_id"]), []):
             geom, piece = cut_piece(geom, e)
+            rank = {}
+            if e.get("rank") is not None:
+                rank = dict(zip(("scalerank", "min_zoom"), lower_rank(e, r["scalerank"], "split")))
             if e["wikidata"]:
-                pieces.append(r | {c: None for c in names} | {"geometry": piece, "wikidataid": e["wikidata"],
-                                                                "piece_of": int(r["ne_id"])})
+                pieces.append(r | {c: None for c in names} | rank | {"geometry": piece, "wikidataid": e["wikidata"],
+                                                                       "piece_of": int(r["ne_id"])})
             if geom is None:
                 break
         if geom is not None:
@@ -193,7 +200,19 @@ def read_natural_earth(src: dict | list[dict], bbox=None, overrides: dict | None
     ne = ne[ne["featurecla"].isin(NE_CLASSES) & ~ne["ne_id"].astype(int).isin(o["drop"])].reset_index(drop=True)
     fix = [o["wikidata"].get(int(i)) for i in ne["ne_id"]]
     ne["wikidataid"] = [(e["wikidata"] or None) if e else q for e, q in zip(fix, ne["wikidataid"])]
+    for i, e in enumerate(fix):
+        if e and e.get("rank") is not None:
+            ne.loc[i, ["scalerank", "min_zoom"]] = lower_rank(e, ne.at[i, "scalerank"], "wikidata")
     return apply_splits(ne, o.get("split", {}))
+
+
+def lower_rank(e: dict, line_rank: int, section: str) -> tuple[int, float]:
+    """(scale rank, first zoom) for an entry's `rank`, which may only make a line or piece less
+    important than Natural Earth ranks it (ADR 0012, stage 11)."""
+    if e["rank"] <= line_rank or e["rank"] not in RANK_MIN_ZOOM:
+        raise ValueError(f"river_overrides.yaml {section} {e['ne_id']} ({e['name']}): rank {e['rank']} "
+                         f"must be a known rank, higher (less important) than its line's {line_rank}")
+    return e["rank"], RANK_MIN_ZOOM[e["rank"]]
 
 
 def read_wikidata(src: dict) -> dict:
@@ -383,14 +402,17 @@ def label(item: dict | None) -> str | None:
 
 
 def checked_display_name(name: str, item: dict, where: str) -> str:
-    """A reviewed display name (`display_name` in river_gapfill.yaml, or on a `split` entry in
-    river_overrides.yaml), for an item whose English label is wrong or carries a qualifier. It must be
-    one of the item's own labels, or one with a trailing qualifier removed ("Mwenezi (rivière)", "Koko
-    River, Rusizi District") or a leading word for river ("Rivière Ruvubu"): the entry picks a name,
-    it never makes one up (ADR 0009, stages 5 and 6)."""
+    """A reviewed display name (`display_name` in river_gapfill.yaml, or on a `split` or `wikidata`
+    entry in river_overrides.yaml), for an item whose English label is
+    wrong or carries a qualifier. It must be one of the item's own labels, or one with a trailing
+    qualifier removed ("Mwenezi (rivière)", "Koko River, Rusizi District") or a leading word for river
+    ("Rivière Ruvubu", in any case), or that name followed by "River" ("río Gualjaina": "Gualjaina
+    River"; ADR 0012, stage 11): the entry picks a name, it never makes one up (ADR 0009, stages 5
+    and 6)."""
     labels = set((item.get("labels") or {}).values())
+    bare = {b: x for x in labels if (b := re.sub(r"^(Rio|Río|Rivière|Fleuve)\s+", "", x, flags=re.IGNORECASE)) != x}
     given = (labels | {re.sub(r"\s*\([^)]*\)$", "", x).strip() for x in labels} | {x.split(",")[0].strip() for x in labels}
-             | {re.sub(r"^(Rio|Río|Rivière|Fleuve)\s+", "", x) for x in labels})
+             | set(bare) | {f"{b} River" for b in bare})
     if name not in given:
         raise ValueError(f"display_name {name!r} for {where} is not a name its Wikidata labels give")
     if name == label(item):
@@ -540,11 +562,11 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         r["id"] = i
     by_qid = {r["wikidata"]: r for r in rivers if r["wikidata"]}
     # Reviewed display names replace a wrong English label wherever the river is named; a piece cut
-    # off a Natural Earth line takes its entry's (Ruvubu).
-    for entries in read_overrides()["split"].values():
-        for e in entries:
-            if e.get("display_name") and e["wikidata"] in by_qid:
-                by_qid[e["wikidata"]]["display_name"] = e["display_name"]
+    # off a Natural Earth line takes its entry's (Ruvubu), a line its `wikidata` entry's (Desaguadero).
+    o = read_overrides()
+    for e in [*(e for es in o["split"].values() for e in es), *o["wikidata"].values()]:
+        if e.get("display_name") and e["wikidata"] in by_qid:
+            by_qid[e["wikidata"]]["display_name"] = e["display_name"]
     shown = {r["wikidata"]: checked_display_name(r["display_name"], items.get(r["wikidata"], {}),
                                                  f"{r['ne_name']} ({r['wikidata']})")
              for r in rivers if r.get("display_name")}
@@ -555,11 +577,14 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     # river's own mouth wins over other items' tributary lists, which have errors: the Bia lists the
     # Ankobra (both reach the sea), the Red Volta the White Volta, into which it flows (ADR 0009,
     # stage 3). Tributaries' downstream ends are joined to that river's line.
-    relinked_into = {e["wikidata"]: e["flows_into"] for e in read_overrides()["wikidata"].values() if e.get("flows_into")}
+    # An item not drawn whose water is a drawn river's line (`drawn_as`: the Solimões, the Amazon's
+    # course above the Rio Negro) stands for that river as a mouth (ADR 0012, stage 11).
+    relinked_into = {e["wikidata"]: e["flows_into"] for e in o["wikidata"].values() if e.get("flows_into")}
+    drawn_as = {q: e["drawn_as"] for q, e in o["drawn_as"].items() if q not in by_qid}
     for r in rivers:
         it = items.get(r["wikidata"], {})
         into = r.get("flows_into") or relinked_into.get(r["wikidata"])
-        parents = [by_qid[q] for q in [into, *it.get("mouth", [])] if q in by_qid]
+        parents = [by_qid[q] for q in [into, *(drawn_as.get(m, m) for m in it.get("mouth", []))] if q in by_qid]
         if not it.get("mouth"):
             parents += [p for p in rivers if r["wikidata"] and r["wikidata"] in items.get(p["wikidata"], {}).get("tributaries", [])
                         and p not in parents and p is not r]
@@ -569,7 +594,8 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
 
     def ref(q: str) -> dict:
         it = items.get(q) or others.get(q) or {}
-        return {"wikidata": q, "name": shown.get(q) or label(it), **({"id": by_qid[q]["id"]} if q in by_qid else {})}
+        d = drawn_as.get(q, q)
+        return {"wikidata": q, "name": shown.get(q) or label(it), **({"id": by_qid[d]["id"]} if d in by_qid else {})}
 
     # First map zoom a river is drawn at: Natural Earth's min_zoom, shifted (regions.yaml); without
     # a shift every river is drawn at every zoom.

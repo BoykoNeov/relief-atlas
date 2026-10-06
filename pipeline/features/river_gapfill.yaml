@@ -21,15 +21,18 @@
 #   display_name: the name shown, where Wikidata's English label is wrong or carries a qualifier.
 #             It must be one of the item's own labels, or one with a trailing qualifier removed
 #             ("Mwenezi (rivière)", "Koko River, Rusizi District") or a leading word for river
-#             ("Rivière Ruvubu"; stage 6), or the build stops: the entry picks a name, it never makes
-#             one up (ADR 0009, stage 5)
+#             ("Rivière Ruvubu"; stage 6, in any case since ADR 0012 stage 11), or that name followed by
+#             "River" ("Río Illapel": "Illapel River"; ADR 0012, stage 11), or the build stops: the
+#             entry picks a name, it never makes one up (ADR 0009, stage 5)
 #   checked:  date the traced line was checked by eye; unchecked entries are left out of the app
 #             (preview images: `python -m pipeline.features.rivers <region> --preview DIR`)
 #   checked_by: who checked it. The owner chose (2026-09-27) that Claude checks each preview
 #             against Wikidata's source and mouth points and the relief, and the owner reviews
 #             the overview image afterwards.
 #   also_on:  regions the river is drawn on besides the one whose land its mouth is on (a river on
-#             a line between continents; owner's choice, ADR 0011)
+#             a line between continents; owner's choice, ADR 0011), or the only region for a river
+#             whose mouth is on no map's land (the Tuira and Chucunaque of the Darién, in Panama, on
+#             South America's map; owner's choice, ADR 0012, stage 11)
 #   joins:    natural_earth for a stretch of a river Natural Earth draws only in part: the trace is
 #             added to that river's Natural Earth line, which must end within 3 km of the trace's
 #             lower end, or the build stops. Only the Paraguay's upper course (owner's choice; ADR
@@ -7436,9 +7439,13 @@ rivers:
     checked_by: claude
   - wikidata: Q3648711
     name: illapel River
+    display_name: Illapel River
     mouth: 61480227
     checked: 2026-10-05
     checked_by: claude
+    note: >-
+      Wikidata's English label is "illapel River", lower case; its Spanish label is "Río Illapel"
+      (owner's choice of the form "X River", ADR 0012, stage 11).
   - wikidata: Q4672121
     name: Acaray River
     mouth: 61384194
@@ -7553,3 +7560,34 @@ rivers:
       lakes, and then runs 164 km north-west into Bolivia, 84 km from Cáceres at its nearest, so it is
       not used. English Wikipedia's source point (-56.502, -14.627) is 40 km from Wikidata's; traced
       from it the river shares all but its top 13 segments.
+  # South America, stage 11 (ADR 0012): the Darién's two largest rivers, whose mouths are in Panama,
+  # on no map's land. The owner's choice (2026-10-06): drawn on South America's map, which shows the
+  # Darién highlands whole. Natural Earth draws neither.
+  - wikidata: Q2516761
+    name: Tuira River
+    mouth: 60027206   # the basin's outlet to the Gulf of San Miguel at La Palma (10,779 km²)
+    source: [-77.733, 7.729]
+    source_by_hand: true
+    also_on: [south_america]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Wikidata gives no source point, and the larger branch at El Real, where the Chucunaque joins
+      (5,008 against 2,967 km² upstream), is the Chucunaque, so the trace starts at the head of the
+      south-eastern branch, taking the larger branch at each fork above El Real. It passes the places
+      English and Spanish Wikipedia name along the Tuira (GeoNames): Sobiaquirú 0.6 km, Boca de Paya
+      0.3 km, El Balsal 0.1 km, Boca de Cupe 0.1 km, Capetí 0.9 km, Yape 0.0 km, Pinogana 0.2 km, El
+      Real 0.4 km; Paya and Púcuro lie 12 and 6 km off, up the Paya and Púcuro, which English
+      Wikipedia has join the Tuira. Its head runs south-east, then north and west, as English
+      Wikipedia describes; Spanish Wikipedia's source, the Altos de Quía on the Colombian border
+      (GeoNames, -77.519, 7.576), lies 10.5 km from it. 181 km drawn, 230 km stated.
+  - wikidata: Q1364359
+    name: Chucunaque River
+    mouth: 60030702   # the last segment above El Real, the larger branch there (5,008 km²)
+    also_on: [south_america]
+    checked: 2026-10-06
+    checked_by: claude
+    note: >-
+      Traced up the larger branch from Wikidata's mouth point on the Tuira at El Real (0.2 km). It
+      passes Lajas Blancas (GeoNames, 0.2 km) and the Canglón's mouth (0.3 km), and shares no
+      segment with the Tuira's trace. 142 km drawn, 231 km stated.

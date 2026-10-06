@@ -132,7 +132,8 @@ def test_stage_3_gapfill_entries_are_checked_and_unique():
     assert all(e.get("checked") and e.get("checked_by") == "claude" for e in entries)
     qids = [e["wikidata"] for e in entries]
     assert len(qids) == len(set(qids))
-    # Rivers Natural Earth draws (relinked instead) are not traced, nor is the held Desaguadero.
+    # Rivers Natural Earth draws (relinked instead) are not traced, nor is the Desaguadero, drawn from
+    # an unnamed Natural Earth line (stage 11).
     assert not set(qids) & {"Q1047596", "Q1121956", "Q1948210", "Q2598070", "Q1308798", "Q1860767", "Q1343322"}
 
 
@@ -144,3 +145,60 @@ def test_stage_3_lines_found_by_tracing(lines):
     assert linked[1159127657] == "Q1860767"   # "Yapacaní": the Ichilo
     pieces = set(lines.loc[lines["piece_of"] > 0, "wikidataid"])
     assert {"Q3458640", "Q2749258", "Q2008077", "Q2029465"} <= pieces   # Guayabero, Manú, Pelotas, Jorquera
+
+
+# --- stage 11: the river questions held since stage 3 ----------------------------------------------
+
+def test_display_names_come_from_labels():
+    item = {"labels": {"fr": "río Gualjaina"}}
+    for name in ("Gualjaina", "Gualjaina River", "río Gualjaina"):
+        assert rivers.checked_display_name(name, item, "toy") == name
+    for made_up in ("Gualjaina Creek", "Tecka River", "Río Gualjaina River"):
+        with pytest.raises(ValueError, match="not a name its Wikidata labels give"):
+            rivers.checked_display_name(made_up, item, "toy")
+    # " River" is added only to a label that had a leading word for river.
+    with pytest.raises(ValueError):
+        rivers.checked_display_name("Itonomas River River", {"labels": {"en": "Itonomas River"}}, "toy")
+
+
+def test_a_rank_may_only_make_a_line_less_important():
+    assert rivers.lower_rank({"ne_id": 1, "name": "toy", "rank": 7}, 2, "split") == (7, 6.0)
+    for rank in (2, 1, 10):
+        with pytest.raises(ValueError, match=r"higher \(less important\)"):
+            rivers.lower_rank({"ne_id": 1, "name": "toy", "rank": rank}, 2, "split")
+
+
+def test_stage_11_lines(lines):
+    whole = lines[lines["piece_of"] == 0]
+    linked = {int(n): q for n, q in zip(whole["ne_id"], whole["wikidataid"]) if not isinstance(q, float)}
+    assert linked[1159123049] == "Q1343322"                       # unnamed line: the Desaguadero of Bolivia
+    rank = {q: r for q, r in zip(lines["wikidataid"], lines["scalerank"]) if isinstance(q, str)}
+    # The Ucayali and its upper course take the Marañón's rank; the Cuiabá, a side river, its own.
+    assert rank["Q200952"] == rank["Q200174"] == 5
+    for q in ("Q1480564", "Q934733", "Q214921"):                   # Tambo, Ene, Apurímac
+        assert rank[q] == 5, q
+    assert rank["Q998087"] == 7
+    # Every other piece is its line's upper course and keeps the line's rank (owner's choice).
+    ranked = [e for es in rivers.read_overrides()["split"].values() for e in es if e.get("rank") is not None]
+    assert [e["wikidata"] for e in ranked] == ["Q998087"]
+
+
+@pytest.mark.skipif(not (OUT / "south_america" / "rivers.json").exists(), reason="South America rivers not built")
+def test_built_map_stage_11():
+    index = json.loads((OUT / "south_america" / "rivers.json").read_text(encoding="utf-8"))
+    by_q = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
+    amazon = by_q["Q3783"]
+    for q in ("Q26271", "Q5138059", "Q253986"):                   # Purus, Coari, Tefé: mouth the Solimões
+        assert by_q[q]["parent"] == amazon["id"], q
+        assert by_q[q]["mouth"][0] == {"wikidata": "Q2844812", "name": "Solimões", "id": amazon["id"]}
+    desaguadero = by_q["Q1343322"]
+    assert desaguadero["name"] == "Desaguadero River" and desaguadero["geometry_source"] == "natural_earth"
+    assert by_q["Q378214"]["parent"] == desaguadero["id"]         # Mauri
+    tuira, chucunaque = by_q["Q2516761"], by_q["Q1364359"]
+    assert chucunaque["parent"] == tuira["id"] and tuira["parent"] is None
+    assert {tuira["countries"][0], chucunaque["countries"][0]} == {"Panama"}
+    names = {q: by_q[q]["name"] for q in ("Q3648711", "Q73940", "Q21849812", "Q21840184", "Q1451369")}
+    assert names == {"Q3648711": "Illapel River", "Q73940": "Apaporis River", "Q21849812": "Arias River",
+                     "Q21840184": "Gualjaina River", "Q1451369": "Itonomas River"}
+    assert by_q["Q200952"]["min_zoom"] == by_q["Q200174"]["min_zoom"] > amazon["min_zoom"] == 0
+    assert by_q["Q214921"]["min_zoom"] == by_q["Q200952"]["min_zoom"]

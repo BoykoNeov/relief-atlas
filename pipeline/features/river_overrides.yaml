@@ -9,6 +9,11 @@
 #             when the line was drawn as a river of its own under Natural Earth's name; the line
 #             then gets its river's own feature ID instead of claiming that feature's (Ruki, Drau).
 #             `flows_into`: the drawn river it joins, when Wikidata's mouth is wrong (Auob).
+#             `display_name`: the name shown, under the rule of river_gapfill.yaml (Desaguadero).
+#             `rank`: a higher (less important) scale rank for the whole line, with Natural Earth's
+#             first zoom for that rank; pieces cut off it take it too (Ucayali; ADR 0012, stage 11).
+#             An entry may keep the line's own link to carry only `flows_into`, `display_name` or
+#             `rank` (Cojedes, Ucayali).
 #   split:    part of the line is another river (ADR 0009, stage 6). The piece is cut off and given
 #             to `wikidata`, or dropped when that is null. `at`: where the line is cut, a point the
 #             sources give (a river's mouth point, another Natural Earth line's end); without it the
@@ -17,8 +22,15 @@
 #             off, or `piece` is near both sides. Several entries on one line apply in file order,
 #             each to what is left. A piece keeps the line's width and first zoom, so the map looks
 #             as before, but not its names, and it claims no Natural Earth ID (the line keeps it).
+#             `rank`: a higher (less important) scale rank for the piece, with Natural Earth's first
+#             zoom for that rank (rivers.py), where the line's is far above the piece's size. Only for
+#             a side river: a piece that is its line's upper course keeps the line's rank, so a river
+#             never seems to start partway at wide views (owner's choice, ADR 0012, stage 11; Cuiabá).
 #             `display_name`: the name shown, under the rule of river_gapfill.yaml (Ruvubu).
 #   drop:     not a river.
+#   drawn_as: an item not drawn whose water is a drawn river's line, keyed on its Wikidata item: a
+#             river naming it as its mouth is drawn as a tributary of that river (the Solimões, the
+#             Amazon above the Rio Negro; ADR 0012, stage 11).
 
 wikidata:
   - ne_id: 1159118697
@@ -588,10 +600,13 @@ wikidata:
     name: Apaporis (Natural Earth's "Ajajú")
     wikidata: Q73940
     moved_from: Q4699515
+    display_name: Apaporis River
     why: >
       Natural Earth's "Ajajú" line (921 km) runs to the Japurá at -69.46, -1.20, 20 km from Wikidata's
       Apaporis mouth point. Below Wikidata's point where the Apaporis begins (-72.73, 1.18, also the
       Ajajú's only point) it is the Apaporis (17 sitelinks); above it the Ajajú, cut off (split).
+      Wikidata's English label is "Apaporís river"; the name shown is its Spanish label "Río Apaporis"
+      as "Apaporis River" (owner's choice of that form, ADR 0012, stage 11).
     checked: 2026-10-05
   - ne_id: 1159124767
     name: Chico (Chubut, below Lake Colhué Huapí; Natural Earth's "Chico" linked to a bot item)
@@ -836,6 +851,33 @@ wikidata:
       Wikidata's Cojedes point, where it meets the Portuguesa (the rest of the line, split off), so it
       is nested under the Portuguesa.
     checked: 2026-10-05
+  # South America, stage 11 (ADR 0012).
+  - ne_id: 1159111139
+    name: Ucayali (linked to the right item), with the Apurímac, Ene and Tambo cut off it
+    wikidata: Q200952
+    rank: 5
+    why: >
+      Natural Earth ranks this line 1, with the Amazon, as it runs on up the Tambo, Ene and Apurímac
+      to the Amazon's farthest source; those pieces are split off below and kept the rank, so all four
+      rivers were drawn from the widest zoom. The Amazon itself is drawn only from where the Ucayali
+      and the Marañón meet. The owner's choice (2026-10-06): the Ucayali and its upper course take the
+      Marañón's rank (5), the other river forming the Amazon, so they show from the Marañón's zoom and
+      no river seems to start partway. Rejected: each piece ranked by its own length (the Ucayali would
+      then start at Atalaya at wide views); keeping rank 1.
+    checked: 2026-10-06
+  - ne_id: 1159123049
+    name: Desaguadero of Bolivia (an unnamed Natural Earth line)
+    wikidata: Q1343322
+    display_name: Desaguadero River
+    why: >
+      An unnamed, unlinked Natural Earth line (320 km, rank 7) from Lake Titicaca's outlet, 0.3 km from
+      Wikidata's Desaguadero source point (-69.036, -16.564), south-east across the Altiplano towards
+      Lake Poopó, ending 37 km from Wikidata's mouth point in the lake (-67.090, -18.435; 436 km
+      stated; 29 sitelinks). Wikidata's English label is "yuca guasi" (its English Wikipedia article
+      is "Desaguadero River (Bolivia and Peru)"); the name shown is its Spanish label "Río Desaguadero" as
+      "Desaguadero River" (owner's choice, 2026-10-06). The Desaguadero of Argentina, a different
+      river, is also drawn.
+    checked: 2026-10-06
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -1773,6 +1815,7 @@ split:
     at: [-57.459036, -17.901257]      # where the Cuiabá's water meets the Paraguay (English Wikipedia)
     piece: [-55.075, -14.319]         # the line's own upper end
     wikidata: Q998087
+    rank: 7                           # a side river of the Paraguay, 828 km stated (ADR 0012, stage 11)
     why: >
       The line (relinked to the Paraguay above) starts in the hills north of Cuiabá and passes the
       city: above the Paraguay it is the Cuiabá (20 sitelinks, 828 km stated). Wikidata's Cuiabá
@@ -1961,6 +2004,7 @@ split:
     at: [-65.41787, -25.15002]        # the Arias's point (Wikidata, Q21849812, mouth the Salado)
     piece: [-65.865, -24.208]         # the line's own upper end
     wikidata: Q21849812
+    display_name: Arias River
     why: >
       Natural Earth's Salado line starts north of Salta and runs down to the Salado's course at the
       Arias's point. HydroRIVERS' path down from the Salado's own source point (in the Calchaquí
@@ -2012,6 +2056,7 @@ split:
     at: [-70.38475, -42.61335]        # the Gualjaina's mouth (GeoNames' Río Gualjaina; Wikidata's Q21840184)
     piece: [-70.899, -43.393]         # the part's own upper end
     wikidata: Q21840184
+    display_name: Gualjaina River
     why: >
       Natural Earth's Chubut line does not reach the Chubut's upper course (its "Chico" row draws it,
       relinked above): above the Gualjaina's mouth it turns south past GeoNames' Río Tecka up the
@@ -2021,6 +2066,7 @@ split:
     name: "Gualjaina (a 43 km part of Natural Earth's Chubut near Tecka)"
     piece: [-71.22, -43.582]          # the part's own end
     wikidata: Q21840184
+    display_name: Gualjaina River
     why: >
       A 43 km part of the Chubut row starting where the part above begins, near Tecka: the head of the
       Gualjaina system, given to the Gualjaina as the part above.
@@ -2944,3 +2990,15 @@ drop:
       A 154 km unnamed lake centreline along Lake Mirim, from the Cebollatí's mouth to the São Gonçalo
       channel. Rivers end where they enter a lake (ADR 0009, stage 5).
     checked: 2026-10-05
+drawn_as:
+  - wikidata: Q2844812
+    name: Solimões
+    drawn_as: Q3783
+    why: >
+      English Wikipedia's "Solimões River": "the name often given to the upper stretch of the Amazon
+      River in Brazil, from its confluence with the Rio Negro near Manaus upstream to the tri-border
+      area", used "mostly" by Brazilian speakers of Portuguese. Wikidata keeps it as an item of its own
+      (Q2844812, mouth the Amazon), which no line draws: Natural Earth's Amazon line runs through it.
+      The Purus, Coari and Tefé, whose Wikidata mouth is the Solimões, are drawn as tributaries of the
+      Amazon (owner's choice, ADR 0012, stage 11); their panels still name the Solimões as their mouth.
+    checked: 2026-10-06
