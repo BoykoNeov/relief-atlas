@@ -262,10 +262,11 @@ regions:
       natural_earth: ne_10m_elevation_points
       note: >
         Peaks listed twice by the sources (a massif next to its own summit, one peak under two
-        spellings or two languages) were checked by hand among each range's highest peaks, and so
-        was where those peaks are drawn. So was every lesser peak drawn more than 2 km from where
-        Wikidata places it; other lesser peaks are not checked yet in Europe, so some of them may
-        appear twice or be drawn away from their summit.
+        spellings or two languages) were checked by hand where the records lie close together or
+        share a name. Two records with different names and no stated heights were kept apart, so a
+        peak known under two unrelated names may still appear twice. Every peak drawn more than 1 km
+        from where Wikidata places it was checked against an elevation model and moved to its summit
+        where a source places it there; peaks closer than 1 km are not checked.
     rivers:
       # The main file and Natural Earth's Europe supplement, whose lines were checked one by one and
       # fixed in river_overrides.yaml (ADR 0011, stage 6).
