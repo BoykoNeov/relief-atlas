@@ -65,9 +65,10 @@ def test_great_trango_tower_and_trango_tower(peaks):
 
 
 @needs_peaks
-def test_held_pairs_stay_apart(peaks):
+def test_held_pair_merged(peaks):
     _, by_wd, by_gn = peaks
-    # One name at one point, heights more than 40 m apart: held for the owner, not merged.
+    # One name at one point, heights more than 40 m apart: held for the owner in stage 11, merged since
+    # (held-peaks, 2026-10-07: one name on one top).
     [agepsta] = by_wd["Q2355881"]
     [gora] = by_gn[584028]
-    assert agepsta["id"] != gora["id"]
+    assert agepsta["id"] == gora["id"]
