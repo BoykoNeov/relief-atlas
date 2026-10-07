@@ -12,7 +12,14 @@ countries.
 Claimed land (owner's choice, 2026-10-01, ADR 0012): a feature keeps the English name and the countries
 its sources give, and the panel notes the other side's claim and name (`claims`): the Falklands, South
 Georgia and the South Sandwich Islands, which Argentina claims, and Guyana west of the Essequibo River,
-which Venezuela claims. The claimed land is Natural Earth's disputed-areas layer.
+which Venezuela claims. The claimed land is Natural Earth's disputed-areas layer. The same rule on the
+North America map (owner's choice, 2026-10-07, ADR 0014): southern Belize, which Guatemala claims, and
+Navassa Island, which Haiti claims.
+
+Other names (same choice, ADR 0014): a feature keeps the name most sources give, and the panel notes the
+name a government uses instead (`NAME_NOTES`, by Wikidata item): Denali, which the United States
+government calls Mount McKinley, and the Gulf of Mexico, which it calls the Gulf of America. A peak
+carries the note itself (peaks.py), a river the note of the water it flows into (rivers.py).
 """
 
 from __future__ import annotations
@@ -74,7 +81,25 @@ CLAIMS = {
                        "Georgias del Sur y Sandwich del Sur).",
     "West of Essequibo River": "Venezuela claims the part of Guyana west of the Essequibo River, which it "
                                "calls Guayana Esequiba.",
+    # Natural Earth's area is Belize south of the Sibun River (to 17.44 N), the land Guatemala claims.
+    "Belize": "Guatemala claims the part of Belize south of the Sibun River.",
+    "Navassa I.": "Haiti claims Navassa Island, which the United States holds (in French, Île de la Navase).",
 }
+
+# Wikidata items whose name a government uses differently, and the panel's note (docs/naming.md).
+NAME_NOTES = {
+    "Q130018": "Denali: the United States government has called it Mount McKinley since 2025.",
+    "Q12630": "Gulf of Mexico: the United States government has called it the Gulf of America since 2025.",
+}
+
+
+def name_notes(qids) -> list[str]:
+    """The notes on other names for these Wikidata items, in order, without repeats."""
+    out = []
+    for q in qids:
+        if (note := NAME_NOTES.get(q)) and note not in out:
+            out.append(note)
+    return out
 
 
 @lru_cache(maxsize=1)

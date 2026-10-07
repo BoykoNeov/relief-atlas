@@ -107,6 +107,15 @@ drop:
       salt flat 10,582 km²; the playas outline is nearer, follows the flat, and is its class. The
       playas outline is drawn, as for Etosha Pan. South America map (ADR 0012).
     checked: 2026-10-01
+  - ne_id: 1159110793
+    name: Great Salt Lake Desert (Natural Earth playas, class Playa)
+    why: >
+      Natural Earth outlines the Great Salt Lake Desert (Wikidata Q1548386) in both layers with nearly
+      the same shape: class Desert in the regions layer (10,533 km², 114.0-113.0 W, 39.9-41.5 N) and
+      class Playa in the playas layer (9,494 km², 114.1-113.0 W, 39.9-41.5 N). Wikidata classes it as a
+      desert. The regions outline is drawn, as a desert, as for Dasht-e Kavir. North America map
+      (ADR 0014).
+    checked: 2026-10-07
   # Asia, stage 4 (ADR 0010): Natural Earth outlines three Siberian highlands as plateaus, with no
   # Wikidata ID. Wikidata classes each as a mountain range, and GMBA draws each as a range with its
   # sub-ranges; mountains come from GMBA only (ADR 0003, as the Hoggar above). Linking them instead

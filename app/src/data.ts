@@ -35,7 +35,7 @@ export interface Feature {
   claims?: string[];
   facts: { mapped_area_km2?: Fact<number>[] };
   source_ids: { gmba: number | null; wikidata: string | null };
-  /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`). */
+  /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`); on a single top range too (ADR 0014). */
   note?: string;
   /** Map fill colour, label point and, for an elongated range, the middle line its name follows
    * (pipeline/features/display.py); only for ranges in the region. */
@@ -66,6 +66,8 @@ export interface Peak {
   /** First map zoom at which the peak is drawn. */
   min_zoom: number;
   source_ids: { geonames: number | null; wikidata: string | null; ne: number | null };
+  /** Another name a government uses (docs/naming.md; Denali, ADR 0014). */
+  notes?: string[];
 }
 
 export interface RangePeaks {

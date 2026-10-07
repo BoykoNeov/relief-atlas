@@ -4,7 +4,7 @@
 #   gmba_root: GMBA_V2_ID of the top mountain group in the region, or a list of them. Every range
 #              below them is extracted; their ancestors are kept too, for the breadcrumb. With a
 #              list, `top_name` names the entry that groups them in the drill-down, and
-#              `top_note` says in the panel what it groups.
+#              `top_note` says in the panel what it groups; with one root, `top_note` goes on its panel.
 #   gmba_exclude: optional GMBA IDs left out with everything below them, and cut out of the
 #              region's ranges above them (gmba.py).
 #   mountains: optional `simplify_deg`: simplification tolerance per hierarchy level (level 1
@@ -144,12 +144,14 @@ regions:
       Nicobar Islands and Socotra under the Indian Ocean, the Kuril Islands under the Pacific, and
       Severnaya Zemlya and Wrangel Island under the Arctic Ocean. It also files New Guinea under
       South-East Asia; New Guinea is left out here, for a later map of Oceania. The Urals and the
-      Caucasus are shown whole, though the usual line between Europe and Asia runs along them.
+      Caucasus are shown whole, though the usual line between Europe and Asia runs along them. The
+      Commander Islands, which GMBA files at the end of the Aleutian arc under North America, are on
+      this map too.
     # Central Asia, East Asia, South-East Asia, South Siberian Mountains, Eastern Siberian Mountains,
     # Western Asia, South Asia, Central and Northern Siberian Mountains (with the Urals), then the
     # islands filed elsewhere: Cyprus, Andaman and Nicobar Islands, Kuril Islands, Severnaya Zemlya,
-    # Wrangel Island, Socotra Archipelago.
-    gmba_root: [12540, 12863, 12865, 12405, 12410, 12866, 12864, 18574, 12887, 14295, 19168, 18063, 20732, 18876]
+    # Wrangel Island, Socotra Archipelago, and the Commander Islands (on both maps, owner's choice, ADR 0014).
+    gmba_root: [12540, 12863, 12865, 12405, 12410, 12866, 12864, 18574, 12887, 14295, 19168, 18063, 20732, 18876, 15795]
     gmba_exclude: [12755]   # New Guinea, with Raja Ampat and the Schouten Islands
     mountains:
       simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
@@ -367,6 +369,78 @@ regions:
         are missing because the sources do not class them as plains, plateaus or deserts (the
         Patagonian Desert, the Puna de Atacama), and salt flats other than the seven Natural Earth
         outlines (Salinas Grandes) are not added yet.
+    basemap:
+      min_zoom: 1
+      max_zoom: 6
+
+  # North America, one map (ADR 0014). Stage 1: every source at continent scale, no new hand review yet;
+  # the reviewed fixes of the other regions apply where they reach (overrides, gap-fill rivers).
+  north_america:
+    name: North America
+    # One root: GMBA's North America is the top of the drill-down, and the note goes on its panel.
+    top_note: >
+      Groups the mountains of North America, Central America, the Caribbean islands and Greenland, as the
+      mountain inventory used here (GMBA v2) does. The Darién highlands on the border with Colombia, and
+      Trinidad and Tobago, are also on the South America map. The Aleutian arc is shown whole, to the
+      Commander Islands, which are Russian and also on the Asia map. Hawaii, which GMBA files under
+      Polynesia, is left for a later map of Oceania.
+    # GMBA's North America: the American Cordillera (with the Aleutians and the Commander Islands), the
+    # Appalachians, the plains' uplands, the Arctic islands with Greenland, Central America's Cordillera
+    # (with the Darién highlands) and the Caribbean islands (with Trinidad and Tobago).
+    gmba_root: 12159
+    mountains:
+      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+    focus:
+      countries: ne_10m_admin_0_countries
+      continent: North America
+      # Natural Earth's United States includes Hawaii and the North-western Hawaiian Islands, and its US
+      # Minor Outlying Islands the Pacific atolls (Wake, Midway, Johnston, Palmyra…) with Navassa: two
+      # boxes keep the continent, the Aleutians (to 172 E, across the 180th meridian) and the Caribbean,
+      # and leave the Pacific islands for an Oceania map (owner's choice, ADR 0014).
+      clip: [[164.0, 45.0, -10.0, 90.0], [-140.0, 4.0, -10.0, 46.0]]
+      provinces:
+        # Guadeloupe and Martinique, which Natural Earth counts as part of France (in Europe).
+        - source: ne_10m_admin_1
+          admin: France
+          iso: [FR-GP, FR-MQ]
+        # Bonaire (also on the South America map), Saba and Sint Eustatius.
+        - source: ne_10m_admin_1
+          admin: Caribbean Netherlands
+          iso: [NL-BQ1]
+        - source: ne_10m_admin_1
+          admin: Netherlands
+          iso: [NL-BQ2, NL-BQ3]
+    bbox: [164.0, 4.0, -10.0, 84.0]   # Commander Islands 165.7 E .. Greenland 11.3 W (across 180), Cocos Island 5.5 N .. Greenland 83.7 N
+    peaks:
+      geonames: [geonames_ag, geonames_ai, geonames_aw, geonames_bb, geonames_bl, geonames_bm, geonames_bq,
+                 geonames_bs, geonames_bz, geonames_ca, geonames_cr, geonames_cu, geonames_cw, geonames_dm,
+                 geonames_do, geonames_gd, geonames_gl, geonames_gp, geonames_gt, geonames_hn, geonames_ht,
+                 geonames_jm, geonames_kn, geonames_ky, geonames_lc, geonames_mf, geonames_mq, geonames_ms,
+                 geonames_mx, geonames_ni, geonames_pa, geonames_pm, geonames_pr, geonames_ru, geonames_sv,
+                 geonames_sx, geonames_tc, geonames_tt, geonames_um, geonames_us, geonames_vc, geonames_vg,
+                 geonames_vi]
+      wikidata: wikidata_peaks_north_america
+      natural_earth: ne_10m_elevation_points
+      note: >
+        Peaks in North America are shown as the sources list them: none has been checked by hand yet, so
+        a peak may appear twice (under two spellings, or a massif next to its own summit) or be drawn
+        away from its summit.
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers_north_america
+      zoom_shift: 2
+      note: >
+        Rivers come from Natural Earth's small-scale map, not yet checked by hand. Rivers it lacks are not
+        added yet, so well-known rivers may be missing.
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
+      wikidata: wikidata_terrain_north_america
+      min_wikipedias: 1
+      note: >
+        Plains, plateaus and deserts in North America are shown as the sources list them, not yet checked
+        by hand for features listed twice or of the wrong kind. A feature shown only by its location needs
+        an article in at least one Wikipedia.
     basemap:
       min_zoom: 1
       max_zoom: 6

@@ -96,6 +96,15 @@ def ancestors(attrs: pd.DataFrame, root: int | list[int]) -> pd.DataFrame:
     return attrs[attrs["gmba_id"].isin(above)]
 
 
+# Neighbouring outlines that overlap along their shared border, by a sliver too small to be a choice of
+# GMBA's: the first loses what it shares with the others. Montagnes Noires (Haiti) and the Cordillera
+# Central (Hispaniola) share about 100 m² in pieces along the border (ADR 0014). The first is snapped to
+# the others within SLIVER_SNAP_DEG (about 1 m) first, so the shared border then matches exactly. Any
+# other overlap still stops the build.
+SLIVERS = {11638: [11241]}
+SLIVER_SNAP_DEG = 1e-5
+
+
 def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: list[float]) -> dict[int, object]:
     """Outlines simplified one hierarchy level at a time, each level as one coverage.
 
@@ -106,6 +115,12 @@ def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: lis
         # Neighbours' shared borders match to within a fraction of a millimetre, not exactly; on
         # a 1e-6 degree grid (~0.1 m) they coincide, as coverage_simplify needs.
         geoms = shapely.set_precision(outlines.loc[list(ids)].geometry.values, 1e-6)
+        pos = {g: i for i, g in enumerate(ids)}
+        for g, others in SLIVERS.items():
+            if g in pos and all(o in pos for o in others):
+                cut = shapely.union_all([geoms[pos[o]] for o in others])
+                snapped = shapely.snap(geoms[pos[g]], cut, SLIVER_SNAP_DEG)
+                geoms[pos[g]] = shapely.set_precision(shapely.difference(snapped, cut), 1e-6)
         if not shapely.coverage_is_valid(geoms):
             raise ValueError(f"GMBA level {level} outlines overlap; cannot simplify them as one coverage")
         tol = tolerances[min(int(level), len(tolerances)) - 1]
@@ -196,8 +211,12 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
                 "line": None if g in unnamed or r.Feature in display.NO_LINE_KINDS else display.label_line(geoms[g]),
             }
 
-    # Several top ranges get a top entry for the region: no outline, no source, only a grouping.
+    # Several top ranges get a top entry for the region: no outline, no source, only a grouping. One top
+    # range is the top itself; a `top_note` then goes on it, saying what the map holds (North America,
+    # ADR 0014).
     root = internal[tops[0]]
+    if len(tops) == 1 and region.get("top_note"):
+        next(f for f in features if f["id"] == root)["note"] = " ".join(region["top_note"].split())
     if len(tops) > 1:
         root = region["id"]
         for f in features:

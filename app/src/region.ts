@@ -1,4 +1,4 @@
-/** The continents the app shows, in the order of the switch (ADR 0010, ADR 0011, ADR 0012). The build copies only these
+/** The continents the app shows, in the order of the switch (ADR 0010, ADR 0011, ADR 0012, ADR 0014). The build copies only these
  * regions' pipeline outputs (vite.config.ts); the Atlas region is kept for the pipeline's tests only
  * (ADR 0009). */
 export const REGIONS = [
@@ -6,6 +6,7 @@ export const REGIONS = [
   { id: "asia", name: "Asia" },
   { id: "europe", name: "Europe" },
   { id: "south_america", name: "South America" },
+  { id: "north_america", name: "North America" },
 ] as const;
 
 export type RegionId = (typeof REGIONS)[number]["id"];

@@ -2913,6 +2913,545 @@ sources:
     sha256: 4c784c9dc7632b477e768340f52461950918f5573bb87185b7978d0e55b982d3
     fetched: 2026-10-05
 
+  # North America (region north_america, ADR 0014). Panama, Trinidad and Tobago, Aruba, Curaçao, the
+  # Caribbean Netherlands and Russia (the Commander Islands) are listed above.
+  geonames_us:
+    name: GeoNames country dump, United States
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/US.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/US.zip
+    extract: true
+    bytes: 71108195
+    sha256: afac8986f21002694bf4a19bc67e70662855cf4e161f69a34e8fb41d876627fc
+    fetched: 2026-10-07
+
+  geonames_ca:
+    name: GeoNames country dump, Canada
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CA.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CA.zip
+    extract: true
+    bytes: 8105570
+    sha256: 7f27d15353e7ec4c1357618aefb1c4e07cbad0dcce4bec6a50997414b76a3a56
+    fetched: 2026-10-07
+
+  geonames_mx:
+    name: GeoNames country dump, Mexico
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MX.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MX.zip
+    extract: true
+    bytes: 15069389
+    sha256: 4a630c5c9e0652a5b682907d44da1da2899814ef23856ef3e4a211904c9b4cd1
+    fetched: 2026-10-07
+
+  geonames_gl:
+    name: GeoNames country dump, Greenland
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GL.zip
+    extract: true
+    bytes: 224853
+    sha256: fcc19dc54a3c0f550af801b5fd780b365570a63244f1ad629a16f36f3fe754a6
+    fetched: 2026-10-07
+
+  geonames_bm:
+    name: GeoNames country dump, Bermuda
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BM.zip
+    extract: true
+    bytes: 24838
+    sha256: 212af60ec5b38aab042dc73be1497fcacb65f5bb5481347974836b6df065d349
+    fetched: 2026-10-07
+
+  geonames_pm:
+    name: GeoNames country dump, Saint Pierre and Miquelon
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PM.zip
+    extract: true
+    bytes: 20763
+    sha256: e23389dd3771327d3d16aa56d2c64747908e36f83c681f57f127daf8dbff57c2
+    fetched: 2026-10-07
+
+  geonames_bz:
+    name: GeoNames country dump, Belize
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BZ.zip
+    extract: true
+    bytes: 78365
+    sha256: 65765d4e50eef4d5046b92d43fa9fe203f39a08af8021c42c13591ed68f3e959
+    fetched: 2026-10-07
+
+  geonames_gt:
+    name: GeoNames country dump, Guatemala
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GT.zip
+    extract: true
+    bytes: 1047276
+    sha256: 2866b0c16a8f8d2fc881645dfc8f0018ca4a5337bdb297de094c992a75f1864b
+    fetched: 2026-10-07
+
+  geonames_sv:
+    name: GeoNames country dump, El Salvador
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SV.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SV.zip
+    extract: true
+    bytes: 231939
+    sha256: 0b4199bbefb2257c13c703d88777fb7983a376848e34af2a5c7b4c8f5d98b690
+    fetched: 2026-10-07
+
+  geonames_hn:
+    name: GeoNames country dump, Honduras
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/HN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/HN.zip
+    extract: true
+    bytes: 482873
+    sha256: fa9e2531116c1258c76437ba04dfc8befe5f94f922accc7613efd960c4563950
+    fetched: 2026-10-07
+
+  geonames_ni:
+    name: GeoNames country dump, Nicaragua
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NI.zip
+    extract: true
+    bytes: 234789
+    sha256: 58be4a3008404bf1b58aa0c1d37856a4668f775c611a904d70888e9e82950630
+    fetched: 2026-10-07
+
+  geonames_cr:
+    name: GeoNames country dump, Costa Rica
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CR.zip
+    extract: true
+    bytes: 586155
+    sha256: 3c5825a8d2adf042bad197a77f832f4566f96844a08c1d5d78d3c957813defc3
+    fetched: 2026-10-07
+
+  geonames_cu:
+    name: GeoNames country dump, Cuba
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/CU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/CU.zip
+    extract: true
+    bytes: 1171928
+    sha256: 8b4e0cde3a6e77697f307168e5817e69d9cf87b630e3e677878ba7de652d691d
+    fetched: 2026-10-07
+
+  geonames_jm:
+    name: GeoNames country dump, Jamaica
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/JM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/JM.zip
+    extract: true
+    bytes: 236672
+    sha256: 9dff486f1c75ad7c0af32678fa9297c5eb10eff19d064cb0007a2dc65d001c9b
+    fetched: 2026-10-07
+
+  geonames_ht:
+    name: GeoNames country dump, Haiti
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/HT.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/HT.zip
+    extract: true
+    bytes: 426216
+    sha256: 0b975709fe7d4545c421de16b96bd39b7c3388454077d22f68ed81cae8cab44d
+    fetched: 2026-10-07
+
+  geonames_do:
+    name: GeoNames country dump, Dominican Republic
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/DO.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/DO.zip
+    extract: true
+    bytes: 1068111
+    sha256: 41ca8004feec0a865e82312c9247f253c7734d5af08808fd04ffdb3bd6e8db47
+    fetched: 2026-10-07
+
+  geonames_pr:
+    name: GeoNames country dump, Puerto Rico
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PR.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PR.zip
+    extract: true
+    bytes: 280421
+    sha256: 0d1b5acb0a8e85204cbe4193a553fbfcd04d54b5f3ce57cffbaaf2fe44926d80
+    fetched: 2026-10-07
+
+  geonames_bs:
+    name: GeoNames country dump, The Bahamas
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BS.zip
+    extract: true
+    bytes: 96315
+    sha256: c2662deafa920b5e2356b132ea4f09776462d0fa31b363ac95119d6db6468978
+    fetched: 2026-10-07
+
+  geonames_tc:
+    name: GeoNames country dump, Turks and Caicos Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TC.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TC.zip
+    extract: true
+    bytes: 24345
+    sha256: 82fdb8d67bb9622726c69b8896945384a4afb007315ca0903cdd8edb8615748b
+    fetched: 2026-10-07
+
+  geonames_ky:
+    name: GeoNames country dump, Cayman Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KY.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KY.zip
+    extract: true
+    bytes: 18935
+    sha256: c6e026a24d251cb1c821af99f8aad66134a65dc3e2d35c896ded53461549f93f
+    fetched: 2026-10-07
+
+  geonames_vg:
+    name: GeoNames country dump, British Virgin Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/VG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/VG.zip
+    extract: true
+    bytes: 28415
+    sha256: 38a6f083e2afe4d5230229db95147bb4b01edaed4ddf7b07e0a268cb21ea05a5
+    fetched: 2026-10-07
+
+  geonames_vi:
+    name: GeoNames country dump, United States Virgin Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/VI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/VI.zip
+    extract: true
+    bytes: 72413
+    sha256: 6c1d33e823753b3af810b06ac83141c104340b0e0b6e5e8fc75f7cf4434400b5
+    fetched: 2026-10-07
+
+  geonames_ai:
+    name: GeoNames country dump, Anguilla
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AI.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AI.zip
+    extract: true
+    bytes: 16182
+    sha256: a8896870068b013bd4ce4d8ee1649a33e23019ed9965a5f6bf5da1dab3378f19
+    fetched: 2026-10-07
+
+  geonames_ag:
+    name: GeoNames country dump, Antigua and Barbuda
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AG.zip
+    extract: true
+    bytes: 34504
+    sha256: 2fa68166582899b367bdca3dfbf4af1096e530f986e3bad14696c1ef1ccc7b47
+    fetched: 2026-10-07
+
+  geonames_kn:
+    name: GeoNames country dump, Saint Kitts and Nevis
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/KN.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/KN.zip
+    extract: true
+    bytes: 28914
+    sha256: cc2e2bff6d067b12fba2eebe729a3d97a83451a7ee0165b538fbe18ec837cc14
+    fetched: 2026-10-07
+
+  geonames_ms:
+    name: GeoNames country dump, Montserrat
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MS.zip
+    extract: true
+    bytes: 14555
+    sha256: cbe7100498ad5b346b13daaf951cf8ec6e7925bcdb2006835a6f5564edc6b1e6
+    fetched: 2026-10-07
+
+  geonames_gp:
+    name: GeoNames country dump, Guadeloupe
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GP.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GP.zip
+    extract: true
+    bytes: 116156
+    sha256: 7e3be8c7eae706ee95f1f2fc825501139610d63432a8762aed3e289b5c82e61f
+    fetched: 2026-10-07
+
+  geonames_mq:
+    name: GeoNames country dump, Martinique
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MQ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MQ.zip
+    extract: true
+    bytes: 97869
+    sha256: e1e8aaf7d473aaa894f716b2cb526b16e1ec6d9b09c077963db959f598486017
+    fetched: 2026-10-07
+
+  geonames_dm:
+    name: GeoNames country dump, Dominica
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/DM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/DM.zip
+    extract: true
+    bytes: 26394
+    sha256: 60e931faf861970f3bef0f0112345f74bb8d2b2e3dde00f8bf5ee7ab5f03efa2
+    fetched: 2026-10-07
+
+  geonames_lc:
+    name: GeoNames country dump, Saint Lucia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/LC.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/LC.zip
+    extract: true
+    bytes: 53684
+    sha256: 1285a816ea5cc3532c8dbaa2b2af58528c4eec5237ab4923e4b3d7c9c6d4f866
+    fetched: 2026-10-07
+
+  geonames_vc:
+    name: GeoNames country dump, Saint Vincent and the Grenadines
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/VC.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/VC.zip
+    extract: true
+    bytes: 31844
+    sha256: 7485f6303f2e970d8f2d8daa88b413190f65eeb0bbe004d5474e251f70e813aa
+    fetched: 2026-10-07
+
+  geonames_gd:
+    name: GeoNames country dump, Grenada
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GD.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GD.zip
+    extract: true
+    bytes: 31482
+    sha256: bf9899aac4f3b5fa353bd1b0c7f989995dcaa13da0bb130772fdd57235252138
+    fetched: 2026-10-07
+
+  geonames_bb:
+    name: GeoNames country dump, Barbados
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BB.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BB.zip
+    extract: true
+    bytes: 40426
+    sha256: 324cdf9871b326abd0f5af0ef8b2321b1f92666568db135492aadde7f53df628
+    fetched: 2026-10-07
+
+  geonames_sx:
+    name: GeoNames country dump, Sint Maarten
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SX.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SX.zip
+    extract: true
+    bytes: 12828
+    sha256: f0d0cf8acebd70e08c6f48dc610fa8b94d6a52614eecd166e3f1e239c8c9ab93
+    fetched: 2026-10-07
+
+  geonames_mf:
+    name: GeoNames country dump, Saint Martin
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MF.zip
+    extract: true
+    bytes: 13350
+    sha256: b871f03d34843264893e51aa0ffb703dddca6a5edf983364755c18ccf7eb8088
+    fetched: 2026-10-07
+
+  geonames_bl:
+    name: GeoNames country dump, Saint Barthélemy
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BL.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BL.zip
+    extract: true
+    bytes: 10803
+    sha256: a084259e095cec0ac3dab6aac4e1e5e57e69ffbf795a39541c9b568af885a3f5
+    fetched: 2026-10-07
+
+  geonames_um:
+    name: GeoNames country dump, United States Minor Outlying Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/UM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/UM.zip
+    extract: true
+    bytes: 21116
+    sha256: 244621762d2b1adf8e977a3b0e1bcf9347a30d8a1468897bb047079b78da1106
+    fetched: 2026-10-07
+
+  wikidata_peaks_north_america:
+    name: Wikidata mountains, summits and volcanoes in North America
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_peaks
+    path: wikidata/north_america/peaks.json
+    classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302]   # as wikidata_peaks_africa
+    # The North American countries and territories (Wikidata IDs from their ISO codes, P297), and the
+    # countries Wikidata gives islands' peaks instead: France (Guadeloupe, Martinique), the Netherlands
+    # and its Kingdom (Saba, Sint Eustatius), the United Kingdom (Montserrat, the Virgin Islands), Denmark
+    # and its Kingdom (Greenland), Russia (the Commander Islands).
+    countries: &north_america_countries [Q30, Q16, Q96, Q223, Q23635, Q34617, Q242, Q774, Q792, Q783, Q811,
+                Q800, Q804, Q241, Q766, Q790, Q786, Q1183, Q778, Q18221, Q5785, Q25305, Q11703, Q25228, Q781,
+                Q763, Q13353, Q17012, Q17054, Q784, Q760, Q757, Q769, Q244, Q754, Q21203, Q25279, Q27561,
+                Q26273, Q126125, Q25362, Q16645, Q142, Q55, Q29999, Q145, Q35, Q756617, Q159]
+    # The United States has some 65,000 mountain items: asked for box by box (wikidata.py), over the map's
+    # extent (164 E across the 180th meridian to 10 W, 4 to 84 N); its items elsewhere are not read.
+    boxes:   # 3 degrees of longitude each across the lower 48 states: one box east of 80 W timed out
+      Q30: [[164, 4, 180, 84], [-180, 4, -150, 84], [-150, 4, -125, 84], [-125, 4, -122, 84],
+            [-122, 4, -119, 84], [-119, 4, -116, 84], [-116, 4, -113, 84], [-113, 4, -110, 84],
+            [-110, 4, -107, 84], [-107, 4, -104, 84], [-104, 4, -101, 84], [-101, 4, -98, 84],
+            [-98, 4, -95, 84], [-95, 4, -92, 84], [-92, 4, -89, 84], [-89, 4, -86, 84], [-86, 4, -83, 84],
+            [-83, 4, -80, 84], [-80, 4, -77, 84], [-77, 4, -74, 84], [-74, 4, -71, 84],
+            [-71, 4, -10, 84]]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 33317996
+    sha256: b85e751b3b44b156b9864c105d4d2dba9a6c82ba9b189dcb649b607d81db8235
+    fetched: 2026-10-07
+
+  wikidata_rivers_north_america:
+    name: Wikidata rivers drawn on the North America map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/north_america/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1888762
+    sha256: b38e400670ccd25c90a0596b4c610b1af20edaaa586eceadd6e6aa68cbdcffa9
+    fetched: 2026-10-07
+
+  wikidata_terrain_north_america:
+    name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in North America
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_terrain
+    path: wikidata/north_america/terrain.json
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003, Q935277]   # as South America's
+    countries: *north_america_countries
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1129895
+    sha256: 35e25fc19b1a68ae0691d05ead6e7d795740411eb3ad910ddf3a6f6ad0a4c815
+    fetched: 2026-10-07
+
   # EB Garamond, the map's label font (ADR 0013). Not data: the app draws map labels from these files
   # (MapLibre's `font-faces`). Static weights from the upstream release, pinned to one commit; a variable
   # font would draw at its default weight only. `pipeline/build/fonts.py` copies them into data/out/fonts.

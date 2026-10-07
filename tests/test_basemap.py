@@ -87,3 +87,12 @@ def test_atlas_low_zoom_render(tmp_path):
         assert np.abs(colour(0, 28)[:3] - ocean).max() > 20          # Sahara
         assert colour(0, 28)[3] == 255
         assert colour(REGION["bbox"][2] + 0.3, 30)[3] == 0           # just east of the bbox
+
+
+@pytest.mark.skipif(not cached.exists(), reason="run pipeline.raster.basemap atlas once to cache the source window")
+def test_strips_draw_the_same_tiles_as_one_piece():
+    # Zoom 5 shrinks the relief raster (where a strip warped on its own would differ, ADR 0014); one tile
+    # column per strip puts a join between every two columns.
+    whole, _ = bm.build(REGION, zooms=[5])
+    strips, _ = bm.build(REGION, zooms=[5], strip_px=1)
+    assert len(whole) > 2 and strips == whole

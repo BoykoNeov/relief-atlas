@@ -40,11 +40,35 @@ Decided by the owner, 2026-10-01 (ADR 0012): the English name, the other side's 
 - Applied in the pipeline (`pipeline/features/naming.py`, `claims`); the countries line is unchanged.
 - These features may appear in quizzes.
 
+## Belize, Navassa, Denali and the Gulf of Mexico
+
+Decided by the owner, 2026-10-07 (ADR 0014): as for the Falklands, the name most sources use, and the
+other side's claim or name in a note.
+
+- Belize is **Belize**, as the sources give it. Natural Earth's disputed-areas layer has the part south
+  of the Sibun River ("Belize"), which Guatemala claims; a range, river or plain or plateau more than a
+  sliver of which lies there gets the note "Guatemala claims the part of Belize south of the Sibun River"
+  (the Maya Mountains, for example), by the rule above.
+- Navassa Island is shown as the sources give it (Natural Earth: the United States' Minor Outlying
+  Islands). Its note: Haiti claims it, and calls it Île de la Navase. No range, river or plain lies on it.
+- The highest peak of North America is **Denali**, the name Wikidata gives (its English name is now the
+  label it shares across languages, "mul"). The panel notes that the United States government has called
+  it Mount McKinley since 2025. The note goes with the peak (`NAME_NOTES` in
+  `pipeline/features/naming.py`), so it shows in the panel of every range Denali tops.
+- The **Gulf of Mexico** keeps that name, Wikidata's English label. Where a river flows into it, the
+  river's panel notes that the United States government has called it the Gulf of America since 2025.
+  The map draws no sea names.
+- These features may appear in quizzes.
+
 ## Not yet decided
 
-Other contested names (seas such as the Sea of Japan or the Persian Gulf, disputed regions) have no
-entry yet and stay out of quizzes until they do. On the South America map these include the smaller
-border disputes in Natural Earth's disputed-areas layer: the Tigri Area (Courantyne headwaters, Guyana
-and Suriname), the Lawa headwaters (French Guiana and Suriname), the Corner of Artigas and the Brazilian
-Island (Brazil and Uruguay), the Southern Patagonian Ice Field (Chile and Argentina; Natural Earth lists it
-as a country of its own) and Bird Island (Isla Aves, Venezuela's).
+Other contested names (seas such as the Sea of Japan or the Persian Gulf, disputed regions) have no entry
+yet and stay out of quizzes until they do. On the South America map these include the smaller border
+disputes in Natural Earth's disputed-areas layer: the Tigri Area (Courantyne headwaters, Guyana and
+Suriname), the Lawa headwaters (French Guiana and Suriname), the Corner of Artigas and the Brazilian
+Island (Brazil and Uruguay), the Southern Patagonian Ice Field (Chile and Argentina; Natural Earth lists
+it as a country of its own) and Bird Island (Isla Aves, Venezuela's). On the North America map:
+Guantánamo Bay (leased to the United States, claimed by Cuba), Hans Island (Canada and Denmark; split
+between them in 2022, but whole in Natural Earth's layer), the Sapodilla Cayes (Belize's, claimed by
+Guatemala and Honduras), and the Serranilla and Bajo Nuevo banks (claimed by Colombia, Honduras or
+Jamaica, Nicaragua and the United States).

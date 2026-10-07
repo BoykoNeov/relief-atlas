@@ -5,7 +5,9 @@ Levant. A region with `focus` in pipeline/regions.yaml is instead about:
   - the Natural Earth countries whose CONTINENT is `continent`,
   - clipped to `clip`, a [west, south, east, north] box, where a continent's countries reach far
     overseas (Europe: France's Guiana, Antilles and Réunion, the Dutch Caribbean, Norway's Bouvet
-    Island, the Canaries and Madeira, which Africa takes; ADR 0011),
+    Island, the Canaries and Madeira, which Africa takes; ADR 0011). Or a list of boxes, whose union
+    is kept; a box with west > east crosses the 180th meridian (North America: the Aleutians reach
+    172 E, and Hawaii and the US Pacific islands, left for Oceania, lie between two boxes; ADR 0014),
   - less the countries listed in `without` (Europe leaves Russia out and adds its provinces back),
   - plus the countries listed in `also`, whole, from any continent (South America: Trinidad and
     Tobago, Aruba and Curaçao, which Natural Earth lists under North America, and South Georgia,
@@ -75,7 +77,7 @@ def build_focus(region: dict):
     chosen = countries[(countries["CONTINENT"] == cfg["continent"]) & ~countries["ADMIN"].isin(cfg.get("without", []))]
     continent = shapely.union_all(shapely.make_valid(chosen.geometry.values))
     if clip := cfg.get("clip"):
-        continent = shapely.clip_by_rect(continent, *clip)
+        continent = clipped(continent, clip)
     parts = [continent, *shapely.make_valid(countries[countries["ADMIN"].isin(cfg.get("also", []))].geometry.values)]
     for prov in _as_list(cfg.get("provinces")):
         parts.append(provinces(prov))
@@ -88,6 +90,15 @@ def build_focus(region: dict):
         cut = shapely.union_all(read_outlines(cfg["exclude"]).geometry.values)
         land = shapely.union_all([g for g in shapely.get_parts(land) if not shapely.intersects(g, cut)])
     return land
+
+
+def clipped(geom, clip):
+    """`geom` within `clip`: one [west, south, east, north] box or a list of them, west > east across
+    the 180th meridian."""
+    boxes = clip if isinstance(clip[0], list) else [clip]
+    if len(boxes) == 1 and boxes[0][0] <= boxes[0][2]:
+        return shapely.clip_by_rect(geom, *boxes[0])
+    return shapely.intersection(geom, shapely.union_all([bbox_shape(b) for b in boxes]))
 
 
 def _as_list(v) -> list:

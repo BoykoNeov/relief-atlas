@@ -644,7 +644,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
             "tributaries": [ref(q) for q in tribs[:TOP_TRIBUTARIES]],
             "tributaries_total": len(tribs),
             "countries": naming.countries([label(others.get(q)) or q for q in it["countries"]], r["geometry"]),
-            **({"claims": c} if (c := naming.claims(r["geometry"])) else {}),
+            **({"claims": c} if (c := naming.claims(r["geometry"]) + naming.name_notes(it["mouth"])) else {}),
             "sitelinks": it["sitelinks"],
             "label": label_point(geom),
             "source_ids": {"wikidata": r["wikidata"], "ne": r.get("ne_ids", []),

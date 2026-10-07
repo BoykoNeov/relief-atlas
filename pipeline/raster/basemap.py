@@ -51,6 +51,12 @@ LUMA = np.array([0.299, 0.587, 0.114], dtype=np.float32)
 NE = RAW / "natural_earth"
 LAND = [NE / "ne_10m_land" / "ne_10m_land.shp", NE / "ne_10m_minor_islands" / "ne_10m_minor_islands.shp"]
 LAKES = NE / "ne_10m_lakes" / "ne_10m_lakes.shp"
+# A zoom is drawn in strips of whole tile columns, each at most this many pixels with its margins: all of
+# North America's zoom 6 at once is 512 million pixels, over 30 GB of working arrays (ADR 0014). Each strip
+# is drawn with a one-tile margin on both sides, then cut back, so the coast blur sees the same neighbours
+# as in one piece and every tile comes out the same (render_zoom).
+STRIP_PX = 40_000_000
+MARGIN_TILES = 1
 
 
 # ---------------------------------------------------------------- config
@@ -240,8 +246,12 @@ def bbox_alpha(bbox, transform: Affine, shape) -> np.ndarray:
     return alpha
 
 
-def render_zoom(z: int, graded, src_transform, land, lakes, bbox, cfg):
-    """RGBA uint8 mosaic (h, w, 4) for zoom z, and its tile range."""
+def render_zoom(z: int, graded, src_transform, land, lakes, bbox, cfg, strip_px: int | None = None):
+    """Zoom z in strips: yields (tile range, RGBA uint8 mosaic (h, w, 4) of that range).
+
+    The relief is warped for the whole zoom at once (3 float32 bands): GDAL scales its filter from the
+    source window it reads, so a strip warped on its own differs slightly where the raster is shrunk
+    (zoom 5). Only the masks and blending, pixel by pixel but many times larger, go strip by strip."""
     tiles, transform, shape = mosaic_grid(bbox, z, cfg["tile_px"])
     src_px = abs(src_transform.a)
     dst_px = 360.0 / (cfg["tile_px"] * 2 ** z)
@@ -250,8 +260,23 @@ def render_zoom(z: int, graded, src_transform, land, lakes, bbox, cfg):
     rgb = np.zeros((3, *shape), dtype=np.float32)
     reproject(graded, rgb, src_transform=src_transform, src_crs="EPSG:4326",
               dst_transform=transform, dst_crs="EPSG:3857", resampling=resampling)
-    rgb = np.clip(rgb, 0, 255)
+    np.clip(rgb, 0, 255, out=rgb)
 
+    x0, y0, x1, y1 = tiles
+    t = cfg["tile_px"]
+    per = max(1, (strip_px or STRIP_PX) // (shape[0] * t) - 2 * MARGIN_TILES)
+    for c0 in range(x0, x1 + 1, per):
+        c1 = min(x1, c0 + per - 1)
+        m0, m1 = max(x0, c0 - MARGIN_TILES), min(x1, c1 + MARGIN_TILES)
+        cols = slice((m0 - x0) * t, (m1 - x0 + 1) * t)
+        rgba = blend(rgb[:, :, cols], land, lakes, bbox, cfg,
+                     transform @ Affine.translation((m0 - x0) * t, 0), (shape[0], (m1 - m0 + 1) * t))
+        yield (c0, y0, c1, y1), rgba[:, (c0 - m0) * t:(c1 - m0 + 1) * t]
+
+
+def blend(rgb, land, lakes, bbox, cfg, transform: Affine, shape):
+    """RGBA uint8 mosaic (h, w, 4): the warped relief `rgb` on land, sea, lakes and the coast hairline,
+    over the grid cells `transform` and `shape` cover."""
     ss = cfg["supersample"]
     land_f = coverage(land, transform, shape, ss)
     lake_f = coverage(lakes, transform, shape, ss)
@@ -261,8 +286,7 @@ def render_zoom(z: int, graded, src_transform, land, lakes, bbox, cfg):
     edge = cfg["coast"]["opacity"] * np.clip(4 * b * (1 - b), 0, 1)
     out = out * (1 - edge) + hex_rgb(cfg["coast"]["colour"])[:, None, None] * edge
 
-    rgba = np.dstack([np.round(out).astype(np.uint8).transpose(1, 2, 0), bbox_alpha(bbox, transform, shape)])
-    return rgba, tiles
+    return np.dstack([np.round(out).astype(np.uint8).transpose(1, 2, 0), bbox_alpha(bbox, transform, shape)])
 
 
 def encode(tile: np.ndarray, quality: int) -> bytes:
@@ -286,7 +310,8 @@ def cut(rgba: np.ndarray, tiles, z: int, cfg: dict):
 
 # ---------------------------------------------------------------- build
 
-def build(region: dict, zooms=None, preview_dir: Path | None = None) -> tuple[list, dict]:
+def build(region: dict, zooms=None, preview_dir: Path | None = None,
+          strip_px: int | None = None) -> tuple[list, dict]:
     """Render tiles. Returns ([(tileid, bytes)] sorted, info for the metadata)."""
     cfg = load_recipe(region)
     zooms = zooms or range(cfg["min_zoom"], cfg["max_zoom"] + 1)
@@ -303,12 +328,19 @@ def build(region: dict, zooms=None, preview_dir: Path | None = None) -> tuple[li
         # West of the meridian the strip's longitudes run on past 180; read them 360 degrees lower.
         transform = src_transform if i == 0 else Affine.translation(-360.0, 0) * src_transform
         for z in zooms:
-            rgba, tiles = render_zoom(z, graded, transform, land, lakes, part, cfg)
-            out += list(cut(rgba, tiles, z, cfg))
+            full = None
+            for tiles, rgba in render_zoom(z, graded, transform, land, lakes, part, cfg, strip_px):
+                out += list(cut(rgba, tiles, z, cfg))
+                if preview_dir:
+                    (x0, _, x1, _), _, shape = mosaic_grid(part, z, cfg["tile_px"])
+                    if full is None:
+                        full = np.zeros((*shape, 4), dtype=np.uint8)
+                    left = (tiles[0] - x0) * cfg["tile_px"]
+                    full[:, left:left + rgba.shape[1]] = rgba
             if preview_dir:
                 preview_dir.mkdir(parents=True, exist_ok=True)
                 name = f"{region['id']}_basemap_z{z}" + (f"_part{i + 1}" if len(parts) > 1 else "")
-                Image.fromarray(rgba, "RGBA").save(preview_dir / f"{name}.png")
+                Image.fromarray(full, "RGBA").save(preview_dir / f"{name}.png")
     info = {"contrast_pivot": round(pivot, 2), "zooms": list(zooms), "recipe": cfg}
     return sorted(out), info
 

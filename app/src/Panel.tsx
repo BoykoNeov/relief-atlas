@@ -178,6 +178,9 @@ export function Panel({ region, selected, onPick }: Props) {
 
       <footer className="note">
         {f.claims?.map((c) => <p key={c}>{c}</p>)}
+        {[...new Set(top.flatMap((p) => p.notes ?? []))].map((n) => (
+          <p key={n}>{n}</p>
+        ))}
         {noted.map((p, i) => (
           <p key={p.id}>
             <sup>{i + 1}</sup> {peakName(p)}: {metres(peakHeight(p)!.value)} from {SOURCE_NAMES[peakHeight(p)!.source]};
@@ -199,6 +202,7 @@ export function Panel({ region, selected, onPick }: Props) {
           f.note
         ) : (
           <>
+            {f.note && <p>{f.note}</p>}
             Outline from GMBA Mountain Inventory v2 (ID {f.source_ids.gmba}). GMBA draws range borders along
             rivers and valleys, which can differ from textbook maps. Mapped area is computed from the outline.
           </>

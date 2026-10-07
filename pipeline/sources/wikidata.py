@@ -36,6 +36,24 @@ SELECT ?item ?coord ?h ?geonames ?sitelinks WHERE {{
   OPTIONAL {{ ?item wdt:P1566 ?geonames . }}
 }}
 """
+# A country listed under `boxes` is asked for one box at a time ([west, south, east, north]), through the
+# geographic index: the United States has some 65,000 mountain items, and one query for them all runs past
+# the endpoint's time limit (ADR 0014). Only items with a point in a box are read, so the boxes cover the
+# region's extent, not the globe (a box over half the globe times out too); an item with points in two
+# boxes is read twice and merged, and its points outside every box are not read.
+ITEMS_BOX = """
+SELECT ?item ?coord ?h ?geonames ?sitelinks WHERE {{
+  SERVICE wikibase:box {{
+    ?item wdt:P625 ?coord .
+    bd:serviceParam wikibase:cornerSouthWest "Point({west} {south})"^^geo:wktLiteral .
+    bd:serviceParam wikibase:cornerNorthEast "Point({east} {north})"^^geo:wktLiteral .
+  }}
+  ?item wdt:P31 wd:{cls} ; p:P17 ?cs ; wikibase:sitelinks ?sitelinks .
+  ?cs ps:P17 wd:{country} ; wikibase:rank ?cr . VALUES ?cr {{ wikibase:NormalRank wikibase:PreferredRank }}
+  OPTIONAL {{ ?item p:P2044 ?hs . ?hs a wikibase:BestRank ; psn:P2044/wikibase:quantityAmount ?h . }}
+  OPTIONAL {{ ?item wdt:P1566 ?geonames . }}
+}}
+"""
 # psn: is the value normalised to SI units, so heights entered in feet come back in metres.
 # The country is any statement not deprecated, not only the best-ranked one (wdt:P17): Mount
 # Hermon's preferred country is "Israeli-occupied territories", with Syria at normal rank, and the
@@ -174,7 +192,7 @@ def fetch_peaks(src: dict, dest: Path) -> None:
     items: dict[str, dict] = {}
     for country in src["countries"]:
         for cls in src["classes"]:
-            rows = query(ITEMS.format(cls=cls, country=country))
+            rows = items_rows(cls, country, src.get("boxes", {}).get(country))
             print(f"  {cls} in {country}: {len(rows)} rows")
             for r in rows:
                 if not r["coord"].startswith("Point("):
@@ -205,8 +223,9 @@ def fetch_peaks(src: dict, dest: Path) -> None:
     snapshot = {
         "fetched": dt.date.today().isoformat(),
         "endpoint": ENDPOINT,
-        "queries": {"items": ITEMS.strip(), "labels": LABELS.strip()},
-        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages")},
+        "queries": {"items": ITEMS.strip(), "labels": LABELS.strip(),
+                    **({"items_box": ITEMS_BOX.strip()} if src.get("boxes") else {})},
+        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages", "boxes") if k in src},
         "items": sorted(items.values(), key=lambda it: int(it["qid"][1:])),
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -215,6 +234,16 @@ def fetch_peaks(src: dict, dest: Path) -> None:
         json.dump(snapshot, f, ensure_ascii=False, indent=0)
         f.write("\n")
     part.replace(dest)
+
+
+def items_rows(cls: str, country: str, boxes: list[list[float]] | None) -> list[dict]:
+    """ITEMS for one class and country; with `boxes`, one query per box (none across the 180th meridian)."""
+    if not boxes:
+        return query(ITEMS.format(cls=cls, country=country))
+    rows = []
+    for west, south, east, north in boxes:
+        rows += query(ITEMS_BOX.format(cls=cls, country=country, west=west, south=south, east=east, north=north))
+    return rows
 
 
 TERRAIN_ITEMS = """

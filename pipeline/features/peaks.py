@@ -621,6 +621,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     for p, rid, lvl in zip(hits.index, hits["id"], hits["level"]):
         contain.setdefault(p, []).append((lvl, rid))
 
+    from pipeline.features.naming import name_notes  # here: naming imports this module
+
     scores = [importance(r) for r in recs]
     zooms = min_zooms([r["coord"] for r in recs], scores, hold=True)
 
@@ -645,6 +647,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "importance": scores[n],
             "min_zoom": zooms[n],
             "source_ids": r["source_ids"],
+            **({"notes": nn} if (nn := name_notes([r["source_ids"]["wikidata"]])) else {}),
             "_ranges": ranges,
         })
     peaks.sort(key=lambda p: p["id"])
