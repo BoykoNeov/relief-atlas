@@ -83,7 +83,7 @@ Changes from the HTML labels:
 
 **Only the middle stretch is sent.** The app sends MapLibre the line's middle stretch, 1.15 times the name's width, in a source whose tiles hold their neighbours' edges up to one tile wide (`buffer` 512). A test on 2026-10-07 found why: given whole lines, MapLibre named the Himalaya four times at zoom 5.5 and the Andes twice, because each tile placed a name at the middle of its own piece of the line. With the stretch, every tile sees the same short line and finds the same middle, and only the tile that middle falls in names it. Each name was then shown once, on the globe and on the flat map.
 
-**A crowded curved name falls back to a flat one.** A name along a line cannot move a line down or up, so MapLibre hides it where another name already is. Once the map is still, each curved name sent for a range in view and not drawn is drawn flat instead, where it may move as flat names do, until the tile zoom changes. In Central Tian Shan, one zoom in from its framed view, Kakshaal Too was crowded out as a curved name and is now named flat.
+**A crowded curved name falls back to a flat one.** A name along a line cannot move a line down or up, so MapLibre hides it where another name already is. Once the map is still, each curved name sent for a range in view and not drawn is drawn flat instead, where it may move as flat names do, until the tile zoom changes or another map is shown (the Urals and the Caucasus have the same IDs on two maps). The selected name is checked too: it may overlap other names, but MapLibre still refuses a line that bends too sharply under it. In Central Tian Shan, one zoom in from its framed view, Kakshaal Too was crowded out as a curved name and is now named flat.
 
 **Order.** Curved names are placed before flat ones (their own layer), so a small curved range can take a spot a larger flat range wanted. That larger range's name then moves a line down or up, or hides. MapLibre's layers cannot share one order. The selected range's name follows its line in the same way.
 
@@ -93,11 +93,12 @@ Changes from the HTML labels:
 - **Peaks:** each named peak shows its name beside its triangle, with its height on a second, smaller line (class r3, 11 px italic). Names start one zoom level after the triangle (`PEAK_NAME_LAG`), earliest zoom first, then highest. They come last of all names and hide wherever another name is. A peak's name is not clickable, since the panel shows no single peak. A triangle without a name still shows its name on hover. The selected river and the selected range's highest point keep their own, larger names.
 - **Font:** the font now has to cover every peak and river name. Missing are 124 Chinese and 33 Arabic characters, and one full-width bracket in a source's name for a Malaysian peak ("Gunung Chondong （Ulu Kinta)"). The browser's fonts draw them. `tests/test_fonts.py` allows those three kinds and fails on any other missing character.
 
-**Checked** in the dev server (headless Chrome, 1600 × 950) on 25 views:
+**Checked** in the dev server (headless Chrome, 1600 × 950) on 27 views:
 - the four opening views;
 - Central Asia, with the Himalaya selected;
 - Europe's and South America's top groups;
 - zoomed views of the Atlas, the Alps, the Andes, the Caucasus and central Europe;
-- the five busiest sub-range levels (Central Tian Shan, the Eastern Rift, Western Anatolia, the Sierras Pampeanas, the Southern Scandes) and the Carpathians, framed and one zoom in.
+- the five busiest sub-range levels (Central Tian Shan, the Eastern Rift, Western Anatolia, the Sierras Pampeanas, the Southern Scandes) and the Carpathians, framed and one zoom in;
+- Terskey Ala-too and Trans-Ili Alatau selected (ranges with no sub-ranges): each selected name follows its range.
 
-A script counted, in each view, the curved names sent for a range in view and not drawn: one (Kakshaal Too, above) before the fallback, none after it. The opening views show the same range names as before; river and peak names are added where there is room. Asia's map took 11.8 s to settle in headless Chrome against 10.2 s before. How smoothly it pans was not measured.
+A script counted, in each view, the curved names sent for a range in view and not drawn: one (Kakshaal Too, above) before the fallback; none in any of the 27 views on the final code, which ran with no errors and settled in every view. The opening views show the same range names as before; river and peak names are added where there is room. Asia's opening view took 11.8 to 19 s to settle in headless Chrome (software drawing, runs vary) against 10.2 s in the one run before the change; loading time and how smoothly the map pans were not measured properly.

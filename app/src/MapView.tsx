@@ -529,6 +529,8 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   // Ranges whose name along its line another name crowded out, so it is drawn flat instead (where it
   // may move a line down or up), until the map's tile zoom changes.
   const [crowded, setCrowded] = useState<{ tileZoom: number; ids: Set<string> }>({ tileZoom: -1, ids: new Set() });
+  // Ranges on two maps (the Urals, the Caucasus) keep their IDs: start afresh on another map.
+  useEffect(() => setCrowded({ tileZoom: -1, ids: new Set() }), [region]);
 
   useEffect(() => {
     loadMeasureFont().then(() => setMeasured(true), () => {}); // without it, every range name stays flat
@@ -669,21 +671,25 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     map.setFilter("terrain-labels", terrainLabelsAt(zoomStep, selected));
   }, [ready, region, current, selected, colour, zoomStep, measured, crowded]);
 
-  // A name along a line cannot move a line down or up: MapLibre hides it where another name is. Once
+  // A name along a line cannot move a line down or up: MapLibre hides it where another name is (and
+  // even the selected name, which may overlap others, where its line bends too sharply for it). Once
   // the map is still, each one sent for a range in view and not drawn is drawn flat instead.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
     const check = () => {
       const tileZoom = Math.floor(map.getZoom());
-      const drawn = new Set(map.queryRenderedFeatures({ layers: ["range-line-labels"] }).map((f) => String(f.properties?.id)));
       const view = map.getBounds();
-      const source = map.getSource("range-line-labels") as GeoJSONSource;
-      source.getData().then((data) => {
-        const lost = (data as FeatureCollection<LineString>).features.filter((f) => {
-          const c = f.geometry.coordinates;
-          return !drawn.has(String(f.properties?.id)) && view.contains(c[Math.floor(c.length / 2)] as [number, number]);
-        }).map((f) => String(f.properties?.id));
+      const lostIn = (layer: string) => {
+        const drawn = new Set(map.queryRenderedFeatures({ layers: [layer] }).map((f) => String(f.properties?.id)));
+        return (map.getSource(layer) as GeoJSONSource).getData().then((data) =>
+          (data as FeatureCollection<LineString>).features.filter((f) => {
+            const c = f.geometry.coordinates;
+            return !drawn.has(String(f.properties?.id)) && view.contains(c[Math.floor(c.length / 2)] as [number, number]);
+          }).map((f) => String(f.properties?.id)));
+      };
+      Promise.all([lostIn("range-line-labels"), lostIn("selected-line-label")]).then((found) => {
+        const lost = found.flat();
         if (!lost.length) return;
         setCrowded((was) => ({
           tileZoom, ids: new Set([...(was.tileZoom === tileZoom ? was.ids : []), ...lost]),
