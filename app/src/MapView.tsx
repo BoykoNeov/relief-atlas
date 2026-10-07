@@ -437,11 +437,13 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     // plain under it, then a range, which beats a terrain outline, as ranges are what the drill-down
     // draws.
     const riverAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["rivers-hit"] })[0];
-    const pickAt = (e: MapLayerMouseEvent) => {
+    const labelAt = (e: MapLayerMouseEvent) => {
       const { x, y } = e.point;
       const box: [[number, number], [number, number]] = [[x - LABEL_HIT, y - LABEL_HIT], [x + LABEL_HIT, y + LABEL_HIT]];
-      const hit = map.queryRenderedFeatures(box, { layers: LABEL_LAYERS })[0]
-        ?? map.queryRenderedFeatures(e.point, { layers: ["rivers-hit", "ranges-hit", "terrain-hit"] })[0];
+      return map.queryRenderedFeatures(box, { layers: LABEL_LAYERS })[0];
+    };
+    const pickAt = (e: MapLayerMouseEvent) => {
+      const hit = labelAt(e) ?? map.queryRenderedFeatures(e.point, { layers: ["rivers-hit", "ranges-hit", "terrain-hit"] })[0];
       return hit?.properties?.id as string | undefined;
     };
     const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 8, className: "peak-tip" });
@@ -451,14 +453,17 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       tip.setLngLat(f.geometry.coordinates as [number, number]).setText(String(f.properties?.tip)).addTo(map);
     });
     map.on("mouseleave", "peaks", () => tip.remove());
+    // A name on the map says what it is: no river or outline tooltip over it.
     map.on("mousemove", "rivers-hit", (e: MapLayerMouseEvent) => {
       const r = region.riverById.get(String(e.features?.[0]?.properties?.id));
-      if (r) tip.setLngLat(e.lngLat).setText(r.name).addTo(map);
+      if (r && !labelAt(e)) tip.setLngLat(e.lngLat).setText(r.name).addTo(map);
+      else tip.remove();
     });
     map.on("mouseleave", "rivers-hit", () => tip.remove());
     map.on("mousemove", "terrain-hit", (e: MapLayerMouseEvent) => {
       const t = region.terrainById.get(String(e.features?.[0]?.properties?.id));
-      if (t && !riverAt(e)) tip.setLngLat(e.lngLat).setText(t.name).addTo(map);
+      if (t && !riverAt(e) && !labelAt(e)) tip.setLngLat(e.lngLat).setText(t.name).addTo(map);
+      else if (!riverAt(e)) tip.remove();
     });
     map.on("mouseleave", "terrain-hit", () => tip.remove());
     map.on("click", (e: MapLayerMouseEvent) => {

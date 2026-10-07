@@ -34,8 +34,16 @@ MapLibre 6.11, the version the app uses, can draw text from font files the style
 ## Results
 
 Checked in the dev server (headless Chrome, 1600 × 950) against screenshots taken before the change:
-- **Opening views:** the four continents' opening views show the same names in the same places. On Asia's, Cyprus sits a line below Western Asia; on Africa's, Socotra shows and the Danakil Desert is hidden (ADR 0010 stage 5). Europe's Franz Josef Land now wraps onto two lines.
-- **Selections:** Central Asia drilled into, its highest point (Mount Everest 8,849 m) named; the Amu Darya selected, named twice along its course; Rharb selected, in the selected style.
+- **Opening views:** Africa's, Asia's and Europe's show the same names in the same places. On Asia's, Cyprus sits a line below Western Asia; on Africa's, Socotra shows and the Danakil Desert is hidden (ADR 0010 stage 5). Europe's Franz Josef Land now wraps onto two lines.
+- **South America's opening view differs a little:**
+  - the Sechura Desert, crowded out before, now shows;
+  - the Llanos sits beside the Darién highlands rather than below them;
+  - Guiana Highlands and Falkland Islands wrap onto two lines.
+- **Selections:**
+  - Central Asia drilled into, its highest point (Mount Everest 8,849 m) named.
+  - Batura Muztagh, a range with no sub-ranges, selected by its name on the map: its name is drawn in the selected style only, and its highest point (Batura Sar 7,795 m) is named.
+  - The Amu Darya selected, named twice along its course.
+  - Rharb, a plain with no outline, selected, in the selected style.
 - **Clicks:** real mouse clicks select a point-only plain by its name (Turgay Plateau), one 6 px below its name (Golodnaya Steppe), and a range moved a line down (Cyprus); a click 30 px from any name selects nothing.
 - **Console:** no font or glyph warnings.
 - **Font coverage:** of the 213 characters in names the map can draw on the four maps, 15 are not in the font. They are in three Chinese and one Arabic name of a range's highest point, and are drawn with the browser's fonts. `tests/test_fonts.py` checks the weights and fails on any other missing character.
@@ -45,6 +53,8 @@ Changes from the HTML labels:
 - **The highest point's name has a halo,** not a pale box behind it.
 - **The selected river's name** follows its course instead of sitting at one point.
 - **Speed:** loading time was not measured.
+- **Tooltips:** the HTML names kept the mouse off the map, so no river or outline tooltip showed over them. A name now hides those tooltips itself; just off the name they show as before.
+- **Keyboard:** the names were buttons, reachable with the Tab key. Map names are not; the same features stay in the side list.
 
 ## Not done
 
