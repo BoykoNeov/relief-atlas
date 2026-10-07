@@ -59,8 +59,11 @@ Settled before: the Darién highlands, on the South America map whole "as the sa
 
 **Other maps.** The Atlas's, Africa's, Europe's and South America's ranges, rivers, terrain and peaks were rebuilt with this stage's code and compared byte for byte with the outputs before it: all the same, except Europe's `rivers.json`, whose notes for the Pissa, Vorkuta and Angrapa now say "84 km traced, 78 km drawn" and the like: that text was committed in `river_gapfill.yaml` the night before (a632d7a), and the saved outputs predated it. Asia's rivers and terrain are the same; its ranges and peaks change only by the Commander Islands (three ranges, five ancestors, the Andaman and Nicobar colour; four peaks: Gora Stellera, Gora Kuropatkina, Gora Sen'kina, Gora Gavanskaya).
 
+**Features on two maps.** The 17 ranges also on South America's map (the Darién highlands, Trinidad, Tobago, with their ancestors) and the Commander Islands' three ranges also on Asia's have the same IDs on both. So do their peaks found on both: the Commander Islands' 4, and 108 in the Darién, Trinidad and Tobago; no peak has two IDs. The maps' sources differ, though: 9 Darién peaks on the Colombian side (Alto Limón, Cerro Gandí, Cerro Turcandí…) are only on South America's map, since this map reads neither Colombia's GeoNames dump nor Wikidata's Colombian items, and Alturas de Nique (Panama, Wikidata only) is only on this one, missing from South America's older snapshot.
+
 ## Not done in this stage
 
 - No hand review: duplicate peaks, peaks drawn away from their summit, Natural Earth's river links (the Panama Canal), terrain kinds and duplicates.
 - No rivers traced from HydroRIVERS (North America's and the Arctic's files are not downloaded), so the Tuira and Chucunaque are on South America's map only.
 - The bbox is not sized by measuring views at several window sizes.
+- The Darién's peaks on the Colombian side: adding Colombia (GeoNames `geonames_co`, Wikidata Q739) would need the peak snapshot fetched again (about half an hour).

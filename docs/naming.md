@@ -50,7 +50,8 @@ other side's claim or name in a note.
   sliver of which lies there gets the note "Guatemala claims the part of Belize south of the Sibun River"
   (the Maya Mountains, for example), by the rule above.
 - Navassa Island is shown as the sources give it (Natural Earth: the United States' Minor Outlying
-  Islands). Its note: Haiti claims it, and calls it Île de la Navase. No range, river or plain lies on it.
+  Islands). Its note: Haiti claims it; in French it is the île de la Navasse (Natural Earth's NAME_FR).
+  No range, river or plain lies on it.
 - The highest peak of North America is **Denali**, the name Wikidata gives (its English name is now the
   label it shares across languages, "mul"). The panel notes that the United States government has called
   it Mount McKinley since 2025. The note goes with the peak (`NAME_NOTES` in

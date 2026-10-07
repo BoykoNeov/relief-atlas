@@ -83,7 +83,8 @@ CLAIMS = {
                                "calls Guayana Esequiba.",
     # Natural Earth's area is Belize south of the Sibun River (to 17.44 N), the land Guatemala claims.
     "Belize": "Guatemala claims the part of Belize south of the Sibun River.",
-    "Navassa I.": "Haiti claims Navassa Island, which the United States holds (in French, Île de la Navase).",
+    # The French name as Natural Earth's NAME_FR gives it for this area.
+    "Navassa I.": "Haiti claims Navassa Island, which the United States holds (in French, île de la Navasse).",
 }
 
 # Wikidata items whose name a government uses differently, and the panel's note (docs/naming.md).

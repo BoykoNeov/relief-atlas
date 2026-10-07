@@ -32,7 +32,9 @@
 #   also_on:  regions the river is drawn on besides the one whose land its mouth is on (a river on
 #             a line between continents; owner's choice, ADR 0011), or the only region for a river
 #             whose mouth is on no map's land (the Tuira and Chucunaque of the Darién, in Panama, on
-#             South America's map; owner's choice, ADR 0012, stage 11)
+#             South America's map; owner's choice, ADR 0012, stage 11; Panama is North America's land
+#             since ADR 0014, but that map traces no HydroRIVERS yet, so they are on South America's
+#             only for now)
 #   joins:    natural_earth for a stretch of a river Natural Earth draws only in part: the trace is
 #             added to that river's Natural Earth line, which must end within 3 km of the trace's
 #             lower end, or the build stops. Only the Paraguay's upper course (owner's choice; ADR
@@ -7589,7 +7591,8 @@ rivers:
       from it the river shares all but its top 13 segments.
   # South America, stage 11 (ADR 0012): the Darién's two largest rivers, whose mouths are in Panama,
   # on no map's land. The owner's choice (2026-10-06): drawn on South America's map, which shows the
-  # Darién highlands whole. Natural Earth draws neither.
+  # Darién highlands whole. Natural Earth draws neither. Since ADR 0014 their mouths are on North
+  # America's land; that map has no `hydrorivers` yet, so they are drawn on South America's only.
   - wikidata: Q2516761
     name: Tuira River
     mouth: 60027206   # the basin's outlet to the Gulf of San Miguel at La Palma (10,779 km²)
