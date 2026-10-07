@@ -58,5 +58,46 @@ Changes from the HTML labels:
 
 ## Not done
 
-- Range names along their main axis, or curved along a centreline (CLAUDE.md). This needs label lines from the pipeline.
-- Names of peaks other than the selected range's highest point (shown on hover), and of rivers other than the selected one.
+- Range names along their main axis, or curved along a centreline (CLAUDE.md). This needs label lines from the pipeline. Done in stage 2.
+- Names of peaks other than the selected range's highest point (shown on hover), and of rivers other than the selected one. Done in stage 2.
+
+## Stage 2: range names along their range; every river and peak named (2026-10-07)
+
+### Range names along their range
+
+**The pipeline gives each elongated range a middle line** (`display.line` in `mountains.json`, from `label_line` in `pipeline/features/display.py`):
+- The line is the longest path through the outline's medial axis: the edges of a Voronoi diagram of points along the outline's edge that lie inside it.
+- Before that, the outline is closed by about half its width, which fills inlets and fjords, and simplified. Otherwise side branches into every bay pull the path off the range's spine. Only the largest piece of the outline is used.
+- The path is trimmed at each end by 8% plus half the width, where it runs into corners. Wiggles smaller than half the width are dropped, and the rest is smoothed by a moving average reaching about two half-widths, applied twice. A sharp bend is rounded by less than the range's width, so the line stays inside the range. An earlier corner-rounding step cut the Andes' bends by hundreds of kilometres and was replaced.
+- Lines keep at most 20 points (Asia's longest). They add 6 to 11% to each map's `mountains.json` (Asia 1.73 to 1.90 MB).
+
+**No line is given:**
+- for a compact range: line length squared over area under 2, about an outline twice as long as wide;
+- for unnamed filler polygons;
+- for GMBA's groupings of separate pieces (archipelagos, "(sub)-continents", named support polygons), and for any outline whose largest piece holds less than half its area: a line would follow one piece only;
+- where the line's middle falls outside the outline, or less than 80% of the line lies inside it. Valleys and plateaus a range encloses count as inside, so the Andes' name may cross the Altiplano.
+
+**Results:** of the ranges with a name on the map, 16 of 51 have a line in the Atlas region, 170 of 662 in Africa, 600 of 1,769 in Asia, 311 of 1,814 in Europe and 168 of 518 in South America. Checked by eye on the Atlas region's levels, Central Asia's, Europe's and South America's: the Himalaya, Andes, Urals, Carpathians, Scandinavian Mountains, Apennines, Caucasus, Tian Shan, Karakoram and the High and Tell Atlas parts follow their range. The Pamirs, Hindu Kush, Anti-Atlas and Saharan Atlas keep a flat name (too compact, or in scattered pieces). Rebuilding the five maps changed nothing in `mountains.json` but the new field.
+
+**How the app uses the line.** A range's name follows its line only when the name fits along it at the map tiles' zoom. MapLibre lays names out on whole-zoom tiles: at zoom 5.5, on tiles of zoom 5, where the line is about 1.4 times shorter than on screen. The name's width is measured in the font MapLibre draws it in, loaded a second time for the page's own canvas. Otherwise the name stays flat at its label point, as before. Most sub-range names fit their range from about one or two zoom levels past the view that frames them.
+
+**Only the middle stretch is sent.** The app sends MapLibre the line's middle stretch, 1.15 times the name's width, in a source whose tiles hold their neighbours' edges up to one tile wide (`buffer` 512). A test on 2026-10-07 found why: given whole lines, MapLibre named the Himalaya four times at zoom 5.5 and the Andes twice, because each tile placed a name at the middle of its own piece of the line. With the stretch, every tile sees the same short line and finds the same middle, and only the tile that middle falls in names it. Each name was then shown once, on the globe and on the flat map.
+
+**A crowded curved name falls back to a flat one.** A name along a line cannot move a line down or up, so MapLibre hides it where another name already is. Once the map is still, each curved name sent for a range in view and not drawn is drawn flat instead, where it may move as flat names do, until the tile zoom changes. In Central Tian Shan, one zoom in from its framed view, Kakshaal Too was crowded out as a curved name and is now named flat.
+
+**Order.** Curved names are placed before flat ones (their own layer), so a small curved range can take a spot a larger flat range wanted. That larger range's name then moves a line down or up, or hides. MapLibre's layers cannot share one order. The selected range's name follows its line in the same way.
+
+### Every river and peak named
+
+- **Rivers:** each river's name runs along a simplified copy of its line, as the selected river's does, in class w3 (11 px). Names start one zoom level after the river is drawn (`RIVER_NAME_LAG`), the most important (lowest scale rank) first, and repeat every 350 px. A river's name is clickable, like the other names, and hides its tooltip.
+- **Peaks:** each named peak shows its name beside its triangle, with its height on a second, smaller line (class r3, 11 px italic). Names start one zoom level after the triangle (`PEAK_NAME_LAG`), earliest zoom first, then highest. They come last of all names and hide wherever another name is. A peak's name is not clickable, since the panel shows no single peak. A triangle without a name still shows its name on hover. The selected river and the selected range's highest point keep their own, larger names.
+- **Font:** the font now has to cover every peak and river name. Missing are 124 Chinese and 33 Arabic characters, and one full-width bracket in a source's name for a Malaysian peak ("Gunung Chondong （Ulu Kinta)"). The browser's fonts draw them. `tests/test_fonts.py` allows those three kinds and fails on any other missing character.
+
+**Checked** in the dev server (headless Chrome, 1600 × 950) on 25 views:
+- the four opening views;
+- Central Asia, with the Himalaya selected;
+- Europe's and South America's top groups;
+- zoomed views of the Atlas, the Alps, the Andes, the Caucasus and central Europe;
+- the five busiest sub-range levels (Central Tian Shan, the Eastern Rift, Western Anatolia, the Sierras Pampeanas, the Southern Scandes) and the Carpathians, framed and one zoom in.
+
+A script counted, in each view, the curved names sent for a range in view and not drawn: one (Kakshaal Too, above) before the fallback, none after it. The opening views show the same range names as before; river and peak names are added where there is room. Asia's map took 11.8 s to settle in headless Chrome against 10.2 s before. How smoothly it pans was not measured.

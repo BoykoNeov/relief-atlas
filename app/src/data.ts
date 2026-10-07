@@ -37,8 +37,9 @@ export interface Feature {
   source_ids: { gmba: number | null; wikidata: string | null };
   /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`). */
   note?: string;
-  /** Map fill colour and label point (pipeline/features/display.py); only for ranges in the region. */
-  display?: { fill: string; label: [number, number] | null };
+  /** Map fill colour, label point and, for an elongated range, the middle line its name follows
+   * (pipeline/features/display.py); only for ranges in the region. */
+  display?: { fill: string; label: [number, number] | null; line: [number, number][] | null };
 }
 
 export interface RegionIndex {
@@ -186,10 +187,11 @@ export interface Region {
   peaks: PeakIndex;
   /** Full records of the peaks the panel lists. */
   peakById: Map<string, Peak>;
-  /** Every peak, with its tooltip text (`tip`). */
+  /** Every peak, with its tooltip text (`tip`) and, for a named peak, its map name (`name`, `height`). */
   peakPoints: FeatureCollection;
   rivers: RiverIndex;
   riverById: Map<string, River>;
+  /** River lines, each with its river's `name`. */
   riverLines: FeatureCollection;
   terrain: TerrainIndex;
   terrainById: Map<string, Terrain>;
@@ -228,12 +230,18 @@ export async function loadRegion(region: string): Promise<Region> {
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: [lon, lat] },
-        properties: { id, min_zoom: minZoom, tip: height === null ? label : `${label} · ${height.toLocaleString("en-GB")} m` },
+        properties: {
+          id, min_zoom: minZoom, tip: height === null ? label : `${label} · ${height.toLocaleString("en-GB")} m`,
+          // For the name on the map: unnamed peaks get none; "" stands for none, as GeoJSON drops nulls.
+          name: name ?? "", height: height === null ? "" : `${height.toLocaleString("en-GB")} m`,
+          sort: minZoom * 1e5 - (height ?? 0),
+        },
       };
     }),
   };
   for (const f of riverLines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry, wrap));
   const riverById = new Map(rivers.rivers.map((r) => [r.id, r]));
+  for (const f of riverLines.features) f.properties = { ...f.properties, name: riverById.get(String(f.properties?.id))?.name ?? "" };
   for (const f of terrainOutlines.features) bounds.set(String(f.properties?.id), geometryBounds(f.geometry, wrap));
   const terrainById = new Map(terrain.features.map((t) => [t.id, t]));
   const terrainByRange = new Map<string, Terrain[]>();

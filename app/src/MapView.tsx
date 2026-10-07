@@ -12,7 +12,7 @@ import {
   type StyleSpecification,
   type SymbolLayerSpecification,
 } from "maplibre-gl";
-import type { Feature as GeoFeature, FeatureCollection, Point } from "geojson";
+import type { Feature as GeoFeature, FeatureCollection, Geometry, LineString, Point } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
 // MapLibre finds its worker next to its own module by default. That works in dev (vite.config.ts
 // serves it unbundled) but not in the production bundle, so there Vite builds the worker and we
@@ -20,7 +20,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  crossesAntimeridian, displayName, mappedArea, peakHeight, peakName, terrainLabelClass, type Region, type Terrain,
+  crossesAntimeridian, displayName, mappedArea, peakHeight, peakName, terrainLabelClass, type Feature, type Region,
+  type Terrain,
 } from "./data";
 
 // Set once per page, not per map.
@@ -94,8 +95,38 @@ const ANCHORS: SymbolLayerSpecification["layout"] = {
   "text-variable-anchor-offset": ["center", [0, 0], "top", [0, 1], "bottom", [0, -1]],
   "text-padding": 0,
 };
+// Range names (r2) and the selected feature's name (selected), flat or along a line.
+const RANGE_TEXT: SymbolLayerSpecification["layout"] = {
+  "text-field": ["get", "name"],
+  "text-font": [FONT_SEMIBOLD],
+  "text-size": 12,
+  "text-transform": "uppercase",
+  "text-letter-spacing": 0.3,
+  "text-max-width": 14,
+  "text-line-height": 1.25,
+  "symbol-sort-key": ["get", "sort"],
+};
+const RANGE_PAINT: SymbolLayerSpecification["paint"] = {
+  "text-color": LABEL_INK, "text-halo-color": HALO, "text-halo-width": HALO_WIDTH, "text-halo-blur": HALO_BLUR,
+};
+const SELECTED_TEXT: SymbolLayerSpecification["layout"] = { ...RANGE_TEXT, "text-size": 13, "text-allow-overlap": true };
+const SELECTED_PAINT: SymbolLayerSpecification["paint"] = {
+  "text-color": SELECTED_INK, "text-halo-color": "#fff", "text-halo-width": 2, "text-halo-blur": HALO_BLUR,
+};
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 const RIVER_LABEL_TOLERANCE = 10;
+// Range names along their range (ADR 0013, stage 2). The pipeline gives an elongated range a middle
+// line (pipeline/features/display.py); its name follows the middle stretch of it, a little longer
+// than the name, when the line is that long at the map tiles' zoom (MapLibre lays names out on whole
+// zoom tiles: at zoom 5.5 on tiles of zoom 5). Only that stretch is sent: each tile places a name at
+// the middle of its own piece of a line, so a whole line would be named once per tile. The stretch
+// lies whole in every tile it touches (a tile holds its neighbours' edges up to one tile wide,
+// `buffer`), so all tiles find the same middle, and the one it falls in names it.
+const LINE_ROOM = 1.15; // stretch length over the name's width
+const LINE_BUFFER = 512; // tile units: one 512 px tile
+// Rivers and peaks are named from this many zoom levels after they are drawn.
+const RIVER_NAME_LAG = 1;
+const PEAK_NAME_LAG = 1;
 
 interface Props {
   region: Region;
@@ -120,12 +151,16 @@ function style(region: Region): StyleSpecification {
     sources: {
       "terrain-labels": { type: "geojson", data: terrainLabels(region) },
       "range-labels": { type: "geojson", data: EMPTY },
+      "range-line-labels": { type: "geojson", data: EMPTY, buffer: LINE_BUFFER },
       "selected-label": { type: "geojson", data: EMPTY },
+      "selected-line-label": { type: "geojson", data: EMPTY, buffer: LINE_BUFFER },
       "peak-label": { type: "geojson", data: EMPTY },
       // The selected river's line, for its name only. Natural Earth's lines bend too often over the
       // length of a name for MapLibre to lay one along them; simplified more strongly than the
       // drawn line (tolerance in px at each zoom), the name follows the river's general course.
       "river-label": { type: "geojson", data: EMPTY, tolerance: RIVER_LABEL_TOLERANCE },
+      // Every river's name, along its line simplified the same way.
+      "river-names": { type: "geojson", data: region.riverLines, tolerance: RIVER_LABEL_TOLERANCE },
       // 512 px images on the 256 px grid (pipeline/raster/basemap.yaml): tileSize must be 256.
       basemap: { type: "raster", url: `pmtiles://${location.origin}/${id}/basemap.pmtiles`, tileSize: 256 },
       ranges: { type: "geojson", data: region.outlines },
@@ -209,8 +244,10 @@ function style(region: Region): StyleSpecification {
       },
       // Labels. MapLibre places the topmost layer first, so the order below is the priority: the
       // selected river, the selected range's highest point and the selected feature's own name, then
-      // range names (largest range first), then names of plains, plateaus and deserts (in the order
-      // the pipeline shows them). Background regions (the Sahara) lie under all of them and block none.
+      // range names (those along their range, then flat ones; largest range first), then names of
+      // plains, plateaus and deserts (in the order the pipeline shows them), then rivers' names (most
+      // important first), then peaks' names. Background regions (the Sahara) lie under all of them and
+      // block none.
       {
         id: "terrain-background-labels",
         type: "symbol",
@@ -227,6 +264,47 @@ function style(region: Region): StyleSpecification {
           "text-ignore-placement": true,
         },
         paint: { "text-color": "#6E5439", "text-opacity": 0.85, "text-halo-color": HALO, "text-halo-width": HALO_WIDTH, "text-halo-blur": HALO_BLUR },
+      },
+      // Every named peak beside its triangle, with its height (class r3), from PEAK_NAME_LAG zooms after
+      // the triangle is drawn; the most important first (earliest zoom, then highest). Hidden wherever
+      // another name is.
+      {
+        id: "peak-names",
+        type: "symbol",
+        source: "peaks",
+        filter: peakNamesAt(0, ""),
+        layout: {
+          "text-field": ["case", ["==", ["get", "height"], ""], ["get", "name"],
+            ["format", ["get", "name"], {}, "\n", {}, ["get", "height"], { "font-scale": 0.85 }]],
+          "text-font": [FONT_ITALIC],
+          "text-size": 11,
+          "text-line-height": 1.1,
+          "text-max-width": 10,
+          "text-variable-anchor": ["left", "right"],
+          "text-radial-offset": 0.7,
+          "text-justify": "auto",
+          "symbol-sort-key": ["get", "sort"],
+        },
+        paint: { "text-color": PEAK_INK, "text-halo-color": HALO, "text-halo-width": HALO_WIDTH, "text-halo-blur": HALO_BLUR },
+      },
+      // Every river's name along its line (class w3), from RIVER_NAME_LAG zooms after the river is
+      // drawn, most important (lowest scale rank) first; the selected river is named by river-label.
+      {
+        id: "river-names",
+        type: "symbol",
+        source: "river-names",
+        filter: riverNamesAt(0, ""),
+        layout: {
+          "text-field": ["get", "name"],
+          "text-font": [FONT_ITALIC],
+          "text-size": 11,
+          "symbol-placement": "line",
+          "symbol-spacing": 350,
+          "text-offset": [0, -0.75],
+          "text-max-angle": 30,
+          "symbol-sort-key": ["get", "rank"],
+        },
+        paint: { "text-color": WATER_INK, "text-halo-color": HALO, "text-halo-width": HALO_WIDTH, "text-halo-blur": HALO_BLUR },
       },
       {
         id: "terrain-labels",
@@ -249,39 +327,22 @@ function style(region: Region): StyleSpecification {
           "text-halo-color": HALO, "text-halo-width": HALO_WIDTH, "text-halo-blur": HALO_BLUR,
         },
       },
+      { id: "range-labels", type: "symbol", source: "range-labels", layout: { ...RANGE_TEXT, ...ANCHORS }, paint: RANGE_PAINT },
       {
-        id: "range-labels",
+        id: "range-line-labels",
         type: "symbol",
-        source: "range-labels",
-        layout: {
-          "text-field": ["get", "name"],
-          "text-font": [FONT_SEMIBOLD],
-          "text-size": 12,
-          "text-transform": "uppercase",
-          "text-letter-spacing": 0.3,
-          "text-max-width": 14,
-          "text-line-height": 1.25,
-          "symbol-sort-key": ["get", "sort"],
-          ...ANCHORS,
-        },
-        paint: { "text-color": LABEL_INK, "text-halo-color": HALO, "text-halo-width": HALO_WIDTH, "text-halo-blur": HALO_BLUR },
+        source: "range-line-labels",
+        layout: { ...RANGE_TEXT, "symbol-placement": "line-center" },
+        paint: RANGE_PAINT,
       },
       // The selected range, plain, plateau or desert: always shown, and kept clear of other names.
+      { id: "selected-label", type: "symbol", source: "selected-label", layout: SELECTED_TEXT, paint: SELECTED_PAINT },
       {
-        id: "selected-label",
+        id: "selected-line-label",
         type: "symbol",
-        source: "selected-label",
-        layout: {
-          "text-field": ["get", "name"],
-          "text-font": [FONT_SEMIBOLD],
-          "text-size": 13,
-          "text-transform": "uppercase",
-          "text-letter-spacing": 0.3,
-          "text-max-width": 14,
-          "text-line-height": 1.25,
-          "text-allow-overlap": true,
-        },
-        paint: { "text-color": SELECTED_INK, "text-halo-color": "#fff", "text-halo-width": 2, "text-halo-blur": HALO_BLUR },
+        source: "selected-line-label",
+        layout: { ...SELECTED_TEXT, "symbol-placement": "line-center" },
+        paint: SELECTED_PAINT,
       },
       // The selected range's highest point, beside its triangle (class r3, a little larger).
       {
@@ -341,9 +402,14 @@ function terrainLabelsAt(zoomStep: number, selected: string): FilterSpecificatio
 
 const point = (coordinates: [number, number], properties: Record<string, unknown>): GeoFeature<Point> =>
   ({ type: "Feature", geometry: { type: "Point", coordinates }, properties });
-const collection = (features: GeoFeature<Point>[]): FeatureCollection<Point> => ({ type: "FeatureCollection", features });
-// Name layers a click picks before anything under them, with a padded box so small names stay easy to hit.
-const LABEL_LAYERS = ["selected-label", "range-labels", "terrain-labels"];
+const collection = <G extends Geometry>(features: GeoFeature<G>[]): FeatureCollection<G> => ({ type: "FeatureCollection", features });
+const line = (coordinates: [number, number][], properties: Record<string, unknown>): GeoFeature<LineString> =>
+  ({ type: "Feature", geometry: { type: "LineString", coordinates }, properties });
+// Name layers a click picks before anything under them, with a padded box so small names stay easy to
+// hit. Peaks' names are not among them: a peak is not something the panel shows.
+const LABEL_LAYERS = [
+  "selected-label", "selected-line-label", "range-labels", "range-line-labels", "terrain-labels", "river-names",
+];
 const LABEL_HIT = 8; // px
 
 /** Peaks the pipeline allows at this zoom (steps of 0.5, as min_zoom is computed). */
@@ -354,6 +420,68 @@ function peaksAt(zoom: number): FilterSpecification {
 /** Rivers the pipeline allows at this zoom. */
 function riversAt(zoom: number): FilterSpecification {
   return ["<=", ["get", "min_zoom"], zoom];
+}
+
+/** Rivers named at this zoom step, except the selected one (river-label names it). */
+function riverNamesAt(zoomStep: number, selected: string): FilterSpecification {
+  return ["all", ["<=", ["get", "min_zoom"], zoomStep - RIVER_NAME_LAG], ["!=", ["get", "id"], selected], ["!=", ["get", "name"], ""]];
+}
+
+/** Named peaks at this zoom step, except the selected range's highest point (peak-label names it). */
+function peakNamesAt(zoomStep: number, highest: string): FilterSpecification {
+  return ["all", ["<=", ["get", "min_zoom"], zoomStep - PEAK_NAME_LAG], ["!=", ["get", "id"], highest], ["!=", ["get", "name"], ""]];
+}
+
+// Names are measured in the font MapLibre draws them with, loaded once more for the page's own
+// canvas (MapLibre's copy is its own).
+const MEASURE_FONT = "Relief Atlas measure";
+let measureFont: Promise<unknown> | null = null;
+const loadMeasureFont = () =>
+  (measureFont ??= new FontFace(MEASURE_FONT, `url(${location.origin}/fonts/EBGaramond-SemiBold.ttf)`)
+    .load().then((f) => document.fonts.add(f)));
+let measureCanvas: CanvasRenderingContext2D | null = null;
+
+/** Width in px of a range name as drawn: capitals, `size` px, letter spacing 0.3 em (RANGE_TEXT). */
+function nameWidth(name: string, size: number): number {
+  const g = (measureCanvas ??= document.createElement("canvas").getContext("2d")!);
+  g.font = `${size}px "${MEASURE_FONT}"`;
+  const text = name.toUpperCase();
+  return g.measureText(text).width + 0.3 * size * text.length;
+}
+
+/** Web Mercator position of a point, the world being 1 wide; x goes on past 1 east of 180 (Asia). */
+const mercator = ([lon, lat]: [number, number]): [number, number] =>
+  [(lon + 180) / 360, (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2];
+
+/** The middle stretch of a line, `length` px long on tiles of zoom `tileZoom` (512 px), or null if the
+ * line is shorter. */
+function middleStretch(coords: [number, number][], length: number, tileZoom: number): [number, number][] | null {
+  const scale = 512 * 2 ** tileZoom;
+  const at = coords.map(mercator);
+  const dist = [0];
+  for (let i = 1; i < at.length; i++) {
+    dist.push(dist[i - 1] + scale * Math.hypot(at[i][0] - at[i - 1][0], at[i][1] - at[i - 1][1]));
+  }
+  const total = dist[dist.length - 1];
+  if (total < length) return null;
+  const [from, to] = [(total - length) / 2, (total + length) / 2];
+  const pointAt = (d: number): [number, number] => {
+    let i = 1;
+    while (i < dist.length - 1 && dist[i] < d) i++;
+    const t = (d - dist[i - 1]) / (dist[i] - dist[i - 1] || 1);
+    return [coords[i - 1][0] + t * (coords[i][0] - coords[i - 1][0]), coords[i - 1][1] + t * (coords[i][1] - coords[i - 1][1])];
+  };
+  return [pointAt(from), ...coords.filter((_, i) => dist[i] > from && dist[i] < to), pointAt(to)];
+}
+
+/** Where a range's name goes at this zoom: along the middle of its line if the name fits there,
+ * else at its label point (horizontal). */
+function rangeName(f: Feature, at: [number, number], size: number, zoomStep: number, measured: boolean,
+  properties: Record<string, unknown>): GeoFeature<Point | LineString> {
+  const stretch = measured && f.display?.line
+    ? middleStretch(f.display.line, nameWidth(displayName(f), size) * LINE_ROOM, Math.floor(zoomStep))
+    : null;
+  return stretch ? line(stretch, properties) : point(at, properties);
 }
 const RIVER_LAYERS = ["rivers-casing", "rivers", "rivers-hit"];
 
@@ -397,6 +525,14 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   framing.current = zoom;
   const [ready, setReady] = useState(false);
   const [zoomStep, setZoomStep] = useState(0); // zoom rounded down to 0.5, for label density
+  const [measured, setMeasured] = useState(false); // the font names are measured in has loaded
+  // Ranges whose name along its line another name crowded out, so it is drawn flat instead (where it
+  // may move a line down or up), until the map's tile zoom changes.
+  const [crowded, setCrowded] = useState<{ tileZoom: number; ids: Set<string> }>({ tileZoom: -1, ids: new Set() });
+
+  useEffect(() => {
+    loadMeasureFont().then(() => setMeasured(true), () => {}); // without it, every range name stays flat
+  }, []);
 
   useEffect(() => {
     const map = new MapLibre({
@@ -501,11 +637,11 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     map.setPaintProperty("ranges-fill", "fill-opacity", opacity);
   }, [ready, region, current, selected, colour]);
 
-  // Names on the map (ADR 0013). The coloured sub-ranges are named at the pipeline's label point; a
-  // range that is also a plateau (Terrain.range) is left unnamed while the plateau's own name is
-  // shown. The selected range, plain, plateau or desert is named by its own layer, in the selected
-  // style. Names of plains, plateaus and deserts are thinned by zoom as the pipeline decided
-  // (min_zoom).
+  // Names on the map (ADR 0013). The coloured sub-ranges are named along their middle line where
+  // the name fits (stage 2), else at the pipeline's label point; a range that is also a plateau
+  // (Terrain.range) is left unnamed while the plateau's own name is shown. The selected range, plain,
+  // plateau or desert is named by its own layers, in the selected style. Names of plains, plateaus
+  // and deserts are thinned by zoom as the pipeline decided (min_zoom).
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
@@ -514,17 +650,58 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       const at = f?.display?.label;
       if (!f || !at) return [];
       if ((region.terrainByRange.get(id) ?? []).some((t) => terrainLabelShown(t, selected, zoomStep))) return [];
-      return [point(at, { id, name: displayName(f), sort: -(mappedArea(f)?.value ?? 0) })];
+      const properties = { id, name: displayName(f), sort: -(mappedArea(f)?.value ?? 0) };
+      const flatOnly = crowded.tileZoom === Math.floor(zoomStep) && crowded.ids.has(id);
+      return [rangeName(f, at, id === selected ? 13 : 12, zoomStep, measured && !flatOnly, properties)];
     });
     const terrain = region.terrainById.get(selected);
     const chosen = [
       ...ranges.filter((f) => f.properties?.id === selected),
       ...(terrain && !terrain.background ? [point(terrain.label, { id: terrain.id, name: terrain.name })] : []),
     ];
-    (map.getSource("range-labels") as GeoJSONSource).setData(collection(ranges.filter((f) => f.properties?.id !== selected)));
-    (map.getSource("selected-label") as GeoJSONSource).setData(collection(chosen));
+    const others = ranges.filter((f) => f.properties?.id !== selected);
+    const flat = <G extends Geometry>(fs: GeoFeature<G>[]) => collection(fs.filter((f) => f.geometry.type === "Point"));
+    const along = <G extends Geometry>(fs: GeoFeature<G>[]) => collection(fs.filter((f) => f.geometry.type === "LineString"));
+    (map.getSource("range-labels") as GeoJSONSource).setData(flat(others));
+    (map.getSource("range-line-labels") as GeoJSONSource).setData(along(others));
+    (map.getSource("selected-label") as GeoJSONSource).setData(flat(chosen));
+    (map.getSource("selected-line-label") as GeoJSONSource).setData(along(chosen));
     map.setFilter("terrain-labels", terrainLabelsAt(zoomStep, selected));
-  }, [ready, region, current, selected, colour, zoomStep]);
+  }, [ready, region, current, selected, colour, zoomStep, measured, crowded]);
+
+  // A name along a line cannot move a line down or up: MapLibre hides it where another name is. Once
+  // the map is still, each one sent for a range in view and not drawn is drawn flat instead.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const check = () => {
+      const tileZoom = Math.floor(map.getZoom());
+      const drawn = new Set(map.queryRenderedFeatures({ layers: ["range-line-labels"] }).map((f) => String(f.properties?.id)));
+      const view = map.getBounds();
+      const source = map.getSource("range-line-labels") as GeoJSONSource;
+      source.getData().then((data) => {
+        const lost = (data as FeatureCollection<LineString>).features.filter((f) => {
+          const c = f.geometry.coordinates;
+          return !drawn.has(String(f.properties?.id)) && view.contains(c[Math.floor(c.length / 2)] as [number, number]);
+        }).map((f) => String(f.properties?.id));
+        if (!lost.length) return;
+        setCrowded((was) => ({
+          tileZoom, ids: new Set([...(was.tileZoom === tileZoom ? was.ids : []), ...lost]),
+        }));
+      });
+    };
+    map.on("idle", check);
+    return () => void map.off("idle", check);
+  }, [ready]);
+
+  // Names of rivers and peaks, by zoom, except the selected river and the selected range's highest
+  // point, which have their own.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    map.setFilter("river-names", riverNamesAt(zoomStep, region.riverById.has(selected) ? selected : ""));
+    map.setFilter("peak-names", peakNamesAt(zoomStep, region.peaks.ranges[selected]?.highest_point ?? ""));
+  }, [ready, region, selected, zoomStep]);
 
   // The selected range's highest point, named beside its triangle.
   useEffect(() => {

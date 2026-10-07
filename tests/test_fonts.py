@@ -45,22 +45,22 @@ def test_static_weights(src_id, weight, italic):
 
 def labelled_names(region: str) -> list[str]:
     """Every name the map can draw as text: ranges with a label point, plains, plateaus and deserts,
-    rivers (the selected one), and each range's highest point (the selected range's)."""
+    rivers and named peaks (ADR 0013, stage 2)."""
     d = OUT / region
     mountains = json.loads((d / "mountains.json").read_text(encoding="utf-8"))["features"]
     terrain = json.loads((d / "terrain.json").read_text(encoding="utf-8"))["features"]
     rivers = json.loads((d / "rivers.json").read_text(encoding="utf-8"))["rivers"]
     peaks = json.loads((d / "peaks_map.json").read_text(encoding="utf-8"))
-    highest = {r["highest_point"] for r in peaks["ranges"].values() if r["highest_point"]}
     return ([f["name"] for f in mountains if f.get("display", {}).get("label") and f.get("name")]
             + [t["name"] for t in terrain] + [r["name"] for r in rivers]
-            + [p["name"] for p in peaks["peaks"] if p["id"] in highest and p.get("name")])
+            + [p[4] for p in peaks["points"] if p[4]])  # PeakPoint: id, lon, lat, min_zoom, name, ...
 
 
 def left_to_browser(ch: str) -> bool:
-    """Scripts EB Garamond does not cover, which MapLibre draws with the browser's own fonts:
-    Chinese and Arabic peak names (ADR 0013)."""
-    return unicodedata.name(ch, "").startswith(("CJK UNIFIED IDEOGRAPH", "ARABIC LETTER"))
+    """Scripts EB Garamond does not cover, which MapLibre draws with the browser's own fonts: Chinese
+    and Arabic peak names, and full-width signs in them (one source writes "Gunung Chondong （Ulu
+    Kinta)"). Any other character missing from the font fails the test (ADR 0013)."""
+    return unicodedata.name(ch, "").startswith(("CJK ", "ARABIC ", "FULLWIDTH "))
 
 
 @needs_fonts

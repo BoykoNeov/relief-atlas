@@ -114,6 +114,54 @@ def test_sibling_colours_keep_touching_ranges_apart():
     assert len({fill[i] for i in range(5)}) == 5  # spread over the palette, not two alternating colours
 
 
+def test_label_line_follows_elongated_outlines():
+    strip = shapely.box(10, 0, 14, 0.5)  # 4 degrees long, half a degree wide
+    line = display.label_line(strip)
+    assert line and len(line) <= display.LINE_POINTS
+    (x0, y0), (x1, y1) = line[0], line[-1]
+    assert abs(x1 - x0) > 2 and abs(y1 - y0) < 0.1  # along the strip, not across it
+    assert all(strip.contains(shapely.Point(p)) for p in line)
+    assert display.label_line(shapely.box(10, 0, 11, 1)) is None  # a square has no direction
+    assert display.label_line(shapely.Point(10, 0).buffer(1)) is None
+    # A strip bent through a right angle gets a bent line, its middle at the bend (rounding the bend
+    # cuts its inside corner a little).
+    bent = shapely.box(0, 0, 4, 0.5).union(shapely.box(3.5, 0, 4, 4))
+    bent_line = shapely.LineString(display.label_line(bent))
+    assert bent.buffer(0.1).contains(bent_line)
+    assert bent_line.interpolate(0.5, normalized=True).distance(shapely.Point(3.75, 0.25)) < 1
+    # Pieces that hold most of the area elsewhere give no line: it would follow one piece only.
+    pieces = shapely.MultiPolygon([shapely.box(0, 0, 4, 0.5), shapely.box(0, 2, 2.2, 4), shapely.box(3, 2, 5.2, 4)])
+    assert display.label_line(pieces) is None
+
+
+def test_label_line_across_the_180th_meridian():
+    assert display.unwrap([[178.0, 65.0], [179.5, 65.2], [-179.0, 65.4]]) == [[178.0, 65.0], [179.5, 65.2], [181.0, 65.4]]
+
+
+@needs_gmba
+def test_atlas_label_lines(atlas):
+    index, geo, _ = atlas
+    outline = dict(zip(geo["id"], geo.geometry))
+    lines = {}
+    for f in index["features"]:
+        if "display" not in f:
+            continue
+        line = f["display"]["line"]
+        if f["support"] == "unnamed" or f["gmba_kind"] in display.NO_LINE_KINDS:
+            assert line is None, f["name"]
+        if line:
+            lines[f["name"]] = line
+            assert 2 <= len(line) <= display.LINE_POINTS
+            middle = shapely.LineString(line).interpolate(0.5, normalized=True)
+            assert outline[f["id"]].convex_hull.contains(middle), f["name"]
+    # Long ranges get a line, compact and scattered ones keep their label point.
+    assert {"High Atlas Range", "Tell Atlas", "Western High Atlas", "Eastern Tell Atlas"} <= lines.keys()
+    assert not {"Middle Atlas", "Central High Atlas", "Anti-Atlas Range", "Saharan Atlas Range"} & lines.keys()
+    # The High Atlas runs from south-west to north-east.
+    (x0, y0), (x1, y1) = lines["High Atlas Range"][0], lines["High Atlas Range"][-1]
+    assert x1 - x0 > 3 and 0.5 < y1 - y0 < x1 - x0
+
+
 @needs_gmba
 def test_atlas_display_hints(atlas):
     index, geo, _ = atlas

@@ -2,7 +2,7 @@
 
 Writes, for one region from pipeline/regions.yaml:
   data/out/<region>/mountains.json     feature index: names, hierarchy, areas, source IDs,
-                                       map fill colour and label point (display.py)
+                                       map fill colour, label point and label line (display.py)
   data/out/<region>/mountains.geojson  outlines (EPSG:4326) with fill colour, joined to the index by `id`
 
 The region's top ranges (`gmba_root`, one or several) and everything below them are extracted.
@@ -193,6 +193,7 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             features[-1]["display"] = {
                 "fill": fill[g],
                 "label": None if g in unnamed else display.label_point(geoms[g]),
+                "line": None if g in unnamed or r.Feature in display.NO_LINE_KINDS else display.label_line(geoms[g]),
             }
 
     # Several top ranges get a top entry for the region: no outline, no source, only a grouping.
