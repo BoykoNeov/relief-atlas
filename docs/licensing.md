@@ -18,6 +18,7 @@ Checked 2026-09-26. "Checked" = read from the provider's own licence text or pag
 | HydroSHEDS v2 | Not yet available for Africa | CC BY 4.0 | hydrosheds.org/products/hydrosheds-v2 (Americas only as of 2026-09) |
 | ESA CCI Land Cover 300 m | **Not used** | Custom ESA CCI licence | Search summary of CDS licence page; commercial promotion needs prior approval |
 | OpenStreetMap | Not used | ODbL (share-alike) | Ask before adding |
+| EB Garamond (map label font) | Cleared | SIL Open Font License 1.1 | OFL.txt in github.com/octaviopardo/EBGaramond12 at commit 106a4a6 (read directly, 2026-10-07) |
 
 ## Notes per source
 
@@ -33,6 +34,9 @@ Map attribution short form: "Plains, plateaus, deserts: Natural Earth, Wikidata"
 
 ### Natural Earth countries and provinces
 Which land belongs to a continent comes from Natural Earth's admin-0 countries and, for Russia's Asian and European parts, European Turkey, French Guiana and Bonaire, its admin-1 provinces (`ne_10m_admin_1`, ADR 0010, ADR 0011, ADR 0012). Land that another country claims, for the panel's notes under `docs/naming.md`, comes from its breakaway and disputed areas (`ne_10m_admin_0_disputed_areas`, ADR 0012). Public domain like the rest of Natural Earth; the land is drawn but not credited separately.
+
+### EB Garamond — SIL Open Font License 1.1
+Not data: the font the map draws its names with (ADR 0013). The page's own text already used it from Google Fonts. The three static files (Medium, SemiBold, Medium Italic) are served unmodified next to the app, from `data/out/fonts`, with the licence text (`OFL.txt`) beside them, as the OFL asks: the fonts "can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works" and the copyright notice and licence go with them. No Reserved Font Name is declared. Copyright 2017 The EB Garamond Project Authors; 2025 Deborah Khodanovich (RCS citation glyphs). No attribution on the map is required.
 
 ### GMBA Mountain Inventory v2.0 — CC BY 4.0
 Attribution — both must be cited (wording from earthenv.org/mountains, confirmed 2026-09-26 at download):

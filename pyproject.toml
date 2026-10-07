@@ -16,7 +16,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "fonttools>=4.66.1",
+    "pytest",
+]
 
 [tool.uv]
 package = false

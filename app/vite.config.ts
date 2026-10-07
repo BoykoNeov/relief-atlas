@@ -8,7 +8,9 @@ import { REGIONS } from "./src/region.ts";
 const OUT = fileURLToPath(new URL("../data/out", import.meta.url));
 
 /** `vite build` copies only the shown regions' outputs into dist/ (the Atlas's stay out), without
- *  peaks.json: the app loads the slim peaks_map.json (ADR 0010). */
+ *  peaks.json: the app loads the slim peaks_map.json (ADR 0010). It also copies the map's label font
+ *  (data/out/fonts, from pipeline/build/fonts.py; ADR 0013): without it the map's names would fall
+ *  back to a system font, with no error. */
 function copyRegion(): Plugin {
   let outDir = "";
   return {
@@ -20,6 +22,7 @@ function copyRegion(): Plugin {
     writeBundle() {
       for (const { id } of REGIONS)
         cpSync(resolve(OUT, id), resolve(outDir, id), { recursive: true, filter: (src) => basename(src) !== "peaks.json" });
+      cpSync(resolve(OUT, "fonts"), resolve(outDir, "fonts"), { recursive: true });
     },
   };
 }
