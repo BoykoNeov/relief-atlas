@@ -43,9 +43,9 @@ def test_lesser_peaks_built():
     assert near(by_gn[3194701][0], 14.5786, 46.3772)
     # A name entry drops Wikipedia's disambiguation from the label.
     assert by_gn[12808875][0]["name"] == "Puig Pelat"
-    # Held, not merged: Søre and Store Kongsnuten stay two peaks; so do Gaulis and Austre Gaulis.
-    assert not any(p["source_ids"]["wikidata"] == "Q11251125" for p in by_gn[9133611])
-    assert any(p["source_ids"]["wikidata"] == "Q11251125" for p in pk)
+    # Held in stage 7, decided since (held-peaks, 2026-10-07): Søre and Store Kongsnuten are one peak (one letter
+    # apart at one point); Gaulis and Austre Gaulis stay two (two tops, a 73 m col).
+    assert [p["source_ids"]["wikidata"] for p in by_gn[9133611]] == ["Q11251125"]
     assert 3155929 in by_gn and 3155930 in by_gn
     assert by_gn[3155929][0]["id"] != by_gn[3155930][0]["id"]
     # The Cambunian mountains are no longer drawn as a peak.

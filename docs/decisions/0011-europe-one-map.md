@@ -448,3 +448,76 @@ The owner asked for the items held in stage 8 to be fixed, leaving the choices (
 - **The Vorkuta.** Stage 8 had measured a stream that flows north from near Wikidata's source point, which lies 10.9 km outside the Vorkuta's basin; that is where "93 km above Wikidata's mouth point" came from. Traced down from Vorkuta town, HydroRIVERS meets Natural Earth's Usa line 1.4 km from Wikidata's mouth point, so the point is right. The Vorkuta is traced up its larger branch (149 km traced, 143 drawn; Wikidata 182 km; basin 4,016 km² against 4,550 km²), passing the town 1.3 km off, and flows into the Usa.
 
 **Result:** 1,136 rivers (1,134 before), 665 traced. Besides the three rivers, only the Usa and the Pregolya change (each gains a tributary). Tests: `tests/test_owner_decisions_2026_10_07.py`.
+
+## Stage 10: peak questions held for the owner, decided (2026-10-07)
+
+At the owner's request, by the method of ADR 0010 stage 13 (one agent, branch `held-peaks`, merged on main).
+
+**Scope.** Stage 7's 28 held pairs, its two classes held without review (98 pairs of one name within 300 m whose
+heights differ by more than 40 m; 119 peaks in which the name rule had joined records whose names differ by a
+qualifier on both sides), the near-review's held items (Oberstdorfer Hammerspitze, Sasso di Magnello, Sierra de la
+Culebra, Moiazza) and the two whose top is Wikidata's second point (Rauddalstindane, Ciecień), and stage 5's and 7's
+"seen, not merged" pairs (Olševa and Govca, Hymettus and Évzonos, Valisera and Mittags Spitze, Schneehüenerstock and
+Unghürstöckli, Midtre Sølen, Kardašica). Two seen items were found settled already (GeoNames' Ringstindane with Store
+Ringstind's height now merged; Golubac's neighbour no longer drawn).
+
+**The 28 pairs.** 17 kept apart on two tops (Bel Kamen, 31 m col; Crni Vrh; Crven Kamen; Porta; Keipen and Keipen,l;
+Tikva; Pointe d'Ormelune and Pointe d'Archeboc, 43 m; Tossal and Tuc de la Mina; Punta di and Piz Rims, 42 m; Pico de
+Anayet; Zelenčev Vrh, 35 m; Hahnen and Hanen; Trois/Tres Comtes; Piz Mez and Murter; Crni and Cerni Vis; Gaulis and
+Austre Gaulis, 73 m). Merged: Mala Ljubišnja (28 m knob), Smrk and Smrek (12 m), Anayet with Vértice de Anayet,
+the Starmachowski Groń item with both Groń records (one massif, 16 m), Søre and Store Kongsnuten (the one-letter rule,
+24 m apart), Veliki Maljenik and Malinik, Minthi with GeoNames' Míthi Óros (drawn at Minthi's point), Ağcaqaya Dağı and
+Adjaga (one entry, written with Asia's). The Latorița Mountains (a range item at Bora's summit) dropped. Kept: Zadná
+hoľa and Homôľka (two items 1.1 km apart, the first on a knob of its height).
+
+**The 98 one-name pairs.** All read: 87 merged (one name, one top: a bot-made item with a stray height beside the main
+record, in 80 of them at one point within 100 m — Piz d'Aela and Piz Ela, Frieder, Monte Altissimo, Piz Combul,
+Westliche Karwendelspitze, Petites Jorasses, Grieshorn and Corno Gries, Hoher Angelus, Parnassus and Liákoura, An
+Teallach and Bidein a' Ghlas Thuill…); three cut-and-merge fixes where an item was linked to another summit's record
+(Zanaihorn from Chli Zanaihorn; Hagelstock from Spilauer Stock, which is Gamsstock, and joined to GeoNames' Hagelstock
+at its point); "Mistberget (tower)" and its bot item dropped (a tower); kept apart: Kleines and Großes Teufelshorn,
+Pic and Dent de Soques, the two Ringstindane now 1.4 km apart; kept: Čerhov and Čergov (both the range), Latemar, two
+pairs already decided by earlier `not_same_peak` entries, Kreuzberg and Rauenberg (two names at one rounded point).
+
+**The 119 qualifier joins.** 110 split: each summit whose name differs by a qualifier (Großer and Kleiner Piz Buin,
+Hinter and Vorder Gassenstock, Eastern and Central Breithorn, Infierno Occidental, Central and Oriental, the six
+Klammerköpfe…) becomes a peak of its own, with `not_same_peak` entries between the records the name rule had joined
+(the earlier stages' Marchenthorn entries). A plural or unqualified record stays with its main summit (Bretterköpfe
+with Hoher Bretterkopf; Gassenstock with Hinter Gassenstock; Massif du Combeynot with Pic Ouest; Aiguilles d'Arves with
+its highest, the Méridionale). Three items linked to another summit's GeoNames record are cut (Südliche Chalausspitze,
+Mittlere Linderspitze, the Aiguille du Midi's Piton Sud). 9 kept: joined by an item's own GeoNames links (Kleiner and
+Unterer Traunstein, Upper and Hohe Winde, Kleiner and Vorder Walenstock), one summit at one point (Hinteres and Hohes
+Tenneck, Søre Blåbreahøe), and two where the point is copied (Nedre Staupåtinden, Maly Javorník). One more join of the
+kind, outside the list, found on the way: Klein Grieshorn, cut from the Grieshorn.
+
+**Held items.** Oberstdorfer Hammerspitze: merged with GeoNames' Südl. Hammerspitze (the item's Cebuano alias) and
+drawn at its Wikidata point; GeoNames' Hammerspitze, where it was drawn, is a knob 1.15 km away (44 m col). Moiazza:
+joined to GeoNames' Cima Moiazza Sud (2,878 m, on its summit) and drawn there; cut from Monte Moiazza (the northern
+summit's record, merged with Cima Moiazza Nord at its point). Sierra de la Culebra: the item is the range (two points
+45 km apart, Peña Mira's height), dropped. Rauddalstindane and Ciecień: drawn at their second Wikidata point. Sasso di
+Magnello: kept (its bot item's 2,731 m looks like Madone's; reported).
+
+**Seen items.** Merged: Olševa and Govca (Olševa's alias), Hymettus and Évzonos (its summit, per its item),
+Schneehüenerstock and Unghürstöckli (each GeoNames record lists the other). Kept: Midtre Sølen, Kardašica, Valisera.
+
+**Found on the way** (pair search around every record this stage changed, run twice): Cima Moiazza Nord and Monte
+Moiazza; the two Cap Dera Baquo summits with their French and Spanish GeoNames records; Uhca Goddečohkka and Máttit
+Gierddotvárri with their GeoNames records; the Linderspitzen group with Nördliche Linderspitze, its highest; Kleiner
+Falkenstein with its summit crag; Pollegó Superior; the Meije with its Grand Pic (merged). Infierno Central and the
+Pics d'Enfer were not merged (the group item then chains the Infiernos together).
+
+In `peak_overrides.yaml`: 111 `same_peak`, 288 `not_same_peak` (with the Wikidata-key duplicates described above), 4
+`not_a_peak`, 5 `draw_at` (2 with `point: 2`), 10 `name`. Edited: Videnitsa's `draw_at` re-keyed to the merged
+Виденица item, on the summit.
+
+**Result:** 92,731 peaks become 92,758 (27 more: 106 gone in merges, 133 new from the splits), 55,899 to 55,910 with
+a stated height; 41 moved, 60 renamed, 78 shown heights changed, 152 get a new first zoom, none changed range. Five
+ranges' highest point changed: Infierno Central (3,082 m) now tops its range, not Infierno Occidental (3,073 m), which
+had carried the joined group; three ranges whose highest point was an unnamed item now name it (Cime de Roccassiera in
+two, Rosu); one is the same summit under another ID (Concarena). 39 ranges' five highest changed.
+
+**Shown heights: fixed by a reviewed entry (`show_height`, new).** The display rule shows a Wikidata item's height first, and where merged items disagree, the value most records agree on, else the best-known item's. In 14 merges here that put a one-article or rounded value first while another record's height fits Copernicus at the drawn point. A new entry, `show_height`, names the record whose stated height is shown first (never a typed number: the build stops if the record is not part of the peak or has no stated height); `peaks.py` and the file's header describe it. All 59 entries (Asia 15, Europe 14, South America 30) were checked again against Copernicus at the drawn point, within 400 m: each chosen value fits within 60 m (150 m above 5,000 m) and the value shown before does not. Frieder now shows 2,050 m, not 1,780 m; Papia 505 m, not 225 m; Punta di Fanis di Mezzo 2,989 m; Tichak 1,295 m.
+
+**IDs.** 110 qualifier splits create new features. In a `not_same_peak` entry the first record keeps the feature's ID and the others are filed anew. As the branch wrote them, 15 splits gave the old ID to the summit the feature was not named after (Veliki and Mali Vitrenik, Großer and Kleiner Bocktalskopf, Infierno Occidental and Oriental, Pico Central and Oriental de la Cascada…). 18 entries were reordered so the named summit's record comes first; a comparison of every ID of the Asia, Europe and South America maps before and after (a changed name whose old name now stands under a new ID within 5 km) finds none left. Merged features keep the lower ID. The merge of Halti with GeoNames' Haltiatunturi gave it a one-article bot item's label, "Haltiatunturi"; a `name` entry keeps Halti.
+
+**Still open, for the owner:** bot items' model heights as stated heights (4,983 Europe peaks, 318 among a range's five highest; see ADR 0010 stage 13); Sasso di Magnello's 2,731 m, which looks like Madone's and no record corrects.

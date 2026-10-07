@@ -60,5 +60,6 @@ def test_kept_apart(peaks):
     [wayra] = by_wd["Q20085611"]
     [puka] = by_wd["Q20085486"]
     assert wayra is not puka and puka["source_ids"]["geonames"] == 8679191
-    # Held for the owner: Kimsa Qullu (4,624 m) and Cerro Quimsa Kkollu (4,551 m) at one point.
-    assert by_wd["Q25104429"][0]["source_ids"]["geonames"] is None
+    # Held for the owner in stage 14, merged since (held-peaks, 2026-10-07: one name on one top): Kimsa Qullu
+    # (4,624 m) and Cerro Quimsa Kkollu (4,551 m) at one point.
+    assert by_wd["Q25104429"][0]["source_ids"]["geonames"] == 3906740

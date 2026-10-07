@@ -27,7 +27,8 @@ def test_drawn_at_wikidata_point_where_it_is_on_the_summit(by_wd):
     # Pedra da Mina: GeoNames' point, rounded to whole minutes, is about 300 m below its summit.
     [mina] = by_wd["Q2328821"]
     assert mina["coord"] == [-44.84305, -22.42825] and mina["source_ids"]["geonames"] == 7324707
-    # Qala Phusa stays joined to GeoNames' Nevado Cololo (whether to cut it is held), drawn on the summit.
+    # Qala Phusa stays joined to GeoNames' Nevado Cololo (decided by held-peaks: Cololo is another name of Qala Phusa),
+    # drawn on the summit.
     [qala] = by_wd["Q1110295"]
     assert qala["coord"] == [-69.115, -14.88667] and qala["source_ids"]["geonames"] == 3919816
 

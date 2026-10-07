@@ -20,6 +20,9 @@ label in the Latin script, unless peak_overrides.yaml sets another of its source
 A peak is drawn at its GeoNames record, unless peak_overrides.yaml names another of its records
 (`draw_at`: GeoNames rounds some points to whole minutes). A `draw_at` entry for a Wikidata item
 can name which of the item's points (`point`, counted from 1; the first if not given).
+The height shown is a Wikidata item's, else GeoNames', else Natural Earth's (see `describe`), unless
+peak_overrides.yaml names the record whose stated height to show (`show_height`: a merged one-article
+bot item's height that Copernicus contradicts while another record's fits).
 
 Only peaks inside the region's mountain outlines are kept (the region's map extent reaches far
 beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
@@ -168,6 +171,7 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         "not_a_peak": {key(e["key"]) for e in o.get("not_a_peak") or []},
         "draw_at": {key(e["key"]) for e in o.get("draw_at") or []},
         "draw_point": draw_point,
+        "show_height": {key(e["key"]) for e in o.get("show_height") or []},
         "name": names,
     }
 
@@ -281,7 +285,7 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
 
     def record(keys):
         return describe(keys, peaks_gn, wd_by, ne_by, overrides.get("draw_at", set()),
-                        overrides.get("draw_point", {}))
+                        overrides.get("draw_point", {}), overrides.get("show_height", set()))
 
     recs = [record(k) for k in uf.groups()]
 
@@ -350,9 +354,10 @@ def wikimedia_label(s: str) -> bool:
 
 
 def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozenset(),
-             draw_point: dict | None = None) -> dict:
+             draw_point: dict | None = None, show_height: set = frozenset()) -> dict:
     """One peak record from its merged source keys. `draw_at`: reviewed keys whose point is the
-    peak's (peak_overrides.yaml); `draw_point`: which of a Wikidata item's points, from 1."""
+    peak's (peak_overrides.yaml); `draw_point`: which of a Wikidata item's points, from 1;
+    `show_height`: reviewed keys whose stated height is shown first."""
     keys = sorted(keys, key=key_order)
     g_rows = gn.loc[[k[1] for k in keys if k[0] == "geonames"]]
     w_items = [wd[k[1]] for k in keys if k[0] == "wikidata"]
@@ -432,6 +437,20 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozense
     # in a Cebuano bot item; Zerhoun: 1,118 m in one item and GeoNames, 1,025 m in the other).
     agree = Counter(h["value"] for h in heights)
     heights.sort(key=lambda h: (HEIGHT_SOURCES.index(h["source"]), -agree[h["value"]] if h["source"] == "wikidata" else 0))
+    # A reviewed record's stated height first (`show_height`), where the rule above shows a merged
+    # bot item's value that Copernicus contradicts and another record's fits.
+    shown = [k for k in keys if k in show_height]
+    if len(shown) > 1:
+        raise ValueError(f"peak_overrides.yaml: several `show_height` entries for one peak: {shown}")
+    if shown:
+        src, i = shown[0]
+        note = {"wikidata": f"{i}, P2044 elevation above sea level", "geonames": f"GeoNames {i}, elevation",
+                "ne": f"Natural Earth elevation point {i}"}[src]
+        first = next((h for h in heights if h["note"] == note), None)
+        if first is None:
+            raise ValueError(f"peak_overrides.yaml: show_height {src}:{i} has no stated height in this peak")
+        heights.remove(first)
+        heights.insert(0, first)
 
     model = None
     if g is not None and pd.notna(g["dem"]):

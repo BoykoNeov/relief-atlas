@@ -504,3 +504,64 @@ The owner left the choice held in stage 14 to Claude. Option (c) is taken: the S
 To keep the name, `drawn_as` (used for the Solimões, stage 11) now takes the Salí too (Q7407003 drawn as Q2565430), and a `drawn_as` entry may carry a `note`, shown on the river it is drawn as. The Dulce's panel says: "Above Termas de Río Hondo, in Tucumán, the river is called the Salí, and at its head in Salta the Anta (English and Spanish Wikipedia)." This is a small change in `rivers.py`; the Solimões entry has no note, so the Amazon is unchanged.
 
 Result: 348 South America rivers (349 before); only the Dulce changes besides (its line, label point, mapped length and note). Rejected: (a) leaving a river with no parent; (b) nesting an upper course as a tributary; (d) a new "upper course of" relation, more than one river needs.
+
+## Stage 16: peak questions held for the owner, decided (2026-10-07)
+
+At the owner's request, by the method of ADR 0010 stage 13 (one agent, branch `held-peaks`, merged on main).
+
+**Scope.** Stage 13's held items (Qala Phusa, Del Veladero, Cerro Charpera, Morro do Sumaré, Wawa Pichincha, Monte
+Blanco, Cerro Santa Bárbara, Cerro de los Zorros, Cerro Morado, Cerro Huichaira), stage 14's held items 1 to 10 (103
+pairs and clusters), the three held after the merge (Cerro Chare, Cerro Portachuelo, Pico La Vieja), and stage 13's
+and 14's seen items.
+
+**Stage 14's held pairs.** Item 1 (82 names alike, heights more than 40 m apart): 72 merged on one top (the Quechua or
+Aymara item beside GeoNames' Spanish record, mostly at one point: Yucamane, T'uruyuq, Thuwa, Kimsa Qullu, Tunshu,
+Tarapu, whose 5,977 m GeoNames height no longer shows…), 9 kept apart on two tops (Wankarani, 31 m; Quello Cocha;
+Kachi Raqra; Muki; Lasu Pata; Panta; Pilanku; Marayrasu; Ch'amakani), one kept (Pedra and Morro do Quilombo). Item 2:
+Paruma merged with its second item and GeoNames' record, drawn at the second item's point on the top. Item 3 (10 own-
+top pairs): with the true saddle, Chuquiananta is one top (merged); the other nine have cols of 38 to 184 m (kept
+apart). Item 4: Santa Rosa merged (GeoNames' record lies on its slope 3.1 km away, its knob 7 m above the col) and
+drawn at Santa Rosa's point. Item 5: Pico Platillón's record lies on Cerro Platillón's slope (merged); its bot item,
+whose 1,573 m is GeoNames' model height and would show, dropped. Item 6: Pullalli and Pullallu, two tops (37 m),
+kept apart. Item 7: the two Cerro Campana, kept apart. Item 8: Jilarata merged with the Jillarata records and drawn at
+its point; Ccaccahuaycho kept apart (406 m col); Uco and Uqhu kept apart (38 m). Item 9: Nevado Queva and Volcán
+Quehuar merged (English Wikipedia: Queva, also spelled Quehuar); Ch'iqu and Volcán Chico merged (one name, Aymara and
+Spanish); Jurau: the Nevado Jurau item carries Carnicero's GeoNames link and exact point, while the Jurau peaks are
+another chain (American Alpine Journal) with no point in any source; the item is dropped, as Karlhöhe.
+
+**Item 10, the blanket rule** (bot items whose stated height equals their GeoNames record's model height), measured on
+the three maps: Asia 2,657 such items, 2,457 peaks showing such a height (124 among a range's five highest); Europe
+5,188 and 4,983 (318); South America 681 and 667 (41). For almost all it is the peak's only height, so dropping them
+would leave about 8,000 peaks without a height; it is not clear-cut. Not applied; fixed only where a held item showed
+such a height (Pico Platillón, Pico La Vieja). A rule that shows such a value as a model height, not a stated one,
+would need code.
+
+**Stage 13's held items.** Del Veladero: drawn at its second Wikidata point (6,288 m within 400 m; 148 m below the
+stated height, within the 150 m allowed above 5,000 m). Cerro Charpera: drawn at Wikidata's point (rounded, on the
+stated height), since GeoNames' point lies on the slope of a higher top, not on a top. Wawa Pichincha: merged with the
+Pichincha Volcano item (wawa, Quechua for guagua: Guagua Pichincha; its GeoNames record lists Guagua Pichincha) and
+drawn at Wawa Pichincha's point on the summit. Qala Phusa stays joined to Nevado Cololo (English Wikipedia: Q'ululu,
+Cololo, is another name; the heights differ, 5,915 and 5,465 m: reported). Morro do Sumaré, Monte Blanco, Cerro Santa
+Bárbara, Zorros, Morado, Huichaira: kept as they are (reasons in the ledger).
+
+**After the merge.** Cerro Chare and Cerro Portachuelo: the two records of each stand on two tops (84 and 54 m cols),
+so stage 14's merges are undone (`not_same_peak`; the stage 14 `same_peak` and `draw_at` entries removed); each named
+peak is drawn at the record with its height, on a top of that height. Pico La Vieja: its only height was a bot item's
+copy of the model height; the item is dropped.
+
+**Seen items** (Lanín and Cerro Paimún, Campetoy, El Huyo, Jankho Uma, Khellhuiri and Campanani, Quemado and Punta La
+Piedra, Sunchuli): kept, each for the reason in the ledger.
+
+In `peak_overrides.yaml`: 80 `same_peak`, 2 `not_same_peak`, 3 `not_a_peak`, 7 `draw_at` (1 with `point: 2`), 6
+`name`. Edited: stage 14's `same_peak` and `draw_at` for Cerro Chare and Cerro Portachuelo removed; Pico La Vieja's and
+Carnicero's `same_peak` lose the dropped items.
+
+**Result:** 37,292 peaks become 37,214 (78 fewer), 8,984 to 8,905 with a stated height; 12 moved, 68 renamed (mostly
+to the Quechua or Aymara item's label, as in stage 14), 71 shown heights changed, 128 get a new first zoom. Six ranges'
+highest point changed: GeoNames' wrong heights no longer top three ranges (Cerro Santa Rosa's 5,706 m, now Yarupac
+5,685 m; Cerro Tarapo's 5,977 m in two ranges, now Ticlla 5,897 m); the other three are the same summit under another
+ID. 13 ranges' five highest changed. Two new peaks: GeoNames' Cerro Chari and the second Cerro Portachuelo.
+
+**Shown heights: fixed by a reviewed entry (`show_height`, new).** The display rule shows a Wikidata item's height first, and where merged items disagree, the value most records agree on, else the best-known item's. In 30 merges here that put a one-article or rounded value first while another record's height fits Copernicus at the drawn point. A new entry, `show_height`, names the record whose stated height is shown first (never a typed number: the build stops if the record is not part of the peak or has no stated height); `peaks.py` and the file's header describe it. All 59 entries (Asia 15, Europe 14, South America 30) were checked again against Copernicus at the drawn point, within 400 m: each chosen value fits within 60 m (150 m above 5,000 m) and the value shown before does not. Most are the Quechua or Aymara item's rounded value (4,600 m, 5,000 m) beside GeoNames' measured one: Thola Quinray 3,906 m, not 3,451 m; Qutañani 4,346 m, not 4,200 m; Paruma 5,762 m, not 5,420 m. No range's highest point changes by these entries.
+
+**Still open, for the owner:** bot items' model heights as stated heights (667 peaks, 41 among a range's five highest; see ADR 0010 stage 13); Morro do Sumaré's 169 m (Copernicus about 770 m) and Qala Phusa's 5,915 m against Nevado Cololo's 5,465 m, which no record corrects.

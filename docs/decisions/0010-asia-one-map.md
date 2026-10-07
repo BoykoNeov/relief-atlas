@@ -333,3 +333,107 @@ The duplicate merges of this clean-up (Asia's lesser peaks, and Europe's in the 
 Nothing is held. One `draw_at` entry in `peak_overrides.yaml`; no key collides with the merges' entries (Gül Dağı's merge of its two GeoNames records has no `draw_at`). Seen, not fixed: Kūh-e Chahār Tāq's stated height is GeoNames' model height.
 
 **Result:** Asia 134,796 peaks as before; Gül Dağı moves 1.9 km and stays in its range; no first zoom, range's highest point or five highest changes. The Atlas's, Africa's, Europe's and South America's peaks were rebuilt and are byte for byte the same.
+
+## Stage 13: peak questions held for the owner, decided (2026-10-07)
+
+The owner asked for every peak question held "for the owner" on the Asia, Europe and South America maps to be checked and fixed. One agent read them all in its own worktree (branch `held-peaks`), with this method, also used for ADR 0011 stage 10 and ADR 0012 stage 16; the parent session merged it, reordered the entries that moved IDs, and added `show_height` for the heights the merges got wrong.
+
+The owner handed over every peak question earlier stages held "for the owner" on the Asia, Europe and South America
+maps (2026-10-07): decide each with evidence; hold only what needs new code or a new source. Each held item was read
+with the same facts:
+
+- every record of each side (keys, names, GeoNames' other names, stated and model heights, points, whether a point is
+  rounded to whole minutes);
+- each Wikidata item's labels, aliases, descriptions, Wikipedias and "said to be the same as" (P460), fetched from
+  Wikidata's API for the review only (no snapshot replaced);
+- Copernicus GLO-30, read over the network window by window (nothing downloaded or drawn from it): the height at each
+  record's point and the highest cell within 400 m, and the **col between the two records' own high points**. Each
+  record climbs from its own grid cell (steepest ascent, 8 neighbours) to the knob it stands on; the col is the highest
+  level at which the two knobs are joined, found over the whole window (a true saddle, not the lowest point on a
+  straight line). One top: less than 30 m between the lower knob and the col; two tops: 30 m or more. Points near a
+  whole degree are read across every tile the window touches.
+- Wikipedia is cited only as evidence of identity (that two names are one mountain); no peak is drawn at a Wikipedia
+  coordinate or a Copernicus top.
+
+Defaults, applied in this order and cited in each entry: (1) merge one name (spellings, scripts, a name a source gives
+as the other's) on one top; (2) keep apart two tops or different mountains; (3) drop what is not a peak, or merge a
+massif with its summit; (4) cut a wrong link to a namesake; (5) draw at the source point on the summit (an item's second
+point where that is the one); (6) wrong heights are not invented: a merge shows its height by the display rule and the
+entry says which value fits; (7) blanket rules only if clear-cut; (8) where the evidence does not settle a pair, keep
+it as it is and say so. One narrow rule was added for names one letter apart: merged only when both points are
+precise, within 100 m, each record's own point on the shared top, and at most one record has a height (Pustag and
+Mustag; Søre and Store Kongsnuten).
+
+Measured the old way, two SA "own top" pairs of stage 14 read 117 and 41 m; with the true saddle, Chuquiananta's
+records (117 m on a straight line) are 1 m apart in height from their col: one top. The straight line between two
+knobs dipped into a cirque.
+
+Entries: one block per section at the end of `peak_overrides.yaml`, under `# 2026-10-07, held-peaks (the owner's request)`.
+Nine existing entries were edited (listed under each map). Every entry was checked against an in-process merge of all
+five maps (no not_same_peak pair still joined, every same_peak pair one peak, every draw_at point used) and against
+the build's ID step (no "features merged" or "feature split" stop). Sources of other maps hold some records of these
+peaks (South America's Wikidata snapshot has France's and the United Kingdom's items; Africa's and the Atlas's
+GeoNames files include Spain's, with the Pyrenees, for the Canaries), so a few not_same_peak entries are written twice,
+once by GeoNames keys and once by Wikidata keys, or name the record another map reads; without them those maps'
+builds stop.
+
+**Scope.** Stage 11's 134 held pairs (six kinds), stage 12's eight held items, and seven peaks stages 10 and 12 named
+as seen but not fixed (Mount Kaerikumo's second point, Kurobi San at Akagi, Mount Sago and Gunung Malitang, Akbaba
+Tepesi and Babadağ, Kūh-e Kolāh Qāẕī and Kūh-e Kūleh Qāẕī, Gunong Berumput and Berumput Gunong, Spe Syngo Sar).
+
+**Decided.**
+- **Merged: 80 of stage 11's pairs**, 7 of the other items, and one found on the way (88 `same_peak`). By kind:
+  - one name close together, heights more than 40 m apart (stage 11's 40): 38 merged (Agepsta, Skyang Kangri,
+    Shivapuri, Khazret Sultan with its Uzbek-named GeoNames record and the bot item made from it, Mount Hor, Gipmochi,
+    Hibok-Hibok, Jambeyang/Yangmaiyong, Qilai North Peak, Vudor, Balandkiik; Malek Sīāh Kūh, whose Afghan record lies
+    on the tripoint mountain's slope…); two kept (Phunpi Klang and Phawngpui at one rounded point; Kūh-e Alborz and
+    Shah Alborz, no source names one as the other).
+  - same name beyond the merge rules (12): merged Peuet Sague (GeoNames' point 700 m below on the flank), Yintiaoling
+    (GeoNames' record on the summit, the item's point rounded), Mount Magdalena, Huanggangshan (with GeoNames' Huanggang
+    Shan on the summit, and Mount Huanggang 195 m away, found on the way), Ko Mountain; kept apart on two tops: Nampa,
+    Ponmudi, Mount Sülbüs, Kūh-e Denā (each of two tops 4,353 and 4,381 m, 212 m col, could be the summit); kept as
+    they are: Zangser Kangri, Burhan Buudai, Phu Khi Suk.
+  - names no source record backed (4): Hirao Fuji (Japanese Wikipedia: 平尾山's highest point is 平尾富士) and Mount Zaō
+    with Kumano-dake (Japanese Wikipedia: 最高峰は熊野岳), the 545 m Cheonggye-san record (one massif, 5 m col); kept:
+    Changgun-bong and Taebaeksan (no source names it the highest peak).
+  - names one letter or one reading apart (69): 27 merged where a source names both (GeoNames' other names, Wikidata
+    aliases, Wikipedia: Peak 38 is Shartse II, Grudzinsky Peak is 6,261 m) or, once, by the one-letter rule (Mustag and
+    Gora Pustag); 8 kept apart on two tops (Ronggo and Mronggo, Golo Wua and Bua, Manggi and Manggis, Kirr and Kirri…);
+    30 kept as they are (different names or one letter apart with no source, at one point or one massif: Chư Ting and
+    Chư Hing, Mount Qasioun and Jabal aş Şāliḩīyah, Mount Abura and Yu Yama…); 4 were already one peak.
+  - Southern Zagros batch (3): merged (GeoNames' romanised record lists the unvowelled name of the other).
+  - what a record is (6): Jukkoku Pass and Higane-yama merged and named Higane-yama (each GeoNames record lists the
+    other's name); Mitzpe Elot and Har Yavne'el merged (Czech Wikipedia: the massif's highest point); Tutak Dağı and a
+    label-less item merged (its Turkish description and article); Wayang-Windu merged with Gunung Wayang (a complex
+    with its summit, as Lewotobi); Tateeboshi Yama and Mount Hiba kept apart (126 m col); the Futagami-yama shrine
+    dropped (`not_a_peak`, a shrine item at a valley point).
+- **Stage 12's held items.** Khazret Sultan: merged (above). Jupeng Mountain: cut from GeoNames' Jupen Shan (Penju
+  Shan's middle peak, a top of its own, 48 m col) and joined to Penju Shan (Chinese Wikipedia: 駒盆山 is 盆駒山, at
+  Penju Shan's point). Bezymianny: kept at GeoNames' point (the dome has grown since its stated 2,882 m; GeoNames' point
+  is 400 m from a 2,952 m top). Nalikanta: merged with Nilkantha (GeoNames lists Nilkantha; its point lies 5 km east on
+  the slope) and drawn at Nilkantha's point, the nearer. Gunung Halimun: stage 12's cut undone (the record's knob is
+  8 m above its col with the summit, no top of its own); explicit `same_peak` and `draw_at` on the summit. Gora
+  Kyzyl-Tayga, Doi Phi Pan Nam and Mount Kaerikumo: drawn at their second Wikidata point (`point: 2`; Doi Phi Pan Nam's
+  GeoNames record is a knob 19 m above its col on the same ridge, so stays joined). Kızılhisar Dağı: cut from a
+  namesake GeoNames record near Malatya (753 km away) and drawn at its second point in Denizli, on a top of its height.
+- **Seen, not fixed:** Kurobi San merged with Mount Akagi (English Wikipedia: Mount Kurobi is Akagi's highest point);
+  Gunung Malitang with Mount Sago (Indonesian Wikipedia: the caldera wall is Sago malintang); Kūh-e Kūleh Qāẕī with
+  Kūh-e Kolāh Qāẕī (GeoNames' record is "the top of Kolāh Qāẕī"); Berumput Gunong with Gunong Berumput (one name in two
+  word orders, the second point rounded and on the slope); Akbaba Tepesi and Babadağ, Spe Syngo Sar: kept.
+
+In `peak_overrides.yaml`: 88 `same_peak`, 2 `not_same_peak`, 1 `not_a_peak`, 12 `draw_at` (3 with `point: 2`), 6
+`name` (Higane-yama, Chu Pong, Kūh-e Kolāh Qāẕī; Dahong Shan, Mount Merapi, Mount Maria, where the merged peak would
+show a label with a bracket or comma). Edited: stage 12's `not_same_peak` for Gunung Halimun removed; Mount Kaerikumo's
+`draw_at` given `point: 2`.
+
+**Result** (built on main after the merge, IDs assigned there): 134,796 peaks become 134,708 (88 fewer), 59,408 to 59,351 with a stated height; 24 moved, 40 renamed
+(mostly to the main item's name: Mount Akagi, Khazret Sultan, Peuet Sague, Nilkantha, Jambeyang…), 50 shown heights
+changed, 121 get a new first zoom; one changed range (Kızılhisar Dağı, now in Denizli, so its Malatya range has no
+highest point); six ranges' highest point changed, all the same summit under another ID or name except that one
+(Huanggangshan now shows Mount Huanggang's 2,158 m); 25 ranges' five highest changed. Two new peaks: GeoNames' Jupen
+Shan (the middle peak) and Kızılhisar Dağı's Malatya record. Merged peaks keep the lower ID (Mount Akagi now carries
+Kurobi San's). The Atlas's and Africa's peaks are byte for byte the same.
+
+**Shown heights: fixed by a reviewed entry (`show_height`, new).** The display rule shows a Wikidata item's height first, and where merged items disagree, the value most records agree on, else the best-known item's. In 15 merges here that put a one-article or rounded value first while another record's height fits Copernicus at the drawn point. A new entry, `show_height`, names the record whose stated height is shown first (never a typed number: the build stops if the record is not part of the peak or has no stated height); `peaks.py` and the file's header describe it. All 59 entries (Asia 15, Europe 14, South America 30) were checked again against Copernicus at the drawn point, within 400 m: each chosen value fits within 60 m (150 m above 5,000 m) and the value shown before does not. Shivapuri Peak now shows GeoNames' 2,700 m, not a bot item's 1,731 m; Mount Hor GeoNames' 1,285 m, not Wikidata's 4,780 m (Copernicus 1,319 m), which had made it the highest point of the Levant Ranges: Qurnat as Sawda' (3,088 m) is now, and Mount Hor is the Shara Mountains' at 1,285 m. Kūh-e Leyleh 3,318 m, Arg-e Rāẕī 3,919 m, Qullai Vudor 6,132 m.
+
+**Still open, for the owner:** (1) about 8,000 peaks on the three maps (2,457 in Asia, 124 of them among a range's five highest) show a bot item's "stated" height that is GeoNames' model estimate; for almost all it is their only height, so a rule that drops or relabels them is a choice for the owner. (2) Wrong heights that no record of the peak fixes: Kūh-e Alborz 5,025 m (GeoNames, a range's highest point), Spe Syngo Sar. (3) Kızılhisar Dağı now stands in Denizli, at its own item's second point; its old range near Malatya (the Akçababa Mountains) has no peak with a stated height, so no highest point.
