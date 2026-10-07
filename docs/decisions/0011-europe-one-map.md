@@ -510,11 +510,7 @@ In `peak_overrides.yaml`: 111 `same_peak`, 288 `not_same_peak` (with the Wikidat
 `not_a_peak`, 5 `draw_at` (2 with `point: 2`), 10 `name`. Edited: Videnitsa's `draw_at` re-keyed to the merged
 Виденица item, on the summit.
 
-**Result:** 92,731 peaks become 92,758 (27 more: 106 gone in merges, 133 new from the splits), 55,899 to 55,910 with
-a stated height; 41 moved, 60 renamed, 78 shown heights changed, 152 get a new first zoom, none changed range. Five
-ranges' highest point changed: Infierno Central (3,082 m) now tops its range, not Infierno Occidental (3,073 m), which
-had carried the joined group; three ranges whose highest point was an unnamed item now name it (Cime de Roccassiera in
-two, Rosu); one is the same summit under another ID (Concarena). 39 ranges' five highest changed.
+**Result** (built on main after the merge): 92,731 peaks become 92,758 (106 gone in merges, 133 new from the splits), 55,899 to 55,910 with a stated height; 30 moved, 44 renamed, 79 shown heights changed, 150 get a new first zoom, none changed range. Six ranges' highest point changed: Infierno Central (3,082 m) now tops the Sierra de Tendeñera, not Infierno Occidental (3,073 m), which had carried the joined group; the Aibga Ridge's is Agepsta at 3,257 m (shared with Asia's map); three ranges whose highest point was an unnamed item now name it (Cime de Roccassiera in two, Rosu); one is the same summit under another ID (Concarena). 39 ranges' five highest changed.
 
 **Shown heights: fixed by a reviewed entry (`show_height`, new).** The display rule shows a Wikidata item's height first, and where merged items disagree, the value most records agree on, else the best-known item's. In 14 merges here that put a one-article or rounded value first while another record's height fits Copernicus at the drawn point. A new entry, `show_height`, names the record whose stated height is shown first (never a typed number: the build stops if the record is not part of the peak or has no stated height); `peaks.py` and the file's header describe it. All 59 entries (Asia 15, Europe 14, South America 30) were checked again against Copernicus at the drawn point, within 400 m: each chosen value fits within 60 m (150 m above 5,000 m) and the value shown before does not. Frieder now shows 2,050 m, not 1,780 m; Papia 505 m, not 225 m; Punta di Fanis di Mezzo 2,989 m; Tichak 1,295 m.
 

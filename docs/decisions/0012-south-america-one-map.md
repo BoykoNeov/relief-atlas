@@ -556,11 +556,7 @@ In `peak_overrides.yaml`: 80 `same_peak`, 2 `not_same_peak`, 3 `not_a_peak`, 7 `
 `name`. Edited: stage 14's `same_peak` and `draw_at` for Cerro Chare and Cerro Portachuelo removed; Pico La Vieja's and
 Carnicero's `same_peak` lose the dropped items.
 
-**Result:** 37,292 peaks become 37,214 (78 fewer), 8,984 to 8,905 with a stated height; 12 moved, 68 renamed (mostly
-to the Quechua or Aymara item's label, as in stage 14), 71 shown heights changed, 128 get a new first zoom. Six ranges'
-highest point changed: GeoNames' wrong heights no longer top three ranges (Cerro Santa Rosa's 5,706 m, now Yarupac
-5,685 m; Cerro Tarapo's 5,977 m in two ranges, now Ticlla 5,897 m); the other three are the same summit under another
-ID. 13 ranges' five highest changed. Two new peaks: GeoNames' Cerro Chari and the second Cerro Portachuelo.
+**Result** (built on main after the merge): 37,292 peaks become 37,214 (80 gone in merges, 2 new: GeoNames' Cerro Chari and the second Cerro Portachuelo), 8,984 to 8,905 with a stated height; 12 moved, 68 renamed (mostly to the Quechua or Aymara item's label, as in stage 14), 46 shown heights changed, 126 get a new first zoom. Six ranges' highest point changed: GeoNames' wrong heights no longer top three ranges (Cerro Santa Rosa's 5,706 m, now Yarupac 5,685 m; Cerro Tarapo's 5,977 m in two ranges, now Ticlla 5,897 m); the other three are the same summit under another ID. 13 ranges' five highest changed.
 
 **Shown heights: fixed by a reviewed entry (`show_height`, new).** The display rule shows a Wikidata item's height first, and where merged items disagree, the value most records agree on, else the best-known item's. In 30 merges here that put a one-article or rounded value first while another record's height fits Copernicus at the drawn point. A new entry, `show_height`, names the record whose stated height is shown first (never a typed number: the build stops if the record is not part of the peak or has no stated height); `peaks.py` and the file's header describe it. All 59 entries (Asia 15, Europe 14, South America 30) were checked again against Copernicus at the drawn point, within 400 m: each chosen value fits within 60 m (150 m above 5,000 m) and the value shown before does not. Most are the Quechua or Aymara item's rounded value (4,600 m, 5,000 m) beside GeoNames' measured one: Thola Quinray 3,906 m, not 3,451 m; Qutañani 4,346 m, not 4,200 m; Paruma 5,762 m, not 5,420 m. No range's highest point changes by these entries.
 
