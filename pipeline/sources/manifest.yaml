@@ -3407,14 +3407,16 @@ sources:
     # The North American countries and territories (Wikidata IDs from their ISO codes, P297), and the
     # countries Wikidata gives islands' peaks instead: France (Guadeloupe, Martinique), the Netherlands
     # and its Kingdom (Saba, Sint Eustatius), the United Kingdom (Montserrat, the Virgin Islands), Denmark
-    # and its Kingdom (Greenland), Russia (the Commander Islands).
-    countries: &north_america_countries [Q30, Q16, Q96, Q223, Q23635, Q34617, Q242, Q774, Q792, Q783, Q811,
+    # and its Kingdom (Greenland), Russia (the Commander Islands), and Colombia (Q739) for the Darién
+    # highlands' Colombian side (box below; terrain's list leaves it out).
+    countries: [Q739, Q30, Q16, Q96, Q223, Q23635, Q34617, Q242, Q774, Q792, Q783, Q811,
                 Q800, Q804, Q241, Q766, Q790, Q786, Q1183, Q778, Q18221, Q5785, Q25305, Q11703, Q25228, Q781,
                 Q763, Q13353, Q17012, Q17054, Q784, Q760, Q757, Q769, Q244, Q754, Q21203, Q25279, Q27561,
                 Q26273, Q126125, Q25362, Q16645, Q142, Q55, Q29999, Q145, Q35, Q756617, Q159]
     # The United States has some 65,000 mountain items: asked for box by box (wikidata.py), over the map's
     # extent (164 E across the 180th meridian to 10 W, 4 to 84 N); its items elsewhere are not read.
     boxes:   # 3 degrees of longitude each across the lower 48 states: one box east of 80 W timed out
+      Q739: [[-80, 4.5, -76.5, 10]]   # the Darién highlands (79.8 to 76.9 W, 5.2 to 9.6 N), no more of Colombia
       Q30: [[164, 4, 180, 84], [-180, 4, -150, 84], [-150, 4, -125, 84], [-125, 4, -122, 84],
             [-122, 4, -119, 84], [-119, 4, -116, 84], [-116, 4, -113, 84], [-113, 4, -110, 84],
             [-110, 4, -107, 84], [-107, 4, -104, 84], [-104, 4, -101, 84], [-101, 4, -98, 84],
@@ -3422,9 +3424,9 @@ sources:
             [-83, 4, -80, 84], [-80, 4, -77, 84], [-77, 4, -74, 84], [-74, 4, -71, 84],
             [-71, 4, -10, 84]]
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 33317996
-    sha256: b85e751b3b44b156b9864c105d4d2dba9a6c82ba9b189dcb649b607d81db8235
-    fetched: 2026-10-07
+    bytes: 33328935
+    sha256: 5ea4ef9e68d5eaaf13590ac43dc579a09e1abfc5c8ee9567350fce263b5e83eb
+    fetched: 2026-10-08
 
   wikidata_rivers_north_america:
     name: Wikidata rivers drawn on the North America map, and their tributaries
@@ -3446,7 +3448,10 @@ sources:
     query: fetch_terrain
     path: wikidata/north_america/terrain.json
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003, Q935277]   # as South America's
-    countries: *north_america_countries
+    countries: [Q30, Q16, Q96, Q223, Q23635, Q34617, Q242, Q774, Q792, Q783, Q811,
+                Q800, Q804, Q241, Q766, Q790, Q786, Q1183, Q778, Q18221, Q5785, Q25305, Q11703, Q25228, Q781,
+                Q763, Q13353, Q17012, Q17054, Q784, Q760, Q757, Q769, Q244, Q754, Q21203, Q25279, Q27561,
+                Q26273, Q126125, Q25362, Q16645, Q142, Q55, Q29999, Q145, Q35, Q756617, Q159]
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
     bytes: 1129895
     sha256: 35e25fc19b1a68ae0691d05ead6e7d795740411eb3ad910ddf3a6f6ad0a4c815

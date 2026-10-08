@@ -412,13 +412,14 @@ regions:
           iso: [NL-BQ2, NL-BQ3]
     bbox: [164.0, 4.0, -10.0, 84.0]   # Commander Islands 165.7 E .. Greenland 11.3 W (across 180), Cocos Island 5.5 N .. Greenland 83.7 N
     peaks:
+      # Colombia's for the Darién highlands' Colombian side (also on the South America map).
       geonames: [geonames_ag, geonames_ai, geonames_aw, geonames_bb, geonames_bl, geonames_bm, geonames_bq,
-                 geonames_bs, geonames_bz, geonames_ca, geonames_cr, geonames_cu, geonames_cw, geonames_dm,
-                 geonames_do, geonames_gd, geonames_gl, geonames_gp, geonames_gt, geonames_hn, geonames_ht,
-                 geonames_jm, geonames_kn, geonames_ky, geonames_lc, geonames_mf, geonames_mq, geonames_ms,
-                 geonames_mx, geonames_ni, geonames_pa, geonames_pm, geonames_pr, geonames_ru, geonames_sv,
-                 geonames_sx, geonames_tc, geonames_tt, geonames_um, geonames_us, geonames_vc, geonames_vg,
-                 geonames_vi]
+                 geonames_bs, geonames_bz, geonames_ca, geonames_co, geonames_cr, geonames_cu, geonames_cw,
+                 geonames_dm, geonames_do, geonames_gd, geonames_gl, geonames_gp, geonames_gt, geonames_hn,
+                 geonames_ht, geonames_jm, geonames_kn, geonames_ky, geonames_lc, geonames_mf, geonames_mq,
+                 geonames_ms, geonames_mx, geonames_ni, geonames_pa, geonames_pm, geonames_pr, geonames_ru,
+                 geonames_sv, geonames_sx, geonames_tc, geonames_tt, geonames_um, geonames_us, geonames_vc,
+                 geonames_vg, geonames_vi]
       wikidata: wikidata_peaks_north_america
       natural_earth: ne_10m_elevation_points
       note: >

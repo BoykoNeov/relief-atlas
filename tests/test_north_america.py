@@ -107,6 +107,21 @@ def test_one_root_is_the_top_and_carries_the_note():
     assert not any("note" in m for m in index["features"] if m is not top)
 
 
+PEAKS = {r: OUT / r / "peaks.json" for r in ("north_america", "south_america")}
+
+
+@pytest.mark.skipif(not all(p.exists() for p in PEAKS.values()), reason="peaks not built for both Americas")
+def test_darien_peaks_on_both_maps_with_one_id():
+    """The ranges on both maps hold the same peaks: this map reads Colombia's sources for the Darién."""
+    na, sa = ({p["id"]: p for p in json.loads(PEAKS[r].read_text(encoding="utf-8"))["peaks"]} for r in PEAKS)
+    with MOUNTAINS.open(encoding="utf-8") as f:
+        na_ranges = {m["id"] for m in json.load(f)["features"]}
+    shared = {i: p for i, p in sa.items() if p["range"] in na_ranges}
+    assert len(shared) > 100
+    assert set(shared) <= set(na)
+    assert {"Cerro Gandí", "Alto Limón", "Cerro Turcandí"} <= {na[i]["name"] for i in shared}
+
+
 # --- Wikidata: the US box by box ----------------------------------------------------------------------
 
 def test_boxes_one_query_each(monkeypatch):
