@@ -112,14 +112,15 @@ PEAKS = {r: OUT / r / "peaks.json" for r in ("north_america", "south_america")}
 
 @pytest.mark.skipif(not all(p.exists() for p in PEAKS.values()), reason="peaks not built for both Americas")
 def test_darien_peaks_on_both_maps_with_one_id():
-    """The ranges on both maps hold the same peaks: this map reads Colombia's sources for the Darién."""
+    """The ranges on both maps (the Darién, Trinidad, Tobago) hold the same peaks: this map reads Colombia's
+    sources for the Darién."""
     na, sa = ({p["id"]: p for p in json.loads(PEAKS[r].read_text(encoding="utf-8"))["peaks"]} for r in PEAKS)
-    with MOUNTAINS.open(encoding="utf-8") as f:
-        na_ranges = {m["id"] for m in json.load(f)["features"]}
-    shared = {i: p for i, p in sa.items() if p["range"] in na_ranges}
-    assert len(shared) > 100
-    assert set(shared) <= set(na)
-    assert {"Cerro Gandí", "Alto Limón", "Cerro Turcandí"} <= {na[i]["name"] for i in shared}
+    shared = set.intersection(*({m["id"] for m in json.loads((OUT / r / "mountains.json").read_text(
+        encoding="utf-8"))["features"]} for r in PEAKS))
+    on_na, on_sa = ({i for i, p in peaks.items() if p["range"] in shared} for peaks in (na, sa))
+    assert len(on_na) > 100
+    assert on_na == on_sa
+    assert {"Cerro Gandí", "Alto Limón", "Cerro Turcandí"} <= {na[i]["name"] for i in on_na}
 
 
 # --- Wikidata: the US box by box ----------------------------------------------------------------------
