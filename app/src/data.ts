@@ -287,6 +287,16 @@ export function crossesAntimeridian(bbox: Bbox): boolean {
   return bbox[0] > bbox[2];
 }
 
+/** The extent to frame a feature on: its own, cut to 179° of longitude about its middle if wider.
+ * MapLibre's globe fit reads an extent 180° or wider as running the other way round the globe, and
+ * zooms in too far: North America's top range (181.7°, the Commander Islands to Greenland) opened
+ * with Central America off the screen on large windows (ADR 0014, stage 3). What is cut lies on the
+ * globe's edge in such a view anyway. */
+export function frameBounds(b: Bbox): Bbox {
+  const cut = (b[2] - b[0] - 179) / 2;
+  return cut > 0 ? [b[0] + cut, b[1], b[2] - cut, b[3]] : b;
+}
+
 /** Extent of a geometry. With `wrap` (a region crossing the 180th meridian), longitudes west of 0
  * lie east of 180 and are counted past it (190 for 170 W), so a range on both sides of the meridian
  * is framed as the few degrees it spans, not the whole world. MapLibre frames such bounds. */

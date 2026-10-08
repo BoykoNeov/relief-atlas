@@ -20,7 +20,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  crossesAntimeridian, displayName, mappedArea, peakHeight, peakName, terrainLabelClass, type Feature, type Region,
+  crossesAntimeridian, displayName, frameBounds, mappedArea, peakHeight, peakName, terrainLabelClass, type Bbox, type Feature, type Region,
   type Terrain,
 } from "./data";
 
@@ -514,6 +514,12 @@ function peakIcon(): ImageData {
   return g.getImageData(0, 0, size, size);
 }
 
+/** Where to frame a feature, if it has an extent (see frameBounds). */
+function frameOf(region: Region, id: string): Bbox | undefined {
+  const b = region.bounds.get(id);
+  return b && frameBounds(b);
+}
+
 export function MapView({ region, current, selected, colour, zoom, onPick }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibre | null>(null);
@@ -541,7 +547,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       container: container.current!,
       style: style(region),
       // Open framed on the top group, as drill-down frames each level (see below).
-      bounds: region.bounds.get(region.index.root),
+      bounds: frameOf(region, region.index.root),
       fitBoundsOptions: { padding: PADDING },
       // Outside the region extent there is no basemap. This also limits zooming out. A region with
       // focus land draws the land around it, so it can be seen whole on the globe.
@@ -738,7 +744,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const map = mapRef.current;
     const t = region.terrainById.get(selected);
     if (!map || !ready || !t || !framing.current) return;
-    const b = t.outline ? region.bounds.get(t.id) : undefined;
+    const b = t.outline ? frameOf(region, t.id) : undefined;
     if (b) map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
     else map.easeTo({ center: t.label, zoom: Math.max(map.getZoom(), t.min_zoom ?? 0), duration: 1200 });
   }, [ready, region, selected]);
@@ -746,7 +752,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   // Frame a river when it is selected.
   useEffect(() => {
     const map = mapRef.current;
-    const b = region.riverById.has(selected) ? region.bounds.get(selected) : undefined;
+    const b = region.riverById.has(selected) ? frameOf(region, selected) : undefined;
     if (!map || !ready || !b || !framing.current) return;
     map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }, [ready, region, selected]);
@@ -755,7 +761,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   // without is framed on its own while its siblings stay drawn.
   useEffect(() => {
     const map = mapRef.current;
-    const b = region.byId.has(selected) ? region.bounds.get(selected) : undefined;
+    const b = region.byId.has(selected) ? frameOf(region, selected) : undefined;
     if (!map || !ready || !b || !framing.current) return;
     map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }, [ready, region, selected]);
