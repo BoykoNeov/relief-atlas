@@ -1,0 +1,93 @@
+diff --git a/pipeline/features/river_gapfill.yaml b/pipeline/features/river_gapfill.yaml
+index 59c48b5..7c58dd8 100644
+--- a/pipeline/features/river_gapfill.yaml
++++ b/pipeline/features/river_gapfill.yaml
+@@ -36,7 +36,8 @@
+ #   joins:    natural_earth for a stretch of a river Natural Earth draws only in part: the trace is
+ #             added to that river's Natural Earth line, which must end within 3 km of the trace's
+ #             lower end, or the build stops. Only the Paraguay's upper course (owner's choice; ADR
+-#             0012, stage 10); every other entry must be a river Natural Earth lacks
++#             0012, stage 10) and the Kagera's first stretch below Lake Rweru (owner's choice,
++#             clean-up 2026-10-06); every other entry must be a river Natural Earth lacks
+ #   note:     anything a later reader needs to know
+ #
+ # Mouth segments were picked on 2026-09-27 by listing the HydroRIVERS segments near Wikidata's
+@@ -2958,6 +2959,24 @@ rivers:
+       the larger branch up to the hills near Bururi (14.6 km off; the point is 12 km from the head).
+       Passes Gitega (6.2 km off). Traced 112 km.
+ 
++  # Clean-up 2026-10-06, africa-kagera: the Kagera's first stretch.
++  - wikidata: Q2750140
++    name: Kagera (from Lake Rweru to the Ruvubu's mouth)
++    mouth: 11063434   # last segment above the Ruvubu's water (18,489 km² against 12,230)
++    source: [30.3652, -2.3265]   # 0.5 km inside the first segment below the Nyabarongo's mouth (11061858)
++    source_by_hand: true
++    joins: natural_earth
++    checked: 2026-10-06
++    checked_by: claude
++    note: >-
++      Natural Earth's Kagera line starts at the Ruvubu's mouth above the Rusumo Falls (since ADR 0009
++      stage 6, which gave the line's upper 254 km to the Ruvubu), so the Kagera's first stretch, from
++      Lake Rweru, where the traced Nyabarongo ends, down to there, was drawn by no line. Traced from
++      the Nyabarongo's end (Wikidata's Nyabarongo mouth point 2.7 km off, English Wikipedia's Kagera
++      source at Lake Rweru 2.8 km off) to 0.4 km from the Natural Earth line's upper end: 62 km
++      traced, 59 km drawn (English Wikipedia's Nyabarongo article: a 69 km upper course of the
++      Kagera). Natural Earth's lakes layer has no Lake Rweru (GeoNames' point 7.2 km off).
++
+   # Asia (ADR 0010, stage 2): Wikidata rivers with 20 or more sitelinks whose mouth is on Asia's
+   # land and that no Natural Earth line carries (a query of 2026-09-28). Mouth segments picked by
+   # script from the segments near Wikidata's mouth point, scored on distance, stated length and
+diff --git a/tests/test_africa_kagera_stretch.py b/tests/test_africa_kagera_stretch.py
+new file mode 100644
+index 0000000..01516aa
+--- /dev/null
++++ b/tests/test_africa_kagera_stretch.py
+@@ -0,0 +1,35 @@
++"""The Kagera's first stretch, from Lake Rweru (where the traced Nyabarongo ends) down to the
++Ruvubu's mouth, traced from HydroRIVERS and joined to Natural Earth's Kagera line (`joins`)."""
++
++from __future__ import annotations
++
++import json
++
++import pytest
++import shapely
++
++from pipeline.config import OUT
++from pipeline.features import rivers
++
++
++def test_the_kagera_stretch_entry():
++    joins = {e["wikidata"]: e for e in rivers.read_gapfill() if e.get("joins")}
++    kagera = joins["Q2750140"]
++    assert kagera["joins"] == "natural_earth" and kagera["mouth"] == 11063434 and kagera["checked"]
++
++
++@pytest.mark.skipif(not (OUT / "africa" / "rivers.json").exists(), reason="Africa rivers not built")
++def test_the_kagera_is_one_line_from_the_nyabarongos_end():
++    index = json.loads((OUT / "africa" / "rivers.json").read_text("utf-8"))["rivers"]
++    by_qid = {r["source_ids"]["wikidata"]: r for r in index if r["source_ids"].get("wikidata")}
++    lines = {f["properties"]["id"]: shapely.geometry.shape(f["geometry"])
++             for f in json.loads((OUT / "africa" / "rivers.geojson").read_text("utf-8"))["features"]}
++    kagera, nyabarongo = by_qid["Q2750140"], by_qid["Q505366"]
++    line = lines[kagera["id"]]
++    assert line.geom_type == "LineString"
++    assert kagera["geometry_source"] == "natural_earth+hydrorivers"
++    assert kagera["source_ids"]["hyriv"] == 11063434
++    assert line.coords[0] == lines[nyabarongo["id"]].coords[-1]          # the Nyabarongo runs on into it
++    assert rivers.distance_km(line, (30.78111, -2.38861)) < 0.5          # past the Ruvubu's mouth (GeoNames)
++    assert 440 < rivers.length_km(line) < 450                            # 386 km before (Wikidata: 400 km)
++    assert nyabarongo["parent"] == kagera["id"] and by_qid["Q1499639"]["parent"] == kagera["id"]
+diff --git a/tests/test_south_america_rivers.py b/tests/test_south_america_rivers.py
+index 54ea0c3..5f2c2c0 100644
+--- a/tests/test_south_america_rivers.py
++++ b/tests/test_south_america_rivers.py
+@@ -97,7 +97,7 @@ def test_only_joins_entries_may_trace_a_natural_earth_river():
+     traced, joins, unchecked = rivers.gapfill_rivers([entry | {"joins": "natural_earth"}], net, {"Q1"})
+     assert not traced and len(joins) == 1 and not unchecked
+     joins_entries = [e for e in rivers.read_gapfill() if e.get("joins")]
+-    assert [e["wikidata"] for e in joins_entries] == ["Q179396"]      # the Paraguay only (owner's choice)
++    assert sorted(e["wikidata"] for e in joins_entries) == ["Q179396", "Q2750140"]   # the Paraguay, the Kagera (owner's choice)
+ 
+ 
+ @pytest.mark.skipif(not (OUT / "south_america" / "rivers.json").exists(), reason="South America rivers not built")
