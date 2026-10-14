@@ -177,3 +177,36 @@ A second try also faded the sea: WebP stores half-transparent flat colour in ban
 **Held for the owner (19 traces, not drawn):** 13 follow the wrong branch or start outside the right basin (Artibonite, Ontario's Mississippi, Hondo, Squamish, Fortymile, Nass, Bulkley, Passaic, Tempisque, Shelburne, Chemung, Clearwater of the Athabasca, Chetco); 4 are stubs (Chicago, Roe, D, York); 2 run into canals or a canal lake (Miami of Florida, Chagres). Also held: the St. Lawrence, of which Natural Earth draws only 107 km (no line below Cornwall); about 10 names with a Spanish or qualified form ("Río San Juan (Nuevo León)", "Bluefields River"); Natural Earth's North America river supplement, not read (using it would need another line-by-line review).
 
 **Results.** 534 rivers (238 before): 277 from Natural Earth and 257 traced (255 reviewed here, the Tuira and the Chucunaque). The other five maps' rivers are unchanged byte for byte. The panel's rivers, peaks and terrain notes for this map say what has been checked (`regions.yaml`).
+
+### Stage 11: the held rivers decided
+
+The owner decided the questions stage 10 held (2026-10-14), each as recommended: traces that ran up the wrong branch start at a point picked from a source, and are drawn only where checked; the stubs and canals stay out; the St. Lawrence is drawn on below Cornwall; only broken names are mended.
+
+**Wrong branches.** Each start point comes from a record, never from memory: GeoNames (a lake, a town, or two streams whose points mark where they meet), Wikidata's source item (P885) or Wikipedia (`source_by_hand`, the reason in each `note`). Four mouths picked in stage 10 were wrong and are corrected.
+
+| River | Starts at | Traced | Stated |
+|---|---|---|---|
+| Artibonite | Loma Nalga de Maco (Spanish Wikipedia; GeoNames); Wikidata's source point is the Cordillera Central's own point and drains to the Yaque del Norte (`source_not_used`) | 239 km | 240 km |
+| Bulkley | Bulkley Lake (English Wikipedia; GeoNames), not up the Morice | 226 km | 257 km |
+| Chemung | Painted Post, where the Cohocton and the Tioga meet (GeoNames) | 71 km | 74 km (English Wikipedia) |
+| Chetco | mouth now at Brookings (the first lay 25 km inland) | 82 km | 90 km |
+| Clearwater (Athabasca's) | Broach Lake (English Wikipedia; GeoNames), the same course as before | 431 km | 295 km |
+| Fortymile | where its North and South Forks meet (P885; GeoNames), mouth now at the Yukon | 82 km | 97 km |
+| Hondo | where Blue Creek and the Río Bravo meet (GeoNames) | 105 km | 150 km |
+| Nass | Nass Lake (P885), not up the Bell-Irving | 377 km | 280 km (English Wikipedia 380 km) |
+| Passaic | Mendham (English Wikipedia; GeoNames), not up the Pompton | 110 km | 129 km |
+| Shelburne | Buckshot Lake (P885), mouth at Lake Rossignol's water (7 km north of Wikidata's point) | 44 km | 53 km |
+| Squamish | Pemberton Icefield (P885), not up the Elaho | 93 km | 80 km |
+| Tempisque | its own outlet (the first was the Bebedero's), up to Orosí Volcano's slopes (P885) | 127 km | 144 km |
+
+Each was viewed on its preview and marked checked. The Clearwater's stated length is the one figure far off; the trace reaches the source Wikipedia names along one channel, so it is drawn.
+
+**Not drawn.** Ontario's Mississippi: the mouth stage 10 picked is the Madawaska's, and HydroRIVERS cannot draw the river (the water of Mississippi Lake runs to the Ottawa at Ottawa, through the Rideau's country; Mackavoy Lake, its source, drains elsewhere; the segment at its mouth drains 957 km²). The Chicago, Roe, D and York (stubs or a tidal estuary) and the Miami and Chagres (canals). Their entries say so.
+
+**The St. Lawrence.** Natural Earth draws 107 km, from near Brockville to Cornwall. HydroRIVERS' main stem (771,675 km² upstream) passes 1.2 km from the line's end; the trace runs 415 km from there, past the Ottawa's water at Montreal, to HydroRIVERS' outlet at Quebec City, where the estuary is painted as water, as the Amazon's is. `joins` took only a stretch above a Natural Earth line (the Paraguay, the Kagera); `join_trace` in `rivers.py` now also takes one below it, cut where the line's end lies nearest so the two do not overlap, and still stops the build if neither end of the stretch lies within 3 km of the line. The river is one line of 480 km, with its own ID kept; its panel says its lower course is traced.
+
+**Names.** As South America's stage 11: "Toa river" is shown as Toa River (`display_name`). The Lockhart's English label in Wikidata is now its Dene name, Tsąkuı Thedá Dezé ("mul"); it is shown as Lockhart River, its German label and long-standing English name (owner's choice). Río X and Rivière X names, bare names (Ameca, Chattahoochee, common on the other maps) and "Río San Juan (Nuevo León)" stay: without its qualifier it would read as Nicaragua's Río San Juan. Chihuahua's "Verde" and "San Miguel" have no Wikidata item and keep Natural Earth's names.
+
+**Results.** 546 rivers (534 before): 277 from Natural Earth, 269 traced. The Athabasca, Yukon, Susquehanna and Skeena gain a tributary; the Cheakamus now ends on the Squamish, its parent. The other five maps' rivers are unchanged byte for byte, the Kagera's and Paraguay's joins included. The panel's river note says the St. Lawrence runs to Quebec City. Tests: `tests/test_north_america_rivers_held.py`, `tests/test_north_america_rivers.py`.
+
+**Still not done:** Natural Earth's North America river supplement (not read); lesser peaks' duplicates and peaks drawn away from their summit (stage 8).

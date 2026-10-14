@@ -436,8 +436,9 @@ regions:
       note: >
         Rivers come from Natural Earth's small-scale map, checked line by line against Wikidata and
         HydroSHEDS, with rivers it lacks traced from HydroSHEDS when they have articles in ten or more
-        Wikipedias. A few rivers that could not be traced reliably are left out (the Chagres among them),
-        the St. Lawrence is drawn only above Cornwall, and some lines stop at an estuary or a lake shore.
+        Wikipedias. A few rivers that could not be traced reliably are left out (the Chagres and the
+        Mississippi of Ontario among them), the St. Lawrence is drawn down to Quebec City, where its
+        estuary begins, and some lines stop at an estuary or a lake shore.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas

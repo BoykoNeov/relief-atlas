@@ -92,5 +92,5 @@ def test_traced_rivers():
         assert by_q[q]["geometry_source"] == "hydrorivers", q
     # The Tuira and Chucunaque, whose mouths are in Panama, are drawn here and on South America's map.
     assert by_q["Q1364359"]["parent"] == by_q["Q2516761"]["id"]
-    # Held for the owner, not drawn: the Chicago (a 5 km stub), the D and Roe (under 200 m).
+    # Not drawn (owner's decision, stage 11): the Chicago (a 5 km stub), the D and Roe (under 200 m).
     assert not {"Q643284", "Q1156321", "Q1410560"} & set(by_q)

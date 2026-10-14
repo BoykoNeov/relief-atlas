@@ -501,17 +501,26 @@ def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> 
 
 
 def join_trace(river: dict, stretch: dict) -> None:
-    """Add a traced stretch (`joins` in river_gapfill.yaml) to its river's Natural Earth line. The
-    stretch's lower end is joined to the nearest end of the line, which must lie within CUT_KM, so a
-    moved line or a wrong mouth segment fails loudly (ADR 0012, stage 10)."""
+    """Add a traced stretch (`joins` in river_gapfill.yaml) to its river's Natural Earth line. A
+    stretch above the line (the Paraguay's, the Kagera's) has its lower end joined to the nearest end
+    of the line (ADR 0012, stage 10). A stretch below it (the St. Lawrence's, ADR 0014 stage 11) is cut
+    where the line's nearest end lies closest to it and starts there. Either end must lie within
+    CUT_KM, so a moved line or a wrong mouth segment fails loudly."""
     line, lower = stretch["geometry"], stretch["geometry"].coords[-1]
     ends = [p for part in _parts(river["geometry"]) for p in (part.coords[0], part.coords[-1])]
     near = min(ends, key=lambda p: GEOD.inv(*p, *lower)[2])
     d = GEOD.inv(*near, *lower)[2] / 1000
-    if d > CUT_KM:
-        raise ValueError(f"river_gapfill.yaml: {stretch['ne_name']} ends {d:.1f} km from its Natural Earth line")
-    if d:
-        line = shapely.LineString([*line.coords, near])
+    river["traced_part"] = "upper course"
+    if d <= CUT_KM:
+        if d:
+            line = shapely.LineString([*line.coords, near])
+    else:
+        river["traced_part"] = "lower course"
+        top = min(ends, key=lambda p: distance_km(line, p))
+        if (d := distance_km(line, top)) > CUT_KM:
+            raise ValueError(f"river_gapfill.yaml: {stretch['ne_name']} lies {d:.1f} km from its Natural Earth line")
+        below = substring(line, line.project(shapely.Point(top)), line.length)
+        line = shapely.LineString([top, *below.coords])
     river["geometry"] = linemerge([*_parts(river["geometry"]), line])
     river["provenance"] = "natural_earth+hydrorivers"
     river["hyriv"] = stretch["hyriv"]
@@ -624,7 +633,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         mapped = {"value": round(length_km(r["geometry"])), "source": "computed",
                   "note": "geodesic length of the drawn line"
                           + {"hydrorivers": " (HydroRIVERS, traced)",
-                             "natural_earth+hydrorivers": " (Natural Earth, its upper course traced from HydroRIVERS)"
+                             "natural_earth+hydrorivers": f" (Natural Earth, its {r.get('traced_part')} traced from HydroRIVERS)"
                              }.get(r["provenance"], " (Natural Earth)")}
         facts = wikidata_facts(it) if r["wikidata"] else {}
         facts.setdefault("length_km", []).append(mapped)

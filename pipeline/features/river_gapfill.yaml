@@ -10564,6 +10564,23 @@ rivers:
       Wikidata's source point, 10.9 km outside this basin.) The line takes the larger branch upstream:
       149 km traced, 143 km drawn (Wikidata: 182 km), passing the town 1.3 km off; basin 4,016 km² (Wikidata: 4,550 km²).
 
+  # The St. Lawrence below Cornwall (ADR 0014, stage 11; the owner's choice, 2026-10-14): Natural Earth
+  # draws only its 107 km from near Brockville to Cornwall. `joins` adds the trace below it.
+  - wikidata: Q134750
+    name: St. Lawrence (from Cornwall to Quebec City)
+    mouth: 70367865   # HydroRIVERS' outlet at Quebec City; below it the estuary is sea in HydroRIVERS
+    source: [-74.71458, 45.01042]   # the point of the main stem (771,675 km²) nearest Natural Earth's lower end
+    source_by_hand: true
+    joins: natural_earth
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      Natural Earth's line ends at Cornwall (-74.713, 44.999); HydroRIVERS' main stem passes 1.2 km
+      from it. The trace runs 415 km down the main stem, past the Ottawa's water at Montreal, to
+      HydroRIVERS' outlet at Quebec City, where HydroRIVERS and Natural Earth's coast both take the
+      estuary as sea, as they do the Amazon's. The upper end is cut where Natural Earth's line ends,
+      so the two do not overlap.
+
   # North America (2026-10-14): every Wikidata river with articles in 10 or more Wikipedias (Cebuano
   # counted, as ADR 0012 stage 3) whose mouth is on North America's land and that no Natural Earth line
   # on this map draws (the owner's cut-off, 2026-10-14). Mouth segments picked by script (the segment
@@ -10587,7 +10604,7 @@ rivers:
     mouth: 70517971
     source: [-87.6137, 41.8884]
     note: >-
-      Not checked (held for the owner): HydroRIVERS has only a 5 km stub at the lakefront; the river
+      Not drawn (owner's decision, 2026-10-14): HydroRIVERS has only a 5 km stub at the lakefront; the river
       (reversed, canalized system) cannot be traced.
   - wikidata: Q847785
     name: "Colorado River"
@@ -10672,10 +10689,18 @@ rivers:
   - wikidata: Q48245
     name: "Artibonite River"
     mouth: 70890643
+    source: [-71.48009, 19.20982]   # Loma Nalga de Maco (GeoNames 3496006)
+    source_by_hand: true
+    source_not_used: [-71.005278, 19.033056]
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): Wikidata's source point (Dominican Republic) is outside the
-      basin HydroRIVERS gives the mouth; the trace takes the larger branch, which turns north
-      (Guayamouc?) — not confirmed.
+      Spanish Wikipedia ("Río Artibonito") has it rise on Loma Nalga de Maco, Santiago Rodríguez; the
+      trace starts at the segment nearest GeoNames' point for it (3.5 km). Wikidata's source point is
+      the Cordillera Central item's own point, which drains to the Yaque del Norte (not used). Up the
+      larger branch the trace turned up the Guayamouc, whose mouth GeoNames gives; from Nalga de Maco it
+      runs west past the Joca's mouth and along the border to it. Traced 239 km; Wikidata says
+      240 km.
   - wikidata: Q605122
     name: "Schuylkill River"
     mouth: 70572185
@@ -10686,7 +10711,7 @@ rivers:
     name: "Chagres River"
     mouth: 70980395
     note: >-
-      Not checked (held for the owner): HydroRIVERS runs it into Gatun Lake and the Panama Canal; the
+      Not drawn (owner's decision, 2026-10-14): HydroRIVERS runs it into Gatun Lake and the Panama Canal; the
       traced 75 km stop short of Wikidata's mouth, the lower course is not traced.
   - wikidata: Q1470035
     name: "Merced River"
@@ -10770,10 +10795,15 @@ rivers:
   - wikidata: Q1494095
     name: "Hondo River"
     mouth: 70898394
+    source: [-88.85418, 17.90926]   # where Blue Creek (Río Azul) and the Río Bravo meet
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): traced 262 km against 150 km stated, taking the larger branch
-      upstream into Guatemala (probably the Río Azul above where the Hondo begins); Wikidata has no
-      source point to stop at.
+      The Hondo begins where Blue Creek (the Río Azul) and the Río Bravo meet; GeoNames puts both
+      streams' points there (3532476, 3582544), and the trace starts at the first segment below. Without
+      a start point it ran on up the Río Azul into Guatemala (262 km). Traced 105 km; Wikidata says
+      150 km.
   - wikidata: Q177627
     name: "Smoky Hill River"
     mouth: 70594918
@@ -10788,11 +10818,15 @@ rivers:
     checked_by: claude
   - wikidata: Q615246
     name: "Tempisque River"
-    mouth: 70974569
+    mouth: 70974390
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): 66 km traced against 144 km stated, from a mouth picked by
-      hand at the Gulf of Nicoya; the larger branch above it runs north-south and may be the Bebedero
-      or another tributary, not confirmed.
+      The first mouth picked (70974569) was the Bebedero's outlet. HydroRIVERS gives the Tempisque its
+      own outlet at the head of the Gulf of Nicoya, 10 km from Wikidata's mouth point; the trace up the
+      larger branch passes GeoNames' Quebrada Tempisque and ends on the slopes of Orosí Volcano, which
+      Wikidata gives as its source (P885), 6 km from the volcano's point. Traced 127 km; Wikidata says
+      144 km.
   - wikidata: Q1108022
     name: "St. Francis River"
     mouth: 70704477
@@ -10874,7 +10908,7 @@ rivers:
     mouth: 70341272
     source: [-111.2294, 47.5336]
     note: >-
-      Not checked (held for the owner): 61 m long (Wikidata 0.06 km); HydroRIVERS cannot draw it.
+      Not drawn (owner's decision, 2026-10-14): 61 m long (Wikidata 0.06 km); HydroRIVERS cannot draw it.
   - wikidata: Q1852004
     name: "Rock River"
     mouth: 70530059
@@ -11054,7 +11088,7 @@ rivers:
     mouth: 70428718
     source: [-124.0153, 44.9672]
     note: >-
-      Not checked (held for the owner): 134 m long (Wikidata 0.134 km), shorter than one HydroRIVERS
+      Not drawn (owner's decision, 2026-10-14): 134 m long (Wikidata 0.134 km), shorter than one HydroRIVERS
       segment.
   - wikidata: Q1590346
     name: "Pasión River"
@@ -11099,10 +11133,14 @@ rivers:
   - wikidata: Q268666
     name: "Nass River"
     mouth: 70088384
+    source: [-129.10222, 57.16639]   # Nass Lake (Wikidata Q22584150, the river's P885)
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): 382 km traced against 280 km stated; above the Bell-Irving's
-      mouth the larger branch may run up the Bell-Irving (north) rather than the Nass's own upper
-      course; not confirmed.
+      Wikidata gives Nass Lake as its source (P885), at the point English Wikipedia gives; the trace
+      starts at the segment nearest it (0.1 km), so it keeps to the Nass above the Bell-Irving's mouth.
+      Traced 377 km; Wikidata says 280 km, English Wikipedia 380 km.
   - wikidata: Q305408
     name: "Skagit River"
     mouth: 70309673
@@ -11209,10 +11247,15 @@ rivers:
   - wikidata: Q2055835
     name: "Passaic River"
     mouth: 70549864
+    source: [-74.60071, 40.77593]   # Mendham (GeoNames 5101073)
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): traced up the larger branch from Newark Bay (93 km against 129
-      km stated); above the Pompton's mouth the larger branch may be the Pompton, not the Passaic's
-      own upper course; not confirmed.
+      It rises at Mendham (English Wikipedia); the trace starts at the segment of its basin nearest
+      GeoNames' point for the town (2.2 km; the nearest segment overall drains to the Raritan). Up the
+      larger branch from Newark Bay it ran up the Pompton instead. Traced 110 km; Wikidata says
+      129 km.
   - wikidata: Q2193528
     name: "Choluteca River"
     mouth: 70963359
@@ -11257,9 +11300,14 @@ rivers:
   - wikidata: Q1138870
     name: "Squamish River"
     mouth: 70264330
+    source: [-123.36667, 50.36667]   # Pemberton Icefield (Wikidata Q7161888, the river's P885)
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): 135 km traced against 80 km stated; the larger branch turns
-      north-west at the top, probably up the Elaho, and Wikidata has no source point to stop at.
+      Wikidata gives the Pemberton Icefield as its source (P885); the trace starts at the segment
+      nearest the icefield's point (0.7 km). Up the larger branch it ran up the Elaho instead (135 km).
+      Traced 93 km; Wikidata says 80 km.
   - wikidata: Q1298091
     name: "Lehigh River"
     mouth: 70550738
@@ -11404,10 +11452,16 @@ rivers:
     checked_by: claude
   - wikidata: Q1439158
     name: "Fortymile River"
-    mouth: 80148655
+    mouth: 80146359
+    source: [-141.75472, 64.24278]   # where the North Fork and the South Fork meet
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): 181 km traced against 97 km stated, up the larger branch (a
-      fork) in a loop; Wikidata has no source point, its points lie 20 km off.
+      Wikidata gives the North Fork and the South Fork as its sources (P885); GeoNames puts both forks'
+      points where they meet (5870215, 5874781), and the trace starts there. The first mouth picked
+      (80148655) lay 20 km above the Yukon; the mouth is now the last segment before it, at Fortymile,
+      Yukon. Traced 82 km; Wikidata says 97 km.
   - wikidata: Q1535751
     name: "Mojave River"
     mouth: 70692340
@@ -11456,7 +11510,7 @@ rivers:
     name: "Miami River"
     mouth: 70844211
     note: >-
-      Not checked (held for the owner): 9 km stated; HydroRIVERS runs it 197 km up Everglades canals.
+      Not drawn (owner's decision, 2026-10-14): 9 km stated; HydroRIVERS runs it 197 km up Everglades canals.
   - wikidata: Q3062302
     name: "Naknek River"
     mouth: 80285365
@@ -11512,10 +11566,14 @@ rivers:
   - wikidata: Q270955
     name: "Bulkley River"
     mouth: 70082687
+    source: [-126.10333, 54.38]   # Bulkley Lake (GeoNames 5910988)
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): traced up the larger branch from Hazelton (307 km against 257
-      km stated); at Houston the larger branch is the Morice, so the trace's head runs south-west up
-      the Morice, not up the Bulkley's own course; a start point by hand would fix it.
+      It flows out of Bulkley Lake (English Wikipedia); the trace starts at the segment nearest GeoNames'
+      point for the lake (0.1 km). Up the larger branch it ran up the Morice at Houston instead
+      (307 km). Traced 226 km; Wikidata says 257 km.
   - wikidata: Q493889
     name: "Tijuana River"
     mouth: 70752436
@@ -11609,13 +11667,14 @@ rivers:
     name: "Toa river"
     mouth: 70880551
     source: [-75.0653, 20.4606]
+    display_name: Toa River   # Wikidata's English label is "Toa river" (owner's choice, ADR 0014 stage 11)
     checked: 2026-10-14
     checked_by: claude
   - wikidata: Q2258289
     name: "York River"
     mouth: 70638605
     note: >-
-      Not checked (held for the owner): a tidal estuary (Pamunkey and Mattaponi to Chesapeake Bay)
+      Not drawn (owner's decision, 2026-10-14): a tidal estuary (Pamunkey and Mattaponi to Chesapeake Bay)
       that HydroRIVERS treats as sea; only a 3 km stub.
   - wikidata: Q2331435
     name: "Sarapiquí River"
@@ -11761,8 +11820,11 @@ rivers:
     name: "Mississippi River"
     mouth: 70414675
     note: >-
-      Not checked (held for the owner): Wikidata's source point lies 6.4 km outside the basin
-      HydroRIVERS gives; the larger branch runs west 267 km against 169 km stated.
+      Not drawn (owner's decision, 2026-10-14: traces that cannot be confirmed are left out). The
+      Mississippi of Ontario, not the American river. The mouth picked (70414675) is the Madawaska's, at
+      Arnprior. HydroRIVERS cannot draw this river: the segment at Wikidata's mouth point, Fitzroy
+      Harbour, drains only 957 km²; the water of Mississippi Lake runs to the Ottawa at Ottawa, through
+      the Rideau's country, and Mackavoy Lake, its source (P885), drains elsewhere.
   - wikidata: Q1592419
     name: "Heart River"
     mouth: 70368281
@@ -11983,10 +12045,15 @@ rivers:
   - wikidata: Q900828
     name: "Chemung River"
     mouth: 70516133
+    source: [-77.09025, 42.15202]   # Painted Post, where the Cohocton and the Tioga meet
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): the Chemung begins at Painted Post, where the Cohocton and the
-      Canisteo meet; Wikidata has no source point, and the trace runs on up the larger of the two; a
-      start point by hand would fix it.
+      The Chemung begins at Painted Post, where the Cohocton and the Tioga meet; GeoNames puts both
+      streams' points there (5113132, 5141049), and the trace starts at the first segment below. Up the
+      larger branch it ran on up the Tioga. Traced 71 km; Wikidata gives no length (English Wikipedia
+      46 miles, 74 km).
   - wikidata: Q930455
     name: "Ivishak River"
     mouth: 80041545
@@ -11996,9 +12063,15 @@ rivers:
   - wikidata: Q1099559
     name: "Clearwater River"
     mouth: 80304070
+    source: [-109.36747, 57.71678]   # Broach Lake (GeoNames 5909088)
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): 432 km traced against 295 km stated; the larger branch near
-      the head turns north-east and may run up another stream; not confirmed.
+      The Clearwater of Saskatchewan and Alberta, the Athabasca's tributary. English Wikipedia has it
+      rise at Broach Lake; the trace starts at the segment nearest GeoNames' point for the lake (0.2 km)
+      and follows the same course as the larger branch, through Lloyd Lake. Traced 431 km; Wikidata
+      and English Wikipedia say 295 km (from Lloyd Lake it would be 346 km).
   - wikidata: Q1099571
     name: "Clearwater River"
     mouth: 70172601
@@ -12102,10 +12175,16 @@ rivers:
     checked_by: claude
   - wikidata: Q2277839
     name: "Shelburne River"
-    mouth: 70453027
+    mouth: 70450998
+    source: [-65.55044, 44.21709]   # Buckshot Lake (Wikidata Q22604345, the river's P885)
+    source_by_hand: true
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): only 20 km traced against 53 km stated, through lake country;
-      not confirmed that the larger branch is the Shelburne's course.
+      It flows from Buckshot Lake, which Wikidata gives as its source (P885; its source point is 0.9 km
+      from the lake's), to Lake Rossignol. HydroRIVERS takes it into the lake 7 km north of Wikidata's
+      and GeoNames' mouth points; the mouth is the last segment before the lake's water. The first
+      mouth picked (70453027) was another stream's. Traced 44 km; Wikidata says 53 km.
   - wikidata: Q2278535
     name: "Sheyenne River"
     mouth: 70358947
@@ -12136,11 +12215,13 @@ rivers:
     checked_by: claude
   - wikidata: Q2962885
     name: "Chetco River"
-    mouth: 70508559
+    mouth: 70513191
+    checked: 2026-10-14
+    checked_by: claude
     note: >-
-      Not checked (held for the owner): 53 km traced against 90 km stated, from a mouth picked near
-      Wikidata's one unqualified point; not confirmed that the trace reaches the coast at Brookings or
-      follows the main stem.
+      The first mouth picked (70508559), near Wikidata's one point, lay 25 km inland; the mouth is now
+      its outlet at Brookings, by GeoNames' Chetco River and Chetco Cove points. Up the larger branch
+      the trace ends 6 km east of Chetco Peak. Traced 82 km; Wikidata says 90 km.
   - wikidata: Q2963877
     name: "Chippewa River"
     mouth: 70446690

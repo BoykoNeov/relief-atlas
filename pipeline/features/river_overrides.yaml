@@ -1140,10 +1140,13 @@ wikidata:
   - ne_id: 1159125301
     name: Tsąkuı Thedá Dezé, the Lockhart (an unnamed line)
     wikidata: Q1867521
+    display_name: Lockhart River
     why: >
       An unnamed line (27 km) ending 0.4 km from Wikidata's mouth point of the Tsąkuı Thedá Dezé
       (Lockhart River; Q1867521, 5 sitelinks) in Great Slave Lake's East Arm (-108.901, 62.801). The
-      unnamed lake centreline across Great Slave Lake from there stays out.
+      unnamed lake centreline across Great Slave Lake from there stays out. Shown as Lockhart River,
+      its German label and its long-standing English name: Wikidata's English label is now the Dene
+      name, shared across languages ("mul"; owner's choice, 2026-10-14, ADR 0014 stage 11).
     checked: 2026-10-14
   - ne_id: 1159123089
     name: Koukdjuak (an unnamed line on Baffin Island)
