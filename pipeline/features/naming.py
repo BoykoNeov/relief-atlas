@@ -85,6 +85,14 @@ CLAIMS = {
     "Belize": "Guatemala claims the part of Belize south of the Sibun River.",
     # The French name as Natural Earth's NAME_FR gives it for this area.
     "Navassa I.": "Haiti claims Navassa Island, which the United States holds (in French, île de la Navasse).",
+    # Decided 2026-10-14 (ADR 0014, stage 7). No range, river or plain or plateau lies on these yet.
+    "Guantanamo Bay USNB": "Guantánamo Bay is leased to the United States by Cuba; Cuba claims it back.",
+    "Hans Island": "Canada and Denmark both claimed Hans Island; they agreed in 2022 to split it.",
+    "Sapodilla Cayes": "The Sapodilla Cayes are Belize's; Guatemala and Honduras claim them.",
+    # Natural Earth's NOTE_BRK names each bank's claimants.
+    "Serranilla Bank": "Serranilla Bank is claimed by Colombia, Honduras, Nicaragua and the United States.",
+    "Bajo Nuevo Bank (Petrel Is.)": "Bajo Nuevo Bank is claimed by Colombia, Jamaica, Nicaragua and the United "
+                                    "States.",
 }
 
 # Wikidata items whose name a government uses differently, and the panel's note (docs/naming.md).

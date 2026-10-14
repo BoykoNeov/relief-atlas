@@ -61,6 +61,23 @@ other side's claim or name in a note.
   The map draws no sea names.
 - These features may appear in quizzes.
 
+## Guantánamo Bay, Hans Island, the Sapodilla Cayes, Serranilla and Bajo Nuevo
+
+Decided by the owner, 2026-10-14 (ADR 0014, stage 7): as for the Falklands, the name the sources use,
+and who claims the place in a note. The areas are Natural Earth's disputed-areas layer; a range, river or
+plain or plateau more than a sliver of which lies there gets the note, by the rule above.
+
+- **Guantánamo Bay** (the United States' naval base): "Guantánamo Bay is leased to the United States by
+  Cuba; Cuba claims it back."
+- **Hans Island**: "Canada and Denmark both claimed Hans Island; they agreed in 2022 to split it."
+  Natural Earth's layer still has the island whole, administered by Denmark and claimed by Canada.
+- **Sapodilla Cayes**: "The Sapodilla Cayes are Belize's; Guatemala and Honduras claim them."
+- **Serranilla Bank** and **Bajo Nuevo Bank**, each with the claimants Natural Earth names: Colombia,
+  Honduras, Nicaragua and the United States for Serranilla; Colombia, Jamaica, Nicaragua and the United
+  States for Bajo Nuevo.
+- No range, river or plain or plateau lies on any of them (2026-10-14), so no panel shows these notes yet.
+- These places may appear in quizzes.
+
 ## Not yet decided
 
 Other contested names (seas such as the Sea of Japan or the Persian Gulf, disputed regions) have no entry
@@ -68,8 +85,4 @@ yet and stay out of quizzes until they do. On the South America map these includ
 disputes in Natural Earth's disputed-areas layer: the Tigri Area (Courantyne headwaters, Guyana and
 Suriname), the Lawa headwaters (French Guiana and Suriname), the Corner of Artigas and the Brazilian
 Island (Brazil and Uruguay), the Southern Patagonian Ice Field (Chile and Argentina; Natural Earth lists
-it as a country of its own) and Bird Island (Isla Aves, Venezuela's). On the North America map:
-Guantánamo Bay (leased to the United States, claimed by Cuba), Hans Island (Canada and Denmark; split
-between them in 2022, but whole in Natural Earth's layer), the Sapodilla Cayes (Belize's, claimed by
-Guatemala and Honduras), and the Serranilla and Bajo Nuevo banks (claimed by Colombia, Honduras or
-Jamaica, Nicaragua and the United States).
+it as a country of its own) and Bird Island (Isla Aves, Venezuela's).
