@@ -555,9 +555,12 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
 
     # A line moved off another river's feature (`moved_from`) keeps no claim to that feature's ID
     # through its Natural Earth key; the feature it now belongs to is found by its Wikidata ID (Ruki).
+    # A line moved off and linked to no item (`wikidata: null`) is a river of its own, found by a key of
+    # its own (the "Verde" of Chihuahua, which Natural Earth linked to Oaxaca's Río Verde; North America).
     moved = {n for n, e in read_overrides()["wikidata"].items() if e.get("moved_from")}
     keys = [[("wikidata", r["wikidata"])] * bool(r["wikidata"])
             + [("natural_earth", str(n)) for n in r.get("ne_ids", []) if int(n) not in moved]
+            + [("natural_earth_moved", str(n)) for n in r.get("ne_ids", []) if int(n) in moved and not r["wikidata"]]
             + ([("hydrorivers", str(r["hyriv"]["mouth"]))] if "hyriv" in r else []) for r in rivers]
     # A relinked line joins the river it belongs to, which may merge two IDs (Kunene, Bandama).
     reviewed = frozenset(("wikidata", e["wikidata"]) for e in read_overrides()["wikidata"].values() if e["wikidata"])

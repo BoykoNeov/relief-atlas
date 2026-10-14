@@ -885,6 +885,407 @@ wikidata:
       the west (Wikidata's one point, 6.11 W 43.47 N, lies near where it joins the Nalón) and is drawn
       by no line.
     checked: 2026-10-06
+  # North America (2026-10-14). Each line was drawn against Wikidata's points for its river and that
+  # river's tributaries, HydroRIVERS' path from the source point down to the mouth point, and GeoNames'
+  # towns; images in the review's scratch folder. Natural Earth's names that lost a letter ("Mlzes",
+  # "Purificacin") are its own.
+  - ne_id: 1159113823
+    name: Ottawa (Natural Earth's "R. des Outaouais")
+    wikidata: Q60974
+    moved_from: unlinked
+    why: >
+      An unlinked line under the Ottawa's French name (270 km, rank 6), from 79.50 W 47.58 N, where
+      Natural Earth's Ottawa line (its Lake Timiskaming centreline) starts, up the river's upper
+      course east past Grand Lake Victoria. It is the Ottawa above Lake Timiskaming, which flows west
+      before turning south; the line stops 90 km below Wikidata's Ottawa source point (-75.643,
+      47.644), farther east. It was drawn as a second river.
+    checked: 2026-10-14
+  - ne_id: 1159113801
+    name: Ottawa (Natural Earth's "R. des Outaouais", lake centreline)
+    wikidata: Q60974
+    moved_from: unlinked
+    why: The lake centreline row of the same line (114 km, the lakes on the Ottawa's upper course).
+    checked: 2026-10-14
+  - ne_id: 1159128653
+    name: Saint-Maurice (Natural Earth's "St.-Maurice")
+    wikidata: Q203862
+    display_name: Saint-Maurice River   # Wikidata's English label is "Saint-Maurice river" (ADR 0012, stage 11)
+    why: >
+      An unlinked line (335 km) ending 1.0 km from Wikidata's Saint-Maurice mouth point at
+      Trois-Rivières (-72.529, 46.349) and starting 3.1 km from its source point (15 sitelinks).
+    checked: 2026-10-14
+  - ne_id: 1159124081
+    name: Kvichak (Natural Earth's "Iliamna Lake Outlet")
+    wikidata: Q1569668
+    why: >
+      An unlinked line (67 km) from Iliamna Lake's outlet at Igiugig, 1.5 km from Wikidata's Kvichak
+      source point (-155.882, 59.331), south-west towards Kvichak Bay. The outlet of Iliamna Lake is
+      the Kvichak River (14 sitelinks, 80 km stated); the line stops 34 km short of its mouth point.
+    checked: 2026-10-14
+  - ne_id: 1159109647
+    name: South Fork Kuskokwim (Natural Earth's "S. Fork Kuskokwim")
+    wikidata: Q3492252
+    why: >
+      An unlinked line (210 km) ending at the head of Natural Earth's Kuskokwim line, where its North
+      Fork line also ends (near Medfra). Wikidata's South Fork Kuskokwim River (3 sitelinks, mouth the
+      Kuskokwim) has its one point 21 km beyond the line's upper end, in the Alaska Range.
+    checked: 2026-10-14
+  - ne_id: 1159127933
+    name: South Fork Republican (Natural Earth's "S. Fork Republican")
+    wikidata: Q7567289
+    why: >
+      An unlinked line (162 km); Wikidata's South Fork Republican River (3 sitelinks, mouth the
+      Republican) has its point at Benkelman (-101.518, 40.048), 1.1 km from the line, 95 km down it.
+      The 67 km below are the Republican (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159127477
+    name: West Branch Susquehanna (Natural Earth's "W. Branch Susquehanna")
+    wikidata: Q7984552
+    why: >
+      An unlinked line (283 km) ending at Northumberland, 0.6 km from Wikidata's one point of the West
+      Branch Susquehanna River (4 sitelinks, mouth the Susquehanna; 0.2 km from the line).
+    checked: 2026-10-14
+  - ne_id: 1159122135
+    name: Ulúa (Natural Earth's "Ula")
+    wikidata: Q2419404
+    why: >
+      An unlinked line (261 km) from Intibucá past Santa Rita, El Progreso and La Lima to the Caribbean,
+      ending 1.0 km from Wikidata's Ulúa mouth point (-87.719, 15.919; 18 sitelinks).
+    checked: 2026-10-14
+  - ne_id: 1159127953
+    name: Urique
+    wikidata: Q35442486
+    why: >
+      An unlinked line (203 km) in the Sierra Tarahumara ending at the head of Natural Earth's Fuerte
+      line (-107.947, 26.945), 1.8 km from the one point of Wikidata's "Río Urique" (Q35442486, articles
+      in two Wikipedias). Another item, "Urique River" (Q7900643, one article, no point), seems to be
+      the same river.
+    checked: 2026-10-14
+  - ne_id: 1159126257
+    name: Bolaños (Natural Earth's "Atengo")
+    wikidata: Q516248
+    flows_into: Q2302661
+    why: >
+      An unlinked line (256 km) named "Atengo", from Jerez (Zacatecas) south to the Río Grande de
+      Santiago. It passes 0.1 km from the town of Bolaños and ends 1.0 km from Wikidata's Bolaños mouth
+      point (-104.055, 21.202; Q516248, 7 sitelinks). Wikidata's Atengo River (Q4813094) has its one
+      point 74 km from the line. Wikidata gives the Bolaños' mouth as the Lerma; it joins the Santiago,
+      the Lerma's lower course, which is drawn as its own river (`flows_into`).
+    checked: 2026-10-14
+  - ne_id: 1159109701
+    name: Purificación (Natural Earth's "Purificacin")
+    wikidata: Q7261241
+    why: >
+      An unlinked line (146 km) ending in the Vicente Guerrero reservoir, at the head of Natural Earth's
+      Soto la Marina line, 3.5 km from the one point of Wikidata's Purificación River of Tamaulipas
+      (Q7261241, 3 sitelinks).
+    checked: 2026-10-14
+  - ne_id: 1159122941
+    name: Rivière aux Mélèzes (Natural Earth's "Mlzes")
+    wikidata: Q1326563
+    why: >
+      An unlinked line (342 km) ending where Natural Earth's Koksoak line starts; the Koksoak is formed
+      by the Caniapiscau and the Rivière aux Mélèzes (Q1326563, 8 sitelinks, mouth the Koksoak), whose
+      other point lies 0.4 km from the line. The line's head runs on about 65 km beyond Wikidata's
+      source point (-73.146, 57.046, 24 km from the line); not cut.
+    checked: 2026-10-14
+  - ne_id: 1159127755
+    name: San Pedro Mezquital (Natural Earth's "San Pedro")
+    wikidata: Q6115674
+    why: >
+      An unlinked line (390 km) from Durango across Nayarit to the Pacific coast, passing 0.6 km from
+      Wikidata's one point of the Río San Pedro Mezquital (-105.350, 21.939; Q6115674, 5 sitelinks).
+    checked: 2026-10-14
+  - ne_id: 1159127745
+    name: San Pedro Mezquital (lake centreline)
+    wikidata: Q6115674
+    why: The 15 km lake centreline row at the same line's lower end, through the coastal lagoons.
+    checked: 2026-10-14
+  - ne_id: 1159126271
+    name: '"Verde" of Chihuahua (linked to Oaxaca''s Río Verde)'
+    wikidata: null
+    moved_from: Q28457542
+    why: >
+      Natural Earth links three "Verde" rows in Mexico to Q28457542, the Río Verde of Oaxaca, whose
+      source and mouth points lie on its Oaxaca row (0.0 and 0.1 km). This row (80 km) is in the Sierra
+      Tarahumara, 1,100 km away, at the head of Natural Earth's unnamed-in-Wikidata "San Miguel" line
+      above the Fuerte. No Wikidata item for it was found (only one-sitelink bot items named Río Verde
+      nearby), so it is drawn under Natural Earth's name.
+    checked: 2026-10-14
+  - ne_id: 1159117149
+    name: Río Verde of San Luis Potosí (linked to Oaxaca's Río Verde)
+    wikidata: Q7386428
+    moved_from: Q28457542
+    why: >
+      This "Verde" row (307 km, rank 6) runs from west of the town of Río Verde (2.1 km from it) east to
+      where the Moctezuma and the Tampaón form the Pánuco. Its first 201 km are the Río Verde of San
+      Luis Potosí (Q7386428, 2 sitelinks, mouth the Pánuco), whose one point lies 3.0 km from the line
+      where the Santa María joins it; below are the Santa María and the Tampaón (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159127723
+    name: Atoyac of Oaxaca (linked to the Balsas)
+    wikidata: Q16252127
+    moved_from: Q1129218
+    why: >
+      Natural Earth links this "Atoyac" row (224 km, from north of Oaxaca city south to the Río Verde)
+      to the Balsas, whose upper course in Puebla is also called the Atoyac. It is the Río Atoyac of
+      Oaxaca (Q16252127, 3 sitelinks), whose mouth point lies on the line (0.1 km), 17 km above its
+      end; below is the Río Verde of Oaxaca (split, below). The Balsas keeps its own rows.
+    checked: 2026-10-14
+  - ne_id: 1159126241
+    name: Moctezuma (linked to a canal item)
+    wikidata: Q2179140
+    why: >
+      Natural Earth's Moctezuma line (406 km) is linked to Q27803707, an item Wikidata classes as a
+      canal (one sitelink, point at -98.521, 22.118). The Moctezuma River is Q2179140 (6 sitelinks,
+      mouth the Pánuco), whose one point, where it meets the Tampaón, lies 1.6 km from the line, 3 km
+      from its lower end. Its first 130 km are the
+      Tula (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159127711
+    name: Mico of Nicaragua (linked to a stream in Honduras)
+    wikidata: Q21054462
+    why: >
+      Natural Earth's "Mico" line (183 km, Nicaragua) is linked to Q25272040, a Río Mico in Honduras
+      whose one point lies 353 km away. The Nicaraguan Río Mico is Q21054462 (one sitelink), whose
+      mouth point at Rama (-84.270, 12.186) lies 0.3 km from the line, 112 km down it; below Rama the
+      line is the Escondido (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159124433
+    name: San Juan of the Colorado Plateau (linked to an empty item)
+    wikidata: Q1542874
+    why: >
+      Natural Earth links two unrelated "San Juan" lines to Q7414617, an item with no sitelinks and no
+      point. This one (451 km) runs from the San Juan Mountains of Colorado to Lake Powell; Wikidata's
+      San Juan River (Q1542874, 25 sitelinks) has its source point 1.3 km from the line and its other
+      point (-110.901, 37.180) at the end of the line's lake centreline in Lake Powell.
+    checked: 2026-10-14
+  - ne_id: 1159124419
+    name: San Juan of the Colorado Plateau (lake centreline)
+    wikidata: Q1542874
+    why: The 25 km lake centreline of the San Juan arm of Lake Powell, below the same line.
+    checked: 2026-10-14
+  - ne_id: 1159125861
+    name: San Juan of Nuevo León (linked to an empty item)
+    wikidata: Q18621114
+    moved_from: Q7414617
+    why: >
+      The other "San Juan" line linked to Q7414617 (241 km): from south of Monterrey to the Rio Grande
+      at Camargo. Wikidata's Río San Juan of Nuevo León and Tamaulipas (Q18621114, 7 sitelinks) has its
+      one point 0.4 km from the line's lower end (-98.853, 26.364).
+    checked: 2026-10-14
+  - ne_id: 1159125847
+    name: San Juan of Nuevo León (lake centreline)
+    wikidata: Q18621114
+    moved_from: Q7414617
+    why: The 22 km lake centreline row of the same line, across the Marte R. Gómez reservoir.
+    checked: 2026-10-14
+  - ne_id: 1159126931
+    name: Grand River of Michigan (linked to Ontario's Grand River)
+    wikidata: Q1542859
+    moved_from: Q1542855
+    why: >
+      Natural Earth links its Michigan Grand River line (284 km, past Lansing and Grand Rapids to Lake
+      Michigan) to Q1542855, the Grand River of Ontario, whose points lie on its Ontario line. The
+      Michigan river is Q1542859 (15 sitelinks), whose mouth point lies 1.8 km from the line's end.
+    checked: 2026-10-14
+  - ne_id: 1159127455
+    name: James River of Virginia (linked to the Cowpasture)
+    wikidata: Q422487
+    moved_from: Q5179786
+    why: >
+      Natural Earth links two rows to the Cowpasture (Q5179786, 135 km stated). This one (365 km) runs
+      from the Cowpasture's meeting with the Jackson at Iron Gate past Lynchburg and Richmond to
+      Hopewell: it is the James River (Q422487), the Cowpasture's mouth in Wikidata. Its upper 30 km,
+      above Wikidata's Cowpasture point (0.4 km from the line), stay the Cowpasture (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159119493
+    name: Red River of the North (linked to the Red River of the South)
+    wikidata: Q156006
+    moved_from: Q156032
+    why: >
+      Natural Earth links its Red River of the North line (548 km, from Breckenridge past Fargo and
+      Winnipeg to Lake Winnipeg) to Q156032, the Red River of the South (Texas and Oklahoma), so the
+      two were drawn as one river. Wikidata's Red River of the North is Q156006 (36 sitelinks); its
+      source point (-96.599, 46.264, at Wahpeton and Breckenridge) lies 0.1 km from the line and its
+      mouth point in Lake Winnipeg (-96.811, 50.396) 2.0 km from the line's end. The 49 km above the
+      source are the Bois de Sioux (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159114961
+    name: Coosa (the Alabama's lake centreline)
+    wikidata: Q1129913
+    moved_from: Q558643
+    why: >
+      The Alabama's lake centreline row (49 km) lies in the reservoirs of the Coosa (Logan Martin,
+      Lay and Mitchell lakes), above the Coosa's mouth at Wetumpka, where the Alabama begins.
+    checked: 2026-10-14
+  - ne_id: 1159126285
+    name: Bavispe (link kept)
+    wikidata: Q4873719
+    flows_into: Q1889886
+    why: >
+      Wikidata gives the Bavispe's mouth as "Sonora", the state. It joins the Aros to form the Yaqui at
+      Wikidata's Bavispe point (-109.239, 29.530), on Natural Earth's Yaqui line.
+    checked: 2026-10-14
+  - ne_id: 1159125449
+    name: Santee (the Congaree's lake centreline)
+    wikidata: Q2223479
+    moved_from: Q2992976
+    why: >
+      The Congaree's lake centreline row (41 km) lies in Lake Marion, the reservoir on the Santee below
+      the Congaree's mouth (Wikidata's point -80.619, 33.744, where the Congaree and the Wateree form
+      the Santee).
+    checked: 2026-10-14
+  # North America: unnamed Natural Earth lines, left out until now (ADR 0009), that are rivers.
+  - ne_id: 1159125301
+    name: Tsąkuı Thedá Dezé, the Lockhart (an unnamed line)
+    wikidata: Q1867521
+    why: >
+      An unnamed line (27 km) ending 0.4 km from Wikidata's mouth point of the Tsąkuı Thedá Dezé
+      (Lockhart River; Q1867521, 5 sitelinks) in Great Slave Lake's East Arm (-108.901, 62.801). The
+      unnamed lake centreline across Great Slave Lake from there stays out.
+    checked: 2026-10-14
+  - ne_id: 1159123089
+    name: Koukdjuak (an unnamed line on Baffin Island)
+    wikidata: Q1273436
+    why: >
+      An unnamed line (68 km) from Nettilling Lake to Foxe Basin; its ends lie 5.6 and 4.8 km from
+      Wikidata's Koukdjuak source and mouth points (-71.356, 66.580; -73.056, 66.742; 13 sitelinks,
+      80 km stated).
+    checked: 2026-10-14
+  - ne_id: 1730008699
+    name: Thelon (an unnamed lake centreline at its head)
+    wikidata: Q2416760
+    why: >
+      An unnamed lake centreline (95 km, rank 11). One part (53 km) runs from 3 km of Wikidata's Thelon
+      source point (-106.818, 62.516) south-east through lakes to where Natural Earth's Thelon line
+      starts (-105.942, 62.356): the Thelon's first stretch. The other part, north-east from the
+      source, is dropped (split, below); a 9 km unnamed river row beside them stays out.
+    checked: 2026-10-14
+  - ne_id: 1159124509
+    name: Kunwak (an unnamed line)
+    wikidata: Q1792722
+    why: >
+      An unnamed line of four parts (115 km) from 1.9 km of Wikidata's Kunwak source point (-99.298,
+      63.187) east through lakes to its mouth point at Thirty Mile Lake on the Kazan (-97.054, 63.658,
+      0.2 km from the line). Q1792722, 5 sitelinks. Its last 6 km, below the mouth, are the Kazan
+      (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159124497
+    name: Kunwak (an unnamed lake centreline)
+    wikidata: Q1792722
+    why: The same line's lake centrelines (113 km), through the lakes on the Kunwak's course.
+    checked: 2026-10-14
+  - ne_id: 1159124321
+    name: Yukon (an unnamed line through Whitehorse)
+    wikidata: Q104437
+    why: >
+      An unnamed line (105 km) from Marsh Lake, 1.4 km from Wikidata's Yukon source point (-134.519,
+      60.542), past Whitehorse to Lake Laberge, and below the lake to where Natural Earth's Yukon line
+      starts (-134.916, 61.568). The Yukon's first 160 km had no line.
+    checked: 2026-10-14
+  - ne_id: 1159124309
+    name: Yukon (an unnamed lake centreline through Lake Laberge)
+    wikidata: Q104437
+    why: The same line's centreline through Lake Laberge (52 km), on the Yukon's course.
+    checked: 2026-10-14
+  - ne_id: 1159124483
+    name: Clearwater River of Nunavik (an unnamed line)
+    wikidata: Q2155766
+    why: >
+      An unnamed line (74 km) from Wikidata's source point of the Clearwater River (Rivière à l'Eau
+      Claire, Q2155766, 4 sitelinks; -74.839, 56.209, 1.0 km from the line's end) to its mouth point
+      in Lac Guillaume-Delisle (-76.011, 56.210, 2.6 km).
+    checked: 2026-10-14
+  - ne_id: 1159129061
+    name: Truckee (an unnamed line)
+    wikidata: Q2142338
+    why: >
+      An unnamed line (155 km) from Lake Tahoe past Reno to Pyramid Lake: its ends lie 1.9 and 2.1 km
+      from Wikidata's Truckee source and mouth points (-120.144, 39.167; -119.448, 39.857; 14
+      sitelinks).
+    checked: 2026-10-14
+  - ne_id: 1159128595
+    name: Lesser Slave River (an unnamed line)
+    wikidata: Q1153134
+    why: >
+      An unnamed line (53 km) from Lesser Slave Lake's outlet to the Athabasca at Smith, where it ends
+      1.1 km from Wikidata's Lesser Slave River point (-114.059, 55.166; 10 sitelinks, mouth the
+      Athabasca).
+    checked: 2026-10-14
+  - ne_id: 1159118427
+    name: Seneca River (an unnamed line)
+    wikidata: Q7450332
+    why: >
+      An unnamed line (134 km). Its main part runs from Seneca Lake's outlet, 1.4 km from Wikidata's
+      Seneca River source point (-76.941, 42.868), to Lake Ontario at Oswego; below Three Rivers
+      (Wikidata's Seneca point and Oswego source point, -76.281, 43.201, 0.6 km from the line) it is
+      the Oswego River (split, below). A second part (12 km), the Keuka Lake outlet from Penn Yan to
+      Seneca Lake, is dropped (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159114423
+    name: Fond du Lac River (an unnamed line)
+    wikidata: Q1435649
+    why: >
+      An unnamed line (215 km) from Wollaston Lake, 1.1 km from Wikidata's Fond du Lac source point
+      (-103.539, 58.463), through Black Lake to Lake Athabasca, ending 1.0 km from its mouth point
+      (-106.000, 59.272). Q1435649, 8 sitelinks.
+    checked: 2026-10-14
+  - ne_id: 1159114403
+    name: Fond du Lac River (an unnamed lake centreline)
+    wikidata: Q1435649
+    why: >
+      The same line's lake centreline (367 km): the lakes on the Fond du Lac's course, and a 290 km
+      part across Lake Athabasca, which is dropped (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159115421
+    name: Reindeer River (an unnamed line)
+    wikidata: Q1431460
+    why: >
+      An unnamed line (75 km) from Reindeer Lake south to the Churchill: it ends 1.5 km from Wikidata's
+      Reindeer River point (-103.178, 55.576) and starts 6.8 km from its source point (-103.234, 56.339).
+      Q1431460, 5 sitelinks.
+    checked: 2026-10-14
+  - ne_id: 1159115397
+    name: Reindeer River (an unnamed lake centreline)
+    wikidata: Q1431460
+    why: The same line's lake centreline (15 km), in the middle of its course.
+    checked: 2026-10-14
+  - ne_id: 1159112819
+    name: Kazan and Dubawnt (an unnamed line)
+    wikidata: Q719436
+    why: >
+      An unnamed line of eleven parts (409 km). Six parts carry the Kazan on from where Natural Earth's
+      Kazan line stops (-101.161, 62.282) through Yathkyed Lake to Baker Lake, ending 1.1 km from
+      Wikidata's Kazan mouth point (-95.484, 64.042), all within 0.4 km of HydroRIVERS' Kazan; Natural
+      Earth's Kazan line drew 155 of 817 km. Four parts, 75 to 139 km from the Kazan, are the
+      Dubawnt's upper course from Wholdaia Lake north to Dubawnt Lake, and one (25 km) is a side stream
+      of Dubawnt Lake; both split below.
+    checked: 2026-10-14
+  - ne_id: 1159112807
+    name: Dubawnt (an unnamed lake centreline)
+    wikidata: Q1163523
+    why: >
+      The same line's lake centreline (534 km), along the lakes of the Dubawnt's upper course
+      (Q1163523, 15 sitelinks, mouth the Thelon); one part across Dubawnt Lake towards the Kazan
+      parts is dropped (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159114709
+    name: Cat (the Albany's lake centrelines)
+    wikidata: Q19460889
+    moved_from: Q1241991
+    why: >
+      The Albany's lake centreline row (152 km) lies along Lake St. Joseph and the lakes of the Cat River
+      north-west of it; the Lake St. Joseph part, above the Albany's source, is dropped (split, below).
+    checked: 2026-10-14
+  - ne_id: 1159115437
+    name: Seine (the Rainy's lake centrelines)
+    wikidata: Q1570490
+    moved_from: Q2128582
+    why: >
+      The Rainy's lake centreline row (76 km): one part on the Seine's course east of Rainy Lake, one
+      across Rainy Lake above the Rainy River's source, which is dropped (split, below).
+    checked: 2026-10-14
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -2368,6 +2769,593 @@ split:
       Erne (Wikidata's one point, 0.9 km from the line) down the Erne towards Upper Lough Erne (13 km);
       dropped, as the two parts above. The Erne is traced.
     checked: 2026-10-06
+  # North America (2026-10-14). Cut points are Wikidata's points (a river's source or mouth, or an
+  # unqualified point where one river meets another), measured against the line; pieces are a line's
+  # own end. Lengths are those of the drawn line.
+  - ne_id: 1159127933
+    name: Republican (Natural Earth's "S. Fork Republican" below Benkelman)
+    at: [-101.518, 40.0483]       # Wikidata's South Fork Republican point, its mouth at Benkelman
+    piece: [-100.795, 40.239]     # the line's own lower end, where Natural Earth's Republican line starts
+    wikidata: Q673908
+    why: >
+      The South Fork Republican joins the Arikaree-fed Republican at Benkelman (Wikidata's point, 1.1
+      km from the line). Natural Earth's line runs on 67 km down the Republican to where its Republican
+      line starts.
+    checked: 2026-10-14
+  - ne_id: 1159117149
+    name: Tampaón (Natural Earth's "Verde" of San Luis Potosí below the Gallinas)
+    at: [-99.1552, 21.7483]       # the line's point nearest the Santa María and Gallinas points (6.4 km)
+    piece: [-98.59, 21.981]       # the line's own lower end, at Wikidata's Tampaón point (3.2 km)
+    wikidata: Q35435206
+    # Before the Santa María entry: entries on one line apply in file order, each to what is left.
+    why: >
+      Wikidata's Santa María (Q25411766) and Gallinas (Q35378800) points lie together at -99.181,
+      21.801, where they form the Tampaón, 6.4 km from the generalised line, 216 km down it. Below,
+      the line is the Tampaón (Q35435206, 5 sitelinks), whose one point lies 3.2 km from the line's end,
+      where it meets the Moctezuma and becomes the Pánuco.
+    checked: 2026-10-14
+  - ne_id: 1159117149
+    name: Santa María (Natural Earth's "Verde" of San Luis Potosí below the Verde's mouth)
+    at: [-99.2455, 21.6537]       # the line's point nearest Wikidata's Río Verde point (3.0 km)
+    piece: [-99.1552, 21.7483]    # the line's end left by the Tampaón entry above
+    wikidata: Q25411766
+    why: >
+      Wikidata's one point of the Río Verde of San Luis Potosí (-99.234, 21.629) lies where it joins the
+      Santa María, 3.0 km from the line, 201 km down it. Below it the line is the Santa María (Q25411766,
+      4 sitelinks), down to where the Tampaón begins (entry above).
+    checked: 2026-10-14
+  - ne_id: 1159127723
+    name: Río Verde of Oaxaca (Natural Earth's "Atoyac" below the Atoyac's mouth)
+    at: [-97.5383, 16.4964]       # Wikidata's Atoyac (Oaxaca) mouth point, 0.1 km from the line
+    piece: [-97.606, 16.376]      # the line's own lower end, where its Oaxaca "Verde" row starts
+    wikidata: Q28457542
+    why: >
+      Below Wikidata's mouth point of the Atoyac of Oaxaca the river is the Río Verde (Q28457542), whose
+      Oaxaca row starts at the line's end; 17 km.
+    checked: 2026-10-14
+  - ne_id: 1159126241
+    name: Tula (Natural Earth's Moctezuma above Zimapán)
+    at: [-99.3286, 20.5839]       # Wikidata's one Tula point, 1.8 km from the line
+    piece: [-99.506, 19.623]      # the line's own upper end
+    wikidata: Q4465084
+    why: >
+      The Moctezuma is formed in the Zimapán reservoir by the Tula and the San Juan. The Tula's one
+      Wikidata point (Q4465084, 7 sitelinks, mouth the Zimapán dam) lies 1.8 km from the line, 130 km
+      down it; the line above is the Tula, from the Valley of Mexico past Tula de Allende.
+    checked: 2026-10-14
+  - ne_id: 1159127711
+    name: Escondido (Natural Earth's "Mico" below Rama)
+    at: [-84.2703, 12.1858]       # Wikidata's Mico (Nicaragua) mouth point at Rama, 0.3 km from the line
+    piece: [-83.734, 12.072]      # the line's own lower end, at Bluefields
+    wikidata: Q5397377
+    why: >
+      At Rama the Mico, the Siquia and the Rama form the Escondido (Q5397377, 7 sitelinks; English label
+      "Bluefields River"), which flows to Bluefields Lagoon; its one point lies 0.9 km from the line,
+      2.3 km from its end. 70 km.
+    checked: 2026-10-14
+  - ne_id: 1159127455
+    name: Cowpasture (the upper end of the line relinked to the James)
+    at: [-79.7758, 37.7844]       # Wikidata's Cowpasture point, the James's source point, at Iron Gate
+    piece: [-79.656, 38.0]        # the line's own upper end, where Natural Earth's other Cowpasture row ends
+    wikidata: Q5179786
+    why: >
+      The James begins at Iron Gate, where the Cowpasture meets the Jackson (Wikidata's James source
+      point and Cowpasture point, 0.4 km from the line). The line's first 30 km, above it, are the
+      Cowpasture's lower course.
+    checked: 2026-10-14
+  - ne_id: 1159119493
+    name: Bois de Sioux (the Red River of the North's line above Wahpeton)
+    at: [-96.5988, 46.2643]       # Wikidata's Red River of the North source point, 0.1 km from the line
+    piece: [-96.602, 45.82]       # the line's own upper end, at Lake Traverse
+    wikidata: Q891065
+    why: >
+      The Red River of the North begins at Wahpeton and Breckenridge, where the Bois de Sioux meets the
+      Otter Tail. The line's first 49 km run up the Bois de Sioux (Q891065, 8 sitelinks) to Lake
+      Traverse.
+    checked: 2026-10-14
+  - ne_id: 1159114979
+    name: "Coosa: the Alabama line's first part"
+    piece: [-85.183, 34.259]      # the part's upper end at Rome, 0.8 km from Wikidata's Coosa source point
+    wikidata: Q1129913
+    why: >
+      Natural Earth's Alabama line (803 km against 640 km stated) runs up the Coosa from Wetumpka to its
+      source at Rome, Georgia (Wikidata's Coosa source and mouth points lie 0.8 and 0.5 km from it), and
+      on below the Alabama's mouth down the Mobile to Mobile Bay. This part (211 km) is the Coosa.
+    checked: 2026-10-14
+  - ne_id: 1159114979
+    name: "Coosa: the Alabama line's second part"
+    piece: [-86.522, 33.032]      # the part's lower end
+    wikidata: Q1129913
+    why: The Coosa between two of its reservoirs (61 km); see the entry above.
+    checked: 2026-10-14
+  - ne_id: 1159114979
+    name: "Coosa: the Alabama line above Wetumpka"
+    at: [-86.2777, 32.4862]       # Wikidata's Coosa mouth point, the Alabama's start (0.5 km from the line)
+    piece: [-86.446, 32.812]      # the part's upper end
+    wikidata: Q1129913
+    why: The Coosa's last 47 km, above its meeting with the Tallapoosa near Montgomery.
+    checked: 2026-10-14
+  - ne_id: 1159114979
+    name: Mobile (Natural Earth's Alabama below the Tombigbee)
+    at: [-87.9439, 31.1363]       # Wikidata's Mobile source point (the Alabama's mouth point), 0.4 km from the line
+    piece: [-87.995, 30.685]      # the line's own lower end, at Mobile
+    wikidata: Q1084490
+    why: >
+      Below the Alabama's meeting with the Tombigbee the river is the Mobile (Q1084490, 24 sitelinks,
+      72 km stated), whose mouth point lies 4.7 km from the line's end; 63 km.
+    checked: 2026-10-14
+  - ne_id: 1159114943
+    name: Apalachicola (Natural Earth's Chattahoochee below Lake Seminole)
+    piece: [-84.974, 29.751]      # the part's lower end, at Apalachicola Bay
+    wikidata: Q617414
+    why: >
+      This part of Natural Earth's Chattahoochee line (127 km) starts at the Jim Woodruff Dam, 1.2 km
+      from Wikidata's Apalachicola source point (-84.864, 30.709), where the Chattahoochee and the Flint
+      form the Apalachicola, and ends at Apalachicola Bay, 2.7 km from its mouth point. It is the
+      Apalachicola (Q617414, 32 sitelinks).
+    checked: 2026-10-14
+  - ne_id: 1159127567
+    name: Iowa (Natural Earth's Cedar below Columbus Junction)
+    at: [-91.3469, 41.2831]       # Wikidata's Cedar mouth point, 1.1 km from the line
+    piece: [-91.031, 41.167]      # the line's own lower end, at the Mississippi
+    wikidata: Q1672169
+    why: >
+      The Cedar flows into the Iowa near Columbus Junction (Wikidata's mouth point). The line runs on
+      41 km down the Iowa (Q1672169, 22 sitelinks) to the Mississippi; it ends 0.9 km from the Iowa's
+      mouth point. No other line draws the Iowa.
+    checked: 2026-10-14
+  - ne_id: 1159118047
+    name: Yadkin (Natural Earth's Great Pee Dee above the Uwharrie)
+    at: [-80.0581, 35.3808]       # Wikidata's Pee Dee source point (the Yadkin's mouth point), 0.3 km from the line
+    piece: [-80.449, 36.239]      # the line's own upper end, where Natural Earth's Yadkin line ends
+    wikidata: Q1520726
+    why: >
+      The Pee Dee begins where the Yadkin meets the Uwharrie at Lake Tillery. Natural Earth's Pee Dee
+      line starts 138 km up the Yadkin, where its own Yadkin line (115 km) ends.
+    checked: 2026-10-14
+  - ne_id: 1159125463
+    name: "Saluda: the Congaree line's western part"
+    piece: [-81.215, 34.047]      # the part's upper end, below Lake Murray
+    wikidata: Q7406275
+    why: >
+      The Congaree begins at Columbia where the Saluda and the Broad meet (Wikidata's Congaree source
+      and Saluda mouth points, 0.4 km apart). This part (16 km) runs up the Saluda (Q7406275, 10
+      sitelinks).
+    checked: 2026-10-14
+  - ne_id: 1159125463
+    name: Santee (Natural Earth's Congaree below the Wateree)
+    at: [-80.6193, 33.744]        # Wikidata's Congaree mouth point, 0.8 km from the line
+    piece: [-80.506, 33.582]      # the line's own lower end, in Lake Marion
+    wikidata: Q2223479
+    why: >
+      Below the Congaree's meeting with the Wateree (Wikidata's Congaree mouth and Santee source points)
+      the river is the Santee; the line runs on 22 km to Lake Marion, whose centreline it continues as
+      (relinked above).
+    checked: 2026-10-14
+  - ne_id: 1159115577
+    name: "Bow: the South Saskatchewan line's first part"
+    piece: [-116.422, 51.667]     # the part's upper end, 6.9 km from Wikidata's Bow source point
+    wikidata: Q895385
+    why: >
+      This part of Natural Earth's South Saskatchewan line (526 km) runs from the Bow's source (Wikidata,
+      -116.492, 51.712) past Banff and Calgary to the Bow's meeting with the Oldman, 2 km from its end,
+      where the South Saskatchewan begins (Wikidata's source point, 0.6 km from the line). It is the Bow
+      (Q895385, 34 sitelinks, 587 km stated).
+    checked: 2026-10-14
+  - ne_id: 1159114515
+    name: Dezadeash (Natural Earth's Alsek above the Kaskawulsh)
+    at: [-137.8053, 60.6493]      # Wikidata's Kaskawulsh mouth point, 2.7 km from the line (the Alsek source point is 3.0 km)
+    piece: [-137.0, 61.227]       # the line's own upper end
+    wikidata: Q15109355
+    why: >
+      The Alsek begins where the Dezadeash meets the Kaskawulsh (Wikidata's Alsek source point, 0.4 km
+      from the Kaskawulsh's mouth point). The line runs 84 km up the Dezadeash (Q15109355, 6 sitelinks,
+      mouth the Alsek; its one point lies at the confluence, 2.6 km from the line).
+    checked: 2026-10-14
+  - ne_id: 1159117111
+    name: Amisk (Natural Earth's Beaver above the Amisk's mouth)
+    at: [-111.7711, 54.4644]      # Wikidata's Amisk point, 0.2 km from the line
+    piece: [-112.741, 54.4]       # the line's own upper end
+    wikidata: Q4746818
+    why: >
+      The Beaver rises at Beaver Lake (Wikidata's source point, 28 km from the line). The line's first
+      95 km are the Amisk (Q4746818, 7 sitelinks, mouth the Beaver, 105 km stated): its source point
+      lies 0.9 km from the line and its other point, where it joins the Beaver, 0.2 km.
+    checked: 2026-10-14
+  - ne_id: 1159124459
+    name: "Green: a part of Natural Earth's Wind line"
+    piece: [-109.746, 43.237]     # the part's south-eastern end
+    wikidata: Q952429
+    why: >
+      This 20 km part of the Wind line lies in the upper Green River valley, from 11 km from Wikidata's
+      Green source point (-109.672, 43.154) to where Natural Earth's Green line starts (-109.908,
+      43.369): it is the Green's first stretch, which flows north-west before turning south.
+    checked: 2026-10-14
+  - ne_id: 1159124459
+    name: Bighorn (Natural Earth's Wind below the Wedding of the Waters)
+    at: [-108.2137, 43.5811]      # Wikidata's Wind mouth point, 2.0 km from the line
+    piece: [-107.897, 44.163]     # the line's own lower end, where Natural Earth's Bighorn line starts
+    wikidata: Q859686
+    why: >
+      Below the Wind River Canyon the Wind becomes the Bighorn (the Wedding of the Waters; Wikidata's
+      Wind mouth point). The line runs on 20 km down the Bighorn to where its Bighorn line starts.
+    checked: 2026-10-14
+  - ne_id: 1159124615
+    name: "Bavispe: the Yaqui line's first part"
+    piece: [-109.21, 30.831]      # the part's upper end, where the Bavispe and Batepito lines meet
+    wikidata: Q4873719
+    why: >
+      The Yaqui is formed by the Bavispe and the Aros at Wikidata's Bavispe point (-109.239, 29.530),
+      2.0 km from the line. Above it Natural Earth's Yaqui line runs north up the Bavispe, through the
+      La Angostura reservoir, to where its Bavispe line (which draws the river's upper, north-flowing
+      course) ends. This part is 40 km.
+    checked: 2026-10-14
+  - ne_id: 1159124615
+    name: Bavispe (Natural Earth's Yaqui above the Aros)
+    at: [-109.2389, 29.5297]      # Wikidata's Bavispe point
+    piece: [-109.369, 30.442]     # the part's upper end, at the La Angostura reservoir
+    wikidata: Q4873719
+    why: The Bavispe's last 118 km, below the La Angostura reservoir; see the entry above.
+    checked: 2026-10-14
+  - ne_id: 1159124601
+    name: "Bavispe: the Yaqui's La Angostura centreline"
+    piece: [-109.362, 30.562]     # the part's upper end
+    wikidata: Q4873719
+    why: The 14 km lake centreline across the La Angostura reservoir, on the Bavispe; see above.
+    checked: 2026-10-14
+  - ne_id: 1159114597
+    name: Nabesna (Natural Earth's Tanana above the Chisana)
+    at: [-141.8644, 63.0492]      # Wikidata's Tanana source point (the Nabesna's mouth point), 0.1 km from the line
+    piece: [-142.022, 62.027]     # the line's own upper end
+    wikidata: Q1961991
+    why: >
+      The Tanana begins where the Nabesna meets the Chisana. The line's first 146 km run up the Nabesna
+      (Q1961991, 9 sitelinks, 117 km stated) towards its source point (-142.85, 62.169).
+    checked: 2026-10-14
+  - ne_id: 1159126187
+    name: Tygart Valley (Natural Earth's Monongahela above Fairmont)
+    at: [-80.1528, 39.4647]       # Wikidata's Monongahela source point (the Tygart Valley's mouth), 0.8 km from the line
+    piece: [-80.046, 38.547]      # the line's own upper end
+    wikidata: Q2462596
+    why: >
+      The Monongahela begins at Fairmont where the Tygart Valley meets the West Fork. The line's first
+      133 km run up the Tygart Valley River (Q2462596, 5 sitelinks); its source point lies 10 km from the
+      line's upper end.
+    checked: 2026-10-14
+  - ne_id: 1159127499
+    name: Pemigewasset (Natural Earth's Merrimack above Franklin)
+    at: [-71.6483, 43.4357]       # Wikidata's Merrimack source point (the Pemigewasset's mouth), 1.2 km from the line
+    piece: [-71.412, 44.134]      # the line's own upper end
+    wikidata: Q1748474
+    why: >
+      The Merrimack begins at Franklin where the Pemigewasset meets the Winnipesaukee. The line's first
+      96 km run up the Pemigewasset (Q1748474, 8 sitelinks, 105 km stated) and its East Branch.
+    checked: 2026-10-14
+  - ne_id: 1159128497
+    name: Kankakee (Natural Earth's Illinois above the Des Plaines)
+    at: [-88.2603, 41.3936]       # Wikidata's Illinois source point, 0.2 km from the line
+    piece: [-87.845, 41.095]      # the line's own upper end, where Natural Earth's Kankakee line ends
+    wikidata: Q8642
+    why: >
+      The Illinois begins where the Kankakee meets the Des Plaines (Wikidata's Illinois source point and
+      Kankakee point, 0.4 km apart). The line's first 52 km run up the Kankakee to where its Kankakee
+      line ends.
+    checked: 2026-10-14
+  - ne_id: 1159122039
+    name: Silver Bow Creek (Natural Earth's Clark Fork above Warm Springs)
+    at: [-112.7712, 46.1869]      # Wikidata's Clark Fork source point, 0.4 km from the line
+    piece: [-112.514, 45.806]     # the line's own upper end, south of Butte
+    wikidata: Q18358731
+    why: >
+      The Clark Fork begins near Warm Springs where Silver Bow Creek meets Warm Springs Creek. The line's
+      first 64 km run up Silver Bow Creek (Q18358731, one sitelink; its one point lies at the
+      confluence) past Butte.
+    checked: 2026-10-14
+  - ne_id: 1159117559
+    name: Double Mountain Fork Brazos (Natural Earth's Brazos above the Salt Fork)
+    at: [-100.0104, 33.2687]      # Wikidata's Brazos source point, 1.6 km from the line
+    piece: [-100.501, 32.905]     # the line's own upper end, where Natural Earth's Double Mountain Fork line ends
+    wikidata: Q5299851
+    why: >
+      The Brazos begins where the Double Mountain Fork meets the Salt Fork. The line's first 81 km run up
+      the Double Mountain Fork to where its own Double Mountain Fork line ends.
+    checked: 2026-10-14
+  - ne_id: 1159119701
+    name: "Prairie Dog Town Fork: the Red River line's first part"
+    piece: [-100.899, 34.637]     # the part's upper end, where Natural Earth's Prairie Dog Town Fork line ends
+    wikidata: Q7237856
+    why: >
+      This part of the Red River line (91 km) runs from where Natural Earth's Prairie Dog Town Fork line
+      ends down to Wikidata's Red River source point (-99.965, 34.576), where the Prairie Dog Town
+      Fork's mouth point lies (0.2 km apart): it is the Prairie Dog Town Fork's lower course.
+    checked: 2026-10-14
+  - ne_id: 1159111543
+    name: "Saskatchewan: the lake centreline across Lake Winnipeg"
+    piece: [-97.914, 53.519]      # the part's eastern end, in Lake Winnipeg
+    wikidata: null
+    why: >
+      This part of the Saskatchewan's lake centreline (98 km) runs from Grand Rapids, 0.8 km from
+      Wikidata's mouth point (-99.256, 53.185), across Lake Winnipeg. Rivers end where they enter a lake
+      (ADR 0009, stage 5).
+    checked: 2026-10-14
+  - ne_id: 1159115901
+    name: "Nelson: the lake centreline in Lake Winnipeg"
+    at: [-97.8643, 53.6977]       # Wikidata's Nelson source point, 0.4 km from the line
+    piece: [-97.914, 53.519]      # the part's end in Lake Winnipeg
+    wikidata: null
+    why: The Nelson's lake centreline runs on 21 km into Lake Winnipeg above its source; dropped.
+    checked: 2026-10-14
+  - ne_id: 1159115475
+    name: "Winnipeg: the lake centreline into Lake Winnipeg"
+    piece: [-96.598, 50.979]      # the part's end in Lake Winnipeg
+    wikidata: null
+    why: >
+      This part (46 km) starts 2 km from Wikidata's Winnipeg River mouth point (-96.320, 50.632) and runs
+      across Traverse Bay of Lake Winnipeg; dropped.
+    checked: 2026-10-14
+  - ne_id: 1159115475
+    name: "Winnipeg: the lake centreline across Lake of the Woods"
+    at: [-94.5242, 49.7717]       # Wikidata's Winnipeg River source point at Kenora, 1.3 km from the line
+    piece: [-94.713, 48.863]      # the part's southern end, at the Rainy River's mouth
+    wikidata: null
+    why: The 117 km across Lake of the Woods, above the Winnipeg River's source; dropped.
+    checked: 2026-10-14
+  - ne_id: 1159112767
+    name: "Thelon: the lake centreline across Baker Lake"
+    at: [-96.0764, 64.275]        # Wikidata's Thelon mouth point, 1.0 km from the line
+    piece: [-94.225, 64.076]      # the part's eastern end, at Baker Lake's outlet
+    wikidata: null
+    why: The 103 km across Baker Lake below the Thelon's mouth; dropped.
+    checked: 2026-10-14
+  - ne_id: 1159112783
+    name: "Thelon: the part below Baker Lake"
+    piece: [-93.766, 63.993]      # the part's eastern end, at Chesterfield Inlet
+    wikidata: null
+    why: >
+      This 24 km part runs from Baker Lake's outlet towards Chesterfield Inlet, below the Thelon's mouth
+      in Baker Lake (Wikidata); dropped.
+    checked: 2026-10-14
+  - ne_id: 1159117649
+    name: "Mackenzie: the lake centreline across Great Slave Lake"
+    at: [-117.3477, 61.1936]      # Wikidata's Mackenzie source point, 0.2 km from the line
+    piece: [-113.704, 61.246]     # the line's eastern end, at the Slave River's mouth
+    wikidata: null
+    why: >
+      The Mackenzie's lake centreline runs 215 km across Great Slave Lake from the Slave's mouth to the
+      Mackenzie's source; dropped. The last 22 km, below the source, stay.
+    checked: 2026-10-14
+  - ne_id: 1159114727
+    name: "Cat: a part of Natural Earth's Albany line"
+    piece: [-91.418, 51.069]
+    wikidata: Q19460889
+    why: >
+      Natural Earth's Albany line has six parts. The longest (772 km) starts at Lake St. Joseph's outlet,
+      2.5 km from Wikidata's Albany source point (-90.222, 51.194). The five others (89 km), with the
+      Albany's lake centrelines, run north-west from Lake St. Joseph through lakes towards Wikidata's
+      Cat River source point (-91.792, 52.027, 13 km from the line): they are the Cat River (Q19460889,
+      5 sitelinks, 225 km stated, mouth Lake St. Joseph). This part 12 km.
+    checked: 2026-10-14
+  - ne_id: 1159114727
+    name: "Cat: a part of Natural Earth's Albany line"
+    piece: [-91.893, 51.487]
+    wikidata: Q19460889
+    why: See the first Cat entry above (3 km).
+    checked: 2026-10-14
+  - ne_id: 1159114727
+    name: "Cat: a part of Natural Earth's Albany line"
+    piece: [-92.299, 51.974]
+    wikidata: Q19460889
+    why: See the first Cat entry above (25 km).
+    checked: 2026-10-14
+  - ne_id: 1159114727
+    name: "Cat: a part of Natural Earth's Albany line"
+    piece: [-91.929, 51.892]
+    wikidata: Q19460889
+    why: See the first Cat entry above (17 km).
+    checked: 2026-10-14
+  - ne_id: 1159114727
+    name: "Cat: a part of Natural Earth's Albany line"
+    piece: [-91.782, 51.336]
+    wikidata: Q19460889
+    why: See the first Cat entry above (32 km).
+    checked: 2026-10-14
+  - ne_id: 1159114709
+    name: "Albany's lake centreline: the part across Lake St. Joseph"
+    piece: [-90.417, 51.093]      # the part's eastern end, at the Albany's start
+    wikidata: null
+    why: >
+      This part (71 km) lies along Lake St. Joseph, between the Cat's mouth and the Albany's source;
+      dropped. The rest of the row is relinked to the Cat (above).
+    checked: 2026-10-14
+  - ne_id: 1159115457
+    name: "Seine: a part of Natural Earth's Rainy line"
+    piece: [-90.503, 49.329]      # the part's north-eastern end
+    wikidata: Q1570490
+    why: >
+      Natural Earth's Rainy line has three parts. The longest (128 km) is the Rainy River from Rainy
+      Lake's outlet at International Falls (Wikidata's source point, 0.5 km away) to Lake of the Woods.
+      The two others and a lake centreline run east from Rainy Lake towards Lac des Mille Lacs: the Seine
+      River (Q1570490, 6 sitelinks, 209 km stated), whose mouth point (-92.822, 48.666) lies 3.4 km from
+      their western end and whose source point (-90.730, 48.979) 7.9 km from the line; the line's head
+      may run up its tributary the Firesteel (not resolved). This part 97 km.
+    checked: 2026-10-14
+  - ne_id: 1159115457
+    name: "Seine: a part of Natural Earth's Rainy line"
+    piece: [-91.629, 48.865]      # the part's eastern end
+    wikidata: Q1570490
+    why: See the entry above (101 km).
+    checked: 2026-10-14
+  - ne_id: 1159115437
+    name: "Rainy's lake centreline: the part across Rainy Lake"
+    piece: [-93.382, 48.616]      # the part's western end, at the Rainy River's start
+    wikidata: null
+    why: >
+      This part (45 km) crosses Rainy Lake from the Seine's mouth to the Rainy River's source; dropped.
+      The other part, on the Seine's course, is relinked to the Seine (above).
+    checked: 2026-10-14
+  - ne_id: 1159125987
+    name: "Ashuapmushuan: the Saguenay line's first part"
+    piece: [-73.043, 50.713]      # the part's upper end
+    wikidata: Q744605
+    why: >
+      The Saguenay flows out of Lac Saint-Jean at Alma. This part of its line (296 km) comes from the
+      north-west into the lake near Saint-Félicien, 5.9 km from Wikidata's Ashuapmushuan mouth point
+      (-72.333, 48.618): it is the Ashuapmushuan (Q744605, 7 sitelinks, 193 km stated, mouth Lac
+      Saint-Jean).
+    checked: 2026-10-14
+  - ne_id: 1159112711
+    name: "Tipitapa: a part of Natural Earth's San Juan line"
+    piece: [-86.105, 12.208]      # the part's western end, at Lake Managua
+    wikidata: Q2179274
+    why: >
+      This 30 km part of Natural Earth's Río San Juan line runs from Lake Managua to Lake Nicaragua, 1.2
+      km from Wikidata's one Tipitapa point (-85.880, 12.090): it is the Tipitapa (Q2179274, 10
+      sitelinks, mouth Lake Nicaragua). The San Juan flows out of Lake Nicaragua at San Carlos.
+    checked: 2026-10-14
+  - ne_id: 1159113197
+    name: "Rivière des Rochers: a part of Natural Earth's Athabasca line"
+    piece: [-111.411, 59.005]     # the part's northern end, where the Peace and Slave lines meet
+    wikidata: Q22415923
+    why: >
+      This 34 km part runs from Lake Athabasca's outlet north to the Peace: it is the Rivière des
+      Rochers (Q22415923, 6 sitelinks, mouth the Slave), whose one point lies 2.2 km from it, near its
+      northern end. The Athabasca ends in Lake Athabasca.
+    checked: 2026-10-14
+  - ne_id: 1159126087
+    name: "Cooper: the Diversion Canal"
+    piece: [-80.155, 33.402]      # the part's western end, at Lake Marion
+    wikidata: null
+    why: >
+      This 8 km part of the Cooper line, from Lake Marion to Lake Moultrie, is the Diversion Canal of
+      the Santee Cooper project, not the Cooper; dropped.
+    checked: 2026-10-14
+  - ne_id: 1159118427
+    name: "Keuka Lake outlet: a part of the unnamed Seneca line"
+    piece: [-77.065, 42.651]      # the part's western end, at Penn Yan
+    wikidata: null
+    why: The 12 km part from Penn Yan to Seneca Lake is the Keuka Lake outlet, not the Seneca; dropped.
+    checked: 2026-10-14
+  - ne_id: 1159118427
+    name: Oswego (the unnamed Seneca line below Three Rivers)
+    at: [-76.2806, 43.2014]       # Wikidata's Oswego source point (and Seneca point), 0.6 km from the line
+    piece: [-76.517, 43.477]      # the line's own lower end, at Oswego
+    wikidata: Q2036553
+    why: >
+      Below Three Rivers, where the Seneca meets the Oneida, the river is the Oswego (Q2036553, 10
+      sitelinks, 37 km stated), whose mouth point lies 1.3 km from the line's end.
+    checked: 2026-10-14
+  - ne_id: 1159114403
+    name: "Fond du Lac's lake centreline: the part across Lake Athabasca"
+    piece: [-111.016, 58.691]     # the part's western end, at Lake Athabasca's outlet
+    wikidata: null
+    why: >
+      This part (290 km) crosses Lake Athabasca from the Fond du Lac's mouth to the lake's outlet. Rivers
+      end where they enter a lake; dropped.
+    checked: 2026-10-14
+  - ne_id: 1730008699
+    name: "A part of the unnamed lake centreline above the Thelon's source"
+    piece: [-106.404, 62.759]     # the part's north-eastern end
+    wikidata: null
+    why: This 42 km part runs north-east from the Thelon's source point (0.7 km away), above it; dropped.
+    checked: 2026-10-14
+  - ne_id: 1159119415
+    name: "Mégiscane: a part of Natural Earth's Bell line"
+    piece: [-76.188, 48.568]      # the part's eastern end
+    wikidata: Q2155719
+    why: >
+      Natural Earth's Bell line (river and lake rows, 445 km against 240 km stated) has the Bell from Lac
+      Parent north to Lake Matagami (160 km and Lac Parent's centreline) and, east of Lac Parent, a chain
+      of parts that starts at Wikidata's Mégiscane mouth point (-77.140, 48.480, 0.8 km from it) and passes
+      2.8 km from its source point (-75.664, 48.121): the Rivière Mégiscane (Q2155719, 6 sitelinks, 230 km
+      stated, mouth Lac Parent). The Bell's own upper course, from its source south of Lac Parent
+      (-77.300, 48.311), is not drawn. This part 110 km.
+    checked: 2026-10-14
+  - ne_id: 1159119415
+    name: "Mégiscane: a part of Natural Earth's Bell line"
+    piece: [-75.735, 48.026]
+    wikidata: Q2155719
+    why: See the first Mégiscane entry above (65 km).
+    checked: 2026-10-14
+  - ne_id: 1159119415
+    name: "Mégiscane: a part of Natural Earth's Bell line"
+    piece: [-75.763, 48.438]
+    wikidata: Q2155719
+    why: See the first Mégiscane entry above (7 km).
+    checked: 2026-10-14
+  - ne_id: 1159119415
+    name: "Mégiscane: a part of Natural Earth's Bell line"
+    piece: [-75.958, 48.611]
+    wikidata: Q2155719
+    why: See the first Mégiscane entry above (11 km).
+    checked: 2026-10-14
+  - ne_id: 1159119397
+    name: "Mégiscane: a part of Natural Earth's Bell line"
+    piece: [-75.634, 48.513]
+    wikidata: Q2155719
+    why: See the first Mégiscane entry above (a lake centreline part, 6 km).
+    checked: 2026-10-14
+  - ne_id: 1159119397
+    name: "Mégiscane: a part of Natural Earth's Bell line"
+    piece: [-76.088, 48.576]
+    wikidata: Q2155719
+    why: See the first Mégiscane entry above (a lake centreline part, 9 km).
+    checked: 2026-10-14
+  - ne_id: 1159119397
+    name: "Mégiscane: a part of Natural Earth's Bell line"
+    piece: [-75.763, 48.438]
+    wikidata: Q2155719
+    why: See the first Mégiscane entry above (a lake centreline part, 37 km).
+    checked: 2026-10-14
+  - ne_id: 1159124509
+    name: Kazan (the unnamed Kunwak line below the Kunwak's mouth)
+    at: [-97.0536, 63.6583]       # Wikidata's Kunwak mouth point, 0.2 km from the line
+    piece: [-96.952, 63.637]      # the part's eastern end
+    wikidata: Q719436
+    why: The line runs on 6 km below the Kunwak's mouth, along the Kazan.
+    checked: 2026-10-14
+  - ne_id: 1159112819
+    name: "Dubawnt: a part of the unnamed Kazan line"
+    piece: [-103.717, 60.952]
+    wikidata: Q1163523
+    why: >
+      Four parts of this unnamed line, with its lake centrelines, run north from Wholdaia Lake to Dubawnt
+      Lake: the Dubawnt's upper course (Q1163523, 858 km stated; Wikidata has no point on it, only
+      its mouth at the Thelon and a point at its head, 202 km from the line). Each part goes to the
+      Dubawnt. This part 53 km.
+    checked: 2026-10-14
+  - ne_id: 1159112819
+    name: "Dubawnt: a part of the unnamed Kazan line"
+    piece: [-103.22, 61.681]
+    wikidata: Q1163523
+    why: See the first Dubawnt entry above (19 km).
+    checked: 2026-10-14
+  - ne_id: 1159112819
+    name: "Dubawnt: a part of the unnamed Kazan line"
+    piece: [-102.919, 62.319]
+    wikidata: Q1163523
+    why: See the first Dubawnt entry above (14 km).
+    checked: 2026-10-14
+  - ne_id: 1159112819
+    name: "Dubawnt: a part of the unnamed Kazan line"
+    piece: [-102.035, 62.925]
+    wikidata: Q1163523
+    why: See the first Dubawnt entry above (41 km).
+    checked: 2026-10-14
+  - ne_id: 1159112819
+    name: "A part of the unnamed Kazan line between the two rivers"
+    piece: [-101.831, 62.52]
+    wikidata: null
+    why: >
+      This 25 km part runs south-west from Dubawnt Lake's southern shore. HydroRIVERS has a stream
+      there (6,400 km² upstream) flowing north into Dubawnt Lake: a side stream of the Dubawnt's lake,
+      not its main course, and no Wikidata item for it was found. Dropped.
+    checked: 2026-10-14
+  - ne_id: 1159112807
+    name: "A part of the unnamed Dubawnt lake centreline towards the Kazan"
+    piece: [-101.526, 62.664]
+    wikidata: null
+    why: The lake centreline part across Dubawnt Lake that leads to the part dropped above; dropped.
+    checked: 2026-10-14
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)
@@ -3207,6 +4195,46 @@ drop:
       55 km. The line is dropped; the Angrapa and the Pissa are traced from HydroRIVERS
       (river_gapfill.yaml). The Gołdapa is not drawn (too few sitelinks, as any other).
     checked: 2026-10-07
+  # North America (2026-10-14).
+  - ne_id: 1159114297
+    name: Panama Canal
+    why: A canal, not a river (Q7350). Natural Earth draws it in its rivers layer, from the Pacific to Gatun Lake.
+    checked: 2026-10-14
+  - ne_id: 1159114277
+    name: Panama Canal (lake centreline)
+    why: The same canal's centreline across Gatun Lake.
+    checked: 2026-10-14
+  - ne_id: 1159119473
+    name: Red River of the North (lake centreline across Lake Winnipeg)
+    why: >
+      A 374 km lake centreline along Lake Winnipeg from the Red River of the North's mouth to the lake's
+      outlet, linked to the Red River of the South. Rivers end where they enter a lake (ADR 0009, stage 5).
+    checked: 2026-10-14
+  - ne_id: 1159122021
+    name: Clark Fork (lake centreline across Lake Pend Oreille)
+    why: >
+      A 37 km lake centreline across Lake Pend Oreille, below the Clark Fork's mouth (Wikidata's point,
+      1.2 km from it, 31 km from its western end) to where the Pend Oreille River leaves the lake.
+    checked: 2026-10-14
+  - ne_id: 1159125971
+    name: Saguenay (lake centreline across Lac Saint-Jean)
+    why: >
+      A 48 km lake centreline across Lac Saint-Jean, above the Saguenay, which flows out of the lake at
+      Alma.
+    checked: 2026-10-14
+  - ne_id: 1159113143
+    name: Klamath (lake centreline across Upper Klamath Lake)
+    why: >
+      A 29 km lake centreline across Upper Klamath Lake, above the Klamath's source (Wikidata's point,
+      -121.783, 42.191, below the lake's outlet at Klamath Falls); dropped. The Sprague's line ends at
+      the lake.
+    checked: 2026-10-14
+  - ne_id: 1159112699
+    name: Río San Juan (lake centreline across Lake Nicaragua)
+    why: >
+      A 166 km lake centreline across Lake Nicaragua, from the Tipitapa's mouth to San Carlos, where the
+      San Juan leaves the lake (its line starts 1.2 km away).
+    checked: 2026-10-14
 
 
 drawn_as:

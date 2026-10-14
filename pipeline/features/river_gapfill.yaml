@@ -7592,7 +7592,8 @@ rivers:
   # South America, stage 11 (ADR 0012): the Darién's two largest rivers, whose mouths are in Panama,
   # on no map's land. The owner's choice (2026-10-06): drawn on South America's map, which shows the
   # Darién highlands whole. Natural Earth draws neither. Since ADR 0014 their mouths are on North
-  # America's land; that map has no `hydrorivers` yet, so they are drawn on South America's only.
+  # America's land, and since North America's map reads South America's HydroRIVERS file (2026-10-14)
+  # they are drawn there too: on the map whose land their mouth is on, and on South America's (`also_on`).
   - wikidata: Q2516761
     name: Tuira River
     mouth: 60027206   # the basin's outlet to the Gulf of San Miguel at La Palma (10,779 km²)
@@ -10563,3 +10564,1679 @@ rivers:
       Wikidata's source point, 10.9 km outside this basin.) The line takes the larger branch upstream:
       149 km traced, 143 km drawn (Wikidata: 182 km), passing the town 1.3 km off; basin 4,016 km² (Wikidata: 4,550 km²).
 
+  # North America (2026-10-14): every Wikidata river with articles in 10 or more Wikipedias (Cebuano
+  # counted, as ADR 0012 stage 3) whose mouth is on North America's land and that no Natural Earth line
+  # on this map draws (the owner's cut-off, 2026-10-14). Mouth segments picked by script (the segment
+  # where the path down from Wikidata's source point passes nearest its mouth point; without a source
+  # point, the largest segment near the mouth point whose path upstream does not run along a drawn
+  # line) and by hand where noted; each trace checked on its preview image.
+  - wikidata: Q318435
+    name: "Detroit River"
+    mouth: 70513620
+    source: [-82.9263, 42.3548]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q794927
+    name: "Charles River"
+    mouth: 70504537
+    source: [-71.5119, 42.1928]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q643284
+    name: "Chicago River"
+    mouth: 70517971
+    source: [-87.6137, 41.8884]
+    note: >-
+      Not checked (held for the owner): HydroRIVERS has only a 5 km stub at the lakefront; the river
+      (reversed, canalized system) cannot be traced.
+  - wikidata: Q847785
+    name: "Colorado River"
+    mouth: 70819626
+    source: [-101.6968, 32.6580]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q286340
+    name: "Klondike River"
+    mouth: 80154464
+    source: [-136.5450, 64.2147]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q542965
+    name: "Los Angeles River"
+    mouth: 70725762
+    source: [-118.6018, 34.1952]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1092055
+    name: "Cimarron River"
+    mouth: 70664385
+    source: [-102.9866, 36.9067]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q284790
+    name: "Jefferson River"
+    mouth: 70397389
+    source: [-112.3375, 45.5617]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q777907
+    name: "Shenandoah River"
+    mouth: 70587271
+    source: [-78.1869, 38.9436]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1146724
+    name: "Cuyahoga River"
+    mouth: 70529449
+    source: [-81.1520, 41.4406]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2262
+    name: "Kootenay River"
+    mouth: 70277868
+    source_not_used: [-115.1791, 48.9951]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies on Lake Koocanusa near the Canada-United States border, partway
+      down the river; the trace takes the larger branch upstream from the mouth instead, up to the
+      Kootenay's head in Kootenay National Park.
+  - wikidata: Q217739
+    name: "Milk River"
+    mouth: 70321845
+    source: [-113.0195, 48.8555]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q815650
+    name: "Belize River"
+    mouth: 70914193
+    source: [-89.0802, 17.1784]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q940488
+    name: "St. Marys River"
+    mouth: 70394009
+    source: [-84.6112, 46.5056]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      The St. Marys from Lake Superior to Lake Huron; Wikidata states 15 km, but its source and mouth
+      points lie about 110 km apart along the river. The trace stops where HydroRIVERS enters Lake
+      Huron.
+  - wikidata: Q483607
+    name: "Anacostia River"
+    mouth: 70597919
+    source: [-76.9439, 38.9425]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q48245
+    name: "Artibonite River"
+    mouth: 70890643
+    note: >-
+      Not checked (held for the owner): Wikidata's source point (Dominican Republic) is outside the
+      basin HydroRIVERS gives the mouth; the trace takes the larger branch, which turns north
+      (Guayamouc?) — not confirmed.
+  - wikidata: Q605122
+    name: "Schuylkill River"
+    mouth: 70572185
+    source: [-76.1803, 40.6336]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1408661
+    name: "Chagres River"
+    mouth: 70980395
+    note: >-
+      Not checked (held for the owner): HydroRIVERS runs it into Gatun Lake and the Panama Canal; the
+      traced 75 km stop short of Wikidata's mouth, the lower course is not traced.
+  - wikidata: Q1470035
+    name: "Merced River"
+    mouth: 70634432
+    source: [-119.3474, 37.7008]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1514985
+    name: "Oldman River"
+    mouth: 70257287
+    source: [-114.7206, 50.1139]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q850119
+    name: "Red Deer River"
+    mouth: 70221498
+    source: [-116.0447, 51.5344]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1634730
+    name: "Ozama River"
+    mouth: 70898643
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1152278
+    name: "Little Colorado River"
+    mouth: 70663616
+    source: [-109.4568, 34.0042]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1468723
+    name: "Nueces River"
+    mouth: 70826559
+    source: [-100.0084, 29.9288]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q466699
+    name: "American River"
+    mouth: 70604268
+    source: [-121.1581, 38.7100]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q472849
+    name: "Cauto River"
+    mouth: 70878834
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1333499
+    name: "Rappahannock River"
+    mouth: 70616720
+    source: [-78.1108, 38.8784]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      stops where HydroRIVERS reaches the tidal estuary, 84 km above Wikidata's mouth point in
+      Chesapeake Bay.
+  - wikidata: Q1428859
+    name: "Flint River"
+    mouth: 70789618
+    source: [-84.4233, 33.6622]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      440 km drawn against 240 km stated: the trace runs from Wikidata's source point near Atlanta to
+      Lake Seminole, the Flint's whole course (English Wikipedia: 344 miles).
+  - wikidata: Q1969490
+    name: "Trinity River"
+    mouth: 70806440
+    source: [-96.8989, 32.7984]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q753931
+    name: "Atchafalaya River"
+    mouth: 70807755
+    source: [-91.7482, 31.0199]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      from the Old River outflow to Morgan City; HydroRIVERS stops 20 km short of Wikidata's mouth
+      point in Atchafalaya Bay.
+  - wikidata: Q1494095
+    name: "Hondo River"
+    mouth: 70898394
+    note: >-
+      Not checked (held for the owner): traced 262 km against 150 km stated, taking the larger branch
+      upstream into Guatemala (probably the Río Azul above where the Hondo begins); Wikidata has no
+      source point to stop at.
+  - wikidata: Q177627
+    name: "Smoky Hill River"
+    mouth: 70594918
+    source: [-102.5803, 38.9503]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q608969
+    name: "Little Bighorn River"
+    mouth: 70403437
+    source: [-107.6270, 45.0008]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q615246
+    name: "Tempisque River"
+    mouth: 70974569
+    note: >-
+      Not checked (held for the owner): 66 km traced against 144 km stated, from a mouth picked by
+      hand at the Gulf of Nicoya; the larger branch above it runs north-south and may be the Bebedero
+      or another tributary, not confirmed.
+  - wikidata: Q1108022
+    name: "St. Francis River"
+    mouth: 70704477
+    source: [-90.6761, 37.6823]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1124558
+    name: "Niobrara River"
+    mouth: 70494328
+    source: [-104.6472, 42.8208]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2048161
+    name: "Dulce River"
+    mouth: 70935415
+    source: [-89.0000, 15.6500]
+    source_by_hand: True
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      The Río Dulce flows out of Lake Izabal past Castillo de San Felipe; the trace starts there,
+      picked by hand, so it does not run on up through the lake into the Polochic (traced separately).
+  - wikidata: Q2067014
+    name: "Peel River"
+    mouth: 80068261
+    source: [-137.2546, 65.8535]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2231
+    name: "Hay River"
+    mouth: 80234047
+    source: [-119.0219, 58.0850]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q516393
+    name: "Neosho River"
+    mouth: 70673939
+    source: [-96.7442, 38.7894]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q927116
+    name: "Little Missouri River"
+    mouth: 70339743
+    source: [-104.9991, 44.5403]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q964437
+    name: "Neches River"
+    mouth: 70803060
+    source: [-95.7419, 32.5007]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1201857
+    name: "Yazoo River"
+    mouth: 70756927
+    source: [-90.1804, 33.5519]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1341271
+    name: "Salt River"
+    mouth: 70734318
+    source: [-110.2257, 33.7389]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1676970
+    name: "Virgin River"
+    mouth: 70656879
+    source: [-112.8486, 37.5200]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q59647
+    name: "Abitibi River"
+    mouth: 70225793
+    source: [-80.1668, 48.7740]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1410560
+    name: "Roe River"
+    mouth: 70341272
+    source: [-111.2294, 47.5336]
+    note: >-
+      Not checked (held for the owner): 61 m long (Wikidata 0.06 km); HydroRIVERS cannot draw it.
+  - wikidata: Q1852004
+    name: "Rock River"
+    mouth: 70530059
+    source: [-88.6447, 43.4739]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2030974
+    name: "Russian River"
+    mouth: 70608350
+    source: [-123.2383, 39.3833]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2126786
+    name: "White River"
+    mouth: 70468454
+    source: [-103.8372, 42.6861]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q264925
+    name: "Tárcoles River"
+    mouth: 70976999
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q271058
+    name: "Okanogan River"
+    mouth: 70320230
+    source: [-119.6117, 49.5036]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q391566
+    name: "Qu'Appelle River"
+    mouth: 70238783
+    source: [-106.4345, 50.9834]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q558645
+    name: "Gunnison River"
+    mouth: 70593959
+    source: [-106.8472, 38.6636]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q859274
+    name: "Big Sioux River"
+    mouth: 70501197
+    source: [-97.0426, 45.3216]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1042217
+    name: "Big Black River"
+    mouth: 70762512
+    source: [-89.1399, 33.6607]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1552614
+    name: "Guadalupe River"
+    mouth: 70821017
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2041614
+    name: "Ouachita River"
+    mouth: 70772349
+    source: [-94.3229, 34.6856]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2096785
+    name: "Powder River"
+    mouth: 70371934
+    source: [-106.5125, 43.6750]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2631071
+    name: "Sarstoon River"
+    mouth: 70934230
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q282052
+    name: "Maumee River"
+    mouth: 70523811
+    source: [-85.1322, 41.0828]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q487925
+    name: "Souris River"
+    mouth: 70267053
+    source: [-103.7011, 49.8153]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q866712
+    name: "Laramie River"
+    mouth: 70508947
+    source: [-105.8581, 40.6155]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q891080
+    name: "Boise River"
+    mouth: 70465967
+    source: [-115.6359, 43.7132]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q945954
+    name: "Penobscot River"
+    mouth: 70442115
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1273955
+    name: "Saint Louis River"
+    mouth: 70368951
+    source: [-91.8307, 47.5010]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1517486
+    name: "Noatak River"
+    mouth: 80082028
+    source: [-154.8936, 67.3789]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1551634
+    name: "Smoky River"
+    mouth: 80308163
+    source: [-119.1169, 53.1711]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1761189
+    name: "Santa Ana River"
+    mouth: 70728795
+    source: [-116.7717, 34.1500]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2748733
+    name: "Patapsco River"
+    mouth: 70588869
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q280507
+    name: "Rideau River"
+    mouth: 70415346
+    source: [-76.0044, 44.8919]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q630746
+    name: "Macal River"
+    mouth: 70920080
+    source: [-88.7672, 16.9558]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q749287
+    name: "Raritan River"
+    mouth: 70555805
+    source: [-74.6872, 40.5556]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q757914
+    name: "Attawapiskat River"
+    mouth: 70152112
+    source: [-87.5958, 52.1589]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q928157
+    name: "Bronx River"
+    mouth: 70547540
+    source: [-73.7726, 41.0699]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q943521
+    name: "Verdigris River"
+    mouth: 70673709
+    source: [-96.1669, 38.1522]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q944185
+    name: "Dajabón River"
+    mouth: 70886718
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1156321
+    name: "D River"
+    mouth: 70428718
+    source: [-124.0153, 44.9672]
+    note: >-
+      Not checked (held for the owner): 134 m long (Wikidata 0.134 km), shorter than one HydroRIVERS
+      segment.
+  - wikidata: Q1590346
+    name: "Pasión River"
+    mouth: 70928105
+    source: [-90.0311, 16.0111]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1751381
+    name: "San Antonio River"
+    mouth: 70820490
+    source: [-98.5087, 29.4117]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1807419
+    name: "Tuolumne River"
+    mouth: 70628536
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1861254
+    name: "Yakima River"
+    mouth: 70386053
+    source: [-121.3393, 47.3223]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1948509
+    name: "Suchiate River"
+    mouth: 70951117
+    source: [-91.9561, 15.1631]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2032449
+    name: "Polochic River"
+    mouth: 70940144
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2372327
+    name: "Elbow River"
+    mouth: 70219360
+    source: [-115.0061, 50.6422]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q268666
+    name: "Nass River"
+    mouth: 70088384
+    note: >-
+      Not checked (held for the owner): 382 km traced against 280 km stated; above the Bell-Irving's
+      mouth the larger branch may run up the Bell-Irving (north) rather than the Nass's own upper
+      course; not confirmed.
+  - wikidata: Q305408
+    name: "Skagit River"
+    mouth: 70309673
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      Wikidata source point lies 64 km west in the Fraser valley; the larger branch runs to Manning
+      Park, where the Skagit rises. Wikidata's source point lies 64 km west, in the Fraser valley; the
+      trace takes the larger branch, which rises in Manning Park as the Skagit does.
+  - wikidata: Q387103
+    name: "Deschutes River"
+    mouth: 70408435
+    source: [-121.7611, 43.9093]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q432641
+    name: "Patuxent River"
+    mouth: 70603980
+    source: [-77.1775, 39.3487]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      stops at the head of the Patuxent's tidal estuary, 40 km above Wikidata's mouth point.
+  - wikidata: Q455063
+    name: "Amargosa River"
+    mouth: 70663186
+    source: [-116.6887, 37.0722]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q846419
+    name: "Kenai River"
+    mouth: 80242328
+    source: [-149.8108, 60.4931]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1101503
+    name: "Clinch River"
+    mouth: 70672139
+    source: [-81.4615, 37.1415]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1236386
+    name: "Dolores River"
+    mouth: 70599168
+    source: [-107.8798, 37.7217]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1262279
+    name: "Sevier River"
+    mouth: 70594550
+    source: [-112.5007, 37.4997]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1275618
+    name: "Spokane River"
+    mouth: 70328264
+    source: [-117.1261, 47.6781]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1325962
+    name: "Gallatin River"
+    mouth: 70397238
+    source: [-110.8831, 44.8574]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1337358
+    name: "Kicking Horse River"
+    mouth: 70208031
+    source: [-116.3506, 51.4397]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1534710
+    name: "Sonora River"
+    mouth: 70817659
+    source: [-110.1800, 30.5900]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      HydroRIVERS takes it past Hermosillo to the coast near Bahía Kino, 40 km from Wikidata's mouth
+      point to the south.
+  - wikidata: Q1544647
+    name: "Green River"
+    mouth: 70621662
+    source: [-84.6372, 37.4456]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1546192
+    name: "Humber River"
+    mouth: 70470206
+    source: [-80.0039, 43.9433]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1631368
+    name: "Housatonic River"
+    mouth: 70537321
+    source: [-73.2511, 42.4336]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1742111
+    name: "Sixaola River"
+    mouth: 70978216
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2055835
+    name: "Passaic River"
+    mouth: 70549864
+    note: >-
+      Not checked (held for the owner): traced up the larger branch from Newark Bay (93 km against 129
+      km stated); above the Pompton's mouth the larger branch may be the Pompton, not the Passaic's
+      own upper course; not confirmed.
+  - wikidata: Q2193528
+    name: "Choluteca River"
+    mouth: 70963359
+    source: [-87.2273, 13.9571]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2430262
+    name: "White River"
+    mouth: 70609035
+    source: [-84.9325, 40.0794]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2628381
+    name: "Jordan River"
+    mouth: 70545652
+    source: [-111.8944, 40.3594]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2631101
+    name: "Aguán River"
+    mouth: 70933658
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3492681
+    name: "Patuca River"
+    mouth: 70935447
+    source: [-85.9991, 14.4504]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q270961
+    name: "Chilcotin River"
+    mouth: 70193030
+    source: [-124.8697, 52.7714]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q954870
+    name: "Don River"
+    mouth: 70469973
+    source: [-79.3821, 43.7968]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1138870
+    name: "Squamish River"
+    mouth: 70264330
+    note: >-
+      Not checked (held for the owner): 135 km traced against 80 km stated; the larger branch turns
+      north-west at the top, probably up the Elaho, and Wikidata has no source point to stop at.
+  - wikidata: Q1298091
+    name: "Lehigh River"
+    mouth: 70550738
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1408983
+    name: "Mopan River"
+    mouth: 70919561
+    source: [-89.2112, 16.9702]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1430047
+    name: "Nowitna River"
+    mouth: 80135145
+    source: [-155.5428, 63.5078]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1468104
+    name: "Matanuska River"
+    mouth: 80214289
+    source: [-147.4853, 61.7908]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1664161
+    name: "Innoko River"
+    mouth: 80196363
+    source: [-156.0303, 63.1476]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1787489
+    name: "Tongue River"
+    mouth: 70382080
+    source: [-107.4556, 44.8183]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1850466
+    name: "Yuna River"
+    mouth: 70891116
+    source: [-70.4181, 18.7878]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      HydroRIVERS reaches Samaná Bay 8 km north of Wikidata's mouth point.
+  - wikidata: Q1977371
+    name: "Nenana River"
+    mouth: 80144067
+    source: [-147.8003, 63.4953]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2065465
+    name: "North Canadian River"
+    mouth: 70684027
+    source: [-99.5018, 36.5889]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2114596
+    name: "Goascorán River"
+    mouth: 70961272
+    source: [-87.6971, 13.9642]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2146846
+    name: "Carson River"
+    mouth: 70576536
+    source: [-119.8231, 38.9909]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2154401
+    name: "Rio Minho"
+    mouth: 70910402
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2592558
+    name: "Almendares River"
+    mouth: 70860574
+    source: [-82.3670, 23.0212]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2599279
+    name: "Yampa River"
+    mouth: 70555045
+    source: [-106.8998, 40.1583]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2993598
+    name: "Washita River"
+    mouth: 70719195
+    source: [-99.1861, 35.5382]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q55262
+    name: "Pascagoula River"
+    mouth: 70795933
+    source: [-88.7303, 30.9824]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q147326
+    name: "Yaque del Sur"
+    mouth: 70901807
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q270484
+    name: "Kettle River"
+    mouth: 70300267
+    source: [-118.3119, 50.1153]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q514154
+    name: "Androscoggin River"
+    mouth: 70461260
+    source: [-71.0614, 44.7831]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q606566
+    name: "Licking River"
+    mouth: 70593487
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1099574
+    name: "Clearwater River"
+    mouth: 70380212
+    source: [-115.9824, 46.1457]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1124056
+    name: "Concord River"
+    mouth: 70497265
+    source: [-71.3584, 42.4651]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1326803
+    name: "Umpqua River"
+    mouth: 70468154
+    source: [-123.4461, 43.2681]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1422687
+    name: "Genesee River"
+    mouth: 70482484
+    source: [-77.7317, 41.8926]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1439158
+    name: "Fortymile River"
+    mouth: 80148655
+    note: >-
+      Not checked (held for the owner): 181 km traced against 97 km stated, up the larger branch (a
+      fork) in a loop; Wikidata has no source point, its points lie 20 km off.
+  - wikidata: Q1535751
+    name: "Mojave River"
+    mouth: 70692340
+    source: [-117.2373, 34.3414]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1758000
+    name: "Mystic River"
+    mouth: 70503975
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1888146
+    name: "Kaministiquia River"
+    mouth: 70310898
+    source: [-89.6293, 48.7067]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1964856
+    name: "Napa River"
+    mouth: 70617023
+    source: [-122.6206, 38.6644]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2042749
+    name: "Owyhee River"
+    mouth: 70465589
+    source: [-115.7417, 41.5046]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2343949
+    name: "Santa Cruz River"
+    mouth: 70751740
+    source: [-110.5879, 31.4545]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      HydroRIVERS loses the Santa Cruz in the desert north-west of Tucson; it stops 10 km from
+      Wikidata's mouth point on the Gila.
+  - wikidata: Q2411874
+    name: "Smith River"
+    mouth: 70517095
+    source: [-123.9678, 41.8478]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2748122
+    name: "Miami River"
+    mouth: 70844211
+    note: >-
+      Not checked (held for the owner): 9 km stated; HydroRIVERS runs it 197 km up Everglades canals.
+  - wikidata: Q3062302
+    name: "Naknek River"
+    mouth: 80285365
+    source: [-156.4236, 58.6844]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3083598
+    name: "Paz River"
+    mouth: 70959037
+    source: [-90.0369, 14.3683]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      HydroRIVERS reaches the Pacific 7 km east of Wikidata's mouth point.
+  - wikidata: Q11997691
+    name: "Reventazón River"
+    mouth: 70974384
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q8637
+    name: "Des Plaines River"
+    mouth: 70531519
+    source: [-88.0147, 42.6700]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q80363
+    name: "Rivière aux Feuilles"
+    mouth: 70014971
+    source: [-74.4368, 57.4297]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q176234
+    name: "Battle River"
+    mouth: 70159282
+    source: [-114.1447, 52.9492]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q246570
+    name: "Great Miami River"
+    mouth: 70591708
+    source: [-83.8758, 40.4678]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q268335
+    name: "Coal River"
+    mouth: 80269658
+    source: [-127.6783, 60.7436]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      49 km stated, but its source and mouth points are 175 km apart along the river; the stated
+      length is likely wrong.
+  - wikidata: Q270955
+    name: "Bulkley River"
+    mouth: 70082687
+    note: >-
+      Not checked (held for the owner): traced up the larger branch from Hazelton (307 km against 257
+      km stated); at Houston the larger branch is the Morice, so the trace's head runs south-west up
+      the Morice, not up the Bulkley's own course; a start point by hand would fix it.
+  - wikidata: Q493889
+    name: "Tijuana River"
+    mouth: 70752436
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q751663
+    name: "Duwamish River"
+    mouth: 70343886
+    source: [-122.2510, 47.4745]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q769539
+    name: "Escalante River"
+    mouth: 70635958
+    source: [-111.6830, 37.7653]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q979907
+    name: "Paria River"
+    mouth: 70646221
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q985244
+    name: "Roaring Fork River"
+    mouth: 70581401
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1069837
+    name: "Chena River"
+    mouth: 80136922
+    source: [-146.1792, 65.0550]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1418956
+    name: "Firehole River"
+    mouth: 70440856
+    source: [-110.8656, 44.3489]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1424101
+    name: "Tallapoosa River"
+    mouth: 70753970
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1444096
+    name: "Sweetwater River"
+    mouth: 70501066
+    source: [-109.0571, 42.6541]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1470734
+    name: "Youghiogheny River"
+    mouth: 70560655
+    source: [-79.4886, 39.2453]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1542869
+    name: "Grand River"
+    mouth: 70409426
+    source: [-102.2045, 45.7537]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1807373
+    name: "Sangamon River"
+    mouth: 70568316
+    source: [-88.7326, 40.4453]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1814459
+    name: "Restigouche River"
+    mouth: 70324446
+    source: [-67.4910, 47.6647]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      stops at the head of the Restigouche's estuary (Chaleur Bay), 34 km above Wikidata's mouth
+      point.
+  - wikidata: Q1894790
+    name: "Margaree River"
+    mouth: 70380475
+    source: [-61.0932, 46.3360]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2038996
+    name: "Rivière Yamaska"
+    mouth: 70391331
+    source: [-72.5069, 45.2764]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2180983
+    name: "Toa river"
+    mouth: 70880551
+    source: [-75.0653, 20.4606]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2258289
+    name: "York River"
+    mouth: 70638605
+    note: >-
+      Not checked (held for the owner): a tidal estuary (Pamunkey and Mattaponi to Chesapeake Bay)
+      that HydroRIVERS treats as sea; only a 3 km stub.
+  - wikidata: Q2331435
+    name: "Sarapiquí River"
+    mouth: 70972437
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2451378
+    name: "San Pedro River"
+    mouth: 70743852
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2467701
+    name: "Palouse River"
+    mouth: 70374250
+    source: [-116.4588, 46.9685]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2615286
+    name: "Animas River"
+    mouth: 70650257
+    source: [-107.5694, 37.9314]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3032434
+    name: "Pitt River"
+    mouth: 70281226
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3044525
+    name: "Walla Walla River"
+    mouth: 70392222
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      Wikidata's source point lies 32 km south, on the South Fork; the trace takes the larger branch.
+  - wikidata: Q3433623
+    name: "Annapolis River"
+    mouth: 70436043
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      stops at the head of the tidal Annapolis Basin, 13 km from Wikidata's mouth point. stops at the
+      head of the tidal Annapolis Basin, short of Wikidata's mouth point.
+  - wikidata: Q3433802
+    name: "St. Joseph River"
+    mouth: 70512439
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q94368
+    name: "Rivière Broadback"
+    mouth: 70207424
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q175816
+    name: "Trent River"
+    mouth: 70456475
+    source: [-77.9686, 44.2974]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q267278
+    name: "Dean River"
+    mouth: 70156165
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q430344
+    name: "New River"
+    mouth: 70900813
+    source: [-88.7476, 17.4725]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q455185
+    name: "Saginaw River"
+    mouth: 70472154
+    source: [-83.9661, 43.3872]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q598479
+    name: "New River"
+    mouth: 70740356
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      larger branch upstream from the Salton Sea into Mexicali; Wikidata's source point lies 22 km
+      off.
+  - wikidata: Q674618
+    name: "Sandusky River"
+    mouth: 70529959
+    source: [-82.7852, 40.7948]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q880496
+    name: "Black River"
+    mouth: 70906330
+    source: [-77.6833, 18.1896]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q880926
+    name: "Blackstone River"
+    mouth: 70518006
+    source: [-71.8042, 42.2420]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q903023
+    name: "Brazeau River"
+    mouth: 70152501
+    source: [-117.0606, 52.2325]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1050460
+    name: "Catawba River"
+    mouth: 70711996
+    source: [-82.2868, 35.6006]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      Ends at the Wateree Dam, where it becomes the Wateree (traced separately); HydroRIVERS runs on
+      down the Wateree.
+  - wikidata: Q1137567
+    name: "Little Tennessee River"
+    mouth: 70675184
+    source: [-83.4365, 34.9304]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1138229
+    name: "Cowlitz River"
+    mouth: 70391109
+    source: [-121.5851, 46.6779]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1162655
+    name: "Pembina River"
+    mouth: 80317855
+    source: [-117.0800, 52.9450]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1430710
+    name: "Paluxy River"
+    mouth: 70758590
+    source: [-98.0289, 32.3549]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1503538
+    name: "Mississippi River"
+    mouth: 70414675
+    note: >-
+      Not checked (held for the owner): Wikidata's source point lies 6.4 km outside the basin
+      HydroRIVERS gives; the larger branch runs west 267 km against 169 km stated.
+  - wikidata: Q1592419
+    name: "Heart River"
+    mouth: 70368281
+    source: [-103.3155, 46.9402]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1955484
+    name: "Musselshell River"
+    mouth: 70345794
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2219578
+    name: "San Gabriel River"
+    mouth: 70726136
+    source: [-117.7250, 34.3431]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2581283
+    name: "Williamson River"
+    mouth: 70502194
+    source: [-121.3400, 42.7042]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2618310
+    name: "Saline River"
+    mouth: 70597691
+    source: [-101.3772, 39.2222]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2691759
+    name: "McKenzie River"
+    mouth: 70455626
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2749928
+    name: "Caloosahatchee River"
+    mouth: 70836751
+    source: [-81.0920, 26.8370]
+    source_by_hand: True
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      HydroRIVERS links the Caloosahatchee to Lake Okeechobee and the Kissimmee above it; the trace
+      starts at the lake's outlet at Moore Haven, where the river begins, picked by hand.
+  - wikidata: Q2840071
+    name: "Cangrejal River"
+    mouth: 70935847
+    source: [-86.6904, 15.6657]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2886123
+    name: "St. Marys River"
+    mouth: 70789628
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3125487
+    name: "Hackensack River"
+    mouth: 70549658
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q4113728
+    name: "Solomon River"
+    mouth: 70596815
+    source: [-98.4333, 39.4731]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q4520798
+    name: "Shasta River"
+    mouth: 70520946
+    source: [-122.4350, 41.4033]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q5325229
+    name: "Eagle River"
+    mouth: 70578073
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q6468697
+    name: "Lackawanna River"
+    mouth: 70533279
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q7862224
+    name: "Térraba River"
+    mouth: 70981159
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q23016
+    name: "Tatshenshini River"
+    mouth: 80273401
+    source: [-136.6607, 59.8417]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q72063
+    name: "Seal River"
+    mouth: 70011099
+    source: [-97.8331, 58.7997]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q270109
+    name: "Quesnel River"
+    mouth: 70150063
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      the trace runs on through Quesnel Lake, the river's source, to a feeder above it.
+  - wikidata: Q270571
+    name: "Petitot River"
+    mouth: 80254793
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q270574
+    name: "Fort Nelson River"
+    mouth: 80272878
+    source: [-121.7508, 58.2839]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q270889
+    name: "Illecillewaet River"
+    mouth: 70219352
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q281221
+    name: "Little Saskatchewan River"
+    mouth: 70258204
+    source: [-100.2518, 50.7400]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q351963
+    name: "Adams River"
+    mouth: 70222502
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q474242
+    name: "Milwaukee River"
+    mouth: 70486567
+    source: [-88.2884, 43.7053]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q478303
+    name: "French Broad River"
+    mouth: 70670096
+    source: [-82.8387, 35.1426]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q594295
+    name: "Malheur River"
+    mouth: 70457588
+    source: [-118.6205, 44.1346]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q601302
+    name: "Rivière aux Outardes"
+    mouth: 70284161
+    source: [-70.5633, 52.0715]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q641592
+    name: "Alagnak River"
+    mouth: 80280533
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      the straight stretch is HydroRIVERS' path across a lake on its course.
+  - wikidata: Q750742
+    name: "Santa Clara River"
+    mouth: 70714232
+    source: [-118.3642, 34.4336]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q751638
+    name: "Buffalo Bayou"
+    mouth: 70806622
+    source: [-95.8255, 29.7677]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q813500
+    name: "Beaver River"
+    mouth: 70550605
+    source: [-80.3787, 40.9581]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q815836
+    name: "Belle Fourche River"
+    mouth: 70446176
+    source: [-105.7939, 43.6519]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q826196
+    name: "Alatna River"
+    mouth: 80093026
+    source: [-154.9776, 67.7322]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q827561
+    name: "Ameca"
+    mouth: 70877529
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q859238
+    name: "Big Sandy River"
+    mouth: 70609729
+    source: [-82.6015, 38.1181]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q885244
+    name: "Bloodvein River"
+    mouth: 70192309
+    source: [-94.3803, 51.2008]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q892784
+    name: "Bonnet Plume River"
+    mouth: 80109160
+    source: [-131.1731, 64.4117]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q900828
+    name: "Chemung River"
+    mouth: 70516133
+    note: >-
+      Not checked (held for the owner): the Chemung begins at Painted Post, where the Cohocton and the
+      Canisteo meet; Wikidata has no source point, and the trace runs on up the larger of the two; a
+      start point by hand would fix it.
+  - wikidata: Q930455
+    name: "Ivishak River"
+    mouth: 80041545
+    source: [-147.2786, 68.5736]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1099559
+    name: "Clearwater River"
+    mouth: 80304070
+    note: >-
+      Not checked (held for the owner): 432 km traced against 295 km stated; the larger branch near
+      the head turns north-east and may run up another stream; not confirmed.
+  - wikidata: Q1099571
+    name: "Clearwater River"
+    mouth: 70172601
+    source: [-116.2397, 51.7286]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1136667
+    name: "Tippecanoe River"
+    mouth: 70555177
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1160000
+    name: "Tug Fork"
+    mouth: 70616336
+    source: [-81.4350, 37.2772]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1184924
+    name: "Delta River"
+    mouth: 80152280
+    source: [-145.9483, 63.1539]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1186581
+    name: "San Jacinto River"
+    mouth: 70805939
+    source: [-95.1251, 30.0000]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      HydroRIVERS ends 15 km above Wikidata's mouth point, where the river enters Lake Houston and the
+      bay.
+  - wikidata: Q1332459
+    name: "Neponset River"
+    mouth: 70506837
+    source: [-71.2562, 42.0854]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1336214
+    name: "Wapiti River"
+    mouth: 80315365
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1419623
+    name: "Firth River"
+    mouth: 80040811
+    source: [-141.8919, 68.4778]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1431803
+    name: "Guadalupe River"
+    mouth: 70633053
+    source: [-121.8711, 37.2467]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1571301
+    name: "Soper River"
+    mouth: 80179710
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1594722
+    name: "Madawaska River"
+    mouth: 70414675
+    source: [-78.6322, 45.5644]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1778953
+    name: "Kokolik River"
+    mouth: 80038155
+    source: [-162.1625, 68.5058]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q1814230
+    name: "Cahabón River"
+    mouth: 70940199
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2169206
+    name: "Rouge River"
+    mouth: 70465788
+    source: [-79.4094, 43.9353]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2210898
+    name: "Saco River"
+    mouth: 70474596
+    source: [-71.4095, 44.2162]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2215316
+    name: "Salt Fork Arkansas River"
+    mouth: 70653592
+    source: [-99.3635, 37.1778]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2219431
+    name: "San Diego River"
+    mouth: 70748099
+    source: [-116.6500, 33.1192]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2277839
+    name: "Shelburne River"
+    mouth: 70453027
+    note: >-
+      Not checked (held for the owner): only 20 km traced against 53 km stated, through lake country;
+      not confirmed that the larger branch is the Shelburne's course.
+  - wikidata: Q2278535
+    name: "Sheyenne River"
+    mouth: 70358947
+    source: [-100.4979, 47.6961]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2310768
+    name: "Clackamas River"
+    mouth: 70415815
+    source: [-121.7964, 44.8214]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2328855
+    name: "Nazas River"
+    mouth: 70844433
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2332765
+    name: "San Pedro River"
+    mouth: 70910728
+    source: [-90.1685, 17.0473]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2741433
+    name: "Cheakamus River"
+    mouth: 70261612
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q2962885
+    name: "Chetco River"
+    mouth: 70508559
+    note: >-
+      Not checked (held for the owner): 53 km traced against 90 km stated, from a mouth picked near
+      Wikidata's one unqualified point; not confirmed that the trace reaches the coast at Brookings or
+      follows the main stem.
+  - wikidata: Q2963877
+    name: "Chippewa River"
+    mouth: 70446690
+    source: [-91.0780, 45.8903]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3294510
+    name: "Perdido River"
+    mouth: 70794857
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3433645
+    name: "Belly River"
+    mouth: 70262960
+    source: [-113.7468, 48.8417]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3433742
+    name: "Medina River"
+    mouth: 70813017
+    source: [-99.2553, 29.7961]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q3566675
+    name: "Wateree River"
+    mouth: 70726230
+    source: [-80.7000, 34.3360]
+    source_by_hand: True
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      The Wateree begins at the Wateree Dam, below which the Catawba (traced separately) takes the
+      name; the trace starts there, picked by hand.
+  - wikidata: Q4107580
+    name: "Verde River"
+    mouth: 70730617
+    source: [-112.4608, 34.8639]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q4458337
+    name: "Teton River"
+    mouth: 70462943
+    source: [-111.1544, 43.6105]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q4468443
+    name: "White River"
+    mouth: 70567229
+    source: [-107.6383, 39.9728]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q5158648
+    name: "Concho River"
+    mouth: 70773585
+    source: [-100.4165, 31.4543]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      Starts at San Angelo, where the North and South Concho meet (Wikidata point -100.416, 31.454,
+      qualified as the start of the river), so the trace does not run on up a fork.
+  - wikidata: Q5620912
+    name: "Los Esclavos River"
+    mouth: 70958321
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q5620930
+    name: "Moho River"
+    mouth: 70932587
+    source: [-89.2564, 16.2295]
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q7507308
+    name: "Sibun River"
+    mouth: 70915863
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q11103025
+    name: "Christina River"
+    mouth: 70576406
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q22639522
+    name: "Slims River"
+    mouth: 80228202
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q602176
+    name: "Chepo River"
+    mouth: 60016868
+    checked: 2026-10-14
+    checked_by: claude
+  - wikidata: Q773991
+    name: "Choptank River"
+    mouth: 70601457
+    source: [-75.7363, 39.0677]
+    checked: 2026-10-14
+    checked_by: claude
+    note: >-
+      stops at the head of the Choptank's tidal estuary, 29 km above Wikidata's mouth point.
