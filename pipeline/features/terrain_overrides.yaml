@@ -393,6 +393,53 @@ drop:
       A historical open area of Kazan, now part of the city (Russian Wikipedia: "историческая местность
       в Казани"), classed as a plain. A place in a city, not a landform.
     checked: 2026-10-07
+  # North America (ADR 0014): the review of all 168 features of the first build (2026-10-14).
+  - wikidata: Q5598634
+    name: Great American Desert
+    why: >
+      A 19th-century name, not a landform of today's map: English Wikipedia, "the term Great American
+      Desert was used in the 19th century to describe the part of North America east of the Rocky
+      Mountains to approximately the 100th meridian ... Today, the area is usually referred to as the
+      High Plains" (drawn). Its point (107 W, 30 N, in Chihuahua, Mexico) is a GeoNames record
+      (4005580) far from the plains the term named. As the Catalaunian Plains in Europe.
+    checked: 2026-10-14
+  - wikidata: Q3391022
+    name: LeBreton Flats
+    why: >
+      A neighbourhood of Ottawa (English Wikipedia: "a neighbourhood in Somerset Ward in central
+      Ottawa"; Wikidata: neighborhood and plain, 0.84 km²). A place in a city, not a landform (as
+      Ekebergsletta and Arsk Field in Europe).
+    checked: 2026-10-14
+  - wikidata: Q7989907
+    name: Westwood Plateau
+    why: >
+      A neighbourhood of Coquitlam, British Columbia (English Wikipedia: "a neighbourhood in the
+      northern region of Coquitlam", named for a motor racing circuit that stood there; Wikidata:
+      plateau and neighborhood). A place in a city, not a landform.
+    checked: 2026-10-14
+  - wikidata: Q5050170
+    name: Castle Island
+    why: >
+      A former island in the Hudson River in Albany, New York, now part of the port (English
+      Wikipedia: "a former island located in the city of Albany"; Wikidata: river island, former
+      island and plain). Not a plain.
+    checked: 2026-10-14
+  - wikidata: Q14691862
+    name: West Atchafalaya Floodway
+    why: >
+      A flood-control work (English Wikipedia: "a flood control structure of the Mississippi River and
+      Tributaries Project" in Louisiana), classed as a plain. A work of engineering, not a landform (as
+      the tailings of Pampa Pabellón in South America).
+    checked: 2026-10-14
+  - wikidata: Q5561153
+    name: Gilbert Plains
+    why: >
+      Wikidata describes a plain in Manitoba (GeoNames 5961069), but its only article besides
+      Cebuano's bot one is English Wikipedia's "Gilbert Plains (electoral district)", a former
+      provincial electoral division, which now redirects to the list of Manitoba's divisions. Nothing
+      describes the plain (as Eje Pampa in South America); Gilbert Plains is also a town and
+      municipality.
+    checked: 2026-10-14
 
 
 type:
@@ -657,6 +704,61 @@ type:
       Wikipedia call it "a chalk plateau in southern England". Added below.
     public_note: Wikidata classes this as calcareous grassland; English Wikipedia calls it a chalk plateau.
     checked: 2026-10-07
+  # North America (ADR 0014), review of 2026-10-14.
+  - wikidata: Q1366782
+    name: Escalante Desert
+    type: desert
+    why: >
+      Wikidata classes it as a plain and a desert; the plain is the more specific of our classes, so it
+      was shown as a plain. Its name says desert, its description is "desert plain", and English
+      Wikipedia calls it "a geographic Great Basin region and arid desert ecoregion" (as the Ḩismá
+      Desert in Asia).
+    public_note: Wikidata also classes this as a plain; it is an arid desert basin of the Great Basin.
+    checked: 2026-10-14
+  - wikidata: Q49590580
+    name: Fish Lake Hightop Plateau
+    type: plateau
+    why: >
+      Wikidata classes it as a plain only (a GeoNames import, 3,489 m); its labels say plateau, and
+      GMBA outlines it as Fish Lake Plateau (GMBA 16131, linked to the same item), a high plateau of
+      Utah's High Plateaus (as the Ob Plateau in Asia).
+    public_note: Wikidata classes this as a plain; its name says plateau, and it is one of Utah's High Plateaus.
+    checked: 2026-10-14
+  - wikidata: Q49611327
+    name: Uinkaret Plateau
+    type: plateau
+    why: >
+      Wikidata classes it as a plain only (a GeoNames import); its labels say plateau, and GMBA outlines
+      it as Uinkaret Plateau (GMBA 16137, linked to the same item), one of the plateaus north of the
+      Grand Canyon, between the Shivwits and Kanab plateaus (both drawn).
+    public_note: Wikidata classes this as a plain; its name says plateau, and it is one of the Grand Canyon's plateaus.
+    checked: 2026-10-14
+  - ne_id: 1730072927
+    name: Laurentides
+    type: plateau
+    why: >
+      Natural Earth classes its LES LAURENTIDES outline (462,120 km², 79.0-56.7 W, 45.4-53.1 N, Quebec
+      and southern Labrador; no Wikidata ID; Russian and Chinese names "Laurentian Mountains") as a
+      Plain. It is the upland of the Laurentians north of the St Lawrence, on the Canadian Shield:
+      English Wikipedia, "Laurentian Upland": "The Laurentian Upland (or Laurentian Highlands) is a
+      physiographic region which, when referred to as the 'Laurentian Region' or the Grenville
+      geological province, is recognized by Natural Resources Canada as one of five provinces of the
+      larger Canadian Shield". GMBA's Laurentian Mountains (GMBA 12550, 30,529 km²) cover 6% of it, so
+      it is not that range. Uplands are shown as plateaus, as the Kazakh Uplands in Asia.
+    public_note: Natural Earth classes this as a plain; it is the upland of the Laurentians, on the Canadian Shield.
+    checked: 2026-10-14
+  - wikidata: Q2459429
+    name: Tulare Lake
+    type: seasonal_lake
+    why: >
+      Wikidata classes it as a salt pan. English Wikipedia: "an ephemeral freshwater lake in the
+      southern San Joaquin Valley ... Historically, Tulare Lake was once the largest freshwater lake
+      west of the Mississippi River"; GeoNames 8224786 files it as an intermittent lake (LKI). Drained
+      for farming, it fills again in wet years (as Kaftar Lake in Asia).
+    public_note: >-
+      A seasonal lake of fresh water, not a salt flat. Drained for farming, it fills again in wet
+      years.
+    checked: 2026-10-14
 
 
 same:
@@ -710,6 +812,15 @@ same:
       coastal plain) has no Wikidata ID; Wikidata's Tihamah (coastal plain, 44 sitelinks) is the same
       plain and was drawn a second time as a point beside it. Asia map (ADR 0010, stage 5).
     checked: 2026-09-29
+  - wikidata: Q22640775
+    ne_id: 1730070787
+    name: Horn Plateau
+    why: >
+      Natural Earth's "Horn Plat." outline (7,353 km², 120.7-117.7 W, 62.0-62.6 N, Northwest
+      Territories) has no Wikidata ID; Wikidata's Horn Plateau (plateau and highland, stated area
+      6,500 km², GeoNames 5977125) is the same plateau, its point (119.25 W, 62.25 N) inside the
+      outline. It was drawn a second time as a point beside it. North America map (ADR 0014).
+    checked: 2026-10-14
 
 wikidata:
   - ne_id: 1159111113
@@ -1072,6 +1183,30 @@ name:
       (Q25081686, "Feneos basin", English alias "Feneos plain", one sitelink) is too little known to be
       drawn itself (fewer than 2 sitelinks), so this item stands for the plain under that name.
     checked: 2026-10-07
+  # North America (ADR 0014), review of 2026-10-14.
+  - wikidata: Q3401280
+    name: Sandhills
+    why: >
+      Its English label is the WWF ecoregion's, "Nebraska Sand Hills Mixed Grasslands"; the item is
+      classed plain and ecoregion, and its English article is "Sandhills (Nebraska)": "The Sandhills,
+      often written Sand Hills, is a region of mixed-grass prairie on grass-stabilized sand dunes in
+      north-central Nebraska". Its German label is "Sandhills" (as Blidinje in Europe).
+    checked: 2026-10-14
+  - wikidata: Q27772329
+    name: Mesa Central de Chiapas
+    why: >
+      Spanish label only, also Spanish Wikipedia's title: "La Mesa Central de Chiapas es una meseta
+      emplazada en México", in Chiapas. With no English or French label it had no name and was left
+      out; the label is used (as Meseta de Antioquia in South America).
+    checked: 2026-10-14
+  - ne_id: 1730073989
+    drop_langs: [ru, pt]
+    why: >
+      Natural Earth's CENTRAL LOWLAND outline (2,050,394 km², 107.1-74.5 W, 30.0-55.0 N, the interior
+      lowland of the United States and Canada) carries Scotland's names in two languages: Russian
+      "Среднешотландская низменность" (the Scottish Central Lowlands) and Portuguese "Vale Midland"
+      (the Midland Valley of Scotland). Left out of its names (as Chott el Fejej's Chinese).
+    checked: 2026-10-14
 
 
 coord:
@@ -1153,6 +1288,44 @@ hide_fact:
       Wikidata also gives the areas of the reserve's parts (forest 8, land 10 and water 1 km²); only its
       whole area is shown.
     checked: 2026-10-06
+  # North America (ADR 0014), review of 2026-10-14.
+  - wikidata: Q267267
+    name: Colorado Desert
+    hide: {area_km2: [28]}
+    why: >
+      Wikidata states the area as 28,000 with the unit kilometre (Q828224), a length, so the build
+      reads it as 28 km². English Wikipedia: "approximately 7 million acres (2,800,000 ha; 28,000
+      km2)". Unsourced in Wikidata.
+    public_note: >
+      Wikidata's stated area is entered in a unit of length and reads as 28 km², a thousandth of the
+      desert's (English Wikipedia gives about 28,000 km²), so it is not shown.
+    checked: 2026-10-14
+  - wikidata: Q1045112
+    name: Carrizo Plain
+    hide: {area_km2: [999]}
+    why: >
+      Wikidata's only area, 998.81 km² (imported from Azerbaijani Wikipedia), is that of the Carrizo
+      Plain National Monument: English Wikipedia, "The southern portion of the Carrizo Plain is within
+      the 246,812-acre (99,881 ha) Carrizo Plain National Monument". The plain is about 80 km long and
+      up to 24 km across. Hidden, as the Cerrado's World Heritage Site area in South America.
+    public_note: >
+      Wikidata's stated area, 999 km², is that of the Carrizo Plain National Monument, which covers
+      the south of the plain and the hills around, so it is not shown.
+    checked: 2026-10-14
+  - wikidata: Q3648230
+    name: Red Desert
+    hide: {elevation_m: [2056]}
+    why: >
+      Wikidata states 2,056 m and 6,745 ft (the same height), unsourced. The item is described as
+      "unincorporated community in Sweetwater County, Wyoming" and linked to GeoNames 5836212, the
+      settlement of Red Desert (class PPL, 108.12 W 41.65 N, 2,056 m); its point (108.29 W, 41.82 N) is
+      GeoNames' Red Desert Basin (5836213), and its English article is the desert's ("a
+      high-altitude desert and sagebrush steppe ... approximately 9,320 square miles"). The height is
+      the settlement's.
+    public_note: >
+      Wikidata's stated elevation, 2,056 m, is that of Red Desert, a settlement in the desert, so it is
+      not shown.
+    checked: 2026-10-14
 
 
 add:
