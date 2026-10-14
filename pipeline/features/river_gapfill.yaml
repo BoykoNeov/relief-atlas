@@ -10588,7 +10588,7 @@ rivers:
     source: [-87.6137, 41.8884]
     note: >-
       Not checked (held for the owner): HydroRIVERS has only a 5 km stub at the lakefront; the river
-      (reversed, canalized system) cannot be traced
+      (reversed, canalized system) cannot be traced.
   - wikidata: Q847785
     name: "Colorado River"
     mouth: 70819626
@@ -10675,7 +10675,7 @@ rivers:
     note: >-
       Not checked (held for the owner): Wikidata's source point (Dominican Republic) is outside the
       basin HydroRIVERS gives the mouth; the trace takes the larger branch, which turns north
-      (Guayamouc?) — not confirmed
+      (Guayamouc?) — not confirmed.
   - wikidata: Q605122
     name: "Schuylkill River"
     mouth: 70572185
@@ -10687,7 +10687,7 @@ rivers:
     mouth: 70980395
     note: >-
       Not checked (held for the owner): HydroRIVERS runs it into Gatun Lake and the Panama Canal; the
-      traced 75 km stop short of Wikidata's mouth, the lower course is not traced
+      traced 75 km stop short of Wikidata's mouth, the lower course is not traced.
   - wikidata: Q1470035
     name: "Merced River"
     mouth: 70634432
@@ -10740,12 +10740,18 @@ rivers:
     source: [-78.1108, 38.8784]
     checked: 2026-10-14
     checked_by: claude
+    note: >-
+      stops where HydroRIVERS reaches the tidal estuary, 84 km above Wikidata's mouth point in
+      Chesapeake Bay.
   - wikidata: Q1428859
     name: "Flint River"
     mouth: 70789618
     source: [-84.4233, 33.6622]
     checked: 2026-10-14
     checked_by: claude
+    note: >-
+      440 km drawn against 240 km stated: the trace runs from Wikidata's source point near Atlanta to
+      Lake Seminole, the Flint's whole course (English Wikipedia: 344 miles).
   - wikidata: Q1969490
     name: "Trinity River"
     mouth: 70806440
@@ -10758,13 +10764,16 @@ rivers:
     source: [-91.7482, 31.0199]
     checked: 2026-10-14
     checked_by: claude
+    note: >-
+      from the Old River outflow to Morgan City; HydroRIVERS stops 20 km short of Wikidata's mouth
+      point in Atchafalaya Bay.
   - wikidata: Q1494095
     name: "Hondo River"
     mouth: 70898394
     note: >-
       Not checked (held for the owner): traced 262 km against 150 km stated, taking the larger branch
       upstream into Guatemala (probably the Río Azul above where the Hondo begins); Wikidata has no
-      source point to stop at
+      source point to stop at.
   - wikidata: Q177627
     name: "Smoky Hill River"
     mouth: 70594918
@@ -10780,8 +10789,10 @@ rivers:
   - wikidata: Q615246
     name: "Tempisque River"
     mouth: 70974569
-    checked: 2026-10-14
-    checked_by: claude
+    note: >-
+      Not checked (held for the owner): 66 km traced against 144 km stated, from a mouth picked by
+      hand at the Gulf of Nicoya; the larger branch above it runs north-south and may be the Bebedero
+      or another tributary, not confirmed.
   - wikidata: Q1108022
     name: "St. Francis River"
     mouth: 70704477
@@ -10863,7 +10874,7 @@ rivers:
     mouth: 70341272
     source: [-111.2294, 47.5336]
     note: >-
-      Not checked (held for the owner): 61 m long (Wikidata 0.06 km); HydroRIVERS cannot draw it
+      Not checked (held for the owner): 61 m long (Wikidata 0.06 km); HydroRIVERS cannot draw it.
   - wikidata: Q1852004
     name: "Rock River"
     mouth: 70530059
@@ -11044,7 +11055,7 @@ rivers:
     source: [-124.0153, 44.9672]
     note: >-
       Not checked (held for the owner): 134 m long (Wikidata 0.134 km), shorter than one HydroRIVERS
-      segment
+      segment.
   - wikidata: Q1590346
     name: "Pasión River"
     mouth: 70928105
@@ -11088,8 +11099,10 @@ rivers:
   - wikidata: Q268666
     name: "Nass River"
     mouth: 70088384
-    checked: 2026-10-14
-    checked_by: claude
+    note: >-
+      Not checked (held for the owner): 382 km traced against 280 km stated; above the Bell-Irving's
+      mouth the larger branch may run up the Bell-Irving (north) rather than the Nass's own upper
+      course; not confirmed.
   - wikidata: Q305408
     name: "Skagit River"
     mouth: 70309673
@@ -11097,7 +11110,8 @@ rivers:
     checked_by: claude
     note: >-
       Wikidata source point lies 64 km west in the Fraser valley; the larger branch runs to Manning
-      Park, where the Skagit rises
+      Park, where the Skagit rises. Wikidata's source point lies 64 km west, in the Fraser valley; the
+      trace takes the larger branch, which rises in Manning Park as the Skagit does.
   - wikidata: Q387103
     name: "Deschutes River"
     mouth: 70408435
@@ -11110,6 +11124,8 @@ rivers:
     source: [-77.1775, 39.3487]
     checked: 2026-10-14
     checked_by: claude
+    note: >-
+      stops at the head of the Patuxent's tidal estuary, 40 km above Wikidata's mouth point.
   - wikidata: Q455063
     name: "Amargosa River"
     mouth: 70663186
@@ -11166,7 +11182,7 @@ rivers:
     checked_by: claude
     note: >-
       HydroRIVERS takes it past Hermosillo to the coast near Bahía Kino, 40 km from Wikidata's mouth
-      point to the south
+      point to the south.
   - wikidata: Q1544647
     name: "Green River"
     mouth: 70621662
@@ -11193,8 +11209,10 @@ rivers:
   - wikidata: Q2055835
     name: "Passaic River"
     mouth: 70549864
-    checked: 2026-10-14
-    checked_by: claude
+    note: >-
+      Not checked (held for the owner): traced up the larger branch from Newark Bay (93 km against 129
+      km stated); above the Pompton's mouth the larger branch may be the Pompton, not the Passaic's
+      own upper course; not confirmed.
   - wikidata: Q2193528
     name: "Choluteca River"
     mouth: 70963359
@@ -11241,7 +11259,7 @@ rivers:
     mouth: 70264330
     note: >-
       Not checked (held for the owner): 135 km traced against 80 km stated; the larger branch turns
-      north-west at the top, probably up the Elaho, and Wikidata has no source point to stop at
+      north-west at the top, probably up the Elaho, and Wikidata has no source point to stop at.
   - wikidata: Q1298091
     name: "Lehigh River"
     mouth: 70550738
@@ -11284,7 +11302,7 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      HydroRIVERS reaches Samaná Bay 8 km north of Wikidata's mouth point
+      HydroRIVERS reaches Samaná Bay 8 km north of Wikidata's mouth point.
   - wikidata: Q1977371
     name: "Nenana River"
     mouth: 80144067
@@ -11389,7 +11407,7 @@ rivers:
     mouth: 80148655
     note: >-
       Not checked (held for the owner): 181 km traced against 97 km stated, up the larger branch (a
-      fork) in a loop; Wikidata has no source point, its points lie 20 km off
+      fork) in a loop; Wikidata has no source point, its points lie 20 km off.
   - wikidata: Q1535751
     name: "Mojave River"
     mouth: 70692340
@@ -11427,7 +11445,7 @@ rivers:
     checked_by: claude
     note: >-
       HydroRIVERS loses the Santa Cruz in the desert north-west of Tucson; it stops 10 km from
-      Wikidata's mouth point on the Gila
+      Wikidata's mouth point on the Gila.
   - wikidata: Q2411874
     name: "Smith River"
     mouth: 70517095
@@ -11438,7 +11456,7 @@ rivers:
     name: "Miami River"
     mouth: 70844211
     note: >-
-      Not checked (held for the owner): 9 km stated; HydroRIVERS runs it 197 km up Everglades canals
+      Not checked (held for the owner): 9 km stated; HydroRIVERS runs it 197 km up Everglades canals.
   - wikidata: Q3062302
     name: "Naknek River"
     mouth: 80285365
@@ -11452,7 +11470,7 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      HydroRIVERS reaches the Pacific 7 km east of Wikidata's mouth point
+      HydroRIVERS reaches the Pacific 7 km east of Wikidata's mouth point.
   - wikidata: Q11997691
     name: "Reventazón River"
     mouth: 70974384
@@ -11490,12 +11508,14 @@ rivers:
     checked_by: claude
     note: >-
       49 km stated, but its source and mouth points are 175 km apart along the river; the stated
-      length is likely wrong
+      length is likely wrong.
   - wikidata: Q270955
     name: "Bulkley River"
     mouth: 70082687
-    checked: 2026-10-14
-    checked_by: claude
+    note: >-
+      Not checked (held for the owner): traced up the larger branch from Hazelton (307 km against 257
+      km stated); at Houston the larger branch is the Morice, so the trace's head runs south-west up
+      the Morice, not up the Bulkley's own course; a start point by hand would fix it.
   - wikidata: Q493889
     name: "Tijuana River"
     mouth: 70752436
@@ -11571,7 +11591,8 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      stops at the head of the Restigouche's estuary (Chaleur Bay), 34 km above Wikidata's mouth point
+      stops at the head of the Restigouche's estuary (Chaleur Bay), 34 km above Wikidata's mouth
+      point.
   - wikidata: Q1894790
     name: "Margaree River"
     mouth: 70380475
@@ -11595,7 +11616,7 @@ rivers:
     mouth: 70638605
     note: >-
       Not checked (held for the owner): a tidal estuary (Pamunkey and Mattaponi to Chesapeake Bay)
-      that HydroRIVERS treats as sea; only a 3 km stub
+      that HydroRIVERS treats as sea; only a 3 km stub.
   - wikidata: Q2331435
     name: "Sarapiquí River"
     mouth: 70972437
@@ -11629,14 +11650,15 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      Wikidata's source point lies 32 km south, on the South Fork; the trace takes the larger branch
+      Wikidata's source point lies 32 km south, on the South Fork; the trace takes the larger branch.
   - wikidata: Q3433623
     name: "Annapolis River"
     mouth: 70436043
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      stops at the head of the tidal Annapolis Basin, 13 km from Wikidata's mouth point
+      stops at the head of the tidal Annapolis Basin, 13 km from Wikidata's mouth point. stops at the
+      head of the tidal Annapolis Basin, short of Wikidata's mouth point.
   - wikidata: Q3433802
     name: "St. Joseph River"
     mouth: 70512439
@@ -11676,7 +11698,8 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      larger branch upstream from the Salton Sea into Mexicali; Wikidata's source point lies 22 km off
+      larger branch upstream from the Salton Sea into Mexicali; Wikidata's source point lies 22 km
+      off.
   - wikidata: Q674618
     name: "Sandusky River"
     mouth: 70529959
@@ -11739,7 +11762,7 @@ rivers:
     mouth: 70414675
     note: >-
       Not checked (held for the owner): Wikidata's source point lies 6.4 km outside the basin
-      HydroRIVERS gives; the larger branch runs west 267 km against 169 km stated
+      HydroRIVERS gives; the larger branch runs west 267 km against 169 km stated.
   - wikidata: Q1592419
     name: "Heart River"
     mouth: 70368281
@@ -11845,7 +11868,7 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      the trace runs on through Quesnel Lake, the river's source, to a feeder above it
+      the trace runs on through Quesnel Lake, the river's source, to a feeder above it.
   - wikidata: Q270571
     name: "Petitot River"
     mouth: 80254793
@@ -11903,7 +11926,7 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      the straight stretch is HydroRIVERS' path across Kukaklek Lake, where the river starts
+      the straight stretch is HydroRIVERS' path across Kukaklek Lake, where the river starts.
   - wikidata: Q750742
     name: "Santa Clara River"
     mouth: 70714232
@@ -11974,7 +11997,7 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      432 km traced against 295 km stated; the larger branch runs on beyond Lloyd Lake
+      432 km traced against 295 km stated; the larger branch runs on beyond Lloyd Lake.
   - wikidata: Q1099571
     name: "Clearwater River"
     mouth: 70172601
@@ -12006,7 +12029,7 @@ rivers:
     checked_by: claude
     note: >-
       stops at the head of Lake Houston's lower arm / the Houston Ship Channel, 15 km above Wikidata's
-      mouth point in Galveston Bay
+      mouth point in Galveston Bay.
   - wikidata: Q1332459
     name: "Neponset River"
     mouth: 70506837
@@ -12079,8 +12102,9 @@ rivers:
   - wikidata: Q2277839
     name: "Shelburne River"
     mouth: 70453027
-    checked: 2026-10-14
-    checked_by: claude
+    note: >-
+      Not checked (held for the owner): only 20 km traced against 53 km stated, through lake country;
+      not confirmed that the larger branch is the Shelburne's course.
   - wikidata: Q2278535
     name: "Sheyenne River"
     mouth: 70358947
@@ -12212,4 +12236,4 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      stops at the head of the Choptank's tidal estuary, 29 km above Wikidata's mouth point
+      stops at the head of the Choptank's tidal estuary, 29 km above Wikidata's mouth point.
