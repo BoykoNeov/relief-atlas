@@ -522,18 +522,29 @@ function frameOf(region: Region, id: string): Bbox | undefined {
   return b && frameBounds(b);
 }
 
+/** A camera framing a feature on the globe (globeCamera), and how much its zoom was raised over
+ * MapLibre's fit to keep the globe's size. */
+interface GlobeFit {
+  camera: CameraOptions;
+  shift: number;
+}
+
 /** Frame a feature: on the camera stored for it while the map was a globe, if any, else by MapLibre's
  * fit now. Once zoomed in to the flat map (GLOBE_TO), MapLibre fits with flat-map maths even where the
  * view it flies to is a globe, so a large range picked from a close-up was framed too tightly in the
  * far north (North America at zoom 2.56, not 2.32, Central America off the screen) and too loosely
  * near the equator. On the globe its fit does not depend on where the camera starts (ADR 0014,
- * stage 3). */
-function frame(map: MapLibre, region: Region, fits: Map<string, CameraOptions>, id: string): void {
-  const cam = fits.get(id);
-  if (cam) map.flyTo({ ...cam, maxDuration: 1200 });
-  else {
+ * stage 3). `shift` is set to the framing's zoom shift (detailZoom). */
+function frame(map: MapLibre, region: Region, fits: Map<string, GlobeFit>, id: string, shift: { current: number }): void {
+  const fit = fits.get(id);
+  if (fit) {
+    shift.current = fit.shift;
+    map.flyTo({ ...fit.camera, maxDuration: 1200 });
+  } else {
     const b = frameOf(region, id);
-    if (b) map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
+    if (!b) return;
+    shift.current = 0;
+    map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }
 }
 
@@ -543,37 +554,34 @@ function frame(map: MapLibre, region: Region, fits: Map<string, CameraOptions>, 
  * At a given zoom the globe is drawn larger the farther from the equator its centre is (by 1/cos of
  * the centre's latitude, measured), so the zoom is raised to keep the size MapLibre's fit gives
  * (ADR 0014, stage 4). */
-function globeCamera(map: MapLibre, b: Bbox): CameraOptions | undefined {
+function globeCamera(map: MapLibre, b: Bbox): GlobeFit | undefined {
   const cam = map.cameraForBounds(b, { padding: PADDING });
-  if (!cam?.center || cam.zoom === undefined) return cam;
+  if (!cam?.center || cam.zoom === undefined) return undefined;
   const from = LngLat.convert(cam.center);
   const lat = (b[1] + b[3]) / 2;
   const rad = Math.PI / 180;
-  return { ...cam, center: [from.lng, lat], zoom: cam.zoom + Math.log2(Math.cos(lat * rad) / Math.cos(from.lat * rad)) };
+  const shift = Math.log2(Math.cos(lat * rad) / Math.cos(from.lat * rad));
+  return { camera: { ...cam, center: [from.lng, lat], zoom: cam.zoom + shift }, shift };
 }
 
-/** The zoom that decides how much the map draws (peaks, rivers, names). On the globe it follows the
- * globe's size on screen, not MapLibre's zoom alone, which also grows as the centre moves to the
- * equator (globeCamera): it is the zoom MapLibre gives a globe of this size centred at `refLat`, the
- * latitude its fit centres the top group on, so each continent opens with what it showed before
- * stage 4 (ADR 0014). As the globe turns into the flat map (GLOBE_FROM to GLOBE_TO), the difference
- * fades out; closer in it is MapLibre's zoom, as before. */
-function detailZoom(map: MapLibre, refLat: number | undefined): number {
+/** The zoom that decides how much the map draws (peaks, rivers, names): MapLibre's, less the shift of
+ * the last globe framing (globeCamera), so a feature framed on the globe draws what it drew before
+ * stage 4 (ADR 0014), when MapLibre's own fit framed it. Zooming by hand moves it as before. As the
+ * globe turns into the flat map (GLOBE_FROM to GLOBE_TO), the shift fades out; closer in it is
+ * MapLibre's zoom, as before. */
+function detailZoom(map: MapLibre, shift: number): number {
   const z = map.getZoom();
-  if (refLat === undefined || z >= GLOBE_TO) return z;
-  const rad = Math.PI / 180;
-  const shift = Math.log2(Math.cos(map.getCenter().lat * rad) / Math.cos(refLat * rad));
-  return z - shift * Math.min(1, (GLOBE_TO - z) / (GLOBE_TO - GLOBE_FROM));
+  return z - shift * Math.min(1, Math.max(0, (GLOBE_TO - z) / (GLOBE_TO - GLOBE_FROM)));
 }
 
 /** Store, while the map is a globe, the camera that frames each feature MapLibre would show on it. */
-function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, CameraOptions>): void {
+function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, GlobeFit>): void {
   if (fits.size || map.getZoom() >= GLOBE_TO) return;
   for (const id of region.bounds.keys()) {
     const b = frameOf(region, id)!;
     if (b[2] - b[0] < 3 && b[3] - b[1] < 3) continue; // framed closer than GLOBE_TO on any window
-    const cam = globeCamera(map, b);
-    if (cam?.zoom !== undefined && cam.zoom < GLOBE_TO) fits.set(id, cam);
+    const fit = globeCamera(map, b);
+    if (fit && fit.camera.zoom! < GLOBE_TO) fits.set(id, fit);
   }
 }
 
@@ -587,7 +595,8 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   const framing = useRef(zoom);
   framing.current = zoom;
   const [ready, setReady] = useState(false);
-  const globeFits = useRef(new Map<string, CameraOptions>()); // see frame()
+  const globeFits = useRef(new Map<string, GlobeFit>()); // see frame()
+  const detailShift = useRef(0); // see detailZoom()
   const [zoomStep, setZoomStep] = useState(0); // zoom rounded down to 0.5, for label density
   const [measured, setMeasured] = useState(false); // the font names are measured in has loaded
   // Ranges whose name along its line another name crowded out, so it is drawn flat instead (where it
@@ -619,11 +628,12 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     // Before the first frame: the opening view is the top group's globe fit, as a pick of it frames.
     const top = frameOf(region, region.index.root);
     const opening = top && globeCamera(map, top);
-    if (opening && (opening.zoom ?? GLOBE_TO) < GLOBE_TO) map.jumpTo(opening);
-    // Detail follows the globe's size (detailZoom), on maps drawn as a globe.
-    const flatFit = top && region.land && region.neighbours ? map.cameraForBounds(top, { padding: PADDING }) : undefined;
-    const refLat = flatFit?.center && LngLat.convert(flatFit.center).lat;
-    const detail = () => detailZoom(map, refLat);
+    detailShift.current = 0;
+    if (opening && opening.camera.zoom! < GLOBE_TO) {
+      map.jumpTo(opening.camera);
+      detailShift.current = opening.shift;
+    }
+    const detail = () => detailZoom(map, detailShift.current);
     if (import.meta.env.DEV) Object.assign(window, { __map: map }); // for debugging in the console
     map.addControl(new NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => setReady(true));
@@ -650,7 +660,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       for (const layer of RIVER_LAYERS) map.setFilter(layer, riversAt(z));
     };
     map.on("load", thin);
-    map.on("move", thin); // on the globe, a move north or south changes its size
+    map.on("move", thin); // a framing can change the shift without changing the zoom
     const step2 = () => setZoomStep(Math.floor(detail() * 2) / 2);
     map.on("load", step2);
     map.on("move", step2);
@@ -823,7 +833,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const map = mapRef.current;
     const t = region.terrainById.get(selected);
     if (!map || !ready || !t || !framing.current) return;
-    if (t.outline && region.bounds.has(t.id)) frame(map, region, globeFits.current, t.id);
+    if (t.outline && region.bounds.has(t.id)) frame(map, region, globeFits.current, t.id, detailShift);
     else map.easeTo({ center: t.label, zoom: Math.max(map.getZoom(), t.min_zoom ?? 0), duration: 1200 });
   }, [ready, region, selected]);
 
@@ -831,7 +841,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !region.riverById.has(selected) || !framing.current) return;
-    frame(map, region, globeFits.current, selected);
+    frame(map, region, globeFits.current, selected, detailShift);
   }, [ready, region, selected]);
 
   // Frame a range when it is selected: one with sub-ranges is also the one drilled into, and one
@@ -839,7 +849,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !region.byId.has(selected) || !framing.current) return;
-    frame(map, region, globeFits.current, selected);
+    frame(map, region, globeFits.current, selected, detailShift);
   }, [ready, region, selected]);
 
   return <div ref={container} className="map" />;
