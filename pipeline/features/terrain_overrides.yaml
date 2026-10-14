@@ -440,6 +440,37 @@ drop:
       describes the plain (as Eje Pampa in South America); Gilbert Plains is also a town and
       municipality.
     checked: 2026-10-14
+  # North America: the questions held in the review, decided by the owner on 2026-10-14.
+  - wikidata: Q638681
+    name: Desert of Maine
+    why: >
+      English Wikipedia: "a natural curiosity and privately owned tourist attraction whose main feature
+      is a 20-acre (8.1 ha) expanse of barren glacial sand in the town of Freeport, Maine ... The area
+      was de-vegetated by poor farming practices in the 19th century." Not a desert, and labelled from
+      zoom 4 for its 10 articles. Owner's decision (2026-10-14): left out; the Carcross Desert, a field
+      of sand dunes of 2.6 km² in the Yukon, is kept. Keeping or leaving out both were the other
+      options.
+    checked: 2026-10-14
+  - wikidata: Q5039482
+    name: Cariboo Plateau
+    why: >
+      Wikidata's point (118.82 W, 50.82 N, imported from Cebuano Wikipedia) and GeoNames' only record
+      of the name (5916917, the same point) lie near Revelstoke, 258 km from GMBA's Cariboo Plateau
+      (GMBA 18641, linked to the same item, 122.4-121.1 W, 51.3-53.0 N). English Wikipedia puts the
+      plateau at 51.7 N, 121.55 W, near 100 Mile House, inside GMBA's outline. No cleared source has a
+      point on it. Owner's decision (2026-10-14): the point is not drawn; GMBA's range of the same name
+      still shows the plateau, and the item stays linked to it. Placing the label at the GMBA
+      outline's label point, or leaving it, were the other options.
+    checked: 2026-10-14
+  - wikidata: Q5046926
+    name: Carson Desert
+    why: >
+      Wikidata's only point (116.47 W, 38.98 N; no source, no GeoNames link) lies in central Nevada,
+      about 190 km east of the Carson Sink. English Wikipedia: "a desert in the Lahontan Basin and the
+      desert valley of Churchill County", "the low valley area (including the Carson Sink in the north
+      of the valley)"; the Carson Sink is drawn. GeoNames has no record of the name. Owner's decision
+      (2026-10-14): not drawn; leaving it was the other option.
+    checked: 2026-10-14
 
 
 type:
@@ -747,6 +778,33 @@ type:
       it is not that range. Uplands are shown as plateaus, as the Kazakh Uplands in Asia.
     public_note: Natural Earth classes this as a plain; it is the upland of the Laurentians, on the Canadian Shield.
     checked: 2026-10-14
+    # Since the owner's decision of 2026-10-14 the outline is linked to the Laurentian Upland item
+    # (`wikidata` below) and shown under that name; Wikidata's classes for it are none of ours.
+  - ne_id: 1730070773
+    name: White Sands
+    type: erg
+    why: >
+      Natural Earth classes its White Sands outline (877 km², 106.5-106.1 W, 32.8-33.1 N) as a Desert.
+      It is a dune field inside the Chihuahuan Desert: English Wikipedia, "White Sands National Park":
+      the park's dunes are "the largest gypsum dunefield in the world". Wikidata has only the national
+      park (classes national park), linked below. Shown as an erg (sand sea), as the Algodones Dunes
+      are. Owner's decision (2026-10-14); an erg without the link, or a desert, were the other
+      options.
+    public_note: Natural Earth classes this as a desert; it is a field of gypsum sand dunes in the Chihuahuan Desert.
+    checked: 2026-10-14
+  - wikidata: Q1062302
+    name: Channeled Scablands
+    type: plateau
+    why: >
+      Wikidata classes it as a desert. English Wikipedia: "a relatively barren and soil-free region of
+      interconnected relict and dry flood channels, coulees and cataracts and the typically flat-lying
+      basalt flows that remain after cataclysmic floods", in south-eastern Washington, on the Columbia
+      Plateau (drawn). Not a desert. Owner's decision (2026-10-14): shown as a plateau with a note;
+      leaving it out (as Kebira Crater in Africa), or keeping it a desert, were the other options.
+    public_note: >-
+      Wikidata classes this as a desert; it is a part of the Columbia Plateau's basalt scoured into
+      dry channels by Ice Age floods.
+    checked: 2026-10-14
   - wikidata: Q2459429
     name: Tulare Lake
     type: seasonal_lake
@@ -936,6 +994,43 @@ wikidata:
       The outline was filed under the North European Plain's ID, which that item keeps; the
       outline is filed anew (`apart`).
     checked: 2026-10-07
+  # North America: owner's decisions of 2026-10-14 (terrain review, held questions 1 and 3). The items
+  # were fetched into the North America terrain snapshot for this (2026-10-14).
+  - ne_id: 1159103705
+    name: Superior Upland
+    wikidata: Q59773599
+    why: >
+      Natural Earth's outline (231,898 km², 94.4-83.8 W, 44.6-48.6 N: Minnesota, Wisconsin, Michigan)
+      is named "Superior Upland" in its own NAME field and its Spanish and German names, but its
+      English name says "Laurentian Upland" and it is linked to the Laurentian Upland item (Q15241934),
+      whose point (74.98 W, 46.43 N) and English article are about the upland north of the St
+      Lawrence in Quebec: "recognized by Natural Resources Canada as one of five provinces of the
+      larger Canadian Shield"; the United States Geological Survey's Superior Upland is the part of the
+      Laurentian Upland in the United States. Linked to Superior Upland (Q59773599, "physiographic
+      province of the United States", no articles), so the map shows it as Superior Upland. It keeps
+      its ID; the Laurentides outline below takes the Laurentian Upland item. Owner's decision
+      (2026-10-14); renaming it without the link, or leaving it, were the other options.
+    checked: 2026-10-14
+  - ne_id: 1730072927
+    name: Laurentides (Laurentian Upland)
+    wikidata: Q15241934
+    why: >
+      Natural Earth's LES LAURENTIDES outline (462,120 km², 79.0-56.7 W, 45.4-53.1 N, Quebec and
+      southern Labrador) has no Wikidata ID. It is the Laurentian Upland of the Canadian Shield (see
+      its `type` entry): the Laurentian Upland item's point (74.98 W, 46.43 N) lies inside it. Linked,
+      so it is shown as the Laurentian Upland. Its ID, and the Superior Upland outline's, are kept: the
+      two IDs the item and the outline were filed under are joined and the lower, this outline's, is
+      kept (feature_ids.csv). Owner's decision (2026-10-14).
+    checked: 2026-10-14
+  - ne_id: 1730070773
+    name: White Sands
+    wikidata: Q1200164
+    why: >
+      Natural Earth's White Sands outline has no Wikidata ID. White Sands National Park (Q1200164,
+      29 Wikipedias; point 106.17 W, 32.78 N, inside the outline) protects the dune field; Wikidata has
+      no item for the dunes themselves (as Lençóis Maranhenses in South America). Owner's decision
+      (2026-10-14).
+    checked: 2026-10-14
 
 
 range:
@@ -1206,6 +1301,57 @@ name:
       lowland of the United States and Canada) carries Scotland's names in two languages: Russian
       "Среднешотландская низменность" (the Scottish Central Lowlands) and Portuguese "Vale Midland"
       (the Midland Valley of Scotland). Left out of its names (as Chott el Fejej's Chinese).
+    checked: 2026-10-14
+  # North America: owner's decisions of 2026-10-14 (terrain review, held questions 1, 3 and 4).
+  - ne_id: 1159103705
+    drop_langs: [fr, ru]
+    why: >
+      Natural Earth's French and Russian names for its Superior Upland outline, "Hautes terres
+      laurentiennes" and "Лаврентийская возвышенность", are the Laurentian Upland's, the larger
+      Canadian region now drawn from the Laurentides outline (see `wikidata`). The Superior Upland item
+      has an English label only, so these would show as its names. Left out.
+    checked: 2026-10-14
+  - wikidata: Q1200164
+    name: White Sands
+    why: >
+      The item is White Sands National Park, linked to Natural Earth's White Sands outline and drawn as
+      the dune field (see `type` and `wikidata`); its labels are the park's. The dune field's name is
+      the park's without "National Park", Natural Earth's name for the outline (as Lençóis Maranhenses
+      in South America).
+    checked: 2026-10-14
+  # Natural Earth's names for these outlines in every language are the valley's (Russian "пустыня
+  # Рейлроуд-Вэлли", Chinese "…山谷", valley), so they are left out of the feature's names (`drop_langs`).
+  # Natural Earth's playa outlines named after the valley they lie in. Each outline is the dry lake on
+  # the valley floor (GeoNames has no record of the dry lakes: inside each outline it lists only the
+  # valley, ponds, reservoirs, a marsh, a wildlife area); no source names the dry lake itself. Owner's
+  # decision (2026-10-14): each is named from Natural Earth's name and "Playa", the word for a dry lake
+  # bed in the western United States (local_words.yaml), as "Desaguadero River" was made from its
+  # Spanish label in South America. Keeping the valley's name with a note, or not drawing them, were
+  # the other options.
+  - ne_id: 1159110859
+    name: Railroad Valley Playa
+    drop_langs: [en, fr, de, es, pt, ru, zh, ar]
+    why: >
+      Natural Earth's "Railroad Valley" playa outline (294 km², 115.73-115.53 W, 38.42-38.67 N) is the
+      dry lake on the floor of Railroad Valley, Nye County, Nevada (Wikidata Q7284083, "basin in Nye and
+      White Pine counties", 115.60 W, 38.88 N); "Railroad Valley Playa" is the name it is known under
+      as a satellite calibration site.
+    checked: 2026-10-14
+  - ne_id: 1159111205
+    name: Buena Vista Valley Playa
+    drop_langs: [en, fr, de, es, pt, ru, zh, ar]
+    why: >
+      Natural Earth's "Buena Vista Valley" playa outline (135 km², 118.03-117.90 W, 40.13-40.37 N) is
+      the dry lake in Buena Vista Valley, Pershing County, Nevada (Wikidata Q4985471; GeoNames 5702008,
+      the valley, at 117.98 W, 40.36 N).
+    checked: 2026-10-14
+  - ne_id: 1159111219
+    name: Coal Valley Playa
+    drop_langs: [en, fr, de, es, pt, ru, zh, ar]
+    why: >
+      Natural Earth's "Coal Valley" playa outline (176 km², 115.35-115.24 W, 37.85-38.12 N) is the dry
+      lake in Coal Valley, Lincoln County, Nevada (Wikidata Q49788763; GeoNames 5501959, the valley, at
+      115.30 W, 37.96 N, with stock reservoirs on the lake bed).
     checked: 2026-10-14
 
 

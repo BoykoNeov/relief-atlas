@@ -3453,9 +3453,9 @@ sources:
                 Q763, Q13353, Q17012, Q17054, Q784, Q760, Q757, Q769, Q244, Q754, Q21203, Q25279, Q27561,
                 Q26273, Q126125, Q25362, Q16645, Q142, Q55, Q29999, Q145, Q35, Q756617, Q159]
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 1129895
-    sha256: 35e25fc19b1a68ae0691d05ead6e7d795740411eb3ad910ddf3a6f6ad0a4c815
-    fetched: 2026-10-07
+    bytes: 1131530
+    sha256: 4807af590c234ed8e57edd1e8f487cd0e0b06b2cdbeb53bd59605acb8431c1e3
+    fetched: 2026-10-14
 
   # EB Garamond, the map's label font (ADR 0013). Not data: the app draws map labels from these files
   # (MapLibre's `font-faces`). Static weights from the upstream release, pinned to one commit; a variable

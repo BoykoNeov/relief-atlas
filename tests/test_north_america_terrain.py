@@ -75,5 +75,41 @@ def test_names_and_facts_fixed(index, by_qid):
 
 @needs_terrain
 def test_counts(index):
-    assert index["stats"]["features"] == 162
+    assert index["stats"]["features"] == 159
     assert index["stats"]["outlined"] == 35
+
+
+# --- the owner's decisions of 2026-10-14 on the questions the review held -----------------------------
+
+@needs_terrain
+def test_uplands_linked(index):
+    by_ne = {f["source_ids"]["ne"]: f for f in index["features"] if f["source_ids"]["ne"]}
+    superior, laurentides = by_ne[1159103705], by_ne[1730072927]
+    assert superior["source_ids"]["wikidata"] == "Q59773599" and superior["name"] == "Superior Upland"
+    assert laurentides["source_ids"]["wikidata"] == "Q15241934" and laurentides["name"] == "Laurentian Upland"
+    assert laurentides["type"] == "plateau"
+
+
+@needs_terrain
+def test_white_sands_an_erg(index):
+    white = next(f for f in index["features"] if f["source_ids"]["ne"] == 1730070773)
+    assert white["source_ids"]["wikidata"] == "Q1200164"
+    assert white["name"] == "White Sands" and white["type"] == "erg"
+
+
+@needs_terrain
+def test_playas_named_and_words_explained(index, by_qid):
+    by_ne = {f["source_ids"]["ne"]: f for f in index["features"] if f["source_ids"]["ne"]}
+    assert [by_ne[i]["name"] for i in (1159110859, 1159111205, 1159111219)] == [
+        "Railroad Valley Playa", "Buena Vista Valley Playa", "Coal Valley Playa"]
+    assert "Playa (Spanish" in by_ne[1159110859]["note"]
+    assert "Llano is Spanish" in by_qid["Q1052758"]["note"]         # Llano Estacado
+    assert "Mesa (Spanish" in by_qid["Q7108532"]["note"]            # Otero Mesa
+
+
+@needs_terrain
+def test_decided_points(index, by_qid):
+    # The Desert of Maine, and two points far from their feature (Cariboo Plateau, Carson Desert).
+    assert not by_qid.keys() & {"Q638681", "Q5039482", "Q5046926"}
+    assert "Q3297566" in by_qid                                       # Carcross Desert kept
+    assert by_qid["Q1062302"]["type"] == "plateau"                   # Channeled Scablands
