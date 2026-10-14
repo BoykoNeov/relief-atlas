@@ -16442,6 +16442,427 @@ same_peak:
       Held-peaks (ADR 0012 stage 13 held): Pichincha Volcano (4,776 m; alias Guagua Pichincha) and Wawa
       Pichincha (wawa, Quechua for guagua, 'child'; a bot-made item linked to GeoNames' Pichincha
       Volcano, 4,784 m, which lists Guagua Pichincha): one summit; the bot item's 4,035 m does not show.
+  # North America (ADR 0014, peak review): pairs in which one record is among the five highest peaks
+  # of a range, within 3 km and 40 m of height (or 1.5 km where one has no height), similar names within
+  # 5 km, and every Natural Earth elevation point that matched no other record. Most duplicates are a
+  # peak on a border listed by both sides' gazetteers (Alberta and British Columbia, Canada and Alaska,
+  # two US states), or one name listed twice in one place. Distinct named summits of one mountain stay
+  # (Denali's North Summit, Katahdin's South Peak, Mount Le Conte's Myrtle Point and Cliff Top), as do
+  # different names at one point where nothing shows them to be one mountain (many Canadian GeoNames
+  # records share one point). Appalachian ridges listed at their own high point are held for the owner.
+  - keys: [geonames:5868589, geonames:5874834, geonames:5859404]
+    why: >-
+      Denali's summit three times: Denali, GeoNames' "South Peak" (alternate name South Peak Mount
+      McKinley, 3 m away, 6,186 m) and "Churchill Peaks" (GeoNames' name for Denali's two summits
+      together, which Denali's own record lists as an alternate name; at the same point). Copernicus
+      6,180 m at Denali's point. The North Summit stays apart, as Nelion and Broad Peak Central did.
+  - keys: [geonames:5870285, wikidata:Q123374328]
+    why: >-
+      Denali's North Summit twice: GeoNames' "North Peak" (alternate name North Peak Mount McKinley,
+      5,920 m) and Wikidata's "Denali North Peak" (5,934 m), 75 m apart; Copernicus 5,926 m within 300 m
+      of both.
+  - keys: [geonames:6081327, geonames:6081326]
+    why: >-
+      Mount Joffre listed by Alberta and British Columbia (GeoNames, 3,450 and 3,449 m), 660 m apart.
+  - keys: [geonames:6082713, geonames:6082712]
+    why: >-
+      Mount Sir Douglas listed by Alberta and British Columbia (3,411 and 3,406 m), 700 m apart.
+  - keys: [geonames:6080209, geonames:6080208]
+    why: >-
+      Mount Cautley listed by Alberta and British Columbia, 820 m apart.
+  - keys: [geonames:5913439, geonames:5913438]
+    why: >-
+      Caledonia Mountain listed by Alberta and British Columbia, 1.1 km apart.
+  - keys: [geonames:6080815, geonames:6080816]
+    why: >-
+      Mount Fraser listed by Alberta and British Columbia, 2.9 km apart (one without height).
+  - keys: [geonames:6080365, geonames:6080366]
+    why: >-
+      Mount Côté listed by Alberta and British Columbia, 3.7 km apart (one without height).
+  - keys: [geonames:5879345, geonames:5884576]
+    why: >-
+      Ammerman Mountain listed by Alaska and the Yukon, 3.9 km apart (one without height), on the
+      border.
+  - keys: [geonames:5879780, geonames:6079792]
+    why: >-
+      Mount Augusta listed by the United States (4,201 m) and Canada (4,289 m), 320 m apart; Copernicus
+      4,215 m within 300 m of both.
+  - keys: [geonames:5846391, geonames:6080793]
+    why: >-
+      Mount Foster listed by the United States and Canada, 420 m apart.
+  - keys: [geonames:5844939, geonames:6082130]
+    why: >-
+      Mount Ogden listed by the United States and Canada, 440 m apart.
+  - keys: [geonames:6082514, geonames:5844911]
+    why: >-
+      Mount Root listed by Canada and the United States, 660 m apart.
+  - keys: [geonames:5844941, geonames:6080825]
+    why: >-
+      Mount Fremont Morse listed by the United States and Canada, 670 m apart.
+  - keys: [geonames:5844918, geonames:6082360]
+    why: >-
+      Mount Pounder listed by the United States and Canada, 840 m apart.
+  - keys: [geonames:5844943, geonames:6080042]
+    why: >-
+      Mount Bressler listed by the United States and Canada, 840 m apart.
+  - keys: [geonames:5844940, geonames:6080080]
+    why: >-
+      Mount Brundage listed by the United States and Canada, 870 m apart.
+  - keys: [geonames:5844893, geonames:6082654]
+    why: >-
+      Mount Service listed by the United States and Canada, 910 m apart.
+  - keys: [geonames:5557128, geonames:6144101]
+    why: >-
+      Mount Seltat (United States) and Seltat Peak (Canada), 930 m apart.
+  - keys: [geonames:5844931, geonames:5938763]
+    why: >-
+      Devils Thumb listed by the United States and Canada, 1 km apart.
+  - keys: [geonames:5846507, geonames:6080717]
+    why: >-
+      Mount Fawcett listed by the United States and Canada, 1.1 km apart.
+  - keys: [geonames:5846506, geonames:6081571]
+    why: >-
+      Mount Lewis Cass listed by the United States and Canada, 1.1 km apart.
+  - keys: [geonames:5553952, geonames:6081330]
+    why: >-
+      Mount John Jay listed by the United States and Canada, 1.3 km apart.
+  - keys: [geonames:5844886, geonames:6081128]
+    why: >-
+      Mount Henry Clay listed by the United States and Canada, 1.3 km apart.
+  - keys: [geonames:6082064, geonames:5844947]
+    why: >-
+      Mount Nesselrode listed by Canada and the United States, 1.5 km apart.
+  - keys: [geonames:6079850, geonames:5844533]
+    why: >-
+      Mount Barnard listed by Canada and the United States, 1.5 km apart.
+  - keys: [geonames:5609695, geonames:5681743]
+    why: >-
+      Taylor Mountain listed by Idaho and Montana, 130 m apart.
+  - keys: [geonames:4654152, geonames:4488797]
+    why: >-
+      Rocky Top listed by Tennessee and North Carolina, 180 m apart.
+  - keys: [geonames:4810246, geonames:4766801]
+    why: >-
+      Jesses Knob listed by West Virginia and Virginia, 200 m apart.
+  - keys: [geonames:5539757, geonames:5504891]
+    why: >-
+      Government Peak listed by Utah and Nevada, 100 m apart.
+  - keys: [geonames:6076900, geonames:6080207]
+    why: >-
+      Mount Caubvick (Mont D'Iberville in Quebec's record, which lists Mount Caubvick) and Newfoundland
+      and Labrador's record of it, at one point.
+  - keys: [geonames:4568929, geonames:4566708]
+    why: >-
+      Pico El Yunque twice at one point.
+  - keys: [geonames:5811733, geonames:5811719]
+    why: >-
+      Mount Spokane and "Spokane Mount" at one point.
+  - keys: [geonames:4623940, geonames:4623941]
+    why: >-
+      Frozen Head and Frozen Head Mountain at one point.
+  - keys: [geonames:5783643, geonames:9885720]
+    why: >-
+      Mount Timpanogos and GeoNames' "Mt. Timpanogos Summit" (no height), 13 m apart.
+  - keys: [geonames:5460554, geonames:5460555]
+    why: >-
+      Carrizo Mountain and Carrizo Peak at one point with one height (2,932 m).
+  - keys: [geonames:5801627, wikidata:Q55621248]
+    why: >-
+      Lookout (GeoNames) and Lookout Summit (Wikidata) at one point, 1,106 m both.
+  - keys: [geonames:5552860, geonames:5552834]
+    why: >-
+      Mount Baldy and GeoNames' Baldy Peak, which lists Mount Baldy, at one point.
+  - keys: [geonames:5235501, geonames:5235502]
+    why: >-
+      Dorset Mountain and Dorset Peak, 23 m apart, 1,148 and 1,147 m.
+  - keys: [geonames:4781302, geonames:4819555]
+    why: >-
+      Reddish Knob twice, 24 m apart.
+  - keys: [geonames:5307426, geonames:5302624]
+    why: >-
+      Lone Mountain twice, 28 m apart.
+  - keys: [geonames:5461417, geonames:5518717]
+    why: >-
+      Chattfield Mountain twice, 60 m apart.
+  - keys: [geonames:4747521, geonames:4799245]
+    why: >-
+      Big Schloss twice, 66 m apart.
+  - keys: [geonames:5472061, geonames:5472094]
+    why: >-
+      Horse Mountain and Horse Peak (which lists Horse Mountain), 96 m apart.
+  - keys: [geonames:4749645, geonames:4800608]
+    why: >-
+      Buckhorn Knob twice, 170 m apart.
+  - keys: [geonames:4046013, geonames:4046064]
+    why: >-
+      Romantic Hill twice, 250 m apart.
+  - keys: [wikidata:Q3372707, geonames:3622369]
+    why: >-
+      Platanar (Wikidata) and GeoNames' Volcán Platanar, 2,267 m both, 280 m apart.
+  - keys: [geonames:5673347, geonames:5605024]
+    why: >-
+      Red Conglomerate Peaks twice, 370 m apart.
+  - keys: [geonames:5783858, geonames:5783859]
+    why: >-
+      Twin Peaks twice, 390 m apart.
+  - keys: [geonames:6157618, geonames:6157617]
+    why: >-
+      Storelk Mountain twice, 480 m apart.
+  - keys: [geonames:4488006, geonames:4488005]
+    why: >-
+      Ridgepole Mountain twice, 610 m apart.
+  - keys: [geonames:5321343, geonames:6326397]
+    why: >-
+      Wilson Mountain twice, 620 m apart.
+  - keys: [geonames:6083044, geonames:6083045]
+    why: >-
+      Mount Tyrwhitt twice, 950 m apart.
+  - keys: [geonames:4018713, geonames:13424999]
+    why: >-
+      Cerro Altamira and Altamira (no height), 950 m apart.
+  - keys: [geonames:6082275, geonames:6082273]
+    why: >-
+      Mount Phillips twice, 1 km apart.
+  - keys: [geonames:6079933, geonames:6079932]
+    why: >-
+      Mount Bess twice, 1.1 km apart.
+  - keys: [geonames:6181071, geonames:6181070]
+    why: >-
+      Whiteshield Mountain twice, 1.1 km apart.
+  - keys: [geonames:6062398, geonames:6062397]
+    why: >-
+      Lynx Mountain twice, 1.1 km apart.
+  - keys: [geonames:6139340, geonames:6139338]
+    why: >-
+      Salient Mountain twice, 1.1 km apart.
+  - keys: [geonames:5989600, geonames:5989599]
+    why: >-
+      Kataka Mountain twice, 1.1 km apart.
+  - keys: [geonames:6080259, geonames:6080260]
+    why: >-
+      Mount Clairvaux twice, 1.1 km apart.
+  - keys: [geonames:6082624, geonames:6082625]
+    why: >-
+      Mount Scott twice, 1.1 km apart.
+  - keys: [geonames:5949103, geonames:5949102]
+    why: >-
+      Eon Mountain twice, 1.2 km apart.
+  - keys: [geonames:6082127, geonames:6082126]
+    why: >-
+      Mount Odlum twice, 1.2 km apart.
+  - keys: [geonames:6081550, geonames:6081549]
+    why: >-
+      Mount Leman twice, 1.2 km apart.
+  - keys: [geonames:6082389, geonames:6082388]
+    why: >-
+      Mount Ptolemy twice, 1.2 km apart, 2,813 m both.
+  - keys: [geonames:5886367, geonames:5886365]
+    why: >-
+      Apex Mountain twice, 1.3 km apart.
+  - keys: [geonames:5988846, geonames:5988845]
+    why: >-
+      Kakwa Mountain twice, 1.3 km apart.
+  - keys: [geonames:6148073, geonames:6148072]
+    why: >-
+      Simon Peak twice, 1.3 km apart, 3,322 m both.
+  - keys: [geonames:6080068, geonames:6080067]
+    why: >-
+      Mount Brown twice, 1.7 km apart.
+  - keys: [geonames:6081671, geonames:6081672]
+    why: >-
+      Mount Machray twice, 1.7 km apart.
+  - keys: [geonames:6081184, geonames:6081187]
+    why: >-
+      Mount Hooker twice, 1.8 km apart.
+  - keys: [geonames:6082491, geonames:6082489]
+    why: >-
+      Mount Robertson twice, 1.8 km apart.
+  - keys: [geonames:6080783, geonames:6080784]
+    why: >-
+      Mount Forget twice, 1.9 km apart.
+  - keys: [geonames:6080829, geonames:6080828]
+    why: >-
+      Mount Freshfield twice, 1.9 km apart.
+  - keys: [geonames:5961141, geonames:5961140]
+    why: >-
+      Gilgit Mountain twice, 1.9 km apart.
+  - keys: [geonames:6180707, geonames:6180706]
+    why: >-
+      White Man Mountain twice, 1.9 km apart.
+  - keys: [geonames:6079695, geonames:6079696]
+    why: >-
+      Mount Alexandra twice, 2.1 km apart.
+  - keys: [geonames:6084157, geonames:6084156]
+    why: >-
+      Mumm Peak twice, 2.2 km apart.
+  - keys: [geonames:6064836, geonames:6064835]
+    why: >-
+      Mallard Peak twice, 2.3 km apart.
+  - keys: [geonames:3982546, geonames:3982547]
+    why: >-
+      Pico de Tancítaro and GeoNames' Cerro Tancitaro (no height), 2 km apart.
+  - keys: [wikidata:Q3242376, geonames:9516364]
+    why: >-
+      El Jorullo (Wikidata, 1,330 m) and GeoNames' Volcán El Jorullo (1,330 m) with its bot item, 90 m
+      apart.
+  - keys: [wikidata:Q3132195, geonames:3585909]
+    why: >-
+      Taburete (Wikidata, linked to a GeoNames record not among peaks) and GeoNames' Cerro El Taburete
+      (1,172 m both), 240 m apart.
+  - keys: [geonames:3995623, wikidata:Q27845113]
+    why: >-
+      Cerro Mohinora and an unlabelled Wikidata item linked to the same GeoNames record, 40 m apart.
+  - keys: [wikidata:Q129571, geonames:8688213]
+    why: >-
+      Cerro San José (Wikidata, 2,700 m, point rounded to 0.05 degree) and GeoNames' Cerro San José
+      (2,700 m), 3.2 km apart.
+  - keys: [wikidata:Q780752, geonames:3586209]
+    why: >-
+      Chinameca (Wikidata, 1,300 m) and GeoNames' Cerro El Pacayal (1,300 m), whose other names are
+      Volcán Chinameca and Volcán de Chinameca, 1.3 km apart.
+  - keys: [geonames:5663831, geonames:5670891]
+    why: >-
+      Lowary Peak and Peak X, each the other's alternate name, 21 m apart.
+  - keys: [geonames:5705858, geonames:5706699]
+    why: >-
+      Lone Mountain and Nannies Peak, each the other's alternate name, 31 m apart.
+  - keys: [geonames:5802757, geonames:5806664]
+    why: >-
+      McClain Peaks and Mount Phelps (which lists McClain Peaks), 38 m apart.
+  - keys: [geonames:3821626, geonames:3526874]
+    why: >-
+      Cerro Grande and Cerro Huitziltepetl (which lists Cerro Grande), 66 m apart.
+  - keys: [geonames:5746228, geonames:5718995]
+    why: >-
+      Point Joseph and Chief Joseph Mountain (which lists Point Joseph), 96 m apart.
+  - keys: [geonames:5293382, geonames:5303612]
+    why: >-
+      Duckbill (which lists Man Head) and Man Head, 280 m apart.
+  - keys: [geonames:4796617, geonames:4796543]
+    why: >-
+      Signal Hill and Saint Peter (which lists Signal Hill), 320 m apart.
+  - keys: [geonames:5353152, geonames:5374763]
+    why: >-
+      Gordon Point (which lists Morgan Hill) and Morgan Hill, 440 m apart.
+  - keys: [geonames:4968609, geonames:4957605]
+    why: >-
+      Katahdin and Baxter Peak, its summit, 1 m apart.
+  - keys: [geonames:5238283, geonames:5234845]
+    why: >-
+      Mount Mansfield and The Chin, its summit, at one point.
+  - keys: [geonames:4635946, geonames:4629387]
+    why: >-
+      Mount Le Conte and High Top, its summit, 14 m apart.
+  - keys: [geonames:4488208, geonames:4488202]
+    why: >-
+      Roan Mountain and Roan High Knob, its summit, 25 m apart.
+  - keys: [geonames:5548411, geonames:5539264]
+    why: >-
+      Thousand Lake Mountain and Flat Top, its summit, 31 m apart, 3,441 m both.
+  - keys: [geonames:5363706, geonames:5410673]
+    why: >-
+      Mount Konocti and Wright Peak, its summit, 39 m apart.
+  - keys: [geonames:5316416, geonames:5316422]
+    why: >-
+      Superstition Mountain and Superstition Peak at one point.
+  - keys: [geonames:5305502, geonames:5298693]
+    why: >-
+      Morena Mountain and Horse Peak, 27 m apart.
+  - keys: [geonames:3575325, ne:1159108295]
+    why: >-
+      Mount Liamuiga and Natural Earth's Mount Misery (1,156 m both), its old name, which GeoNames
+      lists, 450 m apart.
+  - keys: [geonames:4131095, ne:1159106043]
+    why: >-
+      Natural Earth's Magazine Mountain (839 m) and GeoNames' Signal Hill (838 m), its summit, 2.3 km
+      apart.
+  - keys: [geonames:11404170, ne:1159106053]
+    why: >-
+      Natural Earth's "Sierra El Viejo" (3,500 m), the range's name, and Cerro El Viejo (3,520 m), its
+      summit, 2 km apart (as South America's "Serra do Barbado").
+  - keys: [geonames:3578207, ne:1159108193, geonames:10280557]
+    why: >-
+      Chances Peak (915 m), Natural Earth's Soufrière Hills Volcano (914 m, 2.2 km away) and GeoNames'
+      Soufriere Hills Volcano (no height, 260 m away): the volcano listed next to its summit.
+  - keys: [geonames:5824066, geonames:5824046]
+    why: >-
+      Eagles Rest Peak and Eagle Rest Peak, 16 m apart (one name spelt two ways).
+  - keys: [geonames:5131062, geonames:5131075]
+    why: >-
+      Pharaoh Mountain and Pharoah Mountain at one point (one name spelt two ways).
+  - keys: [geonames:5845561, geonames:5845525]
+    why: >-
+      Craig Mountain and Crag Mountain (which lists Craig Mountain), 65 m apart.
+  - keys: [geonames:5735621, geonames:5735600]
+    why: >-
+      Ladycomb Peak (which lists Lady Comb) and Lady Comb, 150 m apart.
+  - keys: [geonames:5584569, geonames:5638329]
+    why: >-
+      Bald Peak listed by Idaho and Montana, 125 m apart.
+  - keys: [geonames:3764228, geonames:3599030]
+    why: >-
+      Cerro Caral and Cerro El Caral (which lists Cerro Caral), 530 m apart.
+  - keys: [wikidata:Q4917426, geonames:5902002]
+    why: >-
+      Bishop's Mitre (Wikidata) and GeoNames' Bishops Mitre (no height), 1.3 km apart.
+  - keys: [wikidata:Q3360586, geonames:6159000]
+    why: >-
+      Pain de Sucre (Wikidata, French label only) and GeoNames' Sugarloaf Mountain (no height), 590 m
+      apart: one name in two languages.
+  - keys: [wikidata:Q15257999, geonames:3489898]
+    why: >-
+      Juan de Bolas Mountain (Wikidata, no GeoNames link) and GeoNames' Juan de Bolas, which lists Juan
+      de Bolas Mountain, 3.5 km apart; Copernicus 710 m within 300 m of GeoNames' point, 574 m of
+      Wikidata's.
+  - keys: [geonames:4957257, geonames:4963344]
+    why: >-
+      Baldpate Mountain and East Peak (East Peak Baldpate Mountain), its summit, 4 m apart, 1,154 m
+      both.
+  - keys: [geonames:4958294, geonames:4982679]
+    why: >-
+      Mount Bigelow (1,263 m, Wikidata) and West Peak (1,259 m), its summit, 90 m apart.
+  - keys: [geonames:5805733, geonames:5815555]
+    why: >-
+      Mount Olympus (2,432 m) and West Peak, its summit, where Wikidata's point lies; GeoNames' Mount
+      Olympus point is 370 m off. Copernicus 2,377 m within 300 m of West Peak.
+  - keys: [geonames:5585720, geonames:5585487]
+    why: >-
+      Big Southern Butte and GeoNames' Big Butte, 590 m apart: Copernicus 2,304 m within 300 m of Big
+      Butte's point (Wikidata 2,301 m for Big Southern Butte), 2,287 m of the other.
+  - keys: [geonames:5330574, geonames:11377309]
+    why: >-
+      Brawley Peaks (the mountain, which GeoNames calls West Brawley Peak among other names) and West
+      Braly Peak, its summit, 5 m apart.
+  - keys: [geonames:5418543, geonames:5418544]
+    why: >-
+      Crestone Peak and GeoNames' Crestone Peaks (the group's name), 160 m apart.
+  - keys: [geonames:5315149, geonames:5290435]
+    why: >-
+      South College Peak and College Peaks, the group's name, 27 m apart.
+  - keys: [geonames:5533289, geonames:5519384]
+    why: >-
+      West Corazon Peak and Corazones Peaks, the group's name, at one point with one height.
+  - keys: [geonames:5138747, wikidata:Q2892795]
+    why: >-
+      South Beacon Mountain and Wikidata's Beacon Mountain, 59 m apart: the mountain at its summit.
+  - keys: [wikidata:Q2065108, geonames:5560365]
+    why: >-
+      Mount Tehama (Wikidata, the old volcano) and Brokeoff Mountain, its highest remnant, at one point.
+  - keys: [wikidata:Q6923716, geonames:6082739]
+    why: >-
+      Mount Skukum Volcanic Complex (Wikidata, 2,382 m) and GeoNames' Mount Skukum (no height), 470 m
+      apart.
+  - keys: [geonames:5330574, geonames:5500665]
+    why: >-
+      Brawley Peaks listed twice (2,832 m with its Wikidata item, and 2,806 m), 310 m apart; joined to
+      West Braly Peak above.
+  - keys: [geonames:5944069, geonames:5944068]
+    why: >-
+      Dungeon Peak listed by British Columbia and Alberta (one without height), 1.1 km apart.
+  - keys: [geonames:4608582, geonames:4457151]
+    why: >-
+      Brier Knob listed by Tennessee (1,553 m) and North Carolina (1,494 m), 250 m apart: Copernicus
+      finds one top, 1,585 m, within 300 m of both.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -16967,6 +17388,815 @@ not_a_peak:
       Nevado Carnicero and has its point exactly, so it is drawn as part of Carnicero; the Jurau peaks
       are another chain (about 5,600 to 5,700 m, east of Siula Grande) with no point of their own in any
       source; a copy at another mountain's point, as Karlhöhe (ADR 0011 stage 3).
+  # North America (ADR 0014, peak review): ranges filed as peaks among the five highest (GeoNames records
+  # of ranges typed as mountains, with a height; Wikidata items of ranges, volcanic fields, belts and
+  # complexes classed as mountains), as Europe's (ADR 0011, stage 2), and two that are not summits.
+  # Then every other GeoNames record on the map named as a range ("... Range", "... Ranges",
+  # "... Mountains") with a height, since each one dropped let the next rise into the five highest.
+  - key: geonames:8479290
+    why: >-
+      Spanish Peaks, the pair of mountains (GMBA's range of that name), 57 m from West Spanish Peak with
+      about its height; West Spanish Peak stays.
+  - key: wikidata:Q7573265
+    why: >-
+      The Wikidata item of geonames:8479290; see above.
+  - key: geonames:6144013
+    why: >-
+      Selamiut Range, the range, with Mount Caubvick's height (1,652 m), 1.9 km from it; Mount Caubvick
+      stays.
+  - key: geonames:5899578
+    why: >-
+      Big Bend Ranges, the range: a GeoNames record typed as a mountain, with the height of its highest
+      summit, Mount Sir Sandford (3,519 m).
+  - key: geonames:5701360
+    why: >-
+      Battle Mountain, whose other names are Battle Mountain Range, Battle Mountains and Galena Range:
+      the range, 38 m from North Peak, its summit, which stays.
+  - key: wikidata:Q49011085
+    why: >-
+      The Wikidata item of geonames:5701360; see above.
+  - key: geonames:5795645
+    why: >-
+      Goat Rocks, the range (GMBA's of that name), a GeoNames record with a height (2,399 m), 420 m from
+      Big Horn, its highest summit, which stays.
+  - key: geonames:5110885
+    why: >-
+      Burroughs Range, the range, 40 m from Wittenberg Mountain, which stays.
+  - key: wikidata:Q3412754
+    why: >-
+      Qualibou, the caldera (Wikidata item classed as a mountain, 777 m), not a summit.
+  - key: wikidata:Q5837187
+    why: >-
+      "Erupción del volcán de Fuego de 2012", an eruption, not a peak (Wikidata item with a point 75 m
+      from Volcán de Fuego).
+  - key: geonames:3717170
+    why: >-
+      Chaîne de la Selle, the range: a GeoNames record typed as a mountain, with a height (2,680 m).
+  - key: geonames:5944840
+    why: >-
+      Eaglenest Range, the range: a GeoNames record typed as a mountain, with a height (2,448 m).
+  - key: geonames:6140086
+    why: >-
+      Samuel Black Range, the range: a GeoNames record typed as a mountain, with a height (2,120 m).
+  - key: geonames:6140116
+    why: >-
+      San Christoval Range, the range: a GeoNames record typed as a mountain, with a height (1,000 m).
+  - key: geonames:5136403
+    why: >-
+      Sawtooth Mountains, the range: a GeoNames record typed as a mountain, with a height (1,026 m).
+  - key: geonames:6077366
+    why: >-
+      Monts Chic-Chocs, the range: a GeoNames record typed as a mountain, with a height (1,268 m).
+  - key: wikidata:Q3483447
+    why: >-
+      Sierra Juárez, Oaxaca, the range (Wikidata item with a height, 3,250 m, and no GeoNames record).
+  - key: geonames:5888098
+    why: >-
+      Atna Range, the range: a GeoNames record typed as a mountain, with a height (2,588 m).
+  - key: geonames:5476688
+    why: >-
+      Long Canyon Mountains, the range: a GeoNames record typed as a mountain, with a height (2,649 m).
+  - key: wikidata:Q49046323
+    why: >-
+      The Wikidata item of geonames:5476688; see above.
+  - key: geonames:5971641
+    why: >-
+      Hart Ranges, the range: a GeoNames record typed as a mountain, with a height (1,618 m).
+  - key: geonames:5444044
+    why: >-
+      White River Plateau, the range: a GeoNames record typed as a mountain, with a height (3,466 m).
+  - key: geonames:6113447
+    why: >-
+      Princess Margaret Range, the range: a GeoNames record typed as a mountain, with a height (2,210
+      m).
+  - key: geonames:5977992
+    why: >-
+      Howson Range, the range: a GeoNames record typed as a mountain, with a height (2,759 m).
+  - key: geonames:6099751
+    why: >-
+      Pattullo Range, the range: a GeoNames record typed as a mountain, with a height (2,758 m).
+  - key: geonames:5571851
+    why: >-
+      South Yolla Bolly Mountains, the range: a GeoNames record typed as a mountain, with a height
+      (2,452 m).
+  - key: wikidata:Q49076157
+    why: >-
+      The Wikidata item of geonames:5571851; see above.
+  - key: wikidata:Q6315811
+    why: >-
+      Mount Edziza volcanic complex, a volcanic field or complex (Wikidata item classed as a mountain),
+      with the height of its highest point (2,787 m).
+  - key: wikidata:Q131314077
+    why: >-
+      Kilbuck Range, the range (Wikidata item with a height, 1,828 m).
+  - key: geonames:5988103
+    why: >-
+      Joy Range, the range: a GeoNames record typed as a mountain, with a height (1,802 m).
+  - key: geonames:6096612
+    why: >-
+      Pantheon Range, the range: a GeoNames record typed as a mountain, with a height (3,008 m).
+  - key: geonames:6180716
+    why: >-
+      Whitemantle Range, the range: a GeoNames record typed as a mountain, with a height (2,985 m).
+  - key: geonames:5898286
+    why: >-
+      Bendor Range, the range: a GeoNames record typed as a mountain, with a height (2,918 m).
+  - key: geonames:5915131
+    why: >-
+      Cantilever Range, the range: a GeoNames record typed as a mountain, with a height (2,968 m).
+  - key: geonames:6141759
+    why: >-
+      Sawtooth Range, the range: a GeoNames record typed as a mountain, with a height (2,487 m).
+  - key: geonames:5992962
+    why: >-
+      Kispiox Range, the range: a GeoNames record typed as a mountain, with a height (2,096 m).
+  - key: geonames:6078592
+    why: >-
+      Morice Range, the range: a GeoNames record typed as a mountain, with a height (1,794 m).
+  - key: geonames:6147352
+    why: >-
+      Sibola Range, the range: a GeoNames record typed as a mountain, with a height (1,777 m).
+  - key: geonames:4005849
+    why: >-
+      Sierra de la Giganta, the range: a GeoNames record typed as a mountain, with a height (1,668 m).
+  - key: wikidata:Q27784937
+    why: >-
+      The Wikidata item of geonames:4005849; see above.
+  - key: wikidata:Q99802823
+    why: >-
+      The Wikidata item of geonames:4005849; see above.
+  - key: geonames:5900805
+    why: >-
+      Big Salmon Range, the range: a GeoNames record typed as a mountain, with a height (2,174 m).
+  - key: wikidata:Q5472010
+    why: >-
+      Fort Selkirk volcanic field, a volcanic field or complex (Wikidata item classed as a mountain),
+      with the height of its highest point (1,239 m).
+  - key: wikidata:Q7058262
+    why: >-
+      Northern Cordilleran Volcanic Province, a volcanic field or complex (Wikidata item classed as a
+      mountain), with the height of its highest point (2,787 m).
+  - key: geonames:6116052
+    why: >-
+      Rainbow Range, the range: a GeoNames record typed as a mountain, with a height (2,495 m).
+  - key: wikidata:Q4750906
+    why: >-
+      Anahim Volcanic Belt, a volcanic field or complex (Wikidata item classed as a mountain), with the
+      height of its highest point (2,410 m).
+  - key: geonames:6114877
+    why: >-
+      Quanchus Range, the range: a GeoNames record typed as a mountain, with a height (2,260 m).
+  - key: geonames:5951904
+    why: >-
+      Fawnie Range, the range: a GeoNames record typed as a mountain, with a height (1,933 m).
+  - key: geonames:6166038
+    why: >-
+      Three Sisters Range, the range: a GeoNames record typed as a mountain, with a height (1,555 m).
+  - key: geonames:5436590
+    why: >-
+      Roan Plateau, the range: a GeoNames record typed as a mountain, with a height (2,763 m).
+  - key: geonames:5905608
+    why: >-
+      Bonnington Range, the range: a GeoNames record typed as a mountain, with a height (1,540 m).
+  - key: geonames:6173090
+    why: >-
+      Valhalla Ranges, the range: a GeoNames record typed as a mountain, with a height (2,830 m).
+  - key: geonames:5776966
+    why: >-
+      Lake Mountains, the range: a GeoNames record typed as a mountain, with a height (1,649 m).
+  - key: geonames:5703983
+    why: >-
+      Fort Sage Mountains, the range: a GeoNames record typed as a mountain, with a height (2,393 m).
+  - key: geonames:5707722
+    why: >-
+      Red Mountains, the range: a GeoNames record typed as a mountain, with a height (2,098 m).
+  - key: wikidata:Q49067830
+    why: >-
+      The Wikidata item of geonames:5707722; see above.
+  - key: wikidata:Q1760696
+    why: >-
+      Mono–Inyo Craters, a volcanic field or complex (Wikidata item classed as a mountain), with the
+      height of its highest point (2,796 m).
+  - key: geonames:5552724
+    why: >-
+      Atascosa Mountains, the range: a GeoNames record typed as a mountain, with a height (1,947 m).
+  - key: geonames:5310244
+    why: >-
+      Quinlan Mountains, the range: a GeoNames record typed as a mountain, with a height (1,754 m).
+  - key: geonames:5296495
+    why: >-
+      Granite Mountains, the range: a GeoNames record typed as a mountain, with a height (544 m).
+  - key: geonames:5296941
+    why: >-
+      Growler Mountains, the range: a GeoNames record typed as a mountain, with a height (973 m).
+  - key: geonames:5319274
+    why: >-
+      Usery Mountains, the range: a GeoNames record typed as a mountain, with a height (886 m).
+  - key: geonames:5290467
+    why: >-
+      Cerro Colorado Mountains, the range: a GeoNames record typed as a mountain, with a height (1,476
+      m).
+  - key: geonames:5302165
+    why: >-
+      Little Dragoon Mountains, the range: a GeoNames record typed as a mountain, with a height (2,008
+      m).
+  - key: geonames:5306061
+    why: >-
+      Mustang Mountains, the range: a GeoNames record typed as a mountain, with a height (1,862 m).
+  - key: geonames:5320499
+    why: >-
+      Whetstone Mountains, the range: a GeoNames record typed as a mountain, with a height (2,226 m).
+  - key: geonames:5308924
+    why: >-
+      Pinal Mountains, the range: a GeoNames record typed as a mountain, with a height (2,389 m).
+  - key: geonames:5297614
+    why: >-
+      Hayes Mountains, the range: a GeoNames record typed as a mountain, with a height (1,521 m).
+  - key: wikidata:Q49035463
+    why: >-
+      The Wikidata item of geonames:5297614; see above.
+  - key: geonames:5316419
+    why: >-
+      Superstition Mountains, the range: a GeoNames record typed as a mountain, with a height (1,398 m).
+  - key: geonames:5294220
+    why: >-
+      Empire Mountains, the range: a GeoNames record typed as a mountain, with a height (1,525 m).
+  - key: wikidata:Q49028071
+    why: >-
+      The Wikidata item of geonames:5294220; see above.
+  - key: wikidata:Q7511567
+    why: >-
+      Sierra San Antonio, the range (Wikidata item with a height, 2,201 m, and no GeoNames record).
+  - key: geonames:5312859
+    why: >-
+      San Cayetano Mountains, the range: a GeoNames record typed as a mountain, with a height (1,597 m).
+  - key: wikidata:Q49071059
+    why: >-
+      The Wikidata item of geonames:5312859; see above.
+  - key: geonames:5468731
+    why: >-
+      Gallinas Mountains, the range: a GeoNames record typed as a mountain, with a height (2,631 m).
+  - key: wikidata:Q49030952
+    why: >-
+      The Wikidata item of geonames:5468731; see above.
+  - key: geonames:5519154
+    why: >-
+      Cochran Mountains, the range: a GeoNames record typed as a mountain, with a height (1,271 m).
+  - key: geonames:5529774
+    why: >-
+      Saddle Back Mountains, the range: a GeoNames record typed as a mountain, with a height (1,270 m).
+  - key: geonames:5518978
+    why: >-
+      Cienega Mountains, the range: a GeoNames record typed as a mountain, with a height (1,384 m).
+  - key: geonames:5516765
+    why: >-
+      Beach Mountains, the range: a GeoNames record typed as a mountain, with a height (1,761 m).
+  - key: geonames:6094530
+    why: >-
+      Osborn Range, the range: a GeoNames record typed as a mountain, with a height (1,757 m).
+  - key: geonames:5113398
+    why: >-
+      Colvin Range, the range: a GeoNames record typed as a mountain, with a height (1,235 m).
+  - key: geonames:5136307
+    why: >-
+      Santanoni Mountains, the range: a GeoNames record typed as a mountain, with a height (1,116 m).
+  - key: geonames:5137707
+    why: >-
+      Seward Mountains, the range: a GeoNames record typed as a mountain, with a height (1,117 m).
+  - key: geonames:5122569
+    why: >-
+      Jay Mountains, the range: a GeoNames record typed as a mountain, with a height (1,008 m).
+  - key: geonames:6077420
+    why: >-
+      Monts Torngat, the range: a GeoNames record typed as a mountain, with a height (541 m).
+  - key: wikidata:Q22370677
+    why: >-
+      The Wikidata item of geonames:6077420; see above.
+  - key: geonames:4552499
+    why: >-
+      Sugar Loaf Mountains, the range: a GeoNames record typed as a mountain, with a height (781 m).
+  - key: geonames:5978013
+    why: >-
+      Hozameen Range, the range: a GeoNames record typed as a mountain, with a height (2,863 m).
+  - key: geonames:5897309
+    why: >-
+      Bedded Range, the range: a GeoNames record typed as a mountain, with a height (2,157 m).
+  - key: geonames:6092899
+    why: >-
+      Okanagan Range, the range: a GeoNames record typed as a mountain, with a height (2,665 m).
+  - key: wikidata:Q930695
+    why: >-
+      Alligator Lake volcanic complex, a volcanic field or complex (Wikidata item classed as a
+      mountain), with the height of its highest point (2,217 m).
+  - key: wikidata:Q7034006
+    why: >-
+      Silverthrone Caldera, a volcanic field or complex (Wikidata item classed as a mountain), with the
+      height of its highest point (3,160 m).
+  - key: wikidata:Q5523303
+    why: >-
+      Garibaldi Volcanic Belt, a volcanic field or complex (Wikidata item classed as a mountain), with
+      the height of its highest point (2,864 m).
+  - key: geonames:5913754
+    why: >-
+      Camelsfoot Range, the range: a GeoNames record typed as a mountain, with a height (2,445 m).
+  - key: geonames:5939186
+    why: >-
+      Dickson Range, the range: a GeoNames record typed as a mountain, with a height (2,809 m).
+  - key: geonames:6147210
+    why: >-
+      Shulaps Range, the range: a GeoNames record typed as a mountain, with a height (2,880 m).
+  - key: geonames:5953920
+    why: >-
+      Fitzsimmons Range, the range: a GeoNames record typed as a mountain, with a height (2,625 m).
+  - key: geonames:5951470
+    why: >-
+      Fannin Range, the range: a GeoNames record typed as a mountain, with a height (1,509 m).
+  - key: wikidata:Q7403506
+    why: >-
+      Salal Glacier volcanic complex, a volcanic field or complex (Wikidata item classed as a mountain),
+      with the height of its highest point (2,400 m).
+  - key: wikidata:Q2948599
+    why: >-
+      Mount Cayley volcanic field, a volcanic field or complex (Wikidata item classed as a mountain),
+      with the height of its highest point (2,377 m).
+  - key: geonames:5950977
+    why: >-
+      Fairholme Range, the range: a GeoNames record typed as a mountain, with a height (2,995 m).
+  - key: geonames:5952510
+    why: >-
+      Fiddle Range, the range: a GeoNames record typed as a mountain, with a height (2,243 m).
+  - key: geonames:6073441
+    why: >-
+      Miette Range, the range: a GeoNames record typed as a mountain, with a height (2,563 m).
+  - key: geonames:6064788
+    why: >-
+      Maligne Range, the range: a GeoNames record typed as a mountain, with a height (2,956 m).
+  - key: geonames:6088254
+    why: >-
+      Nikanassin Range, the range: a GeoNames record typed as a mountain, with a height (2,823 m).
+  - key: geonames:6116303
+    why: >-
+      Ram Range, the range: a GeoNames record typed as a mountain, with a height (2,545 m).
+  - key: geonames:6115078
+    why: >-
+      Queen Elizabeth Ranges, the range: a GeoNames record typed as a mountain, with a height (3,268 m).
+  - key: geonames:6141619
+    why: >-
+      Sawback Range, the range: a GeoNames record typed as a mountain, with a height (3,235 m).
+  - key: geonames:6149321
+    why: >-
+      Slate Range, the range: a GeoNames record typed as a mountain, with a height (3,086 m).
+  - key: geonames:6113043
+    why: >-
+      President Range, the range: a GeoNames record typed as a mountain, with a height (3,138 m).
+  - key: geonames:6174066
+    why: >-
+      Victoria Cross Ranges, the range: a GeoNames record typed as a mountain, with a height (2,931 m).
+  - key: geonames:5892309
+    why: >-
+      Ball Range, the range: a GeoNames record typed as a mountain, with a height (3,311 m).
+  - key: geonames:6067707
+    why: >-
+      Massive Range, the range: a GeoNames record typed as a mountain, with a height (2,984 m).
+  - key: geonames:6057948
+    why: >-
+      Lizard Range, the range: a GeoNames record typed as a mountain, with a height (2,360 m).
+  - key: geonames:5947758
+    why: >-
+      Elk Range, the range: a GeoNames record typed as a mountain, with a height (2,941 m).
+  - key: geonames:5975057
+    why: >-
+      High Rock Range, the range: a GeoNames record typed as a mountain, with a height (3,218 m).
+  - key: geonames:6075548
+    why: >-
+      Misty Range, the range: a GeoNames record typed as a mountain, with a height (3,218 m).
+  - key: geonames:5989104
+    why: >-
+      Kananaskis Range, the range: a GeoNames record typed as a mountain, with a height (3,185 m).
+  - key: geonames:5896801
+    why: >-
+      Beaverfoot Range, the range: a GeoNames record typed as a mountain, with a height (2,722 m).
+  - key: geonames:5640916
+    why: >-
+      Blacktail Mountains, the range: a GeoNames record typed as a mountain, with a height (2,883 m).
+  - key: wikidata:Q49014134
+    why: >-
+      The Wikidata item of geonames:5640916; see above.
+  - key: geonames:5640534
+    why: >-
+      Bitterroot Mountains, the range: a GeoNames record typed as a mountain, with a height (1,602 m).
+  - key: wikidata:Q49013097
+    why: >-
+      The Wikidata item of geonames:5640534; see above.
+  - key: geonames:5427253
+    why: >-
+      Kenosha Mountains, the range: a GeoNames record typed as a mountain, with a height (3,787 m).
+  - key: wikidata:Q64409977
+    why: >-
+      Sierra La Vieja (Doctor Arroyo), the range (Wikidata item with a height, 2,470 m, and no GeoNames
+      record).
+  - key: wikidata:Q64404951
+    why: >-
+      Sierra San Juan (Mier y Noriega), the range (Wikidata item with a height, 2,440 m, and no GeoNames
+      record).
+  - key: wikidata:Q64407835
+    why: >-
+      Sierra de Santa Gertrudis, the range (Wikidata item with a height, 2,430 m, and no GeoNames
+      record).
+  - key: wikidata:Q7511706
+    why: >-
+      Sierra del Tigre, the range (Wikidata item with a height, 2,360 m, and no GeoNames record).
+  - key: geonames:6147489
+    why: >-
+      Sifton Ranges, the range: a GeoNames record typed as a mountain, with a height (1,945 m).
+  - key: geonames:5895667
+    why: >-
+      Beady Range, the range: a GeoNames record typed as a mountain, with a height (1,380 m).
+  - key: geonames:6170771
+    why: >-
+      Tuya Range, the range: a GeoNames record typed as a mountain, with a height (2,115 m).
+  - key: geonames:5911680
+    why: >-
+      Burniston Range, the range: a GeoNames record typed as a mountain, with a height (2,064 m).
+  - key: geonames:5891775
+    why: >-
+      Bait Range, the range: a GeoNames record typed as a mountain, with a height (2,286 m).
+  - key: geonames:5942663
+    why: >-
+      Driftwood Range, the range: a GeoNames record typed as a mountain, with a height (2,027 m).
+  - key: geonames:6161242
+    why: >-
+      Takla Range, the range: a GeoNames record typed as a mountain, with a height (1,654 m).
+  - key: geonames:6136663
+    why: >-
+      Russel Range, the range: a GeoNames record typed as a mountain, with a height (1,621 m).
+  - key: geonames:6068949
+    why: >-
+      McConnell Range, the range: a GeoNames record typed as a mountain, with a height (1,903 m).
+  - key: geonames:5953653
+    why: >-
+      Fishing Range, the range: a GeoNames record typed as a mountain, with a height (1,937 m).
+  - key: geonames:5983173
+    why: >-
+      Ingenika Range, the range: a GeoNames record typed as a mountain, with a height (1,859 m).
+  - key: geonames:6094594
+    why: >-
+      Osilinka Ranges, the range: a GeoNames record typed as a mountain, with a height (1,850 m).
+  - key: geonames:5923648
+    why: >-
+      Clear Range, the range: a GeoNames record typed as a mountain, with a height (2,334 m).
+  - key: geonames:5984764
+    why: >-
+      Itcha Range, the range: a GeoNames record typed as a mountain, with a height (2,375 m).
+  - key: geonames:6053235
+    why: >-
+      Level Mountain Range, the range: a GeoNames record typed as a mountain, with a height (2,190 m).
+  - key: wikidata:Q7857238
+    why: >-
+      Tuya volcanic field, a volcanic field or complex (Wikidata item classed as a mountain), with the
+      height of its highest point (2,123 m).
+  - key: geonames:6141761
+    why: >-
+      Sawtooth Range, the range: a GeoNames record typed as a mountain, with a height (1,800 m).
+  - key: geonames:5304124
+    why: >-
+      McCloud Mountains, the range: a GeoNames record typed as a mountain, with a height (1,503 m).
+  - key: wikidata:Q49048632
+    why: >-
+      The Wikidata item of geonames:5304124; see above.
+  - key: geonames:5867436
+    why: >-
+      Lisburne Hills, the range: a GeoNames record typed as a mountain, with a height (436 m).
+  - key: geonames:6162717
+    why: >-
+      Tenakihi Range, the range: a GeoNames record typed as a mountain, with a height (970 m).
+  - key: geonames:5949496
+    why: >-
+      Espee Range, the range: a GeoNames record typed as a mountain, with a height (1,686 m).
+  - key: geonames:5960662
+    why: >-
+      Germansen Range, the range: a GeoNames record typed as a mountain, with a height (1,644 m).
+  - key: geonames:4090326
+    why: >-
+      Skeleton Mountains, the range: a GeoNames record typed as a mountain, with a height (537 m).
+  - key: geonames:4748204
+    why: >-
+      Boaz Mountains, the range: a GeoNames record typed as a mountain, with a height (399 m).
+  - key: wikidata:Q49014608
+    why: >-
+      The Wikidata item of geonames:4748204; see above.
+  - key: geonames:4781653
+    why: >-
+      Rich Patch Mountains, the range: a GeoNames record typed as a mountain, with a height (1,120 m).
+  - key: wikidata:Q49068421
+    why: >-
+      The Wikidata item of geonames:4781653; see above.
+  - key: geonames:4973299
+    why: >-
+      New Vineyard Mountains, the range: a GeoNames record typed as a mountain, with a height (492 m).
+  - key: geonames:5091586
+    why: >-
+      Ragged Mountains, the range: a GeoNames record typed as a mountain, with a height (577 m).
+  - key: geonames:5115929
+    why: >-
+      East Jewett Range, the range: a GeoNames record typed as a mountain, with a height (896 m).
+  - key: geonames:5118791
+    why: >-
+      Goldsmith Mountains, the range: a GeoNames record typed as a mountain, with a height (742 m).
+  - key: geonames:5125597
+    why: >-
+      MacIntyre Mountains, the range: a GeoNames record typed as a mountain, with a height (1,274 m).
+  - key: geonames:5129195
+    why: >-
+      North River Mountains, the range: a GeoNames record typed as a mountain, with a height (879 m).
+  - key: geonames:5285799
+    why: >-
+      Blackjack Mountains, the range: a GeoNames record typed as a mountain, with a height (1,400 m).
+  - key: wikidata:Q49014074
+    why: >-
+      The Wikidata item of geonames:5285799; see above.
+  - key: geonames:5287316
+    why: >-
+      Buckhorn Mountains, the range: a GeoNames record typed as a mountain, with a height (1,206 m).
+  - key: wikidata:Q49016318
+    why: >-
+      The Wikidata item of geonames:5287316; see above.
+  - key: geonames:5292630
+    why: >-
+      Diablo Mountains, the range: a GeoNames record typed as a mountain, with a height (909 m).
+  - key: wikidata:Q49024675
+    why: >-
+      The Wikidata item of geonames:5292630; see above.
+  - key: geonames:5296197
+    why: >-
+      Goldfield Mountains, the range: a GeoNames record typed as a mountain, with a height (840 m).
+  - key: geonames:5302062
+    why: >-
+      Little Ajo Mountains, the range: a GeoNames record typed as a mountain, with a height (618 m).
+  - key: geonames:5302210
+    why: >-
+      Little Harquahala Mountains, the range: a GeoNames record typed as a mountain, with a height (695
+      m).
+  - key: geonames:5302337
+    why: >-
+      Little Rincon Mountains, the range: a GeoNames record typed as a mountain, with a height (1,431
+      m).
+  - key: geonames:5309819
+    why: >-
+      Pozo Verde Mountains, the range: a GeoNames record typed as a mountain, with a height (1,425 m).
+  - key: wikidata:Q49063967
+    why: >-
+      The Wikidata item of geonames:5309819; see above.
+  - key: geonames:5310228
+    why: >-
+      Quijotoa Mountains, the range: a GeoNames record typed as a mountain, with a height (1,166 m).
+  - key: wikidata:Q49066194
+    why: >-
+      The Wikidata item of geonames:5310228; see above.
+  - key: geonames:5312741
+    why: >-
+      Salt River Mountains, the range: a GeoNames record typed as a mountain, with a height (1,281 m).
+  - key: wikidata:Q49070974
+    why: >-
+      The Wikidata item of geonames:5312741; see above.
+  - key: geonames:5313122
+    why: >-
+      Sano Tank Mountains, the range: a GeoNames record typed as a mountain, with a height (816 m).
+  - key: wikidata:Q49071366
+    why: >-
+      The Wikidata item of geonames:5313122; see above.
+  - key: geonames:5313204
+    why: >-
+      Santan Mountains, the range: a GeoNames record typed as a mountain, with a height (692 m).
+  - key: wikidata:Q49071404
+    why: >-
+      The Wikidata item of geonames:5313204; see above.
+  - key: geonames:5313860
+    why: >-
+      Sevenmile Mountains, the range: a GeoNames record typed as a mountain, with a height (1,627 m).
+  - key: geonames:5314398
+    why: >-
+      Silver Bell Mountains, the range: a GeoNames record typed as a mountain, with a height (1,123 m).
+  - key: geonames:5316751
+    why: >-
+      Table Top Mountains, the range: a GeoNames record typed as a mountain, with a height (826 m).
+  - key: wikidata:Q49081085
+    why: >-
+      The Wikidata item of geonames:5316751; see above.
+  - key: geonames:5320013
+    why: >-
+      Waterman Mountains, the range: a GeoNames record typed as a mountain, with a height (915 m).
+  - key: geonames:5354611
+    why: >-
+      Guadalupe Mountains, the range: a GeoNames record typed as a mountain, with a height (804 m).
+  - key: wikidata:Q49034232
+    why: >-
+      The Wikidata item of geonames:5354611; see above.
+  - key: geonames:5365460
+    why: >-
+      Laughlin Range, the range: a GeoNames record typed as a mountain, with a height (1,000 m).
+  - key: wikidata:Q49043617
+    why: >-
+      The Wikidata item of geonames:5365460; see above.
+  - key: geonames:5370702
+    why: >-
+      Marl Mountains, the range: a GeoNames record typed as a mountain, with a height (1,192 m).
+  - key: geonames:5402565
+    why: >-
+      Tiefort Mountains, the range: a GeoNames record typed as a mountain, with a height (1,525 m).
+  - key: geonames:5407520
+    why: >-
+      Watson Range, the range: a GeoNames record typed as a mountain, with a height (349 m).
+  - key: wikidata:Q49087842
+    why: >-
+      The Wikidata item of geonames:5407520; see above.
+  - key: geonames:5416652
+    why: >-
+      Chalk Mountains, the range: a GeoNames record typed as a mountain, with a height (3,649 m).
+  - key: geonames:5479753
+    why: >-
+      Mockingbird Mountains, the range: a GeoNames record typed as a mountain, with a height (2,010 m).
+  - key: wikidata:Q49050812
+    why: >-
+      The Wikidata item of geonames:5479753; see above.
+  - key: geonames:5534479
+    why: >-
+      Antelope Range, the range: a GeoNames record typed as a mountain, with a height (2,255 m).
+  - key: geonames:5543721
+    why: >-
+      Mytoge Mountains, the range: a GeoNames record typed as a mountain, with a height (3,002 m).
+  - key: wikidata:Q49056169
+    why: >-
+      The Wikidata item of geonames:5543721; see above.
+  - key: geonames:5550759
+    why: >-
+      Big Lue Mountains, the range: a GeoNames record typed as a mountain, with a height (2,139 m).
+  - key: wikidata:Q49012596
+    why: >-
+      The Wikidata item of geonames:5550759; see above.
+  - key: geonames:5551229
+    why: >-
+      Batamote Mountains, the range: a GeoNames record typed as a mountain, with a height (706 m).
+  - key: wikidata:Q49011028
+    why: >-
+      The Wikidata item of geonames:5551229; see above.
+  - key: geonames:5551547
+    why: >-
+      Bates Mountains, the range: a GeoNames record typed as a mountain, with a height (587 m).
+  - key: wikidata:Q49011043
+    why: >-
+      The Wikidata item of geonames:5551547; see above.
+  - key: geonames:5553412
+    why: >-
+      Big Bug Mountains, the range: a GeoNames record typed as a mountain, with a height (1,409 m).
+  - key: wikidata:Q49012322
+    why: >-
+      The Wikidata item of geonames:5553412; see above.
+  - key: geonames:5557713
+    why: >-
+      Sumner Mountains, the range: a GeoNames record typed as a mountain, with a height (483 m).
+  - key: wikidata:Q49079998
+    why: >-
+      The Wikidata item of geonames:5557713; see above.
+  - key: geonames:5557755
+    why: >-
+      Survey Mountains, the range: a GeoNames record typed as a mountain, with a height (673 m).
+  - key: wikidata:Q49080326
+    why: >-
+      The Wikidata item of geonames:5557755; see above.
+  - key: geonames:5612260
+    why: >-
+      White Knob Mountains, the range: a GeoNames record typed as a mountain, with a height (2,458 m).
+  - key: geonames:5612261
+    why: >-
+      White Knob Mountains, the range: a GeoNames record typed as a mountain, with a height (2,808 m).
+  - key: geonames:5649441
+    why: >-
+      Dry Lake Mountains, the range: a GeoNames record typed as a mountain, with a height (1,836 m).
+  - key: wikidata:Q49025925
+    why: >-
+      The Wikidata item of geonames:5649441; see above.
+  - key: geonames:5657566
+    why: >-
+      Hog Heaven Range, the range: a GeoNames record typed as a mountain, with a height (1,390 m).
+  - key: wikidata:Q49036660
+    why: >-
+      The Wikidata item of geonames:5657566; see above.
+  - key: geonames:5725475
+    why: >-
+      Elkhorn Mountains, the range: a GeoNames record typed as a mountain, with a height (2,263 m).
+  - key: geonames:5771848
+    why: >-
+      Bovine Mountains, the range: a GeoNames record typed as a mountain, with a height (2,224 m).
+  - key: wikidata:Q49015110
+    why: >-
+      The Wikidata item of geonames:5771848; see above.
+  - key: geonames:5773978
+    why: >-
+      Dove Creek Mountains, the range: a GeoNames record typed as a mountain, with a height (2,245 m).
+  - key: wikidata:Q49025701
+    why: >-
+      The Wikidata item of geonames:5773978; see above.
+  - key: geonames:5777811
+    why: >-
+      Mahogany Range, the range: a GeoNames record typed as a mountain, with a height (2,298 m).
+  - key: wikidata:Q49047544
+    why: >-
+      The Wikidata item of geonames:5777811; see above.
+  - key: geonames:5779850
+    why: >-
+      Point Lookout Mountains, the range: a GeoNames record typed as a mountain, with a height (1,741
+      m).
+  - key: wikidata:Q49062886
+    why: >-
+      The Wikidata item of geonames:5779850; see above.
+  - key: geonames:5780384
+    why: >-
+      Richards Mountains, the range: a GeoNames record typed as a mountain, with a height (2,575 m).
+  - key: wikidata:Q49068434
+    why: >-
+      The Wikidata item of geonames:5780384; see above.
+  - key: geonames:5811187
+    why: >-
+      Sourdough Mountains, the range: a GeoNames record typed as a mountain, with a height (1,943 m).
+  - key: geonames:5882171
+    why: >-
+      Adamant Range, the range: a GeoNames record typed as a mountain, with a height (1,806 m).
+  - key: geonames:5886107
+    why: >-
+      Anstey Range, the range: a GeoNames record typed as a mountain, with a height (1,937 m).
+  - key: geonames:5888649
+    why: >-
+      Axelgold Range, the range: a GeoNames record typed as a mountain, with a height (1,635 m).
+  - key: geonames:5896490
+    why: >-
+      Beaufort Range, the range: a GeoNames record typed as a mountain, with a height (1,556 m).
+  - key: geonames:5916169
+    why: >-
+      Cape Range, the range: a GeoNames record typed as a mountain, with a height (510 m).
+  - key: geonames:5916906
+    why: >-
+      Cariboo Heart Range, the range: a GeoNames record typed as a mountain, with a height (1,416 m).
+  - key: geonames:5921650
+    why: >-
+      Chismore Range, the range: a GeoNames record typed as a mountain, with a height (432 m).
+  - key: geonames:5925280
+    why: >-
+      Colin Range, the range: a GeoNames record typed as a mountain, with a height (1,676 m).
+  - key: geonames:5926797
+    why: >-
+      Connelly Range, the range: a GeoNames record typed as a mountain, with a height (1,626 m).
+  - key: geonames:5959609
+    why: >-
+      Garfield Range, the range: a GeoNames record typed as a mountain, with a height (1,433 m).
+  - key: geonames:5975896
+    why: >-
+      Hogem Ranges, the range: a GeoNames record typed as a mountain, with a height (1,075 m).
+  - key: wikidata:Q5877194
+    why: >-
+      The Wikidata item of geonames:5975896; see above.
+  - key: geonames:5989484
+    why: >-
+      Kasalka Range, the range: a GeoNames record typed as a mountain, with a height (1,608 m).
+  - key: geonames:5993096
+    why: >-
+      Kitlope Range, the range: a GeoNames record typed as a mountain, with a height (772 m).
+  - key: geonames:5994582
+    why: >-
+      Kwanika Range, the range: a GeoNames record typed as a mountain, with a height (899 m).
+  - key: geonames:6075647
+    why: >-
+      Mitchell Range, the range: a GeoNames record typed as a mountain, with a height (1,487 m).
+  - key: geonames:6083395
+    why: >-
+      Mowdish Range, the range: a GeoNames record typed as a mountain, with a height (2,543 m).
+  - key: geonames:6119074
+    why: >-
+      Refugium Range, the range: a GeoNames record typed as a mountain, with a height (700 m).
+  - key: geonames:6150859
+    why: >-
+      Snowslide Range, the range: a GeoNames record typed as a mountain, with a height (2,020 m).
+  - key: geonames:6160351
+    why: >-
+      Swannell Ranges, the range: a GeoNames record typed as a mountain, with a height (1,032 m).
+  - key: geonames:6161154
+    why: >-
+      Tahtsa Ranges, the range: a GeoNames record typed as a mountain, with a height (1,051 m).
+  - key: geonames:6162712
+    why: >-
+      Tenaiko Range, the range: a GeoNames record typed as a mountain, with a height (1,042 m).
+  - key: geonames:6169873
+    why: >-
+      Tucha Range, the range: a GeoNames record typed as a mountain, with a height (1,601 m).
+  - key: geonames:6181006
+    why: >-
+      Whitesail Range, the range: a GeoNames record typed as a mountain, with a height (1,414 m).
+  - key: geonames:6183941
+    why: >-
+      Wolverine Range, the range: a GeoNames record typed as a mountain, with a height (1,482 m).
+  - key: geonames:6184710
+    why: >-
+      Wrede Range, the range: a GeoNames record typed as a mountain, with a height (1,614 m).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -31521,6 +32751,27 @@ draw_at:
       Held-peaks: Pichincha Volcano drawn at Wawa Pichincha's Wikidata point, on the summit: Copernicus
       4,750 m there, 4,762 m within 400 m; 4,547 m at GeoNames' Guagua Pichincha, 4,072 m at GeoNames'
       Pichincha Volcano.
+  # North America (ADR 0014, peak review): a merge that would have moved a peak off its summit.
+  - key: wikidata:Q780752
+    why: >-
+      Chinameca: Copernicus 1,314 m within 300 m of Wikidata's point, 1,108 m of GeoNames' Cerro El
+      Pacayal, 1.3 km away.
+  - key: geonames:6148073
+    why: >-
+      Simon Peak (3,322 m in both records): Copernicus 3,288 m within 300 m of British Columbia's
+      record, 3,140 m of Alberta's, 1.3 km away.
+  - key: geonames:6082389
+    why: >-
+      Mount Ptolemy (2,813 m in both records): Copernicus 2,790 m within 300 m of British Columbia's
+      record, 2,655 m of Alberta's, 1.2 km away.
+  - key: wikidata:Q4917426
+    why: >-
+      Bishop's Mitre (1,087 m): Copernicus 1,077 m within 300 m of Wikidata's point, 1,043 m of
+      GeoNames' Bishops Mitre, 1.3 km away.
+  - key: wikidata:Q6923716
+    why: >-
+      Mount Skukum (2,382 m): Copernicus 2,334 m within 300 m of the complex's Wikidata point, 2,289 m
+      of GeoNames' Mount Skukum, 470 m away.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
@@ -31965,6 +33216,26 @@ name:
       Finland's highest point, Halti (GeoNames' and Natural Earth's name; English Wikipedia's title). Its
       merge with GeoNames' Haltiatunturi (2026-10-07, held-peaks) gave it the English label of that
       record's one-article bot item, "Haltiatunturi" (the Finnish full name).
+  # North America (ADR 0014, peak review): merged peaks the name rule would name after a lesser record.
+  - key: wikidata:Q123374328
+    name: "Denali North Peak"
+    why: >-
+      The merged North Summit would take its one-article item's label "North Peak"; Wikidata's other
+      label says which mountain.
+  - key: ne:1159106043
+    name: "Mount Magazine"
+    why: >-
+      The merged peak would take the name of the summit's one-article item, Signal Hill; Mount Magazine
+      is Natural Earth's English name for it.
+  - key: geonames:5560365
+    name: "Brokeoff Mountain"
+    why: >-
+      The merged peak would take Mount Tehama's name (more articles); Brokeoff Mountain is the summit's
+      name, as Margherita Peak for Mount Stanley.
+  - key: geonames:6082739
+    name: "Mount Skukum"
+    why: >-
+      The merged peak would take the complex's name.
 
 
 show_height:
@@ -32204,3 +33475,57 @@ show_height:
     why: >-
       Paruma (South America): showed 5,420 m (Q1077273); Copernicus 5,726 m within 400 m
       of the drawn point; this record's 5,762 m fits.
+  # North America (ADR 0014, peak review): a merged item's height that Copernicus contradicts.
+  - key: geonames:5138747
+    why: >-
+      South Beacon Mountain: Wikidata's 467 m for Beacon Mountain would show; Copernicus 487 m at the
+      summit; GeoNames' 491 m fits.
+  - key: geonames:11377309
+    why: >-
+      Brawley Peaks: Wikidata's 2,832 m would show, the height at its item's point 2.2 km south-west
+      (Copernicus 2,833 m there); Copernicus 2,902 m at West Braly Peak, the summit, where GeoNames'
+      2,904 m fits.
+  - key: geonames:4654152
+    why: >-
+      Rocky Top: Tennessee's 1,652 m (Copernicus 1,657 m within 300 m of the drawn point), not North
+      Carolina's 1,579 m, which the rule would show.
+  - key: geonames:4810246
+    why: >-
+      Jesses Knob: West Virginia's 1,164 m (Copernicus 1,163 m), not Virginia's 1,120 m.
+  - key: geonames:5539757
+    why: >-
+      Government Peak: Utah's 2,677 m (Copernicus 2,673 m), not Nevada's 2,632 m.
+  - key: geonames:5307426
+    why: >-
+      Lone Mountain (Arizona): 855 m (Copernicus 848 m), not the other record's 835 m.
+  - key: geonames:4800608
+    why: >-
+      Buckhorn Knob: 1,240 m (Copernicus 1,242 m), not the other record's 1,215 m.
+  - key: geonames:5673347
+    why: >-
+      Red Conglomerate Peaks: Montana's 3,108 m (Copernicus 3,095 m), not Idaho's 3,067 m.
+  - key: geonames:4488006
+    why: >-
+      Ridgepole Mountain: 1,525 m (Copernicus 1,536 m), not the other record's 1,515 m.
+  - key: geonames:5746228
+    why: >-
+      Point Joseph: 2,933 m (Copernicus 2,930 m), not Chief Joseph Mountain's 2,929 m.
+  - key: geonames:4796617
+    why: >-
+      Signal Hill (Saint Peter): 453 m (Copernicus 461 m), not Saint Peter's 451 m.
+  - key: geonames:5305502
+    why: >-
+      Morena Mountain: 1,319 m (Copernicus 1,317 m), not Horse Peak's 1,305 m.
+  - key: geonames:5845561
+    why: >-
+      Craig Mountain: 931 m (Copernicus 972 m), not Crag Mountain's 892 m.
+  - key: geonames:5735621
+    why: >-
+      Ladycomb Peak: 1,894 m (Copernicus 1,896 m), not Lady Comb's 1,836 m.
+  - key: geonames:5315149
+    why: >-
+      South College Peak: 1,932 m (Copernicus 1,932 m), not College Peaks' 1,921 m.
+  - key: geonames:4608582
+    why: >-
+      Brier Knob: Tennessee's 1,553 m (Copernicus 1,585 m), not North Carolina's 1,494 m, which the rule
+      would show.
