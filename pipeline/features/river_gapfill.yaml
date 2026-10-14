@@ -11926,7 +11926,7 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      the straight stretch is HydroRIVERS' path across Kukaklek Lake, where the river starts.
+      the straight stretch is HydroRIVERS' path across a lake on its course.
   - wikidata: Q750742
     name: "Santa Clara River"
     mouth: 70714232
@@ -11983,8 +11983,10 @@ rivers:
   - wikidata: Q900828
     name: "Chemung River"
     mouth: 70516133
-    checked: 2026-10-14
-    checked_by: claude
+    note: >-
+      Not checked (held for the owner): the Chemung begins at Painted Post, where the Cohocton and the
+      Canisteo meet; Wikidata has no source point, and the trace runs on up the larger of the two; a
+      start point by hand would fix it.
   - wikidata: Q930455
     name: "Ivishak River"
     mouth: 80041545
@@ -11994,10 +11996,9 @@ rivers:
   - wikidata: Q1099559
     name: "Clearwater River"
     mouth: 80304070
-    checked: 2026-10-14
-    checked_by: claude
     note: >-
-      432 km traced against 295 km stated; the larger branch runs on beyond Lloyd Lake.
+      Not checked (held for the owner): 432 km traced against 295 km stated; the larger branch near
+      the head turns north-east and may run up another stream; not confirmed.
   - wikidata: Q1099571
     name: "Clearwater River"
     mouth: 70172601
@@ -12028,8 +12029,8 @@ rivers:
     checked: 2026-10-14
     checked_by: claude
     note: >-
-      stops at the head of Lake Houston's lower arm / the Houston Ship Channel, 15 km above Wikidata's
-      mouth point in Galveston Bay.
+      HydroRIVERS ends 15 km above Wikidata's mouth point, where the river enters Lake Houston and the
+      bay.
   - wikidata: Q1332459
     name: "Neponset River"
     mouth: 70506837
@@ -12136,8 +12137,10 @@ rivers:
   - wikidata: Q2962885
     name: "Chetco River"
     mouth: 70508559
-    checked: 2026-10-14
-    checked_by: claude
+    note: >-
+      Not checked (held for the owner): 53 km traced against 90 km stated, from a mouth picked near
+      Wikidata's one unqualified point; not confirmed that the trace reaches the coast at Brookings or
+      follows the main stem.
   - wikidata: Q2963877
     name: "Chippewa River"
     mouth: 70446690

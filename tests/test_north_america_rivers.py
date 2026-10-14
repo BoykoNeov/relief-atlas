@@ -87,7 +87,7 @@ def test_traced_rivers():
         pytest.skip("North America's rivers not built")
     index = json.loads(path.read_text(encoding="utf-8"))
     by_q = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
-    assert index["stats"]["hydrorivers"] > 250
+    assert index["stats"]["hydrorivers"] > 245
     for q in ["Q318435", "Q2262", "Q1152278", "Q1428859"]:     # Detroit, Kootenay, Little Colorado, Flint
         assert by_q[q]["geometry_source"] == "hydrorivers", q
     # The Tuira and Chucunaque, whose mouths are in Panama, are drawn here and on South America's map.
