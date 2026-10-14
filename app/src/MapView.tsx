@@ -552,6 +552,20 @@ function globeCamera(map: MapLibre, b: Bbox): CameraOptions | undefined {
   return { ...cam, center: [from.lng, lat], zoom: cam.zoom + Math.log2(Math.cos(lat * rad) / Math.cos(from.lat * rad)) };
 }
 
+/** The zoom that decides how much the map draws (peaks, rivers, names). On the globe it follows the
+ * globe's size on screen, not MapLibre's zoom alone, which also grows as the centre moves to the
+ * equator (globeCamera): it is the zoom MapLibre gives a globe of this size centred at `refLat`, the
+ * latitude its fit centres the top group on, so each continent opens with what it showed before
+ * stage 4 (ADR 0014). As the globe turns into the flat map (GLOBE_FROM to GLOBE_TO), the difference
+ * fades out; closer in it is MapLibre's zoom, as before. */
+function detailZoom(map: MapLibre, refLat: number | undefined): number {
+  const z = map.getZoom();
+  if (refLat === undefined || z >= GLOBE_TO) return z;
+  const rad = Math.PI / 180;
+  const shift = Math.log2(Math.cos(map.getCenter().lat * rad) / Math.cos(refLat * rad));
+  return z - shift * Math.min(1, (GLOBE_TO - z) / (GLOBE_TO - GLOBE_FROM));
+}
+
 /** Store, while the map is a globe, the camera that frames each feature MapLibre would show on it. */
 function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, CameraOptions>): void {
   if (fits.size || map.getZoom() >= GLOBE_TO) return;
@@ -606,6 +620,10 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const top = frameOf(region, region.index.root);
     const opening = top && globeCamera(map, top);
     if (opening && (opening.zoom ?? GLOBE_TO) < GLOBE_TO) map.jumpTo(opening);
+    // Detail follows the globe's size (detailZoom), on maps drawn as a globe.
+    const flatFit = top && region.land && region.neighbours ? map.cameraForBounds(top, { padding: PADDING }) : undefined;
+    const refLat = flatFit?.center && LngLat.convert(flatFit.center).lat;
+    const detail = () => detailZoom(map, refLat);
     if (import.meta.env.DEV) Object.assign(window, { __map: map }); // for debugging in the console
     map.addControl(new NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => setReady(true));
@@ -626,16 +644,16 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     });
     let step = -1;
     const thin = () => {
-      const z = Math.floor(map.getZoom() * 2) / 2;
+      const z = Math.floor(detail() * 2) / 2;
       if (z === step || !map.getLayer("peaks")) return;
       map.setFilter("peaks", peaksAt((step = z)));
       for (const layer of RIVER_LAYERS) map.setFilter(layer, riversAt(z));
     };
     map.on("load", thin);
-    map.on("zoom", thin);
-    const step2 = () => setZoomStep(Math.floor(map.getZoom() * 2) / 2);
+    map.on("move", thin); // on the globe, a move north or south changes its size
+    const step2 = () => setZoomStep(Math.floor(detail() * 2) / 2);
     map.on("load", step2);
-    map.on("zoom", step2);
+    map.on("move", step2);
     // What a click at a point picks: a name drawn on the map first (padded, so small names stay easy
     // to hit; a feature without an outline is clicked by its name), then a river, not the range or
     // plain under it, then a range, which beats a terrain outline, as ranges are what the drill-down
