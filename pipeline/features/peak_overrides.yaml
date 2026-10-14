@@ -16873,6 +16873,93 @@ same_peak:
     why: >-
       Brier Knob listed by Tennessee (1,553 m) and North Carolina (1,494 m), 250 m apart: Copernicus
       finds one top, 1,585 m, within 300 m of both.
+  # North America (ADR 0014, peak review): Appalachian ridges listed at their own high point, held in the first
+  # review and merged by the owner's decision of 2026-10-14 (option A: one peak, named after the record with more
+  # Wikipedia articles).
+  - keys: [geonames:4630271, geonames:4630260]
+    why: >-
+      Holston Mountain, a long ridge, listed at its own high point, Holston High Knob, 31 m away (one
+      spot twice among the range's five highest). Merged and named Holston Mountain: Holston Mountain
+      has more Wikipedia articles (4 sitelinks against 1). Owner's decision of 2026-10-14 (option A,
+      held in the first review).
+  - keys: [geonames:4352763, geonames:4352766]
+    why: >-
+      Dans Mountain, a long ridge, listed at its own high point, Dans Rock, 31 m away (one spot twice
+      among the range's five highest). Merged and named Dans Mountain: Dans Mountain has more Wikipedia
+      articles (5 sitelinks against 1). Owner's decision of 2026-10-14 (option A, held in the first
+      review).
+  - keys: [geonames:4348732, geonames:4357985]
+    why: >-
+      Big Savage Mountain, a long ridge, listed at its own high point, High Rock, 24 m away (one spot
+      twice among the range's five highest). Merged and named Big Savage Mountain: Big Savage Mountain
+      has more Wikipedia articles (4 sitelinks against 1). Owner's decision of 2026-10-14 (option A,
+      held in the first review).
+  - keys: [geonames:4761988, geonames:4757501]
+    why: >-
+      Great North Mountain, a long ridge, listed at its own high point, Elliott Knob, 24 m away (one
+      spot twice among the range's five highest). Merged and named Elliott Knob: Elliott Knob has more
+      Wikipedia articles (4 sitelinks against 1). Owner's decision of 2026-10-14 (option A, held in the
+      first review).
+  - keys: [geonames:4822110, geonames:4797771]
+    why: >-
+      Short Mountain, a long ridge, listed at its own high point, Bald Knob, 24 m away (one spot twice
+      among the range's five highest). Merged and named Short Mountain: Short Mountain has more
+      Wikipedia articles (2 sitelinks against 1). Owner's decision of 2026-10-14 (option A, held in the
+      first review).
+  - keys: [geonames:4801019, geonames:4797782]
+    why: >-
+      Cabin Mountain, a long ridge, listed at its own high point, Bald Knob, 39 m away (one spot twice
+      among the range's five highest). Merged and named Cabin Mountain: both have one sitelink; the
+      ridge's name, as the owner's option A keeps the name people know. Owner's decision of 2026-10-14
+      (option A, held in the first review).
+  - keys: [geonames:4801333, geonames:4818760]
+    why: >-
+      Canaan Mountain, a long ridge, listed at its own high point, Pointy Knob, 23 m away (one spot
+      twice among the range's five highest). Merged and named Canaan Mountain: both have one sitelink;
+      the ridge's name, as the owner's option A keeps the name people know. Owner's decision of
+      2026-10-14 (option A, held in the first review).
+  - keys: [geonames:4812599, geonames:4818061]
+    why: >-
+      Little Middle Mountain, a long ridge, listed at its own high point, Pharis Knob, 30 m away (one
+      spot twice among the range's five highest). Merged and named Little Middle Mountain: both have one
+      sitelink; the ridge's name, as the owner's option A keeps the name people know. Owner's decision
+      of 2026-10-14 (option A, held in the first review).
+  - keys: [geonames:4829246, geonames:4764057]
+    why: >-
+      Buck Mountain, a long ridge, listed at its own high point, High Rock, 25 m away (one spot twice
+      among the range's five highest). Merged and named Buck Mountain: both have one sitelink; the
+      ridge's name, as the owner's option A keeps the name people know. Owner's decision of 2026-10-14
+      (option A, held in the first review).
+  - keys: [geonames:4756371, geonames:4778281]
+    why: >-
+      Draper Mountain, a long ridge, listed at its own high point, Peak Knob, 0 m away (one spot twice
+      among the range's five highest). Merged and named Draper Mountain: both have one sitelink; the
+      ridge's name, as the owner's option A keeps the name people know. Owner's decision of 2026-10-14
+      (option A, held in the first review).
+  - keys: [geonames:4779645, geonames:4779270]
+    why: >-
+      Point Lookout Mountain, a long ridge, listed at its own high point, The Pinnacle, 24 m away (one
+      spot twice among the range's five highest). Merged and named Point Lookout Mountain: both have one
+      sitelink; the ridge's name, as the owner's option A keeps the name people know. Owner's decision
+      of 2026-10-14 (option A, held in the first review).
+  - keys: [geonames:4786012, geonames:4759191]
+    why: >-
+      Slate Springs Mountain, a long ridge, listed at its own high point, Flagpole Knob, 23 m away (one
+      spot twice among the range's five highest). Merged and named Slate Springs Mountain: both have one
+      sitelink; the ridge's name, as the owner's option A keeps the name people know. Owner's decision
+      of 2026-10-14 (option A, held in the first review).
+  - keys: [geonames:4789287, geonames:4773902]
+    why: >-
+      Third Mountain, a long ridge, listed at its own high point, Morgan Knob, 31 m away (one spot twice
+      among the range's five highest). Merged and named Third Mountain: both have one sitelink; the
+      ridge's name, as the owner's option A keeps the name people know. Owner's decision of 2026-10-14
+      (option A, held in the first review).
+  - keys: [geonames:4616387, geonames:4622582]
+    why: >-
+      Cross Mountain, a long ridge, listed at its own high point, The Flag Pole, 0 m away (one spot
+      twice among the range's five highest). Merged and named Cross Mountain: Cross Mountain has more
+      Wikipedia articles (2 sitelinks against 1). Owner's decision of 2026-10-14 (option A, held in the
+      first review).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -33247,6 +33334,38 @@ name:
     why: >-
       The merged peak would take the complex's name.
 
+  # North America (ADR 0014): Appalachian ridges merged with their high point by the owner's decision of
+  # 2026-10-14; both records have one sitelink, and the ridge's name is kept.
+  - key: geonames:4801019
+    name: Cabin Mountain
+    why: >-
+      Cabin Mountain, merged with Bald Knob, its high point (same_peak above). Both have one sitelink,
+      and the rule would pick Bald Knob; the ridge's name is the one people know (owner's decision of
+      2026-10-14, option A).
+  - key: geonames:4801333
+    name: Canaan Mountain
+    why: >-
+      Canaan Mountain, merged with Pointy Knob, its high point (same_peak above). Both have one
+      sitelink, and the rule would pick Pointy Knob; the ridge's name is the one people know (owner's
+      decision of 2026-10-14, option A).
+  - key: geonames:4812599
+    name: Little Middle Mountain
+    why: >-
+      Little Middle Mountain, merged with Pharis Knob, its high point (same_peak above). Both have one
+      sitelink, and the rule would pick Pharis Knob; the ridge's name is the one people know (owner's
+      decision of 2026-10-14, option A).
+  - key: geonames:4786012
+    name: Slate Springs Mountain
+    why: >-
+      Slate Springs Mountain, merged with Flagpole Knob, its high point (same_peak above). Both have one
+      sitelink, and the rule would pick Flagpole Knob; the ridge's name is the one people know (owner's
+      decision of 2026-10-14, option A).
+  - key: geonames:4789287
+    name: Third Mountain
+    why: >-
+      Third Mountain, merged with Morgan Knob, its high point (same_peak above). Both have one sitelink,
+      and the rule would pick Morgan Knob; the ridge's name is the one people know (owner's decision of
+      2026-10-14, option A).
 
 show_height:
   - key: geonames:8394418
@@ -33539,3 +33658,16 @@ show_height:
     why: >-
       Brier Knob: Tennessee's 1,553 m (Copernicus 1,585 m), not North Carolina's 1,494 m, which the rule
       would show.
+  # North America (ADR 0014): ridges merged by the owner's decision of 2026-10-14, showing the drawn record's height.
+  - key: geonames:4630271
+    why: >-
+      Holston Mountain (owner's decision of 2026-10-14): its own record's 1,264 m, the drawn one (Copernicus 1,274 m
+      within 300 m), not Holston High Knob's 1,261 m, which the rule would show.
+  - key: geonames:4357985
+    why: >-
+      Big Savage Mountain (owner's decision of 2026-10-14): High Rock's 910 m, the drawn record (Copernicus 912 m
+      within 300 m), not Big Savage Mountain's record's 909 m, which the rule would show.
+  - key: geonames:4778281
+    why: >-
+      Draper Mountain (owner's decision of 2026-10-14): Peak Knob's 1,024 m, the drawn record (Copernicus 1,028 m
+      within 300 m), not Draper Mountain's record's 1,021 m, which the rule would show.

@@ -92,7 +92,15 @@ def test_placements_names_and_heights_after_merges(peaks):
 
 
 @needs_peaks
-def test_held_ridges_stay_apart(peaks):
-    _, _, by_gn = peaks
-    # Holston Mountain (the ridge) and Holston High Knob, its high point, are held for the owner.
-    assert by_gn[4630271][0]["id"] != by_gn[4630260][0]["id"]
+def test_ridges_merged_with_their_high_point(peaks):
+    """Owner's decision of 2026-10-14: an Appalachian ridge listed at its own high point is one peak, named
+    after the record with more Wikipedia articles (the ridge where both have one)."""
+    index, _, _ = peaks
+    pairs = {(4630271, 4630260): "Holston Mountain", (4348732, 4357985): "Big Savage Mountain",
+             (4761988, 4757501): "Elliott Knob", (4801019, 4797782): "Cabin Mountain",
+             (4789287, 4773902): "Third Mountain", (4616387, 4622582): "Cross Mountain"}
+    for (ridge, knob), name in pairs.items():
+        hits = [p for p in index["peaks"] if p["source_ids"]["geonames"] in (ridge, knob)]
+        assert len(hits) == 1 and hits[0]["name"] == name, (name, [p["name"] for p in hits])
+    [holston] = [p for p in index["peaks"] if p["name"] == "Holston Mountain"]
+    assert height(holston) == 1264
