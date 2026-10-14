@@ -186,6 +186,51 @@ sources:
     sha256: 38bfdcdfcc0698b1b37c1700434bcd65e792244d704153f055969f356d5cc7d5
     fetched: 2026-10-05
 
+  # North America's map spans three of HydroSHEDS' regions: North America and the Caribbean (south of
+  # about 60 N, with Central America to Panama), the North American Arctic (Alaska, northern Canada and
+  # its islands) and Greenland. Fetched to measure how many rivers a gap-fill would add (2026-10-14).
+  hydrorivers_na:
+    name: HydroRIVERS v1.0, North America and the Caribbean, shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_na_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_na_shp.zip
+    extract: true
+    bytes: 66335898
+    last_modified: 2026-09-29T09:31:42Z
+    sha256: 47c2e30041b1a6e07ba3c1d82f07c70f2bfdd376a263153699902cf96ea006ea
+    fetched: 2026-10-14
+
+  hydrorivers_ar:
+    name: HydroRIVERS v1.0, North American Arctic, shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_ar_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_ar_shp.zip
+    extract: true
+    bytes: 22048523
+    last_modified: 2026-10-12T22:48:05Z
+    sha256: fd679ed159594406394b7438231762516cc3f92868b0a3f2c506d09e50489e16
+    fetched: 2026-10-14
+
+  hydrorivers_gr:
+    name: HydroRIVERS v1.0, Greenland, shapefile
+    licence: HydroSHEDS licence (custom WWF; private use)
+    access: download
+    version: "1.0"
+    url: https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_gr_shp.zip
+    info: https://www.hydrosheds.org/products/hydrorivers
+    path: hydrosheds/HydroRIVERS_v10_gr_shp.zip
+    extract: true
+    bytes: 9377170
+    last_modified: 2026-10-09T20:13:21Z
+    sha256: 436bd112718f14ada7d7cda0182426b14f2561328f772b5e7398ecac1cb96dbc
+    fetched: 2026-10-14
+
   ne2_50m_lc_sr:
     name: Natural Earth II, 1:50m, land cover + shaded relief, no water
     licence: Public domain
@@ -3436,9 +3481,9 @@ sources:
     query: fetch_rivers
     path: wikidata/north_america/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 1888762
-    sha256: b38e400670ccd25c90a0596b4c610b1af20edaaa586eceadd6e6aa68cbdcffa9
-    fetched: 2026-10-07
+    bytes: 2037283
+    sha256: f73b7199b304961e1285be9aef3cd63acf9ba816015a0009c8bc8eba768542d9
+    fetched: 2026-10-14
 
   wikidata_terrain_north_america:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in North America
