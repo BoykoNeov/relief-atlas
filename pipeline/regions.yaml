@@ -423,9 +423,9 @@ regions:
       wikidata: wikidata_peaks_north_america
       natural_earth: ne_10m_elevation_points
       note: >
-        Peaks in North America are shown as the sources list them: none has been checked by hand yet, so
-        a peak may appear twice (under two spellings, or a massif next to its own summit) or be drawn
-        away from its summit.
+        Peaks in North America have been checked by hand for duplicates among each range's five highest (a
+        peak listed twice, or a range listed as a peak); lesser peaks have not, so one may still appear
+        twice, and a peak may be drawn away from its summit.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_north_america
@@ -434,17 +434,21 @@ regions:
       hydrorivers: [hydrorivers_na, hydrorivers_ar, hydrorivers_sa]
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map, not yet checked by hand. Rivers it lacks are not
-        added yet, so well-known rivers may be missing.
+        Rivers come from Natural Earth's small-scale map, checked line by line against Wikidata and
+        HydroSHEDS, with rivers it lacks traced from HydroSHEDS when they have articles in ten or more
+        Wikipedias. A few rivers that could not be traced reliably are left out (the Chagres among them),
+        the St. Lawrence is drawn only above Cornwall, and some lines stop at an estuary or a lake shore.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
       wikidata: wikidata_terrain_north_america
       min_wikipedias: 1
       note: >
-        Plains, plateaus and deserts in North America are shown as the sources list them, not yet checked
-        by hand for features listed twice or of the wrong kind. A feature shown only by its location needs
-        an article in at least one Wikipedia.
+        Plains, plateaus and deserts in North America have been checked by hand. Some well-known ones are
+        missing because the sources do not class them as plains, plateaus or deserts (the Canadian Shield,
+        the Central Valley of California, the Valley of Mexico, Monument Valley). Small dry lakes are shown
+        only where Natural Earth outlines them. A feature shown only by its location needs an article in
+        at least one Wikipedia.
     basemap:
       min_zoom: 1
       max_zoom: 6
