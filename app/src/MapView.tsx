@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   addProtocol,
+  LngLat,
   Map as MapLibre,
   NavigationControl,
   Popup,
@@ -536,13 +537,28 @@ function frame(map: MapLibre, region: Region, fits: Map<string, CameraOptions>, 
   }
 }
 
+/** The camera that frames an extent on the globe, centred halfway between its south and north edges.
+ * MapLibre's fit centres on the flat map's middle, far north for a northern continent (64.6° N for
+ * North America, 68° N for Europe), so the continent sat low on the globe with the sky above it.
+ * At a given zoom the globe is drawn larger the farther from the equator its centre is (by 1/cos of
+ * the centre's latitude, measured), so the zoom is raised to keep the size MapLibre's fit gives
+ * (ADR 0014, stage 4). */
+function globeCamera(map: MapLibre, b: Bbox): CameraOptions | undefined {
+  const cam = map.cameraForBounds(b, { padding: PADDING });
+  if (!cam?.center || cam.zoom === undefined) return cam;
+  const from = LngLat.convert(cam.center);
+  const lat = (b[1] + b[3]) / 2;
+  const rad = Math.PI / 180;
+  return { ...cam, center: [from.lng, lat], zoom: cam.zoom + Math.log2(Math.cos(lat * rad) / Math.cos(from.lat * rad)) };
+}
+
 /** Store, while the map is a globe, the camera that frames each feature MapLibre would show on it. */
 function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, CameraOptions>): void {
   if (fits.size || map.getZoom() >= GLOBE_TO) return;
   for (const id of region.bounds.keys()) {
     const b = frameOf(region, id)!;
     if (b[2] - b[0] < 3 && b[3] - b[1] < 3) continue; // framed closer than GLOBE_TO on any window
-    const cam = map.cameraForBounds(b, { padding: PADDING });
+    const cam = globeCamera(map, b);
     if (cam?.zoom !== undefined && cam.zoom < GLOBE_TO) fits.set(id, cam);
   }
 }
@@ -586,6 +602,10 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       attributionControl: { customAttribution: attribution(region), compact: false },
     });
     mapRef.current = map;
+    // Before the first frame: the opening view is the top group's globe fit, as a pick of it frames.
+    const top = frameOf(region, region.index.root);
+    const opening = top && globeCamera(map, top);
+    if (opening && (opening.zoom ?? GLOBE_TO) < GLOBE_TO) map.jumpTo(opening);
     if (import.meta.env.DEV) Object.assign(window, { __map: map }); // for debugging in the console
     map.addControl(new NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => setReady(true));
