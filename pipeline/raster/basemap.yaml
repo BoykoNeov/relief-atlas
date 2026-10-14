@@ -41,3 +41,10 @@ supersample: 3              # masks are rasterized at 3x and averaged down, for 
 # white cannot bleed into coastal land.
 source_sea_min: 250
 fill_search_px: 20
+
+# Regions with focus land: the relief fades out toward the bbox's outer edges over this distance on
+# the ground (smoothstep), so it melts into the app's flat pale land beyond the edge instead of stopping
+# at a straight line. Focus land, grown by the margin, never fades. Regions without focus land keep a
+# hard edge (ADR 0014, stage 9).
+edge_fade_km: 1000
+edge_fade_focus_margin_deg: 0.05

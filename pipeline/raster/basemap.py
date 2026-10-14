@@ -8,7 +8,10 @@ Steps (recipe and parameters in basemap.yaml):
   4. Per zoom: warp to one Web Mercator mosaic covering all the zoom's tiles, paint ocean, lakes
      and the coast hairline from Natural Earth vector land (masks supersampled), cut into tiles.
   5. Write data/out/<region>/basemap.pmtiles (WebP, 512 px images on the 256 px grid).
-Pixels outside the region bbox are transparent. Neighbouring-land greying is done at runtime.
+Pixels outside the region bbox are transparent. Neighbouring-land greying is done at runtime. For a
+region with focus land the relief fades out toward the bbox's outer edges (`edge_fade_km`), so where an
+edge crosses neighbouring land the relief melts into the app's flat pale land instead of stopping at a
+straight line; the focus land itself never fades (ADR 0014, stage 9).
 
 An extent crossing the 180th meridian (west > east, Asia) is read as one strip, both source windows
 side by side, so the colours are graded once with no seam; each side of the meridian is then
@@ -43,6 +46,7 @@ from rasterio.warp import reproject
 from rasterio.windows import from_bounds
 
 from pipeline.config import INTERIM, OUT, RAW, bbox_parts, load_region
+from pipeline.features.focus import focus as focus_land
 
 RECIPE = Path(__file__).with_name("basemap.yaml")
 MANIFEST = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
@@ -246,7 +250,39 @@ def bbox_alpha(bbox, transform: Affine, shape) -> np.ndarray:
     return alpha
 
 
-def render_zoom(z: int, graded, src_transform, land, lakes, bbox, cfg, strip_px: int | None = None):
+KM_PER_DEG = 111.32
+EARTH_R = 6378137.0
+
+
+def edge_fade(bbox, sides, fade_km: float, focus_f: np.ndarray, transform: Affine, shape) -> np.ndarray:
+    """Weight (float32, 0 to 1) that rises from 0 at the bbox's outer edges to 1 at `fade_km` inside,
+    measured on the ground (east and west distances shrink by cos(latitude)), with a smoothstep so no
+    line shows where the ramp begins. `sides` (west, south, east, north) says which edges are outer ones:
+    the 180th meridian between the two parts of an extent crossing it is a seam and does not fade. Focus
+    land (`focus_f`, its pixel coverage) keeps weight 1. Outside the bbox the weight is 0."""
+    w, s, e, n = bbox
+    h, wd = shape
+    xs = transform.c + (np.arange(wd) + 0.5) * transform.a
+    ys = transform.f + (np.arange(h) + 0.5) * transform.e
+    lon = np.degrees(xs / EARTH_R)[None, :]
+    lat = np.degrees(np.arctan(np.sinh(ys / EARTH_R)))[:, None]
+    inside = (lon >= w) & (lon <= e) & (lat >= s) & (lat <= n)
+    d = np.full(shape, np.inf, dtype=np.float32)
+    coslat = np.cos(np.radians(lat))
+    if sides[0]:
+        d = np.minimum(d, (lon - w) * KM_PER_DEG * coslat)
+    if sides[2]:
+        d = np.minimum(d, (e - lon) * KM_PER_DEG * coslat)
+    if sides[1]:
+        d = np.minimum(d, (lat - s) * KM_PER_DEG)
+    if sides[3]:
+        d = np.minimum(d, (n - lat) * KM_PER_DEG)
+    t = np.clip(d / fade_km, 0, 1)
+    a = np.maximum(t * t * (3 - 2 * t), focus_f)
+    return np.where(inside, a, 0).astype(np.float32)
+
+
+def render_zoom(z: int, graded, src_transform, land, lakes, bbox, cfg, strip_px: int | None = None, fade=None):
     """Zoom z in strips: yields (tile range, RGBA uint8 mosaic (h, w, 4) of that range).
 
     The relief is warped for the whole zoom at once (3 float32 bands): GDAL scales its filter from the
@@ -270,13 +306,14 @@ def render_zoom(z: int, graded, src_transform, land, lakes, bbox, cfg, strip_px:
         m0, m1 = max(x0, c0 - MARGIN_TILES), min(x1, c1 + MARGIN_TILES)
         cols = slice((m0 - x0) * t, (m1 - x0 + 1) * t)
         rgba = blend(rgb[:, :, cols], land, lakes, bbox, cfg,
-                     transform @ Affine.translation((m0 - x0) * t, 0), (shape[0], (m1 - m0 + 1) * t))
+                     transform @ Affine.translation((m0 - x0) * t, 0), (shape[0], (m1 - m0 + 1) * t), fade)
         yield (c0, y0, c1, y1), rgba[:, (c0 - m0) * t:(c1 - m0 + 1) * t]
 
 
-def blend(rgb, land, lakes, bbox, cfg, transform: Affine, shape):
+def blend(rgb, land, lakes, bbox, cfg, transform: Affine, shape, fade=None):
     """RGBA uint8 mosaic (h, w, 4): the warped relief `rgb` on land, sea, lakes and the coast hairline,
-    over the grid cells `transform` and `shape` cover."""
+    over the grid cells `transform` and `shape` cover. `fade`: (outer sides, focus land in Web Mercator)
+    for a region whose relief fades out at its edges (edge_fade), else None."""
     ss = cfg["supersample"]
     land_f = coverage(land, transform, shape, ss)
     lake_f = coverage(lakes, transform, shape, ss)
@@ -284,9 +321,21 @@ def blend(rgb, land, lakes, bbox, cfg, transform: Affine, shape):
     out = out * (1 - lake_f) + hex_rgb(cfg["lake"])[:, None, None] * lake_f
     b = blur(land_f, cfg["coast"]["blur_px"])
     edge = cfg["coast"]["opacity"] * np.clip(4 * b * (1 - b), 0, 1)
+    if fade is None:
+        alpha = bbox_alpha(bbox, transform, shape)
+    else:
+        # Only land (with its lakes and coast line) fades: the sea is drawn in the app's own sea colour,
+        # so it stays opaque; a sea of half-transparent pixels showed the WebP encoder's banding.
+        sides, focus_geoms = fade
+        weight = edge_fade(bbox, sides, cfg["edge_fade_km"], coverage(focus_geoms, transform, shape, ss),
+                           transform, shape)
+        edge = edge * weight
+        # Lakes fade with the land: the Caspian is a hole in Natural Earth's land layer.
+        ground = blur(np.clip(land_f + lake_f, 0, 1), cfg["coast"]["blur_px"])
+        inside = bbox_alpha(bbox, transform, shape) > 0
+        alpha = np.where(inside, np.round(255 * (1 - ground * (1 - weight))), 0).astype(np.uint8)
     out = out * (1 - edge) + hex_rgb(cfg["coast"]["colour"])[:, None, None] * edge
-
-    return np.dstack([np.round(out).astype(np.uint8).transpose(1, 2, 0), bbox_alpha(bbox, transform, shape)])
+    return np.dstack([np.round(out).astype(np.uint8).transpose(1, 2, 0), alpha])
 
 
 def encode(tile: np.ndarray, quality: int) -> bytes:
@@ -320,6 +369,12 @@ def build(region: dict, zooms=None, preview_dir: Path | None = None,
     graded, pivot = grade(filled, src_land, cfg)
     pad = cfg["source_pad_deg"]
     parts = bbox_parts(region["bbox"])
+    # Focus land, grown a little so the coast Natural Earth's land layer draws stays opaque where the
+    # countries the focus is made of draw it a little differently.
+    foc = focus_land(region) if cfg.get("edge_fade_km") else None
+    focus_geoms = None
+    if foc is not None:
+        focus_geoms = gpd.GeoSeries([foc.buffer(cfg["edge_fade_focus_margin_deg"])], crs="EPSG:4326").to_crs("EPSG:3857")
     out = []
     for i, part in enumerate(parts):
         w, s, e, n = part
@@ -327,9 +382,12 @@ def build(region: dict, zooms=None, preview_dir: Path | None = None,
         land, lakes = read_polygons(LAND, bounds), read_polygons([LAKES], bounds)
         # West of the meridian the strip's longitudes run on past 180; read them 360 degrees lower.
         transform = src_transform if i == 0 else Affine.translation(-360.0, 0) * src_transform
+        # The outer sides of this part (west, south, east, north): not the 180th meridian between two parts.
+        sides = (i == 0, True, len(parts) == 1 or i == 1, True)
+        fade = (sides, focus_geoms) if focus_geoms is not None else None
         for z in zooms:
             full = None
-            for tiles, rgba in render_zoom(z, graded, transform, land, lakes, part, cfg, strip_px):
+            for tiles, rgba in render_zoom(z, graded, transform, land, lakes, part, cfg, strip_px, fade):
                 out += list(cut(rgba, tiles, z, cfg))
                 if preview_dir:
                     (x0, _, x1, _), _, shape = mosaic_grid(part, z, cfg["tile_px"])
