@@ -52,3 +52,20 @@ words:
       Bolsón (Spanish, "large purse") is the word used in northern Mexico and the south-western United
       States for a desert basin enclosed by mountains, draining to a dry lake.
     source: English Wikipedia, "Bolson" ("derived from the Spanish bolsón (large purse)"; "a desert valley or depression, usually draining into a playa or salt pan ... entirely surrounded by recently uplifted hills or mountains"; "particularly of what became the Southwestern United States and northern Mexico") (2026-10-14)
+  # Owner's decision of 2026-10-14 (North America terrain review, held questions 4 and 14).
+  - word: playa
+    match: [playa, playas]
+    note: >-
+      Playa (Spanish for "beach") is the name for a dry lake bed in Mexico and the western United
+      States.
+    source: English Wikipedia, "Dry lake" ("A dry lake bed, also called a playa"; "The Spanish word playa literally means 'beach'"; "Dry lakes are known by this name in some parts of Mexico and the western United States") (2026-10-14)
+  - word: llano
+    match: [llano, llanos]
+    note: >-
+      Llano is Spanish for a plain (Los Llanos, "the plains").
+    source: English Wikipedia, "Llanos" ("Spanish Los Llanos, 'The Plains'") (2026-10-14)
+  - word: mesa
+    match: [mesa, mesas]
+    note: >-
+      Mesa (Spanish for "table") is a flat-topped height bounded by steep slopes or cliffs on all sides.
+    source: English Wikipedia, "Mesa" ("an isolated, flat-topped elevation, ridge, or hill, bounded from all sides by steep escarpments"; "the term mesa was adopted from the Spanish word mesa, meaning 'table'") (2026-10-14)
