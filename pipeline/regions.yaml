@@ -429,6 +429,9 @@ regions:
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_north_america
+      # HydroSHEDS' North America and Caribbean file and its North American Arctic file; South America's
+      # for the Tuira and Chucunaque of the Darién, whose mouths are in Panama (traced there, ADR 0012).
+      hydrorivers: [hydrorivers_na, hydrorivers_ar, hydrorivers_sa]
       zoom_shift: 2
       note: >
         Rivers come from Natural Earth's small-scale map, not yet checked by hand. Rivers it lacks are not

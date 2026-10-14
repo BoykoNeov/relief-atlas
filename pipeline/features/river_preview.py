@@ -16,6 +16,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
+import shapely
 import rasterio.transform
 from PIL import Image, ImageDraw, ImageFont
 
@@ -46,13 +47,29 @@ def render(region: dict, out_dir: Path) -> list[Path]:
     items = {it["qid"]: it for it in rv.read_wikidata(src[cfg["wikidata"]])["items"]}
     ne = rv.read_natural_earth([src[i] for i in rv.natural_earth_ids(cfg)], region["bbox"])
     relief, transform = read_source(region, load_recipe(region))
+    # An extent across the 180th meridian (Asia, North America) is one raster window starting at its
+    # western edge: longitudes west of that edge are drawn 360 degrees on, so they land in the window.
+    west, _, east, _ = region["bbox"]
+    if west > east:
+        def onward(geom):
+            return shapely.transform(geom, lambda xy: np.column_stack([np.where(xy[:, 0] < west, xy[:, 0] + 360, xy[:, 0]), xy[:, 1]]))
+        ne = ne.assign(geometry=[onward(g) for g in ne.geometry])
+        items = {q: {**it, "coords": [{**c, "coord": [c["coord"][0] + 360 * (c["coord"][0] < west), c["coord"][1]]}
+                                      for c in it.get("coords", [])]} for q, it in items.items()}
+    else:
+        def onward(geom):
+            return geom
 
     traces = []
-    for e in rv.read_gapfill():
-        if e["mouth"] not in net.upland:
-            continue  # another region's river
+    # The region's own entries, as the build takes them: a mouth segment read here may still be another
+    # map's river (North America's extent takes in the Guianas, whose basins it cuts off).
+    for e in rv.mouths_on_land([e for e in rv.read_gapfill() if e["mouth"] in net.upland], net.segs.geometry, region):
         path = rv.trace(e, net)
         full = net.line(path)
+        if west > east:
+            full = onward(full)
+            if e.get("source_not_used"):
+                e = {**e, "source_not_used": [e["source_not_used"][0] + 360 * (e["source_not_used"][0] < west), e["source_not_used"][1]]}
         traces.append({
             "entry": e, "full": full, "drawn": full.simplify(rv.SIMPLIFY_DEG, preserve_topology=True),
             "segments": len(path), "item": items.get(e["wikidata"], {}),

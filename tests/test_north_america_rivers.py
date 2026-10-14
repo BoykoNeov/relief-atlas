@@ -76,3 +76,21 @@ def test_built_map():
     red = next(f["value"] for f in by_q["Q156032"]["facts"]["length_km"] if f["source"] == "computed")
     assert red < 1500                            # the Red River of the South alone
     assert by_q["Q203862"]["name"] == "Saint-Maurice River"
+
+
+def test_traced_rivers():
+    """HydroRIVERS gap-fill (2026-10-14): rivers with articles in 10 or more Wikipedias, checked one by one."""
+    region = load_region("north_america")
+    assert set(rivers.hydrorivers_ids(region["rivers"])) >= {"hydrorivers_na", "hydrorivers_ar"}
+    path = OUT / "north_america" / "rivers.json"
+    if not path.exists():
+        pytest.skip("North America's rivers not built")
+    index = json.loads(path.read_text(encoding="utf-8"))
+    by_q = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
+    assert index["stats"]["hydrorivers"] > 250
+    for q in ["Q318435", "Q2262", "Q1152278", "Q1428859"]:     # Detroit, Kootenay, Little Colorado, Flint
+        assert by_q[q]["geometry_source"] == "hydrorivers", q
+    # The Tuira and Chucunaque, whose mouths are in Panama, are drawn here and on South America's map.
+    assert by_q["Q1364359"]["parent"] == by_q["Q2516761"]["id"]
+    # Held for the owner, not drawn: the Chicago (a 5 km stub), the D and Roe (under 200 m).
+    assert not {"Q643284", "Q1156321", "Q1410560"} & set(by_q)

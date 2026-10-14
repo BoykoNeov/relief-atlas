@@ -3481,8 +3481,8 @@ sources:
     query: fetch_rivers
     path: wikidata/north_america/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 2037283
-    sha256: f73b7199b304961e1285be9aef3cd63acf9ba816015a0009c8bc8eba768542d9
+    bytes: 2720658
+    sha256: 19a4db1825d98c8708905b5053b307a76213643ab27ce3fbfc00172a9971b48a
     fetched: 2026-10-14
 
   wikidata_terrain_north_america:
