@@ -4,6 +4,16 @@
 # <source>:<id> with source geonames, wikidata or ne.
 # Every entry says why, and was checked by eye against the sources (2026-09-27 snapshots).
 
+# GeoNames records of single mountains that GeoNames files under another code (MTS, a range): kept as
+# peaks, with the Wikidata items linked to them (ADR 0014, stage 5). GeoNames records only.
+is_a_peak:
+  - key: geonames:3703891
+    why: >-
+      Alturas de Nique (Alto de Nique), 1,730 m, on the Panama-Colombia border in the Serranía de
+      Pirre: one summit, Wikidata Q1930322 (class mountain, 9 sitelinks, 1,730 m, linked to this
+      record). GeoNames files it as MTS, so the item was skipped and the Serranía de Pirre had no
+      highest point on either map (ADR 0014, stage 2). Owner's choice, 2026-10-14.
+
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
   - keys: [geonames:2476470, wikidata:Q117076100]

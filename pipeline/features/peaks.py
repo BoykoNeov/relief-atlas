@@ -146,6 +146,15 @@ def read_natural_earth(src: dict, bbox) -> gpd.GeoDataFrame:
     return ne[ne["featurecla"] == "mountain"]
 
 
+def is_a_peak(o: dict, key) -> set[str]:
+    """GeoNames records that are single mountains though GeoNames files them under another code (a
+    range, MTS), as peaks; their Wikidata items are then not skipped (ADR 0014, stage 5)."""
+    keys = {key(e["key"]) for e in o.get("is_a_peak") or []}
+    if bad := sorted(":".join(k) for k in keys if k[0] != "geonames"):
+        raise ValueError(f"peak_overrides.yaml: `is_a_peak` is for GeoNames records only: {bad}")
+    return {k[1] for k in keys}
+
+
 def read_overrides(path: Path = OVERRIDES) -> dict:
     with path.open(encoding="utf-8") as f:
         o = yaml.safe_load(f) or {}
@@ -169,6 +178,7 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         "same_peak": [[key(k) for k in e["keys"]] for e in o.get("same_peak") or []],
         "not_same_peak": [[key(k) for k in e["keys"]] for e in o.get("not_same_peak") or []],
         "not_a_peak": {key(e["key"]) for e in o.get("not_a_peak") or []},
+        "is_a_peak": is_a_peak(o, key),
         "draw_at": {key(e["key"]) for e in o.get("draw_at") or []},
         "draw_point": draw_point,
         "show_height": {key(e["key"]) for e in o.get("show_height") or []},
@@ -235,7 +245,7 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
           near=lambda xy: True) -> tuple[list[dict], dict]:
     """Merge the three sources into peak records. Returns (peaks, stats). `near([[lon, lat], ...])`:
     whether any of the points lies near the region's ranges."""
-    peaks_gn = gn[gn["fcode"].isin(PEAK_CODES)]
+    peaks_gn = gn[gn["fcode"].isin(PEAK_CODES) | gn.index.isin(overrides.get("is_a_peak", set()))]
     wd_by = {it["qid"]: it for it in wd}
     ne_by = {int(r.ne_id): r for r in ne.itertuples()}
     stats = {"wikidata_not_peak": 0}
