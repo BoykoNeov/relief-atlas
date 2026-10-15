@@ -437,7 +437,7 @@ regions:
         appear twice; lesser peaks drawn closer to Wikidata's point are not checked yet, so some may be
         drawn away from their summit.
     rivers:
-      natural_earth: ne_10m_rivers
+      natural_earth: [ne_10m_rivers, ne_10m_rivers_north_america]
       wikidata: wikidata_rivers_north_america
       # HydroSHEDS' North America and Caribbean file and its North American Arctic file; South America's
       # for the Tuira and Chucunaque of the Darién, whose mouths are in Panama (traced there, ADR 0012).
