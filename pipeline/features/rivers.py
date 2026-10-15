@@ -31,6 +31,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import geopandas as gpd
@@ -118,7 +119,22 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
     for e in o.get("split") or []:
         out["split"].setdefault(int(e["ne_id"]), []).append(e)
     out["drawn_as"] = {e["wikidata"]: e for e in o.get("drawn_as") or []}
+    out["hide_fact"] = {e["wikidata"]: e for e in o.get("hide_fact") or []}
     return out
+
+
+def hide_facts(facts: dict, entry: dict, where: str) -> None:
+    """Leave out the stated values a reviewed `hide_fact` entry names (the Baliem's 70 km; ADR 0015,
+    stage 2), as terrain.py does. A value the item no longer states stops the build: the entry needs a
+    fresh look. The drawn line's computed length is ours and is never hidden."""
+    for key, values in entry["hide"].items():
+        stated = [x["value"] for x in facts.get(key, []) if x["source"] == "wikidata"]
+        if stale := [v for v in values if v not in stated]:
+            raise ValueError(f"river_overrides.yaml hides {key} {stale} of {where}, which it no longer states "
+                             f"({stated}): review the `hide_fact` entry")
+        facts[key] = [x for x in facts[key] if not (x["source"] == "wikidata" and x["value"] in values)]
+        if not facts[key]:
+            del facts[key]
 
 
 def _parts(geom) -> list:
@@ -162,10 +178,18 @@ def apply_splits(ne: gpd.GeoDataFrame, splits: dict) -> gpd.GeoDataFrame:
     if not splits:
         return ne
     names = [c for c in ne.columns if c == "name" or c.startswith("name_")]
+    # The main file can give one ID to several rows (the Roper's two, ADR 0015 stage 2): an entry then
+    # applies to the row its cut point (or, without one, its piece point) lies on, and to one row only.
+    repeated = Counter(int(i) for i in ne["ne_id"])
+    applied: Counter = Counter()
     rows, pieces = [], []
     for r in ne.to_dict("records"):
         geom = r["geometry"]
-        for e in splits.get(int(r["ne_id"]), []):
+        for n, e in enumerate(splits.get(int(r["ne_id"]), [])):
+            if repeated[int(r["ne_id"])] > 1:
+                if geom is None or distance_km(geom, e.get("at") or e["piece"]) > CUT_KM:
+                    continue
+                applied[(int(r["ne_id"]), n)] += 1
             geom, piece = cut_piece(geom, e)
             rank = {}
             if e.get("rank") is not None:
@@ -177,6 +201,11 @@ def apply_splits(ne: gpd.GeoDataFrame, splits: dict) -> gpd.GeoDataFrame:
                 break
         if geom is not None:
             rows.append(r | {"geometry": geom})
+    for i, es in splits.items():
+        for n, e in enumerate(es):
+            if repeated[i] > 1 and applied[(i, n)] != 1:
+                raise ValueError(f"river_overrides.yaml split {i} ({e['name']}): the ID has {repeated[i]} rows; "
+                                 f"the entry's point lies on {applied[(i, n)]} of them, not one")
     return gpd.GeoDataFrame(rows + pieces, columns=ne.columns, geometry="geometry", crs=ne.crs)
 
 
@@ -673,6 +702,9 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
                              "natural_earth+hydrorivers": f" (Natural Earth, its {r.get('traced_part')} traced from HydroRIVERS)"
                              }.get(r["provenance"], " (Natural Earth)")}
         facts = wikidata_facts(it) if r["wikidata"] else {}
+        if hidden := o["hide_fact"].get(r["wikidata"]):
+            hide_facts(facts, hidden, f"{r['ne_name']} ({r['wikidata']})")
+            r["note"] = " ".join(filter(None, [r.get("note"), " ".join(hidden["public_note"].split())]))
         facts.setdefault("length_km", []).append(mapped)
         nested = {p["wikidata"] for p in rivers if p["parent"] == r["id"] and p["wikidata"]}
         tribs = sorted(set(it["tributaries"]) | set(it["flows_in"]) | nested,

@@ -3785,8 +3785,8 @@ sources:
     query: fetch_rivers
     path: wikidata/oceania/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 442221
-    sha256: 2b6f16aa9a34270364d129dcdbfb9c1256970ff37eb11863fed7853633df0cd8
+    bytes: 450766
+    sha256: 2d8b894a1f65c7c9d5d60fac610e25af9e96e47c412eaaac246fd00f9717b294
     fetched: 2026-10-15
 
   wikidata_terrain_oceania:

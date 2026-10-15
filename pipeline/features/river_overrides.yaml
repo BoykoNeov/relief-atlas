@@ -28,6 +28,8 @@
 #             never seems to start partway at wide views (owner's choice, ADR 0012, stage 11; Cuiabá).
 #             `display_name`: the name shown, under the rule of river_gapfill.yaml (Ruvubu).
 #   drop:     not a river.
+#   hide_fact: stated values that are wrong for the river, keyed on its Wikidata item (`hide`:
+#             {fact: [values]}); the panel shows `public_note` instead (Baliem; ADR 0015, stage 2).
 #   drawn_as: an item not drawn whose water is a drawn river's line, keyed on its Wikidata item: a
 #             river naming it as its mouth is drawn as a tributary of that river (the Solimões, the
 #             Amazon above the Rio Negro; ADR 0012, stage 11).
@@ -4159,6 +4161,63 @@ wikidata:
       River, but whether the item is that one is not clear. Drawn under Natural Earth's name,
       unlinked (owner's decision, 2026-10-15; ADR 0014, stage 14).
     checked: 2026-10-15
+  # Oceania (ADR 0015, stage 2, 2026-10-15). Each of Natural Earth's 108 rows on the map was drawn against
+  # HydroRIVERS (Australasia) and Wikidata's points for its river, with Natural Earth's lakes.
+  - ne_id: 1159122407
+    name: Baliem
+    wikidata: Q7942747
+    why: >
+      Natural Earth's Baliem (396 km, Highland Papua to South Papua) has no Wikidata ID. It is the Baliem
+      River (Q7942747, 7 sitelinks), whose point lies 1.2 km from the line. Q127993447, a second "Baliem
+      River" with no sitelinks, has its point 1.1 km from the line in the Baliem Valley.
+    checked: 2026-10-15
+  - ne_id: 1159127167
+    name: Dumaresq (Natural Earth's link is the Weir)
+    wikidata: Q582054
+    moved_from: Q2556345
+    why: >
+      Natural Earth names this line Dumaresq (200 km, on the Queensland-New South Wales border, down to the
+      Macintyre near Goondiwindi) but links it to the Weir River (Q2556345), whose only points lie at its
+      mouth, the Macintyre-Weir confluence near Mungindi, 135 km from the line. It is the Dumaresq River
+      (Q582054, 9 sitelinks), which flows into the Macintyre.
+    checked: 2026-10-15
+  - ne_id: 1159129637
+    name: Ōhau (Canterbury; Natural Earth's link is the Ōhau of Horowhenua)
+    wikidata: Q7080632
+    moved_from: Q7080633
+    why: >
+      Natural Earth's Ohau line (24 km) runs from Lake Ōhau to the Tekapo's mouth, in the Mackenzie Basin,
+      Canterbury, but is linked to Q7080633, the Ōhau River of Horowhenua in the North Island, whose mouth
+      point lies 578 km away. The Canterbury river is Q7080632 (6 sitelinks), whose point lies 0.9 km
+      from the line's lower end.
+    checked: 2026-10-15
+  - ne_id: 1159129657
+    name: Waitaki (Natural Earth's Ohau row in Lake Benmore)
+    wikidata: Q2033279
+    moved_from: Q7080633
+    why: >
+      This Ohau row (24 km) lies wholly in Lake Benmore, the reservoir on the Waitaki, from the Ōhau and
+      Tekapo mouths down to the Ahuriri arm, where Natural Earth's Waitaki line begins. Wikidata's Waitaki
+      source point lies at its upper end, so the row is the Waitaki's course through its reservoir, as the
+      Ord's through Lake Argyle.
+    checked: 2026-10-15
+  - ne_id: 1159129275
+    name: Waiau (Southland; Natural Earth's link is the Waiau Uwha of Canterbury)
+    wikidata: Q1048696
+    moved_from: Q2485103
+    why: >
+      This Waiau row (93 km, two parts) runs from Lake Manapouri to Te Waewae Bay in Southland, but is
+      linked to the Waiau Uwha (Q2485103) of Canterbury, whose mouth point lies 539 km away. It is the
+      Waiau River of Southland (Q1048696, 12 sitelinks), whose mouth point at Te Waewae Bay lies at its end.
+    checked: 2026-10-15
+  - ne_id: 1159129471
+    name: Motueka Right Branch
+    wikidata: Q32283415
+    why: >
+      Unlinked in Natural Earth. Wikidata's Motueka River Right Branch (Q32283415, one Cebuano article,
+      mouth the Motueka) has its point 1.2 km from the line's lower end, where Natural Earth's Motueka line
+      begins. No item for the Left Branch was found; it stays unlinked.
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -6586,6 +6645,70 @@ split:
       The Teedriinjik (Chandalar) begins where the Ch'idriinjik (North Fork) comes in (its source point
       and the Ch'idriinjik's mouth point). Above it the line runs north up the Ch'idriinjik River
       (Q3312631, 3 sitelinks), whose other point lies at 68.35 N, on the line above (relinked).
+    checked: 2026-10-15
+  # Oceania (ADR 0015, stage 2, 2026-10-15). Cut points are Wikidata's points for the rivers concerned.
+  - ne_id: 1159111171
+    name: "Avon (Natural Earth's Swan above Walyunga)"
+    at: [116.0747, -31.7336]      # Wikidata's Swan source point (Q1137387), the Avon's point (Q791295)
+    piece: [117.5439, -32.6427]   # the line's own upper end
+    wikidata: Q791295
+    why: >
+      Natural Earth names this line Avon (284 km) and links it to the Swan River. The Swan begins where the
+      Avon meets Wooroloo Brook at Walyunga (Wikidata's Swan source point, which is also its Avon point),
+      2.5 km from the line, 47 km above the line's end; the 236 km above are the Avon River (Q791295, 11
+      sitelinks, mouth the Swan).
+    checked: 2026-10-15
+  - ne_id: 1159128253
+    name: "Barwon (Natural Earth's Darling above Bourke)"
+    at: [146.3078, -29.9581]      # Wikidata's Darling source point (Q181482), the Barwon's mouth point
+    piece: [147.4146, -30.1246]   # the line's own upper end, where Natural Earth's Barwon line ends
+    wikidata: Q809666
+    why: >
+      The Darling begins where the Barwon and the Culgoa meet near Bourke (Wikidata's Darling source point,
+      also the Barwon's mouth point, 0.5 km from the line). Natural Earth's Darling line starts 124 km
+      further up, where its Barwon line ends; that stretch is the Barwon's.
+    checked: 2026-10-15
+  - ne_id: 1159127961
+    name: "Macintyre (Natural Earth's Barwon above Mungindi)"
+    at: [149.101, -28.8323]       # Wikidata's Barwon source point (Q809666), the Macintyre's and Weir's points
+    piece: [150.4696, -28.6505]   # the line's own upper end, at the Dumaresq's mouth
+    wikidata: Q123317
+    why: >
+      The Barwon begins where the Macintyre and the Weir meet near Mungindi (Wikidata's Barwon source
+      point; the Macintyre's and the Weir's points lie within 0.2 km of it), 1.2 km from the line. Natural
+      Earth's Barwon line starts 157 km further up, at the Dumaresq's mouth, where its Macintyre line ends;
+      that stretch is the Macintyre's (Q123317).
+    checked: 2026-10-15
+  - ne_id: 1746287225
+    name: "Tamar (Natural Earth's South Esk below Launceston)"
+    at: [147.1281, -41.44]        # Wikidata's South Esk mouth point (Q1632022); the Tamar's source point is 0.6 km off
+    piece: [147.0113, -41.3239]   # the line's own lower end, where Natural Earth's Tamar line begins
+    wikidata: Q971590
+    why: >
+      The South Esk ends at Launceston, where it and the North Esk form the Tamar (Wikidata's South Esk
+      mouth point and Tamar source point, 0.2 km from the line). Natural Earth's South Esk line runs on 18
+      km down the Tamar to where its Tamar line begins.
+    checked: 2026-10-15
+  - ne_id: 1159126777
+    name: "Waterhouse (Natural Earth's Roper above Mataranka)"
+    at: [133.1495, -14.933]       # Wikidata's Roper source point (Q743160), the Waterhouse's point (Q2552558)
+    piece: [132.7507, -14.4702]   # the row's own upper end
+    wikidata: Q2552558
+    why: >
+      The Roper begins where the Waterhouse River meets Roper Creek near Mataranka (Wikidata's Roper source
+      point, which is also its Waterhouse point, 0.2 km from the line). The row's first 88 km, up toward
+      Katherine, are the Waterhouse River (Q2552558, 3 sitelinks, mouth the Roper). The Roper's other row,
+      with the same ID, lies 154 km away and is not cut.
+    checked: 2026-10-15
+  - ne_id: 1159127399
+    name: "Comet (Natural Earth's Mackenzie above the Nogoa)"
+    at: [148.5333, -23.5667]      # Wikidata's Comet point (Q911313), at its mouth; the Nogoa's is 1.8 km north
+    piece: [148.8539, -25.3384]   # the line's own upper end
+    wikidata: Q911313
+    why: >
+      The Mackenzie begins where the Comet and the Nogoa meet (both items' points, 0.4 and 1.4 km from the
+      line). Natural Earth's Mackenzie line (472 km; Wikidata 275 km) runs on 221 km south up the Comet to
+      the Carnarvon Range; that stretch is the Comet River's (Q911313, 8 sitelinks, mouth the Mackenzie).
     checked: 2026-10-15
 drop:
   - ne_id: 1159114169
@@ -13131,6 +13254,20 @@ drop:
       out until linked, with the other odd name forms (owner's decision, 2026-10-15; ADR 0014,
       stage 14).
     checked: 2026-10-15
+  # Oceania (ADR 0015, stage 2, 2026-10-15)
+  - ne_id: 1159129609
+    name: "Waikato (the lake centreline across Lake Taupō)"
+    why: >
+      This Waikato row (40 km) lies wholly in Lake Taupō, from the Tongariro's mouth to the lake's outlet
+      at Taupō, where the Waikato leaves it. Rivers end where they enter a lake (ADR 0009, stage 5), as the
+      lake centrelines across Lake Winnipeg and others were dropped (ADR 0014, stage 10).
+    checked: 2026-10-15
+  - ne_id: 1159129267
+    name: "Waiau (Southland; a row in Lake Manapouri)"
+    why: >
+      This Waiau row (12 km) lies wholly in Lake Manapouri. The Waiau's own line, from the lake to the sea,
+      is the row relinked above.
+    checked: 2026-10-15
 
 
 drawn_as:
@@ -13164,3 +13301,20 @@ drawn_as:
       Above Termas de Río Hondo, in Tucumán, the river is called the Salí, and at its head in Salta the
       Anta (English and Spanish Wikipedia).
     checked: 2026-10-07
+
+
+hide_fact:
+  - wikidata: Q7942747
+    name: Baliem River
+    hide:
+      length_km: [70]
+    public_note: >
+      Wikidata gives the Baliem a length of 70 km; English Wikipedia gives 414 km, and the line drawn
+      here is about 400 km long, so the 70 km is not shown.
+    why: >
+      Natural Earth's Baliem line (396 km), relinked to Q7942747 above, takes the item's stated length,
+      70 km (P2043, no reference). English Wikipedia's Baliem River (the item's article) gives "a total
+      length of 414.2 km", from Lake Habbema to the Pulau (Eilanden) River, matching the drawn line; the
+      item's point lies on the line. The value is hidden, as the Pantanal's stated areas were
+      (terrain_overrides.yaml, ADR 0012).
+    checked: 2026-10-15

@@ -16,6 +16,686 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Oceania, duplicate peaks (ADR 0015, stage 2): joined by the build once drawn on its summit
+  - keys: [geonames:2148328, wikidata:Q21899751, geonames:8167637, wikidata:Q21941736, wikidata:Q97334841]
+    why: >-
+      The Stockyard and Stockyard Mountain, 1.7 km apart. Once The Stockyard is drawn at its Wikidata point
+      (draw_at, the slope rule), the build's own name rule joins it to Stockyard Mountain through Wikidata's
+      second Stockyard Mountain item (Q97334841, no GeoNames link), which lies near both; one top
+      (Copernicus GLO-30: 600 m within 400 m; Stockyard Mountain's 400 m disc rises only toward it).
+  # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
+  - keys: [geonames:8166746, wikidata:Q17986145]
+    why: >-
+      Mount Buggery near Wangaratta: GeoNames' record and the item whose point it is (2 m apart), relinked
+      (the items' GeoNames links are crossed; not_same_peak).
+  - keys: [geonames:8166747, wikidata:Q6919899]
+    why: >-
+      Mount Buggery in the Alpine Shire (Alpine National Park): GeoNames' record and the item whose point it
+      is, relinked (not_same_peak). GeoNames gives this record 1,153 m, the other Mount Buggery's height;
+      Copernicus GLO-30 reads 1,608 m within 400 m. No record states another height, so 1,153 m still shows.
+  # Oceania, duplicate peaks (ADR 0015, stage 2)
+  - keys: [geonames:5850911, wikidata:Q131230, ne:1159107911, geonames:5853476, wikidata:Q49065649]
+    why: >-
+      Mauna Kea (4,207 m) and Puʻuwēkiu, its summit cone (4,199 m; GeoNames gives "Mauna Kea" among
+      its names), 447 m apart. Mauna Kea's record lies 56 m below the summit (Copernicus GLO-30:
+      4,148 m at the point, 4,204 m within 400 m); Puʻuwēkiu's is on it (4,203 m). Drawn at
+      Puʻuwēkiu. Puʻukea, a separate cone 496 m away, stays.
+  - keys: [geonames:5855405, wikidata:Q515719, geonames:5853466, ne:1159107925]
+    why: >-
+      Haleakalā (3,055 m) and Puʻu ʻUlaʻula (Red Hill, 3,050 m), its summit (English Wikipedia:
+      "The tallest peak of Haleakalā is Puʻu ʻUlaʻula"), 15 m apart; Natural Earth's "Haleakalā"
+      point lies 3.5 km south-west, below the summit (Copernicus GLO-30: 2,374 m). Kolekole,
+      Magnetic Peak and Pāka‘ao‘ao, named tops nearby, stay.
+  - keys: [geonames:12043293, geonames:12043294, wikidata:Q3322136]
+    why: >-
+      Mont Temehani is Raiatea's mountain; its summit is Tefatoaiti, also named Tefatua, 1,017 m
+      (French Wikipedia). GeoNames lists Tefatua and Tefatoaiti as two records 186 m apart, and
+      Wikidata's Temehani item (1,017 m) lies 112 m from Tefatua, on the same top (Copernicus
+      GLO-30: 965 m within 400 m).
+  - keys: [geonames:5850299, wikidata:Q159762, geonames:5850926]
+    why: >-
+      Mauna Loa (4,169 m) and GeoNames' "Mauna Loa Summit Cairn" (4,161 m), 1.3 km apart. Mauna
+      Loa's record lies on the summit plateau below the top (Copernicus GLO-30: 3,988 m, 3,997 m
+      within 400 m); the cairn's is near it (4,129 m, 4,163 m within 400 m). Drawn at the cairn.
+  - keys: [geonames:2173586, wikidata:Q16895397, geonames:8578534, wikidata:Q7740287]
+    why: >-
+      Mount Buffalo, a plateau, and The Horn, its highest peak (English Wikipedia), both 1,723 m,
+      1.6 km apart. Mount Buffalo's record lies on the plateau (Copernicus GLO-30: 1,466 m, 1,522 m
+      within 400 m); The Horn's near its top (1,637 m, 1,704 m within 400 m). Drawn at The Horn,
+      named Mount Buffalo after its best-known item, as Kilimanjaro.
+  - keys: [geonames:8166433, wikidata:Q21938848, wikidata:Q1582484]
+    why: >-
+      Cummings Head is the summit of Mother Cummings Peak (English Wikipedia: "the summit of
+      Cummings Head offers 360 degree views"); GeoNames' Cummings Head and Wikidata's Mother
+      Cummings Peak (1,255 m) lie 424 m apart on one top (Copernicus GLO-30: 1,263 m within 400 m
+      of both).
+  - keys: [geonames:2189119, wikidata:Q31453103, wikidata:Q113576147]
+    why: >-
+      Kakaramea (1,300 m) and the Kakaramea-Tihia Massif item (no height, its point 2.6 km away on
+      the massif's slope; Copernicus GLO-30: 1,114 m within 400 m): the massif next to its own
+      summit, as Kilimanjaro.
+  - keys: [wikidata:Q2225973, geonames:5849831, wikidata:Q7262536]
+    why: >-
+      Wikidata's West Maui Mountains item (the West Maui volcano, 1,764 m) lies 461 m from Puʻu
+      Kukui, its summit (1,764 m): the volcano next to its own summit, as Haleakalā.
+  - keys: [geonames:4041485, wikidata:Q27728212, geonames:7778855, geonames:12104432]
+    why: >-
+      Mount Pagan (570 m): GeoNames lists the volcano three times, as "Mount Pagan", "Active
+      Stratovolcano Mount Pagan" (53 m away, 570 m) and "Vulcano Pagan" (131 m away), all on one
+      top (Copernicus GLO-30: 543 m within 400 m).
+  - keys: [geonames:7778751, wikidata:Q27728822]
+    why: >-
+      Mount Agrihan: GeoNames' "Agrihan Stratovolcano - Fumarolic Activity" (979 m) and Wikidata's
+      Mount Agrihan (6 sitelinks), 32 m apart on one top (Copernicus GLO-30: 959 m within 400 m).
+      Wikidata's island item "Agrigan Island", filed as a mountain at the same top, is dropped
+      below.
+  - keys: [geonames:7778978, wikidata:Q27728736, geonames:7778980]
+    why: >-
+      Mount Sarigan (538 m): GeoNames lists it twice, as "Mount Sarigan" and "Dormant Sarigan
+      Stratovolcano" (538 m), 43 m apart on one top.
+  - keys: [geonames:7778996, wikidata:Q27728730, geonames:7778997, wikidata:Q20529899]
+    why: >-
+      Mount Anatahan (787 m): GeoNames lists it twice, as "Mount Anatahan" and "Active Anatahan
+      Stratovolcano" (787 m), 21 m apart; Wikidata's volcano item (Russian and Estonian labels
+      only) lies 1.2 km away on its slope (Copernicus GLO-30: 265 m at its point, against 787 m at
+      the summit records). Named Mount Anatahan.
+  - keys: [geonames:11496422, wikidata:Q4280140]
+    why: >-
+      Manam Volcano (1,807 m) and Wikidata's Manam volcano item (a Russian label only), 183 m apart
+      on one top (Copernicus GLO-30: 1,742 m within 400 m).
+  - keys: [geonames:2084370, wikidata:Q4167476, wikidata:Q8536078, wikidata:Q2522891]
+    why: >-
+      Mount Victory (1,925 m) and Wikidata's "Victory (Vulkan)" item (German label only, 1,925 m),
+      847 m apart: one volcano, two items.
+  - keys: [geonames:2083899, wikidata:Q4090632]
+    why: >-
+      Bola, also known as Wangore (English Wikipedia), 1,116 m: GeoNames' Mount Wangore and
+      Wikidata's Bola lie 1.6 km apart.
+  - keys: [geonames:2057914, wikidata:Q1364517, geonames:8168322, wikidata:Q21941071]
+    why: >-
+      Mount Woodroffe (1,435 m) and Ngarutjaranya, its Pitjantjatjara name (a Wikidata alias of
+      Mount Woodroffe), at one point. Aliwanyiwanyinya and Maratjara, other names at the same
+      rounded point, stay.
+  - keys: [geonames:2153218, wikidata:Q21904191, wikidata:Q7193293, geonames:8165798, wikidata:Q21939463]
+    why: >-
+      Pigeon House Mountain (720 m) and Didthul, its Aboriginal name (a Wikidata alias), at one
+      point.
+  - keys: [geonames:2062030, wikidata:Q21885237, ne:1159106761, geonames:8168420, wikidata:Q2612082, geonames:8168406, wikidata:Q21940992]
+    why: >-
+      St Mary Peak / Ngarri Mudlanha (English Wikipedia; 1,171 m): GeoNames lists it as "Saint Mary
+      Peak", "St Mary Peak" and "Ngarri Mudlanha" at one point, with an item each and Natural
+      Earth's point.
+  - keys: [geonames:2155251, wikidata:Q6922421, geonames:8165600, wikidata:Q21939658]
+    why: >-
+      Mount Ningadhun, also known as Castle Rock (English Wikipedia), 1,373 m: two records at one
+      point.
+  - keys: [geonames:8165320, wikidata:Q6920253, geonames:8167429, wikidata:Q21941938, geonames:2170345, wikidata:Q21916695, geonames:8167021, wikidata:Q21938280]
+    why: >-
+      Mount Coree (formerly known as Pabral; English Wikipedia), 1,421 m: GeoNames lists it four
+      times, as "Mount Coree" twice, "Mount Pabral" and "Coree Mountain", up to 1.4 km apart. Coree
+      Mountain's record is on the summit (Copernicus GLO-30: 1,417 m within 400 m); the item's own
+      record lies 1.4 km away (1,275 m). Drawn at Coree Mountain's record.
+  - keys: [geonames:2089288, wikidata:Q31747193, wikidata:Q5557117]
+    why: >-
+      Ghost Mountain is the name US servicemen gave Mount Obree in 1942 (English Wikipedia);
+      GeoNames' Mount Obree and Wikidata's Ghost Mountain lie 21 m apart. Named Mount Obree.
+  - keys: [geonames:2170200, wikidata:Q21913153, geonames:8165453, wikidata:Q21939801, geonames:8165481, wikidata:Q1543637]
+    why: >-
+      Couradda Mount, Gins Mountain and Grattai Mountain: GeoNames gives the other two among
+      Couradda Mount's names, and all three lie at one point. Named Grattai Mountain after its
+      best-known item. Its stated height, 1,412 m, is not supported there (Copernicus GLO-30: 1,061
+      m within 400 m; English Wikipedia: 1,301 m).
+  - keys: [geonames:8714227, wikidata:Q21962606, wikidata:Q15110468, wikidata:Q64691754]
+    why: >-
+      Etheridge Ridge (2,180 m, 2 sitelinks), GeoNames' "Unnamed peak on Etheridge Ridge" (2,180 m)
+      and Wikidata's Baldwin's Peak (no sitelinks), within 55 m on one top (Copernicus GLO-30:
+      2,181 m within 400 m). Named after the record with more Wikipedia articles, the ridge
+      (owner's ridge rule, ADR 0014).
+  - keys: [geonames:2178383, wikidata:Q21921964, wikidata:Q3861162]
+    why: >-
+      Mount Abbot (1,056 m) and Wikidata's "Monte Abbot" (Italian label, 1,055 m), 526 m apart on
+      one top (Copernicus GLO-30: 1,051 m within 400 m of both).
+  - keys: [geonames:2134897, wikidata:Q31668408, wikidata:Q9333774]
+    why: >-
+      Santop and Wikidata's "Santop" (886 m), two items for one peak, 152 m apart on one top.
+  - keys: [geonames:2190758, wikidata:Q31696994, wikidata:Q1950486]
+    why: >-
+      Mount Gladstone (Marlborough, 2,371 m): GeoNames' record and Wikidata's item, 350 m apart;
+      the item's point is nearer the top (Copernicus GLO-30: 2,310 m within 400 m, against 2,220
+      m). Drawn there, named without the item's bracketed qualifier.
+  - keys: [geonames:2190938, wikidata:Q31648718, wikidata:Q14950637]
+    why: >-
+      Mount Franklin (Southland, 418 m): GeoNames' record and Wikidata's item, 434 m apart, with a
+      col 26 m below the lower top. Named without the item's bracketed qualifier.
+  - keys: [geonames:4019908, wikidata:Q31744955, wikidata:Q1130928]
+    why: >-
+      Temetiu (Hiva Oa's highest, Wikidata, 1,190 m, 7 sitelinks) and GeoNames' Mont Temeti (1,213
+      m), 1.9 km apart. GeoNames' record is on the summit (Copernicus GLO-30: 1,254 m within 400
+      m); the item's point lies on a lower top (1,179 m). Drawn at GeoNames' record.
+  - keys: [geonames:4033668, wikidata:Q31745343, wikidata:Q1945444]
+    why: >-
+      Mont Tautuapae (769 m, 2 sitelinks) and GeoNames' Mont Taatuapae, 1.5 km apart. GeoNames'
+      point is shared with other names at a rounded point near the coast (Copernicus GLO-30: 133
+      m); the item's is near the top (711 m within 400 m). Drawn at the item's point.
+  - keys: [geonames:2087163, wikidata:Q31746889, wikidata:Q108898224]
+    why: >-
+      Mount Sarawaget, the Saruwaged Range's highest (4,121 m): Wikidata's item (no GeoNames link)
+      lies on the top (Copernicus GLO-30: 4,107 m), GeoNames' "Mount Sarawaket" 1.2 km away on a
+      lower top (4,062 m). Drawn at the item's point. Mount Bangeta, sometimes a synonym, stays
+      apart.
+  - keys: [geonames:1643017, wikidata:Q24923907, wikidata:Q19457453]
+    why: >-
+      Bon Irau and GeoNames' Gunung Irau, both 2,501 m, 1.5 km apart: one peak listed in two
+      sources. Drawn at Bon Irau's point, the higher top (Copernicus GLO-30: 2,498 m against 2,480
+      m within 400 m).
+  - keys: [geonames:4034775, wikidata:Q1549756, ne:1159107985]
+    why: >-
+      Mont Puke, also known as Mont Singavi (English Wikipedia), 524 m: Natural Earth's "Mont
+      Singavi" point (762 m, an old height) lies 1.7 km from it.
+  - keys: [geonames:5848010, wikidata:Q6355310, geonames:10339437]
+    why: >-
+      Kamakou (1,512 m) and GeoNames' Kamaku Peak (1,512 m), 597 m apart on one top (Copernicus
+      GLO-30: 1,519 m within 400 m of Kamakou's record; Kamaku Peak's 400 m disc rises to the col
+      only).
+  - keys: [geonames:2205659, wikidata:Q1950502, geonames:2206717, wikidata:Q21924746]
+    why: >-
+      Mount Gulaga (806 m) and Mount Dromedary, its former name (824 m), 1.0 km apart. Gulaga's
+      record is on the summit (Copernicus GLO-30: 792 m, 806 m within 400 m); Dromedary's lies on
+      its slope (499 m).
+  - keys: [geonames:2150950, geonames:8167503, wikidata:Q7371099]
+    why: >-
+      Round Mountain (1,756 m in both records), 2.0 km apart. GeoNames' older record is on the
+      summit (Copernicus GLO-30: 1,754 m within 400 m); the item's record lies on a knob 13 m above
+      the col (1,534 m).
+  - keys: [geonames:2057195, wikidata:Q21881443, geonames:8169032, wikidata:Q21940405]
+    why: >-
+      Yungermere and Yungermere Peak: one name spelt two ways; 143 m apart, on one top. Copernicus
+      GLO-30: 602 and 687 m at the two points, highest cells within 400 m 710 and 710 m, 0 m apart.
+  - keys: [geonames:2059037, wikidata:Q21882328, geonames:8166378, wikidata:Q21938900]
+    why: >-
+      Mount Warrabillinna and Mount Ferdinand: GeoNames gives "Mount Ferdinand" among Mount
+      Warrabillinna's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:2059037, wikidata:Q21882328, geonames:8168396, wikidata:Q21941001]
+    why: >-
+      Mount Warrabillinna and Tjatjanya: GeoNames gives "Tjatjanya" among Mount Warrabillinna's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2061222, wikidata:Q21885832, geonames:8166376, wikidata:Q21938902]
+    why: >-
+      Mount Spec and Kali-kalinya: GeoNames gives "Kali-kalinya" among Mount Spec's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2061736, wikidata:Q21885466, geonames:8166212, wikidata:Q21939061]
+    why: >-
+      Mount Serle and Arta-wararlpanha: GeoNames gives "Arta-wararlpanha" among Mount Serle's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2061736, wikidata:Q21885466, geonames:8166213, wikidata:Q21939060]
+    why: >-
+      Mount Serle and Athuurapanha: GeoNames gives "Athuurapanha" among Mount Serle's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2062107, geonames:8538732, wikidata:Q21885179]
+    why: >-
+      Mount Rupert and Mount Rupert: GeoNames gives "Mount Rupert" among Mount Rupert's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2062488, wikidata:Q21884912, geonames:8168079, wikidata:Q21941308]
+    why: >-
+      Mount Remarkable and Willowie: GeoNames gives "Willowie" among Mount Remarkable's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2062488, wikidata:Q21884912, geonames:8168390, wikidata:Q21941007]
+    why: >-
+      Mount Remarkable and Wongyarra: GeoNames gives "Wongyarra" among Mount Remarkable's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2062839, wikidata:Q21884643, geonames:8626029, wikidata:Q21961552]
+    why: >-
+      Pyungoorup and Pyungoorup Peak: one name spelt two ways; 239 m apart, on one top. Copernicus
+      GLO-30: 726 and 934 m at the two points, highest cells within 400 m 967 and 967 m, 0 m apart.
+  - keys: [geonames:2064765, geonames:2064766, wikidata:Q21887173]
+    why: >-
+      Mount Newman and Mount Newman: GeoNames gives "Mount Newman" among Mount Newman's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2070222, wikidata:Q19875809, geonames:8168270, wikidata:Q21941122]
+    why: >-
+      Mount Hack and Yarnngarri Arraindanha Vambata: GeoNames gives "Yarnngarri Arraindanha
+      Vambata" among Mount Hack's names; at one point (GeoNames' Australian records share points
+      rounded to the minute), on one top.
+  - keys: [geonames:2071758, wikidata:Q21890553, geonames:8168414, wikidata:Q21940984]
+    why: >-
+      Mount Everard and Uwalinyi: GeoNames gives "Uwalinyi" among Mount Everard's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2075637, wikidata:Q21894749, geonames:8166302, wikidata:Q21938971]
+    why: >-
+      Mount Bryan and Mount Braynt: GeoNames gives "Mount Braynt" among Mount Bryan's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2077933, wikidata:Q21896904, geonames:8166374, wikidata:Q21938904]
+    why: >-
+      Mount Aleck and Allic Mount: GeoNames gives "Allic Mount" among Mount Aleck's names; 332 m
+      apart, on one top. Copernicus GLO-30: 1,063 and 1,065 m at the two points, highest cells
+      within 400 m 1,080 and 1,080 m, 0 m apart.
+  - keys: [geonames:2143363, geonames:8167822, wikidata:Q21899220]
+    why: >-
+      Winns Mountain and Winns Mountain: GeoNames gives "Winns Mountain" among Winns Mountain's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2145169, wikidata:Q21898332, geonames:8167744, wikidata:Q21941633]
+    why: >-
+      Vinegar Hill and Vinegar Mountain: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2145509, wikidata:Q21898177, geonames:8165167, wikidata:Q21937062]
+    why: >-
+      Undercliffe Mountain and Cliff Mountain: GeoNames gives "Cliff Mountain" among Undercliffe
+      Mountain's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:2145531, geonames:8538718, wikidata:Q21898162]
+    why: >-
+      Numeralla Mountain and Numeralla Mountain: GeoNames gives "Numeralla Mountain" among
+      Numeralla Mountain's names; at one point (GeoNames' Australian records share points rounded
+      to the minute), on one top.
+  - keys: [geonames:2146174, geonames:8167598, wikidata:Q21900906]
+    why: >-
+      Towarri Mountain and Towarri Mountain: GeoNames gives "Towarri Mountain" among Towarri
+      Mountain's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:2146392, geonames:8167590, wikidata:Q21900807]
+    why: >-
+      Tonduron Spire and Tonduron Spire: GeoNames gives "Tonduron Spire" among Tonduron Spire's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2146989, wikidata:Q21900528, geonames:8168828, wikidata:Q21940582]
+    why: >-
+      Mount Thackeray and Mount Thickery: GeoNames gives "Mount Thickery" among Mount Thackeray's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2147201, wikidata:Q21900410, geonames:8167435, wikidata:Q21941932]
+    why: >-
+      Mount Teemangum and Pauls Grass: GeoNames gives "Mount Teemangum" among Pauls Grass's names;
+      at one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2148788, wikidata:Q21903264, geonames:8167612, wikidata:Q21941760]
+    why: >-
+      Spokes Hill and Spokes Mountain: one name spelt two ways; at one point (GeoNames' Australian
+      records share points rounded to the minute), on one top.
+  - keys: [geonames:2150518, wikidata:Q21901968, geonames:8167537, wikidata:Q21941832]
+    why: >-
+      Sams Mountain and Sams Mount: GeoNames gives "Sams Mount" among Sams Mountain's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2150705, wikidata:Q21901842, geonames:8168167, wikidata:Q21941222]
+    why: >-
+      Mount Saint Catherine and Mount St Catherine: one name spelt two ways; at one point
+      (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2152626, geonames:8538725, wikidata:Q21904580]
+    why: >-
+      Putts Mountain and Putts Mountain: GeoNames gives "Putts Mountain" among Putts Mountain's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2152821, geonames:8165036, wikidata:Q21904463]
+    why: >-
+      Bar Point and Bar Point: GeoNames gives "Bar Point" among Bar Point's names; at one point
+      (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2152830, geonames:8538713, wikidata:Q21904457]
+    why: >-
+      Pocupar of Great Table Mountain and Pocupar of Great Table Mountain: GeoNames gives "Pocupar
+      of Great Table Mountain" among Pocupar of Great Table Mountain's names; at one point
+      (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2152911, geonames:8538712, wikidata:Q21904398]
+    why: >-
+      Mount Plagyan and Mount Plagyan: GeoNames gives "Mount Plagyan" among Mount Plagyan's names;
+      at one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2153162, geonames:8167274, wikidata:Q21904233]
+    why: >-
+      Mernot Pimple and Mernot Pimple: GeoNames gives "Mernot Pimple" among Mernot Pimple's names;
+      at one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2153162, geonames:8167459, wikidata:Q21941909]
+    why: >-
+      Mernot Pimple and Pimple Mernot: GeoNames gives "Pimple Mernot" among Mernot Pimple's names;
+      at one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2153649, wikidata:Q21903872, geonames:8167439, wikidata:Q21941928]
+    why: >-
+      Peach Mountain and Peates Mountain: GeoNames gives "Peates Mountain" among Peach Mountain's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2154309, wikidata:Q21905899, geonames:8167423, wikidata:Q21938073]
+    why: >-
+      One Tree Hill and One Tree Mountain: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2155485, wikidata:Q21906969, wikidata:Q97334358, geonames:8358533, wikidata:Q21961249]
+    why: >-
+      Mount Neville and Sugarloaf: GeoNames gives "Sugarloaf" among Mount Neville's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2155877, geonames:8167382, wikidata:Q21906785]
+    why: >-
+      Mount Nadgee and Mount Nadgee: GeoNames gives "Mount Nadgee" among Mount Nadgee's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2156051, wikidata:Q21906702, geonames:8358531, wikidata:Q21961251]
+    why: >-
+      Mount Murulla and Murulla Mountain: one name spelt two ways; 199 m apart, on one top.
+      Copernicus GLO-30: 1,138 and 1,007 m at the two points, highest cells within 400 m 1,158 and
+      1,158 m, 0 m apart.
+  - keys: [geonames:2156193, geonames:8538715, wikidata:Q21906626]
+    why: >-
+      Mount Monundilla and Mount Monundilla: GeoNames gives "Mount Monundilla" among Mount
+      Monundilla's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:2160416, wikidata:Q21907280, geonames:8165509, wikidata:Q21939747]
+    why: >-
+      Lees Mountain and Lees Mount: GeoNames gives "Lees Mountain" among Lees Mount's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2161822, wikidata:Q21910205, geonames:8165346, wikidata:Q21939906]
+    why: >-
+      Karo Hill and Karo Mountain: one name spelt two ways; at one point (GeoNames' Australian
+      records share points rounded to the minute), on one top.
+  - keys: [geonames:2164377, wikidata:Q21912269, geonames:8167022, wikidata:Q21938279]
+    why: >-
+      Gudgenby Hill and Mount Gudgenby: GeoNames gives "Mount Gudgenby" among Gudgenby Hill's
+      names; 543 m apart, on one top. Copernicus GLO-30: 1,686 and 1,574 m at the two points,
+      highest cells within 400 m 1,732 and 1,732 m, 0 m apart.
+  - keys: [geonames:2164533, geonames:8358513, wikidata:Q21912182]
+    why: >-
+      Green Nob and Green Nob: GeoNames gives "Green Nob" among Green Nob's names; at one point
+      (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2166677, wikidata:Q21910997, geonames:2166691, wikidata:Q21910987]
+    why: >-
+      Mount Finlay and Mount Findlay: GeoNames gives "Mount Finlay" among Mount Findlay's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2168024, geonames:8167726, wikidata:Q21912653, wikidata:Q21941649, wikidata:Q97332214, geonames:8165756, wikidata:Q21939504]
+    why: >-
+      Duri Mountain and Doori Mount: GeoNames gives "Doori Mount" among Duri Mountain's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2168860, geonames:8166836, wikidata:Q21913943]
+    why: >-
+      Mount Gar and Mount Gar: GeoNames gives "Mount Gar" among Mount Gar's names; at one point
+      (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2170471, geonames:8166779, wikidata:Q21921399]
+    why: >-
+      Mount Coopracambra and Mount Coopracambra: GeoNames gives "Mount Coopracambra" among Mount
+      Coopracambra's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:2171849, geonames:8166018, wikidata:Q21921296]
+    why: >-
+      Mount Cerberus and Mount Cerberus: GeoNames gives "Mount Cerberus" among Mount Cerberus's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:2172662, geonames:8165136, wikidata:Q21915393]
+    why: >-
+      Camelback Mountain and Camelback Mountain: GeoNames gives "Camelback Mountain" among
+      Camelback Mountain's names; at one point (GeoNames' Australian records share points rounded
+      to the minute), on one top.
+  - keys: [geonames:2172924, wikidata:Q21915251, geonames:8538637, wikidata:Q21961151]
+    why: >-
+      Byadbo Mountain and Byadbo Mount: GeoNames gives "Byadbo Mount" among Byadbo Mountain's
+      names; 388 m apart, on one top. Copernicus GLO-30: 1,096 and 1,050 m at the two points,
+      highest cells within 400 m 1,120 and 1,120 m, 40 m apart.
+  - keys: [geonames:2174440, geonames:8538736, wikidata:Q21920689]
+    why: >-
+      Mount Tower Bowen and Mount Tower Bowen: GeoNames gives "Mount Tower Bowen" among Mount Tower
+      Bowen's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:2176144, wikidata:Q21917823, geonames:8358516, wikidata:Q21961265]
+    why: >-
+      Mount Ben Mohr and Ben Mohr: one name spelt two ways; at one point (GeoNames' Australian
+      records share points rounded to the minute), on one top.
+  - keys: [geonames:2177124, geonames:8538632, wikidata:Q21916869]
+    why: >-
+      Bold Top Mountain and Bold Top Mountain: GeoNames gives "Bold Top Mountain" among Bold Top
+      Mountain's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:2177231, wikidata:Q21922127, geonames:8358510, wikidata:Q21961267]
+    why: >-
+      Mount Bajimba and Bajimba: GeoNames gives "Bajimba" among Mount Bajimba's names; at one point
+      (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:2206586, wikidata:Q21924230, geonames:8168211, wikidata:Q21941180]
+    why: >-
+      Toressa and Mount Toressa: one name spelt two ways; 42 m apart, on one top. Copernicus
+      GLO-30: 535 and 543 m at the two points, highest cells within 400 m 543 and 543 m, 0 m apart.
+  - keys: [geonames:8165047, wikidata:Q21937178, geonames:8538631, wikidata:Q21961156]
+    why: >-
+      Beamer Mountain and Bima Mountain: GeoNames gives "Bima Mountain" among Beamer Mountain's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:8165106, wikidata:Q21937120, geonames:8167243, wikidata:Q21938246]
+    why: >-
+      Billy Mcgraths Hump and Mcgraths Hump: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8165363, wikidata:Q21939889, geonames:8538634, wikidata:Q21961154]
+    why: >-
+      Mount Cunglebung and Gunglebung Mountain: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8165472, wikidata:Q21939783, geonames:8165606, wikidata:Q21939652]
+    why: >-
+      Governor Mountain and Corrunbral Borawah: GeoNames gives "Corrunbral Borawah" among Governor
+      Mountain's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:8165479, wikidata:Q21939776, geonames:8165631, wikidata:Q21939627]
+    why: >-
+      Grassy Mountain and Grassy Mountain Peak: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8165500, wikidata:Q21939756, geonames:8165639, wikidata:Q21939619]
+    why: >-
+      Mount Lambie and Honeysuckle Hill: GeoNames gives "Honeysuckle Hill" among Mount Lambie's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:8165500, wikidata:Q21939756, geonames:8167784, wikidata:Q21941593]
+    why: >-
+      Mount Lambie and Warrawang: GeoNames gives "Warrawang" among Mount Lambie's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8165527, wikidata:Q21939729, geonames:8167299, wikidata:Q21938190]
+    why: >-
+      Mount Gundahl and Mount Point Gundah: GeoNames gives "Mount Point Gundah" among Mount
+      Gundahl's names; at one point (GeoNames' Australian records share points rounded to the
+      minute), on one top.
+  - keys: [geonames:8166219, wikidata:Q21939054, geonames:8168387, wikidata:Q21941010]
+    why: >-
+      Mount Abrupt and Yurlu: GeoNames gives "Yurlu" among Mount Abrupt's names; at one point
+      (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8166227, wikidata:Q21939046, geonames:8166240, wikidata:Q21939033]
+    why: >-
+      Mount Ben Dickinson and Mount Dickinson: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8166375, wikidata:Q21938903, geonames:8168350, wikidata:Q21941046]
+    why: >-
+      Mount Bonney and Point Bonney: one name spelt two ways; at one point (GeoNames' Australian
+      records share points rounded to the minute), on one top.
+  - keys: [geonames:8167265, wikidata:Q21938224, wikidata:Q97334066, geonames:8310081, wikidata:Q21957665]
+    why: >-
+      Mount Marsden and Clandulla: GeoNames gives "Clandulla" among Mount Marsden's names; at one
+      point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8167279, wikidata:Q21938211, geonames:8167280, wikidata:Q21938210]
+    why: >-
+      Mount Micaligo and Mount Michelago: GeoNames gives "Mount Micaligo" among Mount Michelago's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:8167369, wikidata:Q21938123, geonames:8167597, wikidata:Q21941773]
+    why: >-
+      Mullins Mountain and Top Mullins Mountain: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8167540, wikidata:Q21941829, geonames:8167564, wikidata:Q21941805]
+    why: >-
+      Scanzi Mount and Mount Skanzi: GeoNames gives "Scanzi Mount" among Mount Skanzi's names; at
+      one point (GeoNames' Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8167609, wikidata:Q21941763, geonames:8167610, wikidata:Q21941762]
+    why: >-
+      Tuckbunybah and Tuckybunyubah Mountain: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8167678, wikidata:Q21941696, geonames:8167682, wikidata:Q21941692]
+    why: >-
+      Tamarang Mountain and Tamerang Mountain: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:8167810, wikidata:Q21941567, geonames:8167892, wikidata:Q21941488]
+    why: >-
+      Wheoh Peak and Wheoh Mountain: one name spelt two ways; at one point (GeoNames' Australian
+      records share points rounded to the minute), on one top.
+  - keys: [geonames:8167814, wikidata:Q21941563, geonames:8167815, wikidata:Q21941562]
+    why: >-
+      Wiakok Peak and Wiakok Rock: one name spelt two ways; at one point (GeoNames' Australian
+      records share points rounded to the minute), on one top.
+  - keys: [geonames:8167889, wikidata:Q21941491, geonames:8168202, wikidata:Q21941188]
+    why: >-
+      Mount Tenduragan and Tenduragan: one name spelt two ways; 329 m apart, on one top. Copernicus
+      GLO-30: 583 and 793 m at the two points, highest cells within 400 m 796 and 796 m, 0 m apart.
+  - keys: [geonames:8168078, wikidata:Q21941309, geonames:8168318, wikidata:Q21941075]
+    why: >-
+      Yureidla and Yurridla: one name spelt two ways; at one point (GeoNames' Australian records
+      share points rounded to the minute), on one top.
+  - keys: [geonames:8168086, wikidata:Q21941301, geonames:8168087, wikidata:Q21941300]
+    why: >-
+      Yurdlamurranha and Mount Yudlamoora: GeoNames gives "Yurdlamurranha" among Mount Yudlamoora's
+      names; at one point (GeoNames' Australian records share points rounded to the minute), on one
+      top.
+  - keys: [geonames:8168260, wikidata:Q21941132, geonames:8168366, wikidata:Q21941030]
+    why: >-
+      Mount McDonnell and Mount MacDonnell: one name spelt two ways; at one point (GeoNames'
+      Australian records share points rounded to the minute), on one top.
+  - keys: [geonames:4019915, wikidata:Q34878877, geonames:12042233]
+    why: >-
+      Mont Teavatiu and Tevaitiu: one name spelt two ways; 158 m apart, on one top. Copernicus
+      GLO-30: 995 and 965 m at the two points, highest cells within 400 m 1,001 and 1,001 m, 0 m
+      apart.
+  - keys: [geonames:2176692, wikidata:Q1330376, ne:1159106807, geonames:8538652, wikidata:Q21961141]
+    why: >-
+      Mount Bartle Frere and Bartle Frere: GeoNames gives "Bartle Frere" among Mount Bartle Frere's
+      names; 206 m apart, on one top. Copernicus GLO-30: 1,425 and 1,349 m at the two points,
+      highest cells within 400 m 1,528 and 1,528 m, 0 m apart.
+  - keys: [geonames:2143479, wikidata:Q8023298, geonames:8538717, wikidata:Q21961092]
+    why: >-
+      Wilsons Peak and Mount Wilson: one name spelt two ways; at one point (GeoNames' Australian
+      records share points rounded to the minute), on one top. Wilson in both names, the generic
+      words aside.
+  - keys: [geonames:5848490, wikidata:Q49040784, geonames:5856367, wikidata:Q49064651]
+    why: >-
+      Kapuna and Puu Hoomaha: one name spelt two ways; 623 m apart, on one top. Copernicus GLO-30:
+      625 and 643 m at the two points, highest cells within 400 m 647 and 648 m, 42 m apart. Drawn
+      at Puu Hoomaha's record, on the top.
+  - keys: [geonames:2060647, wikidata:Q21883133, geonames:8169022, wikidata:Q21940415]
+    why: >-
+      Talyuberlup and Talyuberlup Peak: one name spelt two ways; 1,289 m apart, on one top.
+      Copernicus GLO-30: 517 and 732 m at the two points, highest cells within 400 m 631 and 751 m,
+      973 m apart. The mountain next to its own summit (as Kilimanjaro); Talyuberlup's record lies
+      on a lower shoulder. Drawn at Talyuberlup Peak's record, on the top.
+  - keys: [geonames:2077933, wikidata:Q21896904, geonames:8168404, wikidata:Q21940994]
+    why: >-
+      Mount Aleck and Urdlu-warlpunha: GeoNames gives "Urdlu-warlpunha" among Mount Aleck's names;
+      371 m apart, on one top. Copernicus GLO-30: 1,063 and 1,071 m at the two points, highest
+      cells within 400 m 1,080 and 1,075 m, 422 m apart. A col 32 m below the lower top; Allic
+      Mount, a third record, at Mount Aleck's point.
+  - keys: [geonames:2144910, wikidata:Q21898460, geonames:8168219, wikidata:Q21941172]
+    why: >-
+      Mount Walli and Walli Mountain: one name spelt two ways; 476 m apart, on one top. Copernicus
+      GLO-30: 331 and 477 m at the two points, highest cells within 400 m 476 and 478 m, 108 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - keys: [geonames:2147264, wikidata:Q21900367, geonames:8538738, wikidata:Q21961078]
+    why: >-
+      Mount Tawonga and Mount Towonga: one name spelt two ways; 946 m apart, on one top. Copernicus
+      GLO-30: 1,093 and 1,196 m at the two points, highest cells within 400 m 1,240 and 1,290 m,
+      378 m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m
+      lies between them. Drawn at the record nearer the top.
+  - keys: [geonames:2147983, wikidata:Q21899981, geonames:8168809, wikidata:Q21940600]
+    why: >-
+      Mount Sugarloaf and Sugar Loaf Hill: one name spelt two ways; 595 m apart, on one top.
+      Copernicus GLO-30: 264 and 561 m at the two points, highest cells within 400 m 437 and 565 m,
+      320 m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m
+      lies between them. Drawn at the record nearer the top.
+  - keys: [geonames:2148566, wikidata:Q21899583, geonames:8358532, wikidata:Q21961250]
+    why: >-
+      Square Top Mountain and Square Top: one name spelt two ways; 199 m apart, on one top.
+      Copernicus GLO-30: 789 and 854 m at the two points, highest cells within 400 m 999 and 1,038
+      m, 529 m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30
+      m lies between them.
+  - keys: [geonames:2149301, wikidata:Q21902896, geonames:8358535, wikidata:Q21961247]
+    why: >-
+      Mount Slopeaway and Slopeaway: one name spelt two ways; 467 m apart, on one top. Copernicus
+      GLO-30: 186 and 365 m at the two points, highest cells within 400 m 354 and 365 m, 93 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - keys: [geonames:2150640, wikidata:Q21901882, geonames:8168567, wikidata:Q21940839]
+    why: >-
+      St Patricks Head and St Patricks Head: GeoNames gives "St Patricks Head" among St Patricks
+      Head's names; 1,563 m apart, on one top. Copernicus GLO-30: 338 and 419 m at the two points,
+      highest cells within 400 m 416 and 536 m, 852 m apart. One record's 400 m disc rises only
+      toward the other's top, or a knob under 30 m lies between them.
+  - keys: [geonames:2151683, wikidata:Q21905148, geonames:8168121, wikidata:Q21941268]
+    why: >-
+      Mount Rhino and Rhino Mountain: one name spelt two ways; 499 m apart, on one top. Copernicus
+      GLO-30: 244 and 462 m at the two points, highest cells within 400 m 451 and 469 m, 148 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - keys: [geonames:2155729, geonames:8167386, wikidata:Q21906828]
+    why: >-
+      Mount Narrangullen and Mount Narrangullen: GeoNames gives "Mount Narrangullen" among Mount
+      Narrangullen's names; 759 m apart, on one top. Copernicus GLO-30: 980 and 937 m at the two
+      points, highest cells within 400 m 1,037 and 967 m, 228 m apart. One record's 400 m disc
+      rises only toward the other's top, or a knob under 30 m lies between them.
+  - keys: [geonames:2157095, wikidata:Q21906244, geonames:8538716, wikidata:Q21961093]
+    why: >-
+      Moombil and Mount Moombil: one name spelt two ways; 1,494 m apart, on one top. Copernicus
+      GLO-30: 817 and 877 m at the two points, highest cells within 400 m 970 and 943 m, 858 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them.
+  - keys: [geonames:2162188, wikidata:Q21910002, geonames:8165338, wikidata:Q21939914]
+    why: >-
+      Jonble and Mount Jonblee: one name spelt two ways; 208 m apart, on one top. Copernicus
+      GLO-30: 1,009 and 976 m at the two points, highest cells within 400 m 1,167 and 1,097 m, 215
+      m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them.
+  - keys: [geonames:2165090, wikidata:Q21911878, geonames:8358525, wikidata:Q21961257]
+    why: >-
+      Gog and Gog: GeoNames gives "Gog" among Gog's names; 926 m apart, on one top. Copernicus
+      GLO-30: 644 and 613 m at the two points, highest cells within 400 m 741 and 733 m, 333 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them.
+  - keys: [geonames:2167554, wikidata:Q21912935, geonames:8166447, wikidata:Q21938834]
+    why: >-
+      Mount Eliza and Eliza Bluff: one name spelt two ways; 815 m apart, on one top. Copernicus
+      GLO-30: 933 and 1,170 m at the two points, highest cells within 400 m 1,104 and 1,303 m, 945
+      m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - keys: [geonames:2171128, wikidata:Q21921348, geonames:8165174, wikidata:Q21937056]
+    why: >-
+      Mount Cockcrow and Cockcrow Mountain: one name spelt two ways; 198 m apart, on one top.
+      Copernicus GLO-30: 1,229 and 1,252 m at the two points, highest cells within 400 m 1,384 and
+      1,339 m, 261 m apart. One record's 400 m disc rises only toward the other's top, or a knob
+      under 30 m lies between them.
+  - keys: [geonames:2175131, wikidata:Q21919673, geonames:8165112, wikidata:Q21937114]
+    why: >-
+      Bobby Waa and Bobbiwaa Peak: one name spelt two ways; 208 m apart, on one top. Copernicus
+      GLO-30: 716 and 688 m at the two points, highest cells within 400 m 979 and 866 m, 123 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them.
+  - keys: [geonames:2175493, wikidata:Q21918991, geonames:13412582, wikidata:Q97331795]
+    why: >-
+      The Black Mountain and Black Mountain: one name spelt two ways; 1,498 m apart, on one top.
+      Copernicus GLO-30: 1,150 and 1,227 m at the two points, highest cells within 400 m 1,176 and
+      1,261 m, 1303 m apart. One record's 400 m disc rises only toward the other's top, or a knob
+      under 30 m lies between them. Drawn at the record nearer the top.
+  - keys: [geonames:2176260, wikidata:Q21917663, geonames:8358524, wikidata:Q21961258]
+    why: >-
+      Belmont and Belmont: GeoNames gives "Belmont" among Belmont's names; 1,134 m apart, on one
+      top. Copernicus GLO-30: 355 and 257 m at the two points, highest cells within 400 m 446 and
+      423 m, 365 m apart. One record's 400 m disc rises only toward the other's top, or a knob
+      under 30 m lies between them.
+  - keys: [geonames:2177133, wikidata:Q21916855, geonames:8358511, wikidata:Q21961266]
+    why: >-
+      The Bald Peak and Bald Peak: one name spelt two ways; 1,402 m apart, on one top. Copernicus
+      GLO-30: 1,098 and 1,371 m at the two points, highest cells within 400 m 1,221 and 1,417 m,
+      1316 m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m
+      lies between them. Drawn at the record nearer the top.
+  - keys: [geonames:1622860, wikidata:Q24828290, geonames:8519932, wikidata:Q26757179]
+    why: >-
+      Gunung Darwin and Gunung Darwin: GeoNames gives "Gunung Darwin" among Gunung Darwin's names;
+      1,197 m apart, on one top. Copernicus GLO-30: 3,191 and 4,213 m at the two points, highest
+      cells within 400 m 3,908 and 4,234 m, 660 m apart. One record's 400 m disc rises only toward
+      the other's top, or a knob under 30 m lies between them. Drawn at the record nearer the top.
+  - keys: [geonames:2190619, wikidata:Q31468522, wikidata:Q108266510]
+    why: >-
+      Gordons Knob and Gordon's Knob: one name spelt two ways; 1,187 m apart, on one top.
+      Copernicus GLO-30: 1,239 and 1,175 m at the two points, highest cells within 400 m 1,531 and
+      1,335 m, 692 m apart. One record's 400 m disc rises only toward the other's top, or a knob
+      under 30 m lies between them.
+  - keys: [geonames:5856856, geonames:5856862]
+    why: >-
+      Kaʻapahu and Kaapahu: GeoNames gives "Kaapahu" among Kaʻapahu's names; 514 m apart, on one
+      top. Copernicus GLO-30: 147 and 138 m at the two points, highest cells within 400 m 154 and
+      189 m, 446 m apart. One record's 400 m disc rises only toward the other's top, or a knob
+      under 30 m lies between them.
   # Antarctica, first build (ADR 0016): the continent's highest point, listed twice at its top.
   - keys: [geonames:6630324, ne:1159105413]
     why: >-
@@ -18825,6 +19505,37 @@ same_peak:
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
+  # Oceania, duplicate peaks (ADR 0015, stage 2)
+  - key: wikidata:Q18399360
+    why: >-
+      Agrigan Island, an island item filed as a mountain, at Mount Agrihan's top (merged above).
+  - key: wikidata:Q4066158
+    why: >-
+      Aneityum, an island item filed as a mountain, 29 m from Mount Inrerow Atamein, the island's
+      highest point.
+  - key: geonames:7778894
+    why: >-
+      "South Pagan Post-Caldera Volcanoes Group", a group record 26 m from South Pagan Volcano's
+      (both 549 m): a range or group record beside its summit is dropped (ADR 0014).
+  - key: geonames:8167787
+    why: >-
+      Watagan Mountains, a range (a hill range west of Lake Macquarie), filed as a mountain with a
+      height (448 m), among its range's five highest: ranges filed as peaks are dropped (ADR 0011,
+      ADR 0014).
+  - key: wikidata:Q21941590
+    why: >-
+      The Watagan Mountains' bot item, linked to the range record dropped above.
+  - key: geonames:8167792
+    why: >-
+      "Wattagan Mountains", the same range record again at the same point.
+  - key: wikidata:Q4976219
+    why: >-
+      Brown Mountain forest, an old-growth forest in East Gippsland (English Wikipedia), filed as a
+      mountain with a height (985 m), among its range's five highest.
+  - key: ne:1159106725
+    why: >-
+      Natural Earth's "Barrington Tops" point (1,555 m), the plateau's name; it lies 2.1 km from
+      Brumlow Top, the plateau's highest (1,586 m), and matches no summit record.
   - key: wikidata:Q1232107
     why: >-
       Jbel Saghro, the massif (a GMBA range of its own). Its height, 2,712 m, is that of its
@@ -20315,6 +21026,22 @@ not_a_peak:
 # (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
 # feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
 not_same_peak:
+  # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
+  - keys: [geonames:2191459, wikidata:Q19875408]
+    why: >-
+      Maungawhau / Mount Eden, the volcanic cone in Auckland (196 m; Wikidata, 7 sitelinks), is linked to
+      GeoNames' Mount Eden on the Auckland Islands, 1,670 km south, where the peak was drawn (Copernicus
+      GLO-30: 406 m at that point) and listed among the islands' highest peaks with Auckland's 196 m. The
+      GeoNames record stays, as a peak of its own; the item's point lies outside every range.
+  - keys: [geonames:8166746, wikidata:Q6919899]
+    why: >-
+      Mount Buggery (Alpine Shire, Victoria; Wikidata, its point at 146.641 E 37.143 S) is linked to GeoNames'
+      Mount Buggery 28 km north-east, near Wangaratta, whose point is the other item's (below): the two
+      items' GeoNames links are crossed. Relinked by the same_peak entries below.
+  - keys: [geonames:8166747, wikidata:Q17986145]
+    why: >-
+      Mount Buggery (Wangaratta, Victoria; Wikidata, its point at 146.743 E 36.903 S) is linked to GeoNames'
+      Mount Buggery in the Alpine Shire, 28 km south-west: the crossed link (above).
   # North America, peaks drawn away from their summit (ADR 0014, stage 13)
   - keys: [wikidata:Q7196306, geonames:5309156]
     why: >-
@@ -22794,6 +23521,1767 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
+  - key: wikidata:Q1950830
+    why: >-
+      Mount Zeil (1,531 m). Copernicus GLO-30 1,518 m within 400 m of Wikidata's point; 1,340 m at
+      GeoNames', 2.1 km north-west.
+  - key: wikidata:Q7963854
+    why: >-
+      Walshs Pyramid (922 m). Copernicus GLO-30 916 m within 400 m of Wikidata's point; 225 m at
+      GeoNames' (rounded to whole minutes), 1.7 km east.
+  - key: wikidata:Q21900744
+    why: >-
+      Mount Toby (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 240 m at the point, 291 m within 400 m); Wikidata's point, 1.0 km
+      south-east, is on a higher top (348 m, 368 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q7796549
+    why: >-
+      Thornton Peak (1,374 m). Copernicus GLO-30 1,357 m within 400 m of Wikidata's point; 1,075 m
+      at GeoNames' (rounded to whole minutes), 1.0 km east.
+  - key: wikidata:Q21899934
+    why: >-
+      Mount Stuart (584 m). Copernicus GLO-30 587 m within 400 m of Wikidata's point; 523 m at
+      GeoNames' (rounded to whole minutes), 0.8 km south-east.
+  - key: wikidata:Q21899912
+    why: >-
+      Mount Straloch (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 512 m at the point, 758 m within 400 m); Wikidata's point, 1.0 km
+      south-west, is on a higher top (913 m, 918 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q21899751
+    why: >-
+      The Stockyard (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 423 m at the point, 600 m within 400 m); Wikidata's point, 1.0 km
+      south-east, is on a higher top (696 m, 712 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q21899678
+    why: >-
+      Station Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 494 m at the point, 572 m within 400 m); Wikidata's point, 1.5 km
+      north-west, is on a higher top (675 m, 689 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q4352301
+    why: >-
+      Mount Solitary (950 m). Copernicus GLO-30 938 m within 400 m of Wikidata's point; 842 m at
+      GeoNames' (rounded to whole minutes), 1.5 km east.
+  - key: wikidata:Q6923323
+    why: >-
+      Mount Royal (1,185 m). Copernicus GLO-30 1,189 m within 400 m of Wikidata's point; 837 m at
+      GeoNames', 1.2 km south-east.
+  - key: wikidata:Q21901648
+    why: >-
+      Mount Roundback (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 255 m at the point, 453 m within 400 m); Wikidata's point, 1.2 km
+      east, is on a higher top (712 m, 729 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21903781
+    why: >-
+      Paradise Mountain (no stated height): GeoNames' point is rounded to whole minutes and lies on
+      a slope (Copernicus GLO-30 467 m at the point, 526 m within 400 m); Wikidata's point, 1.8 km
+      north, is on a higher top (700 m, 704 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21903601
+    point: 2
+    why: >-
+      Our Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 471 m at the point, 637 m within 400 m); Wikidata's point, 1.3 km east, is
+      on a higher top (723 m, 736 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21905908
+    why: >-
+      One Tree Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 318 m at the point, 433 m within 400 m); Wikidata's point, 1.2 km
+      north, is on a higher top (519 m, 522 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21905856
+    why: >-
+      Omadale Peak (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 626 m at the point, 673 m within 400 m); Wikidata's point, 1.0 km
+      south-west, is on a higher top (826 m, 852 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q1950615
+    why: >-
+      Mount Murchison (1,275 m). Copernicus GLO-30 1,264 m within 400 m of Wikidata's point; 717 m
+      at GeoNames', 1.1 km north-west.
+  - key: wikidata:Q21908717
+    why: >-
+      Mount Michael (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 478 m at the point, 648 m within 400 m); Wikidata's point, 1.8 km
+      south-east, is on a higher top (801 m, 831 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q21909859
+    why: >-
+      Mount Janet (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 477 m at the point, 564 m within 400 m); Wikidata's point, 1.4 km
+      south-west, is on a higher top (665 m, 695 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q21909588
+    why: >-
+      Mount Hunter (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 224 m at the point, 318 m within 400 m); Wikidata's point, 1.2 km
+      north, is on a higher top (451 m, 451 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21909246
+    why: >-
+      Mount Hetty (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 776 m at the point, 904 m within 400 m); Wikidata's point, 1.1 km
+      south-east, is on a higher top (1,036 m, 1,041 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q21911598
+    why: >-
+      Genoa Peak (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 237 m at the point, 329 m within 400 m); Wikidata's point, 1.1 km south, is
+      on a higher top (424 m, 453 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21911254
+    why: >-
+      Forgan Smith Lookout (no stated height): GeoNames' point is rounded to whole minutes and lies
+      on a slope (Copernicus GLO-30 433 m at the point, 525 m within 400 m); Wikidata's point, 1.1
+      km north, is on a higher top (562 m, 584 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q2780831
+    point: 2
+    why: >-
+      Mount Field West (1,434 m). Copernicus GLO-30 1,419 m within 400 m of Wikidata's point (its
+      point 2); 1,287 m at GeoNames', 2.1 km east.
+  - key: wikidata:Q21913830
+    point: 2
+    why: >-
+      Dennes Sugarloaf (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,193 m at the point, 1,232 m within 400 m); Wikidata's point, 1.0 km
+      east, is on a higher top (1,352 m, 1,369 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21913192
+    why: >-
+      Cox Bluff (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 326 m at the point, 456 m within 400 m); Wikidata's point, 1.0 km north, is
+      on a higher top (483 m, 495 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21913170
+    why: >-
+      Mount Cowangerong (no stated height): GeoNames' point is rounded to whole minutes and lies on
+      a slope (Copernicus GLO-30 1,136 m at the point, 1,193 m within 400 m); Wikidata's point, 1.2
+      km north-east, is on a higher top (1,364 m, 1,367 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q21913148
+    why: >-
+      Mount Coulston (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 395 m at the point, 430 m within 400 m); Wikidata's point, 1.0 km
+      east, is on a higher top (502 m, 505 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21916527
+    why: >-
+      Conzelman Bluff (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 480 m at the point, 600 m within 400 m); Wikidata's point, 1.2 km
+      south-west, is on a higher top (686 m, 700 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q1050874
+    why: >-
+      Cathedral Mountain (1,387 m). Copernicus GLO-30 1,397 m within 400 m of Wikidata's point; 839
+      m at GeoNames', 1.6 km west.
+  - key: wikidata:Q19875785
+    why: >-
+      Mount Black (950 m). Copernicus GLO-30 918 m within 400 m of Wikidata's point; 566 m at
+      GeoNames', 2.0 km south-east.
+  - key: wikidata:Q21918608
+    why: >-
+      Bishops Peak (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 228 m at the point, 490 m within 400 m); Wikidata's point, 1.1 km
+      north-east, is on a higher top (731 m, 747 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q1950378
+    why: >-
+      Mount Barrow (1,413 m). Copernicus GLO-30 1,404 m within 400 m of Wikidata's point; 1,318 m at
+      GeoNames', 1.0 km north-west.
+  - key: wikidata:Q21923121
+    why: >-
+      Bakers Blue Mountain (no stated height): GeoNames' point is rounded to whole minutes and lies
+      on a slope (Copernicus GLO-30 624 m at the point, 706 m within 400 m); Wikidata's point, 1.3
+      km east, is on a higher top (1,065 m, 1,094 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q21922068
+    why: >-
+      Mount Arthur (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 80 m at the point, 289 m within 400 m); Wikidata's point, 1.1 km
+      north-west, is on a higher top (473 m, 479 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q21922058
+    why: >-
+      Mount Armit (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 600 m at the point, 729 m within 400 m); Wikidata's point, 1.1 km
+      east, is on a higher top (837 m, 839 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q520864
+    why: >-
+      Mount Achilles (1,363 m). Copernicus GLO-30 1,350 m within 400 m of Wikidata's point; 1,126 m
+      at GeoNames', 1.1 km north-west.
+  - key: wikidata:Q1691036
+    why: >-
+      Mount Canobolas (1,397 m). Copernicus GLO-30 1,394 m within 400 m of Wikidata's point; 1,170 m
+      at GeoNames', 1.4 km north.
+  - key: wikidata:Q21938684
+    why: >-
+      Mount Jubilee (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 626 m at the point, 743 m within 400 m); Wikidata's point, 1.1 km
+      south-east, is on a higher top (932 m, 948 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q6922366
+    why: >-
+      Mount Nebo (251 m). Copernicus GLO-30 255 m within 400 m of Wikidata's point; 189 m at
+      GeoNames', 1.0 km south-west.
+  - key: wikidata:Q1585495
+    why: >-
+      Mount Mawson (1,320 m). Copernicus GLO-30 1,287 m within 400 m of Wikidata's point; 1,155 m at
+      GeoNames', 2.7 km south-east.
+  - key: wikidata:Q24826537
+    why: >-
+      Mountain Wagom (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 481 m at the point, 596 m within 400 m); Wikidata's point, 1.2 km
+      north-east, is on a higher top (743 m, 764 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q24832962
+    why: >-
+      Sombunen (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 227 m at the point, 340 m within 400 m); Wikidata's point, 1.8 km east, is
+      on a higher top (676 m, 699 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q24853420
+    why: >-
+      Nijweide Peak (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 847 m at the point, 1,114 m within 400 m); Wikidata's point, 1.7 km
+      south-east, is on a higher top (1,503 m, 1,515 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q24894945
+    why: >-
+      Karipa (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,202 m at the point, 1,334 m within 400 m); Wikidata's point, 2.0 km
+      north, is on a higher top (2,102 m, 2,109 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q24940917
+    why: >-
+      Heldring Peak (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 882 m at the point, 1,100 m within 400 m); Wikidata's point, 1.6 km
+      north, is on a higher top (1,427 m, 1,429 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q24959330
+    why: >-
+      Gunung Gemsini (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,024 m at the point, 2,230 m within 400 m); Wikidata's point, 1.1 km
+      south, is on a higher top (2,365 m, 2,391 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q7636960
+    why: >-
+      Sumantri (4,870 m). Copernicus GLO-30 4,784 m within 400 m of Wikidata's point; 4,712 m at
+      GeoNames', 2.2 km north-west.
+  - key: wikidata:Q31786292
+    why: >-
+      Tsio (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 879 m at the point, 991 m within 400 m); Wikidata's point, 1.3 km east, is
+      on a higher top (1,116 m, 1,144 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31787196
+    why: >-
+      Pouembouna (581 m). Copernicus GLO-30 594 m within 400 m of Wikidata's point; 293 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south.
+  - key: wikidata:Q31787601
+    why: >-
+      Poaoui (861 m). Copernicus GLO-30 885 m within 400 m of Wikidata's point; 569 m at GeoNames'
+      (rounded to whole minutes), 1.2 km east.
+  - key: wikidata:Q31788005
+    why: >-
+      Pabuda (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 111 m at the point, 250 m within 400 m); Wikidata's point, 1.4 km north, is
+      on a higher top (606 m, 630 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31788141
+    why: >-
+      Oumaou (650 m). Copernicus GLO-30 667 m within 400 m of Wikidata's point; 359 m at GeoNames'
+      (rounded to whole minutes), 1.9 km north-west.
+  - key: wikidata:Q31788519
+    why: >-
+      Mé Ouanga (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 342 m at the point, 495 m within 400 m); Wikidata's point, 1.1 km
+      south-east, is on a higher top (588 m, 588 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31804745
+    why: >-
+      Mont Oigni (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 491 m at the point, 588 m within 400 m); Wikidata's point, 1.4 km east, is
+      on a higher top (696 m, 704 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31789884
+    why: >-
+      Mékraoui (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 49 m at the point, 84 m within 400 m); Wikidata's point, 1.0 km east, is on
+      a higher top (263 m, 277 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31804748
+    why: >-
+      Bouan Kouabata (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 704 m at the point, 772 m within 400 m); Wikidata's point, 1.1 km
+      north-west, is on a higher top (828 m, 856 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31791064
+    why: >-
+      Groata (846 m). Copernicus GLO-30 862 m within 400 m of Wikidata's point; 744 m at GeoNames'
+      (rounded to whole minutes), 1.0 km east.
+  - key: wikidata:Q31791333
+    why: >-
+      Chapouani (82 m). Copernicus GLO-30 107 m within 400 m of Wikidata's point; 406 m at
+      GeoNames', 1.6 km north-east.
+  - key: wikidata:Q31791401
+    why: >-
+      Bouromanga (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 253 m at the point, 337 m within 400 m); Wikidata's point, 1.2 km south, is
+      on a higher top (397 m, 423 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31791559
+    why: >-
+      Boaha (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 599 m at the point, 826 m within 400 m); Wikidata's point, 1.8 km
+      south-west, is on a higher top (1,435 m, 1,440 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31655456
+    why: >-
+      Mount Williams (1,718 m). Copernicus GLO-30 1,714 m within 400 m of Wikidata's point; 1,545 m
+      at GeoNames' (rounded to whole minutes), 1.3 km north-east.
+  - key: wikidata:Q31655595
+    why: >-
+      Widows (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 220 m at the point, 351 m within 400 m); Wikidata's point, 1.1 km north, is
+      on a higher top (425 m, 427 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q30509205
+    why: >-
+      Whakamoehau (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 370 m at the point, 451 m within 400 m); Wikidata's point, 1.7 km
+      north-east, is on a higher top (749 m, 750 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q34819837
+    why: >-
+      Whakamaru (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 452 m at the point, 541 m within 400 m); Wikidata's point, 4.4 km north, is
+      on a higher top (793 m, 796 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31644842
+    why: >-
+      Wednesday Peak (1,130 m). Copernicus GLO-30 1,119 m within 400 m of Wikidata's point; 927 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south-west.
+  - key: wikidata:Q31657046
+    why: >-
+      Mount Watson (1,871 m). Copernicus GLO-30 1,861 m within 400 m of Wikidata's point; 1,609 m at
+      GeoNames' (rounded to whole minutes), 1.1 km north-west.
+  - key: wikidata:Q31657460
+    why: >-
+      Mount Wakefield (2,058 m). Copernicus GLO-30 2,045 m within 400 m of Wikidata's point; 1,788 m
+      at GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31465926
+    why: >-
+      Waikorapa (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 523 m at the point, 581 m within 400 m); Wikidata's point, 1.2 km
+      north-west, is on a higher top (691 m, 694 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31647027
+    why: >-
+      Vincent Peak (1,431 m). Copernicus GLO-30 1,423 m within 400 m of Wikidata's point; 990 m at
+      GeoNames' (rounded to whole minutes), 1.7 km south.
+  - key: wikidata:Q31651197
+    why: >-
+      Mount Victoria (2,055 m). Copernicus GLO-30 2,044 m within 400 m of Wikidata's point; 2,178 m
+      at GeoNames' (rounded to whole minutes), 1.2 km south-east.
+  - key: wikidata:Q31652725
+    why: >-
+      Upper Peak (2,072 m). Copernicus GLO-30 2,038 m within 400 m of Wikidata's point; 1,907 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south.
+  - key: wikidata:Q31650667
+    why: >-
+      Mount Tyndall (2,496 m). Copernicus GLO-30 2,459 m within 400 m of Wikidata's point; 2,163 m
+      at GeoNames' (rounded to whole minutes), 1.7 km north-east.
+  - key: wikidata:Q31456609
+    why: >-
+      Tutamoe (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 529 m at the point, 628 m within 400 m); Wikidata's point, 1.1 km south, is
+      on a higher top (764 m, 766 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31659491
+    why: >-
+      Turnagain (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,302 m at the point, 1,368 m within 400 m); Wikidata's point, 1.0 km
+      north-west, is on a higher top (1,403 m, 1,410 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31651566
+    why: >-
+      Turks Head (1,831 m). Copernicus GLO-30 1,804 m within 400 m of Wikidata's point; 1,319 m at
+      GeoNames' (rounded to whole minutes), 1.4 km south-east.
+  - key: wikidata:Q31644697
+    why: >-
+      Treble Mountain (1,043 m). Copernicus GLO-30 1,034 m within 400 m of Wikidata's point; 614 m
+      at GeoNames' (rounded to whole minutes), 1.2 km west.
+  - key: wikidata:Q31660591
+    why: >-
+      Mount Torlesse (1,961 m). Copernicus GLO-30 1,960 m within 400 m of Wikidata's point; 1,516 m
+      at GeoNames' (rounded to whole minutes), 1.4 km south.
+  - key: wikidata:Q31660668
+    why: >-
+      Mount Tole (2,203 m). Copernicus GLO-30 2,159 m within 400 m of Wikidata's point; 1,731 m at
+      GeoNames' (rounded to whole minutes), 1.5 km south-west.
+  - key: wikidata:Q31455980
+    why: >-
+      Toetoehatiko (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 418 m at the point, 450 m within 400 m); Wikidata's point, 1.2 km
+      south-east, is on a higher top (516 m, 521 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31459757
+    why: >-
+      Titiraupenga (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 687 m at the point, 778 m within 400 m); Wikidata's point, 1.3 km
+      south-west, is on a higher top (1,011 m, 1,011 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31661370
+    why: >-
+      Mount Thomson (2,642 m). Copernicus GLO-30 2,585 m within 400 m of Wikidata's point; 2,042 m
+      at GeoNames' (rounded to whole minutes), 2.0 km west.
+  - key: wikidata:Q31644299
+    why: >-
+      Mount Thompson (1,293 m). Copernicus GLO-30 1,252 m within 400 m of Wikidata's point; 1,061 m
+      at GeoNames' (rounded to whole minutes), 1.2 km east.
+  - key: wikidata:Q31647518
+    why: >-
+      Mount Terres (640 m). Copernicus GLO-30 646 m within 400 m of Wikidata's point; 559 m at
+      GeoNames' (rounded to whole minutes), 2.1 km west.
+  - key: wikidata:Q31463164
+    why: >-
+      Te Iwiroa (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 376 m at the point, 499 m within 400 m); Wikidata's point, 1.0 km west, is
+      on a higher top (601 m, 629 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31663112
+    why: >-
+      Mount Teichelmann (3,144 m). Copernicus GLO-30 3,172 m within 400 m of Wikidata's point; 2,993
+      m at GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31453223
+    why: >-
+      Te Heuheu (2,732 m). Copernicus GLO-30 2,726 m within 400 m of Wikidata's point; 2,634 m at
+      GeoNames' (rounded to whole minutes), 1.1 km west.
+  - key: wikidata:Q31663285
+    why: >-
+      Te Hau (1,703 m). Copernicus GLO-30 1,702 m within 400 m of Wikidata's point; 1,026 m at
+      GeoNames' (rounded to whole minutes), 2.3 km south-east.
+  - key: wikidata:Q31663331
+    why: >-
+      Mount Technical (1,870 m). Copernicus GLO-30 1,850 m within 400 m of Wikidata's point; 1,599 m
+      at GeoNames' (rounded to whole minutes), 1.0 km south.
+  - key: wikidata:Q31478269
+    why: >-
+      Te Atua (489 m). Copernicus GLO-30 487 m within 400 m of Wikidata's point; 299 m at GeoNames'
+      (rounded to whole minutes), 3.4 km south-east.
+  - key: wikidata:Q31663929
+    why: >-
+      Tauroa (264 m). Copernicus GLO-30 299 m within 400 m of Wikidata's point; 153 m at GeoNames'
+      (rounded to whole minutes), 1.6 km north-west.
+  - key: wikidata:Q31450597
+    why: >-
+      Taumatamaire (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 188 m at the point, 295 m within 400 m); Wikidata's point, 5.1 km
+      west, is on a higher top (391 m, 400 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31458238
+    why: >-
+      Tatu (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 508 m at the point, 576 m within 400 m); Wikidata's point, 1.1 km
+      south-west, is on a higher top (601 m, 608 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31643615
+    why: >-
+      Mount Tanilba (1,242 m). Copernicus GLO-30 1,220 m within 400 m of Wikidata's point; 481 m at
+      GeoNames' (rounded to whole minutes), 2.1 km north.
+  - key: wikidata:Q31458755
+    why: >-
+      Tangitu (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 371 m at the point, 466 m within 400 m); Wikidata's point, 1.6 km
+      south-west, is on a higher top (712 m, 716 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31665592
+    why: >-
+      Table Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 201 m at the point, 270 m within 400 m); Wikidata's point, 1.1 km south, is
+      on a higher top (399 m, 418 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31649424
+    why: >-
+      Students Peak (1,913 m). Copernicus GLO-30 1,875 m within 400 m of Wikidata's point; 1,688 m
+      at GeoNames' (rounded to whole minutes), 1.5 km south-west.
+  - key: wikidata:Q31470281
+    why: >-
+      Mount Stokes (1,203 m). Copernicus GLO-30 1,200 m within 400 m of Wikidata's point; 1,012 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31651314
+    why: >-
+      Stargazer (2,352 m). Copernicus GLO-30 2,312 m within 400 m of Wikidata's point; 2,079 m at
+      GeoNames' (rounded to whole minutes), 2.9 km north-east.
+  - key: wikidata:Q31644601
+    why: >-
+      Square Top (977 m). Copernicus GLO-30 968 m within 400 m of Wikidata's point; 901 m at
+      GeoNames' (rounded to whole minutes), 2.0 km east.
+  - key: wikidata:Q31667151
+    why: >-
+      Splinter Peak (2,450 m). Copernicus GLO-30 2,396 m within 400 m of Wikidata's point; 2,050 m
+      at GeoNames' (rounded to whole minutes), 2.1 km south-west.
+  - key: wikidata:Q31667273
+    why: >-
+      Mount Speight (2,116 m). Copernicus GLO-30 2,079 m within 400 m of Wikidata's point; 2,054 m
+      at GeoNames' (rounded to whole minutes), 2.0 km south-east.
+  - key: wikidata:Q31667536
+    why: >-
+      Mount Sodom (1,565 m). Copernicus GLO-30 1,550 m within 400 m of Wikidata's point; 1,410 m at
+      GeoNames' (rounded to whole minutes), 1.1 km north.
+  - key: wikidata:Q31667641
+    why: >-
+      Smythson (546 m). Copernicus GLO-30 546 m within 400 m of Wikidata's point; 446 m at GeoNames'
+      (rounded to whole minutes), 1.0 km south.
+  - key: wikidata:Q31667759
+    why: >-
+      Mount Smart (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 581 m at the point, 855 m within 400 m); Wikidata's point, 2.0 km
+      east, is on a higher top (1,228 m, 1,242 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31667952
+    why: >-
+      Ski (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,324 m at the point, 1,421 m within 400 m); Wikidata's point, 2.0 km
+      south, is on a higher top (1,702 m, 1,716 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31668071
+    why: >-
+      Mount Sinclair (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,412 m at the point, 1,597 m within 400 m); Wikidata's point, 2.5 km
+      east, is on a higher top (2,202 m, 2,209 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31663542
+    why: >-
+      Mount Shrimpton (2,002 m). Copernicus GLO-30 1,994 m within 400 m of Wikidata's point; 1,758 m
+      at GeoNames' (rounded to whole minutes), 1.9 km south-west.
+  - key: wikidata:Q31656277
+    why: >-
+      The Sentinel (1,946 m). Copernicus GLO-30 1,887 m within 400 m of Wikidata's point; 1,758 m at
+      GeoNames' (rounded to whole minutes), 2.1 km west.
+  - key: wikidata:Q31686738
+    why: >-
+      Mount Scott (2,009 m). Copernicus GLO-30 1,998 m within 400 m of Wikidata's point; 1,721 m at
+      GeoNames' (rounded to whole minutes), 1.2 km north.
+  - key: wikidata:Q30506669
+    why: >-
+      Mount Saint Cuthbert (no stated height): GeoNames' point is rounded to whole minutes and lies
+      on a slope (Copernicus GLO-30 1,311 m at the point, 1,424 m within 400 m); Wikidata's point,
+      1.3 km south, is on a higher top (1,548 m, 1,556 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31646314
+    why: >-
+      Saddle Back Peak (1,264 m). Copernicus GLO-30 1,241 m within 400 m of Wikidata's point; 335 m
+      at GeoNames' (rounded to whole minutes), 2.7 km north-west.
+  - key: wikidata:Q31668439
+    why: >-
+      Ryan Peak (1,939 m). Copernicus GLO-30 1,929 m within 400 m of Wikidata's point; 1,469 m at
+      GeoNames' (rounded to whole minutes), 3.2 km south-west.
+  - key: wikidata:Q31644977
+    why: >-
+      Rugged Mountain (1,166 m). Copernicus GLO-30 1,168 m within 400 m of Wikidata's point; 615 m
+      at GeoNames' (rounded to whole minutes), 2.3 km north-west.
+  - key: wikidata:Q31669689
+    why: >-
+      Mount Row (1,673 m). Copernicus GLO-30 1,670 m within 400 m of Wikidata's point; 1,514 m at
+      GeoNames' (rounded to whole minutes), 2.7 km south-east.
+  - key: wikidata:Q31670014
+    why: >-
+      Rough Hill West (367 m). Copernicus GLO-30 371 m within 400 m of Wikidata's point; 295 m at
+      GeoNames', 3.2 km north-east.
+  - key: wikidata:Q31670173
+    why: >-
+      Mount Ross (1,770 m). Copernicus GLO-30 1,765 m within 400 m of Wikidata's point; 1,260 m at
+      GeoNames' (rounded to whole minutes), 1.8 km east.
+  - key: wikidata:Q31469389
+    why: >-
+      Mount Richmond (1,760 m). Copernicus GLO-30 1,753 m within 400 m of Wikidata's point; 1,510 m
+      at GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31647507
+    why: >-
+      Mount Richardson (540 m). Copernicus GLO-30 541 m within 400 m of Wikidata's point; 413 m at
+      GeoNames' (rounded to whole minutes), 1.2 km east.
+  - key: wikidata:Q31644152
+    why: >-
+      Mount Richards (940 m). Copernicus GLO-30 931 m within 400 m of Wikidata's point; 1,074 m at
+      GeoNames' (rounded to whole minutes), 2.0 km north-east.
+  - key: wikidata:Q31468726
+    why: >-
+      Maungakura / Red Hill (1,791 m). Copernicus GLO-30 1,777 m within 400 m of Wikidata's point;
+      1,623 m at GeoNames' (rounded to whole minutes), 1.0 km south-east.
+  - key: wikidata:Q31646205
+    why: >-
+      Rectory Peak (1,255 m). Copernicus GLO-30 1,223 m within 400 m of Wikidata's point; 774 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south.
+  - key: wikidata:Q30507629
+    why: >-
+      Ratamaroke (390 m). Copernicus GLO-30 380 m within 400 m of Wikidata's point; 315 m at
+      GeoNames' (rounded to whole minutes), 2.1 km north-east.
+  - key: wikidata:Q31671795
+    why: >-
+      Mount Raoulia (1,362 m). Copernicus GLO-30 1,356 m within 400 m of Wikidata's point; 1,203 m
+      at GeoNames' (rounded to whole minutes), 2.3 km south.
+  - key: wikidata:Q31672303
+    why: >-
+      Mount Ralph (1,543 m). Copernicus GLO-30 1,516 m within 400 m of Wikidata's point; 1,432 m at
+      GeoNames' (rounded to whole minutes), 1.4 km south-west.
+  - key: wikidata:Q31461981
+    why: >-
+      Rākāwhia (768 m). Copernicus GLO-30 758 m within 400 m of Wikidata's point; 515 m at GeoNames'
+      (rounded to whole minutes), 1.5 km north-east.
+  - key: wikidata:Q31461949
+    why: >-
+      Pukehuruhuru (1,128 m). Copernicus GLO-30 1,124 m within 400 m of Wikidata's point; 992 m at
+      GeoNames' (rounded to whole minutes), 1.1 km north.
+  - key: wikidata:Q31463852
+    why: >-
+      Pukerimu (942 m). Copernicus GLO-30 944 m within 400 m of Wikidata's point; 680 m at GeoNames'
+      (rounded to whole minutes), 5.0 km east.
+  - key: wikidata:Q31482196
+    why: >-
+      Mount Priestley (1,392 m). Copernicus GLO-30 1,378 m within 400 m of Wikidata's point; 1,193 m
+      at GeoNames' (rounded to whole minutes), 1.3 km north-west.
+  - key: wikidata:Q31667062
+    why: >-
+      The Pommel (1,791 m). Copernicus GLO-30 1,768 m within 400 m of Wikidata's point; 1,666 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south.
+  - key: wikidata:Q31646360
+    why: >-
+      Mount Pluvius (1,446 m). Copernicus GLO-30 1,400 m within 400 m of Wikidata's point; 990 m at
+      GeoNames' (rounded to whole minutes), 7.6 km west.
+  - key: wikidata:Q14950613
+    why: >-
+      Tauhinukorokio / Mount Pleasant (499 m). Copernicus GLO-30 494 m within 400 m of Wikidata's
+      point; 379 m at GeoNames', 1.3 km north.
+  - key: wikidata:Q31646403
+    why: >-
+      Mount Pisgah (1,551 m). Copernicus GLO-30 1,538 m within 400 m of Wikidata's point; 1,156 m at
+      GeoNames' (rounded to whole minutes), 1.7 km south-east.
+  - key: wikidata:Q31468075
+    why: >-
+      Pike Peak (1,487 m). Copernicus GLO-30 1,473 m within 400 m of Wikidata's point; 936 m at
+      GeoNames' (rounded to whole minutes), 2.8 km south.
+  - key: wikidata:Q31482491
+    why: >-
+      Mount Philipps (1,446 m). Copernicus GLO-30 1,423 m within 400 m of Wikidata's point; 1,218 m
+      at GeoNames' (rounded to whole minutes), 1.2 km west.
+  - key: wikidata:Q31676483
+    why: >-
+      Mount Pfeifer (1,704 m). Copernicus GLO-30 1,691 m within 400 m of Wikidata's point; 1,424 m
+      at GeoNames' (rounded to whole minutes), 1.0 km north-west.
+  - key: wikidata:Q31467287
+    why: >-
+      Mount Perry (1,238 m). Copernicus GLO-30 1,225 m within 400 m of Wikidata's point; 1,020 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south.
+  - key: wikidata:Q31644336
+    why: >-
+      Mount Pender (1,220 m). Copernicus GLO-30 1,203 m within 400 m of Wikidata's point; 1,018 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south.
+  - key: wikidata:Q31467911
+    why: >-
+      Mount Peel (1,654 m). Copernicus GLO-30 1,641 m within 400 m of Wikidata's point; 1,336 m at
+      GeoNames' (rounded to whole minutes), 1.4 km south-west.
+  - key: wikidata:Q31472084
+    why: >-
+      The Peak (864 m). Copernicus GLO-30 860 m within 400 m of Wikidata's point; 666 m at GeoNames'
+      (rounded to whole minutes), 1.1 km north-east.
+  - key: wikidata:Q31643883
+    why: >-
+      Mount Paulina (1,140 m). Copernicus GLO-30 1,131 m within 400 m of Wikidata's point; 167 m at
+      GeoNames' (rounded to whole minutes), 2.1 km north.
+  - key: wikidata:Q31677373
+    why: >-
+      Mount Paske (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,689 m at the point, 1,898 m within 400 m); Wikidata's point, 1.4 km
+      north-east, is on a higher top (2,189 m, 2,204 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31453214
+    why: >-
+      Paretetaitonga (2,751 m). Copernicus GLO-30 2,737 m within 400 m of Wikidata's point; 2,625 m
+      at GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31678068
+    why: >-
+      Mount Pan (1,545 m). Copernicus GLO-30 1,537 m within 400 m of Wikidata's point; 1,365 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south-west.
+  - key: wikidata:Q31665486
+    point: 2
+    why: >-
+      Oven Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 384 m at the point, 438 m within 400 m); Wikidata's point, 1.2 km
+      north-west, is on a higher top (496 m, 503 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31679554
+    why: >-
+      Oporae (756 m). Copernicus GLO-30 751 m within 400 m of Wikidata's point; 592 m at GeoNames'
+      (rounded to whole minutes), 1.1 km north-east.
+  - key: wikidata:Q31679765
+    why: >-
+      Omaroro (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 570 m at the point, 638 m within 400 m); Wikidata's point, 1.1 km west, is
+      on a higher top (739 m, 739 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31469291
+    why: >-
+      Mount Olympus (945 m). Copernicus GLO-30 941 m within 400 m of Wikidata's point; 618 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31458118
+    why: >-
+      Ohinewhiro (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 265 m at the point, 459 m within 400 m); Wikidata's point, 1.4 km
+      south-west, is on a higher top (489 m, 490 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31462876
+    why: >-
+      Ōatua (951 m). Copernicus GLO-30 946 m within 400 m of Wikidata's point; 672 m at GeoNames'
+      (rounded to whole minutes), 1.4 km south-east.
+  - key: wikidata:Q31680594
+    why: >-
+      Mount Oates (2,054 m). Copernicus GLO-30 2,014 m within 400 m of Wikidata's point; 1,317 m at
+      GeoNames' (rounded to whole minutes), 1.9 km south-west.
+  - key: wikidata:Q31644202
+    why: >-
+      Mount Noble (1,290 m). Copernicus GLO-30 1,297 m within 400 m of Wikidata's point; 1,558 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south.
+  - key: wikidata:Q31451419
+    why: >-
+      Ngapari (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 348 m at the point, 472 m within 400 m); Wikidata's point, 1.6 km south, is
+      on a higher top (620 m, 624 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31644781
+    why: >-
+      Needle Peak (1,167 m). Copernicus GLO-30 1,161 m within 400 m of Wikidata's point; 1,021 m at
+      GeoNames' (rounded to whole minutes), 2.4 km south-west.
+  - key: wikidata:Q31681970
+    why: >-
+      Mutuhauwhiti (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 117 m at the point, 201 m within 400 m); Wikidata's point, 1.1 km
+      north-east, is on a higher top (327 m, 332 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31643871
+    why: >-
+      Mount Murrell (1,244 m). Copernicus GLO-30 1,248 m within 400 m of Wikidata's point; 1,334 m
+      at GeoNames' (rounded to whole minutes), 3.1 km south-east.
+  - key: wikidata:Q3197303
+    why: >-
+      Mount Murchison (2,408 m). Copernicus GLO-30 2,381 m within 400 m of Wikidata's point; 1,895 m
+      at GeoNames' (rounded to whole minutes), 1.7 km south-west.
+  - key: wikidata:Q31682578
+    why: >-
+      Motoroa (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 100 m at the point, 158 m within 400 m); Wikidata's point, 1.3 km south, is
+      on a higher top (325 m, 343 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31453203
+    why: >-
+      Motiti (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 711 m at the point, 771 m within 400 m); Wikidata's point, 1.2 km
+      north-west, is on a higher top (817 m, 821 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31683141
+    why: >-
+      Mount Moki (1,883 m). Copernicus GLO-30 1,881 m within 400 m of Wikidata's point; 1,662 m at
+      GeoNames' (rounded to whole minutes), 3.2 km south.
+  - key: wikidata:Q31460398
+    why: >-
+      Moerangi (1,051 m). Copernicus GLO-30 1,044 m within 400 m of Wikidata's point; 979 m at
+      GeoNames' (rounded to whole minutes), 1.2 km north-east.
+  - key: wikidata:Q31645073
+    why: >-
+      Mitis Peak (1,738 m). Copernicus GLO-30 1,707 m within 400 m of Wikidata's point; 730 m at
+      GeoNames' (rounded to whole minutes), 7.0 km south.
+  - key: wikidata:Q31677930
+    why: >-
+      Mount Misery (714 m). Copernicus GLO-30 707 m within 400 m of Wikidata's point; 527 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south-east.
+  - key: wikidata:Q31646302
+    why: >-
+      Miller Peak (1,503 m). Copernicus GLO-30 1,494 m within 400 m of Wikidata's point; 1,030 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south.
+  - key: wikidata:Q31452769
+    why: >-
+      Middle King (1,521 m). Copernicus GLO-30 1,520 m within 400 m of Wikidata's point; 1,334 m at
+      GeoNames' (rounded to whole minutes), 1.1 km north-west.
+  - key: wikidata:Q31644018
+    why: >-
+      Medley Peak (1,232 m). Copernicus GLO-30 1,191 m within 400 m of Wikidata's point; 932 m at
+      GeoNames' (rounded to whole minutes), 1.5 km west.
+  - key: wikidata:Q31670886
+    why: >-
+      Mount McKerrow (2,650 m). Copernicus GLO-30 2,607 m within 400 m of Wikidata's point; 2,209 m
+      at GeoNames' (rounded to whole minutes), 1.4 km south-west.
+  - key: wikidata:Q31684404
+    why: >-
+      McIntosh (426 m). Copernicus GLO-30 424 m within 400 m of Wikidata's point; 317 m at GeoNames'
+      (rounded to whole minutes), 1.4 km south.
+  - key: wikidata:Q31667097
+    why: >-
+      McGloin Peak (2,079 m). Copernicus GLO-30 2,047 m within 400 m of Wikidata's point; 1,519 m at
+      GeoNames' (rounded to whole minutes), 1.6 km south.
+  - key: wikidata:Q31648987
+    why: >-
+      Mount McDouall (1,728 m). Copernicus GLO-30 1,711 m within 400 m of Wikidata's point; 1,442 m
+      at GeoNames' (rounded to whole minutes), 1.3 km south.
+  - key: wikidata:Q31646989
+    why: >-
+      McDonnell Peak (1,477 m). Copernicus GLO-30 1,469 m within 400 m of Wikidata's point; 1,396 m
+      at GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31459625
+    why: >-
+      Maungakawa (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 264 m at the point, 379 m within 400 m); Wikidata's point, 1.1 km
+      south-west, is on a higher top (497 m, 500 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31663399
+    why: >-
+      Mount Matheson (2,148 m). Copernicus GLO-30 2,170 m within 400 m of Wikidata's point; 1,753 m
+      at GeoNames' (rounded to whole minutes), 6.2 km south.
+  - key: wikidata:Q31662405
+    why: >-
+      Mount Marshman (2,177 m). Copernicus GLO-30 2,133 m within 400 m of Wikidata's point; 2,072 m
+      at GeoNames' (rounded to whole minutes), 1.5 km west.
+  - key: wikidata:Q31650968
+    why: >-
+      Marion Tower (2,343 m). Copernicus GLO-30 2,306 m within 400 m of Wikidata's point; 2,045 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south.
+  - key: wikidata:Q31685971
+    why: >-
+      Mount Hauturu (722 m). Copernicus GLO-30 710 m within 400 m of Wikidata's point; 568 m at
+      GeoNames' (rounded to whole minutes), 1.1 km west.
+  - key: wikidata:Q31686200
+    why: >-
+      Mangaroa (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 210 m at the point, 282 m within 400 m); Wikidata's point, 1.0 km south, is
+      on a higher top (304 m, 310 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q34926986
+    why: >-
+      Mangapurupuru (519 m). Copernicus GLO-30 522 m within 400 m of Wikidata's point; 458 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31686579
+    why: >-
+      Mount Maling (2,127 m). Copernicus GLO-30 2,107 m within 400 m of Wikidata's point; 1,927 m at
+      GeoNames' (rounded to whole minutes), 2.6 km south.
+  - key: wikidata:Q31647484
+    why: >-
+      Mount Malcolm (718 m). Copernicus GLO-30 724 m within 400 m of Wikidata's point; 487 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31686732
+    why: >-
+      Makarora (1,271 m). Copernicus GLO-30 1,311 m within 400 m of Wikidata's point; 908 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south.
+  - key: wikidata:Q31686853
+    why: >-
+      Mount Major (2,269 m). Copernicus GLO-30 2,260 m within 400 m of Wikidata's point; 2,179 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south-west.
+  - key: wikidata:Q31687108
+    why: >-
+      Mount Mackay (2,300 m). Copernicus GLO-30 2,281 m within 400 m of Wikidata's point; 2,078 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south-west.
+  - key: wikidata:Q31668882
+    why: >-
+      Lyttle Peak (2,240 m). Copernicus GLO-30 2,192 m within 400 m of Wikidata's point; 1,650 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31687198
+    why: >-
+      Mount Lyall (420 m). Copernicus GLO-30 400 m within 400 m of Wikidata's point; 280 m at
+      GeoNames' (rounded to whole minutes), 2.9 km west.
+  - key: wikidata:Q31646371
+    why: >-
+      Mount Lyall (1,892 m). Copernicus GLO-30 1,875 m within 400 m of Wikidata's point; 1,394 m at
+      GeoNames' (rounded to whole minutes), 2.5 km east.
+  - key: wikidata:Q31675056
+    why: >-
+      Mount Lucia (2,617 m). Copernicus GLO-30 2,575 m within 400 m of Wikidata's point; 2,409 m at
+      GeoNames' (rounded to whole minutes), 1.4 km north.
+  - key: wikidata:Q31646169
+    why: >-
+      Mount Longsight (1,482 m). Copernicus GLO-30 1,456 m within 400 m of Wikidata's point; 1,042 m
+      at GeoNames' (rounded to whole minutes), 1.6 km north.
+  - key: wikidata:Q31673017
+    why: >-
+      Mount Livingstone (2,561 m). Copernicus GLO-30 2,544 m within 400 m of Wikidata's point; 2,283
+      m at GeoNames' (rounded to whole minutes), 1.2 km north-east.
+  - key: wikidata:Q31665521
+    point: 2
+    why: >-
+      Little Wart Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 463 m at the point, 609 m within 400 m); Wikidata's point, 1.0 km
+      south-west, is on a higher top (654 m, 678 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31468563
+    why: >-
+      Little Ben (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 505 m at the point, 708 m within 400 m); Wikidata's point, 1.0 km
+      south-west, is on a higher top (881 m, 890 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31667573
+    why: >-
+      Mount Little (2,207 m). Copernicus GLO-30 2,180 m within 400 m of Wikidata's point; 1,806 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south-east.
+  - key: geonames:6209147
+    why: >-
+      La Perouse (3,078 m). Copernicus GLO-30 3,043 m within 400 m of GeoNames' record 6209147;
+      2,442 m at GeoNames' (rounded to whole minutes), 2.0 km east.
+  - key: wikidata:Q31647255
+    why: >-
+      Knoll Peak (1,057 m). Copernicus GLO-30 1,053 m within 400 m of Wikidata's point; 827 m at
+      GeoNames' (rounded to whole minutes), 1.8 km north.
+  - key: wikidata:Q31647611
+    why: >-
+      The Knoll (407 m). Copernicus GLO-30 416 m within 400 m of Wikidata's point; 521 m at
+      GeoNames' (rounded to whole minutes), 4.5 km south-west.
+  - key: wikidata:Q31689234
+    why: >-
+      Knob (770 m). Copernicus GLO-30 760 m within 400 m of Wikidata's point; 589 m at GeoNames'
+      (rounded to whole minutes), 1.5 km south.
+  - key: wikidata:Q31669917
+    why: >-
+      Mount Kinsey (2,083 m). Copernicus GLO-30 2,061 m within 400 m of Wikidata's point; 1,699 m at
+      GeoNames' (rounded to whole minutes), 1.2 km east.
+  - key: wikidata:Q31453339
+    why: >-
+      Karikaringa (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,338 m at the point, 1,524 m within 400 m); Wikidata's point, 1.1 km
+      north, is on a higher top (1,692 m, 1,692 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31649002
+    why: >-
+      Mount Kane (1,714 m). Copernicus GLO-30 1,708 m within 400 m of Wikidata's point; 1,512 m at
+      GeoNames' (rounded to whole minutes), 1.0 km east.
+  - key: wikidata:Q31453103
+    why: >-
+      Kakaramea (1,300 m). Copernicus GLO-30 1,293 m within 400 m of Wikidata's point; 1,152 m at
+      GeoNames' (rounded to whole minutes), 1.1 km north.
+  - key: wikidata:Q31459463
+    why: >-
+      Kaitarakihi (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 443 m at the point, 617 m within 400 m); Wikidata's point, 1.3 km
+      south-west, is on a higher top (839 m, 839 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31453283
+    why: >-
+      Kaimanawa / Three Kings (no stated height): GeoNames' point is rounded to whole minutes and
+      lies on a slope (Copernicus GLO-30 1,104 m at the point, 1,238 m within 400 m); Wikidata's
+      point, 1.4 km north-west, is on a higher top (1,401 m, 1,401 m within 400 m). The slope rule
+      (ADR 0012, stage 9).
+  - key: wikidata:Q31691132
+    why: >-
+      Julius Peak (1,794 m). Copernicus GLO-30 1,790 m within 400 m of Wikidata's point; 1,410 m at
+      GeoNames' (rounded to whole minutes), 4.9 km north-east.
+  - key: wikidata:Q31679320
+    why: >-
+      Mount John (678 m). Copernicus GLO-30 676 m within 400 m of Wikidata's point; 494 m at
+      GeoNames' (rounded to whole minutes), 1.2 km north.
+  - key: wikidata:Q31651613
+    why: >-
+      Joe Peak (1,927 m). Copernicus GLO-30 1,917 m within 400 m of Wikidata's point; 1,488 m at
+      GeoNames' (rounded to whole minutes), 1.0 km east.
+  - key: wikidata:Q31690984
+    point: 2
+    why: >-
+      Island Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 551 m at the point, 667 m within 400 m); Wikidata's point, 1.4 km
+      south-west, is on a higher top (748 m, 752 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31655990
+    why: >-
+      Hyperia (1,780 m). Copernicus GLO-30 1,722 m within 400 m of Wikidata's point; 1,503 m at
+      GeoNames' (rounded to whole minutes), 2.0 km south.
+  - key: wikidata:Q31663804
+    why: >-
+      Mount Huxley (2,505 m). Copernicus GLO-30 2,475 m within 400 m of Wikidata's point; 2,404 m at
+      GeoNames' (rounded to whole minutes), 1.1 km north-west.
+  - key: wikidata:Q31667887
+    why: >-
+      Mount Howitt (1,958 m). Copernicus GLO-30 1,946 m within 400 m of Wikidata's point; 1,666 m at
+      GeoNames' (rounded to whole minutes), 1.0 km west.
+  - key: wikidata:Q31657222
+    why: >-
+      Howe Knob (1,568 m). Copernicus GLO-30 1,561 m within 400 m of Wikidata's point; 715 m at
+      GeoNames' (rounded to whole minutes), 1.5 km south.
+  - key: wikidata:Q31693081
+    why: >-
+      Mount Horrible (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 837 m at the point, 1,029 m within 400 m); Wikidata's point, 1.5 km
+      north, is on a higher top (1,555 m, 1,576 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31693428
+    why: >-
+      Hollow Peak (838 m). Copernicus GLO-30 829 m within 400 m of Wikidata's point; 475 m at
+      GeoNames' (rounded to whole minutes), 1.5 km south-west.
+  - key: wikidata:Q31647267
+    why: >-
+      Hindley Peak (1,219 m). Copernicus GLO-30 1,207 m within 400 m of Wikidata's point; 820 m at
+      GeoNames' (rounded to whole minutes), 1.3 km north.
+  - key: wikidata:Q31643755
+    why: >-
+      Mount Herbert (1,309 m). Copernicus GLO-30 1,281 m within 400 m of Wikidata's point; 943 m at
+      GeoNames' (rounded to whole minutes), 2.0 km south-east.
+  - key: wikidata:Q31694297
+    why: >-
+      Mount Henry (1,382 m). Copernicus GLO-30 1,352 m within 400 m of Wikidata's point; 788 m at
+      GeoNames' (rounded to whole minutes), 3.2 km south-east.
+  - key: wikidata:Q31651361
+    why: >-
+      Mount Helen (1,748 m). Copernicus GLO-30 1,719 m within 400 m of Wikidata's point; 1,538 m at
+      GeoNames' (rounded to whole minutes), 1.3 km north.
+  - key: wikidata:Q31656739
+    why: >-
+      Mount Heveldt (1,416 m). Copernicus GLO-30 1,418 m within 400 m of Wikidata's point; 1,128 m
+      at GeoNames' (rounded to whole minutes), 1.5 km north-west.
+  - key: wikidata:Q31695226
+    why: >-
+      Harakeke (818 m). Copernicus GLO-30 827 m within 400 m of Wikidata's point; 576 m at GeoNames'
+      (rounded to whole minutes), 1.2 km south-east.
+  - key: wikidata:Q31643995
+    why: >-
+      Hamley Peak (1,150 m). Copernicus GLO-30 1,130 m within 400 m of Wikidata's point; 792 m at
+      GeoNames' (rounded to whole minutes), 1.7 km south-west.
+  - key: wikidata:Q31647645
+    why: >-
+      Halfway Peak (1,359 m). Copernicus GLO-30 1,353 m within 400 m of Wikidata's point; 888 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south-east.
+  - key: wikidata:Q31643896
+    why: >-
+      Mount Grono (1,196 m). Copernicus GLO-30 1,173 m within 400 m of Wikidata's point; 843 m at
+      GeoNames' (rounded to whole minutes), 1.5 km west.
+  - key: wikidata:Q31662453
+    why: >-
+      Mount Greenfield (2,101 m). Copernicus GLO-30 2,072 m within 400 m of Wikidata's point; 1,554
+      m at GeoNames' (rounded to whole minutes), 1.1 km north-east.
+  - key: wikidata:Q30508970
+    why: >-
+      Mount Glasgow (1,424 m). Copernicus GLO-30 1,417 m within 400 m of Wikidata's point; 1,250 m
+      at GeoNames' (rounded to whole minutes), 2.7 km north.
+  - key: wikidata:Q31672921
+    why: >-
+      Mount Frances (2,479 m). Copernicus GLO-30 2,445 m within 400 m of Wikidata's point; 2,353 m
+      at GeoNames' (rounded to whole minutes), 1.0 km south-west.
+  - key: wikidata:Q31644141
+    why: >-
+      Mount Forbes (1,311 m). Copernicus GLO-30 1,267 m within 400 m of Wikidata's point; 1,199 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south.
+  - key: wikidata:Q31646953
+    why: >-
+      Flat Mount (1,748 m). Copernicus GLO-30 1,746 m within 400 m of Wikidata's point; 1,280 m at
+      GeoNames' (rounded to whole minutes), 1.8 km east.
+  - key: wikidata:Q31465854
+    why: >-
+      Flagstaff (484 m). Copernicus GLO-30 483 m within 400 m of Wikidata's point; 324 m at
+      GeoNames' (rounded to whole minutes), 1.3 km north-west.
+  - key: wikidata:Q31698467
+    why: >-
+      Flag (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,655 m at the point, 1,697 m within 400 m); Wikidata's point, 1.6 km
+      north-west, is on a higher top (1,727 m, 1,728 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q6920771
+    why: >-
+      Mount Fizeau (472 m). Copernicus GLO-30 471 m within 400 m of Wikidata's point; 251 m at
+      GeoNames' (rounded to whole minutes), 1.5 km west.
+  - key: wikidata:Q31652569
+    why: >-
+      Five Fingers (1,746 m). Copernicus GLO-30 1,761 m within 400 m of Wikidata's point; 930 m at
+      GeoNames' (rounded to whole minutes), 1.8 km north-east.
+  - key: wikidata:Q31686569
+    why: >-
+      Falling Mountain (1,901 m). Copernicus GLO-30 1,884 m within 400 m of Wikidata's point; 1,777
+      m at GeoNames' (rounded to whole minutes), 1.7 km west.
+  - key: wikidata:Q31644030
+    why: >-
+      Evans Peak (1,258 m). Copernicus GLO-30 1,234 m within 400 m of Wikidata's point; 587 m at
+      GeoNames' (rounded to whole minutes), 3.2 km south-west.
+  - key: wikidata:Q31647683
+    why: >-
+      End Peak (1,254 m). Copernicus GLO-30 1,248 m within 400 m of Wikidata's point; 1,020 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south.
+  - key: wikidata:Q31643780
+    why: >-
+      Mount Elwood (1,256 m). Copernicus GLO-30 1,241 m within 400 m of Wikidata's point; 623 m at
+      GeoNames' (rounded to whole minutes), 1.8 km south-east.
+  - key: wikidata:Q31692670
+    why: >-
+      Mount Ella (2,263 m). Copernicus GLO-30 2,234 m within 400 m of Wikidata's point; 1,599 m at
+      GeoNames' (rounded to whole minutes), 2.4 km west.
+  - key: wikidata:Q31647074
+    why: >-
+      Eldrig Peak (1,595 m). Copernicus GLO-30 1,592 m within 400 m of Wikidata's point; 1,496 m at
+      GeoNames' (rounded to whole minutes), 1.2 km north-east.
+  - key: wikidata:Q31647279
+    why: >-
+      Edge Peak (1,079 m). Copernicus GLO-30 1,070 m within 400 m of Wikidata's point; 994 m at
+      GeoNames' (rounded to whole minutes), 2.6 km north-east.
+  - key: wikidata:Q1950449
+    why: >-
+      Pūtauaki (821 m). Copernicus GLO-30 813 m within 400 m of Wikidata's point; 311 m at GeoNames'
+      (rounded to whole minutes), 1.2 km north-east.
+  - key: wikidata:Q31643951
+    why: >-
+      Dunsterville Peaks (1,064 m). Copernicus GLO-30 1,045 m within 400 m of Wikidata's point; 820
+      m at GeoNames' (rounded to whole minutes), 1.5 km west.
+  - key: wikidata:Q31656953
+    why: >-
+      Mount Dreadful (2,020 m). Copernicus GLO-30 1,977 m within 400 m of Wikidata's point; 1,952 m
+      at GeoNames' (rounded to whole minutes), 3.6 km north-east.
+  - key: wikidata:Q31656985
+    why: >-
+      Mount Doris (2,010 m). Copernicus GLO-30 1,959 m within 400 m of Wikidata's point; 1,482 m at
+      GeoNames' (rounded to whole minutes), 2.5 km east.
+  - key: wikidata:Q31646477
+    why: >-
+      Mount Donald (1,610 m). Copernicus GLO-30 1,600 m within 400 m of Wikidata's point; 1,196 m at
+      GeoNames' (rounded to whole minutes), 2.0 km north-east.
+  - key: wikidata:Q31467299
+    why: >-
+      Mount Domett (1,645 m). Copernicus GLO-30 1,632 m within 400 m of Wikidata's point; 1,269 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south-west.
+  - key: wikidata:Q31656554
+    why: >-
+      Mount Dispute (1,952 m). Copernicus GLO-30 1,940 m within 400 m of Wikidata's point; 1,169 m
+      at GeoNames' (rounded to whole minutes), 1.7 km west.
+  - key: wikidata:Q31655739
+    why: >-
+      East Peak (1,862 m). Copernicus GLO-30 1,845 m within 400 m of Wikidata's point; 1,552 m at
+      GeoNames' (rounded to whole minutes), 1.9 km south.
+  - key: wikidata:Q31686295
+    why: >-
+      Deutgam Peak (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 844 m at the point, 1,046 m within 400 m); Wikidata's point, 1.2 km
+      south-west, is on a higher top (1,206 m, 1,213 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31644098
+    why: >-
+      Depth Peak (1,172 m). Copernicus GLO-30 1,148 m within 400 m of Wikidata's point; 1,016 m at
+      GeoNames' (rounded to whole minutes), 1.5 km north-east.
+  - key: wikidata:Q31701664
+    why: >-
+      Delaware (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 772 m at the point, 840 m within 400 m); Wikidata's point, 1.5 km
+      south-east, is on a higher top (948 m, 955 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31468033
+    why: >-
+      Mount Dean (1,465 m). Copernicus GLO-30 1,450 m within 400 m of Wikidata's point; 1,230 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south-east.
+  - key: wikidata:Q31647085
+    why: >-
+      Mount Cuthbert (1,248 m). Copernicus GLO-30 1,240 m within 400 m of Wikidata's point; 822 m at
+      GeoNames' (rounded to whole minutes), 1.5 km north-west.
+  - key: wikidata:Q31692933
+    why: >-
+      Mount Cupola (2,260 m). Copernicus GLO-30 2,245 m within 400 m of Wikidata's point; 1,655 m at
+      GeoNames' (rounded to whole minutes), 1.1 km east.
+  - key: wikidata:Q31700407
+    why: >-
+      Crows Nest (2,449 m). Copernicus GLO-30 2,467 m within 400 m of Wikidata's point; 1,796 m at
+      GeoNames' (rounded to whole minutes), 1.7 km north-east.
+  - key: wikidata:Q31646966
+    why: >-
+      Mount Crescent (1,639 m). Copernicus GLO-30 1,605 m within 400 m of Wikidata's point; 1,189 m
+      at GeoNames' (rounded to whole minutes), 1.5 km north-east.
+  - key: wikidata:Q31647706
+    why: >-
+      Countess Peak (1,823 m). Copernicus GLO-30 1,802 m within 400 m of Wikidata's point; 1,498 m
+      at GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31696551
+    why: >-
+      Cotterell Peak (2,106 m). Copernicus GLO-30 2,089 m within 400 m of Wikidata's point; 1,999 m
+      at GeoNames' (rounded to whole minutes), 1.1 km north-east.
+  - key: wikidata:Q31663462
+    why: >-
+      Mount Constitution (2,031 m). Copernicus GLO-30 2,015 m within 400 m of Wikidata's point;
+      1,795 m at GeoNames' (rounded to whole minutes), 1.4 km north-west.
+  - key: wikidata:Q31647111
+    why: >-
+      Cleughearn Peak (1,578 m). Copernicus GLO-30 1,567 m within 400 m of Wikidata's point; 1,192 m
+      at GeoNames' (rounded to whole minutes), 1.6 km north-east.
+  - key: wikidata:Q31651596
+    why: >-
+      Cilicia Peak (1,750 m). Copernicus GLO-30 1,735 m within 400 m of Wikidata's point; 1,099 m at
+      GeoNames' (rounded to whole minutes), 1.7 km north.
+  - key: wikidata:Q31644311
+    why: >-
+      Mount Chisholm (1,283 m). Copernicus GLO-30 1,275 m within 400 m of Wikidata's point; 770 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31704357
+    why: >-
+      Mount Cecil (417 m). Copernicus GLO-30 424 m within 400 m of Wikidata's point; 315 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south-west.
+  - key: wikidata:Q31644722
+    why: >-
+      Caton Peak (1,153 m). Copernicus GLO-30 1,141 m within 400 m of Wikidata's point; 737 m at
+      GeoNames' (rounded to whole minutes), 2.4 km east.
+  - key: wikidata:Q31663678
+    why: >-
+      Castle Hill (1,634 m). Copernicus GLO-30 1,608 m within 400 m of Wikidata's point; 1,329 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south.
+  - key: wikidata:Q31698475
+    why: >-
+      Mount Cass (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 365 m at the point, 471 m within 400 m); Wikidata's point, 1.4 km
+      north-east, is on a higher top (525 m, 528 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31687037
+    why: >-
+      Carrington Peak (2,010 m). Copernicus GLO-30 1,960 m within 400 m of Wikidata's point; 1,651 m
+      at GeoNames' (rounded to whole minutes), 1.5 km north.
+  - key: wikidata:Q31651582
+    why: >-
+      Mount Caria (1,729 m). Copernicus GLO-30 1,702 m within 400 m of Wikidata's point; 1,224 m at
+      GeoNames' (rounded to whole minutes), 1.6 km north-east.
+  - key: wikidata:Q31468469
+    why: >-
+      Pukeone / Mount Campbell (1,330 m). Copernicus GLO-30 1,329 m within 400 m of Wikidata's
+      point; 1,106 m at GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31644110
+    why: >-
+      Calm Peak (1,109 m). Copernicus GLO-30 1,086 m within 400 m of Wikidata's point; 485 m at
+      GeoNames' (rounded to whole minutes), 1.1 km north-west.
+  - key: wikidata:Q31705558
+    why: >-
+      Mount Buster (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,232 m at the point, 1,278 m within 400 m); Wikidata's point, 1.0 km
+      west, is on a higher top (1,316 m, 1,330 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31647062
+    why: >-
+      Mount Burns (1,645 m). Copernicus GLO-30 1,627 m within 400 m of Wikidata's point; 1,193 m at
+      GeoNames' (rounded to whole minutes), 1.6 km north-east.
+  - key: wikidata:Q31644431
+    why: >-
+      Mount Burnett (1,270 m). Copernicus GLO-30 1,234 m within 400 m of Wikidata's point; 1,126 m
+      at GeoNames' (rounded to whole minutes), 1.0 km south-east.
+  - key: wikidata:Q31663932
+    why: >-
+      Mount Burke (1,775 m). Copernicus GLO-30 1,747 m within 400 m of Wikidata's point; 1,613 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south-west.
+  - key: wikidata:Q31662340
+    why: >-
+      Mount Bull (1,810 m). Copernicus GLO-30 1,796 m within 400 m of Wikidata's point; 1,467 m at
+      GeoNames' (rounded to whole minutes), 1.4 km south.
+  - key: wikidata:Q31687063
+    why: >-
+      Mount Browning (1,585 m). Copernicus GLO-30 1,584 m within 400 m of Wikidata's point; 1,395 m
+      at GeoNames' (rounded to whole minutes), 1.4 km north.
+  - key: wikidata:Q31678120
+    why: >-
+      Brothers Peak (525 m). Copernicus GLO-30 514 m within 400 m of Wikidata's point; 367 m at
+      GeoNames' (rounded to whole minutes), 1.0 km east.
+  - key: wikidata:Q31467900
+    why: >-
+      Mount Brilliant (1,422 m). Copernicus GLO-30 1,407 m within 400 m of Wikidata's point; 1,281 m
+      at GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31695887
+    why: >-
+      Blue Mountain (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 638 m at the point, 748 m within 400 m); Wikidata's point, 1.0 km
+      north-east, is on a higher top (847 m, 847 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31666176
+    why: >-
+      Bleak Hill (718 m). Copernicus GLO-30 716 m within 400 m of Wikidata's point; 368 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south.
+  - key: wikidata:Q31657610
+    why: >-
+      Mount Bertha (1,717 m). Copernicus GLO-30 1,677 m within 400 m of Wikidata's point; 1,315 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south-west.
+  - key: wikidata:Q31645098
+    why: >-
+      Benton Peak (1,823 m). Copernicus GLO-30 1,765 m within 400 m of Wikidata's point; 1,692 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31688428
+    why: >-
+      Ben More (1,655 m). Copernicus GLO-30 1,654 m within 400 m of Wikidata's point; 1,542 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south-west.
+  - key: wikidata:Q4886070
+    why: >-
+      Te-taumata-o-Hakitekura (1,748 m). Copernicus GLO-30 1,739 m within 400 m of Wikidata's point;
+      1,559 m at GeoNames' (rounded to whole minutes), 1.1 km south.
+  - key: wikidata:Q31664253
+    why: >-
+      Ben Avon (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,242 m at the point, 1,430 m within 400 m); Wikidata's point, 1.2 km
+      north-west, is on a higher top (1,708 m, 1,708 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31692852
+    why: >-
+      Belvedere Peak (2,114 m). Copernicus GLO-30 2,088 m within 400 m of Wikidata's point; 1,907 m
+      at GeoNames' (rounded to whole minutes), 1.8 km west.
+  - key: wikidata:Q31649574
+    why: >-
+      Mount Beck (1,083 m). Copernicus GLO-30 1,087 m within 400 m of Wikidata's point; 967 m at
+      GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31649588
+    why: >-
+      Mount Barry (1,374 m). Copernicus GLO-30 1,369 m within 400 m of Wikidata's point; 1,208 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south-west.
+  - key: wikidata:Q31686926
+    why: >-
+      Mount Barron (1,730 m). Copernicus GLO-30 1,713 m within 400 m of Wikidata's point; 1,577 m at
+      GeoNames' (rounded to whole minutes), 1.0 km north-west.
+  - key: wikidata:Q31469442
+    why: >-
+      Mount Baldy (1,315 m). Copernicus GLO-30 1,309 m within 400 m of Wikidata's point; 880 m at
+      GeoNames' (rounded to whole minutes), 1.7 km south-west.
+  - key: wikidata:Q30509428
+    why: >-
+      Mount Baldy (1,542 m). Copernicus GLO-30 1,517 m within 400 m of Wikidata's point; 1,356 m at
+      GeoNames' (rounded to whole minutes), 1.0 km east.
+  - key: wikidata:Q31674208
+    why: >-
+      Mount Aylmer (2,699 m). Copernicus GLO-30 2,655 m within 400 m of Wikidata's point; 2,344 m at
+      GeoNames' (rounded to whole minutes), 1.2 km south-east.
+  - key: wikidata:Q31656969
+    why: >-
+      Mount Awful (2,192 m). Copernicus GLO-30 2,138 m within 400 m of Wikidata's point; 1,588 m at
+      GeoNames' (rounded to whole minutes), 1.9 km south-east.
+  - key: wikidata:Q6919481
+    why: >-
+      Mount Arthur (1,795 m). Copernicus GLO-30 1,793 m within 400 m of Wikidata's point; 1,444 m at
+      GeoNames' (rounded to whole minutes), 1.3 km west.
+  - key: wikidata:Q31709653
+    why: >-
+      Mount Armstrong (2,110 m). Copernicus GLO-30 2,086 m within 400 m of Wikidata's point; 2,044 m
+      at GeoNames' (rounded to whole minutes), 1.2 km south-west.
+  - key: wikidata:Q31652414
+    why: >-
+      Ark (2,291 m). Copernicus GLO-30 2,330 m within 400 m of Wikidata's point; 1,842 m at
+      GeoNames' (rounded to whole minutes), 2.8 km south-east.
+  - key: wikidata:Q31480102
+    why: >-
+      Ardeer Peak (1,099 m). Copernicus GLO-30 1,089 m within 400 m of Wikidata's point; 426 m at
+      GeoNames' (rounded to whole minutes), 1.8 km north.
+  - key: wikidata:Q31650716
+    why: >-
+      Mount Ansted (2,388 m). Copernicus GLO-30 2,347 m within 400 m of Wikidata's point; 2,193 m at
+      GeoNames' (rounded to whole minutes), 3.3 km south-west.
+  - key: wikidata:Q3070397
+    why: >-
+      Mount Anglem / Hananui (980 m). Copernicus GLO-30 979 m within 400 m of Wikidata's point; 669
+      m at GeoNames' (rounded to whole minutes), 1.5 km north-east.
+  - key: wikidata:Q31482374
+    why: >-
+      Maniniaro / Angelus Peak (2,075 m). Copernicus GLO-30 2,075 m within 400 m of Wikidata's
+      point; 1,985 m at GeoNames' (rounded to whole minutes), 1.1 km south-east.
+  - key: wikidata:Q31466991
+    why: >-
+      Anatoki Peak (1,662 m). Copernicus GLO-30 1,642 m within 400 m of Wikidata's point; 1,139 m at
+      GeoNames' (rounded to whole minutes), 1.0 km south-west.
+  - key: wikidata:Q31644042
+    why: >-
+      All Round Peak (1,130 m). Copernicus GLO-30 1,103 m within 400 m of Wikidata's point; 731 m at
+      GeoNames' (rounded to whole minutes), 1.4 km west.
+  - key: wikidata:Q31680695
+    why: >-
+      Mount Allen (1,524 m). Copernicus GLO-30 1,518 m within 400 m of Wikidata's point; 1,224 m at
+      GeoNames' (rounded to whole minutes), 1.4 km south-west.
+  - key: wikidata:Q31687388
+    why: >-
+      Mount Algidus (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 851 m at the point, 1,047 m within 400 m); Wikidata's point, 1.4 km
+      north, is on a higher top (1,402 m, 1,406 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31651628
+    why: >-
+      Alfred Peak (1,781 m). Copernicus GLO-30 1,764 m within 400 m of Wikidata's point; 1,917 m at
+      GeoNames' (rounded to whole minutes), 3.4 km north.
+  - key: wikidata:Q31643602
+    why: >-
+      Mount Alexander (1,280 m). Copernicus GLO-30 1,273 m within 400 m of Wikidata's point; 873 m
+      at GeoNames' (rounded to whole minutes), 1.1 km north-west.
+  - key: wikidata:Q31686307
+    why: >-
+      Mount Alexander (1,958 m). Copernicus GLO-30 1,959 m within 400 m of Wikidata's point; 1,569 m
+      at GeoNames' (rounded to whole minutes), 1.1 km south-west.
+  - key: wikidata:Q31647219
+    why: >-
+      Albert Edward Peak (1,554 m). Copernicus GLO-30 1,544 m within 400 m of Wikidata's point;
+      1,268 m at GeoNames' (rounded to whole minutes), 1.0 km north-east.
+  - key: wikidata:Q31658226
+    why: >-
+      Mount Albert (2,062 m). Copernicus GLO-30 2,055 m within 400 m of Wikidata's point; 1,620 m at
+      GeoNames' (rounded to whole minutes), 1.6 km south-east.
+  - key: wikidata:Q31473377
+    why: >-
+      Ahipaepae (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 927 m at the point, 1,048 m within 400 m); Wikidata's point, 1.1 km
+      north-east, is on a higher top (1,179 m, 1,189 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31463451
+    why: >-
+      Ahimanu (672 m). Copernicus GLO-30 668 m within 400 m of Wikidata's point; 505 m at GeoNames'
+      (rounded to whole minutes), 1.1 km north-east.
+  - key: wikidata:Q31657496
+    why: >-
+      Mount Action (1,710 m). Copernicus GLO-30 1,691 m within 400 m of Wikidata's point; 1,550 m at
+      GeoNames' (rounded to whole minutes), 1.5 km south-west.
+  - key: wikidata:Q31649799
+    why: >-
+      Mount Theta (1,137 m). Copernicus GLO-30 1,130 m within 400 m of Wikidata's point; 856 m at
+      GeoNames' (rounded to whole minutes), 3.9 km west.
+  - key: wikidata:Q31649634
+    why: >-
+      Mount Raddle (1,297 m). Copernicus GLO-30 1,294 m within 400 m of Wikidata's point; 1,385 m at
+      GeoNames' (rounded to whole minutes), 3.3 km north-east.
+  - key: wikidata:Q31649619
+    why: >-
+      Bald Mountain (1,547 m). Copernicus GLO-30 1,542 m within 400 m of Wikidata's point; 1,384 m
+      at GeoNames' (rounded to whole minutes), 1.1 km east.
+  - key: wikidata:Q31644709
+    why: >-
+      Forgotten Peak (1,077 m). Copernicus GLO-30 1,071 m within 400 m of Wikidata's point; 683 m at
+      GeoNames' (rounded to whole minutes), 3.6 km south-east.
+  - key: wikidata:Q31481046
+    why: >-
+      Solitary Cone (1,070 m). Copernicus GLO-30 1,184 m within 400 m of Wikidata's point; 792 m at
+      GeoNames' (rounded to whole minutes), 3.7 km north.
+  - key: wikidata:Q31745631
+    why: >-
+      Ivirairai (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 895 m at the point, 1,176 m within 400 m); Wikidata's point, 1.3 km east,
+      is on a higher top (1,630 m, 1,633 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31745939
+    why: >-
+      Waso Hill (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 330 m at the point, 383 m within 400 m); Wikidata's point, 1.1 km
+      north-west, is on a higher top (524 m, 553 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31746017
+    why: >-
+      Wabi Boss (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,581 m at the point, 1,848 m within 400 m); Wikidata's point, 1.8 km
+      north-west, is on a higher top (2,219 m, 2,228 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q2522891
+    why: >-
+      Mount Victory (1,925 m). Copernicus GLO-30 1,865 m within 400 m of Wikidata's point; 1,778 m
+      at GeoNames', 0.8 km south.
+  - key: wikidata:Q34928139
+    why: >-
+      Mount Vaulu (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,815 m at the point, 2,900 m within 400 m); Wikidata's point, 1.6 km
+      north-west, is on a higher top (3,184 m, 3,199 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31746268
+    why: >-
+      Mount Taylor (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,538 m at the point, 1,640 m within 400 m); Wikidata's point, 1.1 km
+      west, is on a higher top (1,813 m, 1,816 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q3117703
+    why: >-
+      Takuan Group (2,210 m). Copernicus GLO-30 2,255 m within 400 m of Wikidata's point; 1,954 m at
+      GeoNames', 2.9 km south-east.
+  - key: wikidata:Q31746573
+    why: >-
+      Mount Sonmingingan (no stated height): GeoNames' point is rounded to whole minutes and lies on
+      a slope (Copernicus GLO-30 3,529 m at the point, 3,681 m within 400 m); Wikidata's point, 1.9
+      km south, is on a higher top (3,984 m, 3,986 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31746921
+    why: >-
+      Saddle Mountain (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 966 m at the point, 1,107 m within 400 m); Wikidata's point, 1.0 km
+      north-west, is on a higher top (1,272 m, 1,292 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31747130
+    why: >-
+      Mount Orian (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 652 m at the point, 814 m within 400 m); Wikidata's point, 1.6 km
+      north, is on a higher top (1,335 m, 1,365 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31747159
+    why: >-
+      Omi Outlook (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,794 m at the point, 1,920 m within 400 m); Wikidata's point, 1.9 km
+      north-east, is on a higher top (2,784 m, 2,805 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q34887690
+    why: >-
+      Omeduku (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,897 m at the point, 2,122 m within 400 m); Wikidata's point, 1.0 km
+      north-west, is on a higher top (2,170 m, 2,192 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q34882714
+    why: >-
+      Mount Naru (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,706 m at the point, 1,809 m within 400 m); Wikidata's point, 1.3 km
+      south, is on a higher top (1,967 m, 1,997 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31747395
+    why: >-
+      Mount Mudul (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 381 m at the point, 467 m within 400 m); Wikidata's point, 1.2 km
+      north-east, is on a higher top (652 m, 667 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31747536
+    why: >-
+      Masipo (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 333 m at the point, 463 m within 400 m); Wikidata's point, 1.7 km
+      south-west, is on a higher top (665 m, 689 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31747626
+    why: >-
+      Mount Mani (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,651 m at the point, 1,715 m within 400 m); Wikidata's point, 1.8 km
+      north-west, is on a higher top (2,111 m, 2,121 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31748506
+    why: >-
+      Mount Kautaira (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,323 m at the point, 2,440 m within 400 m); Wikidata's point, 1.1 km
+      east, is on a higher top (2,571 m, 2,586 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31748547
+    why: >-
+      Mount Karebei (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,967 m at the point, 2,145 m within 400 m); Wikidata's point, 2.0 km
+      south-west, is on a higher top (2,679 m, 2,681 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31748587
+    why: >-
+      Kaiapit (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 799 m at the point, 1,062 m within 400 m); Wikidata's point, 1.6 km north,
+      is on a higher top (1,248 m, 1,271 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31748626
+    why: >-
+      Mount Irimtakin (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 1,532 m at the point, 1,642 m within 400 m); Wikidata's point, 1.1 km
+      north, is on a higher top (2,020 m, 2,037 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31748894
+    why: >-
+      Mount Goari (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,090 m at the point, 2,234 m within 400 m); Wikidata's point, 1.1 km
+      south-west, is on a higher top (2,518 m, 2,521 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31748907
+    why: >-
+      Mount Gisauka (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,533 m at the point, 2,564 m within 400 m); Wikidata's point, 1.1 km
+      south, is on a higher top (2,869 m, 2,881 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q1813475
+    why: >-
+      Mount Giluwe (4,367 m). Copernicus GLO-30 4,277 m within 400 m of Wikidata's point; 4,130 m at
+      GeoNames' (rounded to whole minutes), 1.3 km south.
+  - key: wikidata:Q31748944
+    why: >-
+      Mount Gamada (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 798 m at the point, 911 m within 400 m); Wikidata's point, 1.2 km
+      north-west, is on a higher top (1,124 m, 1,124 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q34881254
+    why: >-
+      Mount Fillodeau (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,074 m at the point, 2,199 m within 400 m); Wikidata's point, 1.7 km
+      west, is on a higher top (2,595 m, 2,604 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31749101
+    why: >-
+      Mount Ebree (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,368 m at the point, 2,605 m within 400 m); Wikidata's point, 1.6 km
+      east, is on a higher top (3,043 m, 3,044 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31749294
+    why: >-
+      Dome (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 510 m at the point, 745 m within 400 m); Wikidata's point, 1.2 km east, is
+      on a higher top (1,076 m, 1,076 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31749338
+    why: >-
+      Mount Die Scharte (no stated height): GeoNames' point is rounded to whole minutes and lies on
+      a slope (Copernicus GLO-30 1,253 m at the point, 1,480 m within 400 m); Wikidata's point, 1.7
+      km east, is on a higher top (1,892 m, 1,901 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31749606
+    why: >-
+      Mount Burumsakia (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 2,675 m at the point, 2,715 m within 400 m); Wikidata's point, 1.3 km
+      south-east, is on a higher top (2,860 m, 2,888 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q1297541
+    why: >-
+      Mount Bosavi (2,507 m). Copernicus GLO-30 2,474 m within 400 m of Wikidata's point; 1,351 m at
+      GeoNames', 3.5 km east.
+  - key: wikidata:Q31749711
+    why: >-
+      Bezoa (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 2,021 m at the point, 2,221 m within 400 m); Wikidata's point, 1.4 km
+      north-east, is on a higher top (2,362 m, 2,373 m within 400 m). The slope rule (ADR 0012,
+      stage 9).
+  - key: wikidata:Q31750218
+    why: >-
+      Mount Savarara (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 260 m at the point, 387 m within 400 m); Wikidata's point, 1.9 km
+      north-west, is on a higher top (581 m, 602 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31666816
+    why: >-
+      Mont Yapéto (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 375 m at the point, 409 m within 400 m); Wikidata's point, 1.2 km
+      north-east, is on a higher top (497 m, 524 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31666853
+    why: >-
+      Wowo (1,201 m). Copernicus GLO-30 1,216 m within 400 m of Wikidata's point; 882 m at GeoNames'
+      (rounded to whole minutes), 1.2 km north-west.
+  - key: wikidata:Q31666978
+    why: >-
+      Wimbo (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 59 m at the point, 218 m within 400 m); Wikidata's point, 1.2 km
+      north-east, is on a higher top (457 m, 470 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31667086
+    why: >-
+      Voutnavouélé (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 555 m at the point, 656 m within 400 m); Wikidata's point, 1.3 km
+      north-east, is on a higher top (740 m, 756 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31667123
+    why: >-
+      Voutmélé (1,446 m). Copernicus GLO-30 1,455 m within 400 m of Wikidata's point; 1,224 m at
+      GeoNames' (rounded to whole minutes), 1.4 km west.
+  - key: wikidata:Q31667600
+    why: >-
+      Tsalénanapka (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 239 m at the point, 394 m within 400 m); Wikidata's point, 1.6 km
+      north-east, is on a higher top (579 m, 600 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31668772
+    why: >-
+      Poutnamotou (no stated height): GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30 478 m at the point, 611 m within 400 m); Wikidata's point, 1.0 km
+      east, is on a higher top (736 m, 750 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31668868
+    why: >-
+      Pomaré (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 543 m at the point, 691 m within 400 m); Wikidata's point, 1.1 km north, is
+      on a higher top (803 m, 832 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31668996
+    why: >-
+      Patéliou (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 376 m at the point, 437 m within 400 m); Wikidata's point, 1.1 km east, is
+      on a higher top (588 m, 612 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31669781
+    why: >-
+      Namou (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 454 m at the point, 556 m within 400 m); Wikidata's point, 1.1 km north, is
+      on a higher top (599 m, 610 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q1535985
+    why: >-
+      Lombenben (1,496 m). Copernicus GLO-30 1,454 m within 400 m of Wikidata's point; 1,418 m at
+      GeoNames' (rounded to whole minutes), 1.6 km north-west.
+  - key: wikidata:Q31671069
+    why: >-
+      Labougga (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 248 m at the point, 384 m within 400 m); Wikidata's point, 1.5 km east, is
+      on a higher top (556 m, 573 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q31671122
+    why: >-
+      Labarmas (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 321 m at the point, 502 m within 400 m); Wikidata's point, 1.0 km
+      south-east, is on a higher top (662 m, 667 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q31671345
+    why: >-
+      Gérégon (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 15 m at the point, 167 m within 400 m); Wikidata's point, 1.6 km
+      south-east, is on a higher top (370 m, 395 m within 400 m). The slope rule (ADR 0012, stage
+      9).
+  - key: wikidata:Q1189723
+    why: >-
+      Mount Gharat (797 m). Copernicus GLO-30 751 m within 400 m of Wikidata's point; 428 m at
+      GeoNames' (rounded to whole minutes), 2.5 km north-west.
+  - key: wikidata:Q31671931
+    why: >-
+      Baraitova (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 97 m at the point, 178 m within 400 m); Wikidata's point, 1.0 km north, is
+      on a higher top (371 m, 395 m within 400 m). The slope rule (ADR 0012, stage 9).
+  # Oceania, duplicate peaks (ADR 0015, stage 2)
+  - key: geonames:5853476
+    why: >-
+      Mauna Kea (4,207 m) and Puʻuwēkiu, its summit cone (4,199 m; GeoNames gives "Mauna Kea" among
+      its names), 447 m apart. Mauna Kea's record lies 56 m below the summit (Copernicus GLO-30:
+      4,148 m at the point, 4,204 m within 400 m); Puʻuwēkiu's is on it (4,203 m). Drawn at
+      Puʻuwēkiu. Puʻukea, a separate cone 496 m away, stays.
+  - key: geonames:5850926
+    why: >-
+      Mauna Loa (4,169 m) and GeoNames' "Mauna Loa Summit Cairn" (4,161 m), 1.3 km apart. Mauna
+      Loa's record lies on the summit plateau below the top (Copernicus GLO-30: 3,988 m, 3,997 m
+      within 400 m); the cairn's is near it (4,129 m, 4,163 m within 400 m). Drawn at the cairn.
+  - key: geonames:8578534
+    why: >-
+      Mount Buffalo, a plateau, and The Horn, its highest peak (English Wikipedia), both 1,723 m,
+      1.6 km apart. Mount Buffalo's record lies on the plateau (Copernicus GLO-30: 1,466 m, 1,522 m
+      within 400 m); The Horn's near its top (1,637 m, 1,704 m within 400 m). Drawn at The Horn,
+      named Mount Buffalo after its best-known item, as Kilimanjaro.
+  - key: geonames:2170345
+    why: >-
+      Mount Coree (formerly known as Pabral; English Wikipedia), 1,421 m: GeoNames lists it four
+      times, as "Mount Coree" twice, "Mount Pabral" and "Coree Mountain", up to 1.4 km apart. Coree
+      Mountain's record is on the summit (Copernicus GLO-30: 1,417 m within 400 m); the item's own
+      record lies 1.4 km away (1,275 m). Drawn at Coree Mountain's record.
+  - key: wikidata:Q1950486
+    why: >-
+      Mount Gladstone (Marlborough, 2,371 m): GeoNames' record and Wikidata's item, 350 m apart;
+      the item's point is nearer the top (Copernicus GLO-30: 2,310 m within 400 m, against 2,220
+      m). Drawn there, named without the item's bracketed qualifier.
+  - key: wikidata:Q1945444
+    why: >-
+      Mont Tautuapae (769 m, 2 sitelinks) and GeoNames' Mont Taatuapae, 1.5 km apart. GeoNames'
+      point is shared with other names at a rounded point near the coast (Copernicus GLO-30: 133
+      m); the item's is near the top (711 m within 400 m). Drawn at the item's point.
+  - key: wikidata:Q108898224
+    why: >-
+      Mount Sarawaget, the Saruwaged Range's highest (4,121 m): Wikidata's item (no GeoNames link)
+      lies on the top (Copernicus GLO-30: 4,107 m), GeoNames' "Mount Sarawaket" 1.2 km away on a
+      lower top (4,062 m). Drawn at the item's point. Mount Bangeta, sometimes a synonym, stays
+      apart.
+  - key: wikidata:Q19457453
+    why: >-
+      Bon Irau and GeoNames' Gunung Irau, both 2,501 m, 1.5 km apart: one peak listed in two
+      sources. Drawn at Bon Irau's point, the higher top (Copernicus GLO-30: 2,498 m against 2,480
+      m within 400 m).
+  - key: geonames:2205659
+    why: >-
+      Mount Gulaga (806 m) and Mount Dromedary, its former name (824 m), 1.0 km apart. Gulaga's
+      record is on the summit (Copernicus GLO-30: 792 m, 806 m within 400 m); Dromedary's lies on
+      its slope (499 m).
+  - key: geonames:2150950
+    why: >-
+      Round Mountain (1,756 m in both records), 2.0 km apart. GeoNames' older record is on the
+      summit (Copernicus GLO-30: 1,754 m within 400 m); the item's record lies on a knob 13 m above
+      the col (1,534 m).
+  - key: geonames:5856367
+    why: >-
+      Kapuna and Puu Hoomaha: one name spelt two ways; 623 m apart, on one top. Copernicus GLO-30:
+      625 and 643 m at the two points, highest cells within 400 m 647 and 648 m, 42 m apart. Drawn
+      at Puu Hoomaha's record, on the top.
+  - key: geonames:8169022
+    why: >-
+      Talyuberlup and Talyuberlup Peak: one name spelt two ways; 1,289 m apart, on one top.
+      Copernicus GLO-30: 517 and 732 m at the two points, highest cells within 400 m 631 and 751 m,
+      973 m apart. The mountain next to its own summit (as Kilimanjaro); Talyuberlup's record lies
+      on a lower shoulder. Drawn at Talyuberlup Peak's record, on the top.
+  - key: geonames:8168219
+    why: >-
+      Mount Walli and Walli Mountain: one name spelt two ways; 476 m apart, on one top. Copernicus
+      GLO-30: 331 and 477 m at the two points, highest cells within 400 m 476 and 478 m, 108 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - key: geonames:8538738
+    why: >-
+      Mount Tawonga and Mount Towonga: one name spelt two ways; 946 m apart, on one top. Copernicus
+      GLO-30: 1,093 and 1,196 m at the two points, highest cells within 400 m 1,240 and 1,290 m,
+      378 m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m
+      lies between them. Drawn at the record nearer the top.
+  - key: geonames:8168809
+    why: >-
+      Mount Sugarloaf and Sugar Loaf Hill: one name spelt two ways; 595 m apart, on one top.
+      Copernicus GLO-30: 264 and 561 m at the two points, highest cells within 400 m 437 and 565 m,
+      320 m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m
+      lies between them. Drawn at the record nearer the top.
+  - key: geonames:8358535
+    why: >-
+      Mount Slopeaway and Slopeaway: one name spelt two ways; 467 m apart, on one top. Copernicus
+      GLO-30: 186 and 365 m at the two points, highest cells within 400 m 354 and 365 m, 93 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - key: geonames:8168121
+    why: >-
+      Mount Rhino and Rhino Mountain: one name spelt two ways; 499 m apart, on one top. Copernicus
+      GLO-30: 244 and 462 m at the two points, highest cells within 400 m 451 and 469 m, 148 m
+      apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - key: geonames:8166447
+    why: >-
+      Mount Eliza and Eliza Bluff: one name spelt two ways; 815 m apart, on one top. Copernicus
+      GLO-30: 933 and 1,170 m at the two points, highest cells within 400 m 1,104 and 1,303 m, 945
+      m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m lies
+      between them. Drawn at the record nearer the top.
+  - key: geonames:13412582
+    why: >-
+      The Black Mountain and Black Mountain: one name spelt two ways; 1,498 m apart, on one top.
+      Copernicus GLO-30: 1,150 and 1,227 m at the two points, highest cells within 400 m 1,176 and
+      1,261 m, 1303 m apart. One record's 400 m disc rises only toward the other's top, or a knob
+      under 30 m lies between them. Drawn at the record nearer the top.
+  - key: geonames:8358511
+    why: >-
+      The Bald Peak and Bald Peak: one name spelt two ways; 1,402 m apart, on one top. Copernicus
+      GLO-30: 1,098 and 1,371 m at the two points, highest cells within 400 m 1,221 and 1,417 m,
+      1316 m apart. One record's 400 m disc rises only toward the other's top, or a knob under 30 m
+      lies between them. Drawn at the record nearer the top.
+  - key: geonames:8519932
+    why: >-
+      Gunung Darwin and Gunung Darwin: GeoNames gives "Gunung Darwin" among Gunung Darwin's names;
+      1,197 m apart, on one top. Copernicus GLO-30: 3,191 and 4,213 m at the two points, highest
+      cells within 400 m 3,908 and 4,234 m, 660 m apart. One record's 400 m disc rises only toward
+      the other's top, or a knob under 30 m lies between them. Drawn at the record nearer the top.
   # North America, peaks drawn away from their summit (ADR 0014, stage 13)
   - key: wikidata:Q7333834
     why: >-
@@ -35959,6 +38447,78 @@ draw_at:
 # The first, Mount Hermon for "Mount Hermon Summit", went when Hermon's own
 # Wikidata item entered the Asia snapshot (ADR 0010, stage 6).
 name:
+  # Oceania, names of merged peaks (ADR 0015, stage 2)
+  - key: geonames:5849831
+    name: "Puu Kukui"
+    why: >-
+      The West Maui volcano's item (West Maui Mountains, 6 sitelinks), merged with Puʻu Kukui,
+      its summit, would name the peak after the range; the summit's name is shown (its item
+      has 5 sitelinks).
+  - key: geonames:2084370
+    name: "Mount Victory"
+    why: >-
+      Wikidata's English label carries a qualifier ("Mount Victory, Papua New Guinea");
+      GeoNames' name is shown.
+  - key: wikidata:Q108898224
+    name: "Mount Sarawaget"
+    why: >-
+      The merged peak's name is its summit item's (English Wikipedia: Mount Sarawaget), not
+      GeoNames' spelling, Sarawaket.
+  - key: wikidata:Q1945444
+    name: "Mont Tautuapae"
+    why: >-
+      The item's label (2 sitelinks), not GeoNames' spelling, Taatuapae.
+  - key: geonames:8165472
+    name: "Governor Mountain"
+    why: >-
+      Two names at one point that GeoNames links; the name rule would pick Corrunbral Borawah
+      by the lower item number. The English name is shown, as for the dual names merged in
+      North America (ADR 0014).
+  - key: geonames:8165500
+    name: "Mount Lambie"
+    why: >-
+      Mount Lambie's GeoNames record lists Honeysuckle Hill and Warrawang among its names; the
+      name rule would pick Honeysuckle Hill by the lower item number.
+  - key: geonames:8165527
+    name: "Mount Gundahl"
+    why: >-
+      Mount Gundahl's GeoNames record lists Mount Point Gundah among its names; the rule would
+      pick the variant.
+  - key: geonames:8165479
+    name: "Grassy Mountain"
+    why: >-
+      Grassy Mountain's record lists the mountain's name; the rule would pick the variant
+      "Grassy Mountain Peak".
+  # Oceania, duplicate peaks (ADR 0015, stage 2)
+  - key: geonames:7778996
+    name: "Mount Anatahan"
+    why: >-
+      Mount Anatahan (787 m): GeoNames lists it twice, as "Mount Anatahan" and "Active Anatahan
+      Stratovolcano" (787 m), 21 m apart; Wikidata's volcano item (Russian and Estonian labels
+      only) lies 1.2 km away on its slope (Copernicus GLO-30: 265 m at its point, against 787 m at
+      the summit records). Named Mount Anatahan.
+  - key: geonames:2089288
+    name: "Mount Obree"
+    why: >-
+      Ghost Mountain is the name US servicemen gave Mount Obree in 1942 (English Wikipedia);
+      GeoNames' Mount Obree and Wikidata's Ghost Mountain lie 21 m apart. Named Mount Obree.
+  - key: geonames:2190758
+    name: "Mount Gladstone"
+    why: >-
+      Mount Gladstone (Marlborough, 2,371 m): GeoNames' record and Wikidata's item, 350 m apart;
+      the item's point is nearer the top (Copernicus GLO-30: 2,310 m within 400 m, against 2,220
+      m). Drawn there, named without the item's bracketed qualifier.
+  - key: geonames:2190938
+    name: "Mount Franklin"
+    why: >-
+      Mount Franklin (Southland, 418 m): GeoNames' record and Wikidata's item, 434 m apart, with a
+      col 26 m below the lower top. Named without the item's bracketed qualifier.
+  - key: geonames:5848490
+    name: "Puu Hoomaha"
+    why: >-
+      Kapuna and Puu Hoomaha: one name spelt two ways; 623 m apart, on one top. Copernicus GLO-30:
+      625 and 643 m at the two points, highest cells within 400 m 647 and 648 m, 42 m apart. Drawn
+      at Puu Hoomaha's record, on the top.
   - key: geonames:3835062
     name: Cerro Sosneado
     why: >-
@@ -36653,6 +39213,12 @@ name:
       Xhlawit and Vetter Peak, merged: shown under its English name (owner's decision, 2026-10-15).
 
 show_height:
+  # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
+  - key: geonames:4019908
+    why: >-
+      Temetiu, Hiva Oa's highest: Wikidata gives 1,190 m, GeoNames' Mont Temeti (merged, on the summit) 1,213
+      m; Copernicus GLO-30 reads 1,254 m within 400 m of the drawn point, which fits GeoNames' value (41 m)
+      better than Wikidata's (64 m, beyond the 60 m allowed).
   # North America, peaks drawn away from their summit (ADR 0014, stage 13)
   - key: wikidata:Q7312830
     why: >-

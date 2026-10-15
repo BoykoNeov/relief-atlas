@@ -518,15 +518,21 @@ regions:
       wikidata: wikidata_peaks_oceania
       natural_earth: ne_10m_elevation_points
       note: >
-        Peaks in Oceania have not been checked by hand yet: a peak may appear twice (a massif next to
-        its own summit, one peak under two names), and some may be drawn away from their summit.
+        Peaks listed twice by the sources (a mountain next to its own summit, one peak under two names or
+        spellings) were checked by hand among all peaks, and every peak drawn more than 1 km from where
+        Wikidata places it. Two records with different names were kept apart unless a source links them,
+        so a peak known under two names may still appear twice. Many Australian, New Zealand and New
+        Caledonian records share points rounded to the minute: several peaks may be drawn at one point,
+        and peaks without a stated height drawn closer to Wikidata's point are not checked, so some may
+        be drawn away from their summit.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_oceania
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map, not yet checked by hand. Rivers it lacks are
-        not drawn yet.
+        Rivers come from Natural Earth's small-scale map, checked line by line against Wikidata and
+        HydroSHEDS. Rivers it lacks are not drawn yet, so some rivers shown end at a river that is not
+        drawn (the Lachlan runs on down the last stretch of the Murrumbidgee, which is not drawn).
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
