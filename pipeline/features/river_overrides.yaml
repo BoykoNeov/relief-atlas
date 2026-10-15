@@ -1903,6 +1903,492 @@ wikidata:
       Salmon River's upper course; Wikidata's Middle Fork Salmon River (Q6841421) has its one
       point 75 km down the same river.
     checked: 2026-10-15
+  - ne_id: 1159139641001
+    name: "Salt River (Natural Earth's \"Salt\", 72 km)"
+    wikidata: Q7405926
+    why: >
+      Natural Earth links this line to Salt River (Q745070), whose Wikidata points lie 474 km
+      away. Salt River (Q7405926, 3 sitelinks), of the same name, has a point on this line or
+      on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1746333473
+    name: "North Fork Crow River (Natural Earth's \"North Fork Crow\", 32 km)"
+    wikidata: Q131904601
+    why: >
+      Natural Earth links this line to North Two River (Q7057048), whose Wikidata points lie
+      38 km away. North Fork Crow River (Q131904601, 1 sitelinks), of the same name, has a
+      point on this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159139265
+    name: "Cache River (Natural Earth's \"Cache\", 29 km)"
+    wikidata: Q5015965
+    why: >
+      Natural Earth links this line to Cache River (Q5015966), whose Wikidata points lie 128
+      km away. Cache River (Q5015965, 2 sitelinks), of the same name, has a point on this line
+      or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159139021
+    name: "Cache River (Natural Earth's \"Cache\", 210 km)"
+    wikidata: Q5015965
+    why: >
+      Natural Earth links this line to Cache River (Q5015966), whose Wikidata points lie 155
+      km away. Cache River (Q5015965, 2 sitelinks), of the same name, has a point on this line
+      or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159141029
+    name: "Black River (Natural Earth's \"Black\", 62 km)"
+    wikidata: Q32842994
+    why: >
+      Natural Earth links this line to Black River (Q8665483), whose Wikidata points lie 444
+      km away. Black River (Q32842994, 2 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159140289
+    name: "Lance Creek (Natural Earth's \"Lance\", 48 km)"
+    wikidata: Q49924867
+    why: >
+      Natural Earth links this line to Lance Creek (Q20711245), whose Wikidata points lie 323
+      km away. Lance Creek (Q49924867, 2 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159140307
+    name: "Lance Creek (Natural Earth's \"Lance\", 18 km)"
+    wikidata: Q49924867
+    why: >
+      Natural Earth links this line to Lance Creek (Q20711245), whose Wikidata points lie 309
+      km away. Lance Creek (Q49924867, 2 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1746334567
+    name: "Beaver (52 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q49851977, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159140347
+    name: "Beaver (45 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q49851977, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1746333475
+    name: "North Fork Crow River (Natural Earth's \"North Fork Crow\", 120 km)"
+    wikidata: Q131904601
+    why: >
+      An unlinked line. North Fork Crow River (Q131904601, 1 sitelinks), of the same name, has
+      a point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1746333481
+    name: "Middle Fork Zumbro River (Natural Earth's \"Middle Fork Zumbro\", 36 km)"
+    wikidata: Q113195826
+    why: >
+      An unlinked line. Middle Fork Zumbro River (Q113195826, 2 sitelinks), of the same name,
+      has a point 3.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1746333483
+    name: "Middle Fork Zumbro River (Natural Earth's \"Middle Fork Zumbro\", 23 km)"
+    wikidata: Q113195826
+    why: >
+      An unlinked line. Middle Fork Zumbro River (Q113195826, 2 sitelinks), of the same name,
+      has a point 1.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1746334201
+    name: "Sunflower River (Natural Earth's \"Big Sunflower\", 47 km)"
+    wikidata: Q14693385
+    why: >
+      An unlinked line of the same name as the next one (1746337645), which it continues:
+      Sunflower River (Q14693385, 3 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159107503
+    name: "Little Tallahatchie River (Natural Earth's \"Little Tallahatchie\", 28 km)"
+    wikidata: Q35325752
+    why: >
+      An unlinked line. Little Tallahatchie River (Q35325752, 1 sitelinks), of the same name,
+      has a point 0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140233
+    name: "West Branch Iowa River (Natural Earth's \"W.  Br.  Iowa\", 48 km)"
+    wikidata: Q34860982
+    why: >
+      An unlinked line. West Branch Iowa River (Q34860982, 1 sitelinks), of the same name, has
+      a point 2.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159108395
+    name: "East Nishnabotna River (Natural Earth's \"East Nishnabotna\", 36 km)"
+    wikidata: Q34737922
+    why: >
+      An unlinked line of the same name as the next one (1159140025), which it continues: East
+      Nishnabotna River (Q34737922, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159108409
+    name: "West Nishnabotna River (Natural Earth's \"West Nishnabotna\", 34 km)"
+    wikidata: Q34875515
+    why: >
+      An unlinked line of the same name as the next one (1159140021), which it continues: West
+      Nishnabotna River (Q34875515, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159108969
+    name: "Middle Loup River (Natural Earth's \"Middle Loup\", 41 km)"
+    wikidata: Q118858755
+    why: >
+      An unlinked line. Middle Loup River (Q118858755, 1 sitelinks), of the same name, has a
+      point 0.8 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159108981
+    name: "North Loup River (Natural Earth's \"North Loup\", 43 km)"
+    wikidata: Q107190748
+    why: >
+      An unlinked line. North Loup River (Q107190748, 1 sitelinks), of the same name, has a
+      point 0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159111293
+    name: "South Fork Powder River (Natural Earth's \"S.  Fk.  Powder\", 53 km)"
+    wikidata: Q116754850
+    why: >
+      An unlinked line. South Fork Powder River (Q116754850, 1 sitelinks), of the same name,
+      has a point 2.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159111415
+    name: "South Fork Shoshone River (Natural Earth's \"S.  Fk.  Shoshone\", 48 km)"
+    wikidata: Q130532511
+    why: >
+      An unlinked line. South Fork Shoshone River (Q130532511, 2 sitelinks), of the same name,
+      has a point 2.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159111561
+    name: "Clarks Fork Yellowstone River (Natural Earth's \"Clarks Fk.  Yellowstone\", 42 km)"
+    wikidata: Q2975665
+    why: >
+      An unlinked line of the same name as the next one (1159140601), which it continues:
+      Clarks Fork Yellowstone River (Q2975665, 8 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159139521
+    name: "South Fork Kentucky River (Natural Earth's \"S.  Fk.  Kentucky\", 39 km)"
+    wikidata: Q110264632
+    why: >
+      An unlinked line. South Fork Kentucky River (Q110264632, 2 sitelinks), of the same name,
+      has a point 0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1746337645
+    name: "Sunflower River (Natural Earth's \"Big Sunflower\", 206 km)"
+    wikidata: Q14693385
+    why: >
+      An unlinked line. Sunflower River (Q14693385, 3 sitelinks), of the same name, has a
+      point 0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138761002
+    name: "Old Little Tallahatchie River (Natural Earth's \"Old Little Tallahatchie\", 21 km)"
+    wikidata: Q138111463
+    why: >
+      An unlinked line. Old Little Tallahatchie River (Q138111463, 1 sitelinks), of the same
+      name, has a point 0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159139481
+    name: "South Fork Forked Deer River (Natural Earth's \"S.  Fk.  Forked Deer\", 76 km)"
+    wikidata: Q18217375
+    why: >
+      An unlinked line. South Fork Forked Deer River (Q18217375, 2 sitelinks), of the same
+      name, has a point 0.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159141219
+    name: "East Fork White River (Natural Earth's \"E.  Fk.  White\", 206 km)"
+    wikidata: Q34737275
+    why: >
+      An unlinked line. East Fork White River (Q34737275, 3 sitelinks), of the same name, has
+      a point 0.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140025
+    name: "East Nishnabotna River (Natural Earth's \"East Nishnabotna\", 132 km)"
+    wikidata: Q34737922
+    why: >
+      An unlinked line. East Nishnabotna River (Q34737922, 2 sitelinks), of the same name, has
+      a point 0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140021
+    name: "West Nishnabotna River (Natural Earth's \"West Nishnabotna\", 116 km)"
+    wikidata: Q34875515
+    why: >
+      An unlinked line. West Nishnabotna River (Q34875515, 2 sitelinks), of the same name, has
+      a point 0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159139127
+    name: "Rita Blanca Creek (Natural Earth's \"Rita Blanca\", 69 km)"
+    wikidata: Q7336477
+    why: >
+      An unlinked line. Rita Blanca Creek (Q7336477, 2 sitelinks), of the same name, has a
+      point 1.9 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140075
+    name: "Middle Loup River (Natural Earth's \"Middle Loup\", 254 km)"
+    wikidata: Q118858755
+    why: >
+      An unlinked line. Middle Loup River (Q118858755, 1 sitelinks), of the same name, has a
+      point 1.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159141265
+    name: "North Loup River (Natural Earth's \"North Loup\", 288 km)"
+    wikidata: Q107190748
+    why: >
+      An unlinked line. North Loup River (Q107190748, 1 sitelinks), of the same name, has a
+      point 0.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159111309
+    name: "Middle Fork Powder River (Natural Earth's \"Middle Fk.  Powder\", 26 km)"
+    wikidata: Q130404658
+    why: >
+      An unlinked line. Middle Fork Powder River (Q130404658, 2 sitelinks), of the same name,
+      has a point 0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140255
+    name: "South Fork Powder River (Natural Earth's \"S.  Fk.  Powder\", 77 km)"
+    wikidata: Q116754850
+    why: >
+      An unlinked line. South Fork Powder River (Q116754850, 1 sitelinks), of the same name,
+      has a point 1.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140437
+    name: "South Fork Shoshone River (Natural Earth's \"S.  Fk.  Shoshone\", 40 km)"
+    wikidata: Q130532511
+    why: >
+      An unlinked line. South Fork Shoshone River (Q130532511, 2 sitelinks), of the same name,
+      has a point 0.9 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159145945
+    name: "South Fork Shoshone River (Natural Earth's \"S.  Fk.  Shoshone\", a lake centreline, 4 km)"
+    wikidata: Q130532511
+    why: >
+      An unlinked line. South Fork Shoshone River (Q130532511, 2 sitelinks), of the same name,
+      has a point 1.9 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140097
+    name: "Elkhorn River (Natural Earth's \"Elk Horn\", 308 km)"
+    wikidata: Q3051329
+    why: >
+      Natural Earth's "Elk Horn" is linked to Elk Horn Creek (Q19880407, 2 sitelinks), whose
+      one point lies in Iowa, 100 km east. The line runs from northern Nebraska south-east to
+      the Platte, ending 6.7 km from the one point of Wikidata's Elkhorn River (Q3051329, 6
+      sitelinks, mouth the Platte): it is the Elkhorn.
+    checked: 2026-10-15
+  - ne_id: 1159108995
+    name: "Elkhorn River (Natural Earth's \"Elk Horn\", 48 km)"
+    wikidata: Q3051329
+    why: >
+      The Elkhorn's upper row (it ends where the previous one starts, 98.99 W 42.51 N), linked
+      to the same Elk Horn Creek of Iowa.
+    checked: 2026-10-15
+  - ne_id: 1159139067
+    name: "Petit Jean River (Natural Earth's \"Petit Jean\", 111 km)"
+    wikidata: Q21619173
+    why: >
+      Natural Earth links its Petit Jean lines to Q24761469, an item with no label, statement
+      or sitelink. HydroRIVERS' path from the source point of Wikidata's Petit Jean River
+      (Q21619173, 3 sitelinks, mouth the Arkansas) lies along all of this line, down to the
+      Arkansas.
+    checked: 2026-10-15
+  - ne_id: 1159108705
+    name: "Petit Jean River (Natural Earth's \"Petit Jean\", 39 km)"
+    wikidata: Q21619173
+    why: >
+      The Petit Jean's upper row, linked to the same empty item Q24761469.
+    checked: 2026-10-15
+  - ne_id: 1159107577002
+    name: "Clear Creek (Natural Earth's \"Clear\", 21 km)"
+    wikidata: Q34781055
+    why: >
+      Natural Earth's "Clear" line (21 km) is linked to Daddys Creek (Q38926536), whose one
+      point lies at the end of the supplement's Daddys row, 6 km south of this line. This line
+      continues Natural Earth's Clear Creek line (it starts where that one ends, 84.896 W
+      36.151 N) down to the Obed, ending 0.7 km from Wikidata's one Clear Creek point
+      (Q34781055): it is Clear Creek.
+    checked: 2026-10-15
+  - ne_id: 1159140467001
+    name: "South Fork Bad River (Natural Earth's \"Bad\", 44 km)"
+    wikidata: Q113383521
+    why: >
+      Linked to the Bad River (Q4101376), whose source point is where its North and South
+      Forks meet (101.666 W 44.035 N), 8 km east of this row's lower end. The row runs south-
+      west, up the South Fork Bad River (Q113383521, 1 sitelink, its one point at the same
+      meeting).
+    checked: 2026-10-15
+  - ne_id: 1159123549001
+    name: "Corrumpa Creek (Natural Earth's \"Beaver\", 45 km)"
+    wikidata: Q56516462
+    why: >
+      Linked to the Beaver River of Oklahoma (Q4878160), whose source point lies at Seneca
+      Creek, east of this row. HydroRIVERS' path from the source point of Corrumpa Creek
+      (Q56516462, 2 sitelinks, mouth the Beaver) lies along all of it, and its mouth point is
+      0.6 km from the row's lower end: it is Corrumpa Creek.
+    checked: 2026-10-15
+  - ne_id: 1159108355
+    name: "East Fork Des Moines River (Natural Earth's \"E.  Fk.  Des Moines\", 40 km)"
+    wikidata: Q34736866
+    why: >
+      Natural Earth's "E.  Fk.  Des Moines", linked to the Des Moines (Q492787), whose source
+      point lies 75 km away. The row starts at Wikidata's East Fork Des Moines River source
+      point (Q34736866, 1 sitelink): it is the East Fork.
+    checked: 2026-10-15
+  - ne_id: 1159108341
+    name: "East Fork Des Moines River (Natural Earth's \"E.  Fk.  Des Moines\", 120 km)"
+    wikidata: Q34736866
+    why: >
+      The East Fork's lower row, linked to the Des Moines; it ends at the East Fork's mouth
+      point.
+    checked: 2026-10-15
+  - ne_id: 1159138633001
+    name: "Big Cypress Creek (Natural Earth's \"Big Cypress Bayou\", 24 km)"
+    wikidata: Q4905520
+    why: >
+      Linked to Big Cypress Bayou (Q4905518), whose source point is the dam of Lake O' the
+      Pines; this row lies above it, from Big Cypress Creek's source point (Q4905520, 2
+      sitelinks, mouth the bayou), whose path lies along it: Big Cypress Creek.
+    checked: 2026-10-15
+  - ne_id: 1159144111003
+    name: "Big Cypress Creek (Natural Earth's \"Big Cypress Bayou\", a lake centreline, 7 km)"
+    wikidata: Q4905520
+    why: >
+      A lake centreline of the same stretch above Big Cypress Bayou's source point, on Big
+      Cypress Creek (Q4905520).
+    checked: 2026-10-15
+  - ne_id: 1159138633003
+    name: "Big Cypress Creek (Natural Earth's \"Big Cypress Bayou\", 6 km)"
+    wikidata: Q4905520
+    why: >
+      A 6 km row of Big Cypress Creek above the bayou's source point, ending at the creek's
+      mouth point (Q4905520).
+    checked: 2026-10-15
+  - ne_id: 1159144111002
+    name: "Big Cypress Creek (Natural Earth's \"Big Cypress Bayou\", a lake centreline, 25 km)"
+    wikidata: Q4905520
+    why: >
+      The lake centreline of Lake O' the Pines, ending 0.3 km from Big Cypress Bayou's source
+      point at the dam: Big Cypress Creek (Q4905520), as the rows above.
+    checked: 2026-10-15
+  - ne_id: 1159139857001
+    name: "North Fork Republican River (Natural Earth's \"Republican\", 23 km)"
+    wikidata: Q7055427
+    why: >
+      Linked to the Republican (Q673908), whose source point is where the North Fork
+      Republican and the Arikaree meet (101.94 W 40.02 N). This row lies above it, to the
+      north-west: the North Fork Republican River (Q7055427, 4 sitelinks, its one point at the
+      meeting).
+    checked: 2026-10-15
+  - ne_id: 1159139857002
+    name: "Arikaree River (Natural Earth's \"Arikaree\", 92 km)"
+    wikidata: Q4069243
+    why: >
+      Natural Earth names this intermittent row "Arikaree" but links it to the Republican
+      (Q673908); it runs above the Republican's source point, ending 1.8 km from it: the
+      Arikaree (Q4069243, 10 sitelinks, mouth the Republican).
+    checked: 2026-10-15
+  - ne_id: 1159108249
+    name: "One Hundred and Two River (Natural Earth's \"Platte\", 30 km)"
+    wikidata: Q2023994
+    why: >
+      Natural Earth's "Platte" rows (Missouri) are linked to the Platte River (Q750839), whose
+      source point lies 78 km east. This upper row starts 1.1 km from the One Hundred and Two
+      River's source point (Q2023994, 5 sitelinks, mouth the Platte) and lies on its path: it
+      is the One Hundred and Two River.
+    checked: 2026-10-15
+  - ne_id: 1159138819
+    name: "North Wichita River (Natural Earth's \"North Wichita\", 45 km)"
+    wikidata: Q123246573
+    why: >
+      Natural Earth names this row "North Wichita" and links it to the Wichita (Q9372502),
+      which begins where the North and South Wichita meet (its source point, 99.491 W 33.718
+      N). HydroRIVERS' path from the North Wichita River's source point (Q123246573) runs
+      along it: the North Wichita.
+    checked: 2026-10-15
+  - ne_id: 1159108771
+    name: "North Wichita River (Natural Earth's \"North Wichita\", 31 km)"
+    wikidata: Q123246573
+    why: >
+      The North Wichita's lower row, named so by Natural Earth and linked to the Wichita; it
+      ends at the Wichita's source point, the North Wichita's mouth point.
+    checked: 2026-10-15
+  - ne_id: 1159108761
+    name: "South Wichita River (Natural Earth's \"Wichita\", 17 km)"
+    wikidata: Q35325071
+    why: >
+      Natural Earth's "Wichita" rows south of the North Wichita lie above the Wichita's source
+      point, on the South Wichita River (Q35325071, 1 sitelink, its source point 100.63 W
+      33.688 N, its mouth point the Wichita's source).
+    checked: 2026-10-15
+  - ne_id: 1159138797
+    name: "South Wichita River (Natural Earth's \"Wichita\", 20 km)"
+    wikidata: Q35325071
+    why: >
+      The South Wichita's upper, intermittent row, as the previous one.
+    checked: 2026-10-15
+  - ne_id: 1159138977
+    name: "Little Tallahatchie River (Natural Earth's \"Little Tallahatchie\", 46 km)"
+    wikidata: Q35325752
+    why: >
+      Unlinked, "Little Tallahatchie": the Little Tallahatchie River (Q35325752, 1 sitelink,
+      mouth the Tallahatchie), whose source (88.89 W 34.68 N) and mouth points lie upstream
+      and downstream of it, on the same flow path.
+    checked: 2026-10-15
+  - ne_id: 1159138903
+    name: "Little Tallahatchie River (Natural Earth's \"Little Tallahatchie\", 27 km)"
+    wikidata: Q35325752
+    why: >
+      Unlinked, "Little Tallahatchie", below Sardis Lake: the Little Tallahatchie River
+      (Q35325752).
+    checked: 2026-10-15
+  - ne_id: 1159144183
+    name: "Little Tallahatchie River (Natural Earth's \"Little Tallahatchie\", a lake centreline, 34 km)"
+    wikidata: Q35325752
+    why: >
+      Unlinked lake centreline "Little Tallahatchie" across Sardis Lake: the Little
+      Tallahatchie River (Q35325752).
+    checked: 2026-10-15
+  - ne_id: 1159139229
+    name: "Rita Blanca Creek (Natural Earth's \"Rita Blanca\", 27 km)"
+    wikidata: Q7336477
+    why: >
+      Unlinked, "Rita Blanca": Rita Blanca Creek (Q7336477, 2 sitelinks), whose one point lies
+      64 km downstream at its mouth on the Canadian.
+    checked: 2026-10-15
+  - ne_id: 1159139829
+    name: "South Fork Republican River (Natural Earth's \"S. Fork Republican\", 55 km)"
+    wikidata: Q7567289
+    why: >
+      Unlinked, "S. Fork Republican": the upper course of the South Fork Republican River
+      (Q7567289), which Natural Earth's main line (linked in stage 10) draws below where this
+      row ends.
+    checked: 2026-10-15
+  - ne_id: 1159140383
+    name: "Middle Fork Powder River (Natural Earth's \"Middle Fk.  Powder\", 23 km)"
+    wikidata: Q130404658
+    why: >
+      Unlinked, "Middle Fk.  Powder": between the Middle Fork Powder River's source point (19
+      km above) and its mouth point (21 km below) (Q130404658, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159107533
+    name: "South Fork Forked Deer River (Natural Earth's \"S.  Fk.  Forked Deer\", 37 km)"
+    wikidata: Q18217375
+    why: >
+      Unlinked, "S.  Fk.  Forked Deer": the South Fork Forked Deer River (Q18217375, 2
+      sitelinks), whose one point is its mouth, 68 km down the same river.
+    checked: 2026-10-15
+  - ne_id: 1159140601
+    name: "Clarks Fork Yellowstone River (Natural Earth's \"Clarks Fk.  Yellowstone\", 132 km)"
+    wikidata: Q2975665
+    why: >
+      Unlinked, "Clarks Fk.  Yellowstone": the Clarks Fork Yellowstone River (Q2975665, 8
+      sitelinks), whose one point lies 5.4 km from its lower end, at the Yellowstone.
+    checked: 2026-10-15
+  - ne_id: 1746333409
+    name: "North Fork River (Natural Earth's \"North Fork White\", 8 km)"
+    wikidata: Q7055424
+    why: >
+      Unlinked, "North Fork White": its lower end lies within 5 km of the North Fork River's
+      mouth point (Q7055424, 3 sitelinks, mouth the White) and HydroRIVERS' path from that
+      river's source point runs along it: the North Fork River (of the White), its last 8 km.
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -4013,6 +4499,62 @@ split:
       Wikidata's White River (Q7995273) ends at its mouth point in the Pahranagat Valley (37.667 N).
       Natural Earth's intermittent line runs on 150 km south down the Pahranagat Wash to the Muddy
       River (Moapa Valley): beyond the river's mouth; dropped.
+    checked: 2026-10-15
+  - ne_id: 1159140065
+    name: "Shenango: the piece below its mouth point"
+    at: [-80.379, 40.958]         # Wikidata's Shenango mouth point (Q1288110), where it meets the Mahoning
+    piece: [-80.3075, 40.7056]    # the line's lower end, on the Ohio
+    wikidata: null
+    why: >
+      Below its mouth point, where it meets the Mahoning and the Beaver begins, the line runs 28 km on
+      down the Beaver (traced) to the Ohio: beyond the river's mouth; dropped.
+    checked: 2026-10-15
+  - ne_id: 1159139965
+    name: "Mohican: the Walhonding below its mouth point"
+    at: [-82.16, 40.36]           # Wikidata's Mohican mouth point (Q1647544), where the Walhonding begins
+    piece: [-81.9273, 40.3242]    # the line's lower end, where the supplement's Walhonding row starts
+    wikidata: Q1138366
+    why: >
+      Below the Mohican's mouth point, where it meets the Kokosing, the line runs on 22 km down the
+      Walhonding (Q1138366; its other point, -82.160 40.360, is the same place), to where the
+      supplement's 8 km Walhonding row begins.
+    checked: 2026-10-15
+  - ne_id: 1159139965
+    name: "Mohican: the Black Fork above its source point"
+    at: [-82.254, 40.608]         # Wikidata's Mohican source point, the Black Fork's mouth point (Q4920789)
+    piece: [-82.3724, 40.7715]    # the line's upper end
+    wikidata: Q4920789
+    why: >
+      Above the Mohican's source point, where the Black and Clear Forks meet, the line runs up the
+      Black Fork Mohican River (Q4920789, 4 sitelinks), whose mouth point is the same place.
+    checked: 2026-10-15
+  - ne_id: 1159139623
+    name: "Rolling Fork: the Salt River below their meeting"
+    at: [-85.83, 37.919]          # Wikidata's one Rolling Fork point (Q17087144), where it meets the Salt
+    piece: [-85.9485, 38.0138]    # the line's lower end, at the Salt's mouth point on the Ohio
+    wikidata: Q745070
+    why: >
+      Below Wikidata's Rolling Fork point, where it meets the Salt, the line runs on 18 km down the
+      Salt River of Kentucky (Q745070) to the Ohio; its mouth point lies 0.3 km from the line's end.
+    checked: 2026-10-15
+  - ne_id: 1159139815
+    name: "Platte of Missouri: the One Hundred and Two above its mouth point"
+    at: [-94.72, 39.741]          # Wikidata's One Hundred and Two River mouth point (Q2023994)
+    piece: [-94.8262, 40.2919]    # the row's upper end, where the row given to the One Hundred and Two ends
+    wikidata: Q2023994
+    why: >
+      Above the One Hundred and Two River's mouth point the line continues the row above it, which
+      starts at that river's source point: the One Hundred and Two River (Q2023994). Below, it is the
+      Platte to the Missouri.
+    checked: 2026-10-15
+  - ne_id: 1159138811
+    name: "Wichita: the South Wichita above its source point"
+    at: [-99.491, 33.718]         # Wikidata's Wichita source point, the South and North Wichita's mouth point
+    piece: [-99.7158, 33.6406]    # the row's upper end, where the South Wichita rows end
+    wikidata: Q35325071
+    why: >
+      Above the Wichita's source point, where the North and South Wichita meet, the line runs up the
+      South Wichita River (Q35325071), whose mouth point is the same place.
     checked: 2026-10-15
 drop:
   - ne_id: 1159114169
@@ -9594,6 +10136,134 @@ drop:
       A lake centreline across Stuart Lake from the Stuart River's source point at its outlet
       (0.3 km away) north-west to the Tachie's mouth: above the river's source; rivers start
       where they leave a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1746343191
+    name: "Bryant (a lake centreline, 41 km)"
+    why: >
+      A lake centreline beyond the Bryant Creek's mouth: 100% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (1.7 km from the line), 5% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159116665
+    name: "Black (52 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Draanjik River (Q968475), whose Wikidata points lie 3920 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159141835002
+    name: "Black (166 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Draanjik River (Q968475), whose Wikidata points lie 3929 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159108913
+    name: "Beaver (45 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Beaver Creek (Q813478), whose Wikidata points lie 4038 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159139851
+    name: "Beaver (174 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Beaver Creek (Q813478), whose Wikidata points lie 4033 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159140877002
+    name: "Big Dry (a lake centreline, 56 km)"
+    why: >
+      A lake centreline beyond the Big Dry Creek (Montana)'s mouth: 100% of it lies along
+      HydroRIVERS' course below Wikidata's mouth point (1.1 km from the line), 10% above it.
+      Rivers end where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159108015
+    name: "Middle Fk.  Kentucky (34 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "Middle Fk.  Kentucky"; no item of that
+      name near it in the river snapshot. Held for the owner: the map would show Natural
+      Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159139219001
+    name: "S.  Fk.  Obion (29 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "S.  Fk.  Obion"; no item of that name
+      near it in the river snapshot. Held for the owner: the map would show Natural Earth's
+      abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159140719
+    name: "E.  Fk.  Chippewa (48 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "E.  Fk.  Chippewa"; no item of that
+      name near it in the river snapshot. Held for the owner: the map would show Natural
+      Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159108873
+    name: "S.  Fk.  Solomon (42 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "S.  Fk.  Solomon"; no item of that
+      name near it in the river snapshot. Held for the owner: the map would show Natural
+      Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159139427
+    name: "Middle Fk.  Kentucky (70 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "Middle Fk.  Kentucky"; no item of that
+      name near it in the river snapshot. Held for the owner: the map would show Natural
+      Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159138761003
+    name: "Panola Quitman Floodway (20 km)"
+    held: owner
+    why: >
+      Unlinked, named as a canal. Held for the owner (the owner has kept canals off the map so
+      far).
+    checked: 2026-10-15
+  - ne_id: 1159139219002
+    name: "S.  Fk.  Obion (32 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "S.  Fk.  Obion"; no item of that name
+      near it in the river snapshot. Held for the owner: the map would show Natural Earth's
+      abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159116683
+    name: "E.  Fk.  Chippewa (21 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "E.  Fk.  Chippewa"; no item of that
+      name near it in the river snapshot. Held for the owner: the map would show Natural
+      Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159139833
+    name: "S.  Fk.  Solomon (128 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "S.  Fk.  Solomon"; no item of that
+      name near it in the river snapshot. Held for the owner: the map would show Natural
+      Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159144393
+    name: "Red Rock (a lake centreline, 5 km)"
+    why: >
+      A lake centreline across Clark Canyon Reservoir, mostly below the Red Rock River's mouth
+      point (1.2 km from it; 55% of the row below), to the dam where the Beaverhead begins:
+      beyond the river's mouth.
     checked: 2026-10-15
 
 
