@@ -16,6 +16,32 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - keys: [wikidata:Q1587016, geonames:5759253]
+    why: >-
+      Hart Mountain (Oregon, 2,444 m) and Warner Peak, its summit (2,442 m; GeoNames lists Hart Mountain
+      among its names): Wikidata's point is 52 m from Warner Peak's (Copernicus 2,443 m). The peak was drawn
+      at GeoNames' Hart Mountain (2,330 m), 7.5 km south; it is now drawn at Warner Peak.
+  - keys: [wikidata:Q7653975, geonames:5547923]
+    why: >-
+      Swasey Mountain (2,948 m) and Swasey Peak, its summit (GeoNames, 2,922 m): Wikidata's point is 11 m
+      from it (Copernicus 2,943 m). The peak was drawn at GeoNames' Swasey Mountain (2,370 m; 2,431 m
+      within 400 m), 7.0 km north; it is now drawn at Swasey Peak.
+  - keys: [wikidata:Q24878749, geonames:11545398]
+    why: >-
+      Morne Bel-Air (Guadeloupe, 380 m): GeoNames' Morne Bel-Air at Wikidata's point (3 m; Copernicus
+      391 m within 400 m). The item was linked to another Morne Bel-Air (cut below).
+  - keys: [wikidata:Q16951722, geonames:5928039]
+    why: >-
+      Cornice Peak in the Rockies: Wikidata's point is 311 m from GeoNames' Cornice Peak (2,824 m;
+      Copernicus 2,791 m). The item was linked to a Cornice Peak in the Kitimat Ranges, 658 km away (cut
+      below).
+  - keys: [wikidata:Q7312826, geonames:5836413]
+    why: >-
+      Rendezvous Mountain (Teton Range) and Rendezvous Peak, its highest point (3,331 m; English Wikipedia).
+      The mountain's item was drawn at GeoNames' Rendezvous Mountain, at exactly Rendezvous Peak's point
+      (Copernicus 3,324 m within 400 m): two peaks at one point. Wikidata's point for the mountain is its
+      North Peak, the tram top (3,185 m), 4.3 km north-east.
   - keys: [geonames:2476470, wikidata:Q117076100]
     why: >-
       Ras Timedouine (GeoNames, 2,305 m) is the summit of Akouker (Wikidata, 2,305 m) in the
@@ -18301,6 +18327,19 @@ not_a_peak:
 # (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
 # feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
 not_same_peak:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - keys: [wikidata:Q7196306, geonames:5309156]
+    why: >-
+      Pinnacle Peak by Scottsdale (966 m; Copernicus 921 m at its point) is linked to a Pinnacle Peak in
+      the Organ Pipe area, 180 km away (758 m; Copernicus 762 m there).
+  - keys: [wikidata:Q24878749, geonames:3579711]
+    why: >-
+      Morne Bel-Air (380 m) is linked to another Morne Bel-Air (other name Morne Merwart), 16.6 km north
+      on a top of 1,153 m.
+  - keys: [wikidata:Q16951722, geonames:5928040]
+    why: >-
+      Cornice Peak in the Rockies is linked to a Cornice Peak in the Kitimat Ranges, 658 km away
+      (Copernicus 2,072 m there), with its own Wikidata item (Q16951717).
   - keys: [wikidata:Q545768, geonames:256874, geonames:10972722]
     why: >-
       Mytikas, Olympus's summit, is linked to two hills called Mýtikas near Athens, 229 and 236 km
@@ -20767,6 +20806,53 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - key: wikidata:Q7333834
+    why: >-
+      Rigny Bjerg (2,734 m). Copernicus 2,750 m within 400 m of Wikidata's point; 1,431 m at GeoNames'
+      (2,385 m), 23.3 km east.
+  - key: wikidata:Q5416152
+    why: Eve Cone (1,702 m). Copernicus 1,737 m at Wikidata's point; 814 m at GeoNames', 18.9 km north.
+  - key: wikidata:Q7054076
+    why: >-
+      North Bastion Mountain (2,696 m). Copernicus 2,650 m at Wikidata's point; 1,659 m at GeoNames',
+      9.2 km south.
+  - key: wikidata:Q2335876
+    why: >-
+      Steens Mountain (2,956 m), the range's highest point. Copernicus 2,965 m at Wikidata's point;
+      2,629 m at GeoNames' (2,360 m), 5.6 km north.
+  - key: wikidata:Q1055875
+    why: >-
+      Cerro Las Minas (2,849 m), Honduras's highest point. Copernicus 2,865 m at Wikidata's point;
+      2,150 m at GeoNames' (rounded to whole minutes), 3.7 km east.
+  - key: wikidata:Q22577650
+    why: Protection Mountain (2,972 m). Copernicus 2,996 m at Wikidata's point; 2,846 m at GeoNames', 3.6 km.
+  - key: wikidata:Q22483777
+    why: The Dome (3,460 m), by Mount Robson. Copernicus 3,450 m at Wikidata's point; 2,330 m at GeoNames', 3.1 km.
+  - key: wikidata:Q4973033
+    why: >-
+      Brodie Mountain (799 m). Copernicus 797 m at Wikidata's point; 667 m at GeoNames' Brodie Mountain
+      (656 m), 6.5 km north.
+  - key: wikidata:Q22553439
+    why: >-
+      Mount Shackleton (3,327 m), off at both points; Wikidata's 252 m nearer: Copernicus 3,248 m there,
+      2,996 m at GeoNames' (no height), 6.0 km east.
+  - key: wikidata:Q27769182
+    why: >-
+      Cerro Gordo (1,950 m), off at both points; Wikidata's 364 m nearer: Copernicus 1,871 m there,
+      1,507 m at GeoNames' (which gives 1,950 m), 5.6 km.
+  - key: wikidata:Q3467801
+    why: >-
+      Hayes Volcano (2,788 m), off at both points; Wikidata's 147 m nearer: Copernicus 2,972 m there,
+      2,457 m at GeoNames' (2,156 m), 5.0 km.
+  - key: wikidata:Q27789435
+    why: >-
+      Cerro Chaveta (320 m), off at both points; Wikidata's nearer: Copernicus 411 m there, 1,050 m at
+      GeoNames' Piedra de Chaveta (320 m), 4.2 km.
+  - key: wikidata:Q24843004
+    why: >-
+      Quassussuaq, by Nuuk (no height). GeoNames' point, rounded to whole minutes, lies in the sea 48.8 km
+      east (Copernicus 0 m within 400 m); Wikidata's is on a top of 437 m.
   - key: wikidata:Q21871356
     why: Große Steinwand (1,644 m). Copernicus 1,674 m at Wikidata's point, 1,349 m at GeoNames' (rounded).
   - key: wikidata:Q5003318
@@ -33368,6 +33454,13 @@ name:
       2026-10-14, option A).
 
 show_height:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - key: wikidata:Q7312830
+    why: >-
+      Rendezvous Mountain (Teton Range), merged with Rendezvous Peak, its highest point (same_peak above):
+      would show 3,185 m (Q7312826, 10,450 ft, the height and point of its North Peak, the tram top, 4.3 km
+      away); Copernicus has 3,324 m within 400 m of the drawn point, and Rendezvous Peak's 3,331 m fits
+      (English Wikipedia: highest point 3,331 m).
   - key: geonames:8394418
     why: >-
       Shivapuri Peak (Asia): showed 1,731 m (Q31654701); Copernicus 2,730 m within 400 m
