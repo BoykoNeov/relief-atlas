@@ -81,3 +81,28 @@ def test_band_2_to_3_km(peaks):
     # Mount Gandalf: Wikidata's point is 40 m from Mount Aragorn's; not used.
     [gandalf] = by_wd["Q22431624"]
     assert gandalf["coord"] == [-122.66941, 50.63303]
+
+
+def test_band_1_to_2_km(peaks):
+    by_wd, by_gn = peaks
+    # Mount Hector, the Murchison Group's highest: off at both points, drawn at the nearer (Wikidata's).
+    [hector] = by_wd["Q740274"]
+    assert hector["coord"] == [-116.25944, 51.575] and hector["source_ids"]["geonames"] == 6081105
+    # Border peaks listed by Canada and the United States are one peak, drawn at the record on the summit.
+    [duff] = by_wd["Q22427281"]
+    assert duff["source_ids"]["geonames"] == 5844888 and 6080578 not in by_gn and height(duff) == 2198
+    [aylesworth] = by_wd["Q22414631"]
+    assert 5844494 not in by_gn and aylesworth["coord"] == [-138.79611, 59.92472]
+    # Mount Fraser is drawn at Simon Peak, its highest summit.
+    [fraser] = by_wd["Q8530583"]
+    assert "Q7519504" not in by_wd and height(fraser) == 3322
+    # Slope rule: GeoNames' point rounded and on a slope, Wikidata's on a top.
+    [pk] = by_wd["Q24829020"]
+    assert pk["coord"] == [-37.04444, 66.19333] and "height_m" not in pk["facts"]
+
+
+def test_band_1_to_2_km_left(peaks):
+    by_wd, _ = peaks
+    # Cerro Duan (no height): Wikidata's top is 6 m from GeoNames' Cerro Copal, another name; not moved.
+    [duan] = by_wd["Q23743647"]
+    assert duan["coord"] == [-83.78333, 9.85]
