@@ -99,9 +99,8 @@ sources:
     sha256: c730ccb4cbe21c1f03d006de4032a0dc69ade342de941d10aa1facab59019dbf
     fetched: 2026-10-01
 
-  # Natural Earth's supplement for North America: smaller rivers, with lake centrelines. Fetched for
-  # review only (ADR 0014); no region reads it until its lines have been checked one by one, as the
-  # Europe supplement's were.
+  # Natural Earth's supplement for North America: smaller rivers, with lake centrelines. Read by the
+  # North America map since its lines were reviewed (ADR 0014, stage 14), as the Europe supplement's were.
   ne_10m_rivers_north_america:
     name: Natural Earth 1:10m rivers and lake centrelines, North America supplement
     licence: Public domain
@@ -3496,9 +3495,9 @@ sources:
     query: fetch_rivers
     path: wikidata/north_america/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 2720658
-    sha256: 19a4db1825d98c8708905b5053b307a76213643ab27ce3fbfc00172a9971b48a
-    fetched: 2026-10-14
+    bytes: 3906869
+    sha256: 4aacd50611e30c2e4303ffb16f2b9d55f9c6a570c6b565f98067e1a996b8b1aa
+    fetched: 2026-10-15
 
   wikidata_terrain_north_america:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in North America
