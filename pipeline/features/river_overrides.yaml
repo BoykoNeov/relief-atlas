@@ -1289,6 +1289,142 @@ wikidata:
       The Rainy's lake centreline row (76 km): one part on the Seine's course east of Rainy Lake, one
       across Rainy Lake above the Rainy River's source, which is dropped (split, below).
     checked: 2026-10-14
+  # North America supplement (ADR 0014, stage 14)
+  - ne_id: 1159109365
+    name: "San Pedro River (Natural Earth's \"San Pedro\", 25 km)"
+    wikidata: Q7415129
+    why: >
+      Natural Earth links this line to San Pedro River (Q2451378), whose Wikidata points lie
+      654 km away (and which is traced). San Pedro River (Q7415129, 4 sitelinks), of the same
+      name, has a point on the line this one continues (136 km from this piece).
+    checked: 2026-10-15
+  - ne_id: 1159138151
+    name: "San Pedro River (Natural Earth's \"San Pedro\", 175 km)"
+    wikidata: Q7415129
+    why: >
+      Natural Earth links this line to San Pedro River (Q2451378), whose Wikidata points lie
+      678 km away (and which is traced). San Pedro River (Q7415129, 4 sitelinks), of the same
+      name, has a point 0.1 km from the line.
+    checked: 2026-10-15
+  - ne_id: 1159140133002
+    name: "St. Joseph River (Natural Earth's \"St. Joseph\", 69 km)"
+    wikidata: Q1138574
+    why: >
+      Natural Earth links this line to St. Joseph River (Q3433802), whose Wikidata points lie
+      39 km away (and which is traced). St. Joseph River (Q1138574, 8 sitelinks), of the same
+      name, has a point 0.3 km from the line.
+    checked: 2026-10-15
+  - ne_id: 1159140071
+    name: "Trinity River (Natural Earth's \"Trinity\", 19 km)"
+    wikidata: Q499797
+    why: >
+      Natural Earth links this line to Trinity River (Q1969490), whose Wikidata points lie
+      2472 km away (and which is traced). Trinity River (Q499797, 12 sitelinks), of the same
+      name, has a point 0.0 km from the line. Natural Earth's main file also draws it; the
+      line joins that river.
+    checked: 2026-10-15
+  - ne_id: 1159138453002
+    name: "Trinity River (Natural Earth's \"Trinity\", 14 km)"
+    wikidata: Q499797
+    why: >
+      Natural Earth links this line to Trinity River (Q1969490), whose Wikidata points lie
+      2476 km away (and which is traced). Trinity River (Q499797, 12 sitelinks), of the same
+      name, has a point on the line this one continues (19 km from this piece). Natural
+      Earth's main file also draws it; the line joins that river.
+    checked: 2026-10-15
+  - ne_id: 1159138453003
+    name: "Trinity River (Natural Earth's \"Trinity\", 30 km)"
+    wikidata: Q499797
+    why: >
+      Natural Earth links this line to Trinity River (Q1969490), whose Wikidata points lie
+      2472 km away (and which is traced). Trinity River (Q499797, 12 sitelinks), of the same
+      name, has a point on the line this one continues (31 km from this piece). Natural
+      Earth's main file also draws it; the line joins that river.
+    checked: 2026-10-15
+  - ne_id: 1159117243
+    name: "Red Deer River (Natural Earth's \"Red Deer\", 45 km)"
+    wikidata: Q2135928
+    why: >
+      Natural Earth links this line to Red Deer River (Q850119), whose Wikidata points lie 454
+      km away (and which is traced). Red Deer River (Q2135928, 5 sitelinks), of the same name,
+      has a point on the line this one continues (19 km from this piece).
+    checked: 2026-10-15
+  - ne_id: 1159129065
+    name: "Red Deer River (Natural Earth's \"Red Deer\", 223 km)"
+    wikidata: Q2135928
+    why: >
+      Natural Earth links this line to Red Deer River (Q850119), whose Wikidata points lie 454
+      km away (and which is traced). Red Deer River (Q2135928, 5 sitelinks), of the same name,
+      has a point 0.0 km from the line.
+    checked: 2026-10-15
+  - ne_id: 1159129741001
+    name: "Clearwater River (Natural Earth's \"Clearwater\", 69 km)"
+    wikidata: Q269592
+    why: >
+      Natural Earth links this line to Clearwater River (Q1099571), whose Wikidata points lie
+      260 km away (and which is traced). Clearwater River (Q269592, 7 sitelinks), of the same
+      name, has a point 0.5 km from the line.
+    checked: 2026-10-15
+  - ne_id: 1159130445001
+    name: "Beaver River (Natural Earth's \"Beaver\", 16 km)"
+    wikidata: Q2244
+    why: >
+      Natural Earth links this line to Beaver River (Q813500), whose Wikidata points lie 2768
+      km away (and which is traced). Beaver River (Q2244, 16 sitelinks), of the same name, has
+      a point 1.1 km from the line. Natural Earth's main file also draws it; the line joins
+      that river.
+    checked: 2026-10-15
+  - ne_id: 1159130445002
+    name: "Beaver River (Natural Earth's \"Beaver\", 28 km)"
+    wikidata: Q2244
+    why: >
+      Natural Earth links this line to Beaver River (Q813500), whose Wikidata points lie 2751
+      km away (and which is traced). Beaver River (Q2244, 16 sitelinks), of the same name, has
+      a point on the line this one continues (14 km from this piece). Natural Earth's main
+      file also draws it; the line joins that river.
+    checked: 2026-10-15
+  - ne_id: 1159139567
+    name: "Pamunkey (Natural Earth's \"York\", 119 km)"
+    wikidata: Q2054792
+    why: >
+      The line linked to the York River (Q2258289) starts at its Wikidata source point at West
+      Point, where the Mattaponi and Pamunkey meet (Pamunkey's point 0.5 km away), and runs
+      119 km north-west to the North Anna Dam at Lake Anna; it passes 1 km from GeoNames'
+      North Anna and South Anna mouths (37.8035 N, 77.4078 W), where the Pamunkey begins.
+      Below that point it is the Pamunkey (Q2054792, 9 sitelinks); the piece above is the
+      North Anna (split).
+    checked: 2026-10-15
+  - ne_id: 1159138111
+    name: Río Sabinas of Coahuila (Natural Earth's "Sabinas", 126 km)
+    wikidata: Q7335319
+    why: >
+      Natural Earth links four "Sabinas" lines and two "San Juan" lines to Q7414617, an empty item
+      (no sitelinks, no point; stage 10 moved the main file's San Juan lines off it). This line runs
+      from 101.64 W 27.97 N down to the Salado; Wikidata's Río Sabinas (Q7335319, 4 sitelinks) has its
+      one point 0.6 km from it, 8 km above its lower end.
+    checked: 2026-10-15
+  - ne_id: 1159110037
+    name: Río Sabinas of Coahuila (Natural Earth's "Sabinas", 54 km)
+    wikidata: Q7335319
+    why: >
+      Linked to the empty item Q7414617; the line above the previous one (they meet at 101.64 W
+      27.97 N), the Río Sabinas' upper course.
+    checked: 2026-10-15
+  - ne_id: 1159138031
+    name: Río Sabinas Hidalgo (Natural Earth's "Sabinas", 122 km)
+    wikidata: Q7396136
+    why: >
+      Linked to the empty item Q7414617. The line runs from 100.54 W 26.54 N down to 99.56 W 26.84 N;
+      Wikidata's Sabinas Hidalgo River (Q7396136, 3 sitelinks) has its one point 2.5 km from the line's
+      lower end.
+    checked: 2026-10-15
+  - ne_id: 1159110051
+    name: Río Sabinas Hidalgo (Natural Earth's "Sabinas", 50 km)
+    wikidata: Q7396136
+    why: >
+      Linked to the empty item Q7414617; the line above the previous one (they meet at 100.54 W
+      26.54 N), the same river's upper course.
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -3359,6 +3495,17 @@ split:
     wikidata: null
     why: The lake centreline part across Dubawnt Lake that leads to the part dropped above; dropped.
     checked: 2026-10-14
+  # North America supplement (ADR 0014, stage 14)
+  - ne_id: 1159139567
+    name: "Pamunkey: the piece above the North and South Anna's meeting"
+    at: [-77.4078, 37.8035]
+    piece: [-77.713, 38.007]
+    wikidata: null
+    why: >
+      Above GeoNames' North Anna and South Anna mouth points (4776269, 4786517), the line runs
+      up the North Anna to the dam of Lake Anna; the North Anna is not in the river snapshot;
+      dropped.
+    checked: 2026-10-15
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)
@@ -4238,6 +4385,4256 @@ drop:
       A 166 km lake centreline across Lake Nicaragua, from the Tipitapa's mouth to San Carlos, where the
       San Juan leaves the lake (its line starts 1.2 km away).
     checked: 2026-10-14
+  # North America supplement (ADR 0014, stage 14)
+  - ne_id: 1159127729004
+    name: "Sturgeon (a lake centreline, 2 km)"
+    why: >
+      A 1.6 km lake centreline lying on the English River (100% within 2.5 km of Natural
+      Earth's main line), where the Sturgeon enters it: beyond the river's mouth, as Europe's
+      lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159137453002
+    name: "Polochic (a lake centreline, 68 km)"
+    why: >
+      A lake centreline across Lake Izabal, the Polochic's mouth, and on down the Río Dulce
+      (traced, 45% of the row lies along it): beyond the Polochic's mouth, and the Dulce's
+      course is drawn.
+    checked: 2026-10-15
+  - ne_id: 1159139103003
+    name: "Elk (a lake centreline, 2 km)"
+    why: >
+      A 1.5 km lake centreline lying on the Tennessee River (100% within 2.5 km of Natural
+      Earth's main line), where the Elk enters it: beyond the river's mouth, as Europe's lake
+      centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159140745002
+    name: "Cannonball (a lake centreline, 4 km)"
+    why: >
+      A 3.7 km lake centreline lying on the Missouri River (75% within 2.5 km of Natural
+      Earth's main line), where the Cannonball enters it: beyond the river's mouth, as
+      Europe's lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159126517002
+    name: "Montreal (a lake centreline, 1 km)"
+    why: >
+      A 0.7 km lake centreline lying on the Ottawa River (100% within 2.5 km of Natural
+      Earth's main line), where the Montreal enters it: beyond the river's mouth, as Europe's
+      lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159127573002
+    name: "Wabigoon (a lake centreline, 3 km)"
+    why: >
+      A 3.0 km lake centreline lying on the English River (71% within 2.5 km of Natural
+      Earth's main line), where the Wabigoon enters it: beyond the river's mouth, as Europe's
+      lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159134101002
+    name: "Swift (a lake centreline, 1 km)"
+    why: >
+      A 1.2 km lake centreline lying on the Teslin River (100% within 2.5 km of Natural
+      Earth's main line), where the Swift enters it: beyond the river's mouth, as Europe's
+      lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1746342767
+    name: "Ocklawaha (a lake centreline, 1 km)"
+    why: >
+      A 0.9 km lake centreline lying on the St. Johns River (100% within 2.5 km of Natural
+      Earth's main line), where the Ocklawaha enters it: beyond the river's mouth, as Europe's
+      lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159139631002
+    name: "Dirty Devil (a lake centreline, 2 km)"
+    why: >
+      A 2.0 km lake centreline lying on the Colorado River (100% within 2.5 km of Natural
+      Earth's main line), where the Dirty Devil enters it: beyond the river's mouth, as
+      Europe's lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159130181002
+    name: "Eastmain (a lake centreline, 3 km)"
+    why: >
+      A 2.7 km piece of the Rivière Eastmain beside Natural Earth's main line for it (100%
+      within 2.5 km): drawn already.
+    checked: 2026-10-15
+  - ne_id: 1159130605002
+    name: "La Grande (a lake centreline, 2 km)"
+    why: >
+      A 1.9 km piece of the La Grande River beside Natural Earth's main line for it (67%
+      within 2.5 km): drawn already.
+    checked: 2026-10-15
+  - ne_id: 1159142293
+    name: "Harricana (river, 2 km)"
+    why: >
+      A 1.9 km piece of the Harricana River beside Natural Earth's main line for it (100%
+      within 2.5 km): drawn already.
+    checked: 2026-10-15
+  - ne_id: 1159144799001
+    name: "Nipigon (river, 0 km)"
+    why: >
+      A 0.5 km piece of the Nipigon River beside Natural Earth's main line for it (100% within
+      2.5 km): drawn already.
+    checked: 2026-10-15
+  - ne_id: 1159130417002
+    name: "Kississing (river, 4 km)"
+    why: >
+      A 3.9 km piece lying on the Churchill River (62% within 2.5 km of Natural Earth's main
+      line), where the Kississing enters it: beyond the river's mouth, as Europe's lake
+      centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159132121002
+    name: "Thlewiaza (a lake centreline, 4 km)"
+    why: >
+      A 3.8 km piece of the Thlewiaza River beside Natural Earth's main line for it (62%
+      within 2.5 km): drawn already.
+    checked: 2026-10-15
+  - ne_id: 1159134139002
+    name: "Back (a lake centreline, 1 km)"
+    why: >
+      A 1.1 km piece of the Back River beside Natural Earth's main line for it (100% within
+      2.5 km): drawn already.
+    checked: 2026-10-15
+  - ne_id: 1159129327
+    name: "Harrison (river, 2 km)"
+    why: >
+      A 1.8 km piece lying on the Fraser River (100% within 2.5 km of Natural Earth's main
+      line), where the Harrison enters it: beyond the river's mouth, as Europe's lake
+      centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159129561004
+    name: "Gunisao (a lake centreline, 4 km)"
+    why: >
+      A 3.7 km lake centreline lying on the Nelson River (62% within 2.5 km of Natural Earth's
+      main line), where the Gunisao enters it: beyond the river's mouth, as Europe's lake
+      centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159134315003
+    name: "Nałasìn (a lake centreline, 2 km)"
+    why: >
+      A 2.0 km lake centreline lying on the Teslin River (100% within 2.5 km of Natural
+      Earth's main line), where the Nałasìn enters it: beyond the river's mouth, as Europe's
+      lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159127837002
+    name: "Swift Current (a lake centreline, 3 km)"
+    why: >
+      A 2.8 km lake centreline lying on the South Saskatchewan River (83% within 2.5 km of
+      Natural Earth's main line), where the Swift Current enters it: beyond the river's mouth,
+      as Europe's lake centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159138637002
+    name: "Penasco (a lake centreline, 1 km)"
+    why: >
+      A 1.3 km lake centreline lying on the Pecos River (100% within 2.5 km of Natural Earth's
+      main line), where the Penasco enters it: beyond the river's mouth, as Europe's lake
+      centrelines (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159128373001
+    name: "Abitibi (390 km)"
+    held: owner
+    why: >
+      90% of it lies within 2.5 km of the traced Abitibi River (Q59647): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128373002
+    name: "Abitibi (85 km)"
+    held: owner
+    why: >
+      A line of the traced Abitibi River (Q59647) beside or beyond the trace (near 1 km from
+      it, 3% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159118327
+    name: "Adams (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Adams River (Q351963): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129687
+    name: "Adams (24 km)"
+    held: owner
+    why: >
+      65% of it lies within 2.5 km of the traced Adams River (Q351963): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129883
+    name: "Adams (62 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Adams River (Q351963): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142421
+    name: "Adams (53 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Adams River (Q351963): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137449001
+    name: "Aguán (84 km)"
+    held: owner
+    why: >
+      79% of it lies within 2.5 km of the traced Aguán River (Q2631101): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137449002
+    name: "Aguán (143 km)"
+    held: owner
+    why: >
+      79% of it lies within 2.5 km of the traced Aguán River (Q2631101): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141351
+    name: "Alagnak (85 km)"
+    held: owner
+    why: >
+      A line of the traced Alagnak River (Q641592) beside or beyond the trace (near 7 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141843001
+    name: "Alatna (41 km)"
+    held: owner
+    why: >
+      72% of it lies within 2.5 km of the traced Alatna River (Q826196): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141843002
+    name: "Alatna (179 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Alatna River (Q826196): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139119
+    name: "Amargosa (260 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Amargosa River (Q455063): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159110411002
+    name: "Ameca (40 km)"
+    held: owner
+    why: >
+      80% of it lies within 2.5 km of the traced Ameca (Q827561): the river would be drawn
+      twice. Held for the owner, who chooses between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137857
+    name: "Ameca (142 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ameca (Q827561): the river would be drawn
+      twice. Held for the owner, who chooses between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141237
+    name: "American (40 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced American River (Q466699): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140453
+    name: "Androscoggin (164 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Androscoggin River (Q514154): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112741
+    name: "Androscoggin (85 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Androscoggin River (Q514154): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139397001
+    name: "Animas (28 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Animas River (Q2615286): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139397002
+    name: "Animas (86 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Animas River (Q2615286): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112929
+    name: "Annapolis (28 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Annapolis River (Q3433623): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159136479
+    name: "Annapolis (41 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Annapolis River (Q3433623): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333529
+    name: "Atchafalaya River (156 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Atchafalaya River (Q753931): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746343207
+    name: "Atchafalaya River (33 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Atchafalaya River (Q753931): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129039001
+    name: "Attawapiskat (281 km)"
+    held: owner
+    why: >
+      96% of it lies within 2.5 km of the traced Attawapiskat River (Q757914): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129535
+    name: "Attawapiskat (204 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Attawapiskat River (Q757914): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129039002
+    name: "Attawapiskat (39 km)"
+    held: owner
+    why: >
+      A line of the traced Attawapiskat River (Q757914) beside or beyond the trace (near 0 km
+      from it, 24% along it). Held with the choice between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129595001
+    name: "Battle (31 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Battle River (Q176234): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129595002
+    name: "Battle (539 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Battle River (Q176234): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131737001
+    name: "Beaver (37 km)"
+    held: owner
+    why: >
+      Linked to the traced Beaver River (Q813500), but far 1978 km from the trace and 1978.4
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159131737002
+    name: "Beaver (58 km)"
+    held: owner
+    why: >
+      Linked to the traced Beaver River (Q813500), but far 1999 km from the trace and 1999.8
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159109917
+    name: "Belle Fourche (58 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Belle Fourche River (Q815836): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140391
+    name: "Belle Fourche (360 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Belle Fourche River (Q815836): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159115947
+    name: "Belly (40 km)"
+    held: owner
+    why: >
+      79% of it lies within 2.5 km of the traced Belly River (Q3433645): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128037
+    name: "Belly (90 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Belly River (Q3433645): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107469
+    name: "Big Black (13 km)"
+    held: owner
+    why: >
+      77% of it lies within 2.5 km of the traced Big Black River (Q1042217): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138561
+    name: "Big Black (285 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Big Black River (Q1042217): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142217
+    name: "Big Sandy (38 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Big Sandy River (Q859238): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140365
+    name: "Big Sioux (363 km)"
+    held: owner
+    why: >
+      96% of it lies within 2.5 km of the traced Big Sioux River (Q859274): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140615002
+    name: "Big Sioux (49 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Big Sioux River (Q859274): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140151001
+    name: "Blackstone (42 km)"
+    held: owner
+    why: >
+      58% of it lies within 2.5 km of the traced Blackstone River (Q880926): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140151002
+    name: "Blackstone (31 km)"
+    held: owner
+    why: >
+      82% of it lies within 2.5 km of the traced Blackstone River (Q880926): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128177001
+    name: "Bloodvein (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Bloodvein River (Q885244): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128177002
+    name: "Bloodvein (196 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Bloodvein River (Q885244): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128177003
+    name: "Bloodvein (17 km)"
+    held: owner
+    why: >
+      38% of it lies within 2.5 km of the traced Bloodvein River (Q885244): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111711
+    name: "Boise (42 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Boise River (Q891080): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140373
+    name: "Boise (71 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Boise River (Q891080): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140423002
+    name: "North Fork Boise (40 km)"
+    held: owner
+    why: >
+      59% of it lies within 2.5 km of the traced Boise River (Q891080): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159123515
+    name: "Bonnet Plume (31 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Bonnet Plume River (Q892784): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159135099
+    name: "Bonnet Plume (279 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Bonnet Plume River (Q892784): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159117585
+    name: "Brazeau (38 km)"
+    held: owner
+    why: >
+      74% of it lies within 2.5 km of the traced Brazeau River (Q903023): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130013
+    name: "Brazeau (164 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Brazeau River (Q903023): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159118833
+    name: "Bulkley (21 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Bulkley River (Q270955): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131865
+    name: "Bulkley (164 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Bulkley River (Q270955): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139489001
+    name: "Catawba (33 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Catawba River (Q1050460): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138979
+    name: "Catawba (63 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Catawba River (Q1050460): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139489002
+    name: "Catawba (43 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Catawba River (Q1050460): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139489003
+    name: "Catawba (52 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Catawba River (Q1050460): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144213001
+    name: "Catawba (21 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Catawba River (Q1050460): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144193
+    name: "Catawba (14 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Catawba River (Q1050460): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144213002
+    name: "Catawba (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Catawba River (Q1050460): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137833
+    name: "Cauto (162 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Cauto River (Q472849): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337195
+    name: "Chagres (10 km)"
+    held: owner
+    why: >
+      Carries Chagres River (Q1408661), whose trace in river_gapfill.yaml is not drawn (ADR
+      0014, stage 11). Held for the owner: drawing it from this file would mean removing that
+      entry.
+    checked: 2026-10-15
+  - ne_id: 1159140161
+    name: "Chemung (61 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Chemung River (Q900828): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141739001
+    name: "Chena (41 km)"
+    held: owner
+    why: >
+      Linked to the traced Chena River (Q1069837), but far 29 km from the trace and 29.0 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159141739002
+    name: "Chena (124 km)"
+    held: owner
+    why: >
+      68% of it lies within 2.5 km of the traced Chena River (Q1069837): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137397
+    name: "Chepo (20 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Chepo River (Q602176): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159118567
+    name: "Chilcotin (36 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Chilcotin River (Q270961): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130645
+    name: "Chilcotin (101 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Chilcotin River (Q270961): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130359
+    name: "Chilcotin (88 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Chilcotin River (Q270961): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140649
+    name: "Chippewa (246 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Chippewa River (Q2963877): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111029
+    name: "Choluteca (100 km)"
+    held: owner
+    why: >
+      71% of it lies within 2.5 km of the traced Choluteca River (Q2193528): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137419
+    name: "Choluteca (176 km)"
+    held: owner
+    why: >
+      96% of it lies within 2.5 km of the traced Choluteca River (Q2193528): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337219
+    name: "Chucunaque (60 km)"
+    held: owner
+    why: >
+      83% of it lies within 2.5 km of the traced Chucunaque River (Q1364359): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139149001
+    name: "Cimarron (113 km)"
+    held: owner
+    why: >
+      A line of the traced Cimarron River (Q1092055) beside or beyond the trace (near 3 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139149002
+    name: "Cimarron (529 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Cimarron River (Q1092055): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107047
+    name: "Cimarron (229 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Cimarron River (Q1092055): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144239
+    name: "Cimarron (19 km)"
+    held: owner
+    why: >
+      95% of it lies within 2.5 km of the traced Cimarron River (Q1092055): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333469
+    name: "Clackamas (79 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clackamas River (Q2310768): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333471
+    name: "Clackamas (20 km)"
+    held: owner
+    why: >
+      92% of it lies within 2.5 km of the traced Clackamas River (Q2310768): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112361
+    name: "Clearwater (34 km)"
+    held: owner
+    why: >
+      Linked to the traced Clearwater River (Q1099574), but far 29 km from the trace and 36.0
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159140709001
+    name: "Clearwater (77 km)"
+    held: owner
+    why: >
+      54% of it lies within 2.5 km of the traced Clearwater River (Q1099574): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140759
+    name: "Clearwater (75 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Clearwater River (Q1099574): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140763
+    name: "North Fork Clearwater (3 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099574): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140709002
+    name: "Clearwater (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099559): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131565
+    name: "Clearwater (45 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099559): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140709003
+    name: "Clearwater (248 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099559): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131425
+    name: "Clearwater (24 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099559): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142745001
+    name: "Clearwater (6 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099559): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142745002
+    name: "Clearwater (4 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099559): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159117571
+    name: "Clearwater (43 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099571): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129741002
+    name: "Clearwater (124 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clearwater River (Q1099571): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139167003
+    name: "Emory (2 km)"
+    held: owner
+    why: >
+      60% of it lies within 2.5 km of the traced Clinch River (Q1101503): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139289001
+    name: "Clinch (31 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clinch River (Q1101503): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139289002
+    name: "Clinch (175 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clinch River (Q1101503): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139163
+    name: "Clinch (55 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clinch River (Q1101503): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144253001
+    name: "Clinch (8 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clinch River (Q1101503): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144243
+    name: "Clinch (32 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clinch River (Q1101503): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144253002
+    name: "Clinch (54 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Clinch River (Q1101503): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159123213
+    name: "Coal (34 km)"
+    held: owner
+    why: >
+      Linked to the traced Coal River (Q268335), but far 68 km from the trace and 0.0 km from
+      the item's Wikidata points: another river, or a branch, under its name, not identified
+      from the river snapshot. Held for the owner with the other wrong links of this kind
+      (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159133825
+    name: "Coal (235 km)"
+    held: owner
+    why: >
+      69% of it lies within 2.5 km of the traced Coal River (Q268335): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159110709001
+    name: "Colorado (35 km)"
+    held: owner
+    why: >
+      Linked to the traced Colorado River (Q847785), but far 858 km from the trace and 859.3
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110709002
+    name: "Colorado (24 km)"
+    held: owner
+    why: >
+      Linked to the traced Colorado River (Q847785), but far 1202 km from the trace and 1201.9
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138693
+    name: "Colorado (79 km)"
+    held: owner
+    why: >
+      Linked to the traced Colorado River (Q847785), but far 90 km from the trace and 91.8 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138475001
+    name: "Colorado (37 km)"
+    held: owner
+    why: >
+      Linked to the traced Colorado River (Q847785), but far 880 km from the trace and 881.9
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138475002
+    name: "Colorado (19 km)"
+    held: owner
+    why: >
+      Linked to the traced Colorado River (Q847785), but far 398 km from the trace and 397.1
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137535
+    name: "Colorado (99 km)"
+    held: owner
+    why: >
+      Linked to the traced Colorado River (Q847785), but far 1224 km from the trace and 1223.7
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138383
+    name: "Colorado (44 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Colorado River (Q847785): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138619
+    name: "Colorado (140 km)"
+    held: owner
+    why: >
+      A line of the traced Colorado River (Q847785) beside or beyond the trace (near 0 km from
+      it, 21% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138475003
+    name: "Colorado (482 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Colorado River (Q847785): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138207
+    name: "Colorado (264 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Colorado River (Q847785): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107035
+    name: "Colorado (124 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Colorado River (Q847785): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138475004
+    name: "Colorado (20 km)"
+    held: owner
+    why: >
+      Linked to the traced Colorado River (Q847785), but far 383 km from the trace and 382.2
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159144057
+    name: "Colorado (57 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Colorado River (Q847785): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144075
+    name: "Colorado (20 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Colorado River (Q847785): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159115647
+    name: "Cowlitz (49 km)"
+    held: owner
+    why: >
+      68% of it lies within 2.5 km of the traced Cowlitz River (Q1138229): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140737
+    name: "Cowlitz (126 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Cowlitz River (Q1138229): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112551
+    name: "Cuyahoga (56 km)"
+    held: owner
+    why: >
+      47% of it lies within 2.5 km of the traced Cuyahoga River (Q1146724): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140093
+    name: "Cuyahoga (38 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Cuyahoga River (Q1146724): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159118601
+    name: "Dean (40 km)"
+    held: owner
+    why: >
+      62% of it lies within 2.5 km of the traced Dean River (Q267278): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130847
+    name: "Dean (177 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Dean River (Q267278): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159124443
+    name: "Delta (40 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Delta River (Q1184924): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141629
+    name: "Delta (86 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Delta River (Q1184924): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112415
+    name: "Des Plaines (41 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Des Plaines River (Q8637): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141283
+    name: "Des Plaines (126 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Des Plaines River (Q8637): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140557
+    name: "Deschutes (260 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Deschutes River (Q387103): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139549001
+    name: "Dolores (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Dolores River (Q1236386): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139549002
+    name: "Dolores (248 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Dolores River (Q1236386): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137467002
+    name: "Dulce (10 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Dulce River (Q2048161): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159123723
+    name: "Firth (38 km)"
+    held: owner
+    why: >
+      A line of the traced Firth River (Q1419623) beside or beyond the trace (near 9 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159136457
+    name: "Firth (164 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Firth River (Q1419623): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107311
+    name: "Flint (38 km)"
+    held: owner
+    why: >
+      96% of it lies within 2.5 km of the traced Flint River (Q1428859): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138457001
+    name: "Flint (351 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Flint River (Q1428859): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138457002
+    name: "Flint (26 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Flint River (Q1428859): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159132823
+    name: "Fort Nelson (97 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Fort Nelson River (Q270574): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159133099
+    name: "Fort Nelson (154 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Fort Nelson River (Q270574): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141721
+    name: "Fortymile (73 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Fortymile River (Q1439158): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107385
+    name: "French Broad (28 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced French Broad River (Q478303): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139197
+    name: "French Broad (141 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced French Broad River (Q478303): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139191
+    name: "French Broad (39 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced French Broad River (Q478303): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144259
+    name: "French Broad (30 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced French Broad River (Q478303): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112283
+    name: "Gallatin (31 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Gallatin River (Q1325962): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140611
+    name: "Gallatin (119 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Gallatin River (Q1325962): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112615
+    name: "Genesee (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Genesee River (Q1422687): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140155
+    name: "Genesee (142 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Genesee River (Q1422687): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140691001
+    name: "Grand (145 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Grand River (Q1542869): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140691002
+    name: "Grand (19 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Grand River (Q1542869): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108107
+    name: "Great Miami (30 km)"
+    held: owner
+    why: >
+      32% of it lies within 2.5 km of the traced Great Miami River (Q246570): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139793
+    name: "Great Miami (203 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Great Miami River (Q246570): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108025
+    name: "Green (30 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Green River (Q1544647): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139503
+    name: "Green (360 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Green River (Q1544647): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139499
+    name: "Green (38 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Green River (Q1544647): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144293
+    name: "Green (13 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Green River (Q1544647): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108531
+    name: "Guadalupe (32 km)"
+    held: owner
+    why: >
+      78% of it lies within 2.5 km of the traced Guadalupe River (Q1552614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138277
+    name: "Guadalupe (128 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Guadalupe River (Q1552614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138199
+    name: "Guadalupe (159 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Guadalupe River (Q1552614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108509
+    name: "Guadalupe (112 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Guadalupe River (Q1552614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144053
+    name: "Guadalupe (11 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Guadalupe River (Q1552614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111211
+    name: "Taylor (9 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Gunnison River (Q558645): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139737001
+    name: "Gunnison (27 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Gunnison River (Q558645): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139737002
+    name: "Gunnison (161 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Gunnison River (Q558645): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144307
+    name: "Gunnison (25 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Gunnison River (Q558645): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159122647
+    name: "Hay (67 km)"
+    held: owner
+    why: >
+      93% of it lies within 2.5 km of the traced Hay River (Q2231): the river would be drawn
+      twice. Held for the owner, who chooses between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159132741001
+    name: "Hay (540 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Hay River (Q2231): the river would be drawn
+      twice. Held for the owner, who chooses between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109905
+    name: "Heart (48 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Heart River (Q1592419): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140845001
+    name: "Heart (35 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Heart River (Q1592419): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140845002
+    name: "Heart (106 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Heart River (Q1592419): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144447
+    name: "Heart (10 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Heart River (Q1592419): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137645
+    name: "Hondo (41 km)"
+    held: owner
+    why: >
+      Linked to the traced Hondo River (Q1494095), but far 45 km from the trace and 124.3 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137679
+    name: "Hondo (154 km)"
+    held: owner
+    why: >
+      56% of it lies within 2.5 km of the traced Hondo River (Q1494095): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112693
+    name: "Housatonic (52 km)"
+    held: owner
+    why: >
+      68% of it lies within 2.5 km of the traced Housatonic River (Q1631368): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140101
+    name: "Housatonic (138 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Housatonic River (Q1631368): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159124817
+    name: "Innoko (52 km)"
+    held: owner
+    why: >
+      83% of it lies within 2.5 km of the traced Innoko River (Q1664161): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141633
+    name: "Innoko (313 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Innoko River (Q1664161): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141557
+    name: "Innoko (183 km)"
+    held: owner
+    why: >
+      89% of it lies within 2.5 km of the traced Innoko River (Q1664161): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159124273
+    name: "Ivishak (44 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ivishak River (Q930455): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141971
+    name: "Ivishak (101 km)"
+    held: owner
+    why: >
+      93% of it lies within 2.5 km of the traced Ivishak River (Q930455): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140673
+    name: "Jefferson (97 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Jefferson River (Q284790): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139973
+    name: "Jordan (65 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Jordan River (Q2628381): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159126675002
+    name: "Dog (60 km)"
+    held: owner
+    why: >
+      37% of it lies within 2.5 km of the traced Kaministiquia River (Q1888146): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159126383
+    name: "Dog (50 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kaministiquia River (Q1888146): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159115785
+    name: "Kettle (38 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kettle River (Q270484): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141181001
+    name: "Kettle (226 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kettle River (Q270484): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141181002
+    name: "Kettle (4 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kettle River (Q270484): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159123649
+    name: "Klondike (33 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Klondike River (Q286340): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159135451
+    name: "Klondike (144 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Klondike River (Q286340): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125209
+    name: "Kokolik (39 km)"
+    held: owner
+    why: >
+      A line of the traced Kokolik River (Q1778953) beside or beyond the trace (near 1 km from
+      it, 23% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141949
+    name: "Kokolik (115 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kokolik River (Q1778953): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125195
+    name: "Kokolik (57 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kokolik River (Q1778953): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142321001
+    name: "Kootenay (68 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128271
+    name: "Kootenay (49 km)"
+    held: owner
+    why: >
+      38% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159115825
+    name: "Kootenay (164 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128809
+    name: "Kootenay (167 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142315001
+    name: "Kootenay (91 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142315002
+    name: "Kootenay (36 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142321002
+    name: "Kootenay (4 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142321003
+    name: "Kootenay (56 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144203002
+    name: "Elk (1 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Kootenay River (Q2262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109731
+    name: "Laramie (44 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Laramie River (Q866712): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140009
+    name: "Laramie (247 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Laramie River (Q866712): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333919
+    name: "Lehigh (36 km)"
+    held: owner
+    why: >
+      A line of the traced Lehigh River (Q1298091) beside or beyond the trace (near 0 km from
+      it, 29% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337233
+    name: "Lehigh (100 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Lehigh River (Q1298091): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108001
+    name: "Licking (28 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Licking River (Q606566): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139561
+    name: "Licking (57 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Licking River (Q606566): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139653
+    name: "Licking (174 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Licking River (Q606566): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144297
+    name: "Licking (16 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Licking River (Q606566): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138873
+    name: "Little Colorado (65 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Little Colorado River (Q1152278): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139049
+    name: "Little Colorado (350 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Little Colorado River (Q1152278): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109935
+    name: "Little Missouri (53 km)"
+    held: owner
+    why: >
+      42% of it lies within 2.5 km of the traced Little Missouri River (Q927116): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140569
+    name: "Little Missouri (291 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Little Missouri River (Q927116): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109817001
+    name: "Little Missouri (198 km)"
+    held: owner
+    why: >
+      88% of it lies within 2.5 km of the traced Little Missouri River (Q927116): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109817002
+    name: "Little Missouri (19 km)"
+    held: owner
+    why: >
+      A line of the traced Little Missouri River (Q927116) beside or beyond the trace (near 23
+      km from it, 0% along it). Held with the choice between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125619001
+    name: "Madawaska (39 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Madawaska River (Q1594722): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125619002
+    name: "Madawaska (187 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Madawaska River (Q1594722): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140415
+    name: "Malheur (31 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Malheur River (Q594295): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140379001
+    name: "Malheur (13 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Malheur River (Q594295): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140379002
+    name: "Malheur (140 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Malheur River (Q594295): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144359
+    name: "Malheur (5 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Malheur River (Q594295): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112903
+    name: "Northeast Margaree (21 km)"
+    held: owner
+    why: >
+      A line of the traced Margaree River (Q1894790) beside or beyond the trace (near 16 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159136483
+    name: "S.W.  Margaree (20 km)"
+    held: owner
+    why: >
+      A line of the traced Margaree River (Q1894790) beside or beyond the trace (near 0 km
+      from it, 20% along it). Held with the choice between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159136493
+    name: "Northeast Margaree (26 km)"
+    held: owner
+    why: >
+      A line of the traced Margaree River (Q1894790) beside or beyond the trace (near 0 km
+      from it, 11% along it). Held with the choice between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159136497
+    name: "Margaree (13 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Margaree River (Q1894790): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159124563
+    name: "Matanuska (26 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Matanuska River (Q1468104): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141489
+    name: "Matanuska (76 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Matanuska River (Q1468104): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140083
+    name: "Maumee (107 km)"
+    held: owner
+    why: >
+      87% of it lies within 2.5 km of the traced Maumee River (Q282052): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112483
+    name: "Maumee (62 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Maumee River (Q282052): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112031
+    name: "Merced (35 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Merced River (Q1470035): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139539
+    name: "Merced (148 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Merced River (Q1470035): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141177
+    name: "Milk (47 km)"
+    held: owner
+    why: >
+      A line of the traced Milk River (Q217739) beside or beyond the trace (near 0 km from it,
+      30% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141163001
+    name: "Milk (573 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Milk River (Q217739): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141163002
+    name: "Milk (30 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Milk River (Q217739): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125519
+    name: "Mississippi (57 km)"
+    held: owner
+    why: >
+      Carries Mississippi River (Q1503538), whose trace in river_gapfill.yaml is not drawn
+      (ADR 0014, stage 11). Held for the owner: drawing it from this file would mean removing
+      that entry.
+    checked: 2026-10-15
+  - ne_id: 1159125551
+    name: "Mississippi (109 km)"
+    held: owner
+    why: >
+      Carries Mississippi River (Q1503538), whose trace in river_gapfill.yaml is not drawn
+      (ADR 0014, stage 11). Held for the owner: drawing it from this file would mean removing
+      that entry.
+    checked: 2026-10-15
+  - ne_id: 1159111975
+    name: "Mojave (67 km)"
+    held: owner
+    why: >
+      83% of it lies within 2.5 km of the traced Mojave River (Q1535751): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138963
+    name: "Mojave (118 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Mojave River (Q1535751): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159115489
+    name: "Musselshell (77 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Musselshell River (Q1955484): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140785001
+    name: "Musselshell (262 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Musselshell River (Q1955484): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140785002
+    name: "Musselshell (14 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Musselshell River (Q1955484): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141345001
+    name: "Naknek (39 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Naknek River (Q3062302): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141345002
+    name: "Naknek (48 km)"
+    held: owner
+    why: >
+      A line of the traced Naknek River (Q3062302) beside or beyond the trace (near 0 km from
+      it, 9% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159118913
+    name: "Nass (32 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nass River (Q268666): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159132791
+    name: "Nass (302 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nass River (Q268666): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109225
+    name: "Santiago (40 km)"
+    held: owner
+    why: >
+      69% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137947
+    name: "Santiago (101 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109059
+    name: "Nazas (39 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140975
+    name: "Nazas (100 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140959
+    name: "Nazas (139 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144477
+    name: "Nazas (22 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140967
+    name: "Ramos (69 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144473
+    name: "Ramos (2 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138009002
+    name: "Nazas (1 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nazas River (Q2328855): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144089
+    name: "Angelina (5 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neches River (Q964437): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108667
+    name: "Neches (43 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neches River (Q964437): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138471
+    name: "Neches (234 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neches River (Q964437): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138281
+    name: "Neches (118 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neches River (Q964437): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144067001
+    name: "Neches (5 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neches River (Q964437): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144067002
+    name: "Neches (5 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neches River (Q964437): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159124549
+    name: "Nenana (54 km)"
+    held: owner
+    why: >
+      75% of it lies within 2.5 km of the traced Nenana River (Q1977371): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141675
+    name: "Nenana (146 km)"
+    held: owner
+    why: >
+      82% of it lies within 2.5 km of the traced Nenana River (Q1977371): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139417001
+    name: "Neosho (24 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139417002
+    name: "Neosho (204 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139237
+    name: "Neosho (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139141
+    name: "Neosho (13 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144285
+    name: "Neosho (7 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144261
+    name: "Neosho (84 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144231
+    name: "Neosho (33 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139417003
+    name: "Spring (8 km)"
+    held: owner
+    why: >
+      44% of it lies within 2.5 km of the traced Neosho River (Q516393): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109801
+    name: "Niobrara (48 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Niobrara River (Q1124558): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140205
+    name: "Niobrara (315 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Niobrara River (Q1124558): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109763
+    name: "Niobrara (197 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Niobrara River (Q1124558): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125073
+    name: "Noatak (43 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Noatak River (Q1517486): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141883
+    name: "Noatak (283 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Noatak River (Q1517486): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125061
+    name: "Noatak (206 km)"
+    held: owner
+    why: >
+      96% of it lies within 2.5 km of the traced Noatak River (Q1517486): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139099
+    name: "North Canadian (404 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced North Canadian River (Q2065465): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139361001
+    name: "North Canadian (266 km)"
+    held: owner
+    why: >
+      39% of it lies within 2.5 km of the traced North Canadian River (Q2065465): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144221
+    name: "North Canadian (19 km)"
+    held: owner
+    why: >
+      A line of the traced North Canadian River (Q2065465) beside or beyond the trace (near 1
+      km from it, 8% along it). Held with the choice between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144217
+    name: "North Canadian (11 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced North Canadian River (Q2065465): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159124819
+    name: "Nowitna (45 km)"
+    held: owner
+    why: >
+      A line of the traced Nowitna River (Q1430047) beside or beyond the trace (near 5 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141693
+    name: "Nowitna (210 km)"
+    held: owner
+    why: >
+      90% of it lies within 2.5 km of the traced Nowitna River (Q1430047): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108545002
+    name: "Nueces (40 km)"
+    held: owner
+    why: >
+      57% of it lies within 2.5 km of the traced Nueces River (Q1468723): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138149001
+    name: "Nueces (9 km)"
+    held: owner
+    why: >
+      37% of it lies within 2.5 km of the traced Nueces River (Q1468723): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138149002
+    name: "Nueces (189 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nueces River (Q1468723): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108523001
+    name: "Nueces (162 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nueces River (Q1468723): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138159
+    name: "Nueces (36 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nueces River (Q1468723): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138119
+    name: "Nueces (51 km)"
+    held: owner
+    why: >
+      96% of it lies within 2.5 km of the traced Nueces River (Q1468723): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144039
+    name: "Nueces (27 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Nueces River (Q1468723): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141205
+    name: "Okanogan (179 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Okanogan River (Q271058): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128403
+    name: "Oldman (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Oldman River (Q1514985): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128311
+    name: "Oldman (296 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Oldman River (Q1514985): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108717
+    name: "Ouachita (41 km)"
+    held: owner
+    why: >
+      95% of it lies within 2.5 km of the traced Ouachita River (Q2041614): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138685
+    name: "Ouachita (387 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ouachita River (Q2041614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141053001
+    name: "Ouachita (2 km)"
+    held: owner
+    why: >
+      A line of the traced Ouachita River (Q2041614) beside or beyond the trace (near 23 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141053002
+    name: "Ouachita (15 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ouachita River (Q2041614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139003
+    name: "Ouachita (45 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ouachita River (Q2041614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108639
+    name: "Ouachita (59 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ouachita River (Q2041614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144127
+    name: "Ouachita (12 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ouachita River (Q2041614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144197
+    name: "Ouachita (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Ouachita River (Q2041614): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111807
+    name: "Owyhee (38 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Owyhee River (Q2042749): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140119
+    name: "Owyhee (279 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Owyhee River (Q2042749): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140397
+    name: "Owyhee (32 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Owyhee River (Q2042749): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144343
+    name: "Owyhee (53 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Owyhee River (Q2042749): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140863
+    name: "Palouse (39 km)"
+    held: owner
+    why: >
+      33% of it lies within 2.5 km of the traced Palouse River (Q2467701): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140857
+    name: "Palouse (142 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Palouse River (Q2467701): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138355
+    name: "Pascagoula (81 km)"
+    held: owner
+    why: >
+      86% of it lies within 2.5 km of the traced Pascagoula River (Q55262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159110861
+    name: "Pasión (53 km)"
+    held: owner
+    why: >
+      A line of the traced Pasión River (Q1590346) beside or beyond the trace (near 20 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159110849
+    name: "Pasión (176 km)"
+    held: owner
+    why: >
+      87% of it lies within 2.5 km of the traced Pasión River (Q1590346): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333917
+    name: "Passaic (40 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Passaic River (Q2055835): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337231
+    name: "Passaic (58 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Passaic River (Q2055835): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137435001
+    name: "Patuca (124 km)"
+    held: owner
+    why: >
+      A line of the traced Patuca River (Q3492681) beside or beyond the trace (near 22 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137435002
+    name: "Patuca (386 km)"
+    held: owner
+    why: >
+      80% of it lies within 2.5 km of the traced Patuca River (Q3492681): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137431001
+    name: "Paz (36 km)"
+    held: owner
+    why: >
+      56% of it lies within 2.5 km of the traced Paz River (Q3083598): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137431002
+    name: "Paz (51 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Paz River (Q3083598): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159135943
+    name: "Peel (43 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Peel River (Q2067014): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159135843
+    name: "Peel (112 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Peel River (Q2067014): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159135793
+    name: "Peel (235 km)"
+    held: owner
+    why: >
+      84% of it lies within 2.5 km of the traced Peel River (Q2067014): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159117627
+    name: "Pembina (37 km)"
+    held: owner
+    why: >
+      95% of it lies within 2.5 km of the traced Pembina River (Q1162655): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141187
+    name: "Pembina (357 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Pembina River (Q1162655): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140683
+    name: "W.  Br.  Penobscot (22 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Penobscot River (Q945954): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140713001
+    name: "W.  Br.  Penobscot (81 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Penobscot River (Q945954): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140713002
+    name: "W.  Br.  Penobscot (29 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Penobscot River (Q945954): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144417
+    name: "W.  Br.  Penobscot (20 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Penobscot River (Q945954): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140565
+    name: "Penobscot (83 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Penobscot River (Q945954): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112757
+    name: "Penobscot (59 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Penobscot River (Q945954): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746334191
+    name: "Perdido (31 km)"
+    held: owner
+    why: >
+      A line of the traced Perdido River (Q3294510) beside or beyond the trace (near 1 km from
+      it, 11% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138405002
+    name: "Perdido (53 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Perdido River (Q3294510): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159122657
+    name: "Petitot (39 km)"
+    held: owner
+    why: >
+      38% of it lies within 2.5 km of the traced Petitot River (Q270571): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159133565001
+    name: "Petitot (359 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Petitot River (Q270571): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159133565002
+    name: "Petitot (31 km)"
+    held: owner
+    why: >
+      85% of it lies within 2.5 km of the traced Petitot River (Q270571): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159110951
+    name: "Polochic (48 km)"
+    held: owner
+    why: >
+      66% of it lies within 2.5 km of the traced Polochic River (Q2032449): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137453001
+    name: "Polochic (64 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Polochic River (Q2032449): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140405
+    name: "Powder (419 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Powder River (Q2096785): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128645001
+    name: "Qu'Appelle (422 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Qu'Appelle River (Q391566): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128645002
+    name: "Qu'Appelle (19 km)"
+    held: owner
+    why: >
+      A line of the traced Qu'Appelle River (Q391566) beside or beyond the trace (near 2 km
+      from it, 5% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142619
+    name: "Horsefly (17 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Quesnel River (Q270109): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130659001
+    name: "Quesnel (96 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Quesnel River (Q270109): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130659002
+    name: "Quesnel (0 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Quesnel River (Q270109): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107641
+    name: "Rappahannock (36 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Rappahannock River (Q1333499): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139659
+    name: "Rappahannock (103 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rappahannock River (Q1333499): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159117527
+    name: "Red Deer (48 km)"
+    held: owner
+    why: >
+      95% of it lies within 2.5 km of the traced Red Deer River (Q850119): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159128993
+    name: "Red Deer (618 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Red Deer River (Q850119): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112983
+    name: "Restigouche (27 km)"
+    held: owner
+    why: >
+      A line of the traced Restigouche River (Q1814459) beside or beyond the trace (near 11 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142255
+    name: "Restigouche (83 km)"
+    held: owner
+    why: >
+      89% of it lies within 2.5 km of the traced Restigouche River (Q1814459): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333899
+    name: "Reventazón (17 km)"
+    held: owner
+    why: >
+      71% of it lies within 2.5 km of the traced Reventazón River (Q11997691): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337213
+    name: "Reventazón (98 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Reventazón River (Q11997691): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125557001
+    name: "Rideau (143 km)"
+    held: owner
+    why: >
+      64% of it lies within 2.5 km of the traced Rideau River (Q280507): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125557002
+    name: "Rideau (42 km)"
+    held: owner
+    why: >
+      A line of the traced Rideau River (Q280507) beside or beyond the trace (near 3 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129163
+    name: "Broadback (143 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière Broadback (Q94368): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129195001
+    name: "Broadback (198 km)"
+    held: owner
+    why: >
+      55% of it lies within 2.5 km of the traced Rivière Broadback (Q94368): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129195002
+    name: "Broadback (62 km)"
+    held: owner
+    why: >
+      66% of it lies within 2.5 km of the traced Rivière Broadback (Q94368): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144991
+    name: "Broadback (18 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière Broadback (Q94368): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159126057001
+    name: "Yamaska (28 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière Yamaska (Q2038996): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159126057002
+    name: "Yamaska (114 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière Yamaska (Q2038996): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159132729
+    name: "Feuilles (24 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière aux Feuilles (Q80363): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159132341
+    name: "Feuilles (109 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière aux Feuilles (Q80363): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159132557
+    name: "Feuilles (108 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière aux Feuilles (Q80363): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159114949
+    name: "Rivière aux Outardes (45 km)"
+    held: owner
+    why: >
+      44% of it lies within 2.5 km of the traced Rivière aux Outardes (Q601302): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130111001
+    name: "Rivière aux Outardes (223 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière aux Outardes (Q601302): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159130111002
+    name: "Rivière aux Outardes (146 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rivière aux Outardes (Q601302): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140245001
+    name: "Rock (58 km)"
+    held: owner
+    why: >
+      A line of the traced Rock River (Q1852004) beside or beyond the trace (near 0 km from
+      it, 23% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140245002
+    name: "Rock (86 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rock River (Q1852004): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140245003
+    name: "Rock (269 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rock River (Q1852004): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144339
+    name: "Rock (10 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Rock River (Q1852004): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112131
+    name: "Russian (28 km)"
+    held: owner
+    why: >
+      42% of it lies within 2.5 km of the traced Russian River (Q2030974): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139733
+    name: "Russian (120 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Russian River (Q2030974): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140461
+    name: "Saco (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Saco River (Q2210898): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140361
+    name: "Saco (120 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Saco River (Q2210898): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140337
+    name: "Saginaw (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Saginaw River (Q455185): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159116713
+    name: "Saint Louis (32 km)"
+    held: owner
+    why: >
+      78% of it lies within 2.5 km of the traced Saint Louis River (Q1273955): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337253
+    name: "Saint Louis (32 km)"
+    held: owner
+    why: >
+      Linked to the traced Saint Louis River (Q1273955), but far 85 km from the trace and
+      150.8 km from the item's Wikidata points: another river, or a branch, under its name,
+      not identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1746337789
+    name: "Saint Louis (158 km)"
+    held: owner
+    why: >
+      Linked to the traced Saint Louis River (Q1273955), but far 105 km from the trace and
+      142.2 km from the item's Wikidata points: another river, or a branch, under its name,
+      not identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159142233
+    name: "Saint Louis (198 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Saint Louis River (Q1273955): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108653
+    name: "Saline (30 km)"
+    held: owner
+    why: >
+      Linked to the traced Saline River (Q2618310), but far 611 km from the trace and 610.2 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159108861
+    name: "Saline (43 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Saline River (Q2618310): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138689
+    name: "Saline (217 km)"
+    held: owner
+    why: >
+      Linked to the traced Saline River (Q2618310), but far 636 km from the trace and 634.6 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159139759001
+    name: "Saline (115 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Saline River (Q2618310): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139759002
+    name: "Saline (79 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Saline River (Q2618310): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108831
+    name: "Salt Fork Arkansas (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Salt Fork Arkansas River (Q2215316): the
+      river would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139371
+    name: "Salt Fork Arkansas (186 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Salt Fork Arkansas River (Q2215316): the
+      river would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138805
+    name: "Salt (89 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Salt River (Q1341271): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138743
+    name: "Salt (122 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Salt River (Q1341271): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144143
+    name: "Salt (16 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Salt River (Q1341271): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137937
+    name: "San Antonio (53 km)"
+    held: owner
+    why: >
+      Linked to the traced San Antonio River (Q1751381), but far 509 km from the trace and
+      527.0 km from the item's Wikidata points: another river, or a branch, under its name,
+      not identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138189
+    name: "San Antonio (340 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced San Antonio River (Q1751381): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159110875001
+    name: "San Pedro (43 km)"
+    held: owner
+    why: >
+      Linked to the traced San Pedro River (Q2332765), but far 1352 km from the trace and
+      1350.9 km from the item's Wikidata points: another river, or a branch, under its name,
+      not identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110875002
+    name: "San Pedro (52 km)"
+    held: owner
+    why: >
+      A line of the traced San Pedro River (Q2332765) beside or beyond the trace (near 19 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137629001
+    name: "San Pedro (54 km)"
+    held: owner
+    why: >
+      Linked to the traced San Pedro River (Q2332765), but far 1352 km from the trace and
+      1351.3 km from the item's Wikidata points: another river, or a branch, under its name,
+      not identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137629002
+    name: "San Pedro (204 km)"
+    held: owner
+    why: >
+      85% of it lies within 2.5 km of the traced San Pedro River (Q2332765): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109543
+    name: "San Pedro (45 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced San Pedro River (Q2451378): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141039
+    name: "San Pedro (151 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced San Pedro River (Q2451378): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112585
+    name: "Sandusky (39 km)"
+    held: owner
+    why: >
+      84% of it lies within 2.5 km of the traced Sandusky River (Q674618): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140039
+    name: "Sandusky (108 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced Sandusky River (Q674618): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108215002
+    name: "Sangamon (46 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Sangamon River (Q1807373): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139887
+    name: "Sangamon (246 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Sangamon River (Q1807373): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109557
+    name: "Santa Cruz (98 km)"
+    held: owner
+    why: >
+      96% of it lies within 2.5 km of the traced Santa Cruz River (Q2343949): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141031
+    name: "Santa Cruz (148 km)"
+    held: owner
+    why: >
+      91% of it lies within 2.5 km of the traced Santa Cruz River (Q2343949): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333879
+    name: "Chirripó (30 km)"
+    held: owner
+    why: >
+      85% of it lies within 2.5 km of the traced Sarapiquí River (Q2331435): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159110939
+    name: "Sarstún (44 km)"
+    held: owner
+    why: >
+      A line of the traced Sarstoon River (Q2631071) beside or beyond the trace (near 3 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159137467001
+    name: "Sarstún (64 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Sarstoon River (Q2631071): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112661
+    name: "Schuylkill (65 km)"
+    held: owner
+    why: >
+      74% of it lies within 2.5 km of the traced Schuylkill River (Q605122): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139901
+    name: "Schuylkill (97 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Schuylkill River (Q605122): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142781001
+    name: "Seal (15 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Seal River (Q72063): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131847
+    name: "Seal (36 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Seal River (Q72063): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131895
+    name: "Seal (111 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Seal River (Q72063): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142781002
+    name: "Seal (33 km)"
+    held: owner
+    why: >
+      59% of it lies within 2.5 km of the traced Seal River (Q72063): the river would be drawn
+      twice. Held for the owner, who chooses between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142781003
+    name: "Seal (33 km)"
+    held: owner
+    why: >
+      72% of it lies within 2.5 km of the traced Seal River (Q72063): the river would be drawn
+      twice. Held for the owner, who chooses between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111591
+    name: "Sevier (39 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Sevier River (Q1262279): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139787
+    name: "Sevier (328 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Sevier River (Q1262279): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139783
+    name: "Shenandoah (170 km)"
+    held: owner
+    why: >
+      41% of it lies within 2.5 km of the traced Shenandoah River (Q777907): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159115605
+    name: "Sheyenne (49 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Sheyenne River (Q2278535): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140805
+    name: "Sheyenne (465 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Sheyenne River (Q2278535): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337197
+    name: "Sixaola (94 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Sixaola River (Q1742111): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129129
+    name: "Skagit (54 km)"
+    held: owner
+    why: >
+      85% of it lies within 2.5 km of the traced Skagit River (Q305408): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141135001
+    name: "Skagit (154 km)"
+    held: owner
+    why: >
+      95% of it lies within 2.5 km of the traced Skagit River (Q305408): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141135002
+    name: "Skagit (9 km)"
+    held: owner
+    why: >
+      A line of the traced Skagit River (Q305408) beside or beyond the trace (near 0 km from
+      it, 28% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108889
+    name: "Smoky Hill (40 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Smoky Hill River (Q177627): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141229
+    name: "Smoky Hill (438 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Smoky Hill River (Q177627): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159117727
+    name: "Smoky (35 km)"
+    held: owner
+    why: >
+      93% of it lies within 2.5 km of the traced Smoky River (Q1551634): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131115
+    name: "Smoky (358 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Smoky River (Q1551634): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131445
+    name: "Smoky (73 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Smoky River (Q1551634): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144329001
+    name: "North Fork Solomon (5 km)"
+    held: owner
+    why: >
+      70% of it lies within 2.5 km of the traced Solomon River (Q4113728): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144329002
+    name: "S.  Fk.  Solomon (6 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Solomon River (Q4113728): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139777
+    name: "Solomon (114 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Solomon River (Q4113728): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144311
+    name: "Solomon (10 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Solomon River (Q4113728): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138351001
+    name: "Sonora (36 km)"
+    held: owner
+    why: >
+      A line of the traced Sonora River (Q1534710) beside or beyond the trace (near 13 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138351002
+    name: "Sonora (210 km)"
+    held: owner
+    why: >
+      91% of it lies within 2.5 km of the traced Sonora River (Q1534710): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138347
+    name: "Bacanuchi (51 km)"
+    held: owner
+    why: >
+      55% of it lies within 2.5 km of the traced Sonora River (Q1534710): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159120351
+    name: "Soper (35 km)"
+    held: owner
+    why: >
+      89% of it lies within 2.5 km of the traced Soper River (Q1571301): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159134161
+    name: "Soper (53 km)"
+    held: owner
+    why: >
+      80% of it lies within 2.5 km of the traced Soper River (Q1571301): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159127111
+    name: "Souris (50 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Souris River (Q487925): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141081
+    name: "Souris (667 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Souris River (Q487925): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140873001
+    name: "Saint Joe (153 km)"
+    held: owner
+    why: >
+      84% of it lies within 2.5 km of the traced Spokane River (Q1275618): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129801
+    name: "Squamish (20 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Squamish River (Q1138870): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159129607
+    name: "Squamish (51 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Squamish River (Q1138870): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108147
+    name: "St. Francis (51 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced St. Francis River (Q1108022): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142237
+    name: "St. Francis (180 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced St. Francis River (Q1108022): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139441
+    name: "St. Francis (67 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced St. Francis River (Q1108022): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108133
+    name: "St. Francis (174 km)"
+    held: owner
+    why: >
+      84% of it lies within 2.5 km of the traced St. Francis River (Q1108022): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144289
+    name: "St. Francis (24 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced St. Francis River (Q1108022): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140133001
+    name: "St. Joseph (35 km)"
+    held: owner
+    why: >
+      A line of the traced St. Joseph River (Q3433802) beside or beyond the trace (near 4 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140133003
+    name: "St. Joseph (164 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced St. Joseph River (Q3433802): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142203
+    name: "St. Marys (109 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced St. Marys River (Q2886123): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142207
+    name: "North Prong St. Marys (4 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced St. Marys River (Q2886123): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111279
+    name: "Sweetwater (44 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Sweetwater River (Q1444096): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140197001
+    name: "Sweetwater (148 km)"
+    held: owner
+    why: >
+      91% of it lies within 2.5 km of the traced Sweetwater River (Q1444096): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140197002
+    name: "Sweetwater (7 km)"
+    held: owner
+    why: >
+      A line of the traced Sweetwater River (Q1444096) beside or beyond the trace (near 15 km
+      from it, 0% along it). Held with the choice between the trace and the supplement's lines
+      (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107333
+    name: "Tallapoosa (32 km)"
+    held: owner
+    why: >
+      74% of it lies within 2.5 km of the traced Tallapoosa River (Q1424101): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138651
+    name: "Tallapoosa (149 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tallapoosa River (Q1424101): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138601
+    name: "Tallapoosa (70 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tallapoosa River (Q1424101): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144117
+    name: "Tallapoosa (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tallapoosa River (Q1424101): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159134557
+    name: "Tatshenshini (157 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Tatshenshini River (Q23016): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138573
+    name: "Tijuana (56 km)"
+    held: owner
+    why: >
+      34% of it lies within 2.5 km of the traced Tijuana River (Q493889): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138587
+    name: "Tijuana (81 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tijuana River (Q493889): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112469
+    name: "Tippecanoe (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tippecanoe River (Q1136667): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140005
+    name: "Tippecanoe (154 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tippecanoe River (Q1136667): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111261
+    name: "Tongue (46 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tongue River (Q1787489): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140605
+    name: "Tongue (204 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tongue River (Q1787489): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159125353
+    name: "Trent (76 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Trent River (Q175816): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138453001
+    name: "Trinity (236 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Trinity River (Q1969490): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108627
+    name: "Trinity (120 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Trinity River (Q1969490): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141011
+    name: "Trinity (121 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Trinity River (Q1969490): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144079
+    name: "Trinity (51 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Trinity River (Q1969490): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107969
+    name: "Tug Fk. (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tug Fork (Q1160000): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159142219
+    name: "Tug Fk. (96 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tug Fork (Q1160000): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159112017
+    name: "Tuolumne (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tuolumne River (Q1807419): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139579
+    name: "Tuolumne (173 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tuolumne River (Q1807419): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333877
+    name: "Tárcoles (31 km)"
+    held: owner
+    why: >
+      65% of it lies within 2.5 km of the traced Tárcoles River (Q264925): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746337189
+    name: "Tárcoles (48 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Tárcoles River (Q264925): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1746333903
+    name: "Grande de Térraba (33 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Térraba River (Q7862224): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140315
+    name: "Umpqua (118 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Umpqua River (Q1326803): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138145
+    name: "Verde (34 km)"
+    held: owner
+    why: >
+      Linked to the traced Verde River (Q4107580), but far 693 km from the trace and 693.3 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159109681001
+    name: "Verde (30 km)"
+    held: owner
+    why: >
+      Linked to the traced Verde River (Q4107580), but far 2248 km from the trace and 2248.2
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159109681002
+    name: "Verde (63 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Verde River (Q4107580): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138769001
+    name: "Verde (97 km)"
+    held: owner
+    why: >
+      Linked to the traced Verde River (Q4107580), but far 1624 km from the trace and 1623.7
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138769002
+    name: "Verde (64 km)"
+    held: owner
+    why: >
+      Linked to the traced Verde River (Q4107580), but far 638 km from the trace and 638.1 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138769003
+    name: "Verde (19 km)"
+    held: owner
+    why: >
+      Linked to the traced Verde River (Q4107580), but far 2269 km from the trace and 2269.6
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159108813
+    name: "Verdigris (48 km)"
+    held: owner
+    why: >
+      43% of it lies within 2.5 km of the traced Verdigris River (Q943521): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139401
+    name: "Verdigris (187 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Verdigris River (Q943521): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139145
+    name: "Verdigris (105 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Verdigris River (Q943521): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159144235
+    name: "Verdigris (30 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Verdigris River (Q943521): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111653
+    name: "Virgin (37 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Virgin River (Q1676970): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139343001
+    name: "Virgin (113 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Virgin River (Q1676970): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139343002
+    name: "Virgin (54 km)"
+    held: owner
+    why: >
+      33% of it lies within 2.5 km of the traced Virgin River (Q1676970): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141703004
+    name: "Muddy (10 km)"
+    held: owner
+    why: >
+      45% of it lies within 2.5 km of the traced Virgin River (Q1676970): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159118243
+    name: "Wapiti (42 km)"
+    held: owner
+    why: >
+      99% of it lies within 2.5 km of the traced Wapiti River (Q1336214): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159131245
+    name: "Wapiti (186 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Wapiti River (Q1336214): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107069
+    name: "Washita (47 km)"
+    held: owner
+    why: >
+      Linked to the traced Washita River (Q2993598), but far 83 km from the trace and 83.6 km
+      from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138925
+    name: "Washita (346 km)"
+    held: owner
+    why: >
+      70% of it lies within 2.5 km of the traced Washita River (Q2993598): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107059001
+    name: "Washita (157 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Washita River (Q2993598): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107059002
+    name: "Washita (23 km)"
+    held: owner
+    why: >
+      41% of it lies within 2.5 km of the traced Washita River (Q2993598): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138823
+    name: "Wateree (86 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Wateree River (Q3566675): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159108093
+    name: "White (34 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced White River (Q2430262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141233
+    name: "White (373 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced White River (Q2430262): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139613
+    name: "White (52 km)"
+    held: owner
+    why: >
+      Linked to the traced White River (Q2126786), but far 1035 km from the trace and 1032.9
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159109785
+    name: "White (48 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced White River (Q2126786): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141291001
+    name: "White (279 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced White River (Q2126786): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159141291002
+    name: "White (140 km)"
+    held: owner
+    why: >
+      Linked to the traced White River (Q2126786), but far 3190 km from the trace and 3202.6
+      km from the item's Wikidata points: another river, or a branch, under its name, not
+      identified from the river snapshot. Held for the owner with the other wrong links of
+      this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159109771001
+    name: "White (132 km)"
+    held: owner
+    why: >
+      97% of it lies within 2.5 km of the traced White River (Q2126786): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159109771002
+    name: "White (1 km)"
+    held: owner
+    why: >
+      A line of the traced White River (Q2126786) beside or beyond the trace (near 4 km from
+      it, 0% along it). Held with the choice between the trace and the supplement's lines (ADR
+      0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111225
+    name: "White (53 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced White River (Q4468443): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139911
+    name: "White (156 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced White River (Q4468443): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140227001
+    name: "Williamson (24 km)"
+    held: owner
+    why: >
+      94% of it lies within 2.5 km of the traced Williamson River (Q2581283): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140227002
+    name: "Williamson (33 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Williamson River (Q2581283): the river would
+      be drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159115627
+    name: "Yakima (42 km)"
+    held: owner
+    why: >
+      75% of it lies within 2.5 km of the traced Yakima River (Q1861254): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159140777
+    name: "Yakima (223 km)"
+    held: owner
+    why: >
+      98% of it lies within 2.5 km of the traced Yakima River (Q1861254): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159111239
+    name: "Yampa (55 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Yampa River (Q2599279): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139983
+    name: "Yampa (183 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Yampa River (Q2599279): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107449002
+    name: "Yazoo (228 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Yazoo River (Q1201857): the river would be
+      drawn twice. Held for the owner, who chooses between the trace and the supplement's
+      lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159107667
+    name: "Youghiogheny (39 km)"
+    held: owner
+    why: >
+      95% of it lies within 2.5 km of the traced Youghiogheny River (Q1470734): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159139839
+    name: "Youghiogheny (119 km)"
+    held: owner
+    why: >
+      100% of it lies within 2.5 km of the traced Youghiogheny River (Q1470734): the river
+      would be drawn twice. Held for the owner, who chooses between the trace and the
+      supplement's lines (ADR 0014, stage 14).
+    checked: 2026-10-15
+  - ne_id: 1159138001
+    name: San Juan (117 km)
+    held: owner
+    why: >
+      Linked to the empty item Q7414617 (no sitelinks, no point). A San Juan of Veracruz, ending near
+      Wikidata's Papaloapan mouth point; no San Juan item of the river snapshot lies near it. Held for
+      the owner with the other wrong links of this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159136503
+    name: San Juan (38 km)
+    held: owner
+    why: >
+      Linked to the empty item Q7414617. The San Juan of Vancouver Island, ending at Port Renfrew; no
+      San Juan item of the river snapshot lies near it. Held for the owner with the other wrong links
+      of this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
 
 
 drawn_as:

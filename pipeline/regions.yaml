@@ -427,7 +427,7 @@ regions:
         peak listed twice, or a range listed as a peak); lesser peaks have not, so one may still appear
         twice, and a peak may be drawn away from its summit.
     rivers:
-      natural_earth: ne_10m_rivers
+      natural_earth: [ne_10m_rivers, ne_10m_rivers_north_america]
       wikidata: wikidata_rivers_north_america
       # HydroSHEDS' North America and Caribbean file and its North American Arctic file; South America's
       # for the Tuira and Chucunaque of the Darién, whose mouths are in Panama (traced there, ADR 0012).
