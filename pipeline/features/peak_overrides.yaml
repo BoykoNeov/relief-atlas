@@ -20853,6 +20853,60 @@ draw_at:
     why: >-
       Quassussuaq, by Nuuk (no height). GeoNames' point, rounded to whole minutes, lies in the sea 48.8 km
       east (Copernicus 0 m within 400 m); Wikidata's is on a top of 437 m.
+  - key: ne:1159108139
+    why: >-
+      Pico Duarte (3,101 m), the Caribbean's highest point. Natural Earth's point is on the summit
+      (Copernicus 3,093 m within 400 m; English Wikipedia's point lies 30 m from it). GeoNames' point is
+      2.3 km off it (2,736 m); Wikidata's lies 68 m from Loma La Pelona's records, the neighbouring summit.
+  - key: wikidata:Q4807832
+    why: >-
+      Aspen Mountain (3,417 m). Copernicus 3,440 m at Wikidata's point; 3,004 m at GeoNames' Aspen Mountain
+      (2,963 m, a US record whose height is the ground's at its point), 2.9 km north.
+  - key: wikidata:Q14874700
+    why: Mount Gunanoot (2,149 m). Copernicus 2,134 m at Wikidata's point; 1,980 m at GeoNames', 2.8 km.
+  - key: wikidata:Q24828753
+    why: >-
+      Nina Bang Mountain (815 m), off at both points; Wikidata's 140 m nearer: Copernicus 906 m there, 584 m at
+      GeoNames' Nina Bang Bjerg (rounded to whole minutes), 2.7 km.
+  - key: wikidata:Q8523359
+    why: Iceberg Peak (1,982 m). Copernicus 1,974 m at Wikidata's point; 1,747 m at GeoNames', 2.5 km.
+  - key: wikidata:Q1858241
+    why: >-
+      Casper Mountain (2,478 m). Copernicus 2,480 m at Wikidata's point; 2,406 m at GeoNames' Casper Mountain
+      (2,390 m, the ground's height at its point), 2.3 km.
+  - key: wikidata:Q4748134
+    why: >-
+      Ampersand Mountain (1,022 m). Copernicus 1,017 m at Wikidata's point; 651 m at GeoNames' (541 m), 2.3 km.
+  - key: wikidata:Q5741835
+    why: Hermitage Peak (2,313 m). Copernicus 2,299 m at Wikidata's point; 2,194 m at GeoNames', 2.3 km.
+  - key: wikidata:Q6379938
+    why: Kawdy Mountain (1,936 m). Copernicus 1,927 m at Wikidata's point; 1,757 m at GeoNames', 2.2 km.
+  - key: wikidata:Q8528720
+    why: >-
+      Haugan Mountain (1,575 m). Copernicus 1,583 m at Wikidata's point; 1,469 m at GeoNames' Haugan Mountain
+      (1,452 m, the ground's height at its point), 2.2 km.
+  - key: wikidata:Q1537774
+    why: Volcán Mombacho (1,345 m). Copernicus 1,346 m at Wikidata's point; 1,219 m at GeoNames', 2.2 km.
+  - key: wikidata:Q7278606
+    why: Rabbit Mountain (2,090 m). Copernicus 2,081 m at Wikidata's point; 1,988 m at GeoNames', 2.1 km.
+  - key: wikidata:Q7489871
+    why: >-
+      Sharktooth Mountain (2,668 m), off at both points; Wikidata's 282 m nearer: Copernicus 2,495 m there,
+      2,213 m at GeoNames', 2.0 km.
+  - key: wikidata:Q27769742
+    why: Cerro El Azafran (1,650 m). Copernicus 1,622 m at Wikidata's point; 1,581 m at GeoNames', 2.0 km.
+  - key: wikidata:Q22413095
+    why: >-
+      Mount Alexandra (3,401 m). Copernicus 3,362 m at Wikidata's point (where its second GeoNames record
+      and second item also stand); 2,713 m at the GeoNames record drawn before, 2.0 km east.
+  - key: wikidata:Q22649723
+    why: Grisette Mountain (2,620 m). Copernicus 2,592 m at Wikidata's point; 2,189 m at GeoNames', 2.0 km.
+  - key: wikidata:Q14874705
+    why: Mount Skook Davidson (2,382 m). Copernicus 2,374 m at Wikidata's point; 2,019 m at GeoNames', 2.0 km.
+  - key: wikidata:Q24829020
+    why: >-
+      Pikkelhuen (no height). GeoNames' point is rounded to whole minutes and on a slope (1,407 m; 1,715 m
+      within 400 m); Wikidata's is on a top of 1,917 m, 2.3 km away.
   - key: wikidata:Q21871356
     why: Große Steinwand (1,644 m). Copernicus 1,674 m at Wikidata's point, 1,349 m at GeoNames' (rounded).
   - key: wikidata:Q5003318

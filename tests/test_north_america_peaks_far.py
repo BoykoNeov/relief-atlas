@@ -67,3 +67,17 @@ def test_left_where_the_point_looks_copied(peaks):
     # Mount Cobb's Wikidata point is exactly Elkhorn Mountain's: not used, the peak stays at GeoNames'.
     [cobb] = by_wd["Q8527306"]
     assert cobb["coord"] == [-125.78622, 49.7496]
+
+
+def test_band_2_to_3_km(peaks):
+    by_wd, _ = peaks
+    # Pico Duarte, the Caribbean's highest: drawn at Natural Earth's point, on the summit; Wikidata's
+    # point is on Loma La Pelona, the neighbouring top.
+    [duarte] = by_wd["Q783742"]
+    assert duarte["coord"] == [-70.99808, 19.02288] and height(duarte) == 3101
+    # Aspen Mountain: GeoNames' US record lies at the ground's height of its point, 2.9 km from the summit.
+    [aspen] = by_wd["Q4807832"]
+    assert aspen["coord"] == [-106.81974, 39.15135]
+    # Mount Gandalf: Wikidata's point is 40 m from Mount Aragorn's; not used.
+    [gandalf] = by_wd["Q22431624"]
+    assert gandalf["coord"] == [-122.66941, 50.63303]
