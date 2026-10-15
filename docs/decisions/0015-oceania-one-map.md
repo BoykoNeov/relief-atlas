@@ -56,9 +56,12 @@ The build prints notes that some `name` entries in `peak_overrides.yaml` are "no
 
 **Tests:** `tests/test_oceania.py` (the roots, the focus land, the six groups under one top, Easter Island's range and peaks the same on both maps); the whole suite, 264 passed.
 
+**The opening view (owner's choice, 2026-10-15).** Framed on the whole top extent, Western Australia to Easter Island and Campbell Island to Hawaii, the globe was centred in the mid-Pacific (about 180°, 12° S), with Australia and New Guinea squashed near its western edge. The owner chose to open on the main land instead. `top_frame` in `regions.yaml` names the roots the top entry is framed on (Australia, New Guinea, Melanesia, New Zealand); `gmba.py` writes them on the top entry as `frame`, and the app spans those children, not all of them, for the top entry's extent (`loadRegion` in `app/src/data.ts`). A `top_frame` naming anything but some of several roots stops the build. Polynesia and Micronesia frame themselves when picked. Checked (dev server, headless Chrome) at 1280 × 720, 1600 × 950 and 2560 × 1440: the opening view shows Australia, New Guinea, New Zealand and the Melanesian arc to Fiji; picking the top entry from a close-up of Australia lands on the same view. The other maps write no `frame`, so their views are unchanged.
+
+Seen on the way, not fixed: a peak "Maungawhau / Mount Eden" (196 m; Mount Eden is a volcano in Auckland) is drawn on the Auckland Islands, 460 km south of New Zealand, and listed among their highest peaks.
+
 ## Not done in this stage
 
-- **The opening view.** Framed on the whole top extent, Western Australia to Easter Island and Campbell Island to Hawaii, the globe is centred in the mid-Pacific (about 180°, 12° S), and Australia and New Guinea lie squashed near its western edge. Framing the opening view on where the land is (Australia, New Guinea, New Zealand, Melanesia) would leave Hawaii and Easter Island at the edge or off it; held for the owner.
 - No hand review: duplicate peaks, peaks drawn away from their summit, Natural Earth's river links, terrain kinds and duplicates.
-- No rivers traced from HydroRIVERS; Natural Earth's Australia supplement not read.
+- No rivers traced from HydroRIVERS; Natural Earth's Australia supplement not read (the owner chose to review it in a later stage, as North America's).
 - The bbox is not sized by measuring views at several window sizes.

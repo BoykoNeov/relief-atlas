@@ -139,6 +139,8 @@ def text(v) -> str | None:
 def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict, gpd.GeoDataFrame]:
     """Return (index, outlines) for a region. Assigns internal IDs in `id_file`."""
     tops = roots(region)
+    if (stray := set(region.get("top_frame", [])) - set(tops)) or (region.get("top_frame") and len(tops) == 1):
+        raise ValueError(f"top_frame must name some of several gmba_root IDs: {sorted(stray) or region['top_frame']}")
     attrs = read_attributes(shp)
     inside = subtree(attrs, tops)
     excluded = [int(g) for g in region.get("gmba_exclude", [])]
@@ -228,6 +230,8 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "children": [internal[g] for g in by_size(tops)], "in_region": True, "children_complete": True,
             "countries": [], "facts": {}, "source_ids": {"gmba": None, "wikidata": None},
             "note": " ".join(region.get("top_note", "").split()),
+            # The roots the app frames the top entry on, where not all of them (Oceania, ADR 0015).
+            **({"frame": [internal[g] for g in by_size(frame)]} if (frame := region.get("top_frame")) else {}),
         })
 
     index = {

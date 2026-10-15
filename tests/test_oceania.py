@@ -70,6 +70,15 @@ def test_six_groups_under_one_top():
     assert top["name"] == "Oceania" and "New Guinea is shown whole" in top["note"]
     assert [by_id[c]["name"] for c in top["children"]] == [
         "New Guinea", "Australia", "New Zealand", "Melanesia", "Polynesia", "Micronesia"]
+    # The opening view frames the main land, not Hawaii and Easter Island too (owner's choice, ADR 0015).
+    assert [by_id[c]["name"] for c in top["frame"]] == ["New Guinea", "Australia", "New Zealand", "Melanesia"]
+
+
+def test_top_frame_only_names_some_of_several_roots():
+    with pytest.raises(ValueError, match="top_frame"):
+        gmba.build({**OCEANIA, "top_frame": [12156, 12120]})
+    with pytest.raises(ValueError, match="top_frame"):
+        gmba.build({**load_region("north_america"), "top_frame": [12159]})
 
 
 @pytest.mark.skipif(not all((OUT / r / "peaks.json").exists() for r in ("oceania", "south_america")),

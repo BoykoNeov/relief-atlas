@@ -5,6 +5,8 @@
 #              below them is extracted; their ancestors are kept too, for the breadcrumb. With a
 #              list, `top_name` names the entry that groups them in the drill-down, and
 #              `top_note` says in the panel what it groups; with one root, `top_note` goes on its panel.
+#              Optional `top_frame`: the roots the app frames the top entry on (the opening view), where
+#              not all of them (Oceania opens on its main land, ADR 0015).
 #   gmba_exclude: optional GMBA IDs left out with everything below them, and cut out of the
 #              region's ranges above them (gmba.py).
 #   mountains: optional `simplify_deg`: simplification tolerance per hierarchy level (level 1
@@ -475,6 +477,10 @@ regions:
     # Auckland and Campbell Islands), Polynesia (with Hawaii and Easter Island), Micronesia (with the
     # Ogasawara Islands). Owner's choices of 2026-10-15 (ADR 0015).
     gmba_root: [12156, 12755, 18831, 12532, 12892, 18830]
+    # The opening view frames Australia, New Guinea, Melanesia and New Zealand: framed on all six, with
+    # Hawaii and Easter Island, the globe was centred in the mid-Pacific and Australia lay at its edge
+    # (owner's choice, ADR 0015). Polynesia and Micronesia still frame themselves when picked.
+    top_frame: [12156, 12755, 18831, 12532]
     mountains:
       simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
     focus:

@@ -37,6 +37,9 @@ export interface Feature {
   source_ids: { gmba: number | null; wikidata: string | null };
   /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`); on a single top range too (ADR 0014). */
   note?: string;
+  /** The region's top entry only: the children its view is framed on, where not all of them (pipeline/regions.yaml
+   * `top_frame`; Oceania opens on its main land, not on Hawaii and Easter Island too, ADR 0015). */
+  frame?: string[];
   /** Map fill colour, label point and, for an elongated range, the middle line its name follows
    * (pipeline/features/display.py); only for ranges in the region. */
   display?: { fill: string; label: [number, number] | null; line: [number, number][] | null };
@@ -250,10 +253,10 @@ export async function loadRegion(region: string): Promise<Region> {
   for (const t of terrain.features) {
     if (t.range) terrainByRange.set(t.range, [...(terrainByRange.get(t.range) ?? []), t]);
   }
-  // An entry without an outline (the region's top entry) spans its children.
+  // An entry without an outline (the region's top entry) spans its children, or those it is framed on.
   for (const f of index.features) {
     if (bounds.has(f.id)) continue;
-    const parts = f.children.map((c) => bounds.get(c)).filter((b): b is Bbox => !!b);
+    const parts = (f.frame ?? f.children).map((c) => bounds.get(c)).filter((b): b is Bbox => !!b);
     if (parts.length) bounds.set(f.id, parts.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]),
       Math.max(a[2], b[2]), Math.max(a[3], b[3])]));
   }
