@@ -1425,6 +1425,76 @@ wikidata:
       Linked to the empty item Q7414617; the line above the previous one (they meet at 100.54 W
       26.54 N), the same river's upper course.
     checked: 2026-10-15
+  - ne_id: 1159139269
+    name: "South Flat River (Natural Earth's \"South Flat\", 21 km)"
+    wikidata: Q35313714
+    why: >
+      An unlinked line. South Flat River (Q35313714, 1 sitelinks), of the same name, has a
+      point 0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159107235002
+    name: "Flat River (Natural Earth's \"Flat\", a lake centreline, 3 km)"
+    wikidata: Q5457781
+    why: >
+      An unlinked line. Flat River (Q5457781, 2 sitelinks), of the same name, has a point 0.9
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159107225
+    name: "Northeast Cape Fear River (Natural Earth's \"Cape Fear\", 48 km)"
+    wikidata: Q7057844
+    why: >
+      The line linked to the Cape Fear is the Northeast Cape Fear River: it starts beside
+      Wikidata's Northeast Cape Fear point (Q7057844, 5 sitelinks, mouth the Cape Fear) and
+      runs south, east of the Cape Fear (drawn by Natural Earth's main file), to Wilmington.
+    checked: 2026-10-15
+  - ne_id: 1159138907
+    name: "Northeast Cape Fear River (Natural Earth's \"Cape Fear\", 108 km)"
+    wikidata: Q7057844
+    why: >
+      The lower part of the same line: the Northeast Cape Fear down to the Cape Fear at
+      Wilmington.
+    checked: 2026-10-15
+  - ne_id: 1159107623
+    name: "Rapidan River (Natural Earth's \"Rapidan\", 47 km)"
+    wikidata: Q1063025
+    why: >
+      Natural Earth links its Rapidan line to Q7294242, the Rapidan Dam Canal of the
+      Rappahannock Navigation (a canal, 2 sitelinks), whose point lies 1.2 km from the Rapidan
+      River's (Q1063025, 8 sitelinks, mouth the Rappahannock) at the line's lower end. The
+      line is the river, from the Blue Ridge east to the Rappahannock.
+    checked: 2026-10-15
+  - ne_id: 1159139677
+    name: "Rapidan River (Natural Earth's \"Rapidan\", 53 km)"
+    wikidata: Q1063025
+    why: >
+      The lower row of the same Rapidan line, down to the Rappahannock (traced), linked to the
+      canal item.
+    checked: 2026-10-15
+  - ne_id: 1159138851001
+    name: "North Oconee River (Natural Earth's \"Oconee\", 45 km)"
+    wikidata: Q131549765
+    why: >
+      Natural Earth links this line to the Oconee (Q851368), whose source point (where the
+      North and Middle Oconee meet, the Oconee's start, drawn by the main file) is the line's
+      lower end. The line runs up from there to 5.8 km of the North Oconee's source point: it
+      is the North Oconee River (Q131549765, 1 sitelink), whose mouth point lies 0.9 km from
+      the line's end.
+    checked: 2026-10-15
+  - ne_id: 1159138851002
+    name: "North Oconee River (Natural Earth's \"Oconee\", 28 km)"
+    wikidata: Q131549765
+    why: >
+      The lower row of the same line, ending 0.9 km from the North Oconee's mouth point.
+    checked: 2026-10-15
+  - ne_id: 1159140165
+    name: "East Branch Delaware River (Natural Earth's \"E.  Br.  Delaware\", 31 km)"
+    wikidata: Q5327909
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "E.  Br.  Delaware": the East Branch
+      Delaware River's upper course, from the Catskills to Margaretville (74.67 W 42.13 N);
+      Wikidata's East Branch Delaware River (Q5327909, 5 sitelinks, mouth the Delaware) has
+      its one point at Hancock, 55 km down the same river.
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -8634,6 +8704,62 @@ drop:
       Linked to the empty item Q7414617. The San Juan of Vancouver Island, ending at Port Renfrew; no
       San Juan item of the river snapshot lies near it. Held for the owner with the other wrong links
       of this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159107257
+    name: "Dan (40 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Dan River (Q1159151), whose Wikidata points lie 153 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159107153
+    name: "Ogeechee (43 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Ogeechee River (Q130012), whose Wikidata points lie 230 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159107169
+    name: "S.  Fk.  Edisto (31 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "S.  Fk.  Edisto" (the South Fork
+      Edisto); no item in the river snapshot. Held for the owner: the map would show Natural
+      Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159107887
+    name: "N. Fk. S. Br. Potomac (19 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "N. Fk. S. Br. Potomac" (the North Fork
+      South Branch Potomac); no item in the river snapshot. Held for the owner: the map would
+      show Natural Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159138715
+    name: "S.  Fk.  Edisto (77 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "S.  Fk.  Edisto"; no item in the river
+      snapshot. Held for the owner: the map would show Natural Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159139695
+    name: "S.  Fk.  Shenandoah (6 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "S.  Fk.  Shenandoah" (a 6 km piece
+      where the North and South rivers meet); no item in the river snapshot. Held for the
+      owner: the map would show Natural Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159139741
+    name: "N. Fk. S. Br. Potomac (61 km)"
+    held: owner
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "N. Fk. S. Br. Potomac"; no item in the
+      river snapshot. Held for the owner: the map would show Natural Earth's abbreviated name.
     checked: 2026-10-15
 
 
