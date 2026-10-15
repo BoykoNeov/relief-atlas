@@ -3567,3 +3567,242 @@ sources:
     bytes: 4454
     sha256: 058611bd968817d532cedeab6acaa055e882d365a88523df00e7917ad7a0f704
     fetched: 2026-10-07
+
+  # Oceania (ADR 0015): GeoNames dumps for the countries and territories with ranges; Indonesia, Japan,
+  # Chile and the United States were fetched for Asia, South America and North America.
+  geonames_as:
+    name: GeoNames country dump, American Samoa
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AS.zip
+    extract: true
+    bytes: 35222
+    sha256: bb5026b1603fd07d00dc7d0344f7c7e0bf4d4720f853e514e77ebdadd7ba6c8a
+    fetched: 2026-10-15
+
+  geonames_au:
+    name: GeoNames country dump, Australia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AU.zip
+    extract: true
+    bytes: 5745040
+    sha256: 1c64d1d15a5bb34bb4c38acd0b9e25ce008cfddaabfea20c2fb27f85633eb16d
+    fetched: 2026-10-15
+
+  geonames_fj:
+    name: GeoNames country dump, Fiji
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/FJ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/FJ.zip
+    extract: true
+    bytes: 458720
+    sha256: 464bfd4b050e0fe6f1f26f3bb400285125b82a57b02f2324829fea8d6a9280ac
+    fetched: 2026-10-15
+
+  geonames_fm:
+    name: GeoNames country dump, Federated States of Micronesia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/FM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/FM.zip
+    extract: true
+    bytes: 105084
+    sha256: ac1c06d58683e875c79e9d9f7948f8f9a965733a49a0888b41abc0b922488c84
+    fetched: 2026-10-15
+
+  geonames_gu:
+    name: GeoNames country dump, Guam
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/GU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/GU.zip
+    extract: true
+    bytes: 52950
+    sha256: 0d134f14e932bad8ad807c30a31cfb5915ec09675e7581059181bd3de544e909
+    fetched: 2026-10-15
+
+  geonames_mp:
+    name: GeoNames country dump, Northern Mariana Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/MP.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/MP.zip
+    extract: true
+    bytes: 46681
+    sha256: f60f139ae11c6721ba31d3bfe48b9991bf3b1b718ab20e99a837b93db1e7fdd9
+    fetched: 2026-10-15
+
+  geonames_nc:
+    name: GeoNames country dump, New Caledonia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NC.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NC.zip
+    extract: true
+    bytes: 144402
+    sha256: e4ba3a65cc80af27ba035a8ba9399cf759bae6eb1e1e1e36186edafedcfef125
+    fetched: 2026-10-15
+
+  geonames_nz:
+    name: GeoNames country dump, New Zealand
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/NZ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/NZ.zip
+    extract: true
+    bytes: 1434838
+    sha256: cec9d0e024185ffa05c35941cdf409ffa5b7a2c15295b7627d2f5f1f21de1092
+    fetched: 2026-10-15
+
+  geonames_pf:
+    name: GeoNames country dump, French Polynesia
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PF.zip
+    extract: true
+    bytes: 128908
+    sha256: 931b3f9e1aa90c40149060655aa3cb2b45f51cf083be3340359dc1e93806e2fc
+    fetched: 2026-10-15
+
+  geonames_pg:
+    name: GeoNames country dump, Papua New Guinea
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/PG.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/PG.zip
+    extract: true
+    bytes: 618836
+    sha256: f913f4190cff18a24cee2e8b8907d32ff8e5f73a2a7ad7921f4a8d8a97b1aecc
+    fetched: 2026-10-15
+
+  geonames_sb:
+    name: GeoNames country dump, Solomon Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/SB.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/SB.zip
+    extract: true
+    bytes: 263245
+    sha256: 1b95a0fa3ce5a37354c536a4fe90a119a1aa1f0c9b1f292e29f060a93ce70eb7
+    fetched: 2026-10-15
+
+  geonames_vu:
+    name: GeoNames country dump, Vanuatu
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/VU.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/VU.zip
+    extract: true
+    bytes: 135955
+    sha256: d1cb09d2f5b61d0e02233f949205cf72c67a1960846e80403412977b7df7c356
+    fetched: 2026-10-15
+
+  geonames_wf:
+    name: GeoNames country dump, Wallis and Futuna
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/WF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/WF.zip
+    extract: true
+    bytes: 23568
+    sha256: 6723b155570edd19400b16d66ce57dc851f2e23fb4038676abee7f52bea0203f
+    fetched: 2026-10-15
+
+  geonames_ws:
+    name: GeoNames country dump, Samoa
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/WS.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/WS.zip
+    extract: true
+    bytes: 38133
+    sha256: f5e5a8423cc57446358b00dff8335d74c0ff1b6d9b1d75329f3c096f9f7180ff
+    fetched: 2026-10-15
+
+  wikidata_peaks_oceania:
+    name: Wikidata mountains, summits and volcanoes in Oceania
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_peaks
+    path: wikidata/oceania/peaks.json
+    classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302]   # as wikidata_peaks_africa
+    # Oceania's countries and territories (Wikidata IDs from their ISO codes, P297), and the countries
+    # Wikidata gives islands' peaks instead: France (New Caledonia, French Polynesia, Wallis and Futuna),
+    # the United States (Hawaii, Guam, the Northern Marianas, American Samoa), Indonesia (New Guinea's
+    # west), Chile (Easter Island) and Japan (the Ogasawara Islands); those five by box (below).
+    countries: [Q408, Q664, Q691, Q712, Q685, Q686, Q683, Q678, Q710, Q702, Q709, Q695, Q697, Q672,
+                Q26988, Q34020, Q36823, Q31057, Q35672, Q33788, Q30971, Q35555, Q16641, Q16635, Q16644,
+                Q16645, Q142, Q30, Q252, Q298, Q17]
+    boxes:   # none across the 180th meridian (wikidata.py)
+      Q142: [[160, -30, 180, 0], [-180, -30, -130, 0]]
+      Q30: [[140, -20, 180, 30], [-180, -20, -150, 30]]
+      Q252: [[129, -11, 142, 1]]
+      Q298: [[-110, -28, -109, -26]]
+      Q17: [[139, 24, 143, 28]]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 6590953
+    sha256: d5cf1cdc94052f74bcaa44f2e1035c02fbe9cc67a2a4e4658e3330d6061a7b51
+    fetched: 2026-10-15
+
+  wikidata_rivers_oceania:
+    name: Wikidata rivers drawn on the Oceania map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/oceania/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 442221
+    sha256: 2b6f16aa9a34270364d129dcdbfb9c1256970ff37eb11863fed7853633df0cd8
+    fetched: 2026-10-15
+
+  wikidata_terrain_oceania:
+    name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Oceania
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_terrain
+    path: wikidata/oceania/terrain.json
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003, Q935277]   # as South America's
+    # As the peaks, but whole countries: the terrain build keeps only items on Oceania's land.
+    countries: [Q408, Q664, Q691, Q712, Q685, Q686, Q683, Q678, Q710, Q702, Q709, Q695, Q697, Q672,
+                Q26988, Q34020, Q36823, Q31057, Q35672, Q33788, Q30971, Q35555, Q16641, Q16635, Q16644,
+                Q16645, Q142, Q30, Q252, Q298, Q17]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 947885
+    sha256: bf5fb82b28fd0d63a771371f4f1da5fc0bef5fc6c402fb02f1c1d80020ab515f
+    fetched: 2026-10-15

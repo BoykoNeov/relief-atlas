@@ -191,28 +191,27 @@ h2 {
   padding: 12px 4px;
 }
 
-/* Africa / Asia. */
+/* The continents, two rows of three (ADR 0015): the 1px gaps show the line colour between buttons. */
 .region-switch {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
   margin: 4px 4px 14px;
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: hidden;
+  background: var(--line);
 }
 
 .region-switch .option {
-  flex: 1;
   padding: 5px 0;
   border: 0;
-  background: none;
+  background: var(--ground);
   color: var(--muted);
   font: inherit;
+  line-height: 1.25;
   text-align: center;
   cursor: pointer;
-}
-
-.region-switch .option + .option {
-  border-left: 1px solid var(--line);
 }
 
 .region-switch .option:hover {

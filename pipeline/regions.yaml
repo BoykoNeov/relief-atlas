@@ -143,15 +143,18 @@ regions:
       Asia: it files Asia's ranges in eight groups under Eurasia, Cyprus under Europe, the Andaman and
       Nicobar Islands and Socotra under the Indian Ocean, the Kuril Islands under the Pacific, and
       Severnaya Zemlya and Wrangel Island under the Arctic Ocean. It also files New Guinea under
-      South-East Asia; New Guinea is left out here, for a later map of Oceania. The Urals and the
+      South-East Asia; New Guinea is left out here, and is on the Oceania map. The Urals and the
       Caucasus are shown whole, though the usual line between Europe and Asia runs along them. The
       Commander Islands, which GMBA files at the end of the Aleutian arc under North America, are on
-      this map too.
+      this map too, and so is Kita-Iō-jima in Japan's Ogasawara Islands, which GMBA files under
+      Micronesia (also on the Oceania map).
     # Central Asia, East Asia, South-East Asia, South Siberian Mountains, Eastern Siberian Mountains,
     # Western Asia, South Asia, Central and Northern Siberian Mountains (with the Urals), then the
     # islands filed elsewhere: Cyprus, Andaman and Nicobar Islands, Kuril Islands, Severnaya Zemlya,
-    # Wrangel Island, Socotra Archipelago, and the Commander Islands (on both maps, owner's choice, ADR 0014).
-    gmba_root: [12540, 12863, 12865, 12405, 12410, 12866, 12864, 18574, 12887, 14295, 19168, 18063, 20732, 18876, 15795]
+    # Wrangel Island, Socotra Archipelago, the Commander Islands (on both maps, owner's choice, ADR 0014)
+    # and GMBA's "Ogasawara Islands" (Kita-Iō-jima; on both maps, as the Commander Islands, ADR 0015).
+    gmba_root: [12540, 12863, 12865, 12405, 12410, 12866, 12864, 18574, 12887, 14295, 19168, 18063, 20732, 18876, 15795,
+                18941]
     gmba_exclude: [12755]   # New Guinea, with Raja Ampat and the Schouten Islands
     mountains:
       simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
@@ -315,6 +318,8 @@ regions:
       Tobago under North America's Caribbean islands, the Galápagos, Juan Fernández and Desventuradas
       Islands under the Pacific, Easter Island under Polynesia, and the Falklands and South Georgia
       under the Atlantic. The Darién highlands are shown whole, though part of them lies in Panama.
+      The Darién highlands and Trinidad and Tobago are also on the North America map, Easter Island on
+      the Oceania map.
     # South America, Darién Isthmus Highlands, Trinidad, Tobago, Eastern Pacific Islands (Galápagos,
     # Juan Fernández, Desventuradas), Easter Island, Falkland Islands, South Georgia.
     gmba_root: [12161, 17783, 14610, 14609, 19028, 18782, 18899, 14273]
@@ -383,7 +388,7 @@ regions:
       mountain inventory used here (GMBA v2) does. The Darién highlands on the border with Colombia, and
       Trinidad and Tobago, are also on the South America map. The Aleutian arc is shown whole, to the
       Commander Islands, which are Russian and also on the Asia map. Hawaii, which GMBA files under
-      Polynesia, is left for a later map of Oceania.
+      Polynesia, is on the Oceania map.
     # GMBA's North America: the American Cordillera (with the Aleutians and the Commander Islands), the
     # Appalachians, the plains' uplands, the Arctic islands with Greenland, Central America's Cordillera
     # (with the Darién highlands) and the Caribbean islands (with Trinidad and Tobago).
@@ -450,6 +455,73 @@ regions:
         the Central Valley of California, the Valley of Mexico, Monument Valley). Small dry lakes are shown
         only where Natural Earth outlines them. A feature shown only by its location needs an article in
         at least one Wikipedia.
+    basemap:
+      min_zoom: 1
+      max_zoom: 6
+
+  # Oceania, one map (ADR 0015). Stage 1: every source at continent scale, no new hand review yet;
+  # the reviewed fixes of the other regions apply where they reach (overrides, gap-fill rivers).
+  oceania:
+    name: Oceania
+    # Not GMBA's own "Oceania" group (12160), whose five groups are roots here beside New Guinea.
+    top_name: Oceania
+    top_note: >
+      Groups the mountains of Australia, New Zealand and the Pacific islands, as the mountain inventory
+      used here (GMBA v2) does, with New Guinea, which it files under South-East Asia. New Guinea is
+      shown whole, with its Indonesian half. Hawaii is on this map, not North America's. Easter Island
+      is also on the South America map, and Kita-Iō-jima in the Ogasawara Islands, which are Japanese,
+      on the Asia map.
+    # Australia, New Guinea (with Raja Ampat and the Schouten Islands), Melanesia, New Zealand (with the
+    # Auckland and Campbell Islands), Polynesia (with Hawaii and Easter Island), Micronesia (with the
+    # Ogasawara Islands). Owner's choices of 2026-10-15 (ADR 0015).
+    gmba_root: [12156, 12755, 18831, 12532, 12892, 18830]
+    mountains:
+      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+    focus:
+      countries: ne_10m_admin_0_countries
+      continent: Oceania
+      provinces:
+        # Indonesia's half of New Guinea, with Raja Ampat (Natural Earth's Papua and Papua Barat).
+        - source: ne_10m_admin_1
+          admin: Indonesia
+          iso: [ID-PA, ID-PB]
+        # Hawaii, which Natural Earth counts with the United States (in North America).
+        - source: ne_10m_admin_1
+          admin: United States of America
+          iso: [US-HI]
+        # The US Pacific atolls (Midway, Wake, Johnston, Palmyra, Baker, Howland, Jarvis), not Navassa.
+        - source: ne_10m_admin_1
+          admin: United States Minor Outlying Islands
+          iso: [UM-71, UM-79, UM-67, UM-95, UM-81, UM-84, UM-86]
+      # Easter Island (Chile) and GMBA's "Ogasawara Islands", whose outline is Kita-Iō-jima in the Volcano
+      # Islands (Japan's Tokyo prefecture): the land under their ranges.
+      islands: [18782, 18941]
+    bbox: [112.0, -56.0, -105.0, 30.0]   # Western Australia 112.9 E .. Easter Island 109.4 W (across 180), Macquarie Island 54.8 S .. Midway 28.2 N
+    peaks:
+      geonames: [geonames_as, geonames_au, geonames_cl, geonames_fj, geonames_fm, geonames_gu, geonames_id,
+                 geonames_jp, geonames_mp, geonames_nc, geonames_nz, geonames_pf, geonames_pg, geonames_sb,
+                 geonames_us, geonames_vu, geonames_wf, geonames_ws]
+      wikidata: wikidata_peaks_oceania
+      natural_earth: ne_10m_elevation_points
+      note: >
+        Peaks in Oceania have not been checked by hand yet: a peak may appear twice (a massif next to
+        its own summit, one peak under two names), and some may be drawn away from their summit.
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers_oceania
+      zoom_shift: 2
+      note: >
+        Rivers come from Natural Earth's small-scale map, not yet checked by hand. Rivers it lacks are
+        not drawn yet.
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
+      wikidata: wikidata_terrain_oceania
+      min_wikipedias: 1
+      note: >
+        Plains, plateaus and deserts in Oceania have not been checked by hand yet. Small dry lakes are
+        shown only where Natural Earth outlines them. A feature shown only by its location needs an
+        article in at least one Wikipedia.
     basemap:
       min_zoom: 1
       max_zoom: 6
