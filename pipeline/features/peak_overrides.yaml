@@ -16,6 +16,58 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - keys: [wikidata:Q1587016, geonames:5759253]
+    why: >-
+      Hart Mountain (Oregon, 2,444 m) and Warner Peak, its summit (2,442 m; GeoNames lists Hart Mountain
+      among its names): Wikidata's point is 52 m from Warner Peak's (Copernicus 2,443 m). The peak was drawn
+      at GeoNames' Hart Mountain (2,330 m), 7.5 km south; it is now drawn at Warner Peak.
+  - keys: [wikidata:Q7653975, geonames:5547923]
+    why: >-
+      Swasey Mountain (2,948 m) and Swasey Peak, its summit (GeoNames, 2,922 m): Wikidata's point is 11 m
+      from it (Copernicus 2,943 m). The peak was drawn at GeoNames' Swasey Mountain (2,370 m; 2,431 m
+      within 400 m), 7.0 km north; it is now drawn at Swasey Peak.
+  - keys: [wikidata:Q24878749, geonames:11545398]
+    why: >-
+      Morne Bel-Air (Guadeloupe, 380 m): GeoNames' Morne Bel-Air at Wikidata's point (3 m; Copernicus
+      391 m within 400 m). The item was linked to another Morne Bel-Air (cut below).
+  - keys: [wikidata:Q16951722, geonames:5928039]
+    why: >-
+      Cornice Peak in the Rockies: Wikidata's point is 311 m from GeoNames' Cornice Peak (2,824 m;
+      Copernicus 2,791 m). The item was linked to a Cornice Peak in the Kitimat Ranges, 658 km away (cut
+      below).
+  - keys: [wikidata:Q7312826, geonames:5836413]
+    why: >-
+      Rendezvous Mountain (Teton Range) and Rendezvous Peak, its highest point (3,331 m; English Wikipedia).
+      The mountain's item was drawn at GeoNames' Rendezvous Mountain, at exactly Rendezvous Peak's point
+      (Copernicus 3,324 m within 400 m): two peaks at one point. Wikidata's point for the mountain is its
+      North Peak, the tram top (3,185 m), 4.3 km north-east.
+  - keys: [wikidata:Q22427281, geonames:5844888]
+    why: >-
+      Mount Duff (2,198 m) on the Alaska-Yukon border, listed by both sides: Canada's record (no height) and
+      the United States' (2,008 m, with its bot item), 1.4 km apart. Wikidata's point is 44 m from the US
+      record, which is on the summit (Copernicus 2,163 m within 400 m); the Canadian point is 1.4 km off
+      (2,086 m). Drawn at the US record.
+  - keys: [wikidata:Q22414134, geonames:5844442]
+    why: >-
+      Mount Armour (2,674 m) on the Alaska-Yukon border, listed by both sides: the US record (2,667 m, with
+      its bot item) is 388 m from Wikidata's point and on the summit (Copernicus 2,647 m); Canada's record (no
+      height) is 1.1 km off it (1,955 m). Drawn at the US record.
+  - keys: [wikidata:Q22442469, geonames:5844915]
+    why: >-
+      Mount Lodge (3,215 m) on the Alaska-British Columbia border, listed by both sides: the US record
+      (3,038 m) is 214 m from Wikidata's point and on the summit (Copernicus 3,168 m within 400 m); Canada's
+      record (no height) is 1.0 km off it (2,659 m). Drawn at the US record.
+  - keys: [wikidata:Q8530583, geonames:6148073]
+    why: >-
+      Mount Fraser (3,313 m) and Simon Peak, its highest summit (3,322 m): Wikidata's point for the mountain
+      is 41 m from Simon Peak's record (Copernicus 3,288 m within 400 m). The mountain was drawn at GeoNames'
+      Mount Fraser, 1.3 km off (3,189 m). Drawn at Simon Peak, as Katahdin with Baxter Peak.
+  - keys: [wikidata:Q22414631, geonames:5844494]
+    why: >-
+      Mount Aylesworth (2,830 m) on the Alaska-British Columbia border, listed by both sides: once drawn at
+      Wikidata's point (draw_at below), it stood 142 m from the US record (2,592 m, with its bot item), on the
+      same top (Copernicus 2,760 m within 400 m of Wikidata's point).
   - keys: [geonames:2476470, wikidata:Q117076100]
     why: >-
       Ras Timedouine (GeoNames, 2,305 m) is the summit of Akouker (Wikidata, 2,305 m) in the
@@ -18301,6 +18353,19 @@ not_a_peak:
 # (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
 # feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
 not_same_peak:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - keys: [wikidata:Q7196306, geonames:5309156]
+    why: >-
+      Pinnacle Peak by Scottsdale (966 m; Copernicus 921 m at its point) is linked to a Pinnacle Peak in
+      the Organ Pipe area, 180 km away (758 m; Copernicus 762 m there).
+  - keys: [wikidata:Q24878749, geonames:3579711]
+    why: >-
+      Morne Bel-Air (380 m) is linked to another Morne Bel-Air (other name Morne Merwart), 16.6 km north
+      on a top of 1,153 m.
+  - keys: [wikidata:Q16951722, geonames:5928040]
+    why: >-
+      Cornice Peak in the Rockies is linked to a Cornice Peak in the Kitimat Ranges, 658 km away
+      (Copernicus 2,072 m there), with its own Wikidata item (Q16951717).
   - keys: [wikidata:Q545768, geonames:256874, geonames:10972722]
     why: >-
       Mytikas, Olympus's summit, is linked to two hills called Mýtikas near Athens, 229 and 236 km
@@ -20767,6 +20832,903 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - key: wikidata:Q7333834
+    why: >-
+      Rigny Bjerg (2,734 m). Copernicus 2,750 m within 400 m of Wikidata's point; 1,431 m at GeoNames'
+      (2,385 m), 23.3 km east.
+  - key: wikidata:Q5416152
+    why: Eve Cone (1,702 m). Copernicus 1,737 m at Wikidata's point; 814 m at GeoNames', 18.9 km north.
+  - key: wikidata:Q7054076
+    why: >-
+      North Bastion Mountain (2,696 m). Copernicus 2,650 m at Wikidata's point; 1,659 m at GeoNames',
+      9.2 km south.
+  - key: wikidata:Q2335876
+    why: >-
+      Steens Mountain (2,956 m), the range's highest point. Copernicus 2,965 m at Wikidata's point;
+      2,629 m at GeoNames' (2,360 m), 5.6 km north.
+  - key: wikidata:Q1055875
+    why: >-
+      Cerro Las Minas (2,849 m), Honduras's highest point. Copernicus 2,865 m at Wikidata's point;
+      2,150 m at GeoNames' (rounded to whole minutes), 3.7 km east.
+  - key: wikidata:Q22577650
+    why: Protection Mountain (2,972 m). Copernicus 2,996 m at Wikidata's point; 2,846 m at GeoNames', 3.6 km.
+  - key: wikidata:Q22483777
+    why: The Dome (3,460 m), by Mount Robson. Copernicus 3,450 m at Wikidata's point; 2,330 m at GeoNames', 3.1 km.
+  - key: wikidata:Q4973033
+    why: >-
+      Brodie Mountain (799 m). Copernicus 797 m at Wikidata's point; 667 m at GeoNames' Brodie Mountain
+      (656 m), 6.5 km north.
+  - key: wikidata:Q22553439
+    why: >-
+      Mount Shackleton (3,327 m), off at both points; Wikidata's 252 m nearer: Copernicus 3,248 m there,
+      2,996 m at GeoNames' (no height), 6.0 km east.
+  - key: wikidata:Q27769182
+    why: >-
+      Cerro Gordo (1,950 m), off at both points; Wikidata's 364 m nearer: Copernicus 1,871 m there,
+      1,507 m at GeoNames' (which gives 1,950 m), 5.6 km.
+  - key: wikidata:Q3467801
+    why: >-
+      Hayes Volcano (2,788 m), off at both points; Wikidata's 147 m nearer: Copernicus 2,972 m there,
+      2,457 m at GeoNames' (2,156 m), 5.0 km.
+  - key: wikidata:Q27789435
+    why: >-
+      Cerro Chaveta (320 m), off at both points; Wikidata's nearer: Copernicus 411 m there, 1,050 m at
+      GeoNames' Piedra de Chaveta (320 m), 4.2 km.
+  - key: wikidata:Q24843004
+    why: >-
+      Quassussuaq, by Nuuk (no height). GeoNames' point, rounded to whole minutes, lies in the sea 48.8 km
+      east (Copernicus 0 m within 400 m); Wikidata's is on a top of 437 m.
+  - key: ne:1159108139
+    why: >-
+      Pico Duarte (3,101 m), the Caribbean's highest point. Natural Earth's point is on the summit
+      (Copernicus 3,093 m within 400 m; English Wikipedia's point lies 30 m from it). GeoNames' point is
+      2.3 km off it (2,736 m); Wikidata's lies 68 m from Loma La Pelona's records, the neighbouring summit.
+  - key: wikidata:Q4807832
+    why: >-
+      Aspen Mountain (3,417 m). Copernicus 3,440 m at Wikidata's point; 3,004 m at GeoNames' Aspen Mountain
+      (2,963 m, a US record whose height is the ground's at its point), 2.9 km north.
+  - key: wikidata:Q14874700
+    why: Mount Gunanoot (2,149 m). Copernicus 2,134 m at Wikidata's point; 1,980 m at GeoNames', 2.8 km.
+  - key: wikidata:Q24828753
+    why: >-
+      Nina Bang Mountain (815 m), off at both points; Wikidata's 140 m nearer: Copernicus 906 m there, 584 m at
+      GeoNames' Nina Bang Bjerg (rounded to whole minutes), 2.7 km.
+  - key: wikidata:Q8523359
+    why: Iceberg Peak (1,982 m). Copernicus 1,974 m at Wikidata's point; 1,747 m at GeoNames', 2.5 km.
+  - key: wikidata:Q1858241
+    why: >-
+      Casper Mountain (2,478 m). Copernicus 2,480 m at Wikidata's point; 2,406 m at GeoNames' Casper Mountain
+      (2,390 m, the ground's height at its point), 2.3 km.
+  - key: wikidata:Q4748134
+    why: >-
+      Ampersand Mountain (1,022 m). Copernicus 1,017 m at Wikidata's point; 651 m at GeoNames' (541 m), 2.3 km.
+  - key: wikidata:Q5741835
+    why: Hermitage Peak (2,313 m). Copernicus 2,299 m at Wikidata's point; 2,194 m at GeoNames', 2.3 km.
+  - key: wikidata:Q6379938
+    why: Kawdy Mountain (1,936 m). Copernicus 1,927 m at Wikidata's point; 1,757 m at GeoNames', 2.2 km.
+  - key: wikidata:Q8528720
+    why: >-
+      Haugan Mountain (1,575 m). Copernicus 1,583 m at Wikidata's point; 1,469 m at GeoNames' Haugan Mountain
+      (1,452 m, the ground's height at its point), 2.2 km.
+  - key: wikidata:Q1537774
+    why: Volcán Mombacho (1,345 m). Copernicus 1,346 m at Wikidata's point; 1,219 m at GeoNames', 2.2 km.
+  - key: wikidata:Q7278606
+    why: Rabbit Mountain (2,090 m). Copernicus 2,081 m at Wikidata's point; 1,988 m at GeoNames', 2.1 km.
+  - key: wikidata:Q7489871
+    why: >-
+      Sharktooth Mountain (2,668 m), off at both points; Wikidata's 282 m nearer: Copernicus 2,495 m there,
+      2,213 m at GeoNames', 2.0 km.
+  - key: wikidata:Q27769742
+    why: Cerro El Azafran (1,650 m). Copernicus 1,622 m at Wikidata's point; 1,581 m at GeoNames', 2.0 km.
+  - key: wikidata:Q22413095
+    why: >-
+      Mount Alexandra (3,401 m). Copernicus 3,362 m at Wikidata's point (where its second GeoNames record
+      and second item also stand); 2,713 m at the GeoNames record drawn before, 2.0 km east.
+  - key: wikidata:Q22649723
+    why: Grisette Mountain (2,620 m). Copernicus 2,592 m at Wikidata's point; 2,189 m at GeoNames', 2.0 km.
+  - key: wikidata:Q14874705
+    why: Mount Skook Davidson (2,382 m). Copernicus 2,374 m at Wikidata's point; 2,019 m at GeoNames', 2.0 km.
+  - key: wikidata:Q24829020
+    why: >-
+      Pikkelhuen (no height). GeoNames' point is rounded to whole minutes and on a slope (1,407 m; 1,715 m
+      within 400 m); Wikidata's is on a top of 1,917 m, 2.3 km away.
+  - key: wikidata:Q3042754
+    why: >-
+      Tecapa (1,593 m). Copernicus 1,602 m at Wikidata's point; 1,442 m at GeoNames' Volcán de Tecapa (rounded
+      to whole minutes), 2.0 km.
+  - key: wikidata:Q3603053
+    why: >-
+      Aammangaaq (629 m). Copernicus 634 m at Wikidata's point; 375 m at GeoNames' Amangaaq (rounded to whole
+      minutes), 2.0 km.
+  - key: wikidata:Q1752870
+    why: >-
+      Volcán Tacaná (4,064 m). Copernicus 4,085 m at Wikidata's point; 3,165 m at GeoNames' (4,110 m) (rounded
+      to whole minutes), 2.0 km.
+  - key: wikidata:Q26227360
+    why: Morne Chien (302 m). Copernicus 321 m at Wikidata's point; 482 m at GeoNames', 1.9 km.
+  - key: wikidata:Q6920585
+    why: >-
+      Mount Elden (2,835 m). Copernicus 2,834 m at Wikidata's point; 2,765 m at GeoNames' Elden Mountain
+      (2,612 m), 1.9 km.
+  - key: wikidata:Q19461714
+    why: Fawnie Nose (1,933 m). Copernicus 1,927 m at Wikidata's point; 1,720 m at GeoNames', 1.9 km.
+  - key: wikidata:Q24828770
+    why: >-
+      Niviarsiat (1,300 m). Copernicus 1,321 m at Wikidata's point; 1,122 m at GeoNames' (rounded to whole
+      minutes), 1.9 km.
+  - key: wikidata:Q22562854
+    why: Sentinel Mountain (2,591 m). Copernicus 2,591 m at Wikidata's point; 1,832 m at GeoNames', 1.9 km.
+  - key: wikidata:Q22457057
+    why: Centre Mountain (2,700 m). Copernicus 2,688 m at Wikidata's point; 2,358 m at GeoNames', 1.8 km.
+  - key: wikidata:Q4016621
+    why: >-
+      Great Sitkin Volcano (1,740 m). Copernicus 1,736 m at Wikidata's point; 1,419 m at GeoNames' (1,336 m)
+      (rounded to whole minutes), 1.7 km.
+  - key: wikidata:Q7353848
+    why: Roche à Bosche (2,148 m). Copernicus 2,109 m at Wikidata's point; 1,402 m at GeoNames', 1.7 km.
+  - key: wikidata:Q8527819
+    why: Powder Mountain (2,347 m). Copernicus 2,352 m at Wikidata's point; 2,182 m at GeoNames', 1.7 km.
+  - key: wikidata:Q22413423
+    why: Mount Amery (3,329 m). Copernicus 3,303 m at Wikidata's point; 2,494 m at GeoNames', 1.7 km.
+  - key: wikidata:Q6822187
+    why: Meszah Peak (2,166 m). Copernicus 2,161 m at Wikidata's point; 1,947 m at GeoNames', 1.7 km.
+  - key: wikidata:Q25683
+    why: Crowfoot Mountain (3,055 m). Copernicus 3,048 m at Wikidata's point; 2,940 m at GeoNames', 1.6 km.
+  - key: wikidata:Q6923210
+    why: >-
+      Mount Richard Bennett (3,190 m). Copernicus 3,179 m at Wikidata's point; 2,868 m at GeoNames', 1.6 km.
+  - key: wikidata:Q6922278
+    why: Mount Morkill (2,267 m). Copernicus 2,254 m at Wikidata's point; 2,042 m at GeoNames', 1.6 km.
+  - key: wikidata:Q7079782
+    why: Og Mountain (2,863 m). Copernicus 2,841 m at Wikidata's point; 2,385 m at GeoNames', 1.6 km.
+  - key: wikidata:Q6921950
+    why: Mount Mackenzie King (3,234 m). Copernicus 3,213 m at Wikidata's point; 3,047 m at GeoNames', 1.6 km.
+  - key: wikidata:Q6921113
+    why: Mount Heber (1,683 m). Copernicus 1,678 m at Wikidata's point; 1,543 m at GeoNames', 1.6 km.
+  - key: wikidata:Q22620218
+    why: Pulsatilla Mountain (3,035 m). Copernicus 3,053 m at Wikidata's point; 2,825 m at GeoNames', 1.6 km.
+  - key: wikidata:Q5457814
+    why: >-
+      Flat Top Mountain (3,768 m). Copernicus 3,766 m at Wikidata's point; 3,594 m at GeoNames' (3,554 m), 1.5
+      km.
+  - key: wikidata:Q4927154
+    why: Block Mountain (2,935 m). Copernicus 2,938 m at Wikidata's point; 2,755 m at GeoNames', 1.5 km.
+  - key: wikidata:Q6923700
+    why: >-
+      Mount Sir Mackenzie Bowell (3,301 m). Copernicus 3,289 m at Wikidata's point; 2,917 m at GeoNames', 1.5
+      km.
+  - key: wikidata:Q8025008
+    why: >-
+      Winfield Peak (3,988 m). Copernicus 3,979 m at Wikidata's point; 3,558 m at GeoNames' (3,359 m), 1.5 km.
+  - key: wikidata:Q24823577
+    why: >-
+      Devil's Castle (1,303 m). Copernicus 1,319 m at Wikidata's point; 724 m at GeoNames' Teufelsschloss
+      (rounded to whole minutes), 1.5 km.
+  - key: wikidata:Q6922392
+    why: Mount Nesselrode (2,474 m). Copernicus 2,444 m at Wikidata's point; 2,188 m at GeoNames', 1.5 km.
+  - key: wikidata:Q7521128
+    why: Simpson Peak (2,170 m). Copernicus 2,138 m at Wikidata's point; 1,987 m at GeoNames', 1.5 km.
+  - key: wikidata:Q6921860
+    why: Mount Lloyd George (2,938 m). Copernicus 2,907 m at Wikidata's point; 2,601 m at GeoNames', 1.5 km.
+  - key: wikidata:Q947447
+    why: >-
+      Mont Forel (3,383 m). Copernicus 3,395 m at Wikidata's point; 3,223 m at GeoNames' (rounded to whole
+      minutes), 1.5 km.
+  - key: wikidata:Q8031761
+    why: Wonder Peak (2,850 m). Copernicus 2,834 m at Wikidata's point; 2,565 m at GeoNames', 1.4 km.
+  - key: wikidata:Q842987
+    why: Sulphur Mountain (2,451 m). Copernicus 2,454 m at Wikidata's point; 2,377 m at GeoNames', 1.4 km.
+  - key: wikidata:Q6923459
+    why: Mount Sanford (1,827 m). Copernicus 1,817 m at Wikidata's point; 1,614 m at GeoNames', 1.4 km.
+  - key: wikidata:Q20707826
+    why: Nation Mountain (1,884 m). Copernicus 1,879 m at Wikidata's point; 1,586 m at GeoNames', 1.4 km.
+  - key: wikidata:Q22560936
+    why: Little Matterhorn (720 m). Copernicus 738 m at Wikidata's point; 303 m at GeoNames', 1.4 km.
+  - key: wikidata:Q24810239
+    why: >-
+      Payer Peak (1,979 m). Copernicus 2,007 m at Wikidata's point; 1,835 m at GeoNames' Payer Tinde (rounded
+      to whole minutes), 1.4 km.
+  - key: wikidata:Q3321713
+    why: Mount Brewster (2,859 m). Copernicus 2,835 m at Wikidata's point; 2,479 m at GeoNames', 1.4 km.
+  - key: wikidata:Q22490201
+    why: Chetamon Mountain (2,606 m). Copernicus 2,563 m at Wikidata's point; 2,141 m at GeoNames', 1.3 km.
+  - key: wikidata:Q7839889
+    why: Triad Peak (3,058 m). Copernicus 3,049 m at Wikidata's point; 2,706 m at GeoNames', 1.3 km.
+  - key: wikidata:Q6921220
+    why: Mount Holcroft (2,734 m). Copernicus 2,693 m at Wikidata's point; 2,674 m at GeoNames', 1.3 km.
+  - key: wikidata:Q22539311
+    why: Monkhead Mountain (1,140 m). Copernicus 1,154 m at Wikidata's point; 818 m at GeoNames', 1.3 km.
+  - key: wikidata:Q6920467
+    why: Mount Donner (1,802 m). Copernicus 1,770 m at Wikidata's point; 1,429 m at GeoNames', 1.3 km.
+  - key: wikidata:Q4752671
+    why: Anchor Cone (647 m). Copernicus 645 m at Wikidata's point; 579 m at GeoNames', 1.3 km.
+  - key: wikidata:Q1734081
+    why: Karmutzen Mountain (1,433 m). Copernicus 1,431 m at Wikidata's point; 1,306 m at GeoNames', 1.3 km.
+  - key: wikidata:Q6924265
+    why: Mount Unwin (3,268 m). Copernicus 3,257 m at Wikidata's point; 2,652 m at GeoNames', 1.3 km.
+  - key: wikidata:Q5163474
+    why: Constable Peak (2,824 m). Copernicus 2,786 m at Wikidata's point; 2,378 m at GeoNames', 1.3 km.
+  - key: wikidata:Q23746495
+    why: >-
+      Cerro Adams (447 m). Copernicus 453 m at Wikidata's point; 382 m at GeoNames' (rounded to whole
+      minutes), 1.3 km.
+  - key: wikidata:Q22638955
+    why: Ghost Mountain (3,203 m). Copernicus 3,182 m at Wikidata's point; 2,907 m at GeoNames', 1.3 km.
+  - key: wikidata:Q22418296
+    why: Angle Peak (2,910 m). Copernicus 2,863 m at Wikidata's point; 2,583 m at GeoNames', 1.3 km.
+  - key: wikidata:Q22442148
+    why: Mount Lewis Cass (1,842 m). Copernicus 1,802 m at Wikidata's point; 2,025 m at GeoNames', 1.3 km.
+  - key: wikidata:Q4285549
+    why: Mount Peck (2,807 m). Copernicus 2,797 m at Wikidata's point; 2,704 m at GeoNames', 1.3 km.
+  - key: wikidata:Q22584509
+    why: Rearguard Mountain (2,744 m). Copernicus 2,734 m at Wikidata's point; 2,532 m at GeoNames', 1.3 km.
+  - key: wikidata:Q22555621
+    why: Mount Tekarra (2,694 m). Copernicus 2,682 m at Wikidata's point; 2,299 m at GeoNames', 1.3 km.
+  - key: wikidata:Q4916437
+    why: Birkenhead Peak (2,506 m). Copernicus 2,502 m at Wikidata's point; 2,058 m at GeoNames', 1.3 km.
+  - key: wikidata:Q7353850
+    why: >-
+      Roche à Perdrix (2,134 m). Copernicus 2,131 m at Wikidata's point; 1,687 m at GeoNames' (2,135 m), 1.3
+      km.
+  - key: wikidata:Q7252821
+    why: Prow Mountain (2,858 m). Copernicus 2,835 m at Wikidata's point; 2,017 m at GeoNames', 1.3 km.
+  - key: wikidata:Q7263265
+    why: >-
+      Pyramid Mountain (1,094 m). Copernicus 1,097 m at Wikidata's point; 853 m at GeoNames' (1,103 m), 1.2
+      km.
+  - key: wikidata:Q6935422
+    why: Mumm Peak (2,964 m). Copernicus 2,917 m at Wikidata's point; 2,502 m at GeoNames', 1.2 km.
+  - key: wikidata:Q8522343
+    why: >-
+      Mount Stanley Baldwin (3,256 m). Copernicus 3,212 m at Wikidata's point; 3,058 m at GeoNames', 1.2 km.
+  - key: wikidata:Q1950362
+    why: >-
+      Mount Akutan (1,303 m). Copernicus 1,276 m at Wikidata's point; 1,102 m at GeoNames' Akutan Peak (1,100
+      m) (rounded to whole minutes), 1.2 km.
+  - key: wikidata:Q49051861
+    why: Mount Angayukaqsraq (1,362 m). Copernicus 1,410 m at Wikidata's point; 1,437 m at GeoNames', 1.2 km.
+  - key: wikidata:Q22353573
+    why: Icecap Peak (2,794 m). Copernicus 2,786 m at Wikidata's point; 2,617 m at GeoNames', 1.2 km.
+  - key: wikidata:Q3321701
+    why: Mount Blakiston (2,910 m). Copernicus 2,927 m at Wikidata's point; 2,438 m at GeoNames', 1.2 km.
+  - key: wikidata:Q7530062
+    why: Sirdar Mountain (2,804 m). Copernicus 2,789 m at Wikidata's point; 2,597 m at GeoNames', 1.2 km.
+  - key: wikidata:Q6924427
+    why: Mount Vic (3,005 m). Copernicus 2,985 m at Wikidata's point; 2,787 m at GeoNames', 1.2 km.
+  - key: wikidata:Q3010605
+    why: Opal Cone (1,736 m). Copernicus 1,714 m at Wikidata's point; 1,603 m at GeoNames', 1.2 km.
+  - key: wikidata:Q7425861
+    why: Satah Mountain (1,921 m). Copernicus 1,916 m at Wikidata's point; 1,825 m at GeoNames', 1.2 km.
+  - key: wikidata:Q3499928
+    why: Stoyoma Mountain (2,267 m). Copernicus 2,270 m at Wikidata's point; 2,040 m at GeoNames', 1.2 km.
+  - key: wikidata:Q4953335
+    why: Brachiopod Mountain (2,667 m). Copernicus 2,654 m at Wikidata's point; 2,418 m at GeoNames', 1.2 km.
+  - key: wikidata:Q8530788
+    why: Flute Summit (2,015 m). Copernicus 2,012 m at Wikidata's point; 1,834 m at GeoNames', 1.2 km.
+  - key: wikidata:Q6416600
+    why: Kishinena Peak (2,434 m). Copernicus 2,428 m at Wikidata's point; 2,260 m at GeoNames', 1.2 km.
+  - key: wikidata:Q5169320
+    why: Coquihalla Mountain (2,157 m). Copernicus 2,144 m at Wikidata's point; 1,806 m at GeoNames', 1.2 km.
+  - key: wikidata:Q20712131
+    why: >-
+      Badger Mountain (1,299 m). Copernicus 1,297 m at Wikidata's point; 700 m at GeoNames' (610 m), 18.0 km.
+  - key: wikidata:Q22701843
+    why: The Whistlers (2,470 m). Copernicus 2,466 m at Wikidata's point; 2,319 m at GeoNames', 1.2 km.
+  - key: wikidata:Q22415159
+    why: Mount Balinhard (3,130 m). Copernicus 3,076 m at Wikidata's point; 2,872 m at GeoNames', 1.2 km.
+  - key: wikidata:Q751870
+    why: >-
+      Mount Silverthrone (2,865 m). Copernicus 2,839 m at Wikidata's point; 2,270 m at GeoNames' Silverthrone
+      Mountain (2,864 m), 1.2 km.
+  - key: wikidata:Q31757846
+    why: Zempoaltepetl (3,396 m). Copernicus 3,397 m at Wikidata's point; 3,305 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22392046
+    why: Leah Peak (2,801 m). Copernicus 2,801 m at Wikidata's point; 2,595 m at GeoNames', 1.1 km.
+  - key: wikidata:Q7306202
+    why: Redoubt Peak (3,109 m). Copernicus 3,094 m at Wikidata's point; 2,947 m at GeoNames', 1.1 km.
+  - key: wikidata:Q8529247
+    why: >-
+      Mount Muir (High Rock Range) (2,758 m). Copernicus 2,740 m at Wikidata's point; 2,405 m at GeoNames'
+      Mount Muir, 1.1 km.
+  - key: wikidata:Q4822574
+    why: >-
+      Aurora Mountain (2,790 m). Copernicus 2,745 m at Wikidata's point; 2,473 m at GeoNames' (2,797 m), 1.1
+      km.
+  - key: wikidata:Q22584076
+    why: Razor Peak (2,682 m). Copernicus 2,661 m at Wikidata's point; 2,592 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22369064
+    why: Montrose Peak (2,588 m). Copernicus 2,566 m at Wikidata's point; 2,401 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22546532
+    why: Mount Martin (1,746 m). Copernicus 1,742 m at Wikidata's point; 1,644 m at GeoNames', 1.1 km.
+  - key: wikidata:Q6411934
+    why: King Peak (2,848 m). Copernicus 2,838 m at Wikidata's point; 2,296 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22612327
+    why: Lychnis Mountain (3,124 m). Copernicus 3,104 m at Wikidata's point; 2,856 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22438916
+    why: Mount Jimmy Jimmy (2,208 m). Copernicus 2,179 m at Wikidata's point; 1,952 m at GeoNames', 1.1 km.
+  - key: wikidata:Q6709576
+    why: Lynx Mountain (3,192 m). Copernicus 3,163 m at Wikidata's point; 2,943 m at GeoNames', 1.1 km.
+  - key: wikidata:Q502536
+    why: Mount Babel (952 m). Copernicus 934 m at Wikidata's point; 880 m at GeoNames' Mont Babel, 1.1 km.
+  - key: wikidata:Q65085817
+    why: Emerald Peak (2,566 m). Copernicus 2,529 m at Wikidata's point; 2,322 m at GeoNames', 1.1 km.
+  - key: wikidata:Q6920754
+    why: Mount Filberg (2,035 m). Copernicus 2,028 m at Wikidata's point; 1,697 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22657531
+    why: Nanna Peak (1,729 m). Copernicus 1,701 m at Wikidata's point; 1,537 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22549596
+    why: Curator Mountain (2,624 m). Copernicus 2,604 m at Wikidata's point; 2,375 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22461009
+    why: Overlander Mountain (2,687 m). Copernicus 2,677 m at Wikidata's point; 2,452 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22622768
+    why: >-
+      Marvel Peak (2,650 m). Copernicus 2,618 m at Wikidata's point; 2,434 m at GeoNames' (2,708 m), 1.1 km.
+  - key: wikidata:Q22441598
+    why: Klapperhorn Mountain (2,301 m). Copernicus 2,298 m at Wikidata's point; 2,175 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22501043
+    why: Churchill Peak (2,770 m). Copernicus 2,745 m at Wikidata's point; 2,438 m at GeoNames', 1.1 km.
+  - key: wikidata:Q22365585
+    why: Rusty Peak (3,005 m). Copernicus 2,990 m at Wikidata's point; 2,765 m at GeoNames', 1.1 km.
+  - key: wikidata:Q6921895
+    why: >-
+      Mount Louis Saint Laurent (3,045 m). Copernicus 3,012 m at Wikidata's point; 2,700 m at GeoNames' Mount
+      Louis St-Laurent, 1.0 km.
+  - key: wikidata:Q6920385
+    why: Mount De Veber (2,573 m). Copernicus 2,571 m at Wikidata's point; 2,256 m at GeoNames', 1.0 km.
+  - key: wikidata:Q105271092
+    why: Mont Lyall (936 m). Copernicus 932 m at Wikidata's point; 678 m at GeoNames', 1.0 km.
+  - key: wikidata:Q22412235
+    why: Veeshridlah Mountain (1,160 m). Copernicus 1,161 m at Wikidata's point; 1,035 m at GeoNames', 1.0 km.
+  - key: wikidata:Q22438831
+    why: Mount Jetté (2,568 m). Copernicus 2,555 m at Wikidata's point; 2,306 m at GeoNames', 1.0 km.
+  - key: wikidata:Q85786748
+    why: Mount Wheeler (3,336 m). Copernicus 3,323 m at Wikidata's point; 2,940 m at GeoNames', 1.0 km.
+  - key: wikidata:Q6922129
+    why: Mount McPhail (2,886 m). Copernicus 2,876 m at Wikidata's point; 2,653 m at GeoNames', 1.0 km.
+  - key: wikidata:Q16951702
+    why: >-
+      Cornice Mountain (2,334 m). Copernicus 2,314 m at Wikidata's point; 1,994 m at GeoNames' (2,339 m), 1.0
+      km.
+  - key: wikidata:Q22546109
+    why: Mount Macpherson (2,427 m). Copernicus 2,423 m at Wikidata's point; 2,321 m at GeoNames', 1.0 km.
+  - key: wikidata:Q23755291
+    why: Mang Peak (568 m). Copernicus 605 m at Wikidata's point; 687 m at GeoNames', 1.0 km.
+  - key: wikidata:Q49086456
+    why: >-
+      Tyee Mountain (2,028 m). Copernicus 2,027 m at Wikidata's point; 1,840 m at GeoNames' (1,796 m), 1.0 km.
+  - key: wikidata:Q5465084
+    why: Font Mountain (2,353 m). Copernicus 2,301 m at Wikidata's point; 1,987 m at GeoNames', 1.0 km.
+  - key: wikidata:Q7116332
+    why: Oyster Peak (2,777 m). Copernicus 2,730 m at Wikidata's point; 2,643 m at GeoNames', 1.0 km.
+  - key: wikidata:Q1056042
+    why: >-
+      Guazapa (1,438 m). Copernicus 1,417 m at Wikidata's point; 1,354 m at GeoNames' Volcán de Guazapa, 1.0
+      km.
+  - key: wikidata:Q8037305
+    why: Woss Mountain (1,593 m). Copernicus 1,590 m at Wikidata's point; 1,347 m at GeoNames', 1.0 km.
+  - key: wikidata:Q22421640
+    why: Mount Chief Pascall (2,206 m). Copernicus 2,189 m at Wikidata's point; 1,832 m at GeoNames', 1.0 km.
+  - key: wikidata:Q6959291
+    why: Nahlin Mountain (1,972 m). Copernicus 1,971 m at Wikidata's point; 1,907 m at GeoNames', 1.0 km.
+  - key: wikidata:Q8530773
+    why: Mount McHarg (2,888 m). Copernicus 2,872 m at Wikidata's point; 2,689 m at GeoNames', 1.0 km.
+  - key: wikidata:Q22448432
+    why: >-
+      Ex Coelis Mountain (2,545 m), off at both points; Wikidata's 250 m nearer: Copernicus 2,455 m there,
+      2,205 m at GeoNames', 1.6 km.
+  - key: wikidata:Q24830777
+    why: >-
+      Favre Bjerg (1,900 m), off at both points; Wikidata's 272 m nearer: Copernicus 1,822 m there, 1,550 m at
+      GeoNames' (rounded to whole minutes), 1.5 km.
+  - key: wikidata:Q8535611
+    why: >-
+      Mount Cline (3,361 m), off at both points; Wikidata's 493 m nearer: Copernicus 3,278 m there, 2,785 m at
+      GeoNames', 1.5 km.
+  - key: wikidata:Q6922384
+    why: >-
+      Mount Nelson (3,180 m), off at both points; Wikidata's 391 m nearer: Copernicus 3,105 m there, 2,714 m
+      at GeoNames' (3,150 m), 1.4 km.
+  - key: wikidata:Q8527319
+    why: >-
+      Mount Rosseau (1,958 m), off at both points; Wikidata's 400 m nearer: Copernicus 1,862 m there, 1,462 m
+      at GeoNames', 1.4 km.
+  - key: wikidata:Q22416992
+    why: >-
+      Mount Birdwood (3,097 m), off at both points; Wikidata's 567 m nearer: Copernicus 2,901 m there, 2,334 m
+      at GeoNames', 1.4 km.
+  - key: wikidata:Q22352930
+    why: >-
+      Goat Haven Peak (2,399 m), off at both points; Wikidata's 114 m nearer: Copernicus 1,830 m there, 1,716
+      m at GeoNames', 1.4 km.
+  - key: wikidata:Q6923697
+    why: >-
+      Mount Sir John Abbott (3,398 m), off at both points; Wikidata's 601 m nearer: Copernicus 3,331 m there,
+      2,731 m at GeoNames', 1.3 km.
+  - key: wikidata:Q3861598
+    why: >-
+      Mount Good Hope (3,242 m), off at both points; Wikidata's 801 m nearer: Copernicus 3,176 m there, 2,375
+      m at GeoNames' Good Hope Mountain, 1.3 km.
+  - key: wikidata:Q2905485
+    why: >-
+      Black Tusk (2,319 m), off at both points; Wikidata's 190 m nearer: Copernicus 2,253 m there, 2,063 m at
+      GeoNames' The Black Tusk, 1.2 km.
+  - key: wikidata:Q22413249
+    why: >-
+      Mount Allenby (2,995 m), off at both points; Wikidata's 436 m nearer: Copernicus 2,851 m there, 2,415 m
+      at GeoNames', 1.2 km.
+  - key: wikidata:Q22482800
+    why: >-
+      The Castelets (2,884 m), off at both points; Wikidata's 489 m nearer: Copernicus 2,822 m there, 2,333 m
+      at GeoNames', 1.2 km.
+  - key: wikidata:Q5122382
+    why: >-
+      Citadel Peak (2,625 m), off at both points; Wikidata's 213 m nearer: Copernicus 2,564 m there, 2,350 m
+      at GeoNames', 1.1 km.
+  - key: wikidata:Q24839642
+    why: >-
+      Anngiiartarfik (1,824 m), off at both points; Wikidata's 736 m nearer: Copernicus 1,365 m there, 629 m
+      at GeoNames' (rounded to whole minutes), 1.1 km.
+  - key: wikidata:Q740274
+    why: >-
+      Mount Hector (3,394 m), off at both points; Wikidata's 792 m nearer: Copernicus 3,299 m there, 2,508 m
+      at GeoNames' (rounded to whole minutes), 1.1 km.
+  - key: wikidata:Q8527536
+    why: >-
+      Mount Elliott (1,557 m), off at both points; Wikidata's 184 m nearer: Copernicus 1,478 m there, 1,295 m
+      at GeoNames', 1.1 km.
+  - key: wikidata:Q10681238
+    why: >-
+      Storebror (2,233 m), off at both points; Wikidata's 275 m nearer: Copernicus 1,890 m there, 1,615 m at
+      GeoNames' (rounded to whole minutes), 1.0 km.
+  - key: wikidata:Q22647654
+    why: >-
+      Snow Peak (2,789 m), off at both points; Wikidata's 227 m nearer: Copernicus 1,934 m there, 1,706 m at
+      GeoNames', 1.0 km.
+  - key: wikidata:Q6921751
+    why: >-
+      Mount Laing (1,822 m), off at both points; Wikidata's 136 m nearer: Copernicus 1,759 m there, 1,622 m at
+      GeoNames', 1.0 km.
+  - key: wikidata:Q22414631
+    why: >-
+      Mount Aylesworth (2,830 m), off at both points; Wikidata's 124 m nearer: Copernicus 2,760 m there, 2,636
+      m at GeoNames', 1.0 km.
+  - key: wikidata:Q25269271
+    why: >-
+      Cerro Tepoaca (no height). GeoNames' point is rounded to whole minutes and on a slope (304 m; 397 m
+      within 400 m); Wikidata's is on a top of 635 m, 2.0 km away.
+  - key: wikidata:Q24829658
+    why: >-
+      Ivillorsuit (no height). GeoNames' point is rounded to whole minutes and on a slope (722 m; 731 m within
+      400 m); Wikidata's is on a top of 1,203 m, 1.9 km away.
+  - key: wikidata:Q25276742
+    why: >-
+      Monte del Hondable (no height). GeoNames' point is rounded to whole minutes and on a slope (1,053 m;
+      1,128 m within 400 m); Wikidata's is on a top of 1,387 m, 1.9 km away.
+  - key: wikidata:Q25272966
+    why: >-
+      Monte Lepaca (no height). GeoNames' point is rounded to whole minutes and on a slope (1,006 m; 1,142 m
+      within 400 m); Wikidata's is on a top of 1,467 m, 1.9 km away.
+  - key: wikidata:Q25277197
+    why: >-
+      La Aguja (no height). GeoNames' point is rounded to whole minutes and on a slope (764 m; 807 m within
+      400 m); Wikidata's is on a top of 1,332 m, 1.9 km away.
+  - key: wikidata:Q23746692
+    why: >-
+      Cerro Barú (no height). GeoNames' point is rounded to whole minutes and on a slope (656 m; 838 m within
+      400 m); Wikidata's is on a top of 1,161 m, 1.9 km away.
+  - key: wikidata:Q25280291
+    why: >-
+      Monte Chile (no height). GeoNames' point is rounded to whole minutes and on a slope (700 m; 978 m within
+      400 m); Wikidata's is on a top of 1,323 m, 1.9 km away.
+  - key: wikidata:Q15733023
+    why: >-
+      Cerro las Ranas (no height). GeoNames' point is rounded to whole minutes and on a slope (1,756 m; 1,923
+      m within 400 m); Wikidata's is on a top of 1,976 m, 1.8 km away.
+  - key: wikidata:Q31454536
+    why: >-
+      Cerro El Cimarrón (no height). GeoNames' point is rounded to whole minutes and on a slope (362 m; 402 m
+      within 400 m); Wikidata's is on a top of 516 m, 1.8 km away.
+  - key: wikidata:Q31589802
+    why: >-
+      Cerro Jaltepeque (no height). GeoNames' point is rounded to whole minutes and on a slope (327 m; 375 m
+      within 400 m); Wikidata's is on a top of 604 m, 1.8 km away.
+  - key: wikidata:Q23743572
+    why: >-
+      Cerro Cuipilapa (no height). GeoNames' point is rounded to whole minutes and on a slope (669 m; 727 m
+      within 400 m); Wikidata's is on a top of 977 m, 1.8 km away.
+  - key: wikidata:Q24842978
+    why: >-
+      Tayler Fjeld (no height). GeoNames' point is rounded to whole minutes and on a slope (13 m; 104 m within
+      400 m); Wikidata's is on a top of 393 m, 1.8 km away.
+  - key: wikidata:Q25277651
+    why: >-
+      Cerro Landa (no height). GeoNames' point is rounded to whole minutes and on a slope (50 m; 107 m within
+      400 m); Wikidata's is on a top of 515 m, 1.8 km away.
+  - key: wikidata:Q27785030
+    why: >-
+      Cerro Granito (no height). GeoNames' point is rounded to whole minutes and on a slope (406 m; 437 m
+      within 400 m); Wikidata's is on a top of 616 m, 1.7 km away.
+  - key: wikidata:Q25280749
+    why: >-
+      Cerro El Carrizal (no height). GeoNames' point is rounded to whole minutes and on a slope (959 m; 1,115
+      m within 400 m); Wikidata's is on a top of 1,264 m, 1.6 km away.
+  - key: wikidata:Q25269261
+    why: >-
+      Cerro Teneslepeque (no height). GeoNames' point is rounded to whole minutes and on a slope (946 m; 1,036
+      m within 400 m); Wikidata's is on a top of 1,428 m, 1.6 km away.
+  - key: wikidata:Q27787689
+    why: >-
+      Cerro Azoteas (no height). GeoNames' point is rounded to whole minutes and on a slope (1,895 m; 2,093 m
+      within 400 m); Wikidata's is on a top of 2,485 m, 1.6 km away.
+  - key: wikidata:Q25280540
+    why: >-
+      Monte Coyote (no height). GeoNames' point is rounded to whole minutes and on a slope (645 m; 779 m
+      within 400 m); Wikidata's is on a top of 1,047 m, 1.6 km away.
+  - key: wikidata:Q25280555
+    why: >-
+      Cerro Cruz de Moya (no height). GeoNames' point is rounded to whole minutes and on a slope (525 m; 559 m
+      within 400 m); Wikidata's is on a top of 804 m, 1.6 km away.
+  - key: wikidata:Q25280581
+    why: >-
+      Cerro Culebra (no height). GeoNames' point is rounded to whole minutes and on a slope (534 m; 721 m
+      within 400 m); Wikidata's is on a top of 1,118 m, 1.6 km away.
+  - key: wikidata:Q27781541
+    why: >-
+      Cerro Prieto (no height). GeoNames' point is rounded to whole minutes and on a slope (730 m; 937 m
+      within 400 m); Wikidata's is on a top of 1,744 m, 1.6 km away.
+  - key: wikidata:Q27779510
+    why: >-
+      Cerro Tati (no height). GeoNames' point is rounded to whole minutes and on a slope (1,390 m; 1,413 m
+      within 400 m); Wikidata's is on a top of 1,477 m, 1.6 km away.
+  - key: wikidata:Q27769287
+    why: >-
+      Cerro Jilguero (no height). GeoNames' point is rounded to whole minutes and on a slope (1,000 m; 1,101 m
+      within 400 m); Wikidata's is on a top of 1,396 m, 1.6 km away.
+  - key: wikidata:Q25279766
+    why: >-
+      Cerro Balibrea (no height). GeoNames' point is rounded to whole minutes and on a slope (1,647 m; 1,840 m
+      within 400 m); Wikidata's is on a top of 2,150 m, 1.6 km away.
+  - key: wikidata:Q25269143
+    why: >-
+      Monte Sombrerito (no height). GeoNames' point is rounded to whole minutes and on a slope (1,153 m; 1,206
+      m within 400 m); Wikidata's is on a top of 1,307 m, 1.5 km away.
+  - key: wikidata:Q25276171
+    why: >-
+      Pico Grande (no height). GeoNames' point is rounded to whole minutes and on a slope (731 m; 868 m within
+      400 m); Wikidata's is on a top of 1,110 m, 1.5 km away.
+  - key: wikidata:Q25276985
+    why: >-
+      Cerro Jícaros (no height). GeoNames' point is rounded to whole minutes and on a slope (444 m; 528 m
+      within 400 m); Wikidata's is on a top of 949 m, 1.5 km away.
+  - key: wikidata:Q27784198
+    why: >-
+      Cerro Las Gallinas (no height). GeoNames' point is rounded to whole minutes and on a slope (2,168 m;
+      2,245 m within 400 m); Wikidata's is on a top of 2,532 m, 1.5 km away.
+  - key: wikidata:Q25276271
+    why: >-
+      Cerro Grandes (no height). GeoNames' point is rounded to whole minutes and on a slope (918 m; 1,041 m
+      within 400 m); Wikidata's is on a top of 1,132 m, 1.5 km away.
+  - key: wikidata:Q27119148
+    why: >-
+      Mount Eagle (no height). GeoNames' point is rounded to whole minutes and on a slope (572 m; 626 m within
+      400 m); Wikidata's is on a top of 736 m, 1.5 km away.
+  - key: wikidata:Q25269196
+    why: >-
+      Cerro Tabloncito (no height). GeoNames' point is rounded to whole minutes and on a slope (473 m; 535 m
+      within 400 m); Wikidata's is on a top of 769 m, 1.5 km away.
+  - key: wikidata:Q27787747
+    why: >-
+      Cerro del Banco (no height). GeoNames' point is rounded to whole minutes and on a slope (1,972 m; 2,013
+      m within 400 m); Wikidata's is on a top of 2,345 m, 1.5 km away.
+  - key: wikidata:Q25280753
+    why: >-
+      Monte El Carrizo (no height). GeoNames' point is rounded to whole minutes and on a slope (1,160 m; 1,262
+      m within 400 m); Wikidata's is on a top of 1,599 m, 1.5 km away.
+  - key: wikidata:Q31589270
+    why: >-
+      Cerro de Las Pavas (no height). GeoNames' point is rounded to whole minutes and on a slope (782 m; 850 m
+      within 400 m); Wikidata's is on a top of 1,024 m, 1.5 km away.
+  - key: wikidata:Q27788232
+    why: >-
+      Cerro El Pinto (no height). GeoNames' point is rounded to whole minutes and on a slope (2,056 m; 2,138 m
+      within 400 m); Wikidata's is on a top of 2,276 m, 1.5 km away.
+  - key: wikidata:Q26227802
+    why: >-
+      Morne Bois Pins (no height). GeoNames' point is rounded to whole minutes and on a slope (1,666 m; 1,801
+      m within 400 m); Wikidata's is on a top of 1,953 m, 1.5 km away.
+  - key: wikidata:Q23763393
+    why: >-
+      Loma Redonda (no height). GeoNames' point is rounded to whole minutes and on a slope (1,806 m; 2,012 m
+      within 400 m); Wikidata's is on a top of 2,202 m, 1.5 km away.
+  - key: wikidata:Q25279937
+    why: >-
+      Cerro Cacao (no height). GeoNames' point is rounded to whole minutes and on a slope (659 m; 934 m within
+      400 m); Wikidata's is on a top of 1,180 m, 1.5 km away.
+  - key: wikidata:Q25269206
+    why: >-
+      Cerro Tamagás (no height). GeoNames' point is rounded to whole minutes and on a slope (16 m; 112 m
+      within 400 m); Wikidata's is on a top of 400 m, 1.4 km away.
+  - key: wikidata:Q25271895
+    why: >-
+      Cerro Majada (no height). GeoNames' point is rounded to whole minutes and on a slope (851 m; 865 m
+      within 400 m); Wikidata's is on a top of 1,072 m, 1.4 km away.
+  - key: wikidata:Q27779211
+    why: >-
+      Cerro Zoyatlán (no height). GeoNames' point is rounded to whole minutes and on a slope (616 m; 726 m
+      within 400 m); Wikidata's is on a top of 994 m, 1.4 km away.
+  - key: wikidata:Q27781484
+    why: >-
+      Sierrita Prieta (no height). GeoNames' point is rounded to whole minutes and on a slope (75 m; 92 m
+      within 400 m); Wikidata's is on a top of 217 m, 1.4 km away.
+  - key: wikidata:Q25271145
+    why: >-
+      Cerro Palo Verde (no height). GeoNames' point is rounded to whole minutes and on a slope (960 m; 1,021 m
+      within 400 m); Wikidata's is on a top of 1,117 m, 1.4 km away.
+  - key: wikidata:Q27783662
+    why: >-
+      Cerro Llorón (no height). GeoNames' point is rounded to whole minutes and on a slope (2,940 m; 3,074 m
+      within 400 m); Wikidata's is on a top of 3,142 m, 1.4 km away.
+  - key: wikidata:Q27778503
+    why: >-
+      Cerro La Tinaja (no height). GeoNames' point is rounded to whole minutes and on a slope (2,439 m; 2,532
+      m within 400 m); Wikidata's is on a top of 2,791 m, 1.4 km away.
+  - key: wikidata:Q25267127
+    why: >-
+      Monte Vallecito (no height). GeoNames' point is rounded to whole minutes and on a slope (1,082 m; 1,201
+      m within 400 m); Wikidata's is on a top of 1,463 m, 1.4 km away.
+  - key: wikidata:Q24823022
+    why: >-
+      Steinmannspids (no height). GeoNames' point is rounded to whole minutes and on a slope (951 m; 1,134 m
+      within 400 m); Wikidata's is on a top of 1,297 m, 1.4 km away.
+  - key: wikidata:Q24831321
+    why: >-
+      Iffit Qaqqaat (no height). GeoNames' point is rounded to whole minutes and on a slope (158 m; 400 m
+      within 400 m); Wikidata's is on a top of 1,237 m, 1.4 km away.
+  - key: wikidata:Q25270976
+    why: >-
+      Cerro Negro (no height). GeoNames' point is rounded to whole minutes and on a slope (737 m; 909 m within
+      400 m); Wikidata's is on a top of 1,329 m, 1.4 km away.
+  - key: wikidata:Q27781142
+    why: >-
+      Cerro San Isidro (no height). GeoNames' point is rounded to whole minutes and on a slope (799 m; 945 m
+      within 400 m); Wikidata's is on a top of 1,250 m, 1.4 km away.
+  - key: wikidata:Q27780946
+    why: >-
+      Cerro Salitre (no height). GeoNames' point is rounded to whole minutes and on a slope (1,398 m; 1,891 m
+      within 400 m); Wikidata's is on a top of 2,212 m, 1.3 km away.
+  - key: wikidata:Q25283225
+    why: >-
+      Agua Blanca (no height). GeoNames' point is rounded to whole minutes and on a slope (1,440 m; 1,538 m
+      within 400 m); Wikidata's is on a top of 1,801 m, 1.3 km away.
+  - key: wikidata:Q25270923
+    why: >-
+      Cerro Muruaque (no height). GeoNames' point is rounded to whole minutes and on a slope (739 m; 826 m
+      within 400 m); Wikidata's is on a top of 998 m, 1.3 km away.
+  - key: wikidata:Q25271081
+    why: >-
+      Cerro Orogara (no height). GeoNames' point is rounded to whole minutes and on a slope (1,544 m; 1,688 m
+      within 400 m); Wikidata's is on a top of 1,902 m, 1.3 km away.
+  - key: wikidata:Q27786722
+    why: >-
+      Cerro Bola (no height). GeoNames' point is rounded to whole minutes and on a slope (489 m; 671 m within
+      400 m); Wikidata's is on a top of 964 m, 1.3 km away.
+  - key: wikidata:Q23738701
+    why: >-
+      Cerro Puerto Viejo (no height). GeoNames' point is rounded to whole minutes and on a slope (272 m; 357 m
+      within 400 m); Wikidata's is on a top of 466 m, 1.3 km away.
+  - key: wikidata:Q25276847
+    why: >-
+      Monte Huyaste (no height). GeoNames' point is rounded to whole minutes and on a slope (1,138 m; 1,213 m
+      within 400 m); Wikidata's is on a top of 1,394 m, 1.3 km away.
+  - key: wikidata:Q24831654
+    why: >-
+      Home Bjerg (no height). GeoNames' point is rounded to whole minutes and on a slope (379 m; 399 m within
+      400 m); Wikidata's is on a top of 449 m, 1.3 km away.
+  - key: wikidata:Q27780874
+    why: >-
+      Cerro Romero (no height). GeoNames' point is rounded to whole minutes and on a slope (363 m; 397 m
+      within 400 m); Wikidata's is on a top of 554 m, 1.3 km away.
+  - key: wikidata:Q24819834
+    why: >-
+      Vestmar Bjerg (no height). GeoNames' point is rounded to whole minutes and on a slope (932 m; 958 m
+      within 400 m); Wikidata's is on a top of 1,164 m, 1.3 km away.
+  - key: wikidata:Q31588376
+    why: >-
+      Cerro San Joaquín (no height). GeoNames' point is rounded to whole minutes and on a slope (443 m; 614 m
+      within 400 m); Wikidata's is on a top of 727 m, 1.3 km away.
+  - key: wikidata:Q24828534
+    why: >-
+      Mørkebjerg (no height). GeoNames' point is rounded to whole minutes and on a slope (1,139 m; 1,272 m
+      within 400 m); Wikidata's is on a top of 1,542 m, 1.3 km away.
+  - key: wikidata:Q27783262
+    why: >-
+      Cerro Momorita (no height). GeoNames' point is rounded to whole minutes and on a slope (2,216 m; 2,334 m
+      within 400 m); Wikidata's is on a top of 2,376 m, 1.3 km away.
+  - key: wikidata:Q23740296
+    why: >-
+      Cerro Maquenco (no height). GeoNames' point is rounded to whole minutes and on a slope (466 m; 556 m
+      within 400 m); Wikidata's is on a top of 742 m, 1.3 km away.
+  - key: wikidata:Q27768383
+    why: >-
+      Cerro la Picota (no height). GeoNames' point is rounded to whole minutes and on a slope (685 m; 759 m
+      within 400 m); Wikidata's is on a top of 882 m, 1.3 km away.
+  - key: wikidata:Q27780426
+    why: >-
+      Bufa Santa Rita (no height). GeoNames' point is rounded to whole minutes and on a slope (1,971 m; 2,080
+      m within 400 m); Wikidata's is on a top of 2,480 m, 1.3 km away.
+  - key: wikidata:Q24823840
+    why: >-
+      Trefoden (no height). GeoNames' point is rounded to whole minutes and on a slope (820 m; 852 m within
+      400 m); Wikidata's is on a top of 1,125 m, 1.3 km away.
+  - key: wikidata:Q24839795
+    why: >-
+      Aputitôq (no height). GeoNames' point is rounded to whole minutes and on a slope (714 m; 869 m within
+      400 m); Wikidata's is on a top of 1,131 m, 1.3 km away.
+  - key: wikidata:Q25272093
+    why: >-
+      Cerro Mojonal (no height). GeoNames' point is rounded to whole minutes and on a slope (1,262 m; 1,404 m
+      within 400 m); Wikidata's is on a top of 1,599 m, 1.2 km away.
+  - key: wikidata:Q25279886
+    why: >-
+      Cerro Buena Vista (no height). GeoNames' point is rounded to whole minutes and on a slope (1,148 m;
+      1,192 m within 400 m); Wikidata's is on a top of 1,304 m, 1.2 km away.
+  - key: wikidata:Q26225308
+    why: >-
+      Pic Tete Boeuf (no height). GeoNames' point is rounded to whole minutes and on a slope (625 m; 881 m
+      within 400 m); Wikidata's is on a top of 1,106 m, 1.2 km away.
+  - key: wikidata:Q24827700
+    why: >-
+      Purpurfjeld (no height). GeoNames' point is rounded to whole minutes and on a slope (380 m; 599 m within
+      400 m); Wikidata's is on a top of 1,003 m, 1.2 km away.
+  - key: wikidata:Q24830982
+    why: >-
+      Harder Bjerg (no height). GeoNames' point is rounded to whole minutes and on a slope (1,101 m; 1,304 m
+      within 400 m); Wikidata's is on a top of 1,667 m, 1.2 km away.
+  - key: wikidata:Q25283193
+    why: >-
+      Cerro Culebrina (no height). GeoNames' point is rounded to whole minutes and on a slope (481 m; 603 m
+      within 400 m); Wikidata's is on a top of 731 m, 1.2 km away.
+  - key: wikidata:Q25271845
+    why: >-
+      Cerro Los Picachos (no height). GeoNames' point is rounded to whole minutes and on a slope (951 m within
+      400 m); Wikidata's is on a top of 1,241 m, 1.2 km away.
+  - key: wikidata:Q25280829
+    why: >-
+      Cerro El Duende (no height). GeoNames' point is rounded to whole minutes and on a slope (371 m; 443 m
+      within 400 m); Wikidata's is on a top of 543 m, 1.2 km away.
+  - key: wikidata:Q31591257
+    why: >-
+      Cerro de Catancha (no height). GeoNames' point is rounded to whole minutes and on a slope (772 m; 906 m
+      within 400 m); Wikidata's is on a top of 1,009 m, 1.2 km away.
+  - key: wikidata:Q25277543
+    why: >-
+      Cerro de La Lima (no height). GeoNames' point is rounded to whole minutes and on a slope (1,036 m; 1,223
+      m within 400 m); Wikidata's is on a top of 1,485 m, 1.2 km away.
+  - key: wikidata:Q24826163
+    why: >-
+      Salleq (no height). GeoNames' point is rounded to whole minutes and on a slope (772 m; 844 m within 400
+      m); Wikidata's is on a top of 1,019 m, 1.2 km away.
+  - key: wikidata:Q25268610
+    why: >-
+      Monte Quezaquire (no height). GeoNames' point is rounded to whole minutes and on a slope (1,199 m; 1,461
+      m within 400 m); Wikidata's is on a top of 1,799 m, 1.2 km away.
+  - key: wikidata:Q25281009
+    why: >-
+      Cerro El Picacho (no height). GeoNames' point is rounded to whole minutes and on a slope (1,008 m; 1,108
+      m within 400 m); Wikidata's is on a top of 1,229 m, 1.2 km away.
+  - key: wikidata:Q31589913
+    why: >-
+      Cerro Grande (no height). GeoNames' point is rounded to whole minutes and on a slope (395 m; 514 m
+      within 400 m); Wikidata's is on a top of 674 m, 1.2 km away.
+  - key: wikidata:Q25272046
+    why: >-
+      Cerro Miliche (no height). GeoNames' point is rounded to whole minutes and on a slope (908 m; 971 m
+      within 400 m); Wikidata's is on a top of 1,110 m, 1.2 km away.
+  - key: wikidata:Q26225682
+    why: >-
+      Morne Pain de Sucre (no height). GeoNames' point is rounded to whole minutes and on a slope (818 m; 936
+      m within 400 m); Wikidata's is on a top of 1,061 m, 1.1 km away.
+  - key: wikidata:Q24832581
+    why: >-
+      Ivittuut (no height). GeoNames' point is rounded to whole minutes and on a slope (598 m; 804 m within
+      400 m); Wikidata's is on a top of 1,153 m, 1.1 km away.
+  - key: wikidata:Q25276908
+    why: >-
+      Monte Jagual (no height). GeoNames' point is rounded to whole minutes and on a slope (1,077 m; 1,204 m
+      within 400 m); Wikidata's is on a top of 1,396 m, 1.1 km away.
+  - key: wikidata:Q27768391
+    why: >-
+      Cerro Piedra Parada (no height). GeoNames' point is rounded to whole minutes and on a slope (396 m; 517
+      m within 400 m); Wikidata's is on a top of 619 m, 1.1 km away.
+  - key: wikidata:Q25270944
+    why: >-
+      Monte Narango (no height). GeoNames' point is rounded to whole minutes and on a slope (1,366 m; 1,496 m
+      within 400 m); Wikidata's is on a top of 1,641 m, 1.1 km away.
+  - key: wikidata:Q24827589
+    why: >-
+      Peberbøssen (no height). GeoNames' point is rounded to whole minutes and on a slope (477 m; 935 m within
+      400 m); Wikidata's is on a top of 1,302 m, 1.1 km away.
+  - key: wikidata:Q27784388
+    why: >-
+      Cerro de Hinojosa (no height). GeoNames' point is rounded to whole minutes and on a slope (1,887 m;
+      1,999 m within 400 m); Wikidata's is on a top of 2,048 m, 1.1 km away.
+  - key: wikidata:Q27769942
+    why: >-
+      Cerro Compuerta (no height). GeoNames' point is rounded to whole minutes and on a slope (919 m; 943 m
+      within 400 m); Wikidata's is on a top of 1,102 m, 1.1 km away.
+  - key: wikidata:Q25280195
+    why: >-
+      Cerro Celaque (no height). GeoNames' point is rounded to whole minutes and on a slope (1,343 m; 1,413 m
+      within 400 m); Wikidata's is on a top of 1,539 m, 1.1 km away.
+  - key: wikidata:Q27768032
+    why: >-
+      Cerro el Pujido (no height). GeoNames' point is rounded to whole minutes and on a slope (1,382 m; 1,498
+      m within 400 m); Wikidata's is on a top of 1,620 m, 1.1 km away.
+  - key: wikidata:Q25277061
+    why: >-
+      Monte José León (no height). GeoNames' point is rounded to whole minutes and on a slope (1,337 m; 1,512
+      m within 400 m); Wikidata's is on a top of 1,701 m, 1.1 km away.
+  - key: wikidata:Q27768596
+    why: >-
+      Cerro Mesas (no height). GeoNames' point is rounded to whole minutes and on a slope (363 m within 400
+      m); Wikidata's is on a top of 422 m, 1.1 km away.
+  - key: wikidata:Q24823243
+    why: >-
+      Svineryggen (no height). GeoNames' point is rounded to whole minutes and on a slope (117 m; 463 m within
+      400 m); Wikidata's is on a top of 654 m, 1.1 km away.
+  - key: wikidata:Q26227089
+    why: >-
+      Pico Desnudo (no height). GeoNames' point is rounded to whole minutes and on a slope (721 m; 874 m
+      within 400 m); Wikidata's is on a top of 1,075 m, 1.1 km away.
+  - key: wikidata:Q26227796
+    why: >-
+      Morne Bois Noir (no height). GeoNames' point is rounded to whole minutes and on a slope (899 m within
+      400 m); Wikidata's is on a top of 940 m, 1.1 km away.
+  - key: wikidata:Q25269286
+    why: >-
+      Cerro Teucintal (no height). GeoNames' point is rounded to whole minutes and on a slope (1,057 m; 1,207
+      m within 400 m); Wikidata's is on a top of 1,358 m, 1.1 km away.
+  - key: wikidata:Q25280222
+    why: >-
+      Monte Cerro Verde (no height). GeoNames' point is rounded to whole minutes and on a slope (1,711 m;
+      1,880 m within 400 m); Wikidata's is on a top of 2,070 m, 1.1 km away.
+  - key: wikidata:Q27784677
+    why: >-
+      Cerro El Sapo (no height). GeoNames' point is rounded to whole minutes and on a slope (344 m; 449 m
+      within 400 m); Wikidata's is on a top of 554 m, 1.0 km away.
+  - key: wikidata:Q25270405
+    why: >-
+      Monte Río Arriba (no height). GeoNames' point is rounded to whole minutes and on a slope (792 m; 825 m
+      within 400 m); Wikidata's is on a top of 1,012 m, 1.0 km away.
+  - key: wikidata:Q27768030
+    why: >-
+      Puerto el Portillo (no height). GeoNames' point is rounded to whole minutes and on a slope (818 m; 895 m
+      within 400 m); Wikidata's is on a top of 1,152 m, 1.0 km away.
+  - key: wikidata:Q31590122
+    why: >-
+      Cerro El Tizate (no height). GeoNames' point is rounded to whole minutes and on a slope (745 m; 984 m
+      within 400 m); Wikidata's is on a top of 1,036 m, 1.0 km away.
+  - key: wikidata:Q25272855
+    why: >-
+      Las Minas (no height). GeoNames' point is rounded to whole minutes and on a slope (1,228 m; 1,356 m
+      within 400 m); Wikidata's is on a top of 1,438 m, 1.0 km away.
+  - key: wikidata:Q27779333
+    why: >-
+      Cerro El Naranjo (no height). GeoNames' point is rounded to whole minutes and on a slope (1,499 m; 1,960
+      m within 400 m); Wikidata's is on a top of 2,533 m, 1.0 km away.
+  - key: wikidata:Q25272072
+    why: >-
+      Cerro Mogote (no height). GeoNames' point is rounded to whole minutes and on a slope (533 m; 649 m
+      within 400 m); Wikidata's is on a top of 878 m, 1.0 km away.
+  - key: wikidata:Q24830806
+    why: >-
+      Forchhammer Bjerg (no height). GeoNames' point is rounded to whole minutes and on a slope (663 m; 982 m
+      within 400 m); Wikidata's is on a top of 1,311 m, 1.0 km away.
+  - key: wikidata:Q27787736
+    why: >-
+      Cerro Bajío (no height). GeoNames' point is rounded to whole minutes and on a slope (1,106 m; 1,206 m
+      within 400 m); Wikidata's is on a top of 1,300 m, 1.0 km away.
   - key: wikidata:Q21871356
     why: Große Steinwand (1,644 m). Copernicus 1,674 m at Wikidata's point, 1,349 m at GeoNames' (rounded).
   - key: wikidata:Q5003318
@@ -33368,6 +34330,13 @@ name:
       2026-10-14, option A).
 
 show_height:
+  # North America, peaks drawn away from their summit (ADR 0014, stage 13)
+  - key: wikidata:Q7312830
+    why: >-
+      Rendezvous Mountain (Teton Range), merged with Rendezvous Peak, its highest point (same_peak above):
+      would show 3,185 m (Q7312826, 10,450 ft, the height and point of its North Peak, the tram top, 4.3 km
+      away); Copernicus has 3,324 m within 400 m of the drawn point, and Rendezvous Peak's 3,331 m fits
+      (English Wikipedia: highest point 3,331 m).
   - key: geonames:8394418
     why: >-
       Shivapuri Peak (Asia): showed 1,731 m (Q31654701); Copernicus 2,730 m within 400 m
