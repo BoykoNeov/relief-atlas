@@ -1703,6 +1703,74 @@ wikidata:
       Unlinked lake centreline "Elm Fk.  Trinity" (Ray Roberts Lake), between rows of the same
       name: the Elm Fork Trinity River (Q56592031).
     checked: 2026-10-15
+  - ne_id: 1159137893
+    name: "Huaynamota River (Natural Earth's \"Huaynamota\", 28 km)"
+    wikidata: Q5926515
+    why: >
+      An unlinked line. Huaynamota River (Q5926515, 4 sitelinks), of the same name, has a
+      point 0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159137547002
+    name: "Trinidad River (Natural Earth's \"Trinidad\", 98 km)"
+    wikidata: Q7842399
+    why: >
+      An unlinked line. Trinidad River (Q7842399, 3 sitelinks), of the same name, has a point
+      1.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159110205
+    name: "Laja (25 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its Laja lines to Q100793576, an item with no label, statement or
+      sitelink in Wikidata (a deleted or merged item). The line is the Laja of Guanajuato,
+      from the north down to Celaya; no Laja item is in the river snapshot, so it is drawn
+      under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159137861
+    name: "Laja (56 km)"
+    wikidata: null
+    why: >
+      The Laja's lower row, from Celaya west to the Lerma, linked to the same empty item
+      Q100793576; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159109113001
+    name: "Lagos (28 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its Lagos lines to Q35426309, an item with no label, statement or
+      sitelink; the Río Lagos of Jalisco, drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159109113002
+    name: "Lagos (30 km)"
+    wikidata: null
+    why: >
+      The Lagos' lower row, linked to the same empty item Q35426309; drawn under Natural
+      Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159137539002
+    name: "Coatzacoalcos River (Natural Earth's \"El Corte\", 69 km)"
+    wikidata: Q868103
+    why: >
+      Linked to El Corte (Q5351071), whose one point is the line's upper end. Below it the
+      line runs north-west to where Natural Earth's main Coatzacoalcos line ends; HydroRIVERS'
+      path from the Coatzacoalcos' source point (Q868103) lies along 83% of it: the
+      Coatzacoalcos' upper course, below El Corte's mouth. It joins the Coatzacoalcos.
+    checked: 2026-10-15
+  - ne_id: 1159111085
+    name: "Tuma (44 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its Tuma lines to Q7852462, an item with no label, statement or
+      sitelink; the Tuma of Nicaragua, down to the Río Grande de Matagalpa, drawn under
+      Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159137415
+    name: "Tuma (138 km)"
+    wikidata: null
+    why: >
+      The Tuma's lower row, linked to the same empty item Q7852462; drawn under Natural
+      Earth's name.
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -3783,6 +3851,17 @@ split:
       Above GeoNames' North Anna and South Anna mouth points (4776269, 4786517), the line runs
       up the North Anna to the dam of Lake Anna; the North Anna is not in the river snapshot;
       dropped.
+    checked: 2026-10-15
+  - ne_id: 1159137445
+    name: "Humuya: the Sulaco above their meeting"
+    at: [-87.7333, 15.0167]       # GeoNames' Río Sulaco (3601156) and Río Humuya (3608878), one point
+    piece: [-87.2984, 14.5003]    # the line's upper end
+    wikidata: null
+    why: >
+      Linked to the Humuya (Q16918504), whose one point lies at Comayagua, south of the line. Above
+      GeoNames' common point of the Río Sulaco and the Río Humuya, where they meet, the line runs
+      south-east up the Sulaco, which the river snapshot does not hold; dropped. Below it the line
+      is the Humuya, down to the Ulúa.
     checked: 2026-10-15
 drop:
   - ne_id: 1159114169
@@ -9162,6 +9241,131 @@ drop:
     why: >
       Unlinked, "Ninemile Canal": a canal from the Kissimmee country to the St. Lucie Canal.
       Held for the owner (the owner has kept canals off the map so far).
+    checked: 2026-10-15
+  - ne_id: 1159110329001
+    name: "Salado (26 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río Salado (Q35423304), whose Wikidata points lie 288 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110329002
+    name: "Salado (35 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río Salado (Q35423304), whose Wikidata points lie 263 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137703001
+    name: "Salado (42 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río Salado (Q35423304), whose Wikidata points lie 296 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137703002
+    name: "Salado (51 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río Salado (Q35423304), whose Wikidata points lie 296 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110737
+    name: "Blanco (30 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río Blanco (Q15843448), whose Wikidata points lie 253 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110727001
+    name: "Negro (38 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río Negro (Q25270981), whose Wikidata points lie 588 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110727002
+    name: "Negro (32 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río Negro (Q25270981), whose Wikidata points lie 570 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110763
+    name: "La Venta (32 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río La Venta (Q25272942), whose Wikidata points lie 700 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137511001
+    name: "La Venta (76 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río La Venta (Q25272942), whose Wikidata points lie 696 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137511002
+    name: "La Venta (a lake centreline, 33 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Río La Venta (Q25272942), whose Wikidata points lie 719 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110791
+    name: "Santo Domingo (34 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Santo Domingo River (Q7420520), whose Wikidata points lie 371
+      km away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137485
+    name: "Santo Domingo (66 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Santo Domingo River (Q7420520), whose Wikidata points lie 374
+      km away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159111019
+    name: "Humuya (38 km)"
+    why: >
+      Linked to the Humuya (Q16918504), whose one point lies at Comayagua, 40 km south-west.
+      This row is the upper Sulaco, which flows north-west to meet the Humuya at GeoNames' Río
+      Sulaco and Río Humuya point (15.0167 N, 87.7333 W); the Sulaco is not in the river
+      snapshot, and Natural Earth's name for it is wrong.
+    checked: 2026-10-15
+  - ne_id: 1746337191
+    name: "Chirripó (63 km)"
+    held: owner
+    why: >
+      Unlinked, "Chirripó" (63 km): its upper end lies on the traced Sarapiquí River (17%
+      along it), whose supplement rows are held; which river it is (the Caribbean Chirripó, a
+      branch of the Sarapiquí's system) is not clear from the sources at hand. Held for the
+      owner with the Sarapiquí.
     checked: 2026-10-15
 
 
