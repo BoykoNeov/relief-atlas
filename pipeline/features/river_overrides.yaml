@@ -2635,6 +2635,605 @@ wikidata:
       Unlinked, "West Branch Ausable": the West Branch Ausable River (Q34858615, 1 sitelink),
       whose source and other points lie above and below it on the same path.
     checked: 2026-10-15
+  - ne_id: 1159127729001
+    name: "Sturgeon River (Natural Earth's \"Sturgeon\", 10 km)"
+    wikidata: Q16964513
+    why: >
+      Natural Earth links this line to Sturgeon River (Q7629029), whose Wikidata points lie
+      298 km away. Sturgeon River (Q16964513, 2 sitelinks), of the same name, has a point on
+      this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159127729002
+    name: "Sturgeon River (Natural Earth's \"Sturgeon\", 42 km)"
+    wikidata: Q16964513
+    why: >
+      Natural Earth links this line to Sturgeon River (Q7629029), whose Wikidata points lie
+      307 km away. Sturgeon River (Q16964513, 2 sitelinks), of the same name, has a point on
+      this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159130581
+    name: "Fox River (Natural Earth's \"Fox\", 98 km)"
+    wikidata: Q5476894
+    why: >
+      Natural Earth links this line to Fox River (Q1440192), whose Wikidata points lie 1468 km
+      away. Fox River (Q5476894, 3 sitelinks), of the same name, has a point on this line or
+      on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159113453
+    name: "Eagle Creek (Natural Earth's \"Eagle\", 35 km)"
+    wikidata: Q22610641
+    why: >
+      Natural Earth links this line to Eagle River (Q22611714), whose Wikidata points lie 3281
+      km away. Eagle Creek (Q22610641, 3 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159131963
+    name: "Eagle Creek (Natural Earth's \"Eagle\", 216 km)"
+    wikidata: Q22610641
+    why: >
+      Natural Earth links this line to Eagle River (Q22611714), whose Wikidata points lie 3194
+      km away. Eagle Creek (Q22610641, 3 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159114529
+    name: "Denys (50 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q20669533, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159130809
+    name: "Denys (153 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q20669533, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159144555
+    name: "Severn River (Natural Earth's \"Severn\", a lake centreline, 6 km)"
+    wikidata: Q1239783
+    why: >
+      Natural Earth links this line to Severn River (Q681048), whose Wikidata points lie 1348
+      km away. Severn River (Q1239783, 21 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159116049
+    name: "Moose Jaw River (Natural Earth's \"Moose Jaw\", 45 km)"
+    wikidata: Q22379569
+    why: >
+      An unlinked line. Moose Jaw River (Q22379569, 3 sitelinks), of the same name, has a
+      point 0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159116009
+    name: "Swift Current Creek (Natural Earth's \"Swift Current\", 56 km)"
+    wikidata: Q22453966
+    why: >
+      An unlinked line. Swift Current Creek (Q22453966, 3 sitelinks), of the same name, has a
+      point 1.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159116337
+    name: "Wekweyaukastik River (Natural Earth's \"Wekweyaukastik\", 49 km)"
+    wikidata: Q22560115
+    why: >
+      An unlinked line. Wekweyaukastik River (Q22560115, 1 sitelinks), of the same name, has a
+      point 0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159116599
+    name: "Beaver Stone River (Natural Earth's \"Beaver Stone\", 43 km)"
+    wikidata: Q22359594
+    why: >
+      An unlinked line. Beaver Stone River (Q22359594, 2 sitelinks), of the same name, has a
+      point 0.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159117093
+    name: "Wapaseese River (Natural Earth's \"Wapaseese\", 34 km)"
+    wikidata: Q22546923
+    why: >
+      An unlinked line. Wapaseese River (Q22546923, 2 sitelinks), of the same name, has a
+      point 1.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130273001
+    name: "Red Sucker River (Natural Earth's \"Red Sucker\", 33 km)"
+    wikidata: Q22589818
+    why: >
+      An unlinked line. Red Sucker River (Q22589818, 2 sitelinks), of the same name, has a
+      point 0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130769001
+    name: "Odei River (Natural Earth's \"Odei\", 24 km)"
+    wikidata: Q22427347
+    why: >
+      An unlinked line. Odei River (Q22427347, 1 sitelinks), of the same name, has a point 0.1
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159117909
+    name: "Mudjatik River (Natural Earth's \"Mudjatik\", 30 km)"
+    wikidata: Q22566585
+    why: >
+      An unlinked line. Mudjatik River (Q22566585, 1 sitelinks), of the same name, has a point
+      0.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159127635
+    name: "Moose Jaw River (Natural Earth's \"Moose Jaw\", 113 km)"
+    wikidata: Q22379569
+    why: >
+      An unlinked line. Moose Jaw River (Q22379569, 3 sitelinks), of the same name, has a
+      point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159127837001
+    name: "Swift Current Creek (Natural Earth's \"Swift Current\", 118 km)"
+    wikidata: Q22453966
+    why: >
+      An unlinked line. Swift Current Creek (Q22453966, 3 sitelinks), of the same name, has a
+      point 1.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159128997002
+    name: "Berry Creek (Natural Earth's \"Berry\", 113 km)"
+    wikidata: Q22398904
+    why: >
+      An unlinked line. Berry Creek (Q22398904, 1 sitelinks), of the same name, has a point
+      0.8 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159129543
+    name: "Ribstone Creek (Natural Earth's \"Ribstone\", 127 km)"
+    wikidata: Q22374222
+    why: >
+      An unlinked line. Ribstone Creek (Q22374222, 1 sitelinks), of the same name, has a point
+      0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159129775
+    name: "Rivière Tichégami (Natural Earth's \"Tichégami\", 106 km)"
+    wikidata: Q22438872
+    why: >
+      An unlinked line. Rivière Tichégami (Q22438872, 3 sitelinks), of the same name, has a
+      point 0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159127963
+    name: "Wekweyaukastik River (Natural Earth's \"Wekweyaukastik\", 89 km)"
+    wikidata: Q22560115
+    why: >
+      An unlinked line. Wekweyaukastik River (Q22560115, 1 sitelinks), of the same name, has a
+      point 0.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159127959
+    name: "Esnagami River (Natural Earth's \"Esnagami\", 68 km)"
+    wikidata: Q22423744
+    why: >
+      An unlinked line. Esnagami River (Q22423744, 1 sitelinks), of the same name, has a point
+      0.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159128651
+    name: "Trading River (Natural Earth's \"Trading\", 112 km)"
+    wikidata: Q22520790
+    why: >
+      An unlinked line. Trading River (Q22520790, 1 sitelinks), of the same name, has a point
+      1.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130251
+    name: "Beaver Stone River (Natural Earth's \"Beaver Stone\", 135 km)"
+    wikidata: Q22359594
+    why: >
+      An unlinked line. Beaver Stone River (Q22359594, 2 sitelinks), of the same name, has a
+      point 0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159129567001
+    name: "Makoop River (Natural Earth's \"Makoop\", 41 km)"
+    wikidata: Q22380527
+    why: >
+      An unlinked line. Makoop River (Q22380527, 2 sitelinks), of the same name, has a point
+      1.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159129783
+    name: "Blackbear River (Natural Earth's \"Blackbear\", 150 km)"
+    wikidata: Q22561714
+    why: >
+      An unlinked line. Blackbear River (Q22561714, 1 sitelinks), of the same name, has a
+      point 1.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159129819
+    name: "Wapaseese River (Natural Earth's \"Wapaseese\", 130 km)"
+    wikidata: Q22546923
+    why: >
+      An unlinked line. Wapaseese River (Q22546923, 2 sitelinks), of the same name, has a
+      point 0.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130225
+    name: "Semmens River (Natural Earth's \"Semmens\", 27 km)"
+    wikidata: Q22561439
+    why: >
+      An unlinked line. Semmens River (Q22561439, 2 sitelinks), of the same name, has a point
+      0.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130769002
+    name: "Odei River (Natural Earth's \"Odei\", 142 km)"
+    wikidata: Q22427347
+    why: >
+      An unlinked line. Odei River (Q22427347, 1 sitelinks), of the same name, has a point 0.1
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130969001
+    name: "Laurie River (Natural Earth's \"Laurie\", 25 km)"
+    wikidata: Q22374447
+    why: >
+      An unlinked line. Laurie River (Q22374447, 1 sitelinks), of the same name, has a point
+      0.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130969002
+    name: "Laurie River (Natural Earth's \"Laurie\", 80 km)"
+    wikidata: Q22374447
+    why: >
+      An unlinked line. Laurie River (Q22374447, 1 sitelinks), of the same name, has a point
+      5.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130387001
+    name: "Doré River (Natural Earth's \"Doré\", 33 km)"
+    wikidata: Q22586644
+    why: >
+      An unlinked line. Doré River (Q22586644, 1 sitelinks), of the same name, has a point 1.6
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130789001
+    name: "Wapiskau River (Natural Earth's \"Wapiskau\", 32 km)"
+    wikidata: Q22547597
+    why: >
+      An unlinked line. Wapiskau River (Q22547597, 1 sitelinks), of the same name, has a point
+      0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159131101
+    name: "Kimowin River (Natural Earth's \"Kimowin\", 46 km)"
+    wikidata: Q22413918
+    why: >
+      An unlinked line. Kimowin River (Q22413918, 1 sitelinks), of the same name, has a point
+      0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130965
+    name: "Mudjatik River (Natural Earth's \"Mudjatik\", 138 km)"
+    wikidata: Q22566585
+    why: >
+      An unlinked line. Mudjatik River (Q22566585, 1 sitelinks), of the same name, has a point
+      2.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159132805001
+    name: "Kognak River (Natural Earth's \"Kognak\", 169 km)"
+    wikidata: Q22548014
+    why: >
+      An unlinked line. Kognak River (Q22548014, 1 sitelinks), of the same name, has a point
+      1.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159132805002
+    name: "Kognak River (Natural Earth's \"Kognak\", 3 km)"
+    wikidata: Q22548014
+    why: >
+      An unlinked line. Kognak River (Q22548014, 1 sitelinks), of the same name, has a point
+      3.9 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159133801
+    name: "Hanbury River (Natural Earth's \"Hanbury\", 171 km)"
+    wikidata: Q22593607
+    why: >
+      An unlinked line. Hanbury River (Q22593607, 2 sitelinks), of the same name, has a point
+      0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159133743
+    name: "Hanbury River (Natural Earth's \"Hanbury\", 15 km)"
+    wikidata: Q22593607
+    why: >
+      An unlinked line. Hanbury River (Q22593607, 2 sitelinks), of the same name, has a point
+      0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159133645
+    name: "Mary Frances River (Natural Earth's \"Mary Frances\", 23 km)"
+    wikidata: Q22623123
+    why: >
+      An unlinked line. Mary Frances River (Q22623123, 2 sitelinks), of the same name, has a
+      point 0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130969003
+    name: "Laurie River (Natural Earth's \"Laurie\", a lake centreline, 11 km)"
+    wikidata: Q22374447
+    why: >
+      An unlinked line. Laurie River (Q22374447, 1 sitelinks), of the same name, has a point
+      3.9 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130387002
+    name: "Doré River (Natural Earth's \"Doré\", a lake centreline, 2 km)"
+    wikidata: Q22586644
+    why: >
+      An unlinked line. Doré River (Q22586644, 1 sitelinks), of the same name, has a point 2.4
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159129567002
+    name: "Makoop River (Natural Earth's \"Makoop\", a lake centreline, 16 km)"
+    wikidata: Q22380527
+    why: >
+      An unlinked line. Makoop River (Q22380527, 2 sitelinks), of the same name, has a point
+      0.8 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159145319
+    name: "Foster River (Natural Earth's \"Foster\", a lake centreline, 9 km)"
+    wikidata: Q22497908
+    why: >
+      An unlinked line of the same name as the next one (1159130813002), which it continues:
+      Foster River (Q22497908, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159145305
+    name: "Wapiskau River (Natural Earth's \"Wapiskau\", a lake centreline, 12 km)"
+    wikidata: Q22547597
+    why: >
+      An unlinked line. Wapiskau River (Q22547597, 1 sitelinks), of the same name, has a point
+      3.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159142795002
+    name: "South Seal River (Natural Earth's \"South Seal\", a lake centreline, 4 km)"
+    wikidata: Q15128873
+    why: >
+      An unlinked line. South Seal River (Q15128873, 3 sitelinks), of the same name, has a
+      point 1.8 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159131319
+    name: "Deer (130 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its Deer line to Q15109240, an item with no label, statement or
+      sitelink in Wikidata; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159128865
+    name: "Plum Creek (Natural Earth's \"Pipestone\", 32 km)"
+    wikidata: Q109609686
+    why: >
+      Natural Earth's "Pipestone" line in south-western Manitoba is linked to Ontario's
+      Pipestone River (Q15124871), 800 km east. This row runs from Oak Lake to the Souris, and
+      the source and mouth points of Plum Creek (Q109609686, mouth the Souris) lie at its two
+      ends: it is Plum Creek.
+    checked: 2026-10-15
+  - ne_id: 1159130017001
+    name: "Hayes River (Natural Earth's \"Hayes\", 104 km)"
+    wikidata: Q72673
+    why: >
+      Natural Earth links this line to the Hayes River of Nunavut (Q1591919), 1,400 km north.
+      It starts at the source point of the Hayes River of Manitoba (Q72673, 22 sitelinks),
+      whose path from it lies along all of it; Natural Earth's main file draws that Hayes
+      lower down. It joins that river.
+    checked: 2026-10-15
+  - ne_id: 1159130017002
+    name: "Hayes River (Natural Earth's \"Hayes\", a lake centreline, 45 km)"
+    wikidata: Q72673
+    why: >
+      A lake centreline of the same line (Logan Lake area), on the Manitoba Hayes' path;
+      linked to the Nunavut Hayes.
+    checked: 2026-10-15
+  - ne_id: 1159130279
+    name: "Hayes River (Natural Earth's \"Hayes\", 176 km)"
+    wikidata: Q72673
+    why: >
+      The Manitoba Hayes' middle course, from Oxford Lake's lake centreline (linked to Q72673
+      already) down to the Gods River's mouth, where Natural Earth's main line for the river
+      begins; linked to the Nunavut Hayes.
+    checked: 2026-10-15
+  - ne_id: 1159116263
+    name: "Opasatika River (Natural Earth's \"Opasatika\", 55 km)"
+    wikidata: Q22432752
+    why: >
+      Natural Earth links its Opasatika lines to Q22446075, an item with no label, statement
+      or sitelink in Wikidata. This row starts at the source point of Wikidata's Opasatika
+      River (Q22432752, 3 sitelinks, mouth the Missinaibi): it is that river.
+    checked: 2026-10-15
+  - ne_id: 1159127495
+    name: "Opasatika River (Natural Earth's \"Opasatika\", 124 km)"
+    wikidata: Q22432752
+    why: >
+      The Opasatika's lower row, linked to the same empty item Q22446075.
+    checked: 2026-10-15
+  - ne_id: 1159130081
+    name: "Goose River (Natural Earth's \"Sturgeon-Weir\", 6 km)"
+    wikidata: Q17379939
+    why: >
+      Linked to the Sturgeon-Weir (Q2359245); the row starts at the source point of the Goose
+      River (Q17379939, 5 sitelinks, mouth the Sturgeon-Weir): it is the Goose River.
+    checked: 2026-10-15
+  - ne_id: 1159129995
+    name: "Goose River (Natural Earth's \"Sturgeon-Weir\", a lake centreline, 18 km)"
+    wikidata: Q17379939
+    why: >
+      The Goose River's lake row below the previous one, towards its mouth on the Sturgeon-
+      Weir; linked to the Sturgeon-Weir.
+    checked: 2026-10-15
+  - ne_id: 1159129909
+    name: "Hanson River (Natural Earth's \"Echoing\", 36 km)"
+    wikidata: Q22596201
+    why: >
+      Linked to the Echoing River (Q5332818), whose source point lies 5 km west of this row's
+      lower end. The row runs between the source and mouth points of the Hanson River
+      (Q22596201, 1 sitelink, mouth the Echoing), whose path lies along it: it is the Hanson
+      River.
+    checked: 2026-10-15
+  - ne_id: 1159129445001
+    name: "Pipestone River (Natural Earth's \"Winisk\", 34 km)"
+    wikidata: Q15124871
+    why: >
+      Natural Earth links this line to the Winisk (Q80350), whose source point lies at
+      Wunnummin Lake, 200 km east, at the end of the line. Above it the line is the Pipestone
+      River of Ontario (Q15124871, 4 sitelinks, mouth the Winisk), whose source point lies 9
+      km from this row's upper end and whose path lies along 87% of it.
+    checked: 2026-10-15
+  - ne_id: 1159129445002
+    name: "Pipestone River (Natural Earth's \"Winisk\", 210 km)"
+    wikidata: Q15124871
+    why: >
+      The Pipestone's lower course, down to Wunnummin Lake, linked to the Winisk, whose source
+      point is the lake's outlet.
+    checked: 2026-10-15
+  - ne_id: 1159129445003
+    name: "Pipestone River (Natural Earth's \"Winisk\", a lake centreline, 36 km)"
+    wikidata: Q15124871
+    why: >
+      The lake centreline across Wunnummin Lake, linked to the Winisk: its western part, up to
+      the Pipestone's mouth point, is the Pipestone; the part beyond is cut off (split).
+    checked: 2026-10-15
+  - ne_id: 1159133375
+    name: "Rivière de Puvirnituq (Natural Earth's \"Puvirnituq\", 120 km)"
+    wikidata: Q94258
+    why: >
+      Unlinked, "Puvirnituq" (120 km): it runs from the end of the Puvirnituq's row that
+      starts at its source point (73.312 W 61.730 N) to the row that continues the river
+      south; HydroRIVERS' path from the source lies along it: the Rivière de Puvirnituq
+      (Q94258).
+    checked: 2026-10-15
+  - ne_id: 1159117055
+    name: "Cobham River (Natural Earth's \"Cobham\", 51 km)"
+    wikidata: Q22517376
+    why: >
+      Unlinked, "Cobham": HydroRIVERS' path down from this row reaches the Cobham River's
+      mouth point on the Severn (Q22517376, 1 sitelink): the Cobham's upper course.
+    checked: 2026-10-15
+  - ne_id: 1159129241
+    name: "Cobham River (Natural Earth's \"Cobham\", 70 km)"
+    wikidata: Q22517376
+    why: >
+      Unlinked, "Cobham", the row above the previous one: HydroRIVERS' path down from it
+      reaches the Cobham River's mouth point (Q22517376).
+    checked: 2026-10-15
+  - ne_id: 1159128997001
+    name: "Berry Creek (Natural Earth's \"Berry\", 33 km)"
+    wikidata: Q22398904
+    why: >
+      Unlinked, "Berry": HydroRIVERS' path down from this row passes 0.9 km from the one point
+      of Berry Creek (Q22398904), 91 km away: the same stream.
+    checked: 2026-10-15
+  - ne_id: 1159129793
+    name: "Rivière Tichégami (Natural Earth's \"Tichégami\", 46 km)"
+    wikidata: Q22438872
+    why: >
+      Unlinked, "Tichégami": HydroRIVERS' path down from this row passes 0.3 km from the
+      Rivière Tichégami's point (Q22438872), and its source point lies 81 km above: the
+      Tichégami.
+    checked: 2026-10-15
+  - ne_id: 1159117075
+    name: "Blackbear River (Natural Earth's \"Blackbear\", 25 km)"
+    wikidata: Q22561714
+    why: >
+      Unlinked, "Blackbear": HydroRIVERS' path down from this row passes 0.5 km from the one
+      point of the Blackbear River (Q22561714), 75 km away.
+    checked: 2026-10-15
+  - ne_id: 1159130813001
+    name: "Foster River (Natural Earth's \"Foster\", 48 km)"
+    wikidata: Q22497908
+    why: >
+      Unlinked, "Foster": HydroRIVERS' path down from this row passes 0.1 km from the Foster
+      River's one point (Q22497908).
+    checked: 2026-10-15
+  - ne_id: 1159130813002
+    name: "Foster River (Natural Earth's \"Foster\", 104 km)"
+    wikidata: Q22497908
+    why: >
+      Unlinked, "Foster", the row above: HydroRIVERS' path down from it passes 0.1 km from the
+      Foster River's point (Q22497908).
+    checked: 2026-10-15
+  - ne_id: 1159130109
+    name: "Red Sucker River (Natural Earth's \"Red Sucker\", 61 km)"
+    wikidata: Q22589818
+    why: >
+      Unlinked, "Red Sucker": HydroRIVERS' path down from this row reaches the Red Sucker
+      River's mouth point (Q22589818), its source point lying above it.
+    checked: 2026-10-15
+  - ne_id: 1159130273002
+    name: "Red Sucker River (Natural Earth's \"Red Sucker\", 25 km)"
+    wikidata: Q22589818
+    why: >
+      Unlinked, "Red Sucker": as the previous row, on the same river (its mouth point on the
+      path down, its source above).
+    checked: 2026-10-15
+  - ne_id: 1159129837
+    name: "Red Sucker River (Natural Earth's \"Red Sucker\", 27 km)"
+    wikidata: Q22589818
+    why: >
+      Unlinked, "Red Sucker": as the previous rows.
+    checked: 2026-10-15
+  - ne_id: 1159142507
+    name: "Red Sucker River (Natural Earth's \"Red Sucker\", a lake centreline, 19 km)"
+    wikidata: Q22589818
+    why: >
+      Unlinked, "Red Sucker": as the previous rows.
+    checked: 2026-10-15
+  - ne_id: 1159142533001
+    name: "Red Sucker River (Natural Earth's \"Red Sucker\", a lake centreline, 17 km)"
+    wikidata: Q22589818
+    why: >
+      An unlinked line of the same name as the next one (1159130109), which it continues: Red
+      Sucker River (Q22589818, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159142533002
+    name: "Red Sucker River (Natural Earth's \"Red Sucker\", a lake centreline, 19 km)"
+    wikidata: Q22589818
+    why: >
+      An unlinked line of the same name as the next one (1159130273001), which it continues:
+      Red Sucker River (Q22589818, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159145275
+    name: "Odei River (Natural Earth's \"Odei\", a lake centreline, 14 km)"
+    wikidata: Q22427347
+    why: >
+      Unlinked, "Odei": HydroRIVERS' path down from this row passes 0.2 km from the Odei
+      River's point (Q22427347), its source point 34 km above.
+    checked: 2026-10-15
+  - ne_id: 1159145333
+    name: "Laurie River (Natural Earth's \"Laurie\", a lake centreline, 11 km)"
+    wikidata: Q22374447
+    why: >
+      Unlinked, "Laurie": HydroRIVERS' path down from this row reaches the Laurie River's
+      mouth point (Q22374447), its source point 31 km above.
+    checked: 2026-10-15
+  - ne_id: 1159143269
+    name: "Hanbury River (Natural Earth's \"Hanbury\", a lake centreline, 27 km)"
+    wikidata: Q22593607
+    why: >
+      Unlinked, "Hanbury": HydroRIVERS' path down from this row passes 0.5 km from the Hanbury
+      River's mouth point (Q22593607), its source point 7 km above.
+    checked: 2026-10-15
+  - ne_id: 1159130857
+    name: "Wapiskau River (Natural Earth's \"Wapiskau\", 33 km)"
+    wikidata: Q22547597
+    why: >
+      An unlinked line of the same name as the next one (1159145305), which it continues:
+      Wapiskau River (Q22547597, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159130789002
+    name: "Wapiskau River (Natural Earth's \"Wapiskau\", a lake centreline, 8 km)"
+    wikidata: Q22547597
+    why: >
+      An unlinked line of the same name as the next one (1159130789001), which it continues:
+      Wapiskau River (Q22547597, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159117495
+    name: "Ribstone Creek (Natural Earth's \"Ribstone\", 41 km)"
+    wikidata: Q22374222
+    why: >
+      An unlinked line of the same name as the next one (1159129543), which it continues:
+      Ribstone Creek (Q22374222, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159133675
+    name: "Mary Frances River (Natural Earth's \"Mary Frances\", 42 km)"
+    wikidata: Q22623123
+    why: >
+      An unlinked line of the same name as the next one (1159143251), which it continues: Mary
+      Frances River (Q22623123, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159143251
+    name: "Mary Frances River (Natural Earth's \"Mary Frances\", a lake centreline, 35 km)"
+    wikidata: Q22623123
+    why: >
+      An unlinked line of the same name as the next one (1159133645), which it continues: Mary
+      Frances River (Q22623123, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159142997
+    name: "Kognak River (Natural Earth's \"Kognak\", a lake centreline, 32 km)"
+    wikidata: Q22548014
+    why: >
+      An unlinked line of the same name as the next one (1159132805001), which it continues:
+      Kognak River (Q22548014, 1 sitelinks).
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -4912,6 +5511,97 @@ split:
       The Kalamazoo begins at Albion, where its North and South Branches meet (Wikidata's point for
       it and the North Branch's mouth point). Above it the line runs up the North Branch Kalamazoo
       River (Q106568088, 1 sitelink) to its source point.
+    checked: 2026-10-15
+  - ne_id: 1159129405
+    name: "Nemiscau: the piece below its mouth point"
+    at: [-76.466, 51.505]         # Wikidata's Nemiscau mouth point (Q14555119), at Lac Nemiscau
+    piece: [-76.7531, 51.4482]    # the row's lower end, on the Rupert
+    wikidata: null
+    why: >
+      Below the Nemiscau's mouth point the line runs 25 km on south-west across the lake and down its
+      outlet to the Rupert: beyond the river's mouth; dropped.
+    checked: 2026-10-15
+  - ne_id: 1159116869
+    name: "Kawinogans: the piece above its source point"
+    at: [-90.614, 51.373]         # Wikidata's Kawinogans source point (Q15116445)
+    piece: [-91.0488, 51.2307]    # the row's upper end
+    wikidata: null
+    why: >
+      Above the Kawinogans' source point the line runs 35 km on south-west up another stream; dropped,
+      as Europe's lines above a river's source.
+    checked: 2026-10-15
+  - ne_id: 1159133493
+    name: "Kovik: the Talluup above its mouth point"
+    at: [-76.507, 61.681]         # Wikidata's Talluup mouth point (Q19945381) on the Kovik
+    piece: [-75.5648, 61.7887]    # the row's upper end, beside the Talluup's source point
+    wikidata: Q19945381
+    why: >
+      HydroRIVERS' path from the Kovik's source point comes in from the north and meets the line at
+      the Rivière Talluup's mouth point; above it the line runs east up the Talluup (Q19945381, 3
+      sitelinks) to its source point (0.3 km from the line's end).
+    checked: 2026-10-15
+  - ne_id: 1159132359002
+    name: "Koktac: the lake chain above where its source's path joins"
+    at: [-76.0261, 58.6786]       # where HydroRIVERS' path from Wikidata's Koktac source point meets the line
+    piece: [-75.7772, 58.6432]    # the eastern end of the row's western part
+    wikidata: null
+    why: >
+      HydroRIVERS' path from the Koktac's source point (75.988 W 58.811 N) comes in from the north and
+      meets this lake centreline 71 km along it; the 71 km above run east through lakes up another
+      branch, not identified from the river snapshot; dropped (this entry and the next, for the row's
+      two parts).
+    checked: 2026-10-15
+  - ne_id: 1159132359002
+    name: "Koktac: the eastern part of the same lake chain"
+    piece: [-75.0276, 58.4752]    # the row's eastern end
+    wikidata: null
+    why: The eastern part (54 km) of the lake chain above, beyond where the Koktac's path joins; dropped.
+    checked: 2026-10-15
+  - ne_id: 1159114389
+    name: "Chukotat: the piece above its source point"
+    at: [-75.926, 61.36]          # Wikidata's Chukotat source point (Q19847205)
+    piece: [-75.6244, 61.3966]    # the row's upper end
+    wikidata: null
+    why: >
+      Above the Chukotat's source point the line runs 17 km on north-east; dropped, as Europe's lines
+      above a river's source.
+    checked: 2026-10-15
+  - ne_id: 1159127763001
+    name: "Saint-Cyr: the piece above its source point"
+    at: [-75.573, 49.009]         # Wikidata's Saint-Cyr source point (Q22436349)
+    piece: [-75.6051, 48.8604]    # the row's southern end
+    wikidata: null
+    why: >
+      Above the Saint-Cyr's source point the line runs 18 km on south, through lakes towards the
+      Mégiscane; dropped, as Europe's lines above a river's source.
+    checked: 2026-10-15
+  - ne_id: 1159142361
+    name: "Swan of Manitoba: Swan Lake beyond its mouth point"
+    at: [-100.754, 52.494]        # Wikidata's Swan River mouth point (Q2372020), in Swan Lake
+    piece: [-100.7587, 52.63]     # the row's northern end
+    wikidata: null
+    why: >
+      Beyond the Swan River's mouth point the lake centreline runs 15 km on north across Swan Lake:
+      beyond the river's mouth; dropped.
+    checked: 2026-10-15
+  - ne_id: 1159130325003
+    name: "Waterhen: the piece above its source point"
+    at: [-109.274, 54.453]        # Wikidata's Waterhen source point (Q7974133)
+    piece: [-109.8457, 54.5558]   # the row's western end
+    wikidata: null
+    why: >
+      Above the Waterhen's source point the line runs about 45 km on west; dropped, as Europe's lines
+      above a river's source.
+    checked: 2026-10-15
+  - ne_id: 1159129445003
+    name: "Pipestone of Ontario: the lake beyond its mouth point"
+    at: [-89.388, 52.889]         # Wikidata's Pipestone River mouth point (Q15124871)
+    piece: [-89.025, 52.8867]     # the row's eastern end, at the Winisk's source point
+    wikidata: null
+    why: >
+      This lake centreline (relinked to the Pipestone, wikidata entry) runs on east beyond the
+      Pipestone's mouth point to the Winisk's source point; that piece is lake between the two rivers,
+      neither river's course; dropped.
     checked: 2026-10-15
 drop:
   - ne_id: 1159114169
@@ -10905,6 +11595,325 @@ drop:
     why: >
       A 3.6 km lake row below the Victoria's mouth point (1.5 km from it): beyond the river's
       mouth.
+    checked: 2026-10-15
+  - ne_id: 1159139923001
+    name: "Vermilion (28 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Vermilion River (Q7921614), whose Wikidata points lie 974 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159133287002
+    name: "Elk (44 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Elk River (Q5364109), whose Wikidata points lie 3279 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159131901002
+    name: "Wheeler (121 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Rivière Wheeler (Q2155753), whose Wikidata points lie 2202 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159131499002
+    name: "Nord (a lake centreline, 46 km)"
+    why: >
+      A lake centreline beyond the Rivière du Nord's mouth: 72% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (0.8 km from the line), 15% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159145251001
+    name: "Rat (a lake centreline, 6 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Rat River (Q7295398), whose Wikidata points lie 173 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159144847
+    name: "O'Sullivan (a lake centreline, 24 km)"
+    why: >
+      A lake centreline beyond the Rivière O'Sullivan's mouth: 100% of it lies along
+      HydroRIVERS' course below Wikidata's mouth point (1.2 km from the line), 19% above it.
+      Rivers end where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159127259002
+    name: "Kanasuta (a lake centreline, 31 km)"
+    why: >
+      A lake centreline beyond the Rivière Kanasuta's mouth: 100% of it lies along
+      HydroRIVERS' course below Wikidata's mouth point (0.7 km from the line), 11% above it.
+      Rivers end where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159126561001
+    name: "Turtle (129 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Turtle River (Q2461680), whose Wikidata points lie 312 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159126561002
+    name: "Turtle (a lake centreline, 6 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Turtle River (Q2461680), whose Wikidata points lie 310 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159129245002
+    name: "Red Deer (a lake centreline, 208 km)"
+    why: >
+      A lake centreline beyond the Red Deer River's mouth: 70% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (0.7 km from the line), 2% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159142691002
+    name: "La Loche (a lake centreline, 69 km)"
+    why: >
+      A lake centreline beyond the La Loche River's mouth: 88% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (1.3 km from the line), 4% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159131471002
+    name: "Geikie (a lake centreline, 73 km)"
+    why: >
+      A lake centreline beyond the Geikie River's mouth: 78% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (1.1 km from the line), 5% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159132031002
+    name: "Cochrane (a lake centreline, 353 km)"
+    why: >
+      A lake centreline beyond the Cochrane River's mouth: 53% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (5.5 km from the line), 28% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159143025001
+    name: "Dubawnt (21 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Dubawnt River (Q1163523), whose Wikidata points lie 151 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159129787
+    name: "Old Channel (54 km)"
+    held: owner
+    why: >
+      Unlinked, named as a canal. Held for the owner (the owner has kept canals off the map so
+      far).
+    checked: 2026-10-15
+  - ne_id: 1159116257
+    name: "Kapuskasing (59 km)"
+    why: >
+      Linked to the Kapuskasing (Q116183), but the whole row lies above its source point (on
+      the next row of the line, where the Nemegosenda comes in): it runs 59 km on south-west
+      up another stream; dropped, as Europe's lines above a river's source.
+    checked: 2026-10-15
+  - ne_id: 1159128451002
+    name: "Waswanipi (a lake centreline, 27 km)"
+    why: >
+      A lake centreline 27 km west across Lake Matagami from the Waswanipi's mouth point (its
+      start): beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159130641001
+    name: "Canoe (6 km)"
+    why: >
+      A 6 km row above the Canoe River's source point (Q15108593, 108.146 W 55.221 N), at the
+      head of the lake centreline above it: above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159142641002
+    name: "Canoe (a lake centreline, 14 km)"
+    why: >
+      A lake centreline across Canoe Lake above the Canoe River's source point at its outlet
+      (the row's end lies 1.5 km from it): above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159130641003
+    name: "Canoe (a lake centreline, 10 km)"
+    why: >
+      A lake centreline from the Canoe River's mouth point (2 km from its start) on across Lac
+      Île-à-la-Crosse: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159144937
+    name: "Pipestone (a lake centreline, 13 km)"
+    why: >
+      A lake centreline across Oak Lake, above Plum Creek's source point at its outlet;
+      Natural Earth links it to Ontario's Pipestone River, 800 km east. The Pipestone Creek of
+      Manitoba, which feeds the lake, is not in the river snapshot: dropped.
+    checked: 2026-10-15
+  - ne_id: 1159131329002
+    name: "Troyes (a lake centreline, 8 km)"
+    why: >
+      A lake centreline across Lake Tasiujaq from the De Troyes' mouth point (at its start) to
+      the Clearwater's mouth: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159130355002
+    name: "Smoothstone (a lake centreline, 9 km)"
+    why: >
+      A lake centreline across Pinehouse Lake (the Smoothstone's Wikidata mouth) beyond the
+      river's mouth point, 39% of it along Natural Earth's Churchill line: beyond the river's
+      mouth.
+    checked: 2026-10-15
+  - ne_id: 1159130451004
+    name: "Montreal (a lake centreline, 16 km)"
+    why: >
+      A lake centreline wholly above the Montreal River of Saskatchewan's source point (54.542
+      N; the row ends at 54.470 N): above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159130451003
+    name: "Montreal (a lake centreline, 58 km)"
+    why: >
+      A lake centreline 58 km across Lac la Ronge from the Montreal River's mouth point (at
+      its start): beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159130451001
+    name: "Montreal (33 km)"
+    why: >
+      Lac la Ronge's outlet down to the Churchill, below the Montreal River's mouth in the
+      lake: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159144905
+    name: "Maicasagi (a lake centreline, 29 km)"
+    why: >
+      A lake centreline from the Maicasagi's mouth point (1.4 km from its start) on to the
+      Waswanipi: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159127763002
+    name: "Saint-Cyr (a lake centreline, 16 km)"
+    why: >
+      A lake centreline from the Saint-Cyr's mouth point (at its start) on north-east: beyond
+      the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159127763003
+    name: "Saint-Cyr (a lake centreline, 15 km)"
+    why: >
+      A lake centreline wholly above the Saint-Cyr's source point, to the south: above the
+      river's source.
+    checked: 2026-10-15
+  - ne_id: 1159144791002
+    name: "Wetetnagami (a lake centreline, 14 km)"
+    why: >
+      A lake centreline from the Wetetnagami's mouth point (at its start) on north-east:
+      beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159127773001
+    name: "Wetetnagami (10 km)"
+    why: >
+      A row below the Wetetnagami's mouth point, on to the Opawica: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159144791001
+    name: "Wetetnagami (a lake centreline, 0 km)"
+    why: >
+      A 0.4 km lake row below the Wetetnagami's mouth, at the Opawica: beyond the river's
+      mouth.
+    checked: 2026-10-15
+  - ne_id: 1159130941002
+    name: "Dillon (a lake centreline, 10 km)"
+    why: >
+      A lake centreline from the Dillon's mouth point on north-east, into Peter Pond Lake:
+      beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159130099002
+    name: "Sturgeon-Weir (a lake centreline, 91 km)"
+    why: >
+      A lake centreline 91 km on north-west from the head of the Sturgeon-Weir's line, above
+      its source point (6 km away): above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159130973001
+    name: "Swan (15 km)"
+    why: >
+      A row north of Swan Lake, below the Swan River's mouth point in the lake: beyond the
+      river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159116493
+    name: "Swan (58 km)"
+    held: owner
+    why: >
+      Linked to the Swan River of Manitoba (Q2372020), whose points lie far away; a Swan of
+      northern Ontario, with no item of that name near it in the river snapshot. Held for the
+      owner with the other wrong links of this kind (draw under Natural Earth's name, or leave
+      out).
+    checked: 2026-10-15
+  - ne_id: 1159129855
+    name: "Swan (95 km)"
+    held: owner
+    why: >
+      Linked to the Swan River of Manitoba (Q2372020), whose points lie far away; the lower
+      course of the same Ontario Swan. Held for the owner with the other wrong links of this
+      kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159133287001
+    name: "Elk (38 km)"
+    held: owner
+    why: >
+      Linked to the Elk River of Tennessee (Q5364109), 3,000 km away; an Elk of the Northwest
+      Territories (62 N), with no item of that name near it in the river snapshot. Held for
+      the owner with the other wrong links of this kind (draw under Natural Earth's name, or
+      leave out).
+    checked: 2026-10-15
+  - ne_id: 1159133747003
+    name: "Kazan (a lake centreline, 86 km)"
+    why: >
+      Linked to the Kazan (Q719436), but it lies above the Kazan's source point (at its north-
+      eastern end): above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159133747001
+    name: "Kazan (112 km)"
+    why: >
+      Linked to the Kazan (Q719436); it runs north from the Kazan's source point, but
+      HydroRIVERS' path from that point runs west to Natural Earth's main Kazan line; this row
+      and the two above it follow another river 30 to 60 km east of the Kazan, not identified
+      from the river snapshot.
+    checked: 2026-10-15
+  - ne_id: 1159143037
+    name: "Kazan (a lake centreline, 19 km)"
+    why: >
+      A lake row of the same eastern course linked to the Kazan; not the Kazan (see
+      1159133747001).
+    checked: 2026-10-15
+  - ne_id: 1159133197
+    name: "Kazan (60 km)"
+    why: >
+      The northern row of the same eastern course linked to the Kazan; not the Kazan (see
+      1159133747001).
+    checked: 2026-10-15
+  - ne_id: 1159133747002
+    name: "Kazan (12 km)"
+    why: >
+      A 12 km piece of a stream entering the Kazan from the east near its mouth point, linked
+      to the Kazan, which Natural Earth's main file draws: not the Kazan.
+    checked: 2026-10-15
+  - ne_id: 1159144729
+    name: "Harricana (a lake centreline, 10 km)"
+    why: >
+      Linked to the Harricana (Q71996), which Natural Earth's main file draws; this row runs
+      south from that line near the Milky's mouth, away from HydroRIVERS' path from the
+      Harricana's source point (north-east): another stream, not identified from the river
+      snapshot.
+    checked: 2026-10-15
+  - ne_id: 1159127313
+    name: "Harricana (12 km)"
+    why: >
+      The upper row of the same southern stream, linked to the Harricana; not the Harricana
+      (see 1159144729).
+    checked: 2026-10-15
+  - ne_id: 1159130325004
+    name: "Waterhen (a lake centreline, 16 km)"
+    why: >
+      A lake centreline wholly above the Waterhen's source point, to the west: above the
+      river's source.
     checked: 2026-10-15
 
 
