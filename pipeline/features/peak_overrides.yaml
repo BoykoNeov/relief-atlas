@@ -17013,6 +17013,1738 @@ same_peak:
       Wikipedia articles (2 sitelinks against 1). Owner's decision of 2026-10-14 (option A, held in the
       first review).
 
+  # North America, lesser duplicates (ADR 0014, stage 12)
+  - keys: [geonames:5886905, geonames:5886906]
+    why: >-
+      A peak on a border listed by both sides: Aries Peak (Alberta; geonames:5886905, wikidata:Q22450802) and
+      Aries Peak (British Columbia; geonames:5886906, wikidata:Q22450811), 1,149 m apart; Copernicus GLO-30
+      shows a second top (col 84 m), but one record lies 642 m from the nearest top, so its point marks the
+      mountain only roughly.
+  - keys: [geonames:5888763, geonames:5888765]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Azimuth Mountain
+      (British Columbia; geonames:5888763, wikidata:Q22467038) and Azimuth Peak (British Columbia;
+      geonames:5888765, wikidata:Q22467059), 420 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5894828, geonames:5894829]
+    why: >-
+      A peak on a border listed by both sides: Bastion Peak (Alberta; geonames:5894828, wikidata:Q22532983)
+      and Bastion Peak (British Columbia; 2,994 m/3,345 m; geonames:5894829, wikidata:Q4868352), 1,462 m
+      apart; Copernicus GLO-30 shows a second top (col 214 m), but one record lies 1,050 m from the nearest
+      top, so its point marks the mountain only roughly.
+  - keys: [geonames:5903272, geonames:5903273]
+    why: >-
+      A peak on a border listed by both sides: Blackrock Mountain (Alberta; 2,462 m; geonames:5903272,
+      wikidata:Q22563112) and Blackrock Mountain (British Columbia; 2,911 m; geonames:5903273,
+      wikidata:Q4923320), 1,129 m apart; Copernicus GLO-30 shows a second top (col 112 m), but one record lies
+      511 m from the nearest top, so its point marks the mountain only roughly.
+  - keys: [geonames:5905705, geonames:5905706]
+    why: >-
+      A peak on a border listed by both sides: Boom Mountain (Alberta; geonames:5905705, wikidata:Q22580577)
+      and Boom Mountain (British Columbia; 2,758 m/2,760 m; geonames:5905706, wikidata:Q4943430), 578 m apart;
+      Copernicus GLO-30 shows a second top (col 116 m), but one record lies 175 m from the nearest top, so its
+      point marks the mountain only roughly.
+  - keys: [geonames:5908256, geonames:5908257]
+    why: >-
+      A peak on a border listed by both sides: Breaker Mountain (Alberta; geonames:5908256,
+      wikidata:Q22591412) and Breaker Mountain (British Columbia; 3,062 m; geonames:5908257,
+      wikidata:Q4959437), 311 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5912391, geonames:5912399]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Bush Mountain
+      (British Columbia; geonames:5912391, wikidata:Q22356294) and Bush Peak (British Columbia; 2,906 m;
+      geonames:5912399, wikidata:Q22356341), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5942533, geonames:5942534]
+    why: >-
+      A peak on a border listed by both sides: Drawbridge Peak (Alberta; geonames:5942533, wikidata:Q22593427)
+      and Drawbridge Peak (British Columbia; 2,733 m; geonames:5942534, wikidata:Q5306020), 559 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:5946328, geonames:5946329]
+    why: >-
+      A peak on a border listed by both sides: Ebon Peak (Alberta; geonames:5946328, wikidata:Q22363367) and
+      Ebon Peak (British Columbia; 2,921 m; geonames:5946329, wikidata:Q5331915), 1,149 m apart; Copernicus
+      GLO-30 shows a second top (col 84 m), but one record lies 642 m from the nearest top, so its point marks
+      the mountain only roughly.
+  - keys: [geonames:5946940, wikidata:Q116404997]
+    why: >-
+      One mountain under two names: Edz{21} Nâdl{28}t (Yukon; geonames:5946940) and Edzī Nâdlä́t (Wikidata
+      only; wikidata:Q116404997), 167 m apart; one top in Copernicus GLO-30. The same name; GeoNames' copy has
+      lost two characters ({21}, {28}).
+  - keys: [geonames:5846007, geonames:5947396]
+    why: >-
+      A peak on a border listed by both sides: Elbow Mountain (British Columbia; 986 m; geonames:5947396,
+      wikidata:Q22384366) and Elbow Mountain (US-AK; 1,056 m; geonames:5846007, wikidata:Q49027504), 800 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5846015, geonames:5947536]
+    why: >-
+      A peak on a border listed by both sides: Elephant Promontory (British Columbia; 1,932 m;
+      geonames:5947536, wikidata:Q22386701) and Elephant Promontory (US-AK; 2,127 m; geonames:5846015,
+      wikidata:Q49027637), 168 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5952472, geonames:5952473]
+    why: >-
+      A peak on a border listed by both sides: Festubert Mountain (Alberta; geonames:5952472,
+      wikidata:Q22463605) and Festubert Mountain (British Columbia; 2,520 m; geonames:5952473,
+      wikidata:Q5445864), 1,210 m apart; Copernicus GLO-30 shows a second top (col 57 m), but one record lies
+      255 m from the nearest top, so its point marks the mountain only roughly.
+  - keys: [geonames:5846631, geonames:5961519]
+    why: >-
+      A peak on a border listed by both sides: Gisel Peak (British Columbia; geonames:5961519,
+      wikidata:Q22645216) and Gisel Peak (US-AK; 2,162 m; geonames:5846631, wikidata:Q49031562), 121 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5973557, geonames:5976159]
+    why: >-
+      A peak on a border listed by both sides: Hellebeke Mountain (British Columbia; geonames:5973557,
+      wikidata:Q22614559) and Hollebeke Mountain (Alberta; 2,407 m; geonames:5976159, wikidata:Q5881201), 0 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5844937, geonames:5975283]
+    why: >-
+      A peak on a border listed by both sides: Hill Peak (British Columbia; geonames:5975283,
+      wikidata:Q22625233) and Mount Hill (US-AK; 1,928 m; geonames:5844937, wikidata:Q49053028), 85 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:6059969, geonames:6059970]
+    why: >-
+      A peak on a border listed by both sides: Lookout Mountain (Yukon; geonames:6059969, wikidata:Q22657968)
+      and Lookout Mountain (Northwest Territories; geonames:6059970, wikidata:Q22657956), 663 m apart; one top
+      in Copernicus GLO-30.
+  - keys: [geonames:4960161, geonames:6076474]
+    why: >-
+      A peak on a border listed by both sides: Montagne Caribou (Quebec; 1,109 m; geonames:6076474,
+      wikidata:Q22359881) and Caribou Mountain (US-ME; 1,110 m; geonames:4960161, wikidata:Q5039512), 1,038 m
+      apart. Quebec's point lies on a knob of its own (Copernicus GLO-30 1,092 m, col 42 m), but its stated
+      1,109 m is the Maine summit's height (Copernicus 1,110 m there), so the record names that summit.
+  - keys: [geonames:4971825, geonames:6076636]
+    why: >-
+      A peak on a border listed by both sides: Merrill Mountain (Quebec; 997 m; geonames:6076636,
+      wikidata:Q21428298) and Merrill Mountain (US-ME; 1,016 m; geonames:4971825, wikidata:Q33141139), 310 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5233607, geonames:6076759]
+    why: >-
+      A peak on a border listed by both sides: Mont Bear (Quebec; geonames:6076759, wikidata:Q22700892) and
+      Bear Mount (US-VT; 534 m; geonames:5233607, wikidata:Q35726566), 1,423 m apart; Copernicus GLO-30 shows
+      a second top (col 47 m), but one record lies 201 m from the nearest top, so its point marks the mountain
+      only roughly.
+  - keys: [geonames:5844442, geonames:6079758]
+    why: >-
+      A peak on a border listed by both sides: Mount Armour (British Columbia; 2,674 m; geonames:6079758,
+      wikidata:Q22414134) and Mount Armour (US-AK; 2,667 m; geonames:5844442, wikidata:Q49051906), 1,144 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5844454, geonames:6079776]
+    why: >-
+      A peak on a border listed by both sides: Mount Ashmun (British Columbia; geonames:6079776,
+      wikidata:Q22414298) and Mount Ashmun (US-AK; 1,916 m; geonames:5844454, wikidata:Q49051923), 840 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5844494, geonames:6079799]
+    why: >-
+      A peak on a border listed by both sides: Mount Aylesworth (British Columbia; 2,830 m; geonames:6079799,
+      wikidata:Q22414631) and Mount Aylesworth (US-AK; 2,592 m; geonames:5844494, wikidata:Q49051947), 1,113 m
+      apart; Copernicus GLO-30 shows a second top (col 57 m), but one record lies 365 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:5844505, geonames:6079816]
+    why: >-
+      A peak on a border listed by both sides: Mount Bagot (British Columbia; geonames:6079816,
+      wikidata:Q22414908) and Mount Bagot (US-AK; 2,018 m; geonames:5844505, wikidata:Q49051953), 596 m apart;
+      Copernicus GLO-30 shows a second top (col 44 m), but one record lies 150 m from the nearest top, so its
+      point marks the mountain only roughly.
+  - keys: [geonames:5844597, geonames:6079873]
+    why: >-
+      A peak on a border listed by both sides: Mount Bayard (British Columbia; 1,999 m; geonames:6079873,
+      wikidata:Q22415681) and Mount Bayard (US-AK; 1,941 m; geonames:5844597, wikidata:Q49052036), 752 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6079924, geonames:6079928]
+    why: >-
+      One name spelt two ways: Mount Berhardt (British Columbia; geonames:6079924, wikidata:Q22416578) and
+      Mount Bernhardt (British Columbia; 1,470 m; geonames:6079928, wikidata:Q22416657), 1,115 m apart;
+      Copernicus GLO-30 shows a second top (col 101 m), but one record lies 1,008 m from the nearest top, so
+      its point marks the mountain only roughly.
+  - keys: [geonames:6079950, geonames:6079952]
+    why: >-
+      A peak on a border listed by both sides: Mount Bishop (Alberta; 2,850 m; geonames:6079950,
+      wikidata:Q6919740) and Mount Bishop (British Columbia; 2,354 m; geonames:6079952, wikidata:Q22417071),
+      1,176 m apart; Copernicus GLO-30 shows a second top (col 95 m), but one record lies 937 m from the
+      nearest top, so its point marks the mountain only roughly.
+  - keys: [geonames:5846495, geonames:6080164]
+    why: >-
+      A peak on a border listed by both sides: Mount Canning (British Columbia; geonames:6080164,
+      wikidata:Q22420502) and Mount Canning (US-AK; 1,807 m; geonames:5846495, wikidata:Q49052214), 513 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5844922, geonames:6080336]
+    why: >-
+      A peak on a border listed by both sides: Mount Cook (Yukon; 4,196 m; geonames:6080336,
+      wikidata:Q22423165) and Mount Cook (US-AK; 4,058 m/4,196 m; geonames:5844922, wikidata:Q1144570), 107 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5845517, geonames:6080364]
+    why: >-
+      A peak on a border listed by both sides: Mount Cote (British Columbia; geonames:6080364,
+      wikidata:Q22423596) and Mount Cote (US-AK; 1,203 m; geonames:5845517, wikidata:Q49052367), 176 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5845797, geonames:6080534]
+    why: >-
+      A peak on a border listed by both sides: Mount Dolly (British Columbia; geonames:6080534,
+      wikidata:Q22426497) and Mount Dolly (US-AK; 1,678 m; geonames:5845797, wikidata:Q49052491), 644 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5844888, geonames:6080578]
+    why: >-
+      A peak on a border listed by both sides: Mount Duff (British Columbia; 2,198 m; geonames:6080578,
+      wikidata:Q22427281) and Mount Duff (US-AK; 2,008 m; geonames:5844888, wikidata:Q49052514), 1,396 m
+      apart; Copernicus GLO-30 shows a second top (col 219 m), but one record lies 313 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:6080666, geonames:6080667]
+    why: >-
+      A peak on a border listed by both sides: Mount Ermatinger (Alberta; 2,719 m; geonames:6080666,
+      wikidata:Q22428758) and Mount Ermatinger (British Columbia; 3,073 m; geonames:6080667,
+      wikidata:Q6920671), 1,133 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6080711, geonames:6080712]
+    why: >-
+      A peak on a border listed by both sides: Mount Farquhar (Alberta; geonames:6080711, wikidata:Q22429478)
+      and Mount Farquhar (British Columbia; geonames:6080712, wikidata:Q22429499), 1,188 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5844903, geonames:6080780]
+    why: >-
+      A peak on a border listed by both sides: Mount Forde (British Columbia; 2,098 m; geonames:6080780,
+      wikidata:Q22430542) and Mount Forde (US-AK; 1,946 m/2,098 m; geonames:5844903, wikidata:Q49052726), 344
+      m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5844928, geonames:6080847]
+    why: >-
+      A peak on a border listed by both sides: Mount Gallatin (British Columbia; geonames:6080847,
+      wikidata:Q22431563) and Mount Gallatin (US-AK; 1,494 m/1,526 m; geonames:5844928, wikidata:Q16981599),
+      1,299 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5656849, geonames:6081107]
+    why: >-
+      A peak on a border listed by both sides: Mount Hefty (British Columbia; geonames:6081107,
+      wikidata:Q22435920) and Mount Hefty (US-MT; 2,276 m; geonames:5656849, wikidata:Q49052966), 447 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5844914, geonames:6081133]
+    why: >-
+      A peak on a border listed by both sides: Mount Herbert (British Columbia; geonames:6081133,
+      wikidata:Q22436241) and Mount Herbert (US-AK; 1,774 m/1,860 m; geonames:5844914, wikidata:Q49053004),
+      334 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5844909, geonames:6081307]
+    why: >-
+      A peak on a border listed by both sides: Mount Jefferson Coolidge (British Columbia; geonames:6081307,
+      wikidata:Q22438703) and Mount Jefferson Coolidge (US-AK; 1,930 m; geonames:5844909, wikidata:Q49053214),
+      704 m apart; Copernicus GLO-30 shows a second top (col 56 m), but one record lies 212 m from the nearest
+      top, so its point marks the mountain only roughly.
+  - keys: [geonames:5844915, geonames:6081595]
+    why: >-
+      A peak on a border listed by both sides: Mount Lodge (British Columbia; 3,215 m; geonames:6081595,
+      wikidata:Q22442469) and Mount Lodge (US-AK; 3,038 m; geonames:5844915), 903 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:6081681, geonames:6081682]
+    why: >-
+      A peak on a border listed by both sides: Mount Maclaren (Alberta; geonames:6081681, wikidata:Q22546048)
+      and Mount Maclaren (British Columbia; 2,843 m; geonames:6081682, wikidata:Q6921952), 1,185 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:6081713, geonames:6081714]
+    why: >-
+      A peak on a border listed by both sides: Mount Mangin (Alberta; 3,057 m/3,065 m; geonames:6081713,
+      wikidata:Q6921992) and Mount Mangin (British Columbia; geonames:6081714, wikidata:Q22546319), 1,173 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6081756, geonames:6081757]
+    why: >-
+      A peak on a border listed by both sides: Mount Matkin (Alberta; geonames:6081756, wikidata:Q22546676)
+      and Mount Matkin (British Columbia; 2,410 m; geonames:6081757, wikidata:Q6922060), 1,262 m apart;
+      Copernicus GLO-30 shows a second top (col 35 m), but one record lies 577 m from the nearest top, so its
+      point marks the mountain only roughly.
+  - keys: [geonames:5844894, geonames:6081813]
+    why: >-
+      A peak on a border listed by both sides: Mount McDonell (British Columbia; geonames:6081813,
+      wikidata:Q22547115) and Mount McDonell (US-AK; 1,514 m; geonames:5844894), 450 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:6081874, geonames:6081875]
+    why: >-
+      A peak on a border listed by both sides: Mount McPhail (Alberta; geonames:6081874, wikidata:Q22547588)
+      and Mount McPhail (British Columbia; 2,886 m; geonames:6081875, wikidata:Q6922129), 1,184 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:5555730, geonames:6081916]
+    why: >-
+      A peak on a border listed by both sides: Mount Middleton (British Columbia; geonames:6081916,
+      wikidata:Q22547896) and Mount Middleton (US-AK; 1,526 m; geonames:5555730, wikidata:Q49053623), 443 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6082068, geonames:6082069]
+    why: >-
+      A peak on a border listed by both sides: Mount Nevin (British Columbia; geonames:6082068,
+      wikidata:Q22549113) and Mount Nevin (Yukon; geonames:6082069, wikidata:Q22549124), 348 m apart; one top
+      in Copernicus GLO-30.
+  - keys: [geonames:5844944, geonames:6082131]
+    why: >-
+      A peak on a border listed by both sides: Mount Ogilvie (British Columbia; geonames:6082131,
+      wikidata:Q22549572) and Mount Ogilvie (US-AK; 2,247 m; geonames:5844944, wikidata:Q49053851), 1,302 m
+      apart; Copernicus GLO-30 shows a second top (col 44 m), but one record lies 768 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:5556544, geonames:6082380]
+    why: >-
+      A peak on a border listed by both sides: Mount Prinsep (British Columbia; geonames:6082380,
+      wikidata:Q22551341) and Mount Prinsep (US-AK; 1,644 m; geonames:5556544, wikidata:Q49054219), 853 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5844896, geonames:6082392]
+    why: >-
+      A peak on a border listed by both sides: Mount Pullen (British Columbia; geonames:6082392,
+      wikidata:Q22551428) and Mount Pullen (US-AK; 2,041 m; geonames:5844896, wikidata:Q49054237), 894 m
+      apart; Copernicus GLO-30 shows a second top (col 65 m), but one record lies 150 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:6082459, geonames:6082460]
+    why: >-
+      A peak on a border listed by both sides: Mount Rhondda (Alberta; geonames:6082459, wikidata:Q22551941)
+      and Mount Rhondda (British Columbia; 3,062 m; geonames:6082460, wikidata:Q6923204), 1,152 m apart;
+      Copernicus GLO-30 shows a second top (col 78 m), but one record lies 1,006 m from the nearest top, so
+      its point marks the mountain only roughly.
+  - keys: [geonames:5557840, geonames:6082926]
+    why: >-
+      A peak on a border listed by both sides: Mount Talbot (British Columbia; geonames:6082926,
+      wikidata:Q22555494) and Mount Talbot (US-AK; 1,216 m; geonames:5557840, wikidata:Q49054789), 774 m
+      apart; Copernicus GLO-30 shows a second top (col 42 m), but one record lies 212 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:5558130, geonames:6083035]
+    why: >-
+      A peak on a border listed by both sides: Mount Turner (British Columbia; 2,650 m; geonames:6083035,
+      wikidata:Q22556335) and Mount Turner (US-AK; 2,517 m; geonames:5558130, wikidata:Q49054955), 409 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5558214, geonames:6083056]
+    why: >-
+      A peak on a border listed by both sides: Mount Upshur (British Columbia; geonames:6083056,
+      wikidata:Q22556456) and Mount Upshur (US-AK; 1,992 m; geonames:5558214, wikidata:Q49054980), 492 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5558299, geonames:6083115]
+    why: >-
+      A peak on a border listed by both sides: Mount Wade (British Columbia; geonames:6083115,
+      wikidata:Q22556864) and Mount Wade (US-AK; 2,213 m; geonames:5558299, wikidata:Q49055047), 1,065 m
+      apart; Copernicus GLO-30 shows a second top (col 133 m), but one record lies 268 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:5558383, geonames:6083173]
+    why: >-
+      A peak on a border listed by both sides: Mount Welker (British Columbia; geonames:6083173,
+      wikidata:Q22557357) and Mount Welker (US-AK; 1,564 m; geonames:5558383, wikidata:Q49055140), 980 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5558450, geonames:6083188]
+    why: >-
+      A peak on a border listed by both sides: Mount Whipple (British Columbia; geonames:6083188,
+      wikidata:Q22557481) and Mount Whipple (US-AK; 1,680 m; geonames:5558450, wikidata:Q49055156), 575 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5558509, geonames:6083222]
+    why: >-
+      A peak on a border listed by both sides: Mount Willibert (British Columbia; geonames:6083222,
+      wikidata:Q22557710) and Mount Willibert (US-AK; 1,960 m; geonames:5558509, wikidata:Q49055201), 1,030 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6096547, geonames:6096548]
+    why: >-
+      A peak on a border listed by both sides: Pangman Peak (Alberta; geonames:6096547, wikidata:Q22472624)
+      and Pangman Peak (British Columbia; geonames:6096548, wikidata:Q22472638), 1,142 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:6096790, geonames:6096791]
+    why: >-
+      A peak on a border listed by both sides: Paragon Peak (Alberta; geonames:6096790, wikidata:Q22474615)
+      and Paragon Peak (British Columbia; 3,031 m; geonames:6096791, wikidata:Q7134601), 1,126 m apart;
+      Copernicus GLO-30 shows a second top (col 322 m), but one record lies 513 m from the nearest top, so its
+      point marks the mountain only roughly.
+  - keys: [geonames:6103811, geonames:6103812]
+    why: >-
+      A peak on a border listed by both sides: Phillipps Peak (Alberta; 2,500 m; geonames:6103811,
+      wikidata:Q7185856) and Phillipps Peak (British Columbia; geonames:6103812, wikidata:Q22536515), 1,202 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6105764, geonames:6105765]
+    why: >-
+      One name listed twice: Pitka Mountain (British Columbia; geonames:6105764, wikidata:Q22381150) and Pitka
+      Mountain (British Columbia; geonames:6105765), 300 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6115044, geonames:6115045]
+    why: >-
+      One name listed twice: Quéant Mountain (British Columbia; geonames:6115044, wikidata:Q22635891) and
+      Quéant Mountain (British Columbia; 3,113 m; geonames:6115045, wikidata:Q7273088), 1,087 m apart; one top
+      in Copernicus GLO-30.
+  - keys: [geonames:5556652, geonames:6117694]
+    why: >-
+      A peak on a border listed by both sides: Raymond Peak (British Columbia; geonames:6117694,
+      wikidata:Q22583811) and Mount Raymond (US-AK; 1,875 m; geonames:5556652, wikidata:Q49054280), 1,063 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6121606, geonames:6121607]
+    why: >-
+      A peak on a border listed by both sides: Reunion Peak (Alberta; geonames:6121606, wikidata:Q22370829)
+      and Reunion Peak (British Columbia; 2,475 m; geonames:6121607, wikidata:Q22370842), 1,129 m apart;
+      Copernicus GLO-30 shows a second top (col 38 m), but one record lies 270 m from the nearest top, so its
+      point marks the mountain only roughly.
+  - keys: [geonames:6122425, geonames:6122426]
+    why: >-
+      A peak on a border listed by both sides: Ringrose Peak (Alberta; 3,292 m; geonames:6122425,
+      wikidata:Q7334966) and Ringrose Peak (British Columbia; 3,292 m; geonames:6122426, wikidata:Q22385347),
+      1,126 m apart, both with 3,292 m. Neither point is on a top of that height in Copernicus GLO-30:
+      Alberta's lies 162 m from a 3,183 m knob, British Columbia's on a higher neighbouring summit (3,425 m).
+      One peak on the divide listed by both provinces, its points rough.
+  - keys: [geonames:6150729, geonames:6150730]
+    why: >-
+      A peak on a border listed by both sides: Snow Dome (Alberta; 3,456 m; geonames:6150729,
+      wikidata:Q1170485) and Snow Dome (British Columbia; 3,456 m; geonames:6150730, wikidata:Q22647443), 768
+      m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5557402, geonames:6150870]
+    why: >-
+      An unqualified or plural record at its main summit's point: Snowtop Mountain (British Columbia;
+      geonames:6150870, wikidata:Q22648685) and Snow Top (US-AK; 1,876 m; geonames:5557402,
+      wikidata:Q49075159), 324 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:6156148, geonames:6156149]
+    why: >-
+      A peak on a border listed by both sides: St. Eloi Mountain (Alberta; 2,237 m; geonames:6156148,
+      wikidata:Q22369061) and St. Eloi Mountain (British Columbia; 2,499 m; geonames:6156149,
+      wikidata:Q7587878), 1,203 m apart; Copernicus GLO-30 shows a second top (col 80 m), but one record lies
+      927 m from the nearest top, so its point marks the mountain only roughly.
+  - keys: [geonames:5557742, geonames:6159845]
+    why: >-
+      A peak on a border listed by both sides: Surgeon Mountain (British Columbia; geonames:6159845,
+      wikidata:Q22447141) and Surgeon Mountain (US-AK; 1,248 m; geonames:5557742, wikidata:Q49080313), 842 m
+      apart; Copernicus GLO-30 shows a second top (col 63 m), but one record lies 379 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:5557788, geonames:6167073]
+    why: >-
+      A peak on a border listed by both sides: T Mountain (British Columbia; geonames:6167073,
+      wikidata:Q22456249) and Mount T (US-AK; 2,156 m; geonames:5557788, wikidata:Q49054763), 461 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:6176691, geonames:6176692]
+    why: >-
+      One name listed twice: Watchman Peak (British Columbia; geonames:6176691, wikidata:Q22552559) and
+      Watchman Peak (British Columbia; 3,010 m; geonames:6176692, wikidata:Q7973173), 934 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:3624458, geonames:3624459]
+    why: >-
+      One name listed twice: Cerro Cañas Dulces (CR-03; geonames:3624458) and Cerro Cañas Dulces (CR-03;
+      geonames:3624459, wikidata:Q23745332), 70 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3624528, wikidata:Q9184203]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Cacho Negro
+      (CR-04; geonames:3624528, wikidata:Q23745282) and Volcán Cacho Negro (Wikidata only; wikidata:Q9184203),
+      495 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3497803, geonames:3506582]
+    why: >-
+      One name spelt two ways: Loma Los Picachos (DO-23; geonames:3497803, wikidata:Q23766119) and Loma El
+      Picacho (DO-23; 2,136 m; geonames:3506582, wikidata:Q23774504), 497 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:3420107, wikidata:Q3815208]
+    why: >-
+      One mountain under two names: Killavaat (GL-04; geonames:3420107, wikidata:Q24826216) and None (Wikidata
+      only; 1,276 m; wikidata:Q3815208), 37 m apart; one top in Copernicus GLO-30. The item has labels only in
+      Italian and Dutch ('Killavaat'), so the name rule could not match it.
+  - keys: [geonames:3420334, geonames:3422388]
+    why: >-
+      One record lists the other's name as an alternate name: Redekammen (GL-04; geonames:3420334,
+      wikidata:Q24825995) and Killavaat (GL-04; geonames:3422388, wikidata:Q24830038), 753 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:3420833, wikidata:Q3926356]
+    why: >-
+      One mountain under two names: Qaqqarsuaq (GL-07; geonames:3420833, wikidata:Q24827816) and None
+      (Wikidata only; 1,154 m; wikidata:Q3926356), 3 m apart; one top in Copernicus GLO-30. The item has
+      labels only in Italian and Dutch ('Qaqqarsuaq'), so the name rule could not match it.
+  - keys: [geonames:3422369, wikidata:Q3870468]
+    why: >-
+      One record lists the other's name as an alternate name: Kjærlingehætten (GL-06; 784 m; geonames:3422369,
+      wikidata:Q24830050) and Nasaasaaq (Wikidata only; 784 m; wikidata:Q3870468), 979 m apart; one top in
+      Copernicus GLO-30. GeoNames lists Nasaasaaq as an alternate name of Kjærlingehætten; both give 784 m.
+  - keys: [geonames:3595724, wikidata:Q954041]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro de las Flores
+      (GT-11; 1,600 m; geonames:3595724, wikidata:Q25180030) and Volcán de Flores (Wikidata only; 1,600 m;
+      wikidata:Q954041), 1,226 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3598479, wikidata:Q4515807]
+    why: >-
+      One record lists the other's name as an alternate name: Volcán Chiquibal (GT-13; 2,900 m;
+      geonames:3598479, wikidata:Q25182256) and Chicabal (Wikidata only; 2,720 m; wikidata:Q4515807), 1,457 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:12018298, geonames:12018299]
+    why: >-
+      One name listed twice: Cerro Chunimayú (GT-19; geonames:12018298) and Cerro Chunimayú (GT-19;
+      geonames:12018299), 429 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3607188, geonames:3607189]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Monte La Pinte
+      (HN-13; geonames:3607188, wikidata:Q25272722) and Cerro La Pinte (HN-13; geonames:3607189,
+      wikidata:Q25272721), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3586514, geonames:3613018]
+    why: >-
+      A peak on a border listed by both sides: Cerro Cucurucho (HN-13; geonames:3613018, wikidata:Q25280566)
+      and Cerro El Cucurucho (SV-03; geonames:3586514, wikidata:Q31590718), 0 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:3613238, geonames:3613239]
+    why: >-
+      A peak on a border listed by both sides: Pico del Convenio (HN-05; geonames:3613238, wikidata:Q25280474)
+      and Cerro Convenio (HN-16; geonames:3613239, wikidata:Q25280473), 0 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:3728519, geonames:3738223]
+    why: >-
+      A peak on a border listed by both sides: Morne Canfi (HT-12; geonames:3728519, wikidata:Q26227491) and
+      Morne Canfi (HT-14; geonames:3738223, wikidata:Q26228009), 1,031 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3530231, geonames:3800335]
+    why: >-
+      One name listed twice: Cerro La Corona (MX-20; geonames:3530231, wikidata:Q27769957) and Cerro La Corona
+      (MX-20; geonames:3800335, wikidata:Q27774905), 786 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3814487, geonames:3827514]
+    why: >-
+      One name listed twice: Cerro La Campana (MX-13; geonames:3814487, wikidata:Q27777397) and Cerro La
+      Campana (MX-13; geonames:3827514, wikidata:Q27778561), 376 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3814495, geonames:3827519]
+    why: >-
+      A peak on a border listed by both sides: Cerro Vicente Barrancas (MX-13; geonames:3814495,
+      wikidata:Q27777395) and Cerro Vicente Barrancas (MX-15; geonames:3827519, wikidata:Q27778560), 427 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3817595, geonames:11046558]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Ídolo (MX-15;
+      3,040 m; geonames:3817595, wikidata:Q27777623) and El Idolo (MX-15; geonames:11046558), 1,487 m apart;
+      Copernicus GLO-30 shows a second top (col 127 m), but one record lies 418 m from the nearest top, so its
+      point marks the mountain only roughly.
+  - keys: [geonames:3817778, geonames:3817793]
+    why: >-
+      One name listed twice: Cerro Gordo (MX-15; geonames:3817778, wikidata:Q27777608) and Cerro Gordo (MX-15;
+      geonames:3817793, wikidata:Q27777607), 1,117 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3817822, geonames:3827558]
+    why: >-
+      One name spelt two ways: Cerro Aranda (MX-15; geonames:3817822, wikidata:Q27777604) and Cerro Arandas
+      (MX-15; geonames:3827558, wikidata:Q27778558), 374 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3818006, geonames:3826900]
+    why: >-
+      One name listed twice: Cerro San Agustín (MX-15; 3,110 m; geonames:3818006, wikidata:Q27777595) and
+      Cerro San Agustín (MX-15; 3,110 m; geonames:3826900), 430 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3970598, geonames:13434747]
+    why: >-
+      One name listed twice: Cerro El Crestón (MX-26; geonames:3970598, wikidata:Q27778467) and Cerro Crestón
+      (MX-26; geonames:13434747), 4 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3979768, geonames:8754618]
+    why: >-
+      One name listed twice: Cerro Zaporaa (MX-26; geonames:3979768, wikidata:Q27779193) and Cerro Saperoa
+      (MX-26; geonames:8754618, wikidata:Q27811062), 5 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3979998, geonames:4020812]
+    why: >-
+      One name listed twice: Warne (MX-02; geonames:3979998, wikidata:Q27779139) and Cerro Wagner (MX-02;
+      geonames:4020812, wikidata:Q27788347), 33 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3980729, geonames:8778912]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Vaciero
+      (MX-19; geonames:3980729, wikidata:Q27779807) and Loma El Vaciero (MX-19; geonames:8778912,
+      wikidata:Q27823149), 1,383 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3986941, geonames:3986942]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Sangangüey (MX-18;
+      geonames:3986941, wikidata:Q8538561) and Cerro Sanganguey (MX-18; geonames:3986942, wikidata:Q27781109),
+      644 m apart; Copernicus GLO-30 shows a second top (col 33 m), but one record lies 283 m from the nearest
+      top, so its point marks the mountain only roughly.
+  - keys: [geonames:3992585, geonames:8764313]
+    why: >-
+      One name listed twice: Cerro Pilar (MX-06; geonames:3992585, wikidata:Q27781754) and Peñasco el Pilar
+      (MX-06; geonames:8764313, wikidata:Q27816250), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3992801, geonames:9023718]
+    why: >-
+      One record lists the other's name as an alternate name: Cerro el Picacho (MX-26; geonames:3992801,
+      wikidata:Q27782812) and Bufa El Picacho (MX-26; geonames:9023718, wikidata:Q27840397), 110 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:3994507, geonames:4027900]
+    why: >-
+      One name listed twice: Cerro la Ocotera (MX-08; geonames:3994507, wikidata:Q27783445) and Cerro La
+      Ocotera (MX-08; geonames:4027900, wikidata:Q27789362), 24 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3999239, geonames:8998976]
+    why: >-
+      One name listed twice: Cerro de Las Tijeras (MX-06; geonames:3999239, wikidata:Q27784239) and Cerro Las
+      Tinajas (MX-06; geonames:8998976, wikidata:Q27833827), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3999876, geonames:4006032]
+    why: >-
+      One name listed twice: Cerro Las Gallinas (MX-16; geonames:3999876, wikidata:Q27784198) and Cerro las
+      Gallinas (MX-16; geonames:4006032, wikidata:Q27784885), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3999896, geonames:8757949]
+    why: >-
+      One name listed twice: Cerro Las Flores (MX-02; geonames:3999896, wikidata:Q27784196) and Cerro Las
+      Flores (MX-02; geonames:8757949, wikidata:Q27810271), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4001620, geonames:8783989]
+    why: >-
+      One name listed twice: Cerro la Leona (MX-07; geonames:4001620) and Cerro La Leona (MX-07;
+      geonames:8783989, wikidata:Q27823787), 77 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4002489, geonames:13414698]
+    why: >-
+      One name listed twice: Cerro La Esperanza (MX-02; geonames:4002489, wikidata:Q27784024) and Cerro La
+      Esperanza (MX-02; geonames:13414698), 43 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4004241, geonames:9261835]
+    why: >-
+      One name listed twice: Cerro el Jabalí (MX-07; geonames:4004241) and Cerro El Jabalí (MX-07;
+      geonames:9261835, wikidata:Q27858030), 59 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4005174, geonames:4028752]
+    why: >-
+      One name listed twice: Cerro La Guayaba (MX-18; geonames:4005174, wikidata:Q27784344) and Cerro La
+      Guayaba (MX-18; geonames:4028752, wikidata:Q27790365), 558 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4012722, geonames:8738266]
+    why: >-
+      One name listed twice: Cerro Cortato (MX-06; geonames:4012722, wikidata:Q27785807) and Cerro El Caracol
+      (MX-06; geonames:8738266, wikidata:Q27807222), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4015638, geonames:8738474]
+    why: >-
+      One name listed twice: Cerro Canelo (MX-06; geonames:4015638, wikidata:Q27786246) and Cerro La Vinata
+      (MX-06; geonames:8738474, wikidata:Q27807167), 41 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4016921, geonames:8738262]
+    why: >-
+      One name listed twice: Cerro Boludo (MX-06; geonames:4016921, wikidata:Q27786731) and Cerro Bola (MX-06;
+      geonames:8738262, wikidata:Q27807224), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4022412, geonames:9272290]
+    why: >-
+      One name listed twice: Picacho La Zacatosa (MX-03; geonames:4022412, wikidata:Q27788983) and Cerro La
+      Zacatosa (MX-03; geonames:9272290, wikidata:Q31685692), 162 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4028054, geonames:9506226]
+    why: >-
+      One name listed twice: Cerro La Calera (MX-08; geonames:4028054, wikidata:Q27789348) and Cerro La
+      Calavera (MX-08; geonames:9506226, wikidata:Q31711121), 147 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8678094, geonames:8678097]
+    why: >-
+      One name listed twice: Cerro El Oso (MX-06; geonames:8678094, wikidata:Q27801615) and Cerro El Oso
+      (MX-06; geonames:8678097, wikidata:Q27801614), 84 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8688158, geonames:8688384]
+    why: >-
+      One name listed twice: Cerro Pino Alto (MX-06; geonames:8688158, wikidata:Q27801780) and Cerro Pino Alto
+      (MX-06; geonames:8688384, wikidata:Q27802853), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8688865, geonames:8689135]
+    why: >-
+      One name listed twice: Cerro Blanco (MX-26; geonames:8688865, wikidata:Q27802687) and Cerro Blanco
+      (MX-26; geonames:8689135, wikidata:Q27802584), 27 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8718378, geonames:13630051]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Pico Colorado
+      (MX-07; geonames:8718378, wikidata:Q27805002) and Pico Colorado (MX-07; geonames:13630051), 863 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:8720935, geonames:8720936]
+    why: >-
+      One name listed twice: Cerro Altamira (MX-07; geonames:8720935, wikidata:Q27804734) and Cerro Altamira
+      (MX-07; geonames:8720936, wikidata:Q27804733), 44 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8753728, geonames:8753729]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro El Centinela
+      (MX-06; geonames:8753728, wikidata:Q27811327) and Picacho El Centinela (MX-06; geonames:8753729,
+      wikidata:Q27811326), 654 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8757386, geonames:9979728]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Los Moros
+      (MX-26; geonames:8757386, wikidata:Q27810522) and El Peñasco Moro (MX-26; geonames:9979728,
+      wikidata:Q31752716), 39 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8757576, geonames:9979731]
+    why: >-
+      One name listed twice: Cerro Matias (MX-26; geonames:8757576, wikidata:Q27810439) and Cerro de Las
+      Güeras (MX-26; geonames:9979731, wikidata:Q31752741), 28 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8766896, geonames:8998855]
+    why: >-
+      One name listed twice: Cerro Salvial (MX-06; geonames:8766896) and Cerro Salvial (MX-06;
+      geonames:8998855, wikidata:Q27833905), 407 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8771924, geonames:8771945]
+    why: >-
+      One name listed twice: Cerro Divisadero (MX-06; geonames:8771924, wikidata:Q27819253) and Cerro
+      Divisadero (MX-06; geonames:8771945, wikidata:Q27819247), 110 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8775144, geonames:8775977]
+    why: >-
+      One name listed twice: Cerro Prieto (MX-06; geonames:8775144, wikidata:Q27820003) and Cerro Prieto
+      (MX-06; geonames:8775977, wikidata:Q27821827), 1,284 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8775223, geonames:8775225]
+    why: >-
+      One name listed twice: Cerro San Pablo (MX-06; geonames:8775223, wikidata:Q27819984) and Cerro San Pablo
+      (MX-06; geonames:8775225, wikidata:Q27819983), 627 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8775732, geonames:8775734]
+    why: >-
+      One name spelt two ways: Cerro Yamuco (MX-06; geonames:8775732, wikidata:Q27821897) and Cerro Oyamuco
+      (MX-06; geonames:8775734, wikidata:Q27821896), 9 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8780719, geonames:13629746]
+    why: >-
+      One record lists the other's name as an alternate name: Cerro El Quemado (MX-07; geonames:8780719,
+      wikidata:Q27822812) and Picacho el Oso (MX-07; geonames:13629746), 94 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:8780742, geonames:9803397]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Picacho El Cierro
+      (MX-07; geonames:8780742, wikidata:Q27822807) and El Fierro (MX-07; geonames:9803397,
+      wikidata:Q31748172), 30 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8998138, geonames:8998144]
+    why: >-
+      One name listed twice: Cerro Picacho (MX-06; geonames:8998138, wikidata:Q27834055) and Cerro Picacho
+      (MX-06; geonames:8998144, wikidata:Q27834054), 880 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:8999635, geonames:13425963]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro La Sacatera
+      (MX-26; geonames:8999635, wikidata:Q27833550) and La Sacatera (MX-26; geonames:13425963), 24 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:9010568, geonames:9010570]
+    why: >-
+      One name listed twice: Cerro El Pilon (MX-03; geonames:9010568, wikidata:Q27835429) and Cerro El Pilon
+      (MX-03; geonames:9010570, wikidata:Q27835428), 35 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9010594, geonames:13424250]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Los Machos
+      (MX-03; geonames:9010594, wikidata:Q27835415) and Los Machos (MX-03; geonames:13424250), 52 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:9019175, geonames:9909219]
+    why: >-
+      One name listed twice: Cerro Pinto (MX-02; geonames:9019175, wikidata:Q27839841) and Cerro Prieto
+      (MX-02; geonames:9909219, wikidata:Q31752688), 77 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9023170, geonames:9023171]
+    why: >-
+      One name listed twice: Cerro La Ventilla (MX-21; geonames:9023170, wikidata:Q27840557) and Cerro La
+      Ventilla (MX-21; geonames:9023171, wikidata:Q27840556), 1,200 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9023303, geonames:9023311]
+    why: >-
+      One name listed twice: Cerro Cabañita (MX-06; geonames:9023303, wikidata:Q27840506) and Cerro Cabañita
+      (MX-06; geonames:9023311, wikidata:Q27840503), 336 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9023517, geonames:9023536]
+    why: >-
+      One name listed twice: Cerro Alto (MX-06; geonames:9023517) and Cerro Alto (MX-06; geonames:9023536,
+      wikidata:Q27840434), 37 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9025741, geonames:9030508]
+    why: >-
+      One name listed twice: Cerro El Carrizo (MX-26; geonames:9025741, wikidata:Q27841134) and Cerro El
+      Carrizo (MX-26; geonames:9030508, wikidata:Q27842705), 27 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9079748, geonames:9079751]
+    why: >-
+      One name listed twice: Cerro Tepetzintla (MX-24; geonames:9079748, wikidata:Q27843206) and Cerro
+      Tepetzintla (MX-24; geonames:9079751, wikidata:Q27843203), 1,112 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9095604, geonames:9097595]
+    why: >-
+      One name listed twice: Cerro El Alto la Cienega (MX-10; geonames:9095604, wikidata:Q27848036) and Cerro
+      El Alto La Cienega (MX-10; geonames:9097595, wikidata:Q27848934), 0 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:9095673, geonames:9097597]
+    why: >-
+      One name listed twice: Cerro Alto la Hoya (MX-10; geonames:9095673, wikidata:Q27848010) and Cerro Alto
+      La Hoya (MX-10; geonames:9097597, wikidata:Q27848932), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9097650, geonames:9099027]
+    why: >-
+      One name listed twice: Cerro La Gotera (MX-25; geonames:9097650, wikidata:Q27848917) and Cerro La Gotera
+      (MX-25; geonames:9099027), 269 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9272604, geonames:13424971]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro El Quemadero
+      (MX-03; geonames:9272604, wikidata:Q31686698) and El Quemadero (MX-03; geonames:13424971), 70 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:9292390, geonames:11474798]
+    why: >-
+      One name listed twice: Cerro Peñascudo (MX-05; geonames:9292390, wikidata:Q31706715) and El Peñasco
+      (MX-05; geonames:11474798), 210 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9506771, geonames:9506860]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: La Mesa (MX-14;
+      geonames:9506771, wikidata:Q31711568) and Cerro La Mesa (MX-14; geonames:9506860, wikidata:Q31711676), 0
+      m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9507863, geonames:9508679]
+    why: >-
+      One name listed twice: Cerro La Guacamaya (MX-08; geonames:9507863, wikidata:Q31712511) and Cerro Las
+      Guacamayas (MX-08; geonames:9508679, wikidata:Q31713014), 50 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9513083, geonames:9513088]
+    why: >-
+      One name listed twice: Cerro Tondonicua (MX-12; geonames:9513083, wikidata:Q31716424) and Cerro
+      Tondonicua (MX-12; geonames:9513088, wikidata:Q31716438), 396 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9514823, wikidata:Q521559]
+    why: >-
+      One name spelt two ways: Volcán Xictle (MX-09; 3,049 m; geonames:9514823, wikidata:Q31450128) and Xítle
+      (Wikidata only; 3,105 m; wikidata:Q521559), 209 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9621794, geonames:9621796]
+    why: >-
+      One name listed twice: Cerro Piedra de Sal (MX-20; geonames:9621794, wikidata:Q31247313) and Cerro
+      Piedra de Sal (MX-20; geonames:9621796), 710 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:9812047, geonames:13437601]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro El Remolino
+      (MX-16; geonames:9812047, wikidata:Q31750257) and El Remolino (MX-16; geonames:13437601), 929 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:11139278, geonames:11139279]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Picacho el Yerbanís
+      (MX-24; geonames:11139278) and El Yerbanís (MX-24; geonames:11139279), 119 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:11139381, geonames:11139430]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Picacho la Mora
+      (MX-24; geonames:11139381) and La Mora (MX-24; geonames:11139430), 46 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:11139407, geonames:11139424]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro el Rajado
+      (MX-24; geonames:11139407) and El Rajado (MX-24; geonames:11139424, wikidata:Q31758595), 55 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:11266898, geonames:11266905]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro el Pedregoso
+      (MX-24; geonames:11266898) and El Pedregoso (MX-24; geonames:11266905), 5 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:11516345, wikidata:Q27096812]
+    why: >-
+      One mountain under two names: Cerro Gordo (MX-17; geonames:11516345) and El Chumil (Wikidata only;
+      wikidata:Q27096812), 48 m apart; one top in Copernicus GLO-30. Wikidata gives El Chumil the alias Cerro
+      Gordo.
+  - keys: [geonames:11516559, geonames:11516561]
+    why: >-
+      One name listed twice: Cerro los Chivos (MX-17; geonames:11516559) and Cerro los Chivos (MX-17;
+      geonames:11516561), 849 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:13600633, geonames:13601236]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro el Becerro
+      (MX-24; geonames:13600633) and Cerro Becerro (MX-24; geonames:13601236), 127 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:3619915, wikidata:Q2946787]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Ciguatepe
+      (NI-10; 403 m; geonames:3619915, wikidata:Q21052457) and Volcán El Ciguatepe (Wikidata only; 603 m;
+      wikidata:Q2946787), 1,347 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3585219, wikidata:Q15733001]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro Laguna Verde
+      (SV-01; geonames:3585219, wikidata:Q31270029) and Laguna Verde (Wikidata only; wikidata:Q15733001),
+      1,101 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3585866, wikidata:Q13408465]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cerro El Tigre
+      (SV-14; geonames:3585866, wikidata:Q31454531) and El Tigre (Wikidata only; wikidata:Q13408465), 517 m
+      apart; Copernicus GLO-30 shows a second top (col 80 m), but one record lies 404 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:3586222, geonames:3734919]
+    why: >-
+      A peak on a border listed by both sides: Cerro El Níspero (SV-00; geonames:3586222, wikidata:Q31590445)
+      and Cerro El Nispero (SV-09; geonames:3734919, wikidata:Q31591944), 582 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:4045807, geonames:8629417]
+    why: >-
+      One record lists the other's name as an alternate name: Southwest Peak (US-AK; geonames:4045807,
+      wikidata:Q49076175) and Brewer Peak (US-AK; geonames:8629417), 272 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:4045872, wikidata:Q116232092]
+    why: >-
+      One mountain under two names: Mount Cerberus (US-AK; geonames:4045872, wikidata:Q49052273) and Mount
+      Young (Wikidata only; wikidata:Q116232092), 0 m apart; one top in Copernicus GLO-30. English Wikipedia:
+      Mount Young (formerly Mount Cerberus), renamed by law in December 2022.
+  - keys: [geonames:4103208, geonames:4103209]
+    why: >-
+      One name listed twice: Brown Mountain (US-AR; 300 m; geonames:4103208, wikidata:Q31554334) and Brown
+      Mountain (US-AR; 318 m; geonames:4103209), 534 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4107656, geonames:4107657]
+    why: >-
+      One name listed twice: Dare Mine Knob (US-AR; 601 m; geonames:4107656, wikidata:Q31557225) and Dare Mine
+      Knob (US-AR; 599 m; geonames:4107657, wikidata:Q31557240), 450 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4121402, geonames:4121403]
+    why: >-
+      One name listed twice: Middle Mountain (US-AR; 490 m; geonames:4121402, wikidata:Q31564258) and Middle
+      Mountain (US-AR; 459 m; geonames:4121403), 531 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4124140, geonames:4129179]
+    why: >-
+      One record lists the other's name as an alternate name: North Pole Knob (US-AR; 603 m; geonames:4124140,
+      wikidata:Q31565485) and Round Mountain (US-AR; 635 m; geonames:4129179, wikidata:Q31569551), 97 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:4189846, geonames:4189849]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Cowrock (US-GA;
+      1,170 m; geonames:4189846, wikidata:Q31581475) and Cowrock Mountain (US-GA; 1,077 m/1,174 m;
+      geonames:4189849, wikidata:Q5179818), 643 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4197227, geonames:4468018]
+    why: >-
+      A peak on a border listed by both sides: Glade Mountain (US-GA; 1,005 m; geonames:4197227,
+      wikidata:Q5566224) and Glade Mountain (US-NC; 1,058 m; geonames:4468018, wikidata:Q31625030), 704 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4219981, geonames:4219998]
+    why: >-
+      An unqualified or plural record at its main summit's point: Round Knob (US-GA; 1,049 m;
+      geonames:4219981, wikidata:Q31591188) and Round Top (US-GA; 1,035 m; geonames:4219998,
+      wikidata:Q31591264), 60 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4302789, geonames:4776638]
+    why: >-
+      A peak on a border listed by both sides: Notch Rock (US-KY; 866 m; geonames:4302789, wikidata:Q49057667)
+      and Notch Rock (US-VA; 893 m; geonames:4776638), 99 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4311250, geonames:4790024]
+    why: >-
+      A peak on a border listed by both sides: Tri-State Peak (US-KY; 607 m; geonames:4311250,
+      wikidata:Q7839758) and Tri-State Peak (US-VA; 576 m; geonames:4790024), 79 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:4314143, geonames:4794911]
+    why: >-
+      A peak on a border listed by both sides: Yellow Rock (US-KY; 858 m; geonames:4314143,
+      wikidata:Q49091304) and Yellow Rock (US-VA; 857 m; geonames:4794911), 99 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:4355554, geonames:4355555]
+    why: >-
+      One name listed twice: Franklin Hill (US-MD; 645 m; geonames:4355554, wikidata:Q31599338) and Franklin
+      Hill (US-MD; 676 m; geonames:4355555, wikidata:Q31599352), 1,651 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4454197, geonames:4470865]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Bear Knob (US-NC; 1,336 m; geonames:4454197, wikidata:Q31615962) and Hickory Mountain (US-NC; 1,337 m;
+      geonames:4470865, wikidata:Q31627156), 39 m apart.
+  - keys: [geonames:4454291, geonames:4493370]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Bearpen Mountain (US-NC; 1,460 m; geonames:4454291, wikidata:Q31616064) and Steeltrap Knob (US-NC; 1,453
+      m; geonames:4493370, wikidata:Q31641618), 31 m apart.
+  - keys: [geonames:4455516, geonames:4500229]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Big Bald (US-NC; 1,609 m; geonames:4455516, wikidata:Q31616658) and Yellow Mountain (US-NC; 1,609 m;
+      geonames:4500229, wikidata:Q31644850), 0 m apart.
+  - keys: [geonames:4455639, geonames:4614588]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Big Butt (US-NC; 1,465 m; geonames:4455639, wikidata:Q31616717) and Coldspring Mountain (US-TN; 1,467 m;
+      geonames:4614588, wikidata:Q31667467), 40 m apart.
+  - keys: [geonames:4455648, geonames:4606246]
+    why: >-
+      A peak on a border listed by both sides: Big Chestnut Bald (US-NC; 1,463 m; geonames:4455648,
+      wikidata:Q31616782) and Big Chestnut Bald (US-TN; 1,505 m; geonames:4606246, wikidata:Q31662394), 238 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4456125, geonames:4485494]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Black Mountain (US-NC; 1,428 m; geonames:4456125, wikidata:Q31423906) and Piney Ridge Knob (US-NC; 1,423
+      m; geonames:4485494, wikidata:Q31425607), 40 m apart.
+  - keys: [geonames:4457639, geonames:4474504]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Brushy Mountain (US-NC; 1,463 m; geonames:4457639, wikidata:Q31618275) and Kitchens Knob (US-NC; 1,456
+      m; geonames:4474504, wikidata:Q31629850), 30 m apart.
+  - keys: [geonames:4457816, geonames:4466141]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Buck Mountain (US-NC; 1,527 m; geonames:4457816, wikidata:Q31618692) and Fie Top (US-NC; 1,529 m;
+      geonames:4466141, wikidata:Q31623781), 42 m apart.
+  - keys: [geonames:4460539, geonames:4460541]
+    why: >-
+      One name listed twice: Chestnut Knob (US-NC; 1,361 m; geonames:4460539, wikidata:Q31620398) and Chestnut
+      Knob (US-NC; 1,223 m; geonames:4460541, wikidata:Q31620422), 1,060 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:4461337, geonames:4499740]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Cole Gap Mountain (US-NC; 617 m; geonames:4461337, wikidata:Q31621061) and Wolf Rock (US-NC; 617 m;
+      geonames:4499740, wikidata:Q31644520), 0 m apart.
+  - keys: [geonames:4461935, geonames:4464465]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Corn Mountain (US-NC; 832 m; geonames:4461935, wikidata:Q31621430) and Eagle Rock (US-NC; 832 m;
+      geonames:4464465, wikidata:Q31623127), 0 m apart.
+  - keys: [geonames:4462235, geonames:4498686]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Cowpen Top (US-NC; 1,187 m; geonames:4462235, wikidata:Q31621671) and White Oak Mountain (US-NC; 1,188
+      m; geonames:4498686, wikidata:Q31643827), 14 m apart.
+  - keys: [geonames:4463575, geonames:4617973]
+    why: >-
+      A peak on a border listed by both sides: Devils Tater Patch (US-NC; 1,429 m; geonames:4463575,
+      wikidata:Q31622415) and Devils Tater Patch (US-TN; 1,451 m; geonames:4617973, wikidata:Q31668907), 118 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4463745, geonames:4475873, geonames:4618382]
+    why: >-
+      A peak on a border listed by both sides: Divide Mountain (US-NC; 1,342 m; geonames:4463745,
+      wikidata:Q31622545) and Divide Mountain (US-TN; 1,391 m; geonames:4618382, wikidata:Q31669074), 930 m
+      apart; one top in Copernicus GLO-30. one spot listed twice: a ridge and its high point, same point and
+      height (owner's ridge rule, stage 8): Lick Rock (US-NC; 1,393 m; geonames:4475873, wikidata:Q31630336)
+      and Divide Mountain (US-TN; 1,391 m; geonames:4618382, wikidata:Q31669074), 24 m apart.
+  - keys: [geonames:4465448, geonames:4488087]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Epperson Knob (US-NC; 720 m; geonames:4465448, wikidata:Q31623417) and Ripshin Mountain (US-NC; 720 m;
+      geonames:4488087, wikidata:Q31638235), 0 m apart.
+  - keys: [geonames:4466825, geonames:4491199]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Fork Mountain (US-NC; 1,219 m; geonames:4466825, wikidata:Q31624200) and Shell Knob (US-NC; 1,219 m;
+      geonames:4491199, wikidata:Q31640442), 0 m apart.
+  - keys: [geonames:4466827, geonames:4470968]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Fork Mountain (US-NC; 839 m; geonames:4466827, wikidata:Q31624226) and High Eagle (US-NC; 839 m;
+      geonames:4470968, wikidata:Q31627286), 0 m apart.
+  - keys: [geonames:4466830, geonames:4471075]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Fork Mountain (US-NC; 1,600 m; geonames:4466830, wikidata:Q31424520) and High Top (US-NC; 1,600 m;
+      geonames:4471075, wikidata:Q31424833), 0 m apart.
+  - keys: [geonames:4467521, geonames:4487847]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Gage Bald (US-NC; 1,698 m; geonames:4467521, wikidata:Q31424609) and Rich Mountain (US-NC; 1,698 m;
+      geonames:4487847, wikidata:Q31425740), 0 m apart.
+  - keys: [geonames:4468759, geonames:4471548]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Grassy Top (US-NC; 1,270 m; geonames:4468759, wikidata:Q31625752) and Holland Mountain (US-NC; 1,262 m;
+      geonames:4471548, wikidata:Q31627920), 30 m apart.
+  - keys: [geonames:4469222, geonames:4626520]
+    why: >-
+      A peak on a border listed by both sides: Gregorys Little Bald (US-NC; 1,453 m; geonames:4469222,
+      wikidata:Q31626091) and Gregorys Little Bald (US-TN; 1,176 m; geonames:4626520, wikidata:Q31672570), 922
+      m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4469827, geonames:4471073]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Hanging Dog Mountain (US-NC; 1,228 m; geonames:4469827, wikidata:Q31424743) and High Top (US-NC; 1,236
+      m; geonames:4471073, wikidata:Q31424831), 25 m apart.
+  - keys: [geonames:4470892, geonames:4493730]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Hickory Top (US-NC; 1,117 m; geonames:4470892, wikidata:Q31627181) and Stradley Mountain (US-NC; 1,117
+      m; geonames:4493730, wikidata:Q31641929), 0 m apart.
+  - keys: [geonames:4470950, geonames:4488068]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Higdon Mountain (US-NC; 1,212 m; geonames:4470950, wikidata:Q31627249) and Riley Knob (US-NC; 1,220 m;
+      geonames:4488068, wikidata:Q31638187), 31 m apart.
+  - keys: [geonames:4472023, geonames:4484592]
+    why: >-
+      One record lists the other's name as an alternate name: Horse Rock (US-NC; 1,890 m; geonames:4472023,
+      wikidata:Q31628110) and Percys Peak (US-NC; 1,889 m; geonames:4484592, wikidata:Q31634867), 42 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:4472577, geonames:4631753]
+    why: >-
+      A peak on a border listed by both sides: Inadu Knob (US-NC; 1,811 m; geonames:4472577,
+      wikidata:Q31628505) and Inadu Knob (US-TN; 1,797 m; geonames:4631753, wikidata:Q31675115), 229 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:4476667, geonames:4585499]
+    why: >-
+      A peak on a border listed by both sides: Little Table Rock Mountain (US-NC; 967 m; geonames:4476667,
+      wikidata:Q31425164) and Little Table Rock Mountain (US-SC; 958 m; geonames:4585499, wikidata:Q31426669),
+      905 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4477572, geonames:4478250]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Lyle Knob (US-NC; 1,049 m; geonames:4477572, wikidata:Q31632217) and Mason Mountain (US-NC; 1,053 m;
+      geonames:4478250, wikidata:Q31632462), 25 m apart.
+  - keys: [geonames:4478489, geonames:4640283]
+    why: >-
+      A peak on a border listed by both sides: McCampbell Knob (US-NC; 1,347 m; geonames:4478489,
+      wikidata:Q31632577) and McCampbell Knob (US-TN; 1,360 m; geonames:4640283, wikidata:Q31679888), 144 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4483787, geonames:4491636]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Pack Mountain (US-NC; 1,043 m; geonames:4483787, wikidata:Q31634212) and Signal Pole Hill (US-NC; 1,051
+      m; geonames:4491636, wikidata:Q31640760), 25 m apart.
+  - keys: [geonames:4485562, geonames:4496713]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      The Pinnacle (US-NC; 1,345 m; geonames:4485562, wikidata:Q31636015) and Vineyard Mountain (US-NC; 1,336
+      m; geonames:4496713, wikidata:Q31643252), 40 m apart.
+  - keys: [geonames:4486417, geonames:4651221]
+    why: >-
+      A peak on a border listed by both sides: Powell Knob (US-NC; 1,340 m; geonames:4486417,
+      wikidata:Q31636625) and Powell Knob (US-TN; 1,349 m; geonames:4651221, wikidata:Q31684516), 98 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:4487932, geonames:4487938]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Richland Mountain
+      (US-NC; 1,438 m; geonames:4487932, wikidata:Q31638082) and Richland Knob (US-NC; 1,438 m;
+      geonames:4487938, wikidata:Q31638119), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4490062, geonames:4490063]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Sampson Mountain
+      (US-NC; 1,459 m; geonames:4490062, wikidata:Q31639724) and Sampson Peak (US-NC; 1,440 m;
+      geonames:4490063, wikidata:Q31639737), 25 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4490813, geonames:4656497]
+    why: >-
+      A peak on a border listed by both sides: Mount Sequoyah (US-NC; 1,819 m; geonames:4490813,
+      wikidata:Q2731371) and Mount Sequoyah (US-TN; 1,811 m; geonames:4656497, wikidata:Q31687251), 40 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4491271, geonames:4491272]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Shepherd Knob
+      (US-NC; 1,247 m; geonames:4491271, wikidata:Q31640505) and Shepherd Mountain (US-NC; 1,247 m;
+      geonames:4491272, wikidata:Q31640517), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4604501, geonames:4647449]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Bean Mountain (US-TN; 918 m; geonames:4604501, wikidata:Q31661712) and Oswald Dome (US-TN; 914 m/921 m;
+      geonames:4647449, wikidata:Q16896275), 61 m apart.
+  - keys: [geonames:4606239, geonames:4622590]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Big Brushy Mountain (US-TN; 979 m; geonames:4606239, wikidata:Q31662313) and Flagpole Knob (US-TN; 977
+      m; geonames:4622590, wikidata:Q31670444), 31 m apart.
+  - keys: [geonames:4612600, geonames:4652937]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Cerulean Knob (US-TN; 1,117 m; geonames:4612600, wikidata:Q31666140) and Rich Mountain (US-TN; 1,117 m;
+      geonames:4652937, wikidata:Q31685705), 0 m apart.
+  - keys: [geonames:4613152, geonames:4617099]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Chestnut Mountain (US-TN; 873 m; geonames:4613152, wikidata:Q31666405) and Dan Top (US-TN; 873 m;
+      geonames:4617099, wikidata:Q31668487), 0 m apart.
+  - keys: [geonames:4613360, geonames:4613363]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Chimneytop (US-TN;
+      945 m; geonames:4613360, wikidata:Q31666772) and Chimneytop Mountain (US-TN; 926 m; geonames:4613363,
+      wikidata:Q31666805), 30 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4622163, geonames:4665699]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Firescald Knob (US-TN; 1,218 m; geonames:4622163, wikidata:Q31670318) and Walnut Mountain (US-TN; 1,218
+      m; geonames:4665699, wikidata:Q31690811), 0 m apart.
+  - keys: [geonames:4628299, geonames:4661566, geonames:4661572]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Haw Knob Number One (US-TN; 721 m; geonames:4628299, wikidata:Q31673384) and Tallassee Mountain (US-TN;
+      721 m; geonames:4661566, wikidata:Q31689266), 0 m apart. one name spelt two ways: Tallassee Mountain
+      (US-TN; 721 m; geonames:4661566, wikidata:Q31689266) and Tallasee Mountain (US-TN; 650 m;
+      geonames:4661572, wikidata:Q31689279), 777 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4628300, geonames:4637240]
+    why: >-
+      One record lists the other's name as an alternate name: Haw Knob Number Two (US-TN; 1,134 m;
+      geonames:4628300, wikidata:Q31427888) and Little Fodderstack (US-TN; 1,137 m; geonames:4637240,
+      wikidata:Q31428290), 25 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4635511, geonames:4635512]
+    why: >-
+      One name listed twice: Mount Lanier (US-TN; 946 m; geonames:4635511, wikidata:Q31676884) and Mount
+      Lanier (US-TN; 948 m; geonames:4635512), 530 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4637252, geonames:4655985]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Little Frog Mountain (US-TN; 1,017 m; geonames:4637252, wikidata:Q31677622) and Sassafras Knob (US-TN;
+      1,016 m; geonames:4655985, wikidata:Q31687044), 30 m apart.
+  - keys: [geonames:4637376, geonames:4651412]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Little Mountain (US-TN; 500 m; geonames:4637376, wikidata:Q31677909) and Prince Knob (US-TN; 500 m;
+      geonames:4651412, wikidata:Q31684616), 25 m apart.
+  - keys: [geonames:4637382, geonames:4637383]
+    why: >-
+      One name listed twice: Little Mountain (US-TN; 883 m; geonames:4637382, wikidata:Q31678002) and Little
+      Mountain (US-TN; 895 m; geonames:4637383), 265 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4637728, geonames:4637729]
+    why: >-
+      One name listed twice: Locust Pole Knob (US-TN; 1,111 m; geonames:4637728, wikidata:Q31678594) and
+      Locust Pole Knob (US-TN; 1,135 m; geonames:4637729, wikidata:Q31678612), 263 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:4649510, geonames:4649511]
+    why: >-
+      One name listed twice: Pine Mountain (US-TN; 971 m; geonames:4649510, wikidata:Q31683426) and Pine
+      Mountain (US-TN; 987 m; geonames:4649511, wikidata:Q31683440), 277 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:4651682, geonames:4651683]
+    why: >-
+      One name listed twice: Punch Bowl Mountain (US-TN; 569 m; geonames:4651682, wikidata:Q31684756) and
+      Punch Bowl Mountain (US-TN; 593 m; geonames:4651683, wikidata:Q31684775), 603 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:4654153, geonames:4669243]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Rocky Top (US-TN; 783 m; geonames:4654153, wikidata:Q31686113) and Yellow Springs Mountain (US-TN; 783
+      m; geonames:4669243, wikidata:Q31692413), 0 m apart.
+  - keys: [geonames:4654634, geonames:4654649]
+    why: >-
+      An unqualified or plural record at its main summit's point: Round Top (US-TN; 927 m; geonames:4654634,
+      wikidata:Q31686510) and Roundtop (US-TN; 930 m; geonames:4654649, wikidata:Q31686606), 24 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:4655648, geonames:4655660]
+    why: >-
+      One name listed twice: Salt Spring Mountain (US-TN; 844 m; geonames:4655648, wikidata:Q31686777) and
+      Salt Spring Mountain (US-TN; 953 m; geonames:4655660), 278 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4661255, geonames:4661256]
+    why: >-
+      One name listed twice: Swanagan Mountain (US-TN; 1,047 m; geonames:4661255, wikidata:Q31689212) and
+      Swanagan Mountain (US-TN; 1,049 m; geonames:4661256), 362 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4743897, geonames:4776421]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Ad Cox Knob (US-VA; 1,051 m; geonames:4743897) and North Mountain (US-VA; 1,049 m; geonames:4776421), 30
+      m apart.
+  - keys: [geonames:4745779, geonames:4798038]
+    why: >-
+      A peak on a border listed by both sides: Batick Mountain (US-VA; 926 m; geonames:4745779,
+      wikidata:Q49011047) and Batlick Mountain (US-WV; 926 m; geonames:4798038, wikidata:Q31490431), 0 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4746673, geonames:4749861]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Bent Mountain (US-VA; 975 m; geonames:4746673, wikidata:Q49012119) and Bull Run Knob (US-VA; 972 m;
+      geonames:4749861, wikidata:Q49016615), 25 m apart.
+  - keys: [geonames:4748446, geonames:4748459]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Boston Knob (US-VA;
+      781 m; geonames:4748446, wikidata:Q49014929) and Boston Mountain (US-VA; 781 m; geonames:4748459,
+      wikidata:Q49014933), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4749838, geonames:4781763]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Bull Mountain (US-VA; 977 m; geonames:4749838, wikidata:Q49016601) and Richwood Knob (US-VA; 977 m;
+      geonames:4781763, wikidata:Q49068483), 0 m apart.
+  - keys: [geonames:4749875, geonames:4771221]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Bullard Knob (US-VA; 1,027 m; geonames:4749875, wikidata:Q49016631) and Macks Mountain (US-VA; 1,025 m;
+      geonames:4771221, wikidata:Q49047333), 0 m apart.
+  - keys: [geonames:4750065, geonames:4785136]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Burnt Mountain (US-VA; 398 m; geonames:4750065, wikidata:Q49017011) and Sharp Top (US-VA; 398 m;
+      geonames:4785136, wikidata:Q49072624), 0 m apart.
+  - keys: [geonames:4755793, geonames:4780059]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Devils Knob (US-VA; 1,172 m; geonames:4755793, wikidata:Q49024526) and Potatopatch Mountain (US-VA;
+      1,172 m; geonames:4780059, wikidata:Q49063809), 0 m apart.
+  - keys: [geonames:4758329, geonames:4805568]
+    why: >-
+      A peak on a border listed by both sides: Fallbush Mountain (US-VA; 781 m; geonames:4758329,
+      wikidata:Q49028494) and Fallbush Mountain (US-WV; 838 m; geonames:4805568, wikidata:Q31580838), 1,234 m
+      apart; Copernicus GLO-30 shows a second top (col 36 m), but one record lies 175 m from the nearest top,
+      so its point marks the mountain only roughly.
+  - keys: [geonames:4759276, geonames:4806156]
+    why: >-
+      A peak on a border listed by both sides: Flattop Mountain (US-VA; 864 m; geonames:4759276,
+      wikidata:Q49029672) and Flattop Mountain (US-WV; 893 m; geonames:4806156, wikidata:Q31582964), 965 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4762388, geonames:4783007]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Griffith Knob (US-VA; 817 m; geonames:4762388, wikidata:Q49033907) and Rough Mountain (US-VA; 817 m;
+      geonames:4783007, wikidata:Q49069522), 0 m apart.
+  - keys: [geonames:4764028, geonames:4789710]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      High Peak (US-VA; 876 m; geonames:4764028, wikidata:Q49036347) and Tobacco Row Mountain (US-VA; 876 m;
+      geonames:4789710, wikidata:Q49084059), 0 m apart.
+  - keys: [geonames:4768017, geonames:4768023]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Knob Mountain
+      (US-VA; 686 m; geonames:4768017, wikidata:Q49042167) and The Knob (US-VA; 681 m; geonames:4768023,
+      wikidata:Q49082593), 31 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4779260, geonames:4789467]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Pinnacle Peak (US-VA; 1,035 m; geonames:4779260, wikidata:Q49062164) and Thorofare Mountain (US-VA;
+      1,035 m; geonames:4789467, wikidata:Q49083303), 0 m apart.
+  - keys: [geonames:4779979, geonames:4793623]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Porter Mountain (US-VA; 744 m; geonames:4779979, wikidata:Q49063534) and Wiggington Knob (US-VA; 744 m;
+      geonames:4793623, wikidata:Q49089787), 0 m apart.
+  - keys: [geonames:4780176, geonames:4792135]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Powell Mountain (US-VA; 825 m; geonames:4780176, wikidata:Q49063931) and Waonaze Peak (US-VA; 825 m;
+      geonames:4792135, wikidata:Q49087526), 0 m apart.
+  - keys: [geonames:4799283, geonames:4824186]
+    why: >-
+      An unqualified or plural record at its main summit's point: Big Swell Mountain (US-WV; 978 m;
+      geonames:4799283, wikidata:Q31500486) and Swell Mountain (US-WV; 978 m; geonames:4824186,
+      wikidata:Q31539727), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4800627, geonames:4812921]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Bucks Mountain (US-WV; 1,053 m; geonames:4800627, wikidata:Q31515527) and Lonetree Knob (US-WV; 1,053 m;
+      geonames:4812921, wikidata:Q31718071), 0 m apart.
+  - keys: [geonames:4805026, geonames:4805027]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Elkhorn Mountain
+      (US-WV; 910 m; geonames:4805026, wikidata:Q31577097) and Elkhorn Rock (US-WV; 910 m; geonames:4805027,
+      wikidata:Q31577130), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4806311, geonames:4822622]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      Fork Mountain (US-WV; 1,290 m; geonames:4806311, wikidata:Q31584119) and Smoke Camp Knob (US-WV; 1,290
+      m; geonames:4822622, wikidata:Q31523194), 0 m apart.
+  - keys: [geonames:4944266, geonames:5127190]
+    why: >-
+      A peak on a border listed by both sides: Misery Mountain (US-MA; 662 m/814 m; geonames:4944266,
+      wikidata:Q6875376) and Misery Mountain (US-NY; 793 m; geonames:5127190, wikidata:Q34828162), 816 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4981054, geonames:4981056]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Traveler Mountain
+      (US-ME; 1,079 m/1,082 m; geonames:4981054, wikidata:Q7835984) and The Traveler (US-ME; 828 m;
+      geonames:4981056, wikidata:Q105464743), 1,041 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5085127, geonames:5085128]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Croydon Mountain
+      (US-NH; 842 m; geonames:5085127, wikidata:Q34866771) and Croydon Peak (US-NH; 841 m; geonames:5085128,
+      wikidata:Q34866783), 31 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5090410, geonames:5090966]
+    why: >-
+      A plural record at its main summit's point and height (Europe stage 10: a plural record stays with its
+      main summit): North Percy Peak (US-NH; 1,030 m; geonames:5090410, wikidata:Q34886279) and Percy Peaks (US-NH; 1,030 m;
+      geonames:5090966, wikidata:Q34890423), 62 m apart.
+  - keys: [geonames:5091206, geonames:5091582]
+    why: >-
+      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      The Pinnacle (US-NH; 688 m; geonames:5091206, wikidata:Q34812450) and Ragged Mountain (US-NH; 690 m;
+      geonames:5091582, wikidata:Q2127220), 38 m apart.
+  - keys: [geonames:5092373, geonames:5092376]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Sandwich Dome
+      (US-NH; 1,206 m; geonames:5092373, wikidata:Q34903434) and Sandwich Mountain (US-NH; 1,213 m/1,215 m;
+      geonames:5092376, wikidata:Q7417083), 62 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5209156, geonames:5209157]
+    why: >-
+      One name listed twice: Round Top (US-PA; 627 m; geonames:5209156, wikidata:Q49070060) and Round Top
+      (US-PA; 662 m; geonames:5209157, wikidata:Q49070062), 800 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5212673, geonames:5212674]
+    why: >-
+      A viewpoint record on the knob, at its point and height: Smiths Knob (US-PA; 584 m; geonames:5212673, wikidata:Q49074867) and Smiths Knob Vista (US-PA; 582 m;
+      geonames:5212674, wikidata:Q49074870), 31 m apart.
+  - keys: [geonames:5290939, geonames:5290940]
+    why: >-
+      One mesa listed twice, the second record marked historical: Coronado Mesa (US-AZ; 975 m; geonames:5290939, wikidata:Q49022160) and Coronado Mesa (historical)
+      (US-AZ; 975 m; geonames:5290940), 0 m apart.
+  - keys: [geonames:5290955, geonames:5294723]
+    why: >-
+      One record lists the other's name as an alternate name: Coronado Summit (US-AZ; 1,126 m;
+      geonames:5290955, wikidata:Q49022166) and Fish Creek Peak (US-AZ; 1,126 m; geonames:5294723,
+      wikidata:Q49029010), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5293153, wikidata:Q104698809]
+    why: >-
+      One mountain under two names: Dragon Head (US-AZ; 2,362 m; geonames:5293153, wikidata:Q49025767) and
+      Dragon Head (Arizona) (Wikidata only; wikidata:Q104698809), 87 m apart; one top in Copernicus GLO-30.
+      Wikidata's label carries a disambiguator, 'Dragon Head (Arizona)'.
+  - keys: [geonames:5294585, geonames:5313326]
+    why: >-
+      One record lists the other's name as an alternate name: Ferra Peak (US-AZ; 896 m; geonames:5294585,
+      wikidata:Q49028762) and Sawtooth Mountain (US-AZ; 901 m; geonames:5313326, wikidata:Q49071610), 41 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5296539, geonames:5296542]
+    why: >-
+      One name listed twice: Grant Creek Mesa (US-AZ; 2,109 m; geonames:5296539) and Grant Creek Mesa (US-AZ;
+      2,135 m; geonames:5296542, wikidata:Q49032924), 536 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5298395, geonames:5307994]
+    why: >-
+      One record lists the other's name as an alternate name: Hollenback Point (US-AZ; 2,220 m;
+      geonames:5298395, wikidata:Q49036833) and Papago Point (US-AZ; 2,220 m; geonames:5307994,
+      wikidata:Q49059726), 25 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5303605, geonames:5477828]
+    why: >-
+      A peak on a border listed by both sides: Maness Mountain (US-AZ; 2,467 m; geonames:5303605,
+      wikidata:Q49047734) and Maness Mountain (US-NM; 2,437 m; geonames:5477828, wikidata:Q49047735), 458 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5304350, geonames:5318691]
+    why: >-
+      One record lists the other's name as an alternate name: Mencius Temple (US-AZ; 2,115 m;
+      geonames:5304350, wikidata:Q49049195) and Twin Buttes (US-AZ; 2,115 m; geonames:5318691,
+      wikidata:Q49085820), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5305182, geonames:5305184]
+    why: >-
+      One name listed twice: Modoc Mountain (US-AZ; 1,491 m; geonames:5305182, wikidata:Q49050822) and Modoc
+      Mountain (US-AZ; 1,513 m; geonames:5305184, wikidata:Q49050820), 1,785 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:5310163, geonames:5310189]
+    why: >-
+      One name spelt two ways: Quartite Peak (US-AZ; 1,556 m; geonames:5310163) and Quartzite Peak (US-AZ;
+      1,555 m; geonames:5310189, wikidata:Q49066131), 30 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5311890, geonames:5311891]
+    why: >-
+      One name listed twice: Rocky Top (US-AZ; 1,760 m; geonames:5311890) and Rocky Top (US-AZ; 1,804 m;
+      geonames:5311891), 362 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5316196, geonames:5316197]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Sumner Butte (US-AZ;
+      1,562 m; geonames:5316196, wikidata:Q49079995) and Sumner Point (US-AZ; 1,560 m; geonames:5316197,
+      wikidata:Q49080001), 120 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5317116, geonames:5317120]
+    why: >-
+      One name spelt two ways: Tenney Mountain (US-AZ; 2,705 m; geonames:5317116, wikidata:Q49081938) and
+      Tenny Mountain (US-AZ; 2,758 m; geonames:5317120, wikidata:Q49081942), 1,448 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5318582, geonames:5495559]
+    why: >-
+      A peak on a border listed by both sides: Turner Peak (US-AZ; 2,795 m; geonames:5318582,
+      wikidata:Q49085542) and Turner Peak (US-NM; 2,874 m; geonames:5495559, wikidata:Q49085555), 491 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5340371, geonames:5340381]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Coyote Mountain
+      (US-CA; 960 m/973 m; geonames:5340371, wikidata:Q5180075) and Coyote Peak (US-CA; 974 m;
+      geonames:5340381, wikidata:Q35736269), 77 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5343509, geonames:5503086]
+    why: >-
+      A peak on a border listed by both sides: Dome Hill (US-CA; 2,467 m; geonames:5343509,
+      wikidata:Q49025341) and Dome Hill (US-NV; 2,445 m; geonames:5503086), 105 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:5344000, geonames:5376926]
+    why: >-
+      One record lists the other's name as an alternate name: Drury Peak (US-CA; 3,102 m; geonames:5344000)
+      and Newton Drury Peak (US-CA; 3,102 m; geonames:5376926), 25 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5352710, geonames:5564239]
+    why: >-
+      One name listed twice: Gold Hill (US-CA; 1,523 m; geonames:5352710, wikidata:Q49032080) and Gold Hill
+      (US-CA; 1,527 m; geonames:5564239), 316 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5371032, geonames:5371042]
+    why: >-
+      One name spelt two ways: Mastedon Peak (US-CA; 1,035 m; geonames:5371032, wikidata:Q49048252) and
+      Mastodon Peak (US-CA; 1,035 m; geonames:5371042, wikidata:Q49048262), 0 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:5377345, geonames:5377347]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: North Cold Spring
+      (US-CA; 2,050 m; geonames:5377345, wikidata:Q49057293) and North Cold Spring Peak (US-CA; 1,916 m;
+      geonames:5377347, wikidata:Q49057294), 662 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5382777, geonames:5382780]
+    why: >-
+      One name listed twice: Pilot Knob (US-CA; 709 m; geonames:5382777, wikidata:Q49061287) and Pilot Knob
+      (US-CA; 680 m; geonames:5382780, wikidata:Q49061292), 2,179 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5414683, geonames:5439445]
+    why: >-
+      An unqualified or plural record at its main summit's point: Boulder Mountain (US-CO; 2,598 m;
+      geonames:5414683, wikidata:Q49014984) and South Boulder Peak (US-CO; 2,598 m; geonames:5439445,
+      wikidata:Q49075722), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5415072, geonames:5458947]
+    why: >-
+      A peak on a border listed by both sides: Brown Mesa (US-CO; 2,170 m; geonames:5415072,
+      wikidata:Q49015606) and Brown Mesa (US-NM; 2,176 m; geonames:5458947, wikidata:Q49015608), 688 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5425098, geonames:7248936]
+    why: >-
+      One record lists the other's name as an alternate name: Hilliard Pass (US-CO; 4,079 m; geonames:5425098)
+      and Hilliard Peak (US-CO; 4,044 m; geonames:7248936), 52 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5426852, geonames:5426853]
+    why: >-
+      One name spelt two ways: Jupiter Mountain (US-CO; 4,212 m/4,217 m; geonames:5426852, wikidata:Q14684675)
+      and Jupitor Mountain (US-CO; 4,202 m; geonames:5426853), 25 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5430058, geonames:5430117]
+    why: >-
+      One name spelt two ways: Maraquita Peak (US-CO; 4,055 m; geonames:5430058) and Mariquita Peak (US-CO;
+      4,088 m; geonames:5430117, wikidata:Q49047985), 95 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5430754, geonames:5430755]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Menefee Mountain
+      (US-CO; 2,688 m/2,692 m; geonames:5430754, wikidata:Q8536113) and Menefee Peak (US-CO; 2,688 m;
+      geonames:5430755, wikidata:Q49049209), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5434906, geonames:5434919]
+    why: >-
+      One name listed twice: Plymouth Hill (US-CO; 2,825 m; geonames:5434906) and Plymouth HIll (US-CO; 2,821
+      m; geonames:5434919, wikidata:Q49062725), 39 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5436041, wikidata:Q7304630]
+    why: >-
+      One mountain under two names: Red Mountain Number 3 (US-CO; 3,925 m; geonames:5436041,
+      wikidata:Q49067828) and Red Mountain (Wikidata only; 3,931 m; wikidata:Q7304630), 1,141 m apart; one top
+      in Copernicus GLO-30. Wikidata's Red Mountain (Ouray County, 12,896 ft) is read here as the massif, its
+      height being about that of its highest summit, Red Mountain No. 3 (GeoNames 3,925 m); its point lies 1.1
+      km down the slope of No. 3's top.
+  - keys: [geonames:5437317, geonames:5439700]
+    why: >-
+      An unqualified or plural record at its main summit's point: Saddle Mountain (US-CO; 3,053 m;
+      geonames:5437317, wikidata:Q49070655) and South Saddle Peak (US-CO; 3,053 m; geonames:5439700,
+      wikidata:Q49076066), 31 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5441577, geonames:5441641]
+    why: >-
+      One name spelt two ways: Tijeras Peak (US-CO; 4,149 m; geonames:5441577, wikidata:Q7801824) and Tiseras
+      Peak (US-CO; 4,140 m; geonames:5441641), 30 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5464509, geonames:5464512]
+    why: >-
+      One name listed twice: Deadhorse Hill (US-NM; 2,290 m; geonames:5464509) and Deadhorse Hill (US-NM;
+      2,300 m; geonames:5464512), 758 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5501779, geonames:5501793]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Churchill Butte
+      (US-NV; 1,807 m; geonames:5501779, wikidata:Q49020629) and Churchill Peak (US-NV; 1,831 m;
+      geonames:5501793, wikidata:Q49020636), 57 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5504731, geonames:5504735]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Gold Mountain
+      (US-NV; 2,484 m; geonames:5504731) and Gold Mountain Peak (US-NV; 2,484 m; geonames:5504735), 0 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5541773, geonames:5541777]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Langdon (US-UT;
+      3,148 m; geonames:5541773, wikidata:Q49043445) and Langdon Mountain (US-UT; 3,148 m; geonames:5541777),
+      0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5553049, geonames:5553196]
+    why: >-
+      One name listed twice: La Barge Mountain (US-AZ; 1,541 m; geonames:5553049, wikidata:Q49042940) and La
+      Barge Mountain (US-AZ; 1,542 m; geonames:5553196, wikidata:Q49042939), 24 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:5554068, geonames:5554070]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Juncture Nunatak
+      (US-AK; 1,230 m; geonames:5554068) and Juncture Peak (US-AK; 1,266 m; geonames:5554070,
+      wikidata:Q49040390), 44 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5555255, geonames:5813340]
+    why: >-
+      One record lists the other's name as an alternate name: Mile Mountain (US-WA; 1,451 m; geonames:5555255,
+      wikidata:Q49050121) and Thirteenmile Mountain (US-WA; 1,490 m; geonames:5813340, wikidata:Q49083155), 69
+      m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5555597, geonames:5555614]
+    why: >-
+      One name spelt two ways: Martin Peak (US-AK; 1,375 m; geonames:5555597) and Matin Peak (US-AK; 1,428 m;
+      geonames:5555614, wikidata:Q49048282), 104 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5557406, geonames:5557407]
+    why: >-
+      One name spelt two ways: Snowpatch Crag (US-AK; 1,761 m; geonames:5557406) and Snowpatch Craig (US-AK;
+      1,619 m; geonames:5557407), 147 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5560424, geonames:5560434]
+    why: >-
+      One name listed twice: Brush Hill (US-CA; 1,862 m; geonames:5560424, wikidata:Q49015749) and Brush Hill
+      (US-CA; 1,848 m; geonames:5560434, wikidata:Q49015751), 220 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5565587, geonames:5566527]
+    why: >-
+      One name spelt two ways: Iaqua Buttes (US-CA; 1,045 m; geonames:5565587, wikidata:Q49038205) and Laqua
+      Buttes (US-CA; 971 m; geonames:5566527, wikidata:Q49043487), 846 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5568851, geonames:5571240]
+    why: >-
+      One record lists the other's name as an alternate name: Number Three (US-CA; 1,616 m; geonames:5568851,
+      wikidata:Q49057728) and Ship Mountain (US-CA; 1,618 m; geonames:5571240, wikidata:Q49073357), 23 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5570086, geonames:5570087]
+    why: >-
+      One name with and without the word cone, same point and height: Red Cinder (US-CA; 2,549 m; geonames:5570086, wikidata:Q49067167) and Red Cinder Cone (US-CA; 2,550 m;
+      geonames:5570087, wikidata:Q49067170), 31 m apart.
+  - keys: [geonames:5571044, geonames:5571045]
+    why: >-
+      One name listed twice: Seven Up Peak (US-CA; 2,469 m; geonames:5571044, wikidata:Q49072373) and Seven Up
+      Peak (US-CA; 2,351 m; geonames:5571045, wikidata:Q49072372), 800 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5581299, geonames:5836277]
+    why: >-
+      A peak on a border listed by both sides: Red Mountain (US-CO; 2,772 m; geonames:5581299,
+      wikidata:Q49067704) and Red Mountain (US-WY; 2,759 m; geonames:5836277, wikidata:Q49067818), 1,424 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5584558, geonames:5638323]
+    why: >-
+      A peak on a border listed by both sides: Bald Mountain (US-ID; 1,813 m; geonames:5584558,
+      wikidata:Q49010072) and Bald Mountain (US-MT; 1,834 m; geonames:5638323, wikidata:Q49010090), 84 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5591418, geonames:5591419]
+    why: >-
+      One name spelt two ways: Drummond Peak (US-ID; 761 m; geonames:5591418, wikidata:Q49025852) and Drumond
+      Peak (US-ID; 932 m; geonames:5591419, wikidata:Q49025854), 1,008 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5592841, geonames:5611823]
+    why: >-
+      An unqualified or plural record at its main summit's point: Farnes Mountain (US-ID; 2,249 m;
+      geonames:5592841) and West Farnes Mountain (US-ID; 2,244 m; geonames:5611823), 65 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5593248, geonames:5652415]
+    why: >-
+      A peak on a border listed by both sides: Flattop Mountain (US-ID; 1,941 m; geonames:5593248,
+      wikidata:Q49029660) and Flattop Mountain (US-MT; 1,941 m; geonames:5652415, wikidata:Q49029664), 185 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5594516, geonames:5655032]
+    why: >-
+      A peak on a border listed by both sides: Granite Peak (US-ID; 2,279 m; geonames:5594516) and Granite
+      Peak (US-MT; 2,306 m; geonames:5655032), 105 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5595040, geonames:5595043]
+    why: >-
+      One name listed twice: Hamilton Mountain (US-ID; 1,527 m; geonames:5595040, wikidata:Q49034712) and
+      Hamilton Mountain (US-ID; 1,460 m; geonames:5595043, wikidata:Q49034709), 361 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5599788, geonames:5606866]
+    why: >-
+      One record lists the other's name as an alternate name: Lucky Peak (US-ID; 1,797 m; geonames:5599788,
+      wikidata:Q49047144) and Shaw Mountain (US-ID; 1,797 m; geonames:5606866, wikidata:Q49072688), 0 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5604624, geonames:5672727]
+    why: >-
+      A peak on a border listed by both sides: Pyramid Peak (US-ID; 2,908 m; geonames:5604624,
+      wikidata:Q49065806) and Pyramid Peak (US-MT; 2,919 m; geonames:5672727, wikidata:Q49065808), 113 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5604644, geonames:5672761]
+    why: >-
+      A peak on a border listed by both sides: Quarles Peak (US-ID; 1,993 m; geonames:5604644,
+      wikidata:Q49065996) and Quarles Peak (US-MT; 1,879 m; geonames:5672761), 174 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5604846, geonames:5673096]
+    why: >-
+      A peak on a border listed by both sides: Ranger Peak (US-ID; 2,687 m/2,689 m; geonames:5604846,
+      wikidata:Q7292778) and Ranger Peak (US-MT; 2,686 m; geonames:5673096, wikidata:Q49066599), 21 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5606797, geonames:5606800]
+    why: >-
+      One record lists the other's name as an alternate name: Sevy Peak (US-ID; 3,184 m/3,194 m;
+      geonames:5606797, wikidata:Q7458120) and Sexy Peak (US-ID; 3,159 m; geonames:5606800), 44 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:5607502, geonames:5678199]
+    why: >-
+      A peak on a border listed by both sides: Sky Pilot (US-ID; 2,686 m; geonames:5607502,
+      wikidata:Q49074391) and Sky Pilot Mountain (US-MT; 2,670 m; geonames:5678199, wikidata:Q49074392), 41 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5647144, geonames:5647145]
+    why: >-
+      One name listed twice: Cross Mountain (US-MT; 2,001 m; geonames:5647144) and Cross Mountain (US-MT;
+      1,943 m; geonames:5647145), 484 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5647707, geonames:5647711]
+    why: >-
+      One name listed twice: Damon Hill (US-MT; 1,427 m; geonames:5647707) and Damon Hill (US-MT; 1,445 m;
+      geonames:5647711), 392 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5650150, geonames:5843736]
+    why: >-
+      A peak on a border listed by both sides: East Fork Peak (US-MT; 1,742 m; geonames:5650150) and East Fork
+      Peak (US-ID; 1,778 m; geonames:5843736, wikidata:Q49026914), 351 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5650286, geonames:5671573]
+    why: >-
+      An unqualified or plural record at its main summit's point: East Pintler Peak (US-MT; 2,878 m;
+      geonames:5650286, wikidata:Q49027055) and Pintler Peak (US-MT; 2,889 m; geonames:5671573,
+      wikidata:Q49062259), 37 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5656972, geonames:5656973]
+    why: >-
+      One name listed twice: Hellroaring Mountain (US-MT; 2,510 m; geonames:5656972, wikidata:Q49035891) and
+      Hellroaring Mountain (US-MT; 2,366 m; geonames:5656973), 232 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5665099, geonames:5665100]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: McCabe Mountain
+      (US-MT; 2,254 m; geonames:5665099, wikidata:Q49048531) and McCabe Point (US-MT; 2,270 m;
+      geonames:5665100, wikidata:Q49048534), 38 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5680253, geonames:5680342]
+    why: >-
+      One name spelt two ways: Stanton Mountain (US-MT; 2,364 m; geonames:5680253, wikidata:Q49077617) and
+      Staton Mountain (US-MT; 2,358 m; geonames:5680342, wikidata:Q49077770), 14 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5681744, geonames:5681748]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Taylor Mountain
+      (US-MT; 2,345 m; geonames:5681744, wikidata:Q49081631) and Taylor Peak (US-MT; 2,374 m;
+      geonames:5681748, wikidata:Q49081652), 626 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5716482, geonames:5737870]
+    why: >-
+      One record lists the other's name as an alternate name: Buckskin Mountain (US-OR; 1,857 m;
+      geonames:5716482, wikidata:Q49016366) and Lookout Butte (US-OR; 1,852 m; geonames:5737870,
+      wikidata:Q49046516), 141 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5728443, geonames:5728444]
+    why: >-
+      One name spelt two ways: Glass Butte (US-OR; 1,946 m; geonames:5728443, wikidata:Q49031630) and Glass
+      Buttes (US-OR; 1,882 m/1,946 m; geonames:5728444, wikidata:Q28056308), 233 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5767347, geonames:5833280]
+    why: >-
+      A peak on a border listed by both sides: Negro Hill (US-SD; 1,820 m; geonames:5767347,
+      wikidata:Q49056630) and Negro Hill (US-WY; 1,798 m; geonames:5833280), 743 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5775482, geonames:5775483]
+    why: >-
+      One name listed twice: Guilder Peak (US-UT; 2,505 m; geonames:5775482, wikidata:Q49034267) and Guilder
+      Peak (US-UT; 2,532 m; geonames:5775483), 451 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5786235, geonames:5799408]
+    why: >-
+      One record lists the other's name as an alternate name: Bald Mountain (US-WA; 1,642 m; geonames:5786235,
+      wikidata:Q49010239) and Kaisoots Mountain (US-WA; 1,655 m; geonames:5799408, wikidata:Q49040615), 40 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5787242, geonames:5789802]
+    why: >-
+      One record lists the other's name as an alternate name: Big Skidder Hill (US-WA; 649 m;
+      geonames:5787242, wikidata:Q49012771) and Mount Chatham (US-WA; 632 m; geonames:5789802), 84 m apart;
+      one top in Copernicus GLO-30.
+  - keys: [geonames:5791420, geonames:5811248]
+    why: >-
+      An unqualified or plural record at its main summit's point: Crested Buttes (US-WA; 1,568 m;
+      geonames:5791420, wikidata:Q49022966) and South Crested Butte (US-WA; 1,627 m; geonames:5811248,
+      wikidata:Q49075784), 42 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5792446, geonames:5792452]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Dirtyface Mountain
+      (US-WA; 1,903 m; geonames:5792446, wikidata:Q49024972) and Dirtyface Peak (US-WA; 1,902 m/1,903 m;
+      geonames:5792452, wikidata:Q19877382), 4 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5796106, geonames:5796320]
+    why: >-
+      One record lists the other's name as an alternate name: Gray Wolf (US-WA; 2,193 m; geonames:5796106,
+      wikidata:Q49033276) and Greywolf Mountain (US-WA; 2,149 m; geonames:5796320, wikidata:Q49033878), 101 m
+      apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5796793, geonames:5797724]
+    why: >-
+      One name listed twice: Mount Horrible (US-WA; 1,773 m; geonames:5796793, wikidata:Q49052925) and Mount
+      Horrible (US-WA; 1,769 m; geonames:5797724, wikidata:Q19878834), 30 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:5800672, geonames:5808104]
+    why: >-
+      One record lists the other's name as an alternate name: Leader Mountain (US-WA; 976 m/978 m;
+      geonames:5800672, wikidata:Q49043798) and Reed Hill (US-WA; 975 m; geonames:5808104), 21 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:5807545, geonames:5807548]
+    why: >-
+      One record lists the other's name as an alternate name: Pumphrey Mountain (US-WA; 470 m;
+      geonames:5807545, wikidata:Q49064465) and Pumpkin Mountain (US-WA; 457 m; geonames:5807548,
+      wikidata:Q49064480), 78 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5807950, geonames:5807951]
+    why: >-
+      One name listed twice: Rattlesnake Point (US-WA; 670 m; geonames:5807950, wikidata:Q49066910) and
+      Rattlesnake Point (US-WA; 736 m; geonames:5807951, wikidata:Q49066908), 214 m apart; one top in
+      Copernicus GLO-30.
+  - keys: [geonames:5810348, geonames:5812533]
+    why: >-
+      A mountain beside its own summit, at one point with one height (as Katahdin and Baxter Peak, stage 8):
+      Mount Shuksan (US-WA; 2,761 m/2,782 m; geonames:5810348, wikidata:Q1788022) and Summit Pyramid (US-WA;
+      2,761 m; geonames:5812533, wikidata:Q49079986), 0 m apart.
+  - keys: [geonames:5811686, geonames:5811687]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Spirit Mountain
+      (US-WA; 2,396 m; geonames:5811686, wikidata:Q49076438) and Spirit Peak (US-WA; 2,396 m;
+      geonames:5811687, wikidata:Q49076445), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5824032, geonames:5824043]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Eagle Mountain
+      (US-WY; 2,784 m; geonames:5824032, wikidata:Q49026545) and Eagle Peak (US-WY; 2,784 m; geonames:5824043,
+      wikidata:Q49026642), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5837313, geonames:5837314]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Saint John Overlook
+      (US-WY; 2,917 m; geonames:5837313, wikidata:Q49070853) and Saint John Overlook Peak (US-WY; 2,902 m;
+      geonames:5837314), 45 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5839762, geonames:5839767]
+    why: >-
+      One name with and without a word for mountain, or a mountain beside its own summit: Slate Mountain
+      (US-WY; 2,085 m; geonames:5839762, wikidata:Q49077294) and Slate Rock (US-WY; 2,085 m; geonames:5839767,
+      wikidata:Q49077367), 0 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5840524, geonames:5840525]
+    why: >-
+      One name listed twice: Table Mountain (US-WY; 2,241 m; geonames:5840524, wikidata:Q49080929) and Table
+      Mountain (US-WY; 2,229 m; geonames:5840525, wikidata:Q49080932), 1,510 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:5860663, geonames:5860704]
+    why: >-
+      One name spelt two ways: Mount Diamond (US-AK; 1,917 m; geonames:5860663, wikidata:Q49052471) and Mount
+      Dimond (US-AK; 2,120 m; geonames:5860704, wikidata:Q49052479), 351 m apart; one top in Copernicus
+      GLO-30.
+  - keys: [geonames:5861207, geonames:5861218, wikidata:Q49082367]
+    why: >-
+      One name spelt two ways: Ear Mountain (US-AK; 690 m/710 m; geonames:5861207, wikidata:Q12955931) and
+      Ears Peak (US-AK; 698 m; geonames:5861218, wikidata:Q49026839), 628 m apart; one top in Copernicus
+      GLO-30. one name spelt two ways: Ear Mountain (US-AK; 690 m/710 m; geonames:5861207, wikidata:Q12955931)
+      and The Ears (Wikidata only; wikidata:Q49082367), 459 m apart; one top in Copernicus GLO-30. one name
+      with and without a word for mountain, or a mountain beside its own summit: Ears Peak (US-AK; 698 m;
+      geonames:5861218, wikidata:Q49026839) and The Ears (Wikidata only; wikidata:Q49082367), 170 m apart; one
+      top in Copernicus GLO-30.
+  - keys: [geonames:5864825, geonames:5864833]
+    why: >-
+      One name spelt two ways: Inualurak Mountain (US-AK; 1,992 m; geonames:5864825, wikidata:Q49038869) and
+      Invalurak Mountain (US-AK; 2,008 m; geonames:5864833), 32 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5865444, geonames:5865446]
+    why: >-
+      One name listed twice: Juninggulra Mountain (US-AK; 265 m; geonames:5865444) and Juninggulra Mountain
+      (US-AK; 530 m; geonames:5865446, wikidata:Q49040409), 1,166 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5865681, geonames:7117740]
+    why: >-
+      One name spelt two ways: Mount Kalagvik (US-AK; 1,509 m; geonames:5865681) and Mount Kialagvik (US-AK;
+      1,582 m/1,677 m; geonames:7117740, wikidata:Q3467667), 180 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:5879915, geonames:5880004]
+    why: >-
+      One name spelt two ways: Baird Peak (US-AK; 999 m; geonames:5879915) and Bard Peak (US-AK; 927 m;
+      geonames:5880004, wikidata:Q49010698), 80 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:4795769, geonames:4795771]
+    why: >-
+      One name spelt two ways: French Hill (VI-030; 73 m; geonames:4795769, wikidata:Q31613839) and Frenchman
+      Hill (VI-030; 107 m; geonames:4795771, wikidata:Q31613852), 149 m apart; one top in Copernicus GLO-30.
+  - keys: [wikidata:Q7055412, geonames:4810918]
+    why: >-
+      North Fork Mountain, the ridge, with Kile Knob, its highest point. English Wikipedia: Kile Knob, 4,588
+      ft (1,398 m), is North Fork Mountain's highest point; the ridge item stood at Pike Knob's point with
+      Kile Knob's height, so the range's five highest listed one summit twice. Merged as the owner's ridge
+      decision of stage 8, named after the record with more articles.
+  # Found on the way: pairs within the reach of stage 8 (one record among a range's five highest) that it
+  # left, read again with Copernicus GLO-30 (climb from each record to its own top, col between the tops).
+  - keys: [geonames:5836411, geonames:5836413]
+    why: >-
+      Rendezvous Mountain (geonames:5836411, wikidata:Q7312826) and Rendezvous Peak (geonames:5836413,
+      wikidata:Q7312830) in the Tetons, at one point with one GeoNames height (3,337 m), both among the
+      range's five highest: the mountain listed beside its own summit, as Katahdin and Baxter Peak (stage 8).
+  - keys: [geonames:5587672, geonames:5596549]
+    why: >-
+      Cache Peak twice in Idaho, 811 m apart, both among the range's five highest: the second record
+      (2,966 m, the height of its own point) lies on the slope of the first's summit (Copernicus GLO-30 3,147 m;
+      one top, the second record 757 m from it).
+  - keys: [geonames:4136362, geonames:4136367]
+    why: >-
+      Whiting Mountain twice in Arkansas, 2.4 km apart with heights 5 m apart (716 and 711 m), one in the
+      range's five highest: one ridge, its two knobs 16 m above the col between them in Copernicus GLO-30
+      (under the 30 m of earlier stages).
+  # Entries naming records that another map's sources also read (South America reads Panama's GeoNames
+  # records, and Africa's, Europe's and South America's Wikidata snapshots hold Les Mamelles' item); none
+  # lies near those maps' ranges, and their peaks are unchanged.
+  - keys: [geonames:3706918, geonames:12208588]
+    why: >-
+      One name listed twice: Loma La Pipa (PA-07; geonames:3706918, wikidata:Q31732525) and Loma La Pira
+      (PA-07; geonames:12208588), 2 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3708961, geonames:3708966]
+    why: >-
+      One name listed twice: Cerro Guacamaya (PA-03; geonames:3708961) and Cerro Guacamaya (PA-03;
+      geonames:3708966, wikidata:Q35733732), 967 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3709522, geonames:12221747]
+    why: >-
+      One name listed twice: Cerro Flonera (PA-12; geonames:3709522, wikidata:Q31733286) and Cerro Frionera
+      (PA-12; geonames:12221747), 2 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:11542318, wikidata:Q3284967]
+    why: >-
+      One mountain under two names: Mamelle de Pigeon (GP-00; geonames:11542318) and Les Mamelles (Wikidata
+      only; 768 m; wikidata:Q3284967), 12 m apart; one top in Copernicus GLO-30. Les Mamelles is the pair of
+      summits; its item, with 768 m, stands at Mamelle de Pigeon's point (GeoNames' record has no height), so
+      the peak is named Mamelle de Pigeon.
+
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
   - key: wikidata:Q1232107
@@ -18346,6 +20078,111 @@ not_a_peak:
   - key: geonames:6184710
     why: >-
       Wrede Range, the range: a GeoNames record typed as a mountain, with a height (1,614 m).
+
+  # North America, lesser duplicates (ADR 0014, stage 12)
+  - key: geonames:5927059
+    why: >-
+      Conway Group (Alberta's record), a group of peaks filed as a mountain. Found among the candidate pairs;
+      dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5927060
+    why: >-
+      Conway Group (British Columbia's record), a group of peaks filed as a mountain. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5373362
+    why: >-
+      Minarets, the group of pinnacles (a range) filed as a mountain, with a height. Found among the candidate
+      pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:6163429
+    why: >-
+      The Bishops Range, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5938754
+    why: >-
+      Devils Range, a range or group filed as a mountain, at another peak's point. Found among the candidate
+      pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5903462
+    why: >-
+      Blackwater Range, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5909042
+    why: >-
+      Britannia Range, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5913166
+    why: >-
+      Cadwallader Range, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5923859
+    why: >-
+      Clendinning Range, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5935847
+    why: >-
+      Dawson Range, a range or group filed as a mountain, at another peak's point. Found among the candidate
+      pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5970198
+    why: >-
+      Hankin Range, a range or group filed as a mountain, at another peak's point. Found among the candidate
+      pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5993009
+    why: >-
+      Kitchen Range, a range or group filed as a mountain, at another peak's point. Found among the candidate
+      pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:6095204
+    why: >-
+      Ottertail Range, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:6185081
+    why: >-
+      Yahk Range, a range or group filed as a mountain, at another peak's point. Found among the candidate
+      pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:6153295
+    why: >-
+      Spearhead Range, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:6164696
+    why: >-
+      The Royal Group, a range or group filed as a mountain, at another peak's point. Found among the
+      candidate pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:6114350
+    why: >-
+      Purity Range, a range or group filed as a mountain, at another peak's point. Found among the candidate
+      pairs; dropped as Europe stage 2 and Asia stage 11.
+  - key: geonames:5674776
+    why: >-
+      Ross Pass, a pass record at Ross Peak's point and height. Found among the candidate pairs; dropped as
+      Europe stage 2 and Asia stage 11.
+  - key: wikidata:Q22356341
+    why: >-
+      Bush Peak's bot-made item, whose only height (2,906 m) is GeoNames' model height at its record; merged
+      with Bush Mountain in this stage, the peak would show it (Copernicus GLO-30 3,237 m within 400 m).
+      Dropped as Cerro Zapalla's item was (ADR 0012, stage 14).
+  - key: wikidata:Q22384366
+    why: >-
+      The bot-made item of British Columbia's Elbow Mountain record, whose only height (986 m) is GeoNames'
+      model height; merged with Alaska's record in this stage, the peak would show it before GeoNames'
+      1,056 m (Copernicus GLO-30 1,290 m). Dropped as Cerro Zapalla's item was (ADR 0012, stage 14).
+  - key: wikidata:Q22416657
+    why: >-
+      Mount Bernhardt's bot-made item, whose only height (1,470 m) is GeoNames' model height; the merged peak
+      would show it (Copernicus GLO-30 2,203 m within 300 m of the drawn point). Dropped as Cerro Zapalla's
+      item was (ADR 0012, stage 14); the peak keeps its name from GeoNames' record.
+  - key: wikidata:Q22370842
+    why: >-
+      The bot-made item of British Columbia's Reunion Peak record, whose only height (2,475 m) is GeoNames'
+      model height; the merged peak would show it (Copernicus GLO-30 2,913 m within 400 m of the drawn
+      point). Dropped as Cerro Zapalla's item was (ADR 0012, stage 14).
+  - key: wikidata:Q23774504
+    why: >-
+      Loma El Picacho's bot-made item, whose only height (2,136 m) is GeoNames' model height at a point
+      rounded to whole minutes; merged with Loma Los Picachos in this stage, the peak would show it
+      (Copernicus GLO-30 2,289 m on the summit). Dropped as Cerro Zapalla's item was (ADR 0012, stage 14).
+  # Names an item that Africa's, Europe's and South America's Wikidata snapshots also hold (in Guadeloupe,
+  # far from their ranges; their peaks are unchanged).
+  - key: wikidata:Q21544561
+    why: >-
+      Bouillante Chain, a chain of volcanic vents (maars) filed as a volcano. Found among the candidate pairs;
+      dropped as Europe stage 2 and Asia stage 11.
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -33832,6 +35669,148 @@ draw_at:
       Mount Skukum (2,382 m): Copernicus 2,334 m within 300 m of the complex's Wikidata point, 2,289 m
       of GeoNames' Mount Skukum, 470 m away.
 
+  # North America, lesser duplicates (ADR 0014, stage 12)
+  - key: wikidata:Q22450802
+    why: >-
+      Aries Peak, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,990 m), where the build would draw the merged peak at a point
+      further down.
+  - key: geonames:5888765
+    why: >-
+      Azimuth Mountain and Azimuth Peak, merged in this stage: drawn at this record, whose point is on the
+      summit by Copernicus GLO-30 (highest cell within 300 m: 2,560 m), where the build would draw the merged
+      peak at a point further down.
+  - key: wikidata:Q4868352
+    why: >-
+      Bastion Peak, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,981 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q4923320
+    why: >-
+      Blackrock Mountain, merged in this stage: drawn at this record, whose point is on the summit by
+      Copernicus GLO-30 (highest cell within 300 m: 2,896 m), where the build would draw the merged peak at a
+      point further down.
+  - key: wikidata:Q5306020
+    why: >-
+      Drawbridge Peak, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,695 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q5331915
+    why: >-
+      Ebon Peak, merged in this stage: drawn at this record, whose point is on the summit by Copernicus GLO-30
+      (highest cell within 300 m: 2,925 m), where the build would draw the merged peak at a point further
+      down.
+  - key: wikidata:Q5881201
+    why: >-
+      Hellebeke Mountain and Hollebeke Mountain, merged in this stage: drawn at this record, whose point is on
+      the summit by Copernicus GLO-30 (highest cell within 300 m: 2,401 m), where the build would draw the
+      merged peak at a point further down.
+  - key: wikidata:Q22414631
+    why: >-
+      Mount Aylesworth, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,760 m), where the build would draw the merged peak at a point
+      further down.
+  - key: geonames:5844597
+    why: >-
+      Mount Bayard, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 1,970 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q6919740
+    why: >-
+      Mount Bishop, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,833 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q6920671
+    why: >-
+      Mount Ermatinger, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 3,062 m), where the build would draw the merged peak at a point
+      further down.
+  - key: geonames:6080712
+    why: >-
+      Mount Farquhar, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,882 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q6921952
+    why: >-
+      Mount Maclaren, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,829 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q6922129
+    why: >-
+      Mount McPhail, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,876 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q7134601
+    why: >-
+      Paragon Peak, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 3,055 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q22370829
+    why: >-
+      Reunion Peak, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 2,854 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q7587878
+    why: >-
+      St. Eloi Mountain, merged in this stage: drawn at this record, whose point is on the summit by
+      Copernicus GLO-30 (highest cell within 300 m: 2,493 m), where the build would draw the merged peak at a
+      point further down.
+  - key: geonames:3422388
+    why: >-
+      Killavaat and Redekammen, merged in this stage: drawn at this record, whose point is on the summit by
+      Copernicus GLO-30 (highest cell within 300 m: 679 m), where the build would draw the merged peak at a
+      point further down.
+  - key: wikidata:Q3870468
+    why: >-
+      Kjærlingehætten and Nasaasaaq, merged in this stage: drawn at this record, whose point is on the summit
+      by Copernicus GLO-30 (highest cell within 300 m: 711 m), where the build would draw the merged peak at a
+      point further down.
+  - key: wikidata:Q954041
+    why: >-
+      Cerro de las Flores and Volcán de Flores, merged in this stage: drawn at this record, whose point is on
+      the summit by Copernicus GLO-30 (highest cell within 300 m: 1,569 m), where the build would draw the
+      merged peak at a point further down.
+  - key: wikidata:Q25280566
+    why: >-
+      Cerro Cucurucho and Cerro El Cucurucho, merged in this stage: drawn at this record, whose point is on
+      the summit by Copernicus GLO-30 (highest cell within 300 m: 874 m), where the build would draw the
+      merged peak at a point further down.
+  - key: geonames:11046558
+    why: >-
+      Cerro Ídolo and El Idolo, merged in this stage: drawn at this record, whose point is on the summit by
+      Copernicus GLO-30 (highest cell within 300 m: 3,052 m), where the build would draw the merged peak at a
+      point further down.
+  - key: geonames:8778912
+    why: >-
+      Cerro Vaciero and Loma El Vaciero, merged in this stage: drawn at this record, whose point is on the
+      summit by Copernicus GLO-30 (highest cell within 300 m: 1,476 m), where the build would draw the merged
+      peak at a point further down.
+  - key: wikidata:Q8538561
+    why: >-
+      Cerro Sanganguey and Sangangüey, merged in this stage: drawn at this record, whose point is on the
+      summit by Copernicus GLO-30 (highest cell within 300 m: 2,345 m), where the build would draw the merged
+      peak at a point further down.
+  - key: wikidata:Q27784198
+    why: >-
+      Cerro Las Gallinas and Cerro las Gallinas, merged in this stage: drawn at this record, whose point is on
+      the summit by Copernicus GLO-30 (highest cell within 300 m: 2,532 m), where the build would draw the
+      merged peak at a point further down.
+  - key: geonames:9812047
+    why: >-
+      Cerro El Remolino and El Remolino, merged in this stage: drawn at this record, whose point is on the
+      summit by Copernicus GLO-30 (highest cell within 300 m: 2,667 m), where the build would draw the merged
+      peak at a point further down.
+  - key: geonames:11516561
+    why: >-
+      Cerro los Chivos, merged in this stage: drawn at this record, whose point is on the summit by Copernicus
+      GLO-30 (highest cell within 300 m: 1,773 m), where the build would draw the merged peak at a point
+      further down.
+  - key: wikidata:Q15733001
+    why: >-
+      Cerro Laguna Verde and Laguna Verde, merged in this stage: drawn at this record, whose point is on the
+      summit by Copernicus GLO-30 (highest cell within 300 m: 1,833 m), where the build would draw the merged
+      peak at a point further down.
+
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
 # of its records. The name must be one the peak's own records give (a GeoNames name or alternate
@@ -34329,6 +36308,200 @@ name:
       and the rule would pick Morgan Knob; the ridge's name is the one people know (owner's decision of
       2026-10-14, option A).
 
+  # North America, lesser duplicates (ADR 0014, stage 12)
+  - key: geonames:5371042
+    name: "Mastodon Peak"
+    why: >-
+      The rule would name the merged peak after the misspelt record 'Mastedon Peak'; the other record,
+      Mastodon Peak, lists that spelling as an alternate.
+  - key: geonames:5434906
+    name: "Plymouth Hill"
+    why: >-
+      The rule would show the Wikidata label 'Plymouth HIll' (a typing error); GeoNames' other record spells
+      it Plymouth Hill.
+  - key: geonames:6079928
+    name: "Mount Bernhardt"
+    why: >-
+      The rule would show 'Mount Berhardt', the misspelt record of the pair; the other spells it Mount
+      Bernhardt.
+  - key: geonames:5294723
+    name: "Fish Creek Peak"
+    why: >-
+      The rule would show 'Coronado Summit', which that record itself lists as historical ('Coronado Summit
+      (historical)'); the other record, Fish Creek Peak, lists Coronado Summit as its former name.
+  - key: geonames:7248936
+    name: "Hilliard Peak"
+    why: >-
+      The rule would name the summit 'Hilliard Pass' (GeoNames' record with the higher height); the other
+      record, Hilliard Peak, lists Hilliard Pass as an alternate.
+  - key: geonames:5571240
+    name: "Ship Mountain"
+    why: >-
+      The rule would show 'Number Three'; Ship Mountain lists Number Three as an alternate name.
+  - key: geonames:5813340
+    name: "Thirteenmile Mountain"
+    why: >-
+      The rule would show 'Mile Mountain', a shortening; Thirteenmile Mountain lists it (with 13 Mile
+      Mountain) as an alternate.
+  - key: geonames:5376926
+    name: "Newton Drury Peak"
+    why: >-
+      The rule would show 'Drury Peak'; the summit's current name is Newton Drury Peak, whose record lists
+      Drury Peak as an alternate.
+  - key: geonames:4491272
+    name: "Shepherd Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4748459
+    name: "Boston Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4613363
+    name: "Chimneytop Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:5293153
+    name: "Dragon Head"
+    why: >-
+      The rule would show Wikidata's label with its disambiguator, 'Dragon Head (Arizona)'.
+  - key: geonames:4470865
+    name: "Hickory Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4500229
+    name: "Yellow Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4614588
+    name: "Coldspring Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4498686
+    name: "White Oak Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4488087
+    name: "Ripshin Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4487847
+    name: "Rich Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4471548
+    name: "Holland Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4493730
+    name: "Stradley Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4478250
+    name: "Mason Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4496713
+    name: "Vineyard Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4652937
+    name: "Rich Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4665699
+    name: "Walnut Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4661566
+    name: "Tallassee Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4669243
+    name: "Yellow Springs Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4776421
+    name: "North Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4771221
+    name: "Macks Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4780059
+    name: "Potatopatch Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4783007
+    name: "Rough Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4789710
+    name: "Tobacco Row Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4789467
+    name: "Thorofare Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  - key: geonames:4806311
+    name: "Fork Mountain"
+    why: >-
+      A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
+      of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
+      ridge.
+  # Goes with the Les Mamelles entry above (an item other maps' snapshots also hold).
+  - key: geonames:11542318
+    name: "Mamelle de Pigeon"
+    why: >-
+      Les Mamelles is the pair of summits; the merged peak is its summit Mamelle de Pigeon.
+
 show_height:
   # North America, peaks drawn away from their summit (ADR 0014, stage 13)
   - key: wikidata:Q7312830
@@ -34640,3 +36813,66 @@ show_height:
     why: >-
       Draper Mountain (owner's decision of 2026-10-14): Peak Knob's 1,024 m, the drawn record (Copernicus 1,028 m
       within 300 m), not Draper Mountain's record's 1,021 m, which the rule would show.
+
+  # North America, lesser duplicates (ADR 0014, stage 12)
+  - key: geonames:5846015
+    why: >-
+      Elephant Promontory, merged in this stage: shows this record's 2,127 m; Copernicus GLO-30 reads 2,109 m
+      within 400 m of the drawn point; the value the rule would show, 1,932 m, does not fit.
+  - key: geonames:3598479
+    why: >-
+      Volcán Chiquibal, merged in this stage: shows this record's 2,900 m; Copernicus GLO-30 reads 2,890 m
+      within 400 m of the drawn point; the value the rule would show, 2,720 m, does not fit.
+  - key: geonames:4468018
+    why: >-
+      Glade Mountain, merged in this stage: shows this record's 1,058 m; Copernicus GLO-30 reads 1,104 m
+      within 400 m of the drawn point; the value the rule would show, 1,005 m, does not fit.
+  - key: geonames:4618382
+    why: >-
+      Divide Mountain, merged in this stage: shows this record's 1,391 m; Copernicus GLO-30 reads 1,404 m
+      within 400 m of the drawn point; the value the rule would show, 1,342 m, does not fit.
+  - key: geonames:4655660
+    why: >-
+      Salt Spring Mountain, merged in this stage: shows this record's 953 m; Copernicus GLO-30 reads 964 m
+      within 400 m of the drawn point; the value the rule would show, 844 m, does not fit.
+  - key: geonames:4805568
+    why: >-
+      Fallbush Mountain, merged in this stage: shows this record's 838 m; Copernicus GLO-30 reads 850 m within
+      400 m of the drawn point; the value the rule would show, 781 m, does not fit.
+  - key: geonames:5495559
+    why: >-
+      Turner Peak, merged in this stage: shows this record's 2,874 m; Copernicus GLO-30 reads 2,873 m within
+      400 m of the drawn point; the value the rule would show, 2,795 m, does not fit.
+  - key: geonames:5554070
+    why: >-
+      Juncture Peak, merged in this stage: shows this record's 1,266 m; Copernicus GLO-30 reads 1,320 m within
+      400 m of the drawn point; the value the rule would show, 1,230 m, does not fit.
+  - key: geonames:5591419
+    why: >-
+      Drumond Peak, merged in this stage: shows this record's 932 m; Copernicus GLO-30 reads 956 m within 400
+      m of the drawn point; the value the rule would show, 761 m, does not fit.
+  - key: geonames:5843736
+    why: >-
+      East Fork Peak, merged in this stage: shows this record's 1,778 m; Copernicus GLO-30 reads 1,830 m
+      within 400 m of the drawn point; the value the rule would show, 1,742 m, does not fit.
+  - key: geonames:5807951
+    why: >-
+      Rattlesnake Point, merged in this stage: shows this record's 736 m; Copernicus GLO-30 reads 732 m within
+      400 m of the drawn point; the value the rule would show, 670 m, does not fit.
+  - key: geonames:5860704
+    why: >-
+      Mount Dimond, merged in this stage: shows this record's 2,120 m; Copernicus GLO-30 reads 2,155 m within
+      400 m of the drawn point; the value the rule would show, 1,917 m, does not fit.
+  - key: geonames:5865446
+    why: >-
+      Juninggulra Mountain, merged in this stage: shows this record's 530 m; Copernicus GLO-30 reads 551 m
+      within 400 m of the drawn point; the value the rule would show, 265 m, does not fit.
+  - key: geonames:7117740
+    why: >-
+      Mount Kialagvik, merged in this stage: shows this record's 1,582 m; Copernicus GLO-30 reads 1,579 m
+      within 400 m of the drawn point; the value the rule would show, 1,677 m, does not fit.
+  - key: wikidata:Q7312830
+    why: >-
+      Rendezvous Mountain, merged in this stage with its summit Rendezvous Peak: shows Rendezvous Peak's
+      3,331 m; Copernicus GLO-30 reads 3,324 m at the point; the mountain item's 3,185 m, which the rule
+      would show, does not fit.
