@@ -87,7 +87,6 @@ def test_kept_apart(peaks):
 
 def test_non_peaks_dropped(peaks):
     _, by_wd, by_gn = peaks
-    # Wolf Creek Summit (a road pass), the Minarets (a group of pinnacles), the Conway Group, a range record.
-    for g in (5785038, 5373362, 5927059, 5927060, 6153295):
+    # The Minarets (a group of pinnacles), the Conway Group, a range record.
+    for g in (5373362, 5927059, 5927060, 6153295):
         assert g not in by_gn, g
-    assert "Q21544561" not in by_wd  # Bouillante Chain, a chain of vents

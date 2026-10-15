@@ -17057,8 +17057,8 @@ same_peak:
     why: >-
       A peak on a border listed by both sides: Montagne Caribou (Quebec; 1,109 m; geonames:6076474,
       wikidata:Q22359881) and Caribou Mountain (US-ME; 1,110 m; geonames:4960161, wikidata:Q5039512), 1,038 m
-      apart; Copernicus GLO-30 shows a second top (col 42 m), but one record lies 67 m from the nearest top,
-      so its point marks the mountain only roughly.
+      apart. Quebec's point lies on a knob of its own (Copernicus GLO-30 1,092 m, col 42 m), but its stated
+      1,109 m is the Maine summit's height (Copernicus 1,110 m there), so the record names that summit.
   - keys: [geonames:4971825, geonames:6076636]
     why: >-
       A peak on a border listed by both sides: Merrill Mountain (Quebec; 997 m; geonames:6076636,
@@ -17312,8 +17312,9 @@ same_peak:
     why: >-
       A peak on a border listed by both sides: Ringrose Peak (Alberta; 3,292 m; geonames:6122425,
       wikidata:Q7334966) and Ringrose Peak (British Columbia; 3,292 m; geonames:6122426, wikidata:Q22385347),
-      1,126 m apart; Copernicus GLO-30 shows a second top (col 126 m), but one record lies 162 m from the
-      nearest top, so its point marks the mountain only roughly.
+      1,126 m apart, both with 3,292 m. Neither point is on a top of that height in Copernicus GLO-30:
+      Alberta's lies 162 m from a 3,183 m knob, British Columbia's on a higher neighbouring summit (3,425 m).
+      One peak on the divide listed by both provinces, its points rough.
   - keys: [geonames:6150729, geonames:6150730]
     why: >-
       A peak on a border listed by both sides: Snow Dome (Alberta; 3,456 m; geonames:6150729,
@@ -17380,12 +17381,6 @@ same_peak:
       One record lists the other's name as an alternate name: Kjærlingehætten (GL-06; 784 m; geonames:3422369,
       wikidata:Q24830050) and Nasaasaaq (Wikidata only; 784 m; wikidata:Q3870468), 979 m apart; one top in
       Copernicus GLO-30. GeoNames lists Nasaasaaq as an alternate name of Kjærlingehætten; both give 784 m.
-  - keys: [geonames:11542318, wikidata:Q3284967]
-    why: >-
-      One mountain under two names: Mamelle de Pigeon (GP-00; geonames:11542318) and Les Mamelles (Wikidata
-      only; 768 m; wikidata:Q3284967), 12 m apart; one top in Copernicus GLO-30. Les Mamelles is the pair of
-      summits; its item stands at Mamelle de Pigeon's point with its height (768 m), so the peak is named
-      Mamelle de Pigeon.
   - keys: [geonames:3595724, wikidata:Q954041]
     why: >-
       One name with and without a word for mountain, or a mountain beside its own summit: Cerro de las Flores
@@ -17728,18 +17723,6 @@ same_peak:
       One name with and without a word for mountain, or a mountain beside its own summit: Cerro Ciguatepe
       (NI-10; 403 m; geonames:3619915, wikidata:Q21052457) and Volcán El Ciguatepe (Wikidata only; 603 m;
       wikidata:Q2946787), 1,347 m apart; one top in Copernicus GLO-30.
-  - keys: [geonames:3706918, geonames:12208588]
-    why: >-
-      One name listed twice: Loma La Pipa (PA-07; geonames:3706918, wikidata:Q31732525) and Loma La Pira
-      (PA-07; geonames:12208588), 2 m apart; one top in Copernicus GLO-30.
-  - keys: [geonames:3708961, geonames:3708966]
-    why: >-
-      One name listed twice: Cerro Guacamaya (PA-03; geonames:3708961) and Cerro Guacamaya (PA-03;
-      geonames:3708966, wikidata:Q35733732), 967 m apart; one top in Copernicus GLO-30.
-  - keys: [geonames:3709522, geonames:12221747]
-    why: >-
-      One name listed twice: Cerro Flonera (PA-12; geonames:3709522, wikidata:Q31733286) and Cerro Frionera
-      (PA-12; geonames:12221747), 2 m apart; one top in Copernicus GLO-30.
   - keys: [geonames:3585219, wikidata:Q15733001]
     why: >-
       One name with and without a word for mountain, or a mountain beside its own summit: Cerro Laguna Verde
@@ -18209,8 +18192,8 @@ same_peak:
       wikidata:Q34866783), 31 m apart; one top in Copernicus GLO-30.
   - keys: [geonames:5090410, geonames:5090966]
     why: >-
-      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
-      North Percy Peak (US-NH; 1,030 m; geonames:5090410, wikidata:Q34886279) and Percy Peaks (US-NH; 1,030 m;
+      A plural record at its main summit's point and height (Europe stage 10: a plural record stays with its
+      main summit): North Percy Peak (US-NH; 1,030 m; geonames:5090410, wikidata:Q34886279) and Percy Peaks (US-NH; 1,030 m;
       geonames:5090966, wikidata:Q34890423), 62 m apart.
   - keys: [geonames:5091206, geonames:5091582]
     why: >-
@@ -18228,13 +18211,11 @@ same_peak:
       (US-PA; 662 m; geonames:5209157, wikidata:Q49070062), 800 m apart; one top in Copernicus GLO-30.
   - keys: [geonames:5212673, geonames:5212674]
     why: >-
-      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
-      Smiths Knob (US-PA; 584 m; geonames:5212673, wikidata:Q49074867) and Smiths Knob Vista (US-PA; 582 m;
+      A viewpoint record on the knob, at its point and height: Smiths Knob (US-PA; 584 m; geonames:5212673, wikidata:Q49074867) and Smiths Knob Vista (US-PA; 582 m;
       geonames:5212674, wikidata:Q49074870), 31 m apart.
   - keys: [geonames:5290939, geonames:5290940]
     why: >-
-      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
-      Coronado Mesa (US-AZ; 975 m; geonames:5290939, wikidata:Q49022160) and Coronado Mesa (historical)
+      One mesa listed twice, the second record marked historical: Coronado Mesa (US-AZ; 975 m; geonames:5290939, wikidata:Q49022160) and Coronado Mesa (historical)
       (US-AZ; 975 m; geonames:5290940), 0 m apart.
   - keys: [geonames:5290955, geonames:5294723]
     why: >-
@@ -18365,8 +18346,9 @@ same_peak:
     why: >-
       One mountain under two names: Red Mountain Number 3 (US-CO; 3,925 m; geonames:5436041,
       wikidata:Q49067828) and Red Mountain (Wikidata only; 3,931 m; wikidata:Q7304630), 1,141 m apart; one top
-      in Copernicus GLO-30. Wikidata's Red Mountain (Ouray County) is the massif, with the height of its
-      highest summit, Red Mountain No. 3 (12,896 ft against GeoNames' 3,925 m).
+      in Copernicus GLO-30. Wikidata's Red Mountain (Ouray County, 12,896 ft) is read here as the massif, its
+      height being about that of its highest summit, Red Mountain No. 3 (GeoNames 3,925 m); its point lies 1.1
+      km down the slope of No. 3's top.
   - keys: [geonames:5437317, geonames:5439700]
     why: >-
       An unqualified or plural record at its main summit's point: Saddle Mountain (US-CO; 3,053 m;
@@ -18433,8 +18415,7 @@ same_peak:
       apart; one top in Copernicus GLO-30.
   - keys: [geonames:5570086, geonames:5570087]
     why: >-
-      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
-      Red Cinder (US-CA; 2,549 m; geonames:5570086, wikidata:Q49067167) and Red Cinder Cone (US-CA; 2,550 m;
+      One name with and without the word cone, same point and height: Red Cinder (US-CA; 2,549 m; geonames:5570086, wikidata:Q49067167) and Red Cinder Cone (US-CA; 2,550 m;
       geonames:5570087, wikidata:Q49067170), 31 m apart.
   - keys: [geonames:5571044, geonames:5571045]
     why: >-
@@ -18605,7 +18586,7 @@ same_peak:
       Copernicus GLO-30.
   - keys: [geonames:5810348, geonames:5812533]
     why: >-
-      One spot listed twice: a ridge and its high point, same point and height (owner's ridge rule, stage 8):
+      A mountain beside its own summit, at one point with one height (as Katahdin and Baxter Peak, stage 8):
       Mount Shuksan (US-WA; 2,761 m/2,782 m; geonames:5810348, wikidata:Q1788022) and Summit Pyramid (US-WA;
       2,761 m; geonames:5812533, wikidata:Q49079986), 0 m apart.
   - keys: [geonames:5811686, geonames:5811687]
@@ -20034,18 +20015,10 @@ not_a_peak:
     why: >-
       Conway Group (British Columbia's record), a group of peaks filed as a mountain. Found among the
       candidate pairs; dropped as Europe stage 2 and Asia stage 11.
-  - key: wikidata:Q21544561
-    why: >-
-      Bouillante Chain, a chain of volcanic vents (maars) filed as a volcano. Found among the candidate pairs;
-      dropped as Europe stage 2 and Asia stage 11.
   - key: geonames:5373362
     why: >-
       Minarets, the group of pinnacles (a range) filed as a mountain, with a height. Found among the candidate
       pairs; dropped as Europe stage 2 and Asia stage 11.
-  - key: geonames:5785038
-    why: >-
-      Wolf Creek Summit, the road pass on Utah State Route 35 (2,888 m). Found among the candidate pairs;
-      dropped as Europe stage 2 and Asia stage 11.
   - key: geonames:6163429
     why: >-
       The Bishops Range, a range or group filed as a mountain, at another peak's point. Found among the
@@ -35404,10 +35377,6 @@ name:
       A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
       of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
       ridge.
-  - key: geonames:11542318
-    name: "Mamelle de Pigeon"
-    why: >-
-      Les Mamelles is the pair of summits; the merged peak is its summit Mamelle de Pigeon.
   - key: geonames:5293153
     name: "Dragon Head"
     why: >-
