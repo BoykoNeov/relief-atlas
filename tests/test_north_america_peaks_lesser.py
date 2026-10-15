@@ -91,3 +91,27 @@ def test_non_peaks_dropped(peaks):
     for g in (5373362, 5927059, 5927060, 6153295):
         assert g not in by_gn, g
     assert "Q21544561" not in by_wd  # Bouillante Chain, a chain of vents
+
+
+def test_held_pairs_decided_by_the_owner(peaks):
+    """The owner's decisions on the held pairs (2026-10-15): merges under the English name, the ridge rule,
+    passes dropped, and stage 13's four held peaks."""
+    index, by_wd, by_gn = peaks
+    names = {p["name"] for p in index["peaks"]}
+    # An Indigenous-named item merged into the English-named peak beside it.
+    assert "Than Nàthà'ai" not in names and "Lone Mountain" in names
+    [vetter] = by_gn[6185048]
+    assert vetter["name"] == "Vetter Peak"
+    # The ridge rule: Cohutta Mountain into Bald Mountain (more articles), Bald Peak into Long Hill (the ridge).
+    assert 4188674 not in by_gn and by_gn[4180856][0]["name"] == "Bald Mountain"
+    assert by_gn[5233411][0]["name"] == "Long Hill"
+    # Hall Mountain, Hall Top and Stone Mountain at one point: one peak.
+    assert by_gn[4627169][0]["name"] == "Hall Mountain" and 4627179 not in by_gn and 4660273 not in by_gn
+    # Passes dropped; the Roland Summit on a top stays.
+    for g in (5587180, 5605751, 5701394, 5785038, 5799075):
+        assert g not in by_gn, g
+    assert 5605752 in by_gn
+    # Stage 13's held peaks: Brodie with "Beoadic", Cartoona Peak at its summit; Brown Mountain unchanged.
+    assert "Beoadic Mountain" not in names and "Brodie Mountain" in names
+    [cartoona] = by_wd["Q5047422"]
+    assert cartoona["coord"] == [-130.615, 57.6067]

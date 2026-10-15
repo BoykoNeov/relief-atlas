@@ -117,12 +117,17 @@ def test_cuts(lines):
     assert got.get("Q3312631", 0) > 20          # the Teedriinjik's: the Ch'idriinjik
 
 
-def test_held_overlaps_are_marked():
+def test_held_rows_decided():
+    """The owner decided the held rows (2026-10-15): none is held; the lines along traced rivers are
+    dropped and the traces kept."""
     import yaml
     with rivers.OVERRIDES.open(encoding="utf-8") as f:
-        drops = yaml.safe_load(f)["drop"]
-    held = [e for e in drops if e.get("held")]
-    assert len(held) > 500 and all(e["held"] == "owner" and e.get("why") for e in held)
+        o = yaml.safe_load(f)
+    assert not [e for s in o.values() if isinstance(s, list) for e in s if isinstance(e, dict) and e.get("held")]
+    kept = [e for e in o["drop"] if "the trace is kept" in " ".join(e["why"].split())]
+    assert len(kept) >= 477
+    beluga = next(e for e in o["wikidata"] if e["ne_id"] == 1159141477)
+    assert beluga["wikidata"] is None
 
 
 def supplement_ids():
@@ -164,11 +169,16 @@ def test_no_river_drawn_twice_along_a_trace(built):
 def test_traced_rivers_keep_their_lines(built):
     index, _ = built
     by_q = {r["source_ids"]["wikidata"]: r for r in index["rivers"] if r["source_ids"]["wikidata"]}
-    # Rivers the supplement draws too stay traced while the owner decides (Colorado of Texas, Kootenay).
+    # Rivers the supplement draws too stay traced (owner's decision; Colorado of Texas, Kootenay).
     for q in ["Q847785", "Q2262", "Q1468723"]:
         assert by_q[q]["geometry_source"] == "hydrorivers" and not by_q[q]["source_ids"]["ne"], q
     # The St. Lawrence keeps its line: no supplement row joins it.
     assert all(n < 10**12 for n in by_q["Q134750"]["source_ids"]["ne"])
+    # Ontario's Mississippi is drawn from the supplement, from Mackavoy Lake to the Ottawa.
+    assert set(by_q["Q1503538"]["source_ids"]["ne"]) == {1159125519, 1159125551}
+    # The Beluga at Cook Inlet is drawn unlinked, under Natural Earth's name.
+    beluga = [r for r in index["rivers"] if 1159141477 in (r["source_ids"]["ne"] or [])]
+    assert len(beluga) == 1 and not beluga[0]["source_ids"]["wikidata"] and beluga[0]["name"].startswith("Beluga")
 
 
 def test_unlinked_pieces_of_one_name_are_one_river(built):

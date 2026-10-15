@@ -11816,15 +11816,6 @@ rivers:
     source: [-98.0289, 32.3549]
     checked: 2026-10-14
     checked_by: claude
-  - wikidata: Q1503538
-    name: "Mississippi River"
-    mouth: 70414675
-    note: >-
-      Not drawn (owner's decision, 2026-10-14: traces that cannot be confirmed are left out). The
-      Mississippi of Ontario, not the American river. The mouth picked (70414675) is the Madawaska's, at
-      Arnprior. HydroRIVERS cannot draw this river: the segment at Wikidata's mouth point, Fitzroy
-      Harbour, drains only 957 km²; the water of Mississippi Lake runs to the Ottawa at Ottawa, through
-      the Rideau's country, and Mackavoy Lake, its source (P885), drains elsewhere.
   - wikidata: Q1592419
     name: "Heart River"
     mouth: 70368281

@@ -18739,6 +18739,84 @@ same_peak:
       only; 768 m; wikidata:Q3284967), 12 m apart; one top in Copernicus GLO-30. Les Mamelles is the pair of
       summits; its item, with 768 m, stands at Mamelle de Pigeon's point (GeoNames' record has no height), so
       the peak is named Mamelle de Pigeon.
+  # North America, held pairs decided by the owner (ADR 0014, stages 12 and 13; 2026-10-15)
+  - keys: [geonames:4180856, geonames:4188674]
+    why: >-
+      Bald Mountain and Cohutta Mountain (US-GA; 1,222 m), 31 m apart at one point and height: Cohutta
+      Mountain, whose GeoNames names include "Cohutta Mountains", is the ridge and Bald Mountain its
+      high point; one peak by the ridge rule of stage 8, named after the record with more articles
+      (owner's decision, 2026-10-15).
+  - keys: [geonames:5233411, geonames:5238070]
+    why: >-
+      Bald Peak and Long Hill (US-VT; 532 m), at one point and height: Long Hill the ridge, Bald Peak
+      its high point; one peak by the ridge rule of stage 8, named after the ridge, both records having
+      one article (owner's decision, 2026-10-15).
+  - keys: [geonames:6058656, wikidata:Q116405036]
+    why: >-
+      Lone Mountain and Than Nàthà'ai (Yukon), 255 m apart on one top: an item under an Indigenous name,
+      with no link, beside the English-named record; one peak under its English name (owner's decision,
+      2026-10-15).
+  - keys: [geonames:6080087, wikidata:Q116404953]
+    why: >-
+      Mount Bryde and Shà Tlèn (Yukon), 192 m apart on one top: one peak under its English name (owner's
+      decision, 2026-10-15).
+  - keys: [geonames:6081147, wikidata:Q116405024]
+    why: >-
+      Mount Higgins and Jùuk'an (Yukon), 401 m apart on one top: one peak under its English name
+      (owner's decision, 2026-10-15).
+  - keys: [geonames:6081502, wikidata:Q116482660]
+    why: >-
+      Mount Lang and Ivyah (Yukon), 456 m apart on one top: one peak under its English name (owner's
+      decision, 2026-10-15).
+  - keys: [geonames:6081599, wikidata:Q116404995]
+    why: >-
+      Mount Lokken and Tsäl Kína (Yukon), 139 m apart on one top: one peak under its English name
+      (owner's decision, 2026-10-15).
+  - keys: [geonames:6082345, wikidata:Q116303806]
+    why: >-
+      Mount Poole and Kunx̱ana TlldaG̱aaw (Haida Gwaii), 17 m apart on one top: one peak under its
+      English name (owner's decision, 2026-10-15).
+  - keys: [geonames:6082728, wikidata:Q116405033]
+    why: >-
+      Mount Sittichinli and Dachan Ch'ìk (Northwest Territories), 308 m apart on one top: one peak under
+      its English name (owner's decision, 2026-10-15).
+  - keys: [geonames:6145352, wikidata:Q116405035]
+    why: >-
+      Sharp Mountain and Nachìijii (Yukon), 239 m apart on one top: one peak under its English name
+      (owner's decision, 2026-10-15).
+  - keys: [geonames:6185048, wikidata:Q132746002]
+    why: >-
+      Xhlawit and Vetter Peak (British Columbia), 172 m apart on one top: one peak under its English
+      name, Vetter Peak (owner's decision, 2026-10-15).
+  - keys: [geonames:4782605, wikidata:Q5941237]
+    why: >-
+      The Rocks and Humpback Rock (US-VA; 949 and 939 m), 19 m apart on one top: one peak, Humpback
+      Rock, the name with articles (owner's decision, 2026-10-15).
+  - keys: [geonames:4958504, geonames:4979094]
+    why: >-
+      Black Cat Mountain and South Branch Mountain (US-ME; 802 and 800 m), 19 m apart on one top;
+      GeoNames gives Black Cat Mountain the names "South Branch Mountains" (owner's decision,
+      2026-10-15).
+  - keys: [geonames:5233307, geonames:5233309]
+    why: >-
+      Ascutney South (also "West Peak") and Mount Ascutney (US-VT; 954 and 945 m), 92 m apart on one
+      top: one peak, Mount Ascutney (owner's decision, 2026-10-15).
+  - keys: [geonames:4627169, geonames:4627179, geonames:4660273]
+    why: >-
+      Hall Mountain, Hall Top and Stone Mountain (US-TN; 1,099 m), three records at one point and
+      height: one peak, named Hall Mountain (owner's decision, 2026-10-15).
+  - keys: [geonames:4931453, geonames:4930377]
+    why: >-
+      Brodie Mountain and "Beoadic Mountain" (US-MA; 799 and 792 m), 62 m apart on one top: "Beoadic" is
+      a garbled "Brodie" (held in stage 13) (owner's decision, 2026-10-15).
+  - keys: [wikidata:Q5047422, wikidata:Q126678485]
+    why: >-
+      Cartoona Peak and the item "Cartoona Ridge" (British Columbia), 17 m apart at the summit (held in
+      stage 13) (owner's decision, 2026-10-15).
+  - keys: [geonames:3543490, geonames:13430627]
+    why: >-
+      Primer Pico Palma Mocha (678 m) and Pico Palma Mocha (Cuba): Wikidata's point for the first lies
+      16 m from the second (held in stage 13) (owner's decision, 2026-10-15).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -20178,6 +20256,45 @@ not_a_peak:
     why: >-
       Bouillante Chain, a chain of volcanic vents (maars) filed as a volcano. Found among the candidate pairs;
       dropped as Europe stage 2 and Asia stage 11.
+  # North America, held pairs decided by the owner (ADR 0014, stages 12 and 13; 2026-10-15)
+  - key: geonames:5587180
+    why: >-
+      Buckhorn Summit (US): a pass, not a peak: a saddle on the ridge south of Buckhorn Mountain
+      (Copernicus GLO-30: ground rises on two sides by up to 105 m within 250 m and falls on the two
+      others) (owner's decision, 2026-10-15).
+  - key: wikidata:Q49016322
+    why: >-
+      Buckhorn Summit's item; dropped with its record (owner's decision, 2026-10-15).
+  - key: geonames:5605751
+    why: >-
+      Roland Summit (1,359 m) (US): a pass, not a peak: a saddle (ground rises up to 134 m on two
+      sides within 500 m); the other Roland Summit record, 1,661 m, stands on a top and stays (owner's
+      decision, 2026-10-15).
+  - key: wikidata:Q49069324
+    why: >-
+      Roland Summit (1,359 m)'s item; dropped with its record (owner's decision, 2026-10-15).
+  - key: geonames:5701394
+    why: >-
+      Bear Creek Summit (US): a pass, not a peak: a saddle below Bear Creek Butte (ground rises up
+      to 66 m on two sides within 500 m); it was among a range's five highest (owner's decision,
+      2026-10-15).
+  - key: wikidata:Q49011298
+    why: >-
+      Bear Creek Summit's item; dropped with its record (owner's decision, 2026-10-15).
+  - key: geonames:5785038
+    why: >-
+      Wolf Creek Summit (US): a pass, not a peak: a saddle (ground
+      rises up to 112 m on two sides within 500 m) (owner's decision, 2026-10-15).
+  - key: wikidata:Q49090706
+    why: >-
+      Wolf Creek Summit's item; dropped with its record (owner's decision, 2026-10-15).
+  - key: geonames:5799075
+    why: >-
+      Jupiter Hills (US-WA), a group of hills, among a range's five highest; Mount Jupiter, its summit,
+      is a peak of its own (owner's decision, 2026-10-15).
+  - key: wikidata:Q49040496
+    why: >-
+      Jupiter Hills' item; dropped with its record (owner's decision, 2026-10-15).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -35811,6 +35928,15 @@ draw_at:
       the two branches were merged): the build drew it at British Columbia's record (geonames:6082460), 237 m
       from Mount Habel's and on Habel's top (Copernicus GLO-30 3,057 m). Wikidata's point lies on a top of
       its own 1.3 km south-east (3,026 m within 400 m; Copernicus reads ice-capped tops low).
+  # North America, held pairs decided by the owner (ADR 0014, stages 12 and 13; 2026-10-15)
+  - key: wikidata:Q5047422
+    why: >-
+      Cartoona Peak, merged with Cartoona Ridge: drawn at Wikidata's point, on the summit (stage 13's
+      review) (owner's decision, 2026-10-15).
+  - key: wikidata:Q23791606
+    why: >-
+      Primer Pico Palma Mocha, merged with Pico Palma Mocha: drawn at Wikidata's point, 16 m from
+      GeoNames' Pico Palma Mocha (owner's decision, 2026-10-15).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
@@ -36502,6 +36628,16 @@ name:
     name: "Mamelle de Pigeon"
     why: >-
       Les Mamelles is the pair of summits; the merged peak is its summit Mamelle de Pigeon.
+  # North America, held pairs decided by the owner (ADR 0014, stages 12 and 13; 2026-10-15)
+  - key: geonames:5238070
+    name: "Long Hill"
+    why: >-
+      Bald Peak and Long Hill, merged by the ridge rule: both records have one article, so the peak is
+      named after the ridge (owner's decision, 2026-10-15).
+  - key: wikidata:Q132746002
+    name: "Vetter Peak"
+    why: >-
+      Xhlawit and Vetter Peak, merged: shown under its English name (owner's decision, 2026-10-15).
 
 show_height:
   # North America, peaks drawn away from their summit (ADR 0014, stage 13)

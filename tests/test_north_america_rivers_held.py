@@ -54,8 +54,10 @@ def test_the_entries():
     # the Chetco's at Brookings, the Shelburne's at Lake Rossignol.
     assert entries["Q615246"]["mouth"] == 70974390 and entries["Q1439158"]["mouth"] == 80146359
     assert entries["Q2962885"]["mouth"] == 70513191 and entries["Q2277839"]["mouth"] == 70450998
-    # Not drawn: Ontario's Mississippi (HydroRIVERS cannot draw it), the stubs and the canals.
-    for q in ["Q1503538", "Q643284", "Q1410560", "Q1156321", "Q2258289", "Q2748122", "Q1408661"]:
+    # Not drawn: the stubs and the canals. Ontario's Mississippi (HydroRIVERS cannot draw it) has no entry
+    # since stage 14: Natural Earth's supplement draws it (owner's decision).
+    assert "Q1503538" not in entries
+    for q in ["Q643284", "Q1410560", "Q1156321", "Q2258289", "Q2748122", "Q1408661"]:
         assert not entries[q].get("checked"), q
     stl = entries["Q134750"]
     assert stl["joins"] == "natural_earth" and stl["mouth"] == 70367865 and stl["checked"]
@@ -99,5 +101,6 @@ def test_the_traced_rivers_drawn(built):
     for q, pt in near.items():
         assert q in by_q, q
         assert rivers.distance_km(lines[by_q[q]["id"]], pt) < 5, q
-    assert "Q1503538" not in by_q                                # Ontario's Mississippi
+    # Ontario's Mississippi, from Natural Earth's supplement (ADR 0014, stage 14), not traced.
+    assert by_q["Q1503538"]["geometry_source"] == "natural_earth"
     assert by_q["Q1867521"]["name"] == "Lockhart River" and by_q["Q2180983"]["name"] == "Toa River"
