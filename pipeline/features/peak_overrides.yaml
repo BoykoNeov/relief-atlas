@@ -18673,6 +18673,23 @@ same_peak:
       ft (1,398 m), is North Fork Mountain's highest point; the ridge item stood at Pike Knob's point with
       Kile Knob's height, so the range's five highest listed one summit twice. Merged as the owner's ridge
       decision of stage 8, named after the record with more articles.
+  # Found on the way: pairs within the reach of stage 8 (one record among a range's five highest) that it
+  # left, read again with Copernicus GLO-30 (climb from each record to its own top, col between the tops).
+  - keys: [geonames:5836411, geonames:5836413]
+    why: >-
+      Rendezvous Mountain (geonames:5836411, wikidata:Q7312826) and Rendezvous Peak (geonames:5836413,
+      wikidata:Q7312830) in the Tetons, at one point with one GeoNames height (3,337 m), both among the
+      range's five highest: the mountain listed beside its own summit, as Katahdin and Baxter Peak (stage 8).
+  - keys: [geonames:5587672, geonames:5596549]
+    why: >-
+      Cache Peak twice in Idaho, 811 m apart, both among the range's five highest: the second record
+      (2,966 m, the height of its own point) lies on the slope of the first's summit (Copernicus GLO-30 3,147 m;
+      one top, the second record 757 m from it).
+  - keys: [geonames:4136362, geonames:4136367]
+    why: >-
+      Whiting Mountain twice in Arkansas, 2.4 km apart with heights 5 m apart (716 and 711 m), one in the
+      range's five highest: one ridge, its two knobs 16 m above the col between them in Copernicus GLO-30
+      (under the 30 m of earlier stages).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -35884,3 +35901,8 @@ show_height:
     why: >-
       Mount Kialagvik, merged in this stage: shows this record's 1,582 m; Copernicus GLO-30 reads 1,579 m
       within 400 m of the drawn point; the value the rule would show, 1,677 m, does not fit.
+  - key: wikidata:Q7312830
+    why: >-
+      Rendezvous Mountain, merged in this stage with its summit Rendezvous Peak: shows Rendezvous Peak's
+      3,331 m; Copernicus GLO-30 reads 3,324 m at the point; the mountain item's 3,185 m, which the rule
+      would show, does not fit.
