@@ -3234,6 +3234,922 @@ wikidata:
       An unlinked line of the same name as the next one (1159132805001), which it continues:
       Kognak River (Q22548014, 1 sitelinks).
     checked: 2026-10-15
+  - ne_id: 1159108367002
+    name: "Boyer River (Natural Earth's \"Boyer\", 117 km)"
+    wikidata: Q22582134
+    why: >
+      Natural Earth links this line to Boyer River (Q2712738), whose Wikidata points lie 2271
+      km away. Boyer River (Q22582134, 5 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159123549002
+    name: "Beaver River (Natural Earth's \"Beaver\", 30 km)"
+    wikidata: Q4878162
+    why: >
+      Natural Earth links this line to Beaver River (Q4878160), whose Wikidata points lie 3752
+      km away. Beaver River (Q4878162, 7 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159135163
+    name: "Beaver River (Natural Earth's \"Beaver\", 90 km)"
+    wikidata: Q4878162
+    why: >
+      Natural Earth links this line to Beaver River (Q4878160), whose Wikidata points lie 3678
+      km away. Beaver River (Q4878162, 7 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159117835
+    name: "Birch (37 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q15107689, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159131859001
+    name: "Birch (238 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q15107689, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159131859002
+    name: "Birch (a lake centreline, 41 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q15107689, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159123859
+    name: "Whitestone (34 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q15134861, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159136057
+    name: "Whitestone (134 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q15134861, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159123661
+    name: "Eagle (42 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q15110020, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159136003
+    name: "Eagle (150 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q15110020, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159136063001
+    name: "Wolverine River (Natural Earth's \"Wolverine\", 20 km)"
+    wikidata: Q22633120
+    why: >
+      Natural Earth links this line to Wolverine River (Q15135332), whose Wikidata points lie
+      1809 km away. Wolverine River (Q22633120, 2 sitelinks), of the same name, has a point on
+      this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159136063002
+    name: "Wolverine River (Natural Earth's \"Wolverine\", 113 km)"
+    wikidata: Q22633120
+    why: >
+      Natural Earth links this line to Wolverine River (Q15135332), whose Wikidata points lie
+      1749 km away. Wolverine River (Q22633120, 2 sitelinks), of the same name, has a point on
+      this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159136063003
+    name: "Wolverine River (Natural Earth's \"Wolverine\", a lake centreline, 1 km)"
+    wikidata: Q22633120
+    why: >
+      Natural Earth links this line to Wolverine River (Q15135332), whose Wikidata points lie
+      1821 km away. Wolverine River (Q22633120, 2 sitelinks), of the same name, has a point on
+      this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159135895
+    name: "Clyde (68 km)"
+    wikidata: null
+    why: >
+      Natural Earth links it to Q25207055, an item with no label, statement or sitelink in
+      Wikidata (a deleted or merged item); no item of the name lies near it in the river
+      snapshot, so it is drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159132603
+    name: "Wentzel River (Natural Earth's \"Wentzel\", 44 km)"
+    wikidata: Q22562321
+    why: >
+      An unlinked line. Wentzel River (Q22562321, 2 sitelinks), of the same name, has a point
+      0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134627001
+    name: "Wopmay River (Natural Earth's \"Wopmay\", 20 km)"
+    wikidata: Q22697245
+    why: >
+      An unlinked line. Wopmay River (Q22697245, 1 sitelinks), of the same name, has a point
+      0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159119437
+    name: "Bullen River (Natural Earth's \"Bullen\", 36 km)"
+    wikidata: Q22607508
+    why: >
+      An unlinked line. Bullen River (Q22607508, 1 sitelinks), of the same name, has a point
+      0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159124151
+    name: "Nisling River (Natural Earth's \"Nisling\", 67 km)"
+    wikidata: Q22354533
+    why: >
+      An unlinked line of the same name as the next one (1159134981), which it continues:
+      Nisling River (Q22354533, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159134765
+    name: "Natla River (Natural Earth's \"Natla\", 142 km)"
+    wikidata: Q22584993
+    why: >
+      An unlinked line. Natla River (Q22584993, 1 sitelinks), of the same name, has a point
+      0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159122809
+    name: "Dahadinni River (Natural Earth's \"Dahadinni\", 30 km)"
+    wikidata: Q22554367
+    why: >
+      An unlinked line. Dahadinni River (Q22554367, 2 sitelinks), of the same name, has a
+      point 1.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159123425
+    name: "Mountain River (Natural Earth's \"Mountain\", 28 km)"
+    wikidata: Q22559112
+    why: >
+      An unlinked line. Mountain River (Q22559112, 6 sitelinks), of the same name, has a point
+      4.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135315001
+    name: "North McQuesten River (Natural Earth's \"North McQuesten\", 44 km)"
+    wikidata: Q22379009
+    why: >
+      An unlinked line. North McQuesten River (Q22379009, 2 sitelinks), of the same name, has
+      a point 0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159123637
+    name: "South McQuesten River (Natural Earth's \"South McQuesten\", 29 km)"
+    wikidata: Q22658820
+    why: >
+      An unlinked line. South McQuesten River (Q22658820, 2 sitelinks), of the same name, has
+      a point 0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1746336167
+    name: "East Fork Andreafsky River (Natural Earth's \"East Fork Andreafsky\", 27 km)"
+    wikidata: Q49900408
+    why: >
+      An unlinked line. East Fork Andreafsky River (Q49900408, 2 sitelinks), of the same name,
+      has a point 1.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159123457
+    name: "Ontaratue River (Natural Earth's \"Ontaratue\", 32 km)"
+    wikidata: Q22445201
+    why: >
+      An unlinked line. Ontaratue River (Q22445201, 1 sitelinks), of the same name, has a
+      point 4.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159136159
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", 33 km)"
+    wikidata: Q22381019
+    why: >
+      An unlinked line. Ekatuk River (Q22381019, 1 sitelinks), of the same name, has a point
+      0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159130947
+    name: "Winefred River (Natural Earth's \"Winefred\", 77 km)"
+    wikidata: Q22626323
+    why: >
+      An unlinked line. Winefred River (Q22626323, 1 sitelinks), of the same name, has a point
+      0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135053001
+    name: "Wentzel River (Natural Earth's \"Wentzel\", 70 km)"
+    wikidata: Q22562321
+    why: >
+      An unlinked line. Wentzel River (Q22562321, 2 sitelinks), of the same name, has a point
+      0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159131811
+    name: "Pipestone River (Natural Earth's \"Pipestone\", 70 km)"
+    wikidata: Q22377370
+    why: >
+      An unlinked line. Pipestone River (Q22377370, 1 sitelinks), of the same name, has a
+      point 0.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159132161
+    name: "Porcupine River (Natural Earth's \"Porcupine\", 111 km)"
+    wikidata: Q22553180
+    why: >
+      An unlinked line. Porcupine River (Q22553180, 2 sitelinks), of the same name, has a
+      point 0.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159132647
+    name: "Tethul River (Natural Earth's \"Tethul\", 268 km)"
+    wikidata: Q22479078
+    why: >
+      An unlinked line. Tethul River (Q22479078, 2 sitelinks), of the same name, has a point
+      0.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159133739
+    name: "Cameron River (Natural Earth's \"Cameron\", 104 km)"
+    wikidata: Q22389000
+    why: >
+      An unlinked line. Cameron River (Q22389000, 3 sitelinks), of the same name, has a point
+      0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134375
+    name: "Winter River (Natural Earth's \"Winter\", 68 km)"
+    wikidata: Q22627731
+    why: >
+      An unlinked line. Winter River (Q22627731, 1 sitelinks), of the same name, has a point
+      0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134627002
+    name: "Wopmay River (Natural Earth's \"Wopmay\", 12 km)"
+    wikidata: Q22697245
+    why: >
+      An unlinked line. Wopmay River (Q22697245, 1 sitelinks), of the same name, has a point
+      1.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134865
+    name: "Fairy Lake River (Natural Earth's \"Fairy Lake\", 42 km)"
+    wikidata: Q22452027
+    why: >
+      An unlinked line. Fairy Lake River (Q22452027, 1 sitelinks), of the same name, has a
+      point 0.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134203
+    name: "Contwoyto River (Natural Earth's \"Contwoyto\", 44 km)"
+    wikidata: Q22535877
+    why: >
+      An unlinked line. Contwoyto River (Q22535877, 2 sitelinks), of the same name, has a
+      point 2.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134051
+    name: "Baillie River (Natural Earth's \"Baillie\", 199 km)"
+    wikidata: Q22498597
+    why: >
+      An unlinked line. Baillie River (Q22498597, 1 sitelinks), of the same name, has a point
+      0.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134229001
+    name: "Jervoise River (Natural Earth's \"Jervoise\", 13 km)"
+    wikidata: Q22475976
+    why: >
+      An unlinked line. Jervoise River (Q22475976, 1 sitelinks), of the same name, has a point
+      1.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134215
+    name: "Consul River (Natural Earth's \"Consul\", 104 km)"
+    wikidata: Q22535562
+    why: >
+      An unlinked line. Consul River (Q22535562, 1 sitelinks), of the same name, has a point
+      0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134439
+    name: "Bullen River (Natural Earth's \"Bullen\", 173 km)"
+    wikidata: Q22607508
+    why: >
+      An unlinked line. Bullen River (Q22607508, 1 sitelinks), of the same name, has a point
+      0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159124613002
+    name: "West Fork Yentna River (Natural Earth's \"W.  Fk.  Yentna\", 21 km)"
+    wikidata: Q64145398
+    why: >
+      An unlinked line. West Fork Yentna River (Q64145398, 2 sitelinks), of the same name, has
+      a point 2.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159124209
+    name: "West Fork Gulkana River (Natural Earth's \"W.  Fk.  Gulkana\", 22 km)"
+    wikidata: Q119791860
+    why: >
+      An unlinked line. West Fork Gulkana River (Q119791860, 2 sitelinks), of the same name,
+      has a point 0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134907
+    name: "Nordenskiold River (Natural Earth's \"Nordenskiold\", 89 km)"
+    wikidata: Q22366110
+    why: >
+      An unlinked line. Nordenskiold River (Q22366110, 2 sitelinks), of the same name, has a
+      point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134315002
+    name: "Nałasìn River (Natural Earth's \"Nałasìn\", 176 km)"
+    wikidata: Q25962
+    why: >
+      An unlinked line. Nałasìn River (Q25962, 3 sitelinks), of the same name, has a point 0.5
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134971
+    name: "Little Salmon River (Natural Earth's \"Little Salmon\", 40 km)"
+    wikidata: Q22566265
+    why: >
+      An unlinked line. Little Salmon River (Q22566265, 2 sitelinks), of the same name, has a
+      point 1.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159133829
+    name: "Rock River (Natural Earth's \"Rock\", 83 km)"
+    wikidata: Q22454014
+    why: >
+      An unlinked line. Rock River (Q22454014, 1 sitelinks), of the same name, has a point 0.4
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134637
+    name: "Ravens Throat River (Natural Earth's \"Ravens Throat\", 102 km)"
+    wikidata: Q22660386
+    why: >
+      An unlinked line. Ravens Throat River (Q22660386, 2 sitelinks), of the same name, has a
+      point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134495
+    name: "Dahadinni River (Natural Earth's \"Dahadinni\", 98 km)"
+    wikidata: Q22554367
+    why: >
+      An unlinked line. Dahadinni River (Q22554367, 2 sitelinks), of the same name, has a
+      point 0.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134879
+    name: "South Macmillan River (Natural Earth's \"South Macmillan\", 151 km)"
+    wikidata: Q22658707
+    why: >
+      An unlinked line. South Macmillan River (Q22658707, 2 sitelinks), of the same name, has
+      a point 0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134945002
+    name: "North Macmillan River (Natural Earth's \"North Macmillan\", 76 km)"
+    wikidata: Q22378732
+    why: >
+      An unlinked line. North Macmillan River (Q22378732, 2 sitelinks), of the same name, has
+      a point 0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135315002
+    name: "North McQuesten River (Natural Earth's \"North McQuesten\", 39 km)"
+    wikidata: Q22379009
+    why: >
+      An unlinked line. North McQuesten River (Q22379009, 2 sitelinks), of the same name, has
+      a point 0.9 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135271
+    name: "South McQuesten River (Natural Earth's \"South McQuesten\", 31 km)"
+    wikidata: Q22658820
+    why: >
+      An unlinked line. South McQuesten River (Q22658820, 2 sitelinks), of the same name, has
+      a point 0.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135581
+    name: "Ladue River (Natural Earth's \"Ladue\", 52 km)"
+    wikidata: Q22537258
+    why: >
+      An unlinked line. Ladue River (Q22537258, 1 sitelinks), of the same name, has a point
+      2.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159141715
+    name: "South Fork Fortymile River (Natural Earth's \"S.  Fk.  Fortymile\", 28 km)"
+    wikidata: Q3492250
+    why: >
+      An unlinked line. South Fork Fortymile River (Q3492250, 4 sitelinks), of the same name,
+      has a point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159141639
+    name: "Tok River (Natural Earth's \"Tok\", 53 km)"
+    wikidata: Q47087039
+    why: >
+      An unlinked line. Tok River (Q47087039, 2 sitelinks), of the same name, has a point 1.1
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159141535
+    name: "East Fork Andreafsky River (Natural Earth's \"E.  Fk.  Andreafsky\", 141 km)"
+    wikidata: Q49900408
+    why: >
+      An unlinked line. East Fork Andreafsky River (Q49900408, 2 sitelinks), of the same name,
+      has a point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135671002
+    name: "Ontaratue River (Natural Earth's \"Ontaratue\", 113 km)"
+    wikidata: Q22445201
+    why: >
+      An unlinked line. Ontaratue River (Q22445201, 1 sitelinks), of the same name, has a
+      point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135737
+    name: "Iroquois River (Natural Earth's \"Iroquois\", 104 km)"
+    wikidata: Q22448792
+    why: >
+      An unlinked line. Iroquois River (Q22448792, 2 sitelinks), of the same name, has a point
+      0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159136099
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", 19 km)"
+    wikidata: Q22381019
+    why: >
+      An unlinked line. Ekatuk River (Q22381019, 1 sitelinks), of the same name, has a point
+      0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134787002
+    name: "Moose Horn River (Natural Earth's \"Moose Horn\", 32 km)"
+    wikidata: Q22379010
+    why: >
+      An unlinked line. Moose Horn River (Q22379010, 1 sitelinks), of the same name, has a
+      point 0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159135433
+    name: "Hare Indian River (Natural Earth's \"Hare Indian\", 26 km)"
+    wikidata: Q22599773
+    why: >
+      An unlinked line. Hare Indian River (Q22599773, 2 sitelinks), of the same name, has a
+      point 0.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134221002
+    name: "Meadowbank River (Natural Earth's \"Meadowbank\", a lake centreline, 14 km)"
+    wikidata: Q22489563
+    why: >
+      An unlinked line. Meadowbank River (Q22489563, 2 sitelinks), of the same name, has a
+      point 0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159134627004
+    name: "Wopmay River (Natural Earth's \"Wopmay\", a lake centreline, 45 km)"
+    wikidata: Q22697245
+    why: >
+      An unlinked line. Wopmay River (Q22697245, 1 sitelinks), of the same name, has a point
+      0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159143443
+    name: "Winter River (Natural Earth's \"Winter\", a lake centreline, 2 km)"
+    wikidata: Q22627731
+    why: >
+      An unlinked line. Winter River (Q22627731, 1 sitelinks), of the same name, has a point
+      1.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159143573
+    name: "Little Salmon River (Natural Earth's \"Little Salmon\", a lake centreline, 32 km)"
+    wikidata: Q22566265
+    why: >
+      An unlinked line. Little Salmon River (Q22566265, 2 sitelinks), of the same name, has a
+      point 1.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159143865001
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", a lake centreline, 3 km)"
+    wikidata: Q22381019
+    why: >
+      An unlinked line. Ekatuk River (Q22381019, 1 sitelinks), of the same name, has a point
+      1.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159142905001
+    name: "Wentzel River (Natural Earth's \"Wentzel\", 0 km)"
+    wikidata: Q22562321
+    why: >
+      Unlinked, "Wentzel": HydroRIVERS' path down from this row passes 0.0 km from the mouth
+      point of the Wentzel River (Q22562321); its source point is not on that path (33.7 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159131623
+    name: "Pipestone River (Natural Earth's \"Pipestone\", 30 km)"
+    wikidata: Q22377370
+    why: >
+      Unlinked, "Pipestone": HydroRIVERS' path down from this row passes 0.3 km from the point
+      of the Pipestone River (Q22377370).
+    checked: 2026-10-15
+  - ne_id: 1159124613001
+    name: "West Fork Yentna River (Natural Earth's \"W.  Fk.  Yentna\", 39 km)"
+    wikidata: Q64145398
+    why: >
+      Unlinked, "W.  Fk.  Yentna": HydroRIVERS' path down from this row passes 0.1 km from the
+      point of the West Fork Yentna River (Q64145398).
+    checked: 2026-10-15
+  - ne_id: 1159141591
+    name: "West Fork Gulkana River (Natural Earth's \"W.  Fk.  Gulkana\", 51 km)"
+    wikidata: Q119791860
+    why: >
+      Unlinked, "W.  Fk.  Gulkana": HydroRIVERS' path down from this row passes 0.1 km from
+      the mouth point of the West Fork Gulkana River (Q119791860).
+    checked: 2026-10-15
+  - ne_id: 1159124129
+    name: "Nordenskiold River (Natural Earth's \"Nordenskiold\", 49 km)"
+    wikidata: Q22366110
+    why: >
+      Unlinked, "Nordenskiold": HydroRIVERS' path down from this row passes 0.2 km from the
+      mouth point of the Nordenskiold River (Q22366110).
+    checked: 2026-10-15
+  - ne_id: 1159122455
+    name: "Rock River (Natural Earth's \"Rock\", 24 km)"
+    wikidata: Q22454014
+    why: >
+      Unlinked, "Rock": HydroRIVERS' path down from this row passes 0.0 km from the mouth
+      point of the Rock River (Q22454014).
+    checked: 2026-10-15
+  - ne_id: 1159122889
+    name: "Ravens Throat River (Natural Earth's \"Ravens Throat\", 39 km)"
+    wikidata: Q22660386
+    why: >
+      An unlinked line of the same name as the next one (1159134637), which it continues:
+      Ravens Throat River (Q22660386, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159134945001
+    name: "North Macmillan River (Natural Earth's \"North Macmillan\", 46 km)"
+    wikidata: Q22378732
+    why: >
+      An unlinked line of the same name as the next one (1159134945002), which it continues:
+      North Macmillan River (Q22378732, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159124195
+    name: "Tok River (Natural Earth's \"Tok\", 42 km)"
+    wikidata: Q47087039
+    why: >
+      Unlinked, "Tok": HydroRIVERS' path down from this row passes 0.7 km from the point of
+      the Tok River (Q47087039).
+    checked: 2026-10-15
+  - ne_id: 1159135131
+    name: "Hare Indian River (Natural Earth's \"Hare Indian\", 21 km)"
+    wikidata: Q22599773
+    why: >
+      An unlinked line of the same name as the next one (1159135283), which it continues: Hare
+      Indian River (Q22599773, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159123065
+    name: "Iroquois River (Natural Earth's \"Iroquois\", 24 km)"
+    wikidata: Q22448792
+    why: >
+      An unlinked line of the same name as the next one (1159135737), which it continues:
+      Iroquois River (Q22448792, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159134481
+    name: "Wopmay River (Natural Earth's \"Wopmay\", 2 km)"
+    wikidata: Q22697245
+    why: >
+      Unlinked, "Wopmay": HydroRIVERS' path down from this row passes 0.2 km from the mouth
+      point of the Wopmay River (Q22697245); its source point is not on that path (92.2 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159134461
+    name: "Wopmay River (Natural Earth's \"Wopmay\", 55 km)"
+    wikidata: Q22697245
+    why: >
+      Unlinked, "Wopmay": HydroRIVERS' path down from this row passes 0.2 km from the mouth
+      point of the Wopmay River (Q22697245); its source point is not on that path (92.2 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159134627003
+    name: "Wopmay River (Natural Earth's \"Wopmay\", 67 km)"
+    wikidata: Q22697245
+    why: >
+      Unlinked, "Wopmay": HydroRIVERS' path down from this row passes 0.2 km from the mouth
+      point of the Wopmay River (Q22697245); its source point is not on that path (86.0 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159134371001
+    name: "Contwoyto River (Natural Earth's \"Contwoyto\", 2 km)"
+    wikidata: Q22535877
+    why: >
+      Unlinked, "Contwoyto": HydroRIVERS' path down from this row passes 0.6 km from the mouth
+      point of the Contwoyto River (Q22535877).
+    checked: 2026-10-15
+  - ne_id: 1159134323
+    name: "Contwoyto River (Natural Earth's \"Contwoyto\", 8 km)"
+    wikidata: Q22535877
+    why: >
+      Unlinked, "Contwoyto": HydroRIVERS' path down from this row passes 0.6 km from the mouth
+      point of the Contwoyto River (Q22535877).
+    checked: 2026-10-15
+  - ne_id: 1159134371002
+    name: "Contwoyto River (Natural Earth's \"Contwoyto\", 9 km)"
+    wikidata: Q22535877
+    why: >
+      An unlinked line of the same name as the next one (1159143451), which it continues:
+      Contwoyto River (Q22535877, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159134221001
+    name: "Meadowbank River (Natural Earth's \"Meadowbank\", 91 km)"
+    wikidata: Q22489563
+    why: >
+      Unlinked, "Meadowbank": HydroRIVERS' path down from this row passes 0.7 km from the
+      point of the Meadowbank River (Q22489563); its source point is not on that path (101.4
+      km from it).
+    checked: 2026-10-15
+  - ne_id: 1159134981
+    name: "Nisling River (Natural Earth's \"Nisling\", 142 km)"
+    wikidata: Q22354533
+    why: >
+      Unlinked, "Nisling": HydroRIVERS' path down from this row passes 0.0 km from the point
+      of the Nisling River (Q22354533).
+    checked: 2026-10-15
+  - ne_id: 1159135015
+    name: "Mountain River (Natural Earth's \"Mountain\", 129 km)"
+    wikidata: Q22559112
+    why: >
+      Unlinked, "Mountain": HydroRIVERS' path down from this row passes 0.5 km from the mouth
+      point of the Mountain River (Q22559112); its source point is not on that path (120.4 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159135283
+    name: "Hare Indian River (Natural Earth's \"Hare Indian\", 106 km)"
+    wikidata: Q22599773
+    why: >
+      Unlinked, "Hare Indian": HydroRIVERS' path down from this row passes 0.0 km from the
+      mouth point of the Hare Indian River (Q22599773); its source point is not on that path
+      (92.3 km from it).
+    checked: 2026-10-15
+  - ne_id: 1159136121001
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", 0 km)"
+    wikidata: Q22381019
+    why: >
+      An unlinked line of the same name as the next one (1159136159), which it continues:
+      Ekatuk River (Q22381019, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159136107
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", 11 km)"
+    wikidata: Q22381019
+    why: >
+      Unlinked, "Ekatuk": HydroRIVERS' path down from this row passes 4.3 km from the mouth
+      point of the Ekatuk River (Q22381019); its source point is not on that path (65.8 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159136085
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", 18 km)"
+    wikidata: Q22381019
+    why: >
+      An unlinked line of the same name as the next one (1159143847), which it continues:
+      Ekatuk River (Q22381019, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159136121002
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", 14 km)"
+    wikidata: Q22381019
+    why: >
+      Unlinked, "Ekatuk": HydroRIVERS' path down from this row passes 4.3 km from the mouth
+      point of the Ekatuk River (Q22381019); its source point is not on that path (37.8 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159135325
+    name: "Hare Indian River (Natural Earth's \"Hare Indian\", 50 km)"
+    wikidata: Q22599773
+    why: >
+      Unlinked, "Hare Indian": HydroRIVERS' path down from this row passes 0.0 km from the
+      mouth point of the Hare Indian River (Q22599773); its source point is not on that path
+      (132.5 km from it).
+    checked: 2026-10-15
+  - ne_id: 1159142905002
+    name: "Wentzel River (Natural Earth's \"Wentzel\", a lake centreline, 9 km)"
+    wikidata: Q22562321
+    why: >
+      Unlinked, "Wentzel": HydroRIVERS' path down from this row passes 0.0 km from the mouth
+      point of the Wentzel River (Q22562321); its source point is not on that path (34.5 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159143497
+    name: "Wopmay River (Natural Earth's \"Wopmay\", a lake centreline, 11 km)"
+    wikidata: Q22697245
+    why: >
+      Unlinked, "Wopmay": HydroRIVERS' path down from this row passes 0.2 km from the mouth
+      point of the Wopmay River (Q22697245); its source point is not on that path (92.2 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159143519
+    name: "Wopmay River (Natural Earth's \"Wopmay\", a lake centreline, 9 km)"
+    wikidata: Q22697245
+    why: >
+      An unlinked line of the same name as the next one (1159134627001), which it continues:
+      Wopmay River (Q22697245, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159143397
+    name: "Contwoyto River (Natural Earth's \"Contwoyto\", a lake centreline, 9 km)"
+    wikidata: Q22535877
+    why: >
+      Unlinked, "Contwoyto": HydroRIVERS' path down from this row passes 0.6 km from the mouth
+      point of the Contwoyto River (Q22535877).
+    checked: 2026-10-15
+  - ne_id: 1159143437
+    name: "Contwoyto River (Natural Earth's \"Contwoyto\", a lake centreline, 6 km)"
+    wikidata: Q22535877
+    why: >
+      Unlinked, "Contwoyto": HydroRIVERS' path down from this row passes 0.6 km from the mouth
+      point of the Contwoyto River (Q22535877).
+    checked: 2026-10-15
+  - ne_id: 1159143451
+    name: "Contwoyto River (Natural Earth's \"Contwoyto\", a lake centreline, 10 km)"
+    wikidata: Q22535877
+    why: >
+      An unlinked line of the same name as the next one (1159134323), which it continues:
+      Contwoyto River (Q22535877, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159143861
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", a lake centreline, 6 km)"
+    wikidata: Q22381019
+    why: >
+      Unlinked, "Ekatuk": HydroRIVERS' path down from this row passes 4.3 km from the mouth
+      point of the Ekatuk River (Q22381019); its source point is not on that path (65.8 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159143847
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", a lake centreline, 14 km)"
+    wikidata: Q22381019
+    why: >
+      Unlinked, "Ekatuk": HydroRIVERS' path down from this row passes 4.3 km from the mouth
+      point of the Ekatuk River (Q22381019); its source point is not on that path (58.4 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159143853
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", a lake centreline, 9 km)"
+    wikidata: Q22381019
+    why: >
+      Unlinked, "Ekatuk": HydroRIVERS' path down from this row passes 4.3 km from the mouth
+      point of the Ekatuk River (Q22381019); its source point is not on that path (37.8 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159143865002
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", a lake centreline, 8 km)"
+    wikidata: Q22381019
+    why: >
+      Unlinked, "Ekatuk": HydroRIVERS' path down from this row passes 4.3 km from the mouth
+      point of the Ekatuk River (Q22381019); its source point is not on that path (31.2 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159136121003
+    name: "Ekatuk River (Natural Earth's \"Ekatuk\", a lake centreline, 1 km)"
+    wikidata: Q22381019
+    why: >
+      Unlinked, "Ekatuk": HydroRIVERS' path down from this row passes 4.3 km from the mouth
+      point of the Ekatuk River (Q22381019); its source point is not on that path (26.9 km
+      from it).
+    checked: 2026-10-15
+  - ne_id: 1159142131001
+    name: "Marsh Fork Canning River (Natural Earth's \"Canning\", 43 km)"
+    wikidata: Q123979496
+    why: >
+      Linked to the Canning (Q1033410). This row runs west, up from the Canning, to the source
+      point of the Marsh Fork Canning River (Q123979496, 2 sitelinks, mouth the Canning): the
+      Marsh Fork.
+    checked: 2026-10-15
+  - ne_id: 1159117799
+    name: "Buffalo (32 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its "Buffalo" lines in Alberta and the Northwest Territories to
+      Q15108141, an item with no label, statement or sitelink in Wikidata; drawn under Natural
+      Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159117865
+    name: "Buffalo (39 km)"
+    wikidata: null
+    why: >
+      A "Buffalo" row linked to the empty item Q15108141; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159132035
+    name: "Buffalo (72 km)"
+    wikidata: null
+    why: >
+      A "Buffalo" row linked to the empty item Q15108141; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159133141001
+    name: "Buffalo (227 km)"
+    wikidata: null
+    why: >
+      A "Buffalo" row linked to the empty item Q15108141; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159133141002
+    name: "Buffalo (a lake centreline, 74 km)"
+    wikidata: null
+    why: >
+      A "Buffalo" lake row linked to the empty item Q15108141; drawn under Natural Earth's
+      name.
+    checked: 2026-10-15
+  - ne_id: 1159123259
+    name: "Flat (36 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its "Flat" lines (a South Nahanni tributary) to Q15110758, an item
+      with no label, statement or sitelink; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159134069
+    name: "Flat (178 km)"
+    wikidata: null
+    why: >
+      The Flat's lower row, linked to the same empty item Q15110758; drawn under Natural
+      Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159131701
+    name: "Richardson (136 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its "Richardson" line (Alberta, to the Athabasca) to Q15126104, an
+      item with no label, statement or sitelink; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159124325002
+    name: "Nanushuk River (Natural Earth's \"Itkillik\", 40 km)"
+    wikidata: Q3335811
+    why: >
+      A western part of the Itkillik's row (40 km), off the Itkillik: HydroRIVERS' path from
+      the Nanushuk River's source point (Q3335811) lies along 99% of it: the Nanushuk's upper
+      course.
+    checked: 2026-10-15
+  - ne_id: 1159141879
+    name: "Middle Fork Koyukuk River (Natural Earth's \"Middle Fk.  Koyukuk\", 85 km)"
+    wikidata: Q3312632
+    why: >
+      Natural Earth's "Middle Fk.  Koyukuk" is linked to Q16895078, an item with no label,
+      statement or sitelink. HydroRIVERS' path from the source point of Wikidata's Middle Fork
+      Koyukuk River (Q3312632, 6 sitelinks) lies along 98% of this row, which ends at its
+      mouth point.
+    checked: 2026-10-15
+  - ne_id: 1159124365
+    name: "Middle Fork Koyukuk River (Natural Earth's \"Middle Fk.  Koyukuk\", 60 km)"
+    wikidata: Q3312632
+    why: >
+      The Middle Fork Koyukuk's upper row, linked to the same empty item; below its source
+      point it is the Middle Fork (the piece above is cut off: split).
+    checked: 2026-10-15
+  - ne_id: 1159124993
+    name: "South Fork Kuzitrin River (Natural Earth's \"Kuzitrin\", 34 km)"
+    wikidata: Q120555856
+    why: >
+      Linked to the Kuzitrin (Q1794782), whose source point is where its forks meet; this row
+      lies above it, between the South Fork Kuzitrin River's two points (Q120555856, 2
+      sitelinks): the South Fork.
+    checked: 2026-10-15
+  - ne_id: 1159132615001
+    name: "Abitau (28 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its "Abitau" lines to Q22353147, an item with no label, statement or
+      sitelink; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159132615002
+    name: "Abitau (110 km)"
+    wikidata: null
+    why: >
+      The Abitau's middle row, linked to the same empty item Q22353147.
+    checked: 2026-10-15
+  - ne_id: 1159132615003
+    name: "Abitau (a lake centreline, 13 km)"
+    wikidata: null
+    why: >
+      The Abitau's lake row, linked to the same empty item Q22353147.
+    checked: 2026-10-15
+  - ne_id: 1159122775
+    name: "La Biche (47 km)"
+    wikidata: null
+    why: >
+      Natural Earth links its "La Biche" lines (to the Liard) to Q22566721, an item with no
+      label, statement or sitelink; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159133603
+    name: "La Biche (105 km)"
+    wikidata: null
+    why: >
+      The La Biche's lower row, linked to the same empty item Q22566721.
+    checked: 2026-10-15
+  - ne_id: 1159142113001
+    name: "South Fork Buckland River (Natural Earth's \"Buckland\", 34 km)"
+    wikidata: Q118645657
+    why: >
+      Linked to the Buckland (Q2927472), but it lies 20 km above the Buckland's source point
+      (where its forks meet), on the South Fork: the South Fork Buckland River (Q118645657).
+    checked: 2026-10-15
+  - ne_id: 1159141713
+    name: "Middle Fork Fortymile River (Natural Earth's \"M. Fk.  N. Fk.  Fortymile\", 64 km)"
+    wikidata: Q3312634
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "M. Fk.  N. Fk.  Fortymile": it
+      continues the Middle Fork Fortymile's row (linked to Q3312634) down to that river's
+      mouth point on the North Fork: the Middle Fork Fortymile River (Q3312634, 3 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159133771003
+    name: "Laferte River (Natural Earth's \"Horn\", 53 km)"
+    wikidata: Q22537725
+    why: >
+      Linked to the Horn (Q5903970); it runs west from the Horn, its lower end 0.1 km from the
+      Laferte River's mouth point (Q22537725, 2 sitelinks), towards that river's source point:
+      the Laferte's lower course.
+    checked: 2026-10-15
+  - ne_id: 1159136021001
+    name: "Little Hornaday River (Natural Earth's \"Hornaday\", 14 km)"
+    wikidata: Q133827000
+    why: >
+      Linked to the Hornaday (Q670674); it runs east from the Hornaday, ending at the Little
+      Hornaday River's mouth point (Q133827000), whose path from its source point lies along
+      it: the Little Hornaday.
+    checked: 2026-10-15
+  - ne_id: 1159141893001
+    name: "Ch’idriinjik River (Natural Earth's \"Chandalar\", 39 km)"
+    wikidata: Q3312631
+    why: >
+      Linked to the Teedriinjik (Chandalar, Q955645); it lies above its source point, on the
+      Ch'idriinjik River (Q3312631), whose point at 68.35 N lies 12 km above it.
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -5602,6 +6518,65 @@ split:
       This lake centreline (relinked to the Pipestone, wikidata entry) runs on east beyond the
       Pipestone's mouth point to the Winisk's source point; that piece is lake between the two rivers,
       neither river's course; dropped.
+    checked: 2026-10-15
+  - ne_id: 1159142073001
+    name: "Kandik: the branch above where its source's path joins"
+    at: [-140.9174, 65.8406]      # where HydroRIVERS' path from Wikidata's Kandik source point meets the line
+    piece: [-140.3396, 65.7197]   # the row's upper end
+    wikidata: null
+    why: >
+      HydroRIVERS' path from the Kandik's source point (140.333 W 65.800 N) meets this row 32 km along
+      it; the 32 km above run south-east up another branch, not identified from the river snapshot;
+      dropped.
+    checked: 2026-10-15
+  - ne_id: 1159135135001
+    name: "Bloody: the branch above where its source's path joins"
+    at: [-120.5458, 67.1856]      # where HydroRIVERS' path from Wikidata's Bloody source point meets the line
+    piece: [-119.9318, 67.3683]   # the row's upper end
+    wikidata: null
+    why: >
+      HydroRIVERS' path from the Bloody River's source point (120.363 W 67.833 N) comes in from the
+      north and meets this row 38 km along it; the 38 km above run north-east up another branch, not
+      identified from the river snapshot; dropped.
+    checked: 2026-10-15
+  - ne_id: 1159124365
+    name: "Middle Fork Koyukuk: the piece above its source point"
+    at: [-149.742, 67.641]        # Wikidata's Middle Fork Koyukuk source point (Q3312632)
+    piece: [-149.6102, 67.8326]   # the row's upper end
+    wikidata: null
+    why: >
+      Above the Middle Fork Koyukuk's source point (where the Dietrich and Bettles rivers meet) the
+      line runs 22 km on north up the Dietrich; dropped, as Europe's lines above a river's source.
+    checked: 2026-10-15
+  - ne_id: 1159142113002
+    name: "Buckland: the South Fork above the forks' meeting"
+    at: [-160.0436, 65.743]       # the line's point nearest Wikidata's Buckland source point, the forks' mouth points (0.8 km)
+    piece: [-159.6833, 65.6484]   # the row's upper end, where the South Fork's upper row ends
+    wikidata: Q118645657
+    why: >
+      The Buckland begins where its North and South Forks meet (Wikidata's source point and both
+      forks' mouth points, 160.04 W 65.74-65.75 N). Above it the line runs up the South Fork Buckland
+      River (Q118645657, 1 sitelink), as does the row above (relinked).
+    checked: 2026-10-15
+  - ne_id: 1159141567001
+    name: "Gulkana: the Middle Fork above its mouth point"
+    at: [-145.668, 62.846]        # Wikidata's Middle Fork Gulkana mouth point (Q119791814)
+    piece: [-146.1194, 62.9223]   # the row's upper end
+    wikidata: Q119791814
+    why: >
+      HydroRIVERS' path from the Gulkana's source point (145.468 W 63.241 N) comes in from the
+      north-east at the Middle Fork Gulkana's mouth point; above it the line runs north-west up the
+      Middle Fork Gulkana River (Q119791814, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159141893002
+    name: "Teedriinjik (Chandalar): the Ch'idriinjik above its mouth point"
+    at: [-148.303, 67.171]        # Wikidata's Ch'idriinjik mouth point (Q3312631), the Teedriinjik's source point
+    piece: [-148.3061, 67.9885]   # the row's upper end
+    wikidata: Q3312631
+    why: >
+      The Teedriinjik (Chandalar) begins where the Ch'idriinjik (North Fork) comes in (its source point
+      and the Ch'idriinjik's mouth point). Above it the line runs north up the Ch'idriinjik River
+      (Q3312631, 3 sitelinks), whose other point lies at 68.35 N, on the line above (relinked).
     checked: 2026-10-15
 drop:
   - ne_id: 1159114169
@@ -11914,6 +12889,693 @@ drop:
     why: >
       A lake centreline wholly above the Waterhen's source point, to the west: above the
       river's source.
+    checked: 2026-10-15
+  - ne_id: 1159141169
+    name: "Poplar (78 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Poplar River (Q7229424), whose Wikidata points lie 1612 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159132175002
+    name: "Omineca (a lake centreline, 34 km)"
+    why: >
+      A lake centreline beyond the Omineca River's mouth: 97% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (0.6 km from the line), 19% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159131199
+    name: "Wabasca (16 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Wabasca River (Q616784), whose Wikidata points lie 292 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159131271
+    name: "Wabasca (8 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Wabasca River (Q616784), whose Wikidata points lie 278 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159142713
+    name: "Wabasca (a lake centreline, 19 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Wabasca River (Q616784), whose Wikidata points lie 262 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159142705
+    name: "Wabasca (a lake centreline, 12 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Wabasca River (Q616784), whose Wikidata points lie 284 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159131801002
+    name: "Wabasca (a lake centreline, 0 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Wabasca River (Q616784), whose Wikidata points lie 262 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159121957
+    name: "Big (35 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Big River (Q859175), whose Wikidata points lie 1731 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159141517002
+    name: "Big (170 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Big River (Q859175), whose Wikidata points lie 1644 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159133091002
+    name: "Taltson (a lake centreline, 70 km)"
+    why: >
+      A lake centreline beyond the Taltson River's mouth: 58% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (3.8 km from the line), 1% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159134861003
+    name: "Camsell (a lake centreline, 56 km)"
+    why: >
+      A lake centreline 57 km on north from beyond the Camsell's mouth point (65.66 N),
+      towards Great Bear Lake: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159124961
+    name: "Togiak (34 km)"
+    why: >
+      Linked to the Togiak (Q1131889), but the whole row lies above its source point (59.535
+      N; the row runs from 59.61 N north to 59.87 N): above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159117435
+    name: "Christina (43 km)"
+    why: >
+      Linked to the Christina (Q14612484), but it lies west of and above the Christina's
+      source point (where the line turns, 111.044 W 55.633 N): another stream, by the Jackfish
+      River's mouth; not the Christina.
+    checked: 2026-10-15
+  - ne_id: 1159122759
+    name: "Blackwater (34 km)"
+    why: >
+      Linked to the Blackwater (Q15107756), but the whole row lies above its source point
+      (121.932 W 63.393 N; the row ends 9 km south-east of it): above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159135145002
+    name: "Haldane (a lake centreline, 112 km)"
+    why: >
+      A lake centreline 113 km across Great Bear Lake, the Haldane's mouth, from its mouth
+      point: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159134773003
+    name: "Johnny Hoe (a lake centreline, 160 km)"
+    why: >
+      A lake centreline 160 km across Great Bear Lake from the Johnny Hoe's mouth point to the
+      lake's outlet: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159145873
+    name: "Great Bear (a lake centreline, 194 km)"
+    why: >
+      A 194 km lake centreline from the Great Bear River's source point (the lake's outlet,
+      where Natural Earth's main line for the river starts) east across Great Bear Lake: above
+      the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159122173
+    name: "Bloody (23 km)"
+    why: >
+      The upper row of the same north-eastern branch, linked to the Bloody River, off
+      HydroRIVERS' path from the Bloody's source point: not the Bloody.
+    checked: 2026-10-15
+  - ne_id: 1159135135002
+    name: "Bloody (a lake centreline, 54 km)"
+    why: >
+      A lake centreline 54 km south across Great Bear Lake from the Bloody River's mouth
+      point: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159141771
+    name: "Kuzitrin (9 km)"
+    why: >
+      An 8.6 km row on the Imuruk Basin, below the Kuzitrin's mouth point: beyond the river's
+      mouth.
+    checked: 2026-10-15
+  - ne_id: 1159134941005
+    name: "Amadjuak (a lake centreline, 79 km)"
+    why: >
+      A lake centreline 79 km on north from beyond the Amadjuak's mouth point: beyond the
+      river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159134941006
+    name: "Amadjuak (a lake centreline, 4 km)"
+    why: >
+      A 4 km lake row at the Koukala's mouth, below the Amadjuak's mouth point: beyond the
+      river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159134941007
+    name: "Amadjuak (a lake centreline, 106 km)"
+    why: >
+      A lake centreline across Amadjuak Lake, wholly above the Amadjuak River's source point
+      (65.416 N): above the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159134941008
+    name: "Amadjuak (a lake centreline, 54 km)"
+    why: >
+      A lake centreline 55 km south from the Amadjuak River's source point, above it: above
+      the river's source.
+    checked: 2026-10-15
+  - ne_id: 1159134941001
+    name: "Amadjuak (0 km)"
+    why: >
+      A row of no length (0.0 km) linked to the Amadjuak, at Amadjuak Lake's south end:
+      nothing to draw.
+    checked: 2026-10-15
+  - ne_id: 1159134941002
+    name: "Amadjuak (0 km)"
+    why: >
+      A row of no length (0.0 km) linked to the Amadjuak, at its mouth: nothing to draw.
+    checked: 2026-10-15
+  - ne_id: 1159134589001
+    name: "Aukpar (6 km)"
+    held: owner
+    why: >
+      Linked to the Aukpar River (Q22462926), whose points lie 57 km west; a stream by the
+      Amadjuak, with no item of that name near it in the river snapshot. Held for the owner
+      with the other wrong links of this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159134589003
+    name: "Aukpar (a lake centreline, 17 km)"
+    held: owner
+    why: >
+      Linked to the Aukpar River (Q22462926), 57 km off; the same stream by the Amadjuak. Held
+      for the owner with the other wrong links of this kind.
+    checked: 2026-10-15
+  - ne_id: 1159136067001
+    name: "Kugaluk (27 km)"
+    held: owner
+    why: >
+      Linked to the Kugaluk River of Victoria Island (Q22559173), 557 km east; a Kugaluk east
+      of the Mackenzie delta, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159136067002
+    name: "Kugaluk (132 km)"
+    held: owner
+    why: >
+      The lower row of the same mainland Kugaluk, linked to the Victoria Island river 557 km
+      east. Held for the owner with the other wrong links of this kind.
+    checked: 2026-10-15
+  - ne_id: 1159135081002
+    name: "Dease (a lake centreline, 52 km)"
+    why: >
+      A lake centreline 52 km west across Great Bear Lake from the Dease's mouth point: beyond
+      the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159124477
+    name: "Goodpaster (37 km)"
+    why: >
+      Linked to the Goodpaster (Q3110723), but HydroRIVERS' path from its source point
+      (143.678 W 64.515 N) joins the line where this upper row begins, from the north-east;
+      the row runs south up another branch, not identified from the river snapshot: not the
+      Goodpaster.
+    checked: 2026-10-15
+  - ne_id: 1159137025001
+    name: "Mackenzie (16 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136987002
+    name: "Mackenzie (20 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159137025003
+    name: "Mackenzie (16 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136733
+    name: "Mackenzie (69 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136951
+    name: "Mackenzie (50 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136957
+    name: "Mackenzie (13 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136983
+    name: "Mackenzie (35 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159137025006
+    name: "Mackenzie (34 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159137007
+    name: "Mackenzie (30 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136785001
+    name: "Mackenzie (83 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136771
+    name: "Mackenzie (16 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136191
+    name: "Mackenzie (25 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136817
+    name: "Mackenzie (64 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136777
+    name: "Mackenzie (43 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136763
+    name: "Mackenzie (35 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136831
+    name: "Mackenzie (15 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136785002
+    name: "Mackenzie (20 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136911001
+    name: "Mackenzie (9 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136887
+    name: "Mackenzie (24 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136943
+    name: "Mackenzie (29 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136925
+    name: "Mackenzie (13 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136987001
+    name: "Mackenzie (13 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159137025002
+    name: "Mackenzie (9 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159137025004
+    name: "Mackenzie (86 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159137025005
+    name: "Mackenzie (31 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136747
+    name: "Mackenzie (29 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136825
+    name: "Mackenzie (39 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136911002
+    name: "Mackenzie (74 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136899
+    name: "Mackenzie (49 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136869
+    name: "Mackenzie (37 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136303
+    name: "Mackenzie (56 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136911003
+    name: "Mackenzie (142 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136873
+    name: "Mackenzie (58 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136859
+    name: "Mackenzie (42 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159136751
+    name: "Mackenzie (48 km)"
+    held: owner
+    why: >
+      One of 35 supplement rows linked to the Mackenzie (Q3411), all in its delta (67.6 to
+      69.5 N): the delta's distributary channels, a few running up the Peel's and the Arctic
+      Red's lower courses. Natural Earth's main file draws the Mackenzie through the delta.
+      Held for the owner: draw the delta channels as part of the Mackenzie, or leave them out
+      (recommended: leave out, as Europe's delta channels).
+    checked: 2026-10-15
+  - ne_id: 1159141703002
+    name: "Muddy (44 km)"
+    held: owner
+    why: >
+      Linked to the Muddy River of Nevada (Q3327407), 4,000 km away; a Muddy of Alaska near
+      the Foraker River, with no item of that name near it in the river snapshot. Held for the
+      owner with the other wrong links of this kind (draw under Natural Earth's name, or leave
+      out).
+    checked: 2026-10-15
+  - ne_id: 1159141703003
+    name: "Muddy (a lake centreline, 0 km)"
+    held: owner
+    why: >
+      A row of the same Alaskan Muddy, linked to the Nevada river. Held for the owner with the
+      other wrong links of this kind.
+    checked: 2026-10-15
+  - ne_id: 1159141385002
+    name: "Newhalen (a lake centreline, 76 km)"
+    why: >
+      A lake centreline 70 km across Iliamna Lake from the Newhalen's mouth point (its start):
+      beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159141477
+    name: "Beluga (43 km)"
+    held: owner
+    why: >
+      Linked to the Beluga River (Q47336656, 3 sitelinks), whose one point lies 160 km west;
+      the line ends 0.4 km from GeoNames' Beluga River (5880481) at Cook Inlet, so it is a
+      Beluga River, but whether the item is that one is not clear. Held for the owner (keep
+      the link, or draw under Natural Earth's name).
+    checked: 2026-10-15
+  - ne_id: 1159135411001
+    name: "Ekalluk (39 km)"
+    why: >
+      Linked to the Ekalluk (Q5350280); it runs north from Ferguson Lake's eastern end, west
+      of HydroRIVERS' path from the Ekalluk's source point (which comes in from the north-
+      east): another feeder of the lake, not identified from the river snapshot.
+    checked: 2026-10-15
+  - ne_id: 1159135411003
+    name: "Ekalluk (a lake centreline, 11 km)"
+    why: >
+      A lake row at the head of the same feeder, linked to the Ekalluk; not the Ekalluk (see
+      1159135411001).
+    checked: 2026-10-15
+  - ne_id: 1159140479002
+    name: "Crooked (51 km)"
+    held: owner
+    why: >
+      Linked to the Crooked River of Oregon (Q535450); a Crooked River of British Columbia
+      (flowing north to the Parsnip country), with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159140479003
+    name: "Crooked (a lake centreline, 107 km)"
+    held: owner
+    why: >
+      The lower row of the same British Columbia Crooked River, linked to the Oregon river.
+      Held for the owner with the other wrong links of this kind.
+    checked: 2026-10-15
+  - ne_id: 1159133771002
+    name: "Horn (52 km)"
+    why: >
+      Linked to the Horn (Q5903970); a 52 km branch running north-east from the Horn near
+      Birch Mountain Creek's one point (6.4 km away), not on HydroRIVERS' path from the Horn's
+      source point; which stream it is is not clear from the snapshot (Birch Mountain Creek
+      has one point only): dropped.
+    checked: 2026-10-15
+  - ne_id: 1159135381
+    name: "Rae (33 km)"
+    why: >
+      Linked to the Rae (Q7281929); it runs west from where HydroRIVERS' path from the Rae's
+      source point (to the north) joins the line: another branch, not identified from the
+      river snapshot; not the Rae.
+    checked: 2026-10-15
+  - ne_id: 1159135343
+    name: "Rae (81 km)"
+    held: owner
+    why: >
+      Linked to the Rae River of Nunavut (Q7281929), 900 km east; a Rae of the Yukon, with no
+      item of that name near it in the river snapshot. Held for the owner with the other wrong
+      links of this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159143555
+    name: "Takhini (a lake centreline, 60 km)"
+    why: >
+      A lake centreline 60 km up Kusawa Lake (Wikidata's Kusawa Lake, Q3214988, into which the
+      Kusawa River flows at the lake's southern end) from where the Takhini leaves it: above
+      the river's source; rivers start where they leave a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159134719003
+    name: "Takhini (a lake centreline, 10 km)"
+    why: >
+      A lake row at the southern end of Kusawa Lake, linked to the Takhini, at the Kusawa
+      River's mouth point: above the Takhini's source.
+    checked: 2026-10-15
+  - ne_id: 1159134719001
+    name: "Takhini (0 km)"
+    why: >
+      A row of no length (0.0 km) linked to the Takhini, at the Kusawa River's mouth: nothing
+      to draw.
+    checked: 2026-10-15
+  - ne_id: 1159134139001
+    name: "Back (16 km)"
+    why: >
+      Linked to the Back River (Q798339), which Natural Earth's main file draws; this 16 km
+      row runs from the Icy River's point south, away from HydroRIVERS' path from the Back's
+      source point: not the Back.
     checked: 2026-10-15
 
 
