@@ -1495,6 +1495,214 @@ wikidata:
       Wikidata's East Branch Delaware River (Q5327909, 5 sitelinks, mouth the Delaware) has
       its one point at Hancock, 55 km down the same river.
     checked: 2026-10-15
+  - ne_id: 1159138855
+    name: "New River (Natural Earth's \"New\", 24 km)"
+    wikidata: Q131703995
+    why: >
+      Natural Earth links this line to New River (Q16999546), whose Wikidata points lie 258 km
+      away. New River (Q131703995, 1 sitelinks), of the same name, has a point on this line or
+      on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159138751001
+    name: "Blackwater Draw (Natural Earth's \"Double Mountain Fork Brazos\", 19 km)"
+    wikidata: Q14705945
+    why: >
+      Natural Earth links this line to Double Mountain Fork Brazos River (Q5299851), whose
+      Wikidata points lie 52 km away. Blackwater Draw (Q14705945, 2 sitelinks), of the same
+      name, has a point on this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159138751002
+    name: "Blackwater Draw (Natural Earth's \"Blackwater Draw\", 133 km)"
+    wikidata: Q14705945
+    why: >
+      Natural Earth links this line to Double Mountain Fork Brazos River (Q5299851), whose
+      Wikidata points lie 61 km away. Blackwater Draw (Q14705945, 2 sitelinks), of the same
+      name, has a point on this line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159138433
+    name: "Little River (Natural Earth's \"Little\", 98 km)"
+    wikidata: Q6651675
+    why: >
+      Natural Earth links this line to Little River (Q6651678), whose Wikidata points lie 1287
+      km away. Little River (Q6651675, 6 sitelinks), of the same name, has a point on this
+      line or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159138757
+    name: "Elm Fork Trinity River (Natural Earth's \"Elm Fk.  Trinity\", 46 km)"
+    wikidata: Q56592031
+    why: >
+      An unlinked line. Elm Fork Trinity River (Q56592031, 1 sitelinks), of the same name, has
+      a point 2.0 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138379
+    name: "North Llano River (Natural Earth's \"North Llano\", 47 km)"
+    wikidata: Q126037492
+    why: >
+      An unlinked line. North Llano River (Q126037492, 3 sitelinks), of the same name, has a
+      point 0.6 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138193001
+    name: "San Miguel Creek (Natural Earth's \"San Miguel\", 27 km)"
+    wikidata: Q7414954
+    why: >
+      An unlinked line of the same name as the next one (1159138193002), which it continues:
+      San Miguel Creek (Q7414954, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159108585
+    name: "Clear Fork Brazos River (Natural Earth's \"Clear Fk.  Brazos\", 56 km)"
+    wikidata: Q5130714
+    why: >
+      An unlinked line. Clear Fork Brazos River (Q5130714, 4 sitelinks), of the same name, has
+      a point 0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159108613
+    name: "Running Water Draw (Natural Earth's \"Running Water Draw\", 44 km)"
+    wikidata: Q7379996
+    why: >
+      An unlinked line of the same name as the next one (1159138865), which it continues:
+      Running Water Draw (Q7379996, 2 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159138039002
+    name: "Balleza River (Natural Earth's \"Balleza\", 52 km)"
+    wikidata: Q4851661
+    why: >
+      An unlinked line. Balleza River (Q4851661, 3 sitelinks), of the same name, has a point
+      0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138779002
+    name: "Sipsey Fork (Natural Earth's \"Sipsey Fk.  of the Black Warrior\", 16 km)"
+    wikidata: Q7525851
+    why: >
+      An unlinked line. Sipsey Fork (Q7525851, 2 sitelinks), of the same name, has a point 0.5
+      km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138663002
+    name: "Cowleech Fork Sabine River (Natural Earth's \"Cowleech Fork\", 15 km)"
+    wikidata: Q56517907
+    why: >
+      An unlinked line of the same name as the next one (1159138663003), which it continues:
+      Cowleech Fork Sabine River (Q56517907, 1 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159138641002
+    name: "West Fork Trinity River (Natural Earth's \"W.  Fk.  Trinity\", 132 km)"
+    wikidata: Q34873647
+    why: >
+      An unlinked line. West Fork Trinity River (Q34873647, 1 sitelinks), of the same name,
+      has a point 0.8 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138645
+    name: "Elm Fork Trinity River (Natural Earth's \"Elm Fk.  Trinity\", 32 km)"
+    wikidata: Q56592031
+    why: >
+      An unlinked line. Elm Fork Trinity River (Q56592031, 1 sitelinks), of the same name, has
+      a point 0.9 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138193002
+    name: "San Miguel Creek (Natural Earth's \"San Miguel\", 65 km)"
+    wikidata: Q7414954
+    why: >
+      An unlinked line. San Miguel Creek (Q7414954, 2 sitelinks), of the same name, has a
+      point 2.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138615
+    name: "Clear Fork Brazos River (Natural Earth's \"Clear Fk.  Brazos\", 234 km)"
+    wikidata: Q5130714
+    why: >
+      An unlinked line. Clear Fork Brazos River (Q5130714, 4 sitelinks), of the same name, has
+      a point 0.7 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159138865
+    name: "Running Water Draw (Natural Earth's \"Running Water Draw\", 177 km)"
+    wikidata: Q7379996
+    why: >
+      An unlinked line. Running Water Draw (Q7379996, 2 sitelinks), of the same name, has a
+      point 0.5 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159108523002
+    name: "San Miguel Creek (Natural Earth's \"San Miguel\", a lake centreline, 1 km)"
+    wikidata: Q7414954
+    why: >
+      An unlinked line. San Miguel Creek (Q7414954, 2 sitelinks), of the same name, has a
+      point 1.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159108545001
+    name: "South Llano River (Natural Earth's \"Llano\", 49 km)"
+    wikidata: Q35321294
+    why: >
+      Linked to the Llano (Q1866844), which begins at Junction where the North and South Llano
+      meet (Llano's point 0.3 km from the line's lower end). The line runs up from there to
+      the South Llano River's source point: it is the South Llano River (Q35321294), whose
+      path from its source lies along all of it.
+    checked: 2026-10-15
+  - ne_id: 1159138391
+    name: "North Llano River (Natural Earth's \"North Llano\", 28 km)"
+    wikidata: Q126037492
+    why: >
+      Linked to the Llano (Q1866844); the line runs west from Junction up the North Llano:
+      HydroRIVERS' path from the North Llano River's source point (Q126037492) lies along all
+      of it.
+    checked: 2026-10-15
+  - ne_id: 1159138995001
+    name: "Cartecay River (Natural Earth's \"Coosawattee\", 28 km)"
+    wikidata: Q5047069
+    why: >
+      Linked to the Coosawattee (Q5168080), which begins at Ellijay where the Cartecay and
+      Ellijay rivers meet. This row runs east from 4.1 km of the Cartecay River's mouth point
+      and passes 1.7 km from its other point: it is the Cartecay River (Q5047069, 3
+      sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159138641001
+    name: "West Fork Trinity River (Natural Earth's \"W.  Fk.  Trinity\", 47 km)"
+    wikidata: Q34873647
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "W.  Fk.  Trinity": the West Fork
+      Trinity River (Q34873647, 1 sitelink), whose source and mouth points lie 45 km above and
+      101 km below this stretch, on HydroRIVERS' course through it.
+    checked: 2026-10-15
+  - ne_id: 1159144135001
+    name: "Elm Fork Trinity River (Natural Earth's \"Elm Fk.  Trinity\", 12 km)"
+    wikidata: Q56592031
+    why: >
+      Unlinked, "Elm Fk.  Trinity": the Elm Fork Trinity River (Q56592031, 1 sitelink),
+      between its source point (43 km above) and its mouth point at Dallas.
+    checked: 2026-10-15
+  - ne_id: 1159144115001
+    name: "Elm Fork Trinity River (Natural Earth's \"Elm Fk.  Trinity\", 18 km)"
+    wikidata: Q56592031
+    why: >
+      Unlinked, "Elm Fk.  Trinity": the Elm Fork Trinity River (Q56592031), between its source
+      and mouth points (61 km above, 46 km below).
+    checked: 2026-10-15
+  - ne_id: 1159138663001
+    name: "Cowleech Fork Sabine River (Natural Earth's \"Cowleech Fork\", 30 km)"
+    wikidata: Q56517907
+    why: >
+      Unlinked, "Cowleech Fork": the Cowleech Fork Sabine River (Q56517907, 1 sitelink), whose
+      one point lies 12 km below the line's lower end.
+    checked: 2026-10-15
+  - ne_id: 1159138663003
+    name: "Cowleech Fork Sabine River (Natural Earth's \"Cowleech Fork\", a lake centreline, 18 km)"
+    wikidata: Q56517907
+    why: >
+      Unlinked lake centreline "Cowleech Fork", through Lake Tawakoni down to the Sabine
+      (Natural Earth's main line): the lower Cowleech Fork Sabine River (Q56517907), whose one
+      point lies near it.
+    checked: 2026-10-15
+  - ne_id: 1159144115002
+    name: "Elm Fork Trinity River (Natural Earth's \"Elm Fk.  Trinity\", a lake centreline, 16 km)"
+    wikidata: Q56592031
+    why: >
+      Unlinked lake centreline "Elm Fk.  Trinity" (Lewisville Lake), between rows of the same
+      name: the Elm Fork Trinity River (Q56592031), whose source and mouth points lie above
+      and below it.
+    checked: 2026-10-15
+  - ne_id: 1159144135002
+    name: "Elm Fork Trinity River (Natural Earth's \"Elm Fk.  Trinity\", a lake centreline, 15 km)"
+    wikidata: Q56592031
+    why: >
+      Unlinked lake centreline "Elm Fk.  Trinity" (Ray Roberts Lake), between rows of the same
+      name: the Elm Fork Trinity River (Q56592031).
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -8760,6 +8968,200 @@ drop:
     why: >
       Unlinked, under Natural Earth's abbreviated name "N. Fk. S. Br. Potomac"; no item in the
       river snapshot. Held for the owner: the map would show Natural Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159109069001
+    name: "Santiago (36 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Santiago River (Q7420343), whose Wikidata points lie 323 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159109069002
+    name: "Santiago (80 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Santiago River (Q7420343), whose Wikidata points lie 351 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138105001
+    name: "Conchos (31 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Rio Conchos (Q1970278), whose Wikidata points lie 342 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110089
+    name: "Rio Conchos (44 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Rio Conchos (Q1970278), whose Wikidata points lie 681 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138105002
+    name: "Conchos (48 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Rio Conchos (Q1970278), whose Wikidata points lie 336 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137985
+    name: "Rio Conchos (282 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Rio Conchos (Q1970278), whose Wikidata points lie 683 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138057001
+    name: "Rio Salado (49 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Rio Salado (Q6115639), whose Wikidata points lie 211 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159110001
+    name: "El Caballo (45 km)"
+    held: owner
+    why: >
+      Natural Earth links it to El Caballo (Q27806838), whose Wikidata points lie 332 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138259001
+    name: "El Caballo (56 km)"
+    held: owner
+    why: >
+      Natural Earth links it to El Caballo (Q27806838), whose Wikidata points lie 371 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138885
+    name: "Slab (27 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Slab Fork (Q7538350), whose Wikidata points lie 577 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159108733001
+    name: "Little (32 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Little River (Q6651668), whose Wikidata points lie 971 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159108573
+    name: "Leon (54 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Leon Creek (Q16894115), whose Wikidata points lie 333 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138493
+    name: "Leon (17 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Leon Creek (Q16894115), whose Wikidata points lie 216 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159141021
+    name: "Leon (176 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Leon Creek (Q16894115), whose Wikidata points lie 234 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138555
+    name: "Leon (37 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Leon Creek (Q16894115), whose Wikidata points lie 303 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159144103
+    name: "Leon (a lake centreline, 18 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Leon Creek (Q16894115), whose Wikidata points lie 225 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138093002
+    name: "Kissimmee (a lake centreline, 26 km)"
+    why: >
+      A lake centreline across Lake Okeechobee from the Kissimmee's mouth (Wikidata's point
+      0.5 km from the line) to the St. Lucie Canal: beyond the river's mouth.
+    checked: 2026-10-15
+  - ne_id: 1159138259002
+    name: "El Caballo (a lake centreline, 9 km)"
+    held: owner
+    why: >
+      Linked to El Caballo (Q27806838, 1 sitelink), whose point lies 421 km away; a lake
+      centreline at the Rio Grande (33% on Natural Earth's main line), the lowest row of a
+      river whose other rows are held for the same reason. Held for the owner with the other
+      wrong links of this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159107101
+    name: "E.  Fk.  Choctawhatchee (40 km)"
+    held: owner
+    why: >
+      Linked to the Choctawhatchee (Q4272077), but it lies above the Choctawhatchee's source
+      point (24.6 km from it), under Natural Earth's name "E.  Fk.  Choctawhatchee": the East
+      Fork, which the river snapshot does not hold. Held for the owner: the map would show
+      Natural Earth's abbreviated name.
+    checked: 2026-10-15
+  - ne_id: 1159111157001
+    name: "Puerco (54 km)"
+    held: owner
+    why: >
+      Linked to the Puerco River of Arizona (Q4384912), whose points lie 63 km and more away;
+      it lies in New Mexico, running west from the upper end of Natural Earth's Rio Puerco
+      line (Q7335307) at 107.10 W 35.43 N, where the Arroyo Chico joins the Rio Puerco: a
+      tributary, which the river snapshot does not hold. Held for the owner with the other
+      wrong links of this kind (draw under Natural Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138087002
+    name: "St. Lucie (a lake centreline, 11 km)"
+    held: owner
+    why: >
+      Linked to the St. Lucie River (Q7589737), whose source and mouth points lie 44 and 49 km
+      north-east; this 11 km lake-centreline row runs from Lake Okeechobee's east shore along
+      the St. Lucie Canal (Natural Earth files its other St. Lucie rows as Canal). A canal:
+      held for the owner (the owner has kept canals off the map so far).
+    checked: 2026-10-15
+  - ne_id: 1159138051002
+    name: "Ninemile Canal (a lake centreline, 28 km)"
+    held: owner
+    why: >
+      Unlinked, "Ninemile Canal": a canal from the Kissimmee country to the St. Lucie Canal.
+      Held for the owner (the owner has kept canals off the map so far).
     checked: 2026-10-15
 
 
