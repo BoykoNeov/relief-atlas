@@ -99,6 +99,21 @@ sources:
     sha256: c730ccb4cbe21c1f03d006de4032a0dc69ade342de941d10aa1facab59019dbf
     fetched: 2026-10-01
 
+  # Natural Earth's supplement for North America: smaller rivers, with lake centrelines. Fetched for
+  # review only (ADR 0014); no region reads it until its lines have been checked one by one, as the
+  # Europe supplement's were.
+  ne_10m_rivers_north_america:
+    name: Natural Earth 1:10m rivers and lake centrelines, North America supplement
+    licence: Public domain
+    access: download
+    version: "5.0.0"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_north_america.zip
+    path: natural_earth/ne_10m_rivers_north_america.zip
+    extract: true
+    bytes: 3216024
+    sha256: 7fbe85a2acbf1f3ef4361a16bb39677ad1ea86f888be1689f7a4caeafc7529e8
+    fetched: 2026-10-15
+
   # Gap-fill only (ADR 0006): rivers Natural Earth lacks, one reviewed entry each in
   # pipeline/features/river_gapfill.yaml. Private use only (docs/licensing.md).
   # Fields: HydroRIVERS Technical Documentation v1.0 (HYRIV_ID, NEXT_DOWN, UPLAND_SKM, ...).
