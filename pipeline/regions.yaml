@@ -433,9 +433,9 @@ regions:
         Peaks listed twice by the sources (a mountain next to its own summit, a peak on a border listed
         by both sides, one peak under two spellings) were checked by hand among all peaks. Every peak
         drawn more than 1 km from where Wikidata places it was checked too. Two records with different
-        names were kept apart unless a source links them, so a peak known under two names may still
-        appear twice; lesser peaks drawn closer to Wikidata's point are not checked yet, so some may be
-        drawn away from their summit.
+        names were kept apart unless a source links them or they stand on one top, so a peak known under
+        two names may still appear twice; lesser peaks drawn closer to Wikidata's point are not checked
+        yet, so some may be drawn away from their summit.
     rivers:
       natural_earth: [ne_10m_rivers, ne_10m_rivers_north_america]
       wikidata: wikidata_rivers_north_america
