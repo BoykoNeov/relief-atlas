@@ -18671,6 +18671,27 @@ same_peak:
       Whiting Mountain twice in Arkansas, 2.4 km apart with heights 5 m apart (716 and 711 m), one in the
       range's five highest: one ridge, its two knobs 16 m above the col between them in Copernicus GLO-30
       (under the 30 m of earlier stages).
+  # Entries naming records that another map's sources also read (South America reads Panama's GeoNames
+  # records, and Africa's, Europe's and South America's Wikidata snapshots hold Les Mamelles' item); none
+  # lies near those maps' ranges, and their peaks are unchanged.
+  - keys: [geonames:3706918, geonames:12208588]
+    why: >-
+      One name listed twice: Loma La Pipa (PA-07; geonames:3706918, wikidata:Q31732525) and Loma La Pira
+      (PA-07; geonames:12208588), 2 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3708961, geonames:3708966]
+    why: >-
+      One name listed twice: Cerro Guacamaya (PA-03; geonames:3708961) and Cerro Guacamaya (PA-03;
+      geonames:3708966, wikidata:Q35733732), 967 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:3709522, geonames:12221747]
+    why: >-
+      One name listed twice: Cerro Flonera (PA-12; geonames:3709522, wikidata:Q31733286) and Cerro Frionera
+      (PA-12; geonames:12221747), 2 m apart; one top in Copernicus GLO-30.
+  - keys: [geonames:11542318, wikidata:Q3284967]
+    why: >-
+      One mountain under two names: Mamelle de Pigeon (GP-00; geonames:11542318) and Les Mamelles (Wikidata
+      only; 768 m; wikidata:Q3284967), 12 m apart; one top in Copernicus GLO-30. Les Mamelles is the pair of
+      summits; its item, with 768 m, stands at Mamelle de Pigeon's point (GeoNames' record has no height), so
+      the peak is named Mamelle de Pigeon.
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -20104,6 +20125,12 @@ not_a_peak:
       Loma El Picacho's bot-made item, whose only height (2,136 m) is GeoNames' model height at a point
       rounded to whole minutes; merged with Loma Los Picachos in this stage, the peak would show it
       (Copernicus GLO-30 2,289 m on the summit). Dropped as Cerro Zapalla's item was (ADR 0012, stage 14).
+  # Names an item that Africa's, Europe's and South America's Wikidata snapshots also hold (in Guadeloupe,
+  # far from their ranges; their peaks are unchanged).
+  - key: wikidata:Q21544561
+    why: >-
+      Bouillante Chain, a chain of volcanic vents (maars) filed as a volcano. Found among the candidate pairs;
+      dropped as Europe stage 2 and Asia stage 11.
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -35507,6 +35534,11 @@ name:
       A ridge listed at its high point's record (same point and height), merged by the owner's ridge decision
       of stage 8: named after the record with more Wikipedia articles, else the ridge; both have one, so the
       ridge.
+  # Goes with the Les Mamelles entry above (an item other maps' snapshots also hold).
+  - key: geonames:11542318
+    name: "Mamelle de Pigeon"
+    why: >-
+      Les Mamelles is the pair of summits; the merged peak is its summit Mamelle de Pigeon.
 
 show_height:
   - key: geonames:8394418

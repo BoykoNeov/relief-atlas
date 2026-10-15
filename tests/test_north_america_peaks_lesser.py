@@ -90,3 +90,4 @@ def test_non_peaks_dropped(peaks):
     # The Minarets (a group of pinnacles), the Conway Group, a range record.
     for g in (5373362, 5927059, 5927060, 6153295):
         assert g not in by_gn, g
+    assert "Q21544561" not in by_wd  # Bouillante Chain, a chain of vents
