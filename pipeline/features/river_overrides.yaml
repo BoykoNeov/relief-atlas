@@ -12687,8 +12687,8 @@ drop:
     name: "Old Channel (54 km)"
     held: owner
     why: >
-      Unlinked, named as a canal. Held for the owner (the owner has kept canals off the map so
-      far).
+      Unlinked, named "Old Channel"; no item of that name near it in the river snapshot, and whether
+      it is a river or a man-made channel is not clear from the sources at hand. Held for the owner.
     checked: 2026-10-15
   - ne_id: 1159116257
     name: "Kapuskasing (59 km)"

@@ -73,6 +73,7 @@ SOURCE_REACH_KM = 5   # a recorded source point must lie this close to a segment
 SNAP_KM = 10          # a tributary's end is joined to the drawn river it flows into, if this close
 CUT_KM = 3            # a split's cut point must lie this close to the Natural Earth line
 PIECE_KM = 3          # ... and its piece point this close to the piece it picks, and no closer to the rest
+TOUCH_DEG = 0.001     # a supplement's unlinked rows of one name this close are one river (about 100 m)
 COORD_DIGITS = 5
 TOP_TRIBUTARIES = 12  # listed in the index per river; the rest are counted
 
@@ -215,7 +216,7 @@ def read_natural_earth(src: dict | list[dict], bbox=None, overrides: dict | None
             at = p.index.isin(numbered.index)
             p.loc[at, "ne_id"] = numbered.loc[p.index[at]].to_numpy()
         seen |= set(ids)
-        parts.append(p.reset_index(drop=True))
+        parts.append(p.assign(ne_file=k).reset_index(drop=True))
     ne = (gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), geometry="geometry", crs=parts[0].crs)
           if len(parts) > 1 else parts[0])
     # Rows without a geometry (19 in the North America supplement, a few named: Catawba, Berens) draw nothing.
@@ -460,11 +461,25 @@ def wikidata_facts(it: dict) -> dict:
 # --- build ---------------------------------------------------------------------------------------
 
 def natural_earth_rivers(ne: gpd.GeoDataFrame) -> list[dict]:
-    """Rows grouped into rivers: by Wikidata ID, else by name and Natural Earth river number."""
+    """Rows grouped into rivers: by Wikidata ID, else by name and Natural Earth river number. A
+    supplement's named rows without a link are grouped by name and by touching: the North America
+    supplement gives one river's rows different river numbers, which drew one river as two or three
+    of the same name (ADR 0014, stage 14)."""
     groups: dict[tuple, list] = {}
+    unlinked: dict[str, list] = {}
     for r in ne.itertuples():
         q = r.wikidataid if isinstance(r.wikidataid, str) and r.wikidataid else None
+        if not q and getattr(r, "ne_file", 0) and isinstance(r.name, str) and r.name:
+            unlinked.setdefault(r.name, []).append(r)
+            continue
         groups.setdefault(("wikidata", q) if q else ("ne", r.name, r.rivernum), []).append(r)
+    for name, rows in unlinked.items():
+        parts: list[list] = []
+        for r in rows:
+            hit = [p for p in parts if any(r.geometry.distance(x.geometry) < TOUCH_DEG for x in p)]
+            parts = [p for p in parts if not any(p is h for h in hit)] + [[r, *(x for h in hit for x in h)]]
+        for p in parts:
+            groups[("ne", name, min(int(x.ne_id) for x in p))] = p
     out = []
     for key, rows in groups.items():
         rows.sort(key=lambda r: int(r.ne_id))
