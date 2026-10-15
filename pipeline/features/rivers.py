@@ -188,17 +188,39 @@ def natural_earth_ids(cfg: dict) -> list[str]:
 
 def read_natural_earth(src: dict | list[dict], bbox=None, overrides: dict | None = None) -> gpd.GeoDataFrame:
     """River lines of one Natural Earth file or several, with the reviewed fixes of
-    river_overrides.yaml applied. No `ne_id` is in two files (one file can repeat one: the main file
-    gives a river and its intermittent stretch one ID, Amu Darya)."""
+    river_overrides.yaml applied (the main file can repeat an `ne_id`: it gives a river and its
+    intermittent stretch one ID, Amu Darya). Supplements, the files after the first, are made to key
+    each row once (ADR 0014, stage 14), since the fixes and the feature IDs are keyed on `ne_id`:
+    - Natural Earth's North America supplement reuses two IDs of the main file for other lines,
+      unnamed and unlinked in both. A supplement row whose `ne_id` an earlier file has is left out
+      (the main file's 1730008699 is the Thelon's head); one with a name or a Wikidata link stops the build.
+    - It also gives one ID to many rows of different rivers (618 IDs, 2,438 rows; 1159107059 is a
+      Washita row and a Washita lake centreline, 1159107235 the Eno's and the Flat's). Each row of a
+      supplement whose `ne_id` repeats in that file gets `ne_id` x 1000 + its order among those rows
+      in the file (1, 2…), so 1159107235001 is a row of its own. Europe's supplement repeats none."""
     o = read_overrides() if overrides is None else overrides
-    parts = [read_in_bbox(ne_path(s), bbox, encoding="utf-8") if bbox
-             else pyogrio.read_dataframe(ne_path(s), encoding="utf-8")
-             for s in ([src] if isinstance(src, dict) else src)]
-    if len(parts) > 1 and sum(len(set(p["ne_id"])) for p in parts) != len(set().union(*(p["ne_id"] for p in parts))):
-        raise ValueError("Natural Earth river files share ne_id values")
+    parts, seen = [], set()
+    for k, s in enumerate([src] if isinstance(src, dict) else src):
+        p = (read_in_bbox(ne_path(s), bbox, encoding="utf-8", fid_as_index=True) if bbox
+             else pyogrio.read_dataframe(ne_path(s), encoding="utf-8", fid_as_index=True))
+        # The whole file's IDs, so a bbox read keys its rows as a full read does.
+        ids = pyogrio.read_dataframe(ne_path(s), columns=["ne_id"], read_geometry=False, fid_as_index=True)["ne_id"]
+        if k:
+            again = p["ne_id"].isin(seen)
+            if (again & (p["name"].fillna("").ne("") | p["wikidataid"].fillna("").ne(""))).any():
+                raise ValueError(f"Natural Earth river files share named ne_id values: {sorted(p.loc[again, 'ne_id'])}")
+            p = p[~again].copy()
+            rep = ids[ids.duplicated(keep=False)]
+            numbered = rep.astype("int64") * 1000 + rep.groupby(rep).cumcount() + 1
+            at = p.index.isin(numbered.index)
+            p.loc[at, "ne_id"] = numbered.loc[p.index[at]].to_numpy()
+        seen |= set(ids)
+        parts.append(p.reset_index(drop=True))
     ne = (gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), geometry="geometry", crs=parts[0].crs)
           if len(parts) > 1 else parts[0])
-    ne = ne[ne["featurecla"].isin(NE_CLASSES) & ~ne["ne_id"].astype(int).isin(o["drop"])].reset_index(drop=True)
+    # Rows without a geometry (19 in the North America supplement, a few named: Catawba, Berens) draw nothing.
+    ne = ne[ne["featurecla"].isin(NE_CLASSES) & ~ne["ne_id"].astype(int).isin(o["drop"])
+            & ~(ne.geometry.isna() | ne.geometry.is_empty)].reset_index(drop=True)
     fix = [o["wikidata"].get(int(i)) for i in ne["ne_id"]]
     ne["wikidataid"] = [(e["wikidata"] or None) if e else q for e, q in zip(fix, ne["wikidataid"])]
     for i, e in enumerate(fix):

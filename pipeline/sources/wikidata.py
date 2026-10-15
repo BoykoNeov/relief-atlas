@@ -128,7 +128,7 @@ def query(sparql: str) -> list[dict]:
             r = requests.get(ENDPOINT, params={"query": sparql, "format": "json"},
                              headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"},
                              timeout=90)
-        except (requests.ConnectionError, requests.Timeout) as e:
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError) as e:
             if attempt == RETRIES:
                 raise
             wait_s = 30 * (attempt + 1)
