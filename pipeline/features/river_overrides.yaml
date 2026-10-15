@@ -13577,6 +13577,262 @@ drop:
       row runs from the Icy River's point south, away from HydroRIVERS' path from the Back's
       source point: not the Back.
     checked: 2026-10-15
+  - ne_id: 1159110129
+    name: "Tuxpn (a row of 36 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's name "Tuxpn", which has lost a letter (Tuxpán); no
+      item of the name near it in the river snapshot. Held for the owner with the other odd
+      name forms.
+    checked: 2026-10-15
+  - ne_id: 1159110617
+    name: "Azul (a row of 73 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Azul", a common word with no "River"
+      (the map would show "Azul"); no item of the name near it in the river snapshot. Held for
+      the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159137615
+    name: "Azul (a row of 73 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Azul", a common word with no "River"
+      (the map would show "Azul"); no item of the name near it in the river snapshot. Held for
+      the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159113487
+    name: "North (a row of 50 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "North", a common word with no "River"
+      (the map would show "North"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159117297
+    name: "Big (a row of 107 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Big", a common word with no "River"
+      (the map would show "Big"); no item of the name near it in the river snapshot. Held for
+      the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159132405
+    name: "Big (a row of 107 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Big", a common word with no "River"
+      (the map would show "Big"); no item of the name near it in the river snapshot. Held for
+      the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159117315
+    name: "Spruce (a row of 101 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Spruce", a common word with no "River"
+      (the map would show "Spruce"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159129621
+    name: "Spruce (a row of 101 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Spruce", a common word with no "River"
+      (the map would show "Spruce"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159117799
+    name: "Buffalo (a row of 105 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Buffalo", a common word with no "River"
+      (the map would show "Buffalo"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159132035
+    name: "Buffalo (a row of 105 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Buffalo", a common word with no "River"
+      (the map would show "Buffalo"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159117835
+    name: "Birch (a row of 316 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Birch", a common word with no "River"
+      (the map would show "Birch"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159131859001
+    name: "Birch (a row of 316 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Birch", a common word with no "River"
+      (the map would show "Birch"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159131859002
+    name: "Birch (a row of 316 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Birch", a common word with no "River"
+      (the map would show "Birch"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159117865
+    name: "Buffalo (a row of 340 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Buffalo", a common word with no "River"
+      (the map would show "Buffalo"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159133141001
+    name: "Buffalo (a row of 340 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Buffalo", a common word with no "River"
+      (the map would show "Buffalo"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159133141002
+    name: "Buffalo (a row of 340 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Buffalo", a common word with no "River"
+      (the map would show "Buffalo"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159119003
+    name: "Brown (a row of 85 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Brown", a common word with no "River"
+      (the map would show "Brown"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159134425
+    name: "Brown (a row of 85 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Brown", a common word with no "River"
+      (the map would show "Brown"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159122441
+    name: "Caribou (a row of 134 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Caribou", a common word with no "River"
+      (the map would show "Caribou"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159133963
+    name: "Caribou (a row of 134 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Caribou", a common word with no "River"
+      (the map would show "Caribou"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159123259
+    name: "Flat (a row of 214 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Flat", a common word with no "River"
+      (the map would show "Flat"); no item of the name near it in the river snapshot. Held for
+      the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159134069
+    name: "Flat (a row of 214 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Flat", a common word with no "River"
+      (the map would show "Flat"); no item of the name near it in the river snapshot. Held for
+      the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159123661
+    name: "Eagle (a row of 191 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Eagle", a common word with no "River"
+      (the map would show "Eagle"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159136003
+    name: "Eagle (a row of 191 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Eagle", a common word with no "River"
+      (the map would show "Eagle"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159131319
+    name: "Deer (a row of 130 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Deer", a common word with no "River"
+      (the map would show "Deer"); no item of the name near it in the river snapshot. Held for
+      the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159140347
+    name: "Beaver (a row of 97 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Beaver", a common word with no "River"
+      (the map would show "Beaver"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1746334567
+    name: "Beaver (a row of 97 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Beaver", a common word with no "River"
+      (the map would show "Beaver"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1746333393
+    name: "Spring (a row of 29 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Spring", a common word with no "River"
+      (the map would show "Spring"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159110339001
+    name: "Grande (a row of 118 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Grande", a common word with no "River"
+      (the map would show "Grande"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159137625002
+    name: "Grande (a row of 118 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Grande", a common word with no "River"
+      (the map would show "Grande"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159137625001
+    name: "Grande (a row of 149 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Grande", a common word with no "River"
+      (the map would show "Grande"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
+  - ne_id: 1159137625003
+    name: "Grande (a row of 149 km in all)"
+    held: owner
+    why: >
+      Unlinked, drawn under Natural Earth's bare name "Grande", a common word with no "River"
+      (the map would show "Grande"); no item of the name near it in the river snapshot. Held
+      for the owner with the other odd name forms.
+    checked: 2026-10-15
 
 
 drawn_as:
