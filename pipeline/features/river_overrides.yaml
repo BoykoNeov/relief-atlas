@@ -1771,6 +1771,138 @@ wikidata:
       The Tuma's lower row, linked to the same empty item Q7852462; drawn under Natural
       Earth's name.
     checked: 2026-10-15
+  - ne_id: 1159115857
+    name: "Elk River (Natural Earth's \"Elk\", 48 km)"
+    wikidata: Q270573
+    why: >
+      Natural Earth links this line to Elk River (Q5364109), whose Wikidata points lie 2817 km
+      away. Elk River (Q270573, 11 sitelinks), of the same name, has a point on this line or
+      on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159128257
+    name: "Elk River (Natural Earth's \"Elk\", 129 km)"
+    wikidata: Q270573
+    why: >
+      Natural Earth links this line to Elk River (Q5364109), whose Wikidata points lie 2780 km
+      away. Elk River (Q270573, 11 sitelinks), of the same name, has a point on this line or
+      on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159109663
+    name: "Black River (Natural Earth's \"Black\", 62 km)"
+    wikidata: Q4921613
+    why: >
+      Natural Earth links this line to Black River (Q8665483), whose Wikidata points lie 1669
+      km away. Black River (Q4921613, 4 sitelinks), of the same name, has a point on this line
+      or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159138747
+    name: "Black River (Natural Earth's \"Black\", 68 km)"
+    wikidata: Q4921613
+    why: >
+      Natural Earth links this line to Black River (Q8665483), whose Wikidata points lie 1713
+      km away. Black River (Q4921613, 4 sitelinks), of the same name, has a point on this line
+      or on the line it continues (within 5 km).
+    checked: 2026-10-15
+  - ne_id: 1159111745
+    name: "South Fork Boise River (Natural Earth's \"S.  Fk.  Boise\", 41 km)"
+    wikidata: Q130492754
+    why: >
+      An unlinked line. South Fork Boise River (Q130492754, 2 sitelinks), of the same name,
+      has a point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159112071
+    name: "South Fork American River (Natural Earth's \"S.  Fk.  American\", 31 km)"
+    wikidata: Q14684009
+    why: >
+      An unlinked line. South Fork American River (Q14684009, 4 sitelinks), of the same name,
+      has a point 3.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140169
+    name: "Bear Lake Outlet (Natural Earth's \"Bear Lake Outlet\", 23 km)"
+    wikidata: Q49242075
+    why: >
+      An unlinked line. Bear Lake Outlet (Q49242075, 1 sitelinks), of the same name, has a
+      point 0.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140527002
+    name: "Middle Fork Salmon River (Natural Earth's \"Middle Fk.  Salmon\", 94 km)"
+    wikidata: Q6841421
+    why: >
+      An unlinked line. Middle Fork Salmon River (Q6841421, 3 sitelinks), of the same name,
+      has a point 1.3 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140325
+    name: "South Fork Boise River (Natural Earth's \"S.  Fk.  Boise\", 102 km)"
+    wikidata: Q130492754
+    why: >
+      An unlinked line. South Fork Boise River (Q130492754, 2 sitelinks), of the same name,
+      has a point 1.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159139747
+    name: "South Fork American River (Natural Earth's \"S.  Fk.  American\", 72 km)"
+    wikidata: Q14684009
+    why: >
+      An unlinked line. South Fork American River (Q14684009, 4 sitelinks), of the same name,
+      has a point 0.2 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159139875001
+    name: "North Fork Feather River (Natural Earth's \"North Fork Feather\", 69 km)"
+    wikidata: Q7055395
+    why: >
+      An unlinked line. North Fork Feather River (Q7055395, 4 sitelinks), of the same name,
+      has a point 0.4 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159139875002
+    name: "North Fork Feather River (Natural Earth's \"North Fork Feather\", a lake centreline, 26 km)"
+    wikidata: Q7055395
+    why: >
+      An unlinked line. North Fork Feather River (Q7055395, 4 sitelinks), of the same name,
+      has a point 3.1 km from it.
+    checked: 2026-10-15
+  - ne_id: 1159140937001
+    name: "South Fork Snoqualmie River (Natural Earth's \"Snoqualmie\", 36 km)"
+    wikidata: Q114381972
+    why: >
+      Linked to the Snoqualmie (Q2295983), whose source point is where its forks meet, at the
+      line's lower end. The line runs up from there to 4.0 km of the South Fork Snoqualmie
+      River's source point; that river's mouth point lies 0.8 km from its lower end: it is the
+      South Fork Snoqualmie River (Q114381972, 3 sitelinks).
+    checked: 2026-10-15
+  - ne_id: 1159141057001
+    name: "South Fork Skykomish River (Natural Earth's \"Skykomish\", 45 km)"
+    wikidata: Q100251473
+    why: >
+      Linked to the Skykomish (Q3486452), whose source point (where its forks meet) is 2 km
+      from the line's lower end. The line runs east up the South Fork Skykomish River
+      (Q100251473, 2 sitelinks), passing 0.1 km from its mouth point and 0.3 km from its
+      source point; the 16 km above that are cut off (split).
+    checked: 2026-10-15
+  - ne_id: 1159137975002
+    name: "Humaya (a lake centreline, 21 km)"
+    wikidata: null
+    why: >
+      Natural Earth's "Humaya" lake centreline (the Adolfo López Mateos reservoir, 25.1 to
+      25.3 N) is linked to the Culiacán River (Q5192930), which begins 30 km south at Culiacán
+      where the Humaya and Tamazula meet. It is the Humaya, which the river snapshot does not
+      hold; drawn under Natural Earth's name.
+    checked: 2026-10-15
+  - ne_id: 1159112255
+    name: "North Fork Crooked River (Natural Earth's \"Crooked\", 60 km)"
+    wikidata: Q20712168
+    why: >
+      Linked to the Crooked River (Q535450), which begins where its North and South Forks
+      meet. This row runs north-east into the Ochoco Mountains from 120.16 W 44.12 N, 7 km
+      east of the North Fork Crooked River's one point (Q20712168, 3 sitelinks, mouth the
+      Crooked) and away from the South Fork's: it is the North Fork.
+    checked: 2026-10-15
+  - ne_id: 1159140527001
+    name: "Middle Fork Salmon River (Natural Earth's \"Middle Fk.  Salmon\", 40 km)"
+    wikidata: Q6841421
+    why: >
+      Unlinked, under Natural Earth's abbreviated name "Middle Fk.  Salmon": the Middle Fork
+      Salmon River's upper course; Wikidata's Middle Fork Salmon River (Q6841421) has its one
+      point 75 km down the same river.
+    checked: 2026-10-15
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -3862,6 +3994,25 @@ split:
       GeoNames' common point of the Río Sulaco and the Río Humuya, where they meet, the line runs
       south-east up the Sulaco, which the river snapshot does not hold; dropped. Below it the line
       is the Humuya, down to the Ulúa.
+    checked: 2026-10-15
+  - ne_id: 1159141057001
+    name: "South Fork Skykomish: the piece above its source point"
+    at: [-121.3065, 47.7051]      # Wikidata's South Fork Skykomish source point (Q100251473), 0.3 km from the line
+    piece: [-121.089, 47.699]     # the line's upper end
+    wikidata: null
+    why: >
+      Above the South Fork Skykomish's source point (where the Tye and Foss rivers meet) the line runs
+      16 km east up the Tye River, which the river snapshot does not hold; dropped.
+    checked: 2026-10-15
+  - ne_id: 1746338141
+    name: "White River of Nevada: the piece below its mouth point"
+    at: [-115.194, 37.667]        # Wikidata's White River mouth point (Q7995273)
+    piece: [-114.5772, 36.6628]   # the line's lower end, at the Muddy River
+    wikidata: null
+    why: >
+      Wikidata's White River (Q7995273) ends at its mouth point in the Pahranagat Valley (37.667 N).
+      Natural Earth's intermittent line runs on 150 km south down the Pahranagat Wash to the Muddy
+      River (Moapa Valley): beyond the river's mouth; dropped.
     checked: 2026-10-15
 drop:
   - ne_id: 1159114169
@@ -9366,6 +9517,83 @@ drop:
       along it), whose supplement rows are held; which river it is (the Caribbean Chirripó, a
       branch of the Sarapiquí's system) is not clear from the sources at hand. Held for the
       owner with the Sarapiquí.
+    checked: 2026-10-15
+  - ne_id: 1159142369
+    name: "Duncan (a lake centreline, 62 km)"
+    why: >
+      A lake centreline beyond the Duncan River's mouth: 100% of it lies along HydroRIVERS'
+      course below Wikidata's mouth point (1.3 km from the line), 6% above it. Rivers end
+      where they enter a lake (ADR 0011, stage 6).
+    checked: 2026-10-15
+  - ne_id: 1159111697
+    name: "Reese (53 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Reese River (Q7307003), whose Wikidata points lie 187 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159118207001
+    name: "Pine (72 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Pine River (Q22370488), whose Wikidata points lie 1017 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159137949
+    name: "San Lorenzo (117 km)"
+    held: owner
+    why: >
+      Natural Earth links it to San Lorenzo River (Q7414702), whose Wikidata points lie 536 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159138437
+    name: "El Coyote (72 km)"
+    held: owner
+    why: >
+      Natural Earth links it to El Coyote (Q27800167), whose Wikidata points lie 518 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159141019
+    name: "Sonoita (163 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Sonoita Creek (Q283683), whose Wikidata points lie 163 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159109651
+    name: "Carrizo Wash (82 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Carrizo Wash (Q25831349), whose Wikidata points lie 624 km
+      away: another river of the name, with no item of that name near it in the river
+      snapshot. Held for the owner with the other wrong links of this kind (draw under Natural
+      Earth's name, or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159130523001
+    name: "Chilko (23 km)"
+    held: owner
+    why: >
+      Natural Earth links it to Chilko River (Q268197), whose Wikidata points lie 325 km away:
+      another river of the name, with no item of that name near it in the river snapshot. Held
+      for the owner with the other wrong links of this kind (draw under Natural Earth's name,
+      or leave out).
+    checked: 2026-10-15
+  - ne_id: 1159142731
+    name: "Stuart (a lake centreline, 46 km)"
+    why: >
+      A lake centreline across Stuart Lake from the Stuart River's source point at its outlet
+      (0.3 km away) north-west to the Tachie's mouth: above the river's source; rivers start
+      where they leave a lake (ADR 0011, stage 6).
     checked: 2026-10-15
 
 
