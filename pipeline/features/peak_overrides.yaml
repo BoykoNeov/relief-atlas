@@ -18708,11 +18708,6 @@ same_peak:
       decision of stage 8, named after the record with more articles.
   # Found on the way: pairs within the reach of stage 8 (one record among a range's five highest) that it
   # left, read again with Copernicus GLO-30 (climb from each record to its own top, col between the tops).
-  - keys: [geonames:5836411, geonames:5836413]
-    why: >-
-      Rendezvous Mountain (geonames:5836411, wikidata:Q7312826) and Rendezvous Peak (geonames:5836413,
-      wikidata:Q7312830) in the Tetons, at one point with one GeoNames height (3,337 m), both among the
-      range's five highest: the mountain listed beside its own summit, as Katahdin and Baxter Peak (stage 8).
   - keys: [geonames:5587672, geonames:5596549]
     why: >-
       Cache Peak twice in Idaho, 811 m apart, both among the range's five highest: the second record
@@ -35810,6 +35805,12 @@ draw_at:
       Cerro Laguna Verde and Laguna Verde, merged in this stage: drawn at this record, whose point is on the
       summit by Copernicus GLO-30 (highest cell within 300 m: 1,833 m), where the build would draw the merged
       peak at a point further down.
+  - key: wikidata:Q6923204
+    why: >-
+      Mount Rhondda (3,062 m), its Alberta and British Columbia records merged in this stage (found when
+      the two branches were merged): the build drew it at British Columbia's record (geonames:6082460), 237 m
+      from Mount Habel's and on Habel's top (Copernicus GLO-30 3,057 m). Wikidata's point lies on a top of
+      its own 1.3 km south-east (3,026 m within 400 m; Copernicus reads ice-capped tops low).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
@@ -36871,8 +36872,3 @@ show_height:
     why: >-
       Mount Kialagvik, merged in this stage: shows this record's 1,582 m; Copernicus GLO-30 reads 1,579 m
       within 400 m of the drawn point; the value the rule would show, 1,677 m, does not fit.
-  - key: wikidata:Q7312830
-    why: >-
-      Rendezvous Mountain, merged in this stage with its summit Rendezvous Peak: shows Rendezvous Peak's
-      3,331 m; Copernicus GLO-30 reads 3,324 m at the point; the mountain item's 3,185 m, which the rule
-      would show, does not fit.

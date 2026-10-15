@@ -430,9 +430,12 @@ regions:
       wikidata: wikidata_peaks_north_america
       natural_earth: ne_10m_elevation_points
       note: >
-        Peaks in North America have been checked by hand for duplicates among each range's five highest (a
-        peak listed twice, or a range listed as a peak); lesser peaks have not, so one may still appear
-        twice, and a peak may be drawn away from its summit.
+        Peaks listed twice by the sources (a mountain next to its own summit, a peak on a border listed
+        by both sides, one peak under two spellings) were checked by hand among all peaks. Every peak
+        drawn more than 1 km from where Wikidata places it was checked too. Two records with different
+        names were kept apart unless a source links them, so a peak known under two names may still
+        appear twice; lesser peaks drawn closer to Wikidata's point are not checked yet, so some may be
+        drawn away from their summit.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_north_america
