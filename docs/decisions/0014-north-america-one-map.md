@@ -210,3 +210,35 @@ Each was viewed on its preview and marked checked. The Clearwater's stated lengt
 **Results.** 546 rivers (534 before): 277 from Natural Earth, 269 traced. The Athabasca, Yukon, Susquehanna and Skeena gain a tributary; the Cheakamus now ends on the Squamish, its parent. The other five maps' rivers are unchanged byte for byte, the Kagera's and Paraguay's joins included. The panel's river note says the St. Lawrence runs to Quebec City. Tests: `tests/test_north_america_rivers_held.py`, `tests/test_north_america_rivers.py`.
 
 **Still not done:** Natural Earth's North America river supplement (not read); lesser peaks' duplicates and peaks drawn away from their summit (stage 8).
+
+## Stages 12 to 14: the second hand review (2026-10-15)
+
+The owner asked for the three open items to be done by three agents side by side, as stages 6 to 10 were: duplicates among lesser peaks (`na-peaks-lesser`), peaks drawn away from their summit (`na-peaks-far`), Natural Earth's North America river supplement (`na-rivers-supplement`). Each worked in its own copy of the project (on W:, its source data shared through links to the main copy, its outputs copied), wrote only its own section of an override file, and committed no internal IDs. The branches were merged one by one; after each merge the parent rebuilt the map, assigned IDs, compared the result with the agent's own and with the outputs before the merge, and rebuilt the other maps that read the same records.
+
+### Stage 13: peaks drawn away from their summit
+
+As Europe's stages 3 to 5 and 7 and South America's 4, 9 and 13: every peak drawn more than 1 km from its Wikidata point, in three bands, with Copernicus GLO-30 read at each candidate point. In `peak_overrides.yaml`, "North America, peaks drawn away from their summit".
+
+| | Over 3 km | 2 to 3 km | 1 to 2 km |
+|---|---|---|---|
+| Peaks read (with a stated height) | 115 (53) | 99 (36) | 1,389 (444) |
+| Already on their summit | 26 | 16 | 173 |
+| Drawn at another record (`draw_at`) | 13 | 18 | 245 |
+| Wrong links cut | 3 | 0 | 0 |
+| Merges | 5 | 0 | 5 |
+| No stated height, left | 60 | 62 | 836 |
+| Still off their summit, no record on it | 11 | 3 | 129 |
+| Held for the owner | 1 | 0 | 2 |
+
+**A new rule for US GeoNames records.** Earlier reviews treated a GeoNames record as a summit of its own when Copernicus confirmed its stated height at its point, and cut it off. A US record's stated height is mostly the ground model's height at its point: 55,074 of the 69,052 US peak records (80%) give a height within 15 m of GeoNames' own model value there (Canada's: 5%), and all 13 US records these entries touch are within 20 m. So a height that fits a US record's point says nothing about whether it is on the summit; Aspen, Casper, Haugan, Flat Top, Tyee, Winfield and Ampersand are drawn at Wikidata's point, and Hart Mountain and Swasey Mountain merged with their summit's records rather than cut apart. The owner approved this rule (2026-10-15). Many US peaks with only a GeoNames height may therefore show the ground model's height at their point, not a surveyed one; the app does not say so for now (owner's choice).
+
+- **Linked to a namesake, cut:** Scottsdale's Pinnacle Peak was drawn at one in the Organ Pipe area, 180 km off; Cornice Peak in the Rockies at one in the Kitimat Ranges, 658 km off; Guadeloupe's Morne Bel-Air at another 16.6 km off. Each record cut off has a new ID.
+- **A mountain merged with its summit:** Hart Mountain with Warner Peak, Swasey Mountain with Swasey Peak, Mount Fraser with Simon Peak (the Fraser-Rampart Group's highest point is now "Mount Fraser", 3,322 m). Rendezvous Mountain and Rendezvous Peak, two peaks at one point, are one, 3,331 m; the mountain item's own point and 3,185 m are its tramway's top station.
+- **Border peaks listed by Canada and the US, merged:** Mount Duff, Armour, Lodge, Aylesworth, each drawn at the record on its summit.
+- **Pico Duarte,** the Caribbean's highest, is drawn at Natural Earth's point, on the summit; Wikidata's lies on Loma La Pelona, the next top. Cerro Las Minas (Honduras's highest), Steens Mountain and Mount Akutan are drawn at Wikidata's point.
+- **The slope rule** (South America's stage 9): 109 peaks without a stated height whose GeoNames point is rounded to whole minutes and lies on a slope are drawn at Wikidata's point, on a higher top.
+- **Left the map:** seven peaks whose right point lies outside every range (Niviarsiat, 1,300 m, Home Bjerg, Quassussuaq, whose GeoNames point is in the sea, Cerro Mesas, Cerro El Cimarrón, Cerro Tati, Cerro Romero).
+- **Held for the owner:** Brodie Mountain (Massachusetts), 62 m from GeoNames' "Beoadic Mountain" (792 m), likely a garbled "Brodie" (merge recommended); Brown Mountain (North Carolina), whose US GeoNames record stands on an 848 m top while Wikidata's point is on a 754 m top 1.9 km away that fits its 762 m (leaving it recommended); Cartoona Peak, 17 m from the item "Cartoona Ridge", and Primer Pico Palma Mocha, 16 m from GeoNames' Pico Palma Mocha (merges recommended).
+- **Seen, not changed:** Whiteshield Mountain's and Mount Cobb's Wikidata points are copies of Jackpine's and Elkhorn Mountain's; Mount Gandalf's lies 40 m from Mount Aragorn's, Yellowhead Mountain's 71 m from Bingley Peak's; Tricouni's and Ayesha Peak's Wikidata points are 71 and 41 km off (Tricouni's on Mount Meager); Clark Bjerg's 121 m would fit Copernicus read as feet; Maskehorne Hill's 32 m looks wrong, its rounded point shared with three items.
+
+**Results.** 74,392 peaks (74,407 before), 37,362 with a stated height (37,371); 272 moved; eight shown heights changed (Rendezvous 3,185 to 3,331 m, Mount Lodge 3,038 to 3,215 m, Mount Aylesworth 2,592 to 2,830 m, Mount Duff 2,008 to 2,198 m, and four by under 30 m). The parent's rebuild on main matched the agent's own peak by peak, but for the three new IDs (f387622 to f387624). Oceania's, South America's and Asia's peaks are unchanged byte for byte. Tests: `tests/test_north_america_peaks_far.py`.
