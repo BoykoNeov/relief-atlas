@@ -95,6 +95,72 @@ CLAIMS = {
                                     "States.",
 }
 
+# Antarctica (owner's choice, 2026-10-15, ADR 0016): a feature south of 60 S, the Antarctic Treaty's limit,
+# has the country "Antarctica", and the panel notes which countries claim the land it lies in, or that none
+# does (Marie Byrd Land, between the Chilean and New Zealand claims), and that the Treaty sets claims aside.
+# The claims are Natural Earth's official ones (its historic German and unofficial Brazilian claims are left
+# out), named by its sov_a3 code. The sub-Antarctic islands north of 60 S are not claims: they belong to
+# France, Australia, Norway and South Africa, as their sources say.
+TREATY_LAT = -60.0
+CLAIMANTS = {"ARG": "Argentina", "AU1": "Australia", "CHL": "Chile", "FR1": "France", "GB1": "the United Kingdom",
+             "NOR": "Norway", "NZ1": "New Zealand"}
+TREATY_NOTE = ("The Antarctic Treaty (1959) sets territorial claims aside: it neither recognises nor rejects "
+               "them, and no new claim may be made.")
+# GMBA records without a CountryISO, and the country their land belongs to: the Prince Edward Islands
+# (Marion Island and Prince Edward Island), South Africa's (Natural Earth's countries layer).
+GMBA_COUNTRIES = {14278: ["ZAF"], 18953: ["ZAF"], 18954: ["ZAF"]}
+
+
+@lru_cache(maxsize=1)
+def antarctic_claims_land() -> tuple[list[tuple], object]:
+    """([(land, claimant)], the land south of TREATY_LAT that no official claim covers)."""
+    c = _admin("ne_10m_antarctic_claims", None, ["sov_a3", "type"])
+    c = c[c["type"] == "Official"]
+    if missing := set(CLAIMANTS) - set(c["sov_a3"]):
+        raise ValueError(f"Natural Earth Antarctic claims {sorted(missing)} not found")
+    out = []
+    for code, geom in zip(c["sov_a3"], c.geometry.values):
+        land = shapely.make_valid(geom)
+        shapely.prepare(land)
+        out.append((land, CLAIMANTS[code]))
+    unclaimed = shapely.difference(shapely.box(-180, -90, 180, TREATY_LAT), shapely.union_all([g for g, _ in out]))
+    shapely.prepare(unclaimed)
+    return out, unclaimed
+
+
+def in_antarctica(geom) -> bool:
+    """More than a sliver of `geom` (EPSG:4326) lies south of TREATY_LAT."""
+    return geom is not None and geom.bounds[1] < TREATY_LAT and lies_in(geom, shapely.box(-180, -90, 180, TREATY_LAT))
+
+
+def antarctic_countries(geom) -> list[str]:
+    return ["Antarctica"] if in_antarctica(geom) else []
+
+
+def and_list(names: list[str]) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def antarctic_claims(geom) -> list[str]:
+    """The panel's note on claims for a feature south of TREATY_LAT, else none."""
+    if not in_antarctica(geom):
+        return []
+    claims, unclaimed = antarctic_claims_land()
+    by = []
+    for land, name in claims:
+        if shapely.intersects(land, geom) and lies_in(geom, land) and name not in by:
+            by.append(name)
+    by.sort(key=lambda n: n.removeprefix("the "))
+    free = shapely.intersects(unclaimed, geom) and lies_in(geom, unclaimed)
+    if by and free:
+        note = f"Claimed in part by {and_list(by)}; the rest lies in Marie Byrd Land, which no country claims."
+    elif by:
+        note = f"Claimed by {and_list(by)}."
+    else:
+        note = "No country claims this part of Antarctica (Marie Byrd Land)."
+    return [f"{note[0].upper()}{note[1:]} {TREATY_NOTE}"]
+
+
 # Wikidata items whose name a government uses differently, and the panel's note (docs/naming.md).
 NAME_NOTES = {
     "Q130018": "Denali: the United States government has called it Mount McKinley since 2025.",

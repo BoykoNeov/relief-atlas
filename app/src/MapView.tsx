@@ -22,8 +22,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  crossesAntimeridian, displayName, frameBounds, mappedArea, peakHeight, peakName, terrainLabelClass, type Bbox, type Feature, type Region,
-  type Terrain,
+  arc, crossesAntimeridian, displayName, frameBounds, mappedArea, peakHeight, peakName, terrainLabelClass, type Bbox, type Cap,
+  type Feature, type Region, type Terrain,
 } from "./data";
 
 // Set once per page, not per map.
@@ -47,7 +47,8 @@ const FILL_SELECTED = 0.55;
 const FILL_FADED = 0.22;
 // HydroSHEDS is credited only on a map with rivers traced from it (Asia has none yet).
 const attribution = (region: Region) =>
-  "Natural Earth II (public domain) · Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0) · " +
+  "Natural Earth II (public domain) · Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0)" +
+  (region.caps ? ", Natural Earth" : "") + " · " +
   "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0) · Rivers: Natural Earth, Wikidata" +
   (region.rivers.attribution.hydrosheds ? ", HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)" : "") +
   " · Plains, plateaus, deserts: Natural Earth, Wikidata";
@@ -536,7 +537,7 @@ interface GlobeFit {
  * near the equator. On the globe its fit does not depend on where the camera starts (ADR 0014,
  * stage 3). `shift` is set to the framing's zoom shift (detailZoom). */
 function frame(map: MapLibre, region: Region, fits: Map<string, GlobeFit>, id: string, shift: { current: number }): void {
-  const fit = fits.get(id);
+  const fit = fits.get(id) ?? (region.caps?.has(id) ? polarCamera(map, region.caps.get(id)!) : undefined);
   if (fit) {
     shift.current = fit.shift;
     map.flyTo({ ...fit.camera, maxDuration: 1200 });
@@ -574,9 +575,31 @@ function detailZoom(map: MapLibre, shift: number): number {
   return z - shift * Math.min(1, Math.max(0, (GLOBE_TO - z) / (GLOBE_TO - GLOBE_FROM)));
 }
 
+// Antarctica (ADR 0016): MapLibre keeps the view's centre within 85.05° of the equator, as Web Mercator ends
+// there. Names and peaks are thinned by zoom on Web Mercator's scale, which grows toward the pole, so on the
+// globe the zoom they read is that of a typical latitude of the continent's coasts and ranges.
+const POLAR_REF_LAT = 75;
+const MAX_CENTRE_LAT = 85;
+
+/** The camera that frames a cap of the globe (a map round the pole, Region.caps): centred on the cap, or as
+ * near it as MapLibre allows, at the zoom where the cap's edge reaches the padded window's shorter side
+ * (the globe's radius in pixels is MapLibre's getGlobeRadiusPixels). `shift`, as in globeCamera, makes the
+ * zoom names and peaks read that of POLAR_REF_LAT (detailZoom). */
+function polarCamera(map: MapLibre, cap: Cap): GlobeFit {
+  const [lng, lat] = cap.center;
+  const at: [number, number] = [lng, Math.max(-MAX_CENTRE_LAT, Math.min(MAX_CENTRE_LAT, lat))];
+  const radius = Math.min(80, Math.max(0.5, cap.radius + arc(at, cap.center)));
+  const { clientWidth: w, clientHeight: h } = map.getContainer();
+  const room = Math.max(50, Math.min(w, h) / 2 - PADDING);
+  const rad = Math.PI / 180;
+  const worldSize = (room / Math.sin(radius * rad)) * 2 * Math.PI * Math.cos(at[1] * rad);
+  const shift = Math.log2(Math.cos(at[1] * rad) / Math.cos(POLAR_REF_LAT * rad));
+  return { camera: { center: at, zoom: Math.log2(worldSize / 512), bearing: 0, pitch: 0 }, shift };
+}
+
 /** Store, while the map is a globe, the camera that frames each feature MapLibre would show on it. */
 function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, GlobeFit>): void {
-  if (fits.size || map.getZoom() >= GLOBE_TO) return;
+  if (region.caps || fits.size || map.getZoom() >= GLOBE_TO) return; // a polar map frames by caps (polarCamera)
   for (const id of region.bounds.keys()) {
     const b = frameOf(region, id)!;
     if (b[2] - b[0] < 3 && b[3] - b[1] < 3) continue; // framed closer than GLOBE_TO on any window
@@ -620,14 +643,18 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       // focus land draws the land around it, so it can be seen whole on the globe.
       ...(!region.land && { maxBounds: region.index.bbox }),
       // One copy of the world, except for a region across the 180th meridian (Asia): zoomed in on
-      // Chukotka, the land east of 180 is drawn by the next copy, so both sides show side by side.
-      renderWorldCopies: crossesAntimeridian(region.index.bbox),
+      // Chukotka, the land east of 180 is drawn by the next copy, so both sides show side by side. So does
+      // a map round the pole (Antarctica: the Ross Ice Shelf lies across it).
+      renderWorldCopies: crossesAntimeridian(region.index.bbox) || !!region.caps,
+      // Seen from above the pole, the whole continent fits only below zoom 0 on small windows.
+      ...(region.caps && { minZoom: -2 }),
       attributionControl: { customAttribution: attribution(region), compact: false },
     });
     mapRef.current = map;
     // Before the first frame: the opening view is the top group's globe fit, as a pick of it frames.
     const top = frameOf(region, region.index.root);
-    const opening = top && globeCamera(map, top);
+    const topCap = region.caps?.get(region.index.root);
+    const opening = topCap ? polarCamera(map, topCap) : top && globeCamera(map, top);
     detailShift.current = 0;
     if (opening && opening.camera.zoom! < GLOBE_TO) {
       map.jumpTo(opening.camera);

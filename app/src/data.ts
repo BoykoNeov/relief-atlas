@@ -34,7 +34,8 @@ export interface Feature {
   /** Notes on claimed land the feature lies in (docs/naming.md, pipeline/features/naming.py). */
   claims?: string[];
   facts: { mapped_area_km2?: Fact<number>[] };
-  source_ids: { gmba: number | null; wikidata: string | null };
+  /** `natural_earth`: the NE_IDs of a range outlined by Natural Earth, where GMBA has none (Antarctica, ADR 0016). */
+  source_ids: { gmba: number | null; wikidata: string | null; natural_earth?: number[] };
   /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`); on a single top range too (ADR 0014). */
   note?: string;
   /** The region's top entry only: the children its view is framed on, where not all of them (pipeline/regions.yaml
@@ -189,6 +190,9 @@ export interface Region {
   outlines: FeatureCollection;
   /** Extent of every range outline and river line, by ID. */
   bounds: Map<string, Bbox>;
+  /** On a map round the pole (Antarctica, ADR 0016), where a longitude-latitude extent says little: the
+   * cap of the globe each feature lies in, by ID; null on other maps. */
+  caps: Map<string, Cap> | null;
   peaks: PeakIndex;
   /** Full records of the peaks the panel lists. */
   peakById: Map<string, Peak>;
@@ -227,6 +231,12 @@ export async function loadRegion(region: string): Promise<Region> {
   for (const f of outlines.features) {
     bounds.set(String(f.properties?.id), geometryBounds(f.geometry, wrap));
   }
+  const caps = isPolar(index.bbox) ? new Map<string, Cap>() : null;
+  if (caps) {
+    for (const f of [...outlines.features, ...riverLines.features, ...terrainOutlines.features]) {
+      caps.set(String(f.properties?.id), geometryCap(f.geometry));
+    }
+  }
   const peakById = new Map(peaks.peaks.map((p) => [p.id, p]));
   const peakPoints: FeatureCollection = {
     type: "FeatureCollection",
@@ -259,9 +269,11 @@ export async function loadRegion(region: string): Promise<Region> {
     const parts = (f.frame ?? f.children).map((c) => bounds.get(c)).filter((b): b is Bbox => !!b);
     if (parts.length) bounds.set(f.id, parts.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]),
       Math.max(a[2], b[2]), Math.max(a[3], b[3])]));
+    const capParts = caps && (f.frame ?? f.children).map((c) => caps.get(c)).filter((c): c is Cap => !!c);
+    if (caps && capParts?.length && !caps.has(f.id)) caps.set(f.id, mergeCaps(capParts));
   }
   return {
-    index, byId, outlines, bounds, peaks, peakById, peakPoints, rivers, riverById, riverLines,
+    index, byId, outlines, bounds, caps, peaks, peakById, peakPoints, rivers, riverById, riverLines,
     terrain, terrainById, terrainByRange, terrainOutlines, land, neighbours,
   };
 }
@@ -319,6 +331,52 @@ function geometryBounds(g: Geometry, wrap = false): Bbox {
   };
   if ("coordinates" in g) visit(g.coordinates);
   return b;
+}
+
+/** A region whose extent goes all the way round the globe and reaches far south: Antarctica (ADR 0016). */
+export function isPolar(bbox: Bbox): boolean {
+  return bbox[0] === -180 && bbox[2] === 180 && bbox[1] <= -80;
+}
+
+/** A cap of the globe: the points within `radius` degrees (great-circle) of `center` [lon, lat]. */
+export interface Cap {
+  center: [number, number];
+  radius: number;
+}
+
+const RAD = Math.PI / 180;
+type Vec = [number, number, number];
+const toVec = ([lon, lat]: number[]): Vec =>
+  [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+const toLonLat = ([x, y, z]: Vec): [number, number] => [Math.atan2(y, x) / RAD, Math.atan2(z, Math.hypot(x, y)) / RAD];
+/** Great-circle distance between two points, in degrees. */
+export function arc(a: number[], b: number[]): number {
+  const [u, v] = [toVec(a), toVec(b)];
+  return Math.acos(Math.min(1, Math.max(-1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))) / RAD;
+}
+
+function capOfPoints(points: number[][]): Cap {
+  const sum: Vec = [0, 0, 0];
+  for (const p of points) toVec(p).forEach((c, i) => (sum[i] += c));
+  const center = toLonLat(sum);
+  return { center, radius: points.reduce((r, p) => Math.max(r, arc(center, p)), 0) };
+}
+
+/** The cap holding a geometry: centred on the mean of its points on the sphere. */
+function geometryCap(g: Geometry): Cap {
+  const points: number[][] = [];
+  const visit = (c: unknown): void => {
+    if (typeof (c as number[])[0] === "number") points.push(c as number[]);
+    else (c as unknown[]).forEach(visit);
+  };
+  if ("coordinates" in g) visit(g.coordinates);
+  return capOfPoints(points);
+}
+
+/** A cap holding several caps. */
+function mergeCaps(caps: Cap[]): Cap {
+  const { center } = capOfPoints(caps.map((c) => c.center));
+  return { center, radius: Math.max(...caps.map((c) => arc(center, c.center) + c.radius)) };
 }
 
 /** Chain from the top ancestor down to `id`. */

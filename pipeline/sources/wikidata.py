@@ -54,6 +54,21 @@ SELECT ?item ?coord ?h ?geonames ?sitelinks WHERE {{
   OPTIONAL {{ ?item wdt:P1566 ?geonames . }}
 }}
 """
+# Items in a box whatever their country, or with none (`areas` in the manifest, [west, south, east, north]
+# each): Antarctica's mountains mostly have no country statement, and its sub-Antarctic islands' belong to
+# France, Australia, Norway and South Africa, whose other mountains the map does not need (ADR 0016).
+ITEMS_AREA = """
+SELECT ?item ?coord ?h ?geonames ?sitelinks WHERE {{
+  SERVICE wikibase:box {{
+    ?item wdt:P625 ?coord .
+    bd:serviceParam wikibase:cornerSouthWest "Point({west} {south})"^^geo:wktLiteral .
+    bd:serviceParam wikibase:cornerNorthEast "Point({east} {north})"^^geo:wktLiteral .
+  }}
+  ?item wdt:P31 wd:{cls} ; wikibase:sitelinks ?sitelinks .
+  OPTIONAL {{ ?item p:P2044 ?hs . ?hs a wikibase:BestRank ; psn:P2044/wikibase:quantityAmount ?h . }}
+  OPTIONAL {{ ?item wdt:P1566 ?geonames . }}
+}}
+"""
 # psn: is the value normalised to SI units, so heights entered in feet come back in metres.
 # The country is any statement not deprecated, not only the best-ranked one (wdt:P17): Mount
 # Hermon's preferred country is "Israeli-occupied territories", with Syria at normal rank, and the
@@ -190,23 +205,31 @@ def needs_label(item: dict) -> bool:
 
 def fetch_peaks(src: dict, dest: Path) -> None:
     items: dict[str, dict] = {}
-    for country in src["countries"]:
+
+    def add(rows: list[dict], cls: str, country: str | None) -> None:
+        for r in rows:
+            if not r["coord"].startswith("Point("):
+                continue  # "unknown value" (a blank node), or a point on another globe
+            q = qid(r["item"])
+            it = items.setdefault(q, {
+                "qid": q, "classes": [], "countries": [], "coords": [], "heights_m": [],
+                "geonames": [], "sitelinks": int(r["sitelinks"]),
+            })
+            for key, value in (("classes", cls), ("countries", country), ("coords", point(r["coord"])),
+                               ("heights_m", float(r["h"]) if "h" in r else None),
+                               ("geonames", r.get("geonames"))):
+                if value is not None and value not in it[key]:
+                    it[key].append(value)
+
+    for country in src.get("countries", []):
         for cls in src["classes"]:
             rows = items_rows(cls, country, src.get("boxes", {}).get(country))
             print(f"  {cls} in {country}: {len(rows)} rows")
-            for r in rows:
-                if not r["coord"].startswith("Point("):
-                    continue  # "unknown value" (a blank node), or a point on another globe
-                q = qid(r["item"])
-                it = items.setdefault(q, {
-                    "qid": q, "classes": [], "countries": [], "coords": [], "heights_m": [],
-                    "geonames": [], "sitelinks": int(r["sitelinks"]),
-                })
-                for key, value in (("classes", cls), ("countries", country), ("coords", point(r["coord"])),
-                                   ("heights_m", float(r["h"]) if "h" in r else None),
-                                   ("geonames", r.get("geonames"))):
-                    if value is not None and value not in it[key]:
-                        it[key].append(value)
+            add(rows, cls, country)
+    for cls in src["classes"] if src.get("areas") else []:
+        rows = area_rows(ITEMS_AREA, cls, src["areas"])
+        print(f"  {cls} in the areas: {len(rows)} rows")
+        add(rows, cls, None)
     for it in items.values():
         # Several best-rank values can exist; keep them all, peaks.py decides.
         it["height_m"] = max(it["heights_m"]) if it["heights_m"] else None
@@ -224,8 +247,9 @@ def fetch_peaks(src: dict, dest: Path) -> None:
         "fetched": dt.date.today().isoformat(),
         "endpoint": ENDPOINT,
         "queries": {"items": ITEMS.strip(), "labels": LABELS.strip(),
-                    **({"items_box": ITEMS_BOX.strip()} if src.get("boxes") else {})},
-        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages", "boxes") if k in src},
+                    **({"items_box": ITEMS_BOX.strip()} if src.get("boxes") else {}),
+                    **({"items_area": ITEMS_AREA.strip()} if src.get("areas") else {})},
+        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages", "boxes", "areas") if k in src},
         "items": sorted(items.values(), key=lambda it: int(it["qid"][1:])),
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -246,13 +270,32 @@ def items_rows(cls: str, country: str, boxes: list[list[float]] | None) -> list[
     return rows
 
 
+def area_rows(template: str, cls: str, areas: list[list[float]]) -> list[dict]:
+    """`template` (ITEMS_AREA, TERRAIN_AREA) for one class, one query per box of `areas` (none across the
+    180th meridian)."""
+    rows = []
+    for west, south, east, north in areas:
+        rows += query(template.format(cls=cls, west=west, south=south, east=east, north=north))
+    return rows
+
+
 TERRAIN_ITEMS = """
 SELECT ?item ?coord WHERE {{
   ?item wdt:P31 wd:{cls} ; p:P17 ?cs ; wdt:P625 ?coord .
   ?cs ps:P17 wd:{country} ; wikibase:rank ?cr . VALUES ?cr {{ wikibase:NormalRank wikibase:PreferredRank }}
 }}
 """
-# Countries as in ITEMS: any statement not deprecated.
+TERRAIN_AREA = """
+SELECT ?item ?coord WHERE {{
+  SERVICE wikibase:box {{
+    ?item wdt:P625 ?coord .
+    bd:serviceParam wikibase:cornerSouthWest "Point({west} {south})"^^geo:wktLiteral .
+    bd:serviceParam wikibase:cornerNorthEast "Point({east} {north})"^^geo:wktLiteral .
+  }}
+  ?item wdt:P31 wd:{cls} .
+}}
+"""
+# Countries as in ITEMS: any statement not deprecated. `areas` as for peaks (ITEMS_AREA).
 TERRAIN_PROPS = [
     ("instance_of", "P31", "ps:P31", BEST, None),
     ("countries", "P17", "ps:P17", BEST, None),
@@ -275,11 +318,15 @@ def fetch_terrain(src: dict, dest: Path) -> None:
     from pipeline.features.terrain import wanted_qids  # here: fetch.py runs without geopandas otherwise
 
     found: set[str] = set()
-    for country in src["countries"]:
+    for country in src.get("countries", []):
         for cls in src["classes"]:
             rows = query(TERRAIN_ITEMS.format(cls=cls, country=country))
             print(f"  {cls} in {country}: {len(rows)} rows")
             found |= {qid(r["item"]) for r in rows}
+    for cls in src["classes"] if src.get("areas") else []:
+        rows = area_rows(TERRAIN_AREA, cls, src["areas"])
+        print(f"  {cls} in the areas: {len(rows)} rows")
+        found |= {qid(r["item"]) for r in rows}
     outlined = wanted_qids(src["id"])
     qids = sorted(found | set(outlined), key=lambda q: int(q[1:]))
     items = {q: {"qid": q, **{k: [] for k, *_ in TERRAIN_PROPS}} for q in qids}
@@ -315,9 +362,10 @@ def fetch_terrain(src: dict, dest: Path) -> None:
     snapshot = {
         "fetched": dt.date.today().isoformat(),
         "endpoint": ENDPOINT,
-        "queries": {"items": TERRAIN_ITEMS.strip(), "statements": STATEMENTS.strip(),
+        "queries": {"items": TERRAIN_ITEMS.strip(), **({"items_area": TERRAIN_AREA.strip()} if src.get("areas") else {}),
+                    "statements": STATEMENTS.strip(),
                     "sitelinks": SITELINKS.strip(), "wikipedias": WIKIPEDIAS.strip(), "labels": LABELS.strip()},
-        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages")}
+        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages", "areas") if k in src}
                       | {"outlined": outlined, "properties": {k: p for k, p, *_ in TERRAIN_PROPS}},
         "items": list(items.values()),
         "others": others,

@@ -45,7 +45,7 @@ from rasterio.fill import fillnodata
 from rasterio.warp import reproject
 from rasterio.windows import from_bounds
 
-from pipeline.config import INTERIM, OUT, RAW, bbox_parts, load_region
+from pipeline.config import INTERIM, MERCATOR_MAX_LAT, OUT, RAW, bbox_parts, load_region
 from pipeline.features.focus import focus as focus_land
 
 RECIPE = Path(__file__).with_name("basemap.yaml")
@@ -80,10 +80,27 @@ def hex_rgb(h: str) -> np.ndarray:
 def padded_bounds(region: dict, cfg: dict) -> tuple[float, float, float, float]:
     w, s, e, n = region["bbox"]
     p = cfg["source_pad_deg"]
-    return (w - p, s - p, e + p, n + p)
+    w, s, e, n = (w - p, s - p, e + p, n + p)
+    # Antarctica's extent takes every longitude and reaches the pole: no source beyond them (ADR 0016).
+    if region["bbox"][0] == -180 and region["bbox"][2] == 180:
+        w, e = -180.0, 180.0
+    return (w, max(s, -90.0), e, min(n, 90.0))
+
+
+def tiled(part):
+    """A (west, south, east, north) box cut to the latitudes Web Mercator tiles reach."""
+    w, s, e, n = part
+    return (w, max(s, -MERCATOR_MAX_LAT), e, min(n, MERCATOR_MAX_LAT))
 
 
 # ---------------------------------------------------------------- source
+
+def shp_path(source: str) -> Path:
+    """The shapefile of a downloaded Natural Earth layer (a manifest ID)."""
+    with MANIFEST.open(encoding="utf-8") as f:
+        z = RAW / yaml.safe_load(f)["sources"][source]["path"]
+    return z.with_suffix("") / (z.stem + ".shp")
+
 
 def source_url(cfg: dict) -> str:
     with MANIFEST.open(encoding="utf-8") as f:
@@ -123,9 +140,12 @@ def read_source(region: dict, cfg: dict) -> tuple[np.ndarray, Affine]:
     return data, transform
 
 
-def fill_sea(src: np.ndarray, cfg: dict) -> tuple[np.ndarray, np.ndarray]:
-    """Replace sea (near-white) pixels by nearby land colour. Returns (filled float32, land mask)."""
+def fill_sea(src: np.ndarray, cfg: dict, white_land: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Replace sea (near-white) pixels by nearby land colour. Returns (filled float32, land mask).
+    `white_land`: pixels that are land however white (Antarctica's ice, `white_is_land`)."""
     land = ~(src >= cfg["source_sea_min"]).all(axis=0)
+    if white_land is not None:
+        land |= white_land
     # Drop the mixed pixels on the raster's own coastline too (one-pixel erosion).
     p = np.pad(land, 1, constant_values=False)
     h, w = land.shape
@@ -184,6 +204,21 @@ def grade(rgb: np.ndarray, land: np.ndarray, cfg: dict) -> tuple[np.ndarray, flo
     return rgb.astype(np.float32), pivot
 
 
+def even_polar_cap(rgb: np.ndarray, transform: Affine, from_lat: float) -> np.ndarray:
+    """The relief faded (smoothstep) to one even colour, the mean of the band, from `from_lat` to the tiles'
+    edge at 85.05 S. On the globe MapLibre stretches the tiles' last row over the polar cap, and every pixel
+    of a varied row became a streak to the pole (Antarctica, ADR 0016). Rows beyond the edge take the colour
+    too."""
+    lat = transform.f + (np.arange(rgb.shape[1]) + 0.5) * transform.e
+    band = (lat <= from_lat) & (lat >= -MERCATOR_MAX_LAT)
+    if not band.any():
+        return rgb
+    even = rgb[:, band, :].reshape(3, -1).mean(axis=1)[:, None, None]
+    t = np.clip((from_lat - lat) / (from_lat + MERCATOR_MAX_LAT), 0, 1)
+    w = (t * t * (3 - 2 * t)).astype(np.float32)[None, :, None]
+    return rgb * (1 - w) + even * w
+
+
 # ---------------------------------------------------------------- tiles and masks
 
 def lonlat_to_tile(lon: float, lat: float, z: int) -> tuple[float, float]:
@@ -198,7 +233,8 @@ def tile_range(bbox, z: int) -> tuple[int, int, int, int]:
     w, s, e, n = bbox
     x0, y0 = lonlat_to_tile(w, n, z)
     x1, y1 = lonlat_to_tile(e, s, z)
-    return int(x0), int(y0), int(math.ceil(x1) - 1), int(math.ceil(y1) - 1)
+    # At the world's edge (Antarctica's 85.05 S) rounding can reach a row past the last one.
+    return int(x0), max(0, int(y0)), int(math.ceil(x1) - 1), min(2 ** z - 1, int(math.ceil(y1) - 1))
 
 
 def mosaic_grid(bbox, z: int, tile_px: int):
@@ -365,8 +401,24 @@ def build(region: dict, zooms=None, preview_dir: Path | None = None,
     cfg = load_recipe(region)
     zooms = zooms or range(cfg["min_zoom"], cfg["max_zoom"] + 1)
     src, src_transform = read_source(region, cfg)
-    filled, src_land = fill_sea(src, cfg)
+    # Land layers beyond Natural Earth's land, painted as land (Antarctica's ice shelves, ADR 0016).
+    land_paths = LAND + [shp_path(i) for i in cfg.get("extra_land", [])]
+    white_land = None
+    if cfg.get("white_is_land"):
+        # Natural Earth II paints the ice shelves and much of the Antarctic Peninsula as white as its sea
+        # (252): only the vector land (with the shelves) tells them apart, else the sea fill smears the
+        # nearest ice sheet's colour over them (ADR 0016).
+        h, w = src.shape[1:]
+        west, north = src_transform * (0, 0)
+        east, south = src_transform * (w, h)
+        geoms = gpd.GeoSeries(pd.concat([gpd.read_file(q, bbox=(west, south, east, north)).geometry
+                                         for q in land_paths], ignore_index=True), crs="EPSG:4326")
+        white_land = rasterize(((g, 1) for g in geoms[~geoms.is_empty]), out_shape=(h, w),
+                               transform=src_transform, fill=0, dtype="uint8").astype(bool)
+    filled, src_land = fill_sea(src, cfg, white_land)
     graded, pivot = grade(filled, src_land, cfg)
+    if cfg.get("polar_cap_from_lat") is not None:
+        graded = even_polar_cap(graded, src_transform, cfg["polar_cap_from_lat"])
     pad = cfg["source_pad_deg"]
     parts = bbox_parts(region["bbox"])
     # Focus land, grown a little so the coast Natural Earth's land layer draws stays opaque where the
@@ -376,14 +428,17 @@ def build(region: dict, zooms=None, preview_dir: Path | None = None,
     if foc is not None:
         focus_geoms = gpd.GeoSeries([foc.buffer(cfg["edge_fade_focus_margin_deg"])], crs="EPSG:4326").to_crs("EPSG:3857")
     out = []
+    # An extent all the way round the globe has no west or east edge (Antarctica): nothing fades there.
+    round_globe = region["bbox"][0] == -180 and region["bbox"][2] == 180
     for i, part in enumerate(parts):
+        part = tiled(part)
         w, s, e, n = part
-        bounds = (max(-180.0, w - pad), s - pad, min(180.0, e + pad), n + pad)
-        land, lakes = read_polygons(LAND, bounds), read_polygons([LAKES], bounds)
+        bounds = (max(-180.0, w - pad), max(-90.0, s - pad), min(180.0, e + pad), min(90.0, n + pad))
+        land, lakes = read_polygons(land_paths, bounds), read_polygons([LAKES], bounds)
         # West of the meridian the strip's longitudes run on past 180; read them 360 degrees lower.
         transform = src_transform if i == 0 else Affine.translation(-360.0, 0) * src_transform
         # The outer sides of this part (west, south, east, north): not the 180th meridian between two parts.
-        sides = (i == 0, True, len(parts) == 1 or i == 1, True)
+        sides = (i == 0 and not round_globe, True, (len(parts) == 1 or i == 1) and not round_globe, True)
         fade = (sides, focus_geoms) if focus_geoms is not None else None
         for z in zooms:
             full = None
@@ -404,7 +459,7 @@ def build(region: dict, zooms=None, preview_dir: Path | None = None,
 
 
 def write_pmtiles(tiles: list, region: dict, info: dict, path: Path) -> None:
-    w, s, e, n = region["bbox"]
+    w, s, e, n = tiled(region["bbox"])
     if w > e:  # across the 180th meridian: PMTiles bounds cannot say so, so take every longitude
         centre = (w + e + 360) / 2
         w, e = -180.0, 180.0

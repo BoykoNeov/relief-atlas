@@ -3805,3 +3805,129 @@ sources:
     bytes: 947885
     sha256: bf5fb82b28fd0d63a771371f4f1da5fc0bef5fc6c402fb02f1c1d80020ab515f
     fetched: 2026-10-15
+
+  # Antarctica (region antarctica, ADR 0016). Natural Earth's ice shelves (painted as ice, not sea: its land
+  # layer stops at the grounding line) and its Antarctic claims (the panel's note on who claims a feature).
+  ne_10m_antarctic_ice_shelves:
+    name: Natural Earth 1:10m Antarctic ice shelves
+    licence: Public domain
+    version: "4.1.0"   # its VERSION.txt; Natural Earth has not updated these layers since
+    access: download
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_antarctic_ice_shelves_polys.zip
+    path: natural_earth/ne_10m_antarctic_ice_shelves_polys.zip
+    extract: true
+    bytes: 163651
+    sha256: 1d421d2487e2721a6e0aee8187e008c9bd8f0adbf4a5297b8503f7bf3c30b04d
+    fetched: 2026-10-15
+
+  ne_10m_antarctic_claims:
+    name: Natural Earth 1:10m Antarctic claims
+    licence: Public domain
+    version: "4.1.0"   # its VERSION.txt; Natural Earth has not updated these layers since
+    access: download
+    url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_antarctic_claims.zip
+    path: natural_earth/ne_10m_admin_0_antarctic_claims.zip
+    extract: true
+    bytes: 65840
+    sha256: 8336bea623dacc2b531246efa1358d9db9d5df97e2303e967191055db0ca6619
+    fetched: 2026-10-15
+
+  geonames_aq:
+    name: GeoNames country dump, Antarctica
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/AQ.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/AQ.zip
+    extract: true
+    bytes: 576792
+    sha256: 52096ccbc2c5d9f7865f913e71162d7d4c09ec9eb54532b452a180b70404225b
+    fetched: 2026-10-15
+
+  geonames_tf:
+    name: GeoNames country dump, French Southern Territories (Kerguelen, Crozet)
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/TF.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/TF.zip
+    extract: true
+    bytes: 60211
+    sha256: 72d40d530d04f8e828f0feb05ea3480b77b6f6d67064e0eef70cc81da941a7f4
+    fetched: 2026-10-15
+
+  geonames_hm:
+    name: GeoNames country dump, Heard Island and McDonald Islands
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/HM.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/HM.zip
+    extract: true
+    bytes: 10014
+    sha256: 76b9e449de9026c335843e8838d45b41312bfc720081db8cf5f99bd9b19c9760
+    fetched: 2026-10-15
+
+  geonames_bv:
+    name: GeoNames country dump, Bouvet Island
+    licence: CC BY 4.0
+    access: download
+    snapshot: true
+    url: https://download.geonames.org/export/dump/BV.zip
+    info: https://download.geonames.org/export/dump/readme.txt
+    path: geonames/BV.zip
+    extract: true
+    bytes: 7317
+    sha256: 1a700d2a163ab9fb308755e711b32a80f048b853827cc0650835c5ac2927cfb3
+    fetched: 2026-10-15
+
+  # Wikidata: most Antarctic mountains have no country statement, so items are asked for by area, whatever
+  # their country (`areas`, wikidata.py): Antarctica south of 60 S in four quarters, and boxes over the
+  # sub-Antarctic islands (Bouvet, the Prince Edward Islands, Crozet, Kerguelen, Heard and McDonald).
+  wikidata_peaks_antarctica:
+    name: Wikidata mountains, summits, volcanoes and nunataks in Antarctica and the sub-Antarctic islands
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_peaks
+    path: wikidata/antarctica/peaks.json
+    # As wikidata_peaks_africa, plus nunatak (Q194408): a rock peak standing out of the ice.
+    classes: [Q8502, Q207326, Q8072, Q169358, Q212057, Q1330974, Q1325302, Q194408]
+    areas: [[-180, -90, -90, -60], [-90, -90, 0, -60], [0, -90, 90, -60], [90, -90, 180, -60],
+            [3, -55, 4, -54], [37, -47.5, 38.5, -46.3], [49.5, -46.8, 52.6, -45.7], [68, -50.5, 71, -48],
+            [72, -53.5, 74.5, -52.5]]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 1845965
+    sha256: 67ab1b343ec0ffa1828f75017125bc494dba82cd291e9b7bfa09d33cd0ffcda3
+    fetched: 2026-10-15
+
+  wikidata_rivers_antarctica:
+    name: Wikidata rivers drawn on the Antarctica map, and their tributaries
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_rivers
+    path: wikidata/antarctica/rivers.json
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 989
+    sha256: 8466f73d92ee5c6ced82e75757b5ab0ad8a8d50b29d8026e78134ea63d019c94
+    fetched: 2026-10-15
+
+  wikidata_terrain_antarctica:
+    name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Antarctica
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_terrain
+    path: wikidata/antarctica/terrain.json
+    classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003, Q935277]   # as South America's
+    areas: [[-180, -90, -90, -60], [-90, -90, 0, -60], [0, -90, 90, -60], [90, -90, 180, -60],
+            [3, -55, 4, -54], [37, -47.5, 38.5, -46.3], [49.5, -46.8, 52.6, -45.7], [68, -50.5, 71, -48],
+            [72, -53.5, 74.5, -52.5]]
+    label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
+    bytes: 65439
+    sha256: 1c21e6bf18c767e2f907445a81ffa20a7c34a7ced1eedcfca5d55c7464ab40e0
+    fetched: 2026-10-15

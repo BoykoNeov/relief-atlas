@@ -56,7 +56,7 @@ import pandas as pd
 import shapely
 import yaml
 
-from pipeline.config import INTERIM, OUT, RAW, load_region, read_in_bbox
+from pipeline.config import INTERIM, OUT, RAW, drawable_point, load_region, read_in_bbox
 from pipeline.features.ids import ID_FILE, assign_linked, read_ids
 
 MANIFEST = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
@@ -70,10 +70,12 @@ GEONAMES_COLS = ["geonameid", "name", "asciiname", "alternatenames", "lat", "lon
 # Mount Cameroon and Teide are volcanoes in GeoNames, and their Wikidata items link to those records.
 # CONE (volcanic cone) added in ADR 0012 stage 2: GeoNames files Lanín, Llaima, Villarrica, Láscar and
 # Ol Doinyo Lengai as cones, and the Wikidata items linked to them were skipped as not peaks.
+# A region's `extra_codes` adds codes for that map only: Antarctica's nunataks (NTK, ADR 0016), which
+# Greenland and Norway also have, on maps reviewed without them.
 PEAK_CODES = {"PK", "MT", "VLC", "CONE"}
 VOLCANO_CLASSES = ["Q8072", "Q169358", "Q212057", "Q1330974", "Q1325302"]  # manifest wikidata_peaks_africa
-KIND = {"PK": "peak", "MT": "mountain", "VLC": "volcano", "CONE": "volcano", "Q8502": "mountain", "Q207326": "summit",
-        **{q: "volcano" for q in VOLCANO_CLASSES}}
+KIND = {"PK": "peak", "MT": "mountain", "VLC": "volcano", "CONE": "volcano", "NTK": "nunatak", "Q8502": "mountain",
+        "Q207326": "summit", "Q194408": "nunatak", **{q: "volcano" for q in VOLCANO_CLASSES}}
 NO_DEM = -9999  # GeoNames: no model value
 
 # Heights, in the order the display rule prefers them (ADR 0007).
@@ -242,10 +244,10 @@ class Groups:
 
 
 def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dict,
-          near=lambda xy: True) -> tuple[list[dict], dict]:
+          near=lambda xy: True, codes=PEAK_CODES) -> tuple[list[dict], dict]:
     """Merge the three sources into peak records. Returns (peaks, stats). `near([[lon, lat], ...])`:
-    whether any of the points lies near the region's ranges."""
-    peaks_gn = gn[gn["fcode"].isin(PEAK_CODES) | gn.index.isin(overrides.get("is_a_peak", set()))]
+    whether any of the points lies near the region's ranges. `codes`: GeoNames' codes for a peak."""
+    peaks_gn = gn[gn["fcode"].isin(codes) | gn.index.isin(overrides.get("is_a_peak", set()))]
     wd_by = {it["qid"]: it for it in wd}
     ne_by = {int(r.ne_id): r for r in ne.itertuples()}
     stats = {"wikidata_not_peak": 0}
@@ -603,6 +605,14 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         parent = {m["id"]: m["parent"] for m in json.load(f)["features"]}
     # The region's top ranges (one, or Africa and the island groups): their union is the area peaks are kept in.
     root = shapely.union_all(outlines.loc[[i for i in outlines.index if parent[i] not in outlines.index]].geometry.values)
+    if cfg.get("keep") == "focus":
+        # Peaks anywhere on the focus land, not only in the ranges (Antarctica: Natural Earth's few range
+        # outlines leave most of it out; ADR 0016).
+        from pipeline.features.focus import focus  # here: focus.py imports this module
+
+        root = shapely.union_all([root, focus(region)])
+    elif cfg.get("keep"):
+        raise ValueError(f"peaks: keep must be 'focus', not {cfg['keep']!r}")
 
     shapely.prepare(root)
     gn = read_geonames(gn_srcs)
@@ -611,7 +621,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     ne = ne[shapely.dwithin(root, ne.geometry.values, REACH_DEG)]
     overrides = read_overrides(overrides_file)
     near = lambda xy: bool(shapely.dwithin(root, shapely.points(xy), REACH_DEG).any())  # noqa: E731
-    recs, stats = merge(gn, wd, ne, overrides, near)
+    recs, stats = merge(gn, wd, ne, overrides, near, PEAK_CODES | set(cfg.get("extra_codes", [])))
 
     pts = gpd.GeoSeries([shapely.Point(r["coord"]) for r in recs], crs="EPSG:4326")
     inside = pts.within(root).values
@@ -705,6 +715,8 @@ def map_index(index: dict) -> dict:
     listed = {i for r in index["ranges"].values() for i in r["highest_peaks"]}
     points = []
     for p in index["peaks"]:
+        if not drawable_point(*p["coord"]):
+            continue  # beyond the map's edge at 85.05 S (Antarctica, ADR 0016); still in the panel's lists
         h = p["facts"].get("height_m")
         g, w = p["source_ids"]["geonames"], p["source_ids"]["wikidata"]
         ref = None if p["name"] else f"GeoNames {g}" if g else f"Wikidata {w}" if w else "no source name"

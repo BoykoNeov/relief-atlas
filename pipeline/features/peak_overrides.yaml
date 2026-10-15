@@ -16,6 +16,11 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Antarctica, first build (ADR 0016): the continent's highest point, listed twice at its top.
+  - keys: [geonames:6630324, ne:1159105413]
+    why: >-
+      Mount Vinson (4,892 m; GeoNames and Wikidata) and Natural Earth's "Vinson Massif" point at the same
+      height, 0.4 km away.
   # North America, peaks drawn away from their summit (ADR 0014, stage 13)
   - keys: [wikidata:Q1587016, geonames:5759253]
     why: >-
@@ -20295,6 +20300,14 @@ not_a_peak:
   - key: wikidata:Q49040496
     why: >-
       Jupiter Hills' item; dropped with its record (owner's decision, 2026-10-15).
+  # Antarctica, first build (ADR 0016): GeoNames records of whole ranges, filed as mountains (MT) at their
+  # highest summit's height, which listed them among their own five highest peaks.
+  - key: geonames:6626925
+    why: >-
+      "Transantarctic Mountains", the range, at Mount Kirkpatrick's height (4,528 m), 2 km from its summit.
+  - key: geonames:6622071
+    why: >-
+      "Napier Mountains", the range, at Mount Elkins' height (2,300 m).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,

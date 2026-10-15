@@ -78,6 +78,29 @@ plain or plateau more than a sliver of which lies there gets the note, by the ru
 - No range, river or plain or plateau lies on any of them (2026-10-14), so no panel shows these notes yet.
 - These places may appear in quizzes.
 
+## Antarctica
+
+Decided by the owner, 2026-10-15 (ADR 0016): south of 60° S, the Antarctic Treaty's limit, a feature's
+"Countries" line says "Antarctica", whatever its sources say, and the panel notes who claims the land it
+lies in and that the Treaty sets claims aside. The claims are Natural Earth's official Antarctic claims
+(Argentina, Australia, Chile, France, New Zealand, Norway, the United Kingdom); its historic German and
+unofficial Brazilian ones are left out. The note has three forms (`antarctic_claims` in
+`pipeline/features/naming.py`):
+
+- "Claimed by Chile and the United Kingdom." (every claimant whose sector more than a sliver of the
+  feature lies in; Argentina's, Chile's and the United Kingdom's overlap on the Peninsula),
+- "Claimed in part by New Zealand; the rest lies in Marie Byrd Land, which no country claims.",
+- "No country claims this part of Antarctica (Marie Byrd Land)." (90° W to 150° W, between the Chilean
+  and New Zealand sectors),
+
+each followed by "The Antarctic Treaty (1959) sets territorial claims aside: it neither recognises nor
+rejects them, and no new claim may be made." Antarctic place names differ by country (Argentina, Chile and
+the United Kingdom name the Peninsula's features each in their own way); the map shows the name its
+sources give in English, and other languages' names under "Other names". The sub-Antarctic islands north
+of 60° S are not claims: Bouvet Island is Norway's, the Prince Edward Islands South Africa's, Crozet and
+Kerguelen France's, Heard and McDonald Australia's, and their Countries line says so. Antarctic features
+may appear in quizzes.
+
 ## Not yet decided
 
 Other contested names (seas such as the Sea of Japan or the Persian Gulf, disputed regions) have no entry

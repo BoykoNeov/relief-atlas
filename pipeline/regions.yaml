@@ -539,3 +539,82 @@ regions:
     basemap:
       min_zoom: 1
       max_zoom: 6
+
+  # Antarctica, one map (ADR 0016), with the sub-Antarctic islands (owner's choice, 2026-10-15). GMBA has no
+  # Antarctica: its ranges are Natural Earth's outlines (`ne_ranges`, owner's choice), the islands' GMBA's.
+  # The map ends at 85.05 S, where Web Mercator does; the data go on to the pole (config.drawable).
+  antarctica:
+    name: Antarctica
+    top_name: Antarctica and the sub-Antarctic islands
+    top_note: >
+      Groups the mountains of Antarctica with those of the sub-Antarctic islands: Bouvet Island, the Prince
+      Edward Islands, the Crozet and Kerguelen Islands, and Heard and McDonald Islands. The mountain inventory
+      used on the other maps (GMBA v2) does not cover Antarctica, so its ranges are Natural Earth's outlines:
+      rough, few, and with only the best-known sub-ranges. The map cannot show the land south of 85° S, which
+      includes the South Pole and the far ends of the Transantarctic and Queen Maud Mountains; their peaks
+      and areas are still counted. South Georgia is on the South America map.
+    # The islands' groups: GMBA's Southern Indian Ocean Islands without Amsterdam Island (temperate, 38 S; on
+    # no map), and Bouvet Island, filed under the South Atlantic Islands.
+    gmba_root: [14280, 14277]
+    gmba_exclude: [14284]
+    ne_ranges:
+      source: ne_10m_regions_polys
+    # The opening view frames the mainland's ranges; the island groups frame themselves when picked.
+    top_frame: ne_ranges
+    # Equal-area measure for this map: EASE-Grid 2.0 South. The global EPSG:6933 the other maps use reads
+    # the Polar Plateau 0.6% large (6,273,116 km², the geodesic area being 6,237,874; 6932 gives 6,235,941).
+    equal_area: EPSG:6932
+    mountains:
+      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa; for the islands only (ne_ranges are not simplified)
+    focus:
+      countries: ne_10m_admin_0_countries
+      continent: Antarctica
+      # The floating ice shelves (Ross, Ronne, Amery, Larsen...): Natural Earth's land stops at the grounding line.
+      layers: [ne_10m_antarctic_ice_shelves]
+      # Bouvet Island (Norway), the Prince Edward Islands (South Africa), Crozet, Kerguelen (France), Heard and
+      # McDonald (Australia): the land under their ranges, not their countries (Norway's and South Africa's
+      # mainland, France's Scattered Islands near Madagascar).
+      islands: [14277, 14278, 14281, 14282, 14283]
+    bbox: [-180.0, -90.0, 180.0, -44.0]   # every longitude; the Crozet Islands 45.9 S, the Prince Edward Islands 46.6 S
+    peaks:
+      geonames: [geonames_aq, geonames_tf, geonames_hm, geonames_bv, geonames_za]
+      wikidata: wikidata_peaks_antarctica
+      natural_earth: ne_10m_elevation_points
+      # GeoNames' nunatak (NTK): a rock peak standing out of the ice, as Wikidata's nunatak class.
+      extra_codes: [NTK]
+      # Natural Earth's few range outlines leave most of Antarctica out (the whole Antarctic Peninsula, Ross
+      # Island with Mount Erebus, Marie Byrd Land's volcanoes), so peaks are kept on all of the focus land.
+      keep: focus
+      note: >
+        Peaks in Antarctica have not been checked by hand yet: a peak may appear twice, and some may be drawn
+        away from their summit. Peaks outside the few range outlines are drawn but counted in no range.
+    rivers:
+      natural_earth: ne_10m_rivers
+      wikidata: wikidata_rivers_antarctica
+      zoom_shift: 2
+      note: >
+        Antarctica has almost no rivers (the Onyx, in the Dry Valleys, flows a few weeks a year); none is drawn.
+    terrain:
+      natural_earth: ne_10m_regions_polys
+      playas: ne_10m_playas
+      wikidata: wikidata_terrain_antarctica
+      min_wikipedias: 1
+      note: >
+        Plains, plateaus and ice domes in Antarctica have not been checked by hand yet. A feature shown only by
+        its location needs an article in at least one Wikipedia.
+    basemap:
+      min_zoom: 1
+      max_zoom: 6
+      # The ice shelves are painted as ice, from the source raster, not as sea.
+      extra_land: [ne_10m_antarctic_ice_shelves]
+      # Natural Earth II paints the shelves and parts of the Peninsula as white as its sea: inside the vector
+      # land they are ice, not sea to fill (basemap.py).
+      white_is_land: true
+      # Natural Earth II's ice is bluish white (about 231, 234, 245): green above red, so the olive shift
+      # turned it cream, and the desert warming, for pale land, made it sand. Neither is used on this map
+      # (the islands' little vegetation keeps its source colour).
+      olive: {weight: 0, multiply: [1.0, 0.97, 0.80], add: [14, 4, 0], ramp: 6}
+      desert: {colour: "#E9CDA6", max_weight: 0, from_luminance: 170}
+      # On the globe MapLibre stretches the tiles' last row (85.05 S) over the polar cap: the relief fades to
+      # one even ice colour from here, or every pixel of that row became a streak to the pole (basemap.py).
+      polar_cap_from_lat: -84.5   # Mount Kirkpatrick, 84.3 S, keeps its relief

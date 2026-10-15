@@ -59,7 +59,7 @@ import shapely
 import yaml
 from shapely.geometry import mapping
 
-from pipeline.config import OUT, REGIONS, bbox_shape, in_bbox, load_region, read_in_bbox
+from pipeline.config import OUT, REGIONS, bbox_shape, drawable, drawable_point, in_bbox, load_region, read_in_bbox
 from pipeline.features import naming
 from pipeline.features.display import label_point
 from pipeline.features.focus import focus
@@ -110,17 +110,17 @@ def text(v) -> str | None:
     return v if isinstance(v, str) and v else None
 
 
-def read_natural_earth(src: dict, bbox, source: str, extent=None) -> gpd.GeoDataFrame:
+def read_natural_earth(src: dict, bbox, source: str, extent=None, equal_area: str = EQUAL_AREA) -> gpd.GeoDataFrame:
     """Terrain polygons touching `bbox`, with the share of their area inside `extent` (default: the
     bbox) and their `source` (manifest ID). Field names are upper-cased: the playas layer spells
-    them in lower case."""
+    them in lower case. Areas in `equal_area` (the region's, gmba.py)."""
     ne = read_in_bbox(ne_path(src), bbox, encoding="utf-8")
     ne = ne.rename(columns={c: c.upper() for c in ne.columns if c != "geometry"})
     named = ne["NAME"].map(text).notna() | ne["WIKIDATAID"].map(text).notna()
     ne = ne[ne["FEATURECLA"].isin(NE_CLASSES) & named].reset_index(drop=True)
     ne["source"] = source
-    ea = ne.geometry.to_crs(EQUAL_AREA)
-    inside = gpd.GeoSeries(ne.geometry.intersection(bbox_shape(bbox) if extent is None else extent), crs=ne.crs).to_crs(EQUAL_AREA)
+    ea = ne.geometry.to_crs(equal_area)
+    inside = gpd.GeoSeries(ne.geometry.intersection(bbox_shape(bbox) if extent is None else extent), crs=ne.crs).to_crs(equal_area)
     ne["area_km2"] = ea.area / 1e6
     ne["inside"] = inside.area / ea.area
     return ne
@@ -175,7 +175,8 @@ def outlined(region: dict, sources: dict, overrides: dict) -> gpd.GeoDataFrame:
     """Every outline the region draws, from each of its NE_LAYERS."""
     ids = [region["terrain"][k] for k in NE_LAYERS if k in region["terrain"]]
     land = focus(region)
-    ne = gpd.pd.concat([read_natural_earth(sources[i], region["bbox"], i, land) for i in ids], ignore_index=True)
+    ea = region.get("equal_area", EQUAL_AREA)
+    ne = gpd.pd.concat([read_natural_earth(sources[i], region["bbox"], i, land, ea) for i in ids], ignore_index=True)
     # Reviewed corrections of Natural Earth's Wikidata links.
     fixes = [overrides["wikidata"].get(ne_key(r)) for r in ne.itertuples()]
     ne["WIKIDATAID"] = [f["wikidata"] if f else q for f, q in zip(fixes, ne["WIKIDATAID"])]
@@ -369,16 +370,19 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "type": kind, "name": (rename or {}).get("name") or capitalised(label(it) or text(row.NAME_EN) or text(row.NAME)),
             "names": {**names, **(it.get("labels") or {})},
             "outline": geom, "outline_source": row.source, "background": q in BACKGROUND,
-            # Label inside the part of the outline on the map (only ~27% of the Sahara is).
-            "label": label_point(geom.intersection(bbox_shape(bbox))),
+            # Label inside the part of the outline on the map (only ~27% of the Sahara is; the Polar Plateau
+            # reaches the pole, past the map's edge at 85.05 S).
+            "label": label_point(drawable(geom.intersection(bbox_shape(bbox)))),
             "facts": {"mapped_area_km2": [{"value": round(row.area_km2), "source": "computed",
-                                           "note": f"whole Natural Earth outline, equal-area {EQUAL_AREA}"}],
+                                           "note": f"whole Natural Earth outline, equal-area "
+                                                   f"{region.get('equal_area', EQUAL_AREA)}"}],
                       **facts(it)},
             "inside": round(float(row.inside), 2),
             "it": it, "type_fix": fix,
         })
     drawn = {k[1] for f in feats for k in f["keys"] if k[0] == "wikidata"}
     too_few = []  # points left out by min_wikipedias alone, for the stats
+    beyond = []  # points south of the map's edge at 85.05 S (Antarctica), for the stats
 
     for q, it in items.items():
         keys = [("wikidata", q)]
@@ -396,6 +400,9 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             continue
         if min_wp and real_wikipedias(it) < min_wp:
             too_few.append(q)
+            continue
+        if not drawable_point(*coord):
+            beyond.append(q)  # a point feature is its label: the map cannot put it there
             continue
         feats.append({
             "keys": keys, "wikidata": q, "ne_id": None, "geonames": (it.get("geonames") or [None])[0],
@@ -473,6 +480,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         if f["fact_fix"]:
             note.append(" ".join(f["fact_fix"]["public_note"].split()))
         note += local_word_notes(f["name"], words)
+        where = f["outline"] if f["outline"] is not None else shapely.Point(f["label"])
         index.append({
             "id": f["id"],
             "type": f["type"],
@@ -486,10 +494,11 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "label": f["label"],
             "min_zoom": f.get("min_zoom"),
             "facts": f["facts"],
-            "countries": naming.countries([country(q) for q in it.get("countries") or []],
-                                          f["outline"] if f["outline"] is not None else shapely.Point(f["label"])),
-            **({"claims": c} if (c := naming.claims(f["outline"] if f["outline"] is not None
-                                                     else shapely.Point(f["label"]))) else {}),
+            # South of 60 S the country is Antarctica, whatever Wikidata says, and the claims are noted
+            # (docs/naming.md, ADR 0016).
+            "countries": naming.antarctic_countries(where)
+                         or naming.countries([country(q) for q in it.get("countries") or []], where),
+            **({"claims": c} if (c := naming.claims(where) + naming.antarctic_claims(where)) else {}),
             "sitelinks": it.get("sitelinks", 0),
             "source_ids": {"wikidata": f["wikidata"], "ne": f["ne_id"], "geonames": f["geonames"]},
             "range": f["range"],
@@ -497,7 +506,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         })
         if f["outline"] is not None:
             features.append({"type": "Feature", "properties": {"id": f["id"], "background": f["background"]},
-                             "geometry": mapping(f["outline"])})
+                             "geometry": mapping(drawable(f["outline"]))})
 
     return {
         "region": region["id"],
@@ -516,7 +525,8 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         "stats": {"features": len(index), "outlined": len(features),
                   "points": len(index) - len(features), "also_ranges": sum(bool(f["range"]) for f in index),
                   **({"points_left_out_few_wikipedias": sorted(too_few, key=lambda q: int(q[1:]))}
-                     if min_wp else {})},
+                     if min_wp else {}),
+                  **({"points_beyond_map_edge": sorted(beyond, key=lambda q: int(q[1:]))} if beyond else {})},
         "features": index,
         "_geojson": {"type": "FeatureCollection", "features": features},
     }

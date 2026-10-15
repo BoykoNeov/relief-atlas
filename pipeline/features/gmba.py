@@ -40,9 +40,9 @@ import pyogrio
 import shapely
 import yaml
 
-from pipeline.config import INTERIM, OUT, RAW, load_region
-from pipeline.features import display, gmba_check, naming
-from pipeline.features.ids import ID_FILE, assign_ids
+from pipeline.config import INTERIM, OUT, RAW, drawable, load_region
+from pipeline.features import display, gmba_check, naming, ne_ranges
+from pipeline.features.ids import ID_FILE, assign_ids, assign_linked
 
 SHP = RAW / "gmba" / "GMBA_Inventory_v2.0_standard" / "GMBA_Inventory_v2.0_standard.shp"
 MANIFEST_ID = "gmba_v2_standard"
@@ -138,9 +138,19 @@ def text(v) -> str | None:
 
 def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict, gpd.GeoDataFrame]:
     """Return (index, outlines) for a region. Assigns internal IDs in `id_file`."""
+    from pipeline.features.focus import focus  # here: focus.py imports this module
+
     tops = roots(region)
-    if (stray := set(region.get("top_frame", [])) - set(tops)) or (region.get("top_frame") and len(tops) == 1):
-        raise ValueError(f"top_frame must name some of several gmba_root IDs: {sorted(stray) or region['top_frame']}")
+    equal_area = region.get("equal_area", EQUAL_AREA)
+    # Natural Earth's ranges where GMBA has none (Antarctica, ne_ranges.py), keyed beside GMBA's IDs by
+    # minus their first NE_ID. Their tops are roots too.
+    ner = ne_ranges.read(region, focus(region), equal_area) if region.get("ne_ranges") else []
+    ne_by = {r.key: r for r in ner}
+    ne_tops = [r.key for r in ner if r.parent is None]
+    frame = region.get("top_frame")
+    frame = ne_tops if frame == "ne_ranges" else frame or []
+    if (stray := set(frame) - set(tops + ne_tops)) or (frame and len(tops + ne_tops) == 1):
+        raise ValueError(f"top_frame must name some of several gmba_root IDs: {sorted(stray) or frame}")
     attrs = read_attributes(shp)
     inside = subtree(attrs, tops)
     excluded = [int(g) for g in region.get("gmba_exclude", [])]
@@ -156,22 +166,27 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
         raise ValueError("hierarchy check failed:\n  " + "\n  ".join(problems))
     cut_from = cut_excluded(attrs, outlines, excluded, shp) if excluded else {}
 
-    area = outlines.to_crs(EQUAL_AREA).area / 1e6
+    area = (outlines.to_crs(equal_area).area / 1e6).to_dict() | {k: r.area_km2 for k, r in ne_by.items()}
     ids = assign_ids("gmba", rows["gmba_id"], id_file)
     internal = {g: ids[str(g)] for g in rows["gmba_id"]}
+    if ner:
+        linked = assign_linked([[("natural_earth", str(i)) for i in r.ne_ids] for r in ner], id_file)
+        internal |= {r.key: i for r, i in zip(ner, linked)}
     in_region = set(inside["gmba_id"])
 
     children: dict[int, list[int]] = {g: [] for g in rows["gmba_id"]}
     for g, parent in zip(rows["gmba_id"], rows["parent_id"]):
         if pd.notna(parent) and int(parent) in children:
             children[int(parent)].append(g)
+    children |= {r.key: [ner[c].key for c in r.children] for r in ner}
 
     def by_size(gs):
         return sorted(gs, key=lambda g: (-area.get(g, 0.0), g))
 
-    geoms = outlines.geometry.to_dict()
+    geoms = outlines.geometry.to_dict() | {k: r.geometry for k, r in ne_by.items()}
     unnamed = {g for g, kind in zip(inside["gmba_id"], inside["Feature"]) if SUPPORT.get(kind) == "unnamed"}
-    groups = [by_size(tops)] + [by_size(children[g]) for g in inside["gmba_id"] if children[g]]
+    groups = ([by_size(tops + ne_tops)] + [by_size(children[g]) for g in inside["gmba_id"] if children[g]]
+              + [by_size(children[r.key]) for r in ner if r.children])
     fill = display.sibling_colours(groups, geoms, unnamed)
 
     features = []
@@ -182,7 +197,7 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             without = f" without {cut_from[g]}" if g in cut_from else ""
             facts["mapped_area_km2"] = [
                 {"value": round(float(area[g]), 1), "source": "computed",
-                 "note": f"GMBA v2 outline{without}, equal-area {EQUAL_AREA}"},
+                 "note": f"GMBA v2 outline{without}, equal-area {equal_area}"},
                 {"value": round(float(r.Area), 1), "source": "gmba_v2", "note": "GMBA Area field"},
             ]
         features.append({
@@ -199,8 +214,8 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "in_region": g in in_region,
             # Ancestors list only the children that lie in this region.
             "children_complete": g in in_region,
-            "countries": naming.countries([c.strip() for c in r.CountryISO.split(",")] if text(r.CountryISO) else [],
-                                          geoms.get(g)),
+            "countries": naming.countries([c.strip() for c in r.CountryISO.split(",")] if text(r.CountryISO)
+                                          else naming.GMBA_COUNTRIES.get(int(g), []), geoms.get(g)),
             # Ancestors get none: GMBA's Atlantic Ocean group, above the Falklands, is on the Africa map too.
             **({"claims": c} if g in in_region and (c := naming.claims(geoms.get(g))) else {}),
             "facts": facts,
@@ -213,25 +228,52 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
                 "line": None if g in unnamed or r.Feature in display.NO_LINE_KINDS else display.label_line(geoms[g]),
             }
 
+    for r in ner:
+        geom = drawable(r.geometry)
+        features.append({
+            "id": internal[r.key],
+            "type": "mountain_range",
+            "name": r.name,
+            "names": r.names,
+            "local_names": None,
+            "gmba_kind": None,
+            "support": None,
+            "level": 2 if r.parent is None else 3,
+            "parent": None if r.parent is None else internal[ner[r.parent].key],
+            "children": [internal[c] for c in by_size(children[r.key])],
+            "in_region": True,
+            "children_complete": True,
+            "countries": naming.antarctic_countries(r.geometry),
+            **({"claims": c} if (c := naming.antarctic_claims(r.geometry)) else {}),
+            "facts": {"mapped_area_km2": [{"value": round(r.area_km2, 1), "source": "computed",
+                                           "note": f"Natural Earth outline, equal-area {equal_area}"}]},
+            "source_ids": {"gmba": None, "natural_earth": r.ne_ids, "wikidata": r.wikidata},
+            # Drawn, and so labelled, only where the map can draw (config.drawable).
+            "display": {"fill": fill[r.key], "label": display.label_point(geom), "line": display.label_line(geom)},
+        })
+
     # Several top ranges get a top entry for the region: no outline, no source, only a grouping. One top
     # range is the top itself; a `top_note` then goes on it, saying what the map holds (North America,
     # ADR 0014).
-    root = internal[tops[0]]
-    if len(tops) == 1 and region.get("top_note"):
+    all_tops = tops + ne_tops
+    root = internal[all_tops[0]]
+    if len(all_tops) == 1 and region.get("top_note"):
         next(f for f in features if f["id"] == root)["note"] = " ".join(region["top_note"].split())
-    if len(tops) > 1:
+    if len(all_tops) > 1:
         root = region["id"]
+        top_ids = {internal[g] for g in all_tops}
         for f in features:
-            if f["source_ids"]["gmba"] in tops:
+            if f["id"] in top_ids:
                 f["parent"] = root
         features.insert(0, {
             "id": root, "type": "region", "name": region.get("top_name", region["name"]), "names": {},
             "local_names": None, "gmba_kind": None, "support": None, "level": 0, "parent": None,
-            "children": [internal[g] for g in by_size(tops)], "in_region": True, "children_complete": True,
+            "children": [internal[g] for g in by_size(all_tops)], "in_region": True, "children_complete": True,
             "countries": [], "facts": {}, "source_ids": {"gmba": None, "wikidata": None},
             "note": " ".join(region.get("top_note", "").split()),
-            # The roots the app frames the top entry on, where not all of them (Oceania, ADR 0015).
-            **({"frame": [internal[g] for g in by_size(frame)]} if (frame := region.get("top_frame")) else {}),
+            # The roots the app frames the top entry on, where not all of them (Oceania, ADR 0015; Antarctica's
+            # mainland, ADR 0016).
+            **({"frame": [internal[g] for g in by_size(frame)]} if frame else {}),
         })
 
     index = {
@@ -239,7 +281,7 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
         "name": region["name"],
         "bbox": region["bbox"],
         "root": root,
-        "sources": {"gmba": source_info()},
+        "sources": {"gmba": source_info(), **({"natural_earth": ne_source_info(region)} if ner else {})},
         "features": features,
     }
     names = rows.set_index("gmba_id")
@@ -260,6 +302,17 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     ).sort_values(["level", "gmba_id"])
     if tolerance:  # kept for peaks.py; write() puts them in data/interim
         geo["full_geometry"] = [geoms[g] for g in geo["gmba_id"]]
+    if ner:
+        # Natural Earth's outlines are drawn as they are (already coarse), cut where the map ends; the full
+        # ones, to the pole, go to peaks.py. Their `gmba_id` is minus their first NE_ID.
+        more = gpd.GeoDataFrame({"id": [internal[r.key] for r in ner], "gmba_id": [r.key for r in ner],
+                                 "level": [2 if r.parent is None else 3 for r in ner], "name": [r.name for r in ner],
+                                 "fill": [fill[r.key] for r in ner]},
+                                geometry=[shapely.set_precision(drawable(r.geometry), SIMPLE_GRID_DEG) for r in ner],
+                                crs="EPSG:4326")
+        if tolerance:
+            more["full_geometry"] = [r.geometry for r in ner]
+        geo = gpd.GeoDataFrame(pd.concat([geo, more], ignore_index=True), crs="EPSG:4326")
     return index, geo
 
 
@@ -283,6 +336,14 @@ def source_info() -> dict:
     with manifest.open(encoding="utf-8") as f:
         src = yaml.safe_load(f)["sources"][MANIFEST_ID]
     return {"manifest_id": MANIFEST_ID, "version": src["version"], "sha256": src["sha256"]}
+
+
+def ne_source_info(region: dict) -> dict:
+    sid = region["ne_ranges"]["source"]
+    manifest = Path(__file__).resolve().parents[1] / "sources" / "manifest.yaml"
+    with manifest.open(encoding="utf-8") as f:
+        src = yaml.safe_load(f)["sources"][sid]
+    return {"manifest_id": sid, "version": src["version"], "sha256": src["sha256"]}
 
 
 def write(index: dict, geo: gpd.GeoDataFrame, out_dir: Path, interim_dir: Path | None = None) -> None:

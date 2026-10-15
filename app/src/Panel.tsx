@@ -203,8 +203,19 @@ export function Panel({ region, selected, onPick }: Props) {
         ) : (
           <>
             {f.note && <p>{f.note}</p>}
-            Outline from GMBA Mountain Inventory v2 (ID {f.source_ids.gmba}). GMBA draws range borders along
-            rivers and valleys, which can differ from textbook maps. Mapped area is computed from the outline.
+            {f.source_ids.natural_earth ? (
+              <>
+                Rough outline from Natural Earth (ID {f.source_ids.natural_earth.join(", ")}): the GMBA mountain
+                inventory used on the other maps does not cover Antarctica. Natural Earth outlines only
+                a few named parts of a range, so its sub-ranges do not fill it. The map ends at 85° S; mapped area
+                is computed from the whole outline.
+              </>
+            ) : (
+              <>
+                Outline from GMBA Mountain Inventory v2 (ID {f.source_ids.gmba}). GMBA draws range borders along
+                rivers and valleys, which can differ from textbook maps. Mapped area is computed from the outline.
+              </>
+            )}
           </>
         )}
         {f.source_ids.wikidata && (

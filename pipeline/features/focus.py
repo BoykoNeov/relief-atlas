@@ -21,6 +21,8 @@ Levant. A region with `focus` in pipeline/regions.yaml is instead about:
   - the land under its `islands` GMBA ranges (islands Natural Earth files under another
     continent or the open ocean: the Canaries under Spain, Réunion under France, Mauritius under
     "Seven seas"),
+  - the polygons of its `layers`, whole (manifest IDs: Antarctica's ice shelves, which float beyond
+    the land Natural Earth's countries and land layers draw; ADR 0016),
   - minus every piece of land touching the outlines of its `exclude` GMBA ranges (Asia leaves
     New Guinea, which Natural Earth partly lists under Asia as Indonesian, for an Oceania map).
 Rivers and terrain outlines are chosen by this land (rivers.py, terrain.py), and the map washes
@@ -81,6 +83,8 @@ def build_focus(region: dict):
     parts = [continent, *shapely.make_valid(countries[countries["ADMIN"].isin(cfg.get("also", []))].geometry.values)]
     for prov in _as_list(cfg.get("provinces")):
         parts.append(provinces(prov))
+    for layer in cfg.get("layers", []):
+        parts.append(layer_land(layer))
     if cfg.get("islands"):
         islands = shapely.union_all(read_outlines(cfg["islands"]).geometry.values)
         near = islands.buffer(ISLAND_REACH_DEG)
@@ -103,6 +107,13 @@ def clipped(geom, clip):
 
 def _as_list(v) -> list:
     return [] if v is None else v if isinstance(v, list) else [v]
+
+
+def layer_land(source: str):
+    """Every polygon of one Natural Earth layer (a manifest ID), as one shape."""
+    z = raw_file(manifest()[source])
+    g = pyogrio.read_dataframe(z.with_suffix("") / (z.stem + ".shp"), columns=[])
+    return shapely.union_all(shapely.make_valid(g.geometry.values))
 
 
 def provinces(prov: dict):

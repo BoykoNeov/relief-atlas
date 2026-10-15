@@ -191,7 +191,8 @@ h2 {
   padding: 12px 4px;
 }
 
-/* The continents, two rows of three (ADR 0015): the 1px gaps show the line colour between buttons. */
+/* The continents, rows of three (ADR 0015): the 1px gaps show the line colour between buttons. A last button
+   alone in its row (Antarctica, ADR 0016) takes the whole row. */
 .region-switch {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -212,6 +213,10 @@ h2 {
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
+}
+
+.region-switch .option:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
 }
 
 .region-switch .option:hover {
