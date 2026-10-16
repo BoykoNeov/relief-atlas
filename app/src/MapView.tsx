@@ -57,6 +57,16 @@ const PEAK_HALO = "rgba(252,248,238,0.9)";
 const RIVER = "#3F84B0";
 const RIVER_SELECTED = "#173F5A";
 const RIVER_CASING = "rgba(252,248,238,0.75)";
+// Quiz feedback (ADR 0017): blue for the range asked for, orange for one clicked by mistake; never
+// red and green, and always with an icon and text in the panel (CLAUDE.md).
+const QUIZ_RIGHT = "#1E5476";
+const QUIZ_WRONG = "#C8641E";
+// In quiz mode every range of the set gets the same tint: it shows where the ranges are without the
+// colours that tell them apart. A click this near one range, and no other, counts as on it (GMBA's
+// groups are many small pieces).
+const QUIZ_TINT = "#5A4632";
+const QUIZ_FILL = 0.45;
+const QUIZ_HIT = 6; // px
 // Plains, plateaus and deserts have no agreed boundaries (CLAUDE.md): their Natural Earth outlines
 // are drawn as a blurred edge, never a crisp line.
 const TERRAIN_EDGE = "#7a5a36";
@@ -138,6 +148,16 @@ interface Props {
   colour: boolean; // colour and label the drawn sub-ranges
   zoom: boolean; // frame each newly picked feature; off leaves the view where the user put it
   onPick: (id: string) => void;
+  /** Quiz mode (ADR 0017): no names or tooltips, a click picks a drawn range only, and the answered
+   * question's ranges are outlined. Null when exploring. */
+  quiz: QuizMarks | null;
+}
+
+export interface QuizMarks {
+  /** The range asked for, once the question is answered. */
+  right: string | null;
+  /** The range clicked by mistake. */
+  wrong: string | null;
 }
 
 const idIn = (ids: string[]): FilterSpecification => ["in", ["get", "id"], ["literal", ids]];
@@ -207,6 +227,10 @@ function style(region: Region): StyleSpecification {
       { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)" } },
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
+      { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3 } },
+      { id: "quiz-right-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.3 } },
+      { id: "quiz-wrong-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_WRONG, "line-width": 2.6 } },
+      { id: "quiz-right-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
       // Rivers from the zoom the pipeline gives them (min_zoom; 0 for every river in a region without
       // `zoom_shift`). The hit layer is a wide invisible line, so rivers are easy to click.
       // A light edge under each river keeps it apart from blue range fills and outlines.
@@ -487,6 +511,11 @@ function rangeName(f: Feature, at: [number, number], size: number, zoomStep: num
   return stretch ? line(stretch, properties) : point(at, properties);
 }
 const RIVER_LAYERS = ["rivers-casing", "rivers", "rivers-hit"];
+// Every name on the map, hidden in quiz mode: any of them could give an answer away (a peak's name
+// inside a range, a desert's beside it).
+const NAME_LAYERS = [
+  ...LABEL_LAYERS, "terrain-background-labels", "peak-names", "peak-label", "river-label",
+];
 
 /** Whether a plain, plateau or desert has its name on the map: always when selected or a background
  * region, else from the zoom the pipeline chose (min_zoom). */
@@ -608,11 +637,14 @@ function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, GlobeFi
   }
 }
 
-export function MapView({ region, current, selected, colour, zoom, onPick }: Props) {
+export function MapView({ region, current, selected, colour, zoom, onPick, quiz }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibre | null>(null);
   const pick = useRef(onPick);
   pick.current = onPick;
+  const quizOn = !!quiz;
+  const quizzing = useRef(quizOn); // read by the map's event handlers
+  quizzing.current = quizOn;
   // Read by the framing effects below, not a dependency of them: flipping the switch alone does
   // not move the map, only the next pick does.
   const framing = useRef(zoom);
@@ -701,13 +733,25 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
       const box: [[number, number], [number, number]] = [[x - LABEL_HIT, y - LABEL_HIT], [x + LABEL_HIT, y + LABEL_HIT]];
       return map.queryRenderedFeatures(box, { layers: LABEL_LAYERS })[0];
     };
+    // In quiz mode only a drawn range counts: no names are shown, and a river must not take the click.
+    const quizAt = (e: MapLayerMouseEvent) => {
+      const on = map.queryRenderedFeatures(e.point, { layers: ["ranges-hit"] })[0];
+      if (on) return on.properties?.id as string;
+      const { x, y } = e.point;
+      const box: [[number, number], [number, number]] = [[x - QUIZ_HIT, y - QUIZ_HIT], [x + QUIZ_HIT, y + QUIZ_HIT]];
+      const near = new Set(map.queryRenderedFeatures(box, { layers: ["ranges-hit"] }).map((f) => String(f.properties?.id)));
+      return near.size === 1 ? [...near][0] : undefined;
+    };
     const pickAt = (e: MapLayerMouseEvent) => {
+      if (quizzing.current) return quizAt(e);
       const hit = labelAt(e) ?? map.queryRenderedFeatures(e.point, { layers: ["rivers-hit", "ranges-hit", "terrain-hit"] })[0];
       return hit?.properties?.id as string | undefined;
     };
     const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 8, className: "peak-tip" });
+    // Tooltips name things: none in quiz mode.
     map.on("mousemove", "peaks", (e: MapLayerMouseEvent) => {
       const f = e.features?.[0];
+      if (quizzing.current) return void tip.remove();
       if (!f || f.geometry.type !== "Point") return;
       tip.setLngLat(f.geometry.coordinates as [number, number]).setText(String(f.properties?.tip)).addTo(map);
     });
@@ -715,13 +759,13 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     // A name on the map says what it is: no river or outline tooltip over it.
     map.on("mousemove", "rivers-hit", (e: MapLayerMouseEvent) => {
       const r = region.riverById.get(String(e.features?.[0]?.properties?.id));
-      if (r && !labelAt(e)) tip.setLngLat(e.lngLat).setText(r.name).addTo(map);
+      if (r && !labelAt(e) && !quizzing.current) tip.setLngLat(e.lngLat).setText(r.name).addTo(map);
       else tip.remove();
     });
     map.on("mouseleave", "rivers-hit", () => tip.remove());
     map.on("mousemove", "terrain-hit", (e: MapLayerMouseEvent) => {
       const t = region.terrainById.get(String(e.features?.[0]?.properties?.id));
-      if (t && !riverAt(e) && !labelAt(e)) tip.setLngLat(e.lngLat).setText(t.name).addTo(map);
+      if (t && !riverAt(e) && !labelAt(e) && !quizzing.current) tip.setLngLat(e.lngLat).setText(t.name).addTo(map);
       else if (!riverAt(e)) tip.remove();
     });
     map.on("mouseleave", "terrain-hit", () => tip.remove());
@@ -754,12 +798,29 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     map.setFilter("ranges-line", idIn(shown));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
     map.setFilter("selected-line", idIn(leaf));
-    map.setFilter("ranges-fill", idIn(colour ? shown : []));
-    const opacity: ExpressionSpecification | number = leaf.length
+    map.setFilter("ranges-fill", idIn(colour || quizOn ? shown : []));
+    const opacity: ExpressionSpecification | number = quizOn ? QUIZ_FILL : leaf.length
       ? ["case", ["==", ["get", "id"], selected], FILL_SELECTED, FILL_FADED]
       : FILL_OPACITY;
     map.setPaintProperty("ranges-fill", "fill-opacity", opacity);
-  }, [ready, region, current, selected, colour]);
+    map.setPaintProperty("ranges-fill", "fill-color", quizOn ? QUIZ_TINT : ["get", "fill"]);
+  }, [ready, region, current, selected, colour, quizOn]);
+
+  // Quiz mode: names hidden, and the answered question's ranges outlined.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    for (const layer of NAME_LAYERS) map.setLayoutProperty(layer, "visibility", quizOn ? "none" : "visible");
+  }, [ready, quizOn]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const mark = (ids: (string | null | undefined)[]) => idIn(ids.filter((id): id is string => !!id));
+    map.setFilter("quiz-right-fill", mark([quiz?.right]));
+    map.setFilter("quiz-right-line", mark([quiz?.right]));
+    map.setFilter("quiz-wrong-fill", mark([quiz?.wrong]));
+    map.setFilter("quiz-wrong-line", mark([quiz?.wrong]));
+  }, [ready, quiz?.right, quiz?.wrong]);
 
   // Names on the map (ADR 0013). The coloured sub-ranges are named along their middle line where
   // the name fits (stage 2), else at the pipeline's label point; a range that is also a plateau
@@ -800,6 +861,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick }: Pro
     const map = mapRef.current;
     if (!map || !ready) return;
     const check = () => {
+      if (quizzing.current) return; // names are hidden, not crowded out
       const tileZoom = Math.floor(map.getZoom());
       const view = map.getBounds();
       const lostIn = (layer: string) => {

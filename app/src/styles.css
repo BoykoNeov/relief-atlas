@@ -381,3 +381,139 @@ h2 {
   background: #7a5a36;
   box-shadow: none;
 }
+
+/* Explore / Quiz: two options in one row. */
+.region-switch.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Quiz mode (ADR 0017). Feedback is an icon and text, blue or orange, never red and green alone. */
+.quiz-kind {
+  margin: 18px 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.quiz-ask {
+  margin: 0 0 10px;
+  font: 600 26px/1.2 var(--serif);
+}
+
+.quiz-feedback {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+
+.quiz-feedback.right {
+  border-color: #1e5476;
+  background: rgba(30, 84, 118, 0.1);
+}
+
+.quiz-feedback.wrong {
+  border-color: #c8641e;
+  background: rgba(200, 100, 30, 0.12);
+}
+
+.quiz-icon {
+  flex: none;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.quiz-feedback.right .quiz-icon {
+  color: #1e5476;
+}
+
+.quiz-feedback.wrong .quiz-icon {
+  color: #a24f12;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.quiz-button {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quiz-button:hover {
+  border-color: var(--accent);
+}
+
+.quiz-button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.quiz-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiz-count {
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.quiz-result {
+  font-size: 16px;
+}
+
+.quiz-note {
+  margin-top: 16px;
+}
+
+.quiz-exit {
+  display: block;
+  margin-top: 28px;
+}
+
+.quiz-side .quiz-here {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 4px 6px;
+  font-weight: 600;
+}
+
+.quiz-side .quiz-here .muted {
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.quiz-side .quiz-set {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.quiz-side .quiz-set:hover {
+  background: rgba(30, 84, 118, 0.06);
+}
+
+.quiz-side .quiz-set .muted {
+  font-size: 12px;
+}
+
+.quiz-side .quiz-set:focus-visible {
+  outline: 2px solid var(--accent);
+}

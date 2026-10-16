@@ -3,7 +3,11 @@ import { loadRegion, type Region } from "./data";
 import { REGIONS, storedRegion, storeRegion, type RegionId } from "./region";
 import { MapView } from "./MapView";
 import { Panel } from "./Panel";
+import { QuizPanel, QuizSide } from "./QuizPanel";
+import { useQuiz } from "./quiz";
 import { Tree } from "./Tree";
+
+type Mode = "explore" | "quiz";
 
 export function App() {
   const [regionId, setRegionId] = useState<RegionId>(storedRegion);
@@ -13,6 +17,10 @@ export function App() {
   const [selected, setSelected] = useState("");
   const [colour, setColour] = useState(true);
   const [zoom, setZoom] = useState(true); // move the map to each newly picked feature
+  // Quiz mode (ADR 0017): the set is the sub-ranges of one range, at first the one being explored.
+  const [mode, setMode] = useState<Mode>("explore");
+  const [quizSet, setQuizSet] = useState("");
+  const quiz = useQuiz(region, quizSet);
 
   useEffect(() => {
     // Only the latest load counts (StrictMode runs this effect twice in dev; a second switch may
@@ -36,7 +44,18 @@ export function App() {
   const switchRegion = useCallback((id: RegionId) => {
     storeRegion(id);
     setRegionId(id);
+    setMode("explore");
   }, []);
+
+  const switchMode = useCallback((to: Mode) => {
+    if (to === "quiz") setQuizSet(current);
+    else {
+      // Back to exploring where the quiz was.
+      setCurrent(quizSet);
+      setSelected(quizSet);
+    }
+    setMode(to);
+  }, [current, quizSet]);
 
   // A range with sub-ranges is drilled into; a leaf is selected while its siblings stay drawn.
   // A river, plain, plateau or desert is selected without changing the ranges drawn.
@@ -64,13 +83,45 @@ export function App() {
       </div>
     );
   }
+  const top = (
+    <>
+      <RegionSwitch value={regionId} onChange={switchRegion} />
+      <ModeSwitch value={mode} onChange={switchMode} />
+    </>
+  );
+  if (mode === "quiz") {
+    // The map stays mounted (same place in the tree), so the view is kept between modes.
+    const a = quiz.answer;
+    return (
+      <div className="app">
+        <QuizSide region={region} setId={quizSet} onSet={setQuizSet} top={top} />
+        <MapView region={region} current={quizSet} selected={quizSet} colour={false} zoom={zoom} onPick={quiz.click}
+          quiz={{ right: a ? quiz.target : null, wrong: a && !a.right ? a.clicked : null }} />
+        <QuizPanel region={region} quiz={quiz} onExit={() => switchMode("explore")} />
+      </div>
+    );
+  }
   return (
     <div className="app">
       <Tree key={regionId} region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
-        onColour={setColour} onZoom={setZoom}
-        regionSwitch={<RegionSwitch value={regionId} onChange={switchRegion} />} />
-      <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick} />
+        onColour={setColour} onZoom={setZoom} regionSwitch={top} />
+      <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick} quiz={null} />
       <Panel region={region} selected={selected} onPick={pick} />
+    </div>
+  );
+}
+
+/** Explore the map, or be quizzed on the ranges drawn at the level being explored. */
+function ModeSwitch({ value, onChange }: { value: Mode; onChange: (m: Mode) => void }) {
+  const modes: [Mode, string][] = [["explore", "Explore"], ["quiz", "Quiz"]];
+  return (
+    <div className="region-switch two" role="radiogroup" aria-label="Mode">
+      {modes.map(([m, label]) => (
+        <button key={m} role="radio" aria-checked={m === value} className={m === value ? "option on" : "option"}
+          onClick={() => m !== value && onChange(m)}>
+          {label}
+        </button>
+      ))}
     </div>
   );
 }
