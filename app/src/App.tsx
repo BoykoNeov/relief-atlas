@@ -9,6 +9,25 @@ import { Tree } from "./Tree";
 
 type Mode = "explore" | "quiz";
 
+const ZOOM_KEY = "relief-atlas.zoom";
+
+/** Whether the map moves to each newly picked feature: as last set in this browser, else off. */
+function storedZoom(): boolean {
+  try {
+    return localStorage.getItem(ZOOM_KEY) === "on";
+  } catch {
+    return false; // storage blocked: off
+  }
+}
+
+function storeZoom(on: boolean): void {
+  try {
+    localStorage.setItem(ZOOM_KEY, on ? "on" : "off");
+  } catch {
+    // storage blocked: the choice lasts until the page is reloaded
+  }
+}
+
 export function App() {
   const [regionId, setRegionId] = useState<RegionId>(storedRegion);
   const [region, setRegion] = useState<Region | null>(null);
@@ -16,7 +35,7 @@ export function App() {
   const [current, setCurrent] = useState("");
   const [selected, setSelected] = useState("");
   const [colour, setColour] = useState(true);
-  const [zoom, setZoom] = useState(false); // move the map to each newly picked feature (off at first)
+  const [zoom, setZoom] = useState(storedZoom); // move the map to each newly picked feature
   // Quiz mode (ADR 0017): the set is the sub-ranges of one range, at first the one being explored.
   const [mode, setMode] = useState<Mode>("explore");
   const [quizSet, setQuizSet] = useState("");
@@ -45,6 +64,11 @@ export function App() {
     storeRegion(id);
     setRegionId(id);
     setMode("explore");
+  }, []);
+
+  const switchZoom = useCallback((on: boolean) => {
+    storeZoom(on);
+    setZoom(on);
   }, []);
 
   const switchMode = useCallback((to: Mode) => {
@@ -106,7 +130,7 @@ export function App() {
   return (
     <div className="app">
       <Tree key={regionId} region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
-        onColour={setColour} onZoom={setZoom} regionSwitch={top} />
+        onColour={setColour} onZoom={switchZoom} regionSwitch={top} />
       <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick} quiz={null} />
       <Panel region={region} selected={selected} onPick={pick} />
     </div>
