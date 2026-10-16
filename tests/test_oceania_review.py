@@ -74,6 +74,22 @@ def test_one_peak_under_several_names(peaks):
     assert peaks["geonames:8165500"][0]["name"] == "Mount Lambie"
 
 
+def test_held_merges_decided(peaks):
+    # The owner's decision on stage 2's held pairs: merged as recommended, each drawn at the record
+    # nearer the top; Pago and Witori stay apart.
+    [kurow] = peaks["wikidata:Q30508499"]
+    assert kurow["name"] == "Mount Kurow" and "wikidata:Q125866095" not in peaks and height(kurow) == 2015
+    for item, gone, coord in (("Q21904737", "wikidata:Q21940829", [145.92999, -42.04]),     # Pyramid Hill
+                              ("Q21898843", "wikidata:Q21960705", [144.95095, -41.39895]),  # West Bluff
+                              ("Q21919403", "wikidata:Q21961158", [153.21585, -28.54039]),  # Blue Knob
+                              ("Q21918995", "geonames:2175491", [150.9346, -31.9485]),      # The Black Mountain
+                              ("Q21922250", "wikidata:Q21941299", [145.33333, -16.55])):    # Mount Perseverance
+        [p] = peaks[f"wikidata:{item}"]
+        assert item != "Q21904737" or p["name"] == "Pyramid Mountain"
+        assert p["coord"] == coord and gone not in peaks, item
+    assert peaks["wikidata:Q1165152"] != peaks["wikidata:Q23925896"]   # Pago, Witori
+
+
 def test_not_peaks_dropped(peaks):
     for key in ("wikidata:Q18399360", "wikidata:Q4066158", "geonames:7778894", "geonames:8167787",
                 "wikidata:Q4976219", "ne:1159106725"):

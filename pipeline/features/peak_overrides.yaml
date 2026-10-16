@@ -696,6 +696,42 @@ same_peak:
       top. Copernicus GLO-30: 147 and 138 m at the two points, highest cells within 400 m 154 and
       189 m, 446 m apart. One record's 400 m disc rises only toward the other's top, or a knob
       under 30 m lies between them.
+  # Oceania, the merges held in stage 2, decided (owner's decision, 2026-10-16, ADR 0015): merged as
+  # recommended; Pago and Witori stay apart.
+  - keys: [geonames:2188572, wikidata:Q30508499, wikidata:Q125866095]
+    why: >-
+      Mount Kurow (2,015 m) and Mount Kohurau (Wikidata, no sitelinks, no height), 108 m apart on one
+      top (Copernicus GLO-30: 2,005 m within 400 m of both points, at the same cell). Kurow is taken
+      to be the anglicised Kohurau; no source links them. Owner's decision: merged, under Mount Kurow,
+      as North America's English names for duplicates under an Indigenous name.
+  - keys: [geonames:2152352, wikidata:Q21904737, geonames:8168577, wikidata:Q21940829]
+    why: >-
+      Pyramid Hill and Pyramid Mountain (Tasmania), 1.6 km apart, with a 21 m knob between them.
+      Copernicus GLO-30: 993 and 1,085 m at the two points, highest cells within 400 m 1,067 and
+      1,088 m; Pyramid Hill's 400 m disc rises toward Pyramid Mountain's top. Owner's decision:
+      merged. Drawn at Pyramid Mountain's record, on the top.
+  - keys: [geonames:2144066, wikidata:Q21898843, geonames:8594271, wikidata:Q21960705]
+    why: >-
+      West Bluff and West Bluff (Tasmania), one name, 2.6 km apart on one top. Copernicus GLO-30: 390
+      and 317 m at the two points, highest cells within 400 m 462 and 452 m. Owner's decision:
+      merged. Drawn at the record nearer the top (geonames:2144066).
+  - keys: [geonames:2175247, wikidata:Q21919403, geonames:8538629, wikidata:Q21961158]
+    why: >-
+      Blue Knob and Blue Nob (New South Wales), one name spelt two ways, 2.8 km apart on one top.
+      Copernicus GLO-30: 720 and 328 m at the two points, highest cells within 400 m 806 and 531 m;
+      Blue Nob's disc rises toward Blue Knob. Owner's decision: merged. Drawn at Blue Knob's record.
+  - keys: [geonames:2175491, wikidata:Q21918995, geonames:13412583]
+    why: >-
+      The Black Mountain and Black Mountain (New South Wales, by Ebor), one name, 1.7 km apart on one
+      top (not the pair merged above, geonames:13412582). Copernicus GLO-30: 836 and 889 m at the two
+      points, highest cells within 400 m 913 and 985 m. Owner's decision: merged. Drawn at GeoNames'
+      Black Mountain record, nearer the top.
+  - keys: [geonames:2206594, wikidata:Q21922250, geonames:8168088, wikidata:Q21941299]
+    why: >-
+      Mount Perseverance and Perseverance Mountain (Queensland), one name, 1.8 km apart on one top.
+      Copernicus GLO-30: 791 and 424 m at the two points, highest cells within 400 m 862 and 537 m;
+      Perseverance Mountain's disc rises toward Mount Perseverance. Owner's decision: merged. Drawn at
+      Mount Perseverance's record.
   # Antarctica, first build (ADR 0016): the continent's highest point, listed twice at its top.
   - keys: [geonames:6630324, ne:1159105413]
     why: >-
@@ -25282,6 +25318,27 @@ draw_at:
       1,197 m apart, on one top. Copernicus GLO-30: 3,191 and 4,213 m at the two points, highest
       cells within 400 m 3,908 and 4,234 m, 660 m apart. One record's 400 m disc rises only toward
       the other's top, or a knob under 30 m lies between them. Drawn at the record nearer the top.
+  # Oceania, the merges held in stage 2, decided (owner's decision, 2026-10-16, ADR 0015)
+  - key: geonames:8168577
+    why: >-
+      Pyramid Hill and Pyramid Mountain, merged: drawn at Pyramid Mountain's record (Copernicus GLO-30:
+      1,085 m at the point, 1,088 m within 400 m; 993 m at Pyramid Hill's).
+  - key: geonames:2144066
+    why: >-
+      West Bluff's two records, merged: drawn at the one nearer the top (Copernicus GLO-30: 390 m at the
+      point, 462 m within 400 m; 317 m at the other).
+  - key: geonames:2175247
+    why: >-
+      Blue Knob and Blue Nob, merged: drawn at Blue Knob's record (Copernicus GLO-30: 720 m at the point,
+      806 m within 400 m; 328 m at Blue Nob's).
+  - key: geonames:13412583
+    why: >-
+      The Black Mountain and Black Mountain, merged: drawn at GeoNames' Black Mountain record (Copernicus
+      GLO-30: 889 m at the point, 985 m within 400 m; 836 m at The Black Mountain's).
+  - key: geonames:2206594
+    why: >-
+      Mount Perseverance and Perseverance Mountain, merged: drawn at Mount Perseverance's record
+      (Copernicus GLO-30: 791 m at the point, 862 m within 400 m; 424 m at the other).
   # North America, peaks drawn away from their summit (ADR 0014, stage 13)
   - key: wikidata:Q7333834
     why: >-
@@ -38448,6 +38505,12 @@ draw_at:
 # Wikidata item entered the Asia snapshot (ADR 0010, stage 6).
 name:
   # Oceania, names of merged peaks (ADR 0015, stage 2)
+  - key: geonames:8168577
+    name: "Pyramid Mountain"
+    why: >-
+      Pyramid Hill and Pyramid Mountain, merged by the owner's decision (2026-10-16): the peak is drawn at
+      Pyramid Mountain's record, on the top, and takes its name; neither item has an article, and the tie
+      would name it Pyramid Hill, whose record lies 1.6 km off on the slope.
   - key: geonames:5849831
     name: "Puu Kukui"
     why: >-
