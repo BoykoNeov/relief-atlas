@@ -22,8 +22,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  arc, crossesAntimeridian, displayName, frameBounds, mappedArea, peakHeight, peakName, terrainLabelClass, type Bbox, type Cap,
-  type Feature, type Region, type Terrain,
+  arc, crossesAntimeridian, displayName, frameBounds, mappedArea, terrainLabelClass, type Bbox, type Cap,
+  type Feature, type PeakPoint, type Region, type Terrain,
 } from "./data";
 
 // Set once per page, not per map.
@@ -259,9 +259,17 @@ function style(region: Region): StyleSpecification {
         paint: { "line-color": RIVER_SELECTED, "line-width": riverWidth(2) },
       },
       { id: "rivers-hit", type: "line", source: "rivers", filter: riversAt(0), paint: { "line-color": RIVER, "line-width": 12, "line-opacity": 0 } },
-      // Icons only; a peak's name shows on hover, and the selected range's highest point is named
-      // (peak-label). Density comes from the pipeline's min_zoom (pipeline/features/peaks.py), so
-      // icons may overlap and never flicker, and they block no names.
+      // Icons only; a peak's name shows on hover, and the selected peak or the selected range's highest
+      // point is named (peak-label). Density comes from the pipeline's min_zoom (pipeline/features/peaks.py),
+      // so icons may overlap and never flicker, and they block no names. A selected peak is ringed, drawn
+      // even where its zoom has not come yet.
+      {
+        id: "peak-selected",
+        type: "circle",
+        source: "peaks",
+        filter: idIn([]),
+        paint: { "circle-radius": 9, "circle-color": "rgba(30,84,118,0.15)", "circle-stroke-color": OUTLINE, "circle-stroke-width": 2 },
+      },
       {
         id: "peaks",
         type: "symbol",
@@ -433,11 +441,20 @@ const collection = <G extends Geometry>(features: GeoFeature<G>[]): FeatureColle
 const line = (coordinates: [number, number][], properties: Record<string, unknown>): GeoFeature<LineString> =>
   ({ type: "Feature", geometry: { type: "LineString", coordinates }, properties });
 // Name layers a click picks before anything under them, with a padded box so small names stay easy to
-// hit. Peaks' names are not among them: a peak is not something the panel shows.
+// hit (a peak's name picks the peak).
 const LABEL_LAYERS = [
   "selected-label", "selected-line-label", "range-labels", "range-line-labels", "terrain-labels", "river-names",
 ];
+const PICKED_NAMES = [...LABEL_LAYERS, "peak-names", "peak-label"];
 const LABEL_HIT = 8; // px
+// A peak's triangle is about 11 px across: a click within this of its point picks it, before any name.
+const PEAK_HIT = 6; // px
+
+/** The peak named on its own (peak-label): the selected peak, else the selected range's highest point. */
+function labelledPeak(region: Region, selected: string): PeakPoint | undefined {
+  const highest = region.peaks.ranges[selected]?.highest_point;
+  return region.peakPointById.get(selected) ?? (highest ? region.peakPointById.get(highest) : undefined);
+}
 
 /** Peaks the pipeline allows at this zoom (steps of 0.5, as min_zoom is computed). */
 function peaksAt(zoom: number): FilterSpecification {
@@ -723,15 +740,27 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     const step2 = () => setZoomStep(Math.floor(detail() * 2) / 2);
     map.on("load", step2);
     map.on("move", step2);
-    // What a click at a point picks: a name drawn on the map first (padded, so small names stay easy
-    // to hit; a feature without an outline is clicked by its name), then a river, not the range or
-    // plain under it, then a range, which beats a terrain outline, as ranges are what the drill-down
-    // draws.
-    const riverAt = (e: MapLayerMouseEvent) => map.queryRenderedFeatures(e.point, { layers: ["rivers-hit"] })[0];
-    const labelAt = (e: MapLayerMouseEvent) => {
-      const { x, y } = e.point;
-      const box: [[number, number], [number, number]] = [[x - LABEL_HIT, y - LABEL_HIT], [x + LABEL_HIT, y + LABEL_HIT]];
-      return map.queryRenderedFeatures(box, { layers: LABEL_LAYERS })[0];
+    // What the pointer is on, for a click and for the tooltip alike: a peak's triangle first (it is
+    // small, and drawn under names), then a name drawn on the map (padded, so small names stay easy to
+    // hit; a feature without an outline is clicked by its name), then a river, not the range or plain
+    // under it, then a range, which beats a terrain outline, as ranges are what the drill-down draws.
+    const around = (e: MapLayerMouseEvent, r: number): [[number, number], [number, number]] =>
+      [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]];
+    const peakAt = (e: MapLayerMouseEvent) => {
+      const near = map.queryRenderedFeatures(around(e, PEAK_HIT), { layers: ["peaks"] });
+      const off = (f: (typeof near)[number]) => {
+        const p = map.project((f.geometry as Point).coordinates as [number, number]);
+        return Math.hypot(p.x - e.point.x, p.y - e.point.y);
+      };
+      return near.reduce<(typeof near)[number] | undefined>((best, f) => (!best || off(f) < off(best) ? f : best), undefined);
+    };
+    const targetAt = (e: MapLayerMouseEvent) => {
+      const peak = peakAt(e);
+      if (peak) return { kind: "peak" as const, f: peak };
+      const name = map.queryRenderedFeatures(around(e, LABEL_HIT), { layers: PICKED_NAMES })[0];
+      if (name) return { kind: "name" as const, f: name };
+      const under = map.queryRenderedFeatures(e.point, { layers: ["rivers-hit", "ranges-hit", "terrain-hit"] })[0];
+      return under && { kind: under.layer.id, f: under };
     };
     // In quiz mode only a drawn range counts: no names are shown, and a river must not take the click.
     const quizAt = (e: MapLayerMouseEvent) => {
@@ -744,38 +773,31 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     };
     const pickAt = (e: MapLayerMouseEvent) => {
       if (quizzing.current) return quizAt(e);
-      const hit = labelAt(e) ?? map.queryRenderedFeatures(e.point, { layers: ["rivers-hit", "ranges-hit", "terrain-hit"] })[0];
-      return hit?.properties?.id as string | undefined;
+      return targetAt(e)?.f.properties?.id as string | undefined;
     };
+    // Tooltips name what a click would pick, where its name is not on the map: a peak, at its triangle,
+    // a river or a plain, plateau or desert, at the pointer. A name on the map says what it is, and a
+    // range is named on the map. None in quiz mode.
     const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 8, className: "peak-tip" });
-    // Tooltips name things: none in quiz mode.
-    map.on("mousemove", "peaks", (e: MapLayerMouseEvent) => {
-      const f = e.features?.[0];
-      if (quizzing.current) return void tip.remove();
-      if (!f || f.geometry.type !== "Point") return;
-      tip.setLngLat(f.geometry.coordinates as [number, number]).setText(String(f.properties?.tip)).addTo(map);
-    });
-    map.on("mouseleave", "peaks", () => tip.remove());
-    // A name on the map says what it is: no river or outline tooltip over it.
-    map.on("mousemove", "rivers-hit", (e: MapLayerMouseEvent) => {
-      const r = region.riverById.get(String(e.features?.[0]?.properties?.id));
-      if (r && !labelAt(e) && !quizzing.current) tip.setLngLat(e.lngLat).setText(r.name).addTo(map);
-      else tip.remove();
-    });
-    map.on("mouseleave", "rivers-hit", () => tip.remove());
-    map.on("mousemove", "terrain-hit", (e: MapLayerMouseEvent) => {
-      const t = region.terrainById.get(String(e.features?.[0]?.properties?.id));
-      if (t && !riverAt(e) && !labelAt(e) && !quizzing.current) tip.setLngLat(e.lngLat).setText(t.name).addTo(map);
-      else if (!riverAt(e)) tip.remove();
-    });
-    map.on("mouseleave", "terrain-hit", () => tip.remove());
+    const tipAt = (e: MapLayerMouseEvent) => {
+      const t = quizzing.current ? undefined : targetAt(e);
+      const id = String(t?.f.properties?.id);
+      const text = t?.kind === "peak" ? String(t.f.properties?.tip)
+        : t?.kind === "rivers-hit" ? region.riverById.get(id)?.name
+          : t?.kind === "terrain-hit" ? region.terrainById.get(id)?.name : undefined;
+      if (!t || !text) return void tip.remove();
+      const at = t.kind === "peak" ? (t.f.geometry as Point).coordinates as [number, number] : e.lngLat;
+      tip.setLngLat(at).setText(text).addTo(map);
+    };
     map.on("click", (e: MapLayerMouseEvent) => {
       const id = pickAt(e);
       if (id) pick.current(String(id));
     });
     map.on("mousemove", (e: MapLayerMouseEvent) => {
       map.getCanvas().style.cursor = pickAt(e) ? "pointer" : "";
+      tipAt(e);
     });
+    map.on("mouseout", () => tip.remove());
     return () => {
       setReady(false);
       clearTimeout(resized);
@@ -884,24 +906,37 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     return () => void map.off("idle", check);
   }, [ready]);
 
-  // Names of rivers and peaks, by zoom, except the selected river and the selected range's highest
-  // point, which have their own.
+  // Names of rivers and peaks, by zoom, except the selected river and the selected peak or range's
+  // highest point, which have their own.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
     map.setFilter("river-names", riverNamesAt(zoomStep, region.riverById.has(selected) ? selected : ""));
-    map.setFilter("peak-names", peakNamesAt(zoomStep, region.peaks.ranges[selected]?.highest_point ?? ""));
+    map.setFilter("peak-names", peakNamesAt(zoomStep, labelledPeak(region, selected)?.[0] ?? ""));
   }, [ready, region, selected, zoomStep]);
 
-  // The selected range's highest point, named beside its triangle.
+  // The selected peak, ringed, or the selected range's highest point, named beside its triangle.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const id = region.peaks.ranges[selected]?.highest_point;
-    const p = id ? region.peakById.get(id) : undefined;
-    const h = p && peakHeight(p);
-    const name = p && (h ? `${peakName(p)} ${h.value.toLocaleString("en-GB")} m` : peakName(p));
-    (map.getSource("peak-label") as GeoJSONSource).setData(collection(p ? [point(p.coord, { id: p.id, name })] : []));
+    const p = labelledPeak(region, selected);
+    map.setFilter("peak-selected", idIn(p && p[0] === selected ? [selected] : []));
+    const [id, lon, lat, , name, height, ref] = p ?? [];
+    const label = name ?? `Unnamed peak (${ref})`;
+    const text = height == null ? label : `${label} ${height.toLocaleString("en-GB")} m`;
+    (map.getSource("peak-label") as GeoJSONSource).setData(collection(p ? [point([lon!, lat!], { id, name: text })] : []));
+  }, [ready, region, selected]);
+
+  // Bring a selected peak into view, at a zoom it is drawn at, unless it is in view already (as when
+  // it is clicked on the map).
+  useEffect(() => {
+    const map = mapRef.current;
+    const p = region.peakPointById.get(selected);
+    if (!map || !ready || !p || !framing.current) return;
+    const at: [number, number] = [p[1], p[2]];
+    const zoom = Math.max(map.getZoom(), p[3]);
+    if (map.getBounds().contains(at) && zoom === map.getZoom()) return;
+    map.easeTo({ center: at, zoom, duration: 1200 });
   }, [ready, region, selected]);
 
   // The selected river's name, along its line.

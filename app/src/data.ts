@@ -83,8 +83,9 @@ export interface RangePeaks {
 }
 
 /** One peak on the map (pipeline/features/peaks.py MAP_FIELDS): id, lon, lat, min_zoom, name, displayed
- * height, and for an unnamed peak the source ID that names it ("GeoNames 123"). */
-export type PeakPoint = [string, number, number, number, string | null, number | null, string | null];
+ * height, for an unnamed peak the source ID that names it ("GeoNames 123"), and the deepest range
+ * whose outline contains it. */
+export type PeakPoint = [string, number, number, number, string | null, number | null, string | null, string | null];
 
 export interface PeakIndex {
   region: string;
@@ -194,8 +195,10 @@ export interface Region {
    * cap of the globe each feature lies in, by ID; null on other maps. */
   caps: Map<string, Cap> | null;
   peaks: PeakIndex;
-  /** Full records of the peaks the panel lists. */
+  /** Full records of the peaks a range's panel lists; any other peak's is fetched (loadPeak). */
   peakById: Map<string, Peak>;
+  /** Every peak on the map, by ID: what a click on it can show before its record has come. */
+  peakPointById: Map<string, PeakPoint>;
   /** Every peak, with its tooltip text (`tip`) and, for a named peak, its map name (`name`, `height`). */
   peakPoints: FeatureCollection;
   rivers: RiverIndex;
@@ -238,6 +241,7 @@ export async function loadRegion(region: string): Promise<Region> {
     }
   }
   const peakById = new Map(peaks.peaks.map((p) => [p.id, p]));
+  const peakPointById = new Map(peaks.points.map((p) => [p[0], p]));
   const peakPoints: FeatureCollection = {
     type: "FeatureCollection",
     features: peaks.points.map(([id, lon, lat, minZoom, name, height, ref]) => {
@@ -273,9 +277,37 @@ export async function loadRegion(region: string): Promise<Region> {
     if (caps && capParts?.length && !caps.has(f.id)) caps.set(f.id, mergeCaps(capParts));
   }
   return {
-    index, byId, outlines, bounds, caps, peaks, peakById, peakPoints, rivers, riverById, riverLines,
+    index, byId, outlines, bounds, caps, peaks, peakById, peakPointById, peakPoints, rivers, riverById, riverLines,
     terrain, terrainById, terrainByRange, terrainOutlines, land, neighbours,
   };
+}
+
+// pipeline/features/peaks.py RECORD_FILES and record_file: a peak's record is in peaks/<n>.json, n its
+// ID's number modulo 256.
+const RECORD_FILES = 256;
+const recordFile = (id: string) => Number(id.slice(1)) % RECORD_FILES;
+const recordFiles = new Map<string, Promise<Map<string, Peak>>>();
+
+/** A peak's full record: from the region's panel list, else from its file, fetched once per file.
+ * Rejects when the file is missing or older than the map (the peak step was not run again). */
+export function loadPeak(region: Region, id: string): Promise<Peak> {
+  const listed = region.peakById.get(id);
+  if (listed) return Promise.resolve(listed);
+  const url = `/${region.index.region}/peaks/${recordFile(id)}.json`;
+  let file = recordFiles.get(url);
+  if (!file) {
+    file = fetchOptional<{ peaks: Peak[] }>(url).then((d) => {
+      if (!d) throw new Error(`${url} is missing`);
+      return new Map(d.peaks.map((p) => [p.id, p]));
+    });
+    file.catch(() => recordFiles.delete(url)); // try again on the next click
+    recordFiles.set(url, file);
+  }
+  return file.then((peaks) => {
+    const p = peaks.get(id);
+    if (!p) throw new Error(`${url} has no peak ${id}`);
+    return p;
+  });
 }
 
 async function fetchJson<T>(url: string): Promise<T> {

@@ -60,10 +60,10 @@ export function App() {
   }, [current, quizSet, quiz.restart]);
 
   // A range with sub-ranges is drilled into; a leaf is selected while its siblings stay drawn.
-  // A river, plain, plateau or desert is selected without changing the ranges drawn.
+  // A river, plain, plateau, desert or peak is selected without changing the ranges drawn.
   const pick = useCallback(
     (id: string) => {
-      if (region?.riverById.has(id) || region?.terrainById.has(id)) {
+      if (region?.riverById.has(id) || region?.terrainById.has(id) || region?.peakPointById.has(id)) {
         setSelected(id);
         return;
       }

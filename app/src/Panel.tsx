@@ -12,6 +12,7 @@ import {
   type Peak,
   type Region,
 } from "./data";
+import { PeakPanel } from "./PeakPanel";
 import { RiverPanel } from "./RiverPanel";
 import { TerrainPanel } from "./TerrainPanel";
 
@@ -34,6 +35,8 @@ export function Panel({ region, selected, onPick }: Props) {
   if (river) return <RiverPanel region={region} river={river} onPick={onPick} />;
   const terrain = region.terrainById.get(selected);
   if (terrain) return <TerrainPanel region={region} terrain={terrain} onPick={onPick} />;
+  const peakPoint = region.peakPointById.get(selected);
+  if (peakPoint) return <PeakPanel key={selected} region={region} point={peakPoint} onPick={onPick} />;
   const f = region.byId.get(selected);
   if (!f) return <aside className="panel" />;
   const isRegion = f.type === "region";
@@ -86,7 +89,10 @@ export function Panel({ region, selected, onPick }: Props) {
             <dd>
               {highest ? (
                 <>
-                  {peakName(highest)}, {metres(peakHeight(highest)!.value)}
+                  <button className="link" onClick={() => onPick(highest.id)}>
+                    {peakName(highest)}
+                  </button>
+                  , {metres(peakHeight(highest)!.value)}
                   {mark(highest)}
                 </>
               ) : (
@@ -145,11 +151,13 @@ export function Panel({ region, selected, onPick }: Props) {
           <ul className="children peaks">
             {top.map((p) => (
               <li key={p.id}>
-                <span>{peakName(p)}</span>
-                <span className="num">
-                  {metres(peakHeight(p)!.value)}
-                  {mark(p)}
-                </span>
+                <button onClick={() => onPick(p.id)}>
+                  <span>{peakName(p)}</span>
+                  <span className="num">
+                    {metres(peakHeight(p)!.value)}
+                    {mark(p)}
+                  </span>
+                </button>
               </li>
             ))}
           </ul>

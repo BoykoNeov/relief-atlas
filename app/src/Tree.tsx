@@ -21,9 +21,13 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onColour
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const list = useRef<HTMLUListElement>(null);
 
-  // Unfold the path to the selected range, and the range itself, whether it was picked here or on the map.
+  // Unfold the path to the selected range, and the range itself, whether it was picked here or on the map;
+  // for a peak, the path to its range.
   useEffect(() => {
-    const path = region.riverById.has(selected)
+    const peakRange = region.peakPointById.get(selected)?.[7];
+    const path = peakRange
+      ? ancestry(region.byId, peakRange)
+      : region.riverById.has(selected)
       ? riverAncestry(region.riverById, selected)
       : region.terrainById.has(selected)
         ? terrainAncestry(region.terrainById, selected)

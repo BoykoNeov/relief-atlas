@@ -136,7 +136,7 @@ def test_map_index_keeps_every_point_and_full_records_only_for_listed_peaks():
     from pipeline.features.peaks import MAP_FIELDS, map_index
 
     def peak(i, name, h, g=None, w=None):
-        return {"id": i, "name": name, "coord": [1.0, 2.0], "min_zoom": 5.0,
+        return {"id": i, "name": name, "coord": [1.0, 2.0], "min_zoom": 5.0, "range": "r" if name else None,
                 "facts": {"height_m": [{"value": h, "source": "wikidata", "note": "n"}]} if h else {},
                 "source_ids": {"geonames": g, "wikidata": w, "ne": None}}
 
@@ -144,8 +144,8 @@ def test_map_index_keeps_every_point_and_full_records_only_for_listed_peaks():
              "peaks": [peak("a", "Alpha", 4000), peak("b", None, None, g=7), peak("c", None, 12, w="Q9")]}
     m = map_index(index)
     assert m["fields"] == MAP_FIELDS and m["note"] == "not checked"
-    assert m["points"] == [["a", 1.0, 2.0, 5.0, "Alpha", 4000, None], ["b", 1.0, 2.0, 5.0, None, None, "GeoNames 7"],
-                           ["c", 1.0, 2.0, 5.0, None, 12, "Wikidata Q9"]]
+    assert m["points"] == [["a", 1.0, 2.0, 5.0, "Alpha", 4000, None, "r"], ["b", 1.0, 2.0, 5.0, None, None, "GeoNames 7", None],
+                           ["c", 1.0, 2.0, 5.0, None, 12, "Wikidata Q9", None]]
     assert [p["id"] for p in m["peaks"]] == ["a"]
 
 

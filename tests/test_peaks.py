@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import itertools
+import json
 import math
 import shutil
 
@@ -83,6 +84,26 @@ def test_name_overrides_read_one_per_key(tmp_path):
     path.write_text("name:\n  - {key: 'geonames:1', name: A}\n  - {key: 'geonames:1', name: B}\n", encoding="utf-8")
     with pytest.raises(ValueError, match="two `name` entries"):
         peaks.read_overrides(path)
+
+
+def test_records_the_app_fetches_on_a_click(tmp_path):
+    """peaks/<n>.json holds every peak's record, in the file its ID names, without rejected candidates;
+    a rewrite leaves no file of the run before (a peak merged away would stay clickable)."""
+    def peak(i, rng):
+        return {"id": f"f{i:06d}", "name": None if i == 7 else f"Peak {i}", "coord": [-5.0, 31.0], "range": rng,
+                "facts": {"height_m": [{"value": 3000 + i, "source": "geonames", "note": ""}]}, "min_zoom": 5.0,
+                "source_ids": {"geonames": i, "wikidata": None, "ne": None}, "rejected": [{"x": 1}]}
+    index = {"region": "atlas", "ranges": {}, "peaks": [peak(5, "f000001"), peak(7, None), peak(5 + peaks.RECORD_FILES, "f000002")]}
+    peaks.write(index, tmp_path)
+    m = json.loads((tmp_path / "peaks_map.json").read_text(encoding="utf-8"))
+    assert m["fields"][-1] == "range" and [p[-1] for p in m["points"]] == ["f000001", None, "f000002"]
+    for p in m["points"]:
+        held = json.loads((tmp_path / "peaks" / f"{peaks.record_file(p[0])}.json").read_text(encoding="utf-8"))["peaks"]
+        rec = next(r for r in held if r["id"] == p[0])
+        assert "rejected" not in rec and rec["range"] == p[-1]
+    assert sorted(f.name for f in (tmp_path / "peaks").iterdir()) == ["5.json", "7.json"]
+    peaks.write({**index, "peaks": index["peaks"][:1]}, tmp_path)
+    assert [f.name for f in (tmp_path / "peaks").iterdir()] == ["5.json"]
 
 
 def test_importance_orders_famous_before_obscure():

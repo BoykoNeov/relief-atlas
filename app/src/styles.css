@@ -147,14 +147,6 @@ h2 {
   color: var(--accent);
 }
 
-.peaks li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 2px;
-  border-bottom: 1px solid var(--line);
-}
-
 .names div {
   display: grid;
   grid-template-columns: 88px 1fr;

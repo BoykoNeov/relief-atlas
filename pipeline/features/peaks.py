@@ -28,8 +28,9 @@ Only peaks inside the region's mountain outlines are kept (the region's map exte
 beyond the ranges). "Highest point" of a range = the highest peak inside its outline that has
 a stated height. Model heights are stored but not used for it.
 
-Writes data/out/<region>/peaks.json, and peaks_map.json, the slim part the app loads (`map_index`;
-`--map-only` rewrites it from peaks.json without a rebuild). Needs the outlines from gmba.py first: the full GMBA outlines
+Writes data/out/<region>/peaks.json, peaks_map.json, the slim part the app loads (`map_index`), and
+peaks/<n>.json, the records the app fetches when a peak is clicked (`record_files`); `--map-only`
+rewrites the last two from peaks.json without a rebuild. Needs the outlines from gmba.py first: the full GMBA outlines
 (data/interim/<region>/mountains_full.geojson) where the map's are simplified, so a peak near a
 range border is counted in the range GMBA puts it in.
 
@@ -45,6 +46,7 @@ import hashlib
 import json
 import math
 import re
+import shutil
 import sys
 import unicodedata
 from collections import Counter
@@ -704,14 +706,15 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     }
 
 
-MAP_FIELDS = ["id", "lon", "lat", "min_zoom", "name", "height_m", "ref"]
+MAP_FIELDS = ["id", "lon", "lat", "min_zoom", "name", "height_m", "ref", "range"]
 
 
 def map_index(index: dict) -> dict:
     """What the app loads (peaks_map.json; ADR 0010): Asia's peaks.json is 63 MB, mostly heights with
     their provenance. The map only needs each peak's place, first zoom and tooltip (its name, or the
-    source ID naming an unnamed peak, and the displayed height), one array per peak in MAP_FIELDS
-    order. Full records go along only for the peaks the panel lists: each range's highest peaks."""
+    source ID naming an unnamed peak, and the displayed height) and the range it lies in, one array per
+    peak in MAP_FIELDS order. Full records go along only for the peaks a range's panel lists: each
+    range's highest peaks. Any other peak's record is fetched when it is clicked (record_files)."""
     listed = {i for r in index["ranges"].values() for i in r["highest_peaks"]}
     points = []
     for p in index["peaks"]:
@@ -720,7 +723,7 @@ def map_index(index: dict) -> dict:
         h = p["facts"].get("height_m")
         g, w = p["source_ids"]["geonames"], p["source_ids"]["wikidata"]
         ref = None if p["name"] else f"GeoNames {g}" if g else f"Wikidata {w}" if w else "no source name"
-        points.append([p["id"], *p["coord"], p["min_zoom"], p["name"], h[0]["value"] if h else None, ref])
+        points.append([p["id"], *p["coord"], p["min_zoom"], p["name"], h[0]["value"] if h else None, ref, p["range"]])
     return {
         "region": index["region"],
         **({"note": index["note"]} if "note" in index else {}),
@@ -731,11 +734,36 @@ def map_index(index: dict) -> dict:
     }
 
 
+RECORD_FILES = 256  # Asia's records come to about 240 KB a file
+
+
+def record_file(peak_id: str) -> int:
+    """Which of peaks/<n>.json holds a peak's record: its ID's number modulo RECORD_FILES, so the app
+    finds the file from the ID alone (recordFile in app/src/data.ts)."""
+    return int(peak_id[1:]) % RECORD_FILES
+
+
+def record_files(index: dict) -> dict[int, list[dict]]:
+    """Every peak's record, without its rejected candidates, by file (record_file). The app fetches
+    one file when a peak is clicked, for the peak's panel."""
+    files: dict[int, list[dict]] = {}
+    for p in index["peaks"]:
+        files.setdefault(record_file(p["id"]), []).append({k: v for k, v in p.items() if k != "rejected"})
+    return files
+
+
 def write(index: dict, out_dir: Path) -> None:
-    """peaks.json, the full records, and peaks_map.json, what the app loads (map_index)."""
+    """peaks.json, the full records; peaks_map.json, what the app loads (map_index); and peaks/, the
+    records it fetches on a click (record_files), written afresh so no file of an earlier run stays."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    for name, data in (("peaks.json", index), ("peaks_map.json", map_index(index))):
-        with (out_dir / name).open("w", encoding="utf-8", newline="\n") as f:
+    records = out_dir / "peaks"
+    if records.exists():
+        shutil.rmtree(records)
+    records.mkdir()
+    files = [(out_dir / "peaks.json", index), (out_dir / "peaks_map.json", map_index(index))]
+    files += [(records / f"{n}.json", {"peaks": ps}) for n, ps in sorted(record_files(index).items())]
+    for path, data in files:
+        with path.open("w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
             f.write("\n")
 
