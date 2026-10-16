@@ -117,6 +117,10 @@ def pytest_collection_modifyitems(config, items):
     layers = set().union(*[v for v in per_path.values() if v]) if per_path else set()
     test_files = {p for p in paths if p.startswith("tests/") and p.endswith(".py")}
     report.append(f"--changed: {len(paths)} changed file(s); layers: {', '.join(sorted(layers)) or 'none'}")
+    if not paths:
+        report.append("--changed: nothing uncommitted, so no slow test runs. It reads uncommitted changes only: "
+                      "run it before committing; for a change already committed, run the whole suite or "
+                      "pass its files with --changed-paths")
     if unknown:
         report.append("--changed: every slow test runs, for " + ", ".join(unknown))
         warn_stale(paths, report)
