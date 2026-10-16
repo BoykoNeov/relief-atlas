@@ -16,7 +16,7 @@ export function App() {
   const [current, setCurrent] = useState("");
   const [selected, setSelected] = useState("");
   const [colour, setColour] = useState(true);
-  const [zoom, setZoom] = useState(true); // move the map to each newly picked feature
+  const [zoom, setZoom] = useState(false); // move the map to each newly picked feature (off at first)
   // Quiz mode (ADR 0017): the set is the sub-ranges of one range, at first the one being explored.
   const [mode, setMode] = useState<Mode>("explore");
   const [quizSet, setQuizSet] = useState("");
