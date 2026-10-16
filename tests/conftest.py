@@ -1,0 +1,155 @@
+"""`uv run pytest --changed`: the whole suite except the slow tests that the uncommitted changes cannot
+affect. Plain `uv run pytest` still runs everything.
+
+The slow tests (listed below by name, from a timed run of 2026-10-16) rebuild a map's peaks, rivers,
+terrain or basemap in memory, or read a large built file; together they take about 13 of the suite's
+15 minutes. Each is filed under the layers whose code, fixes or built files it reads. A slow test runs
+when its own file changed or one of its layers did; any other change runs it too unless the change is
+known to touch no layer (docs, the app). Layers are chosen per file, never per map: the fix files'
+section comments do not name the map reliably, and a river entry can be drawn on two maps.
+
+The tests that check a review read the built files in data/out, so re-run the map's data step before
+the tests; `--changed` warns when a built file is older than a changed fix file.
+
+`--changed-paths a,b` takes the list of changed files instead of asking git (to try the rule).
+"""
+
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Slow tests: "file::test" or "file::fixture=name" (every test there using that module fixture).
+SLOW = {
+    "tests/test_asia.py::test_asia_rivers_stage2": {"rivers"},                       # 386 s
+    "tests/test_asia.py::test_africa_river_snapshot_is_not_widened_by_asia": {"rivers"},
+    "tests/test_asia.py::test_asia_terrain_reviewed_fixes": {"terrain"},
+    "tests/test_terrain.py::fixture=atlas": {"terrain"},
+    "tests/test_africa_review.py::fixture=africa_terrain": {"terrain"},
+    "tests/test_europe_terrain_review.py::fixture=index": {"terrain"},
+    "tests/test_south_america_terrain.py::fixture=index": {"terrain"},
+    "tests/test_north_america_terrain.py::fixture=index": {"terrain"},
+    "tests/test_europe_rivers_20.py::test_band_rivers_are_on_the_europe_map_only": {"rivers"},
+    "tests/test_europe.py::test_terek_is_on_the_europe_map_only": {"rivers"},
+    "tests/test_africa_review.py::test_africa_rivers_stage3": {"rivers"},
+    "tests/test_rivers.py::fixture=atlas": {"rivers"},
+    "tests/test_rivers.py::test_atlas_unchecked_rivers_are_left_out": {"rivers"},
+    "tests/test_basemap.py::test_atlas_low_zoom_render": {"basemap"},
+    "tests/test_basemap.py::test_strips_draw_the_same_tiles_as_one_piece": {"basemap"},
+    "tests/test_peaks.py::fixture=atlas": {"peaks"},                                  # 56 s
+    "tests/test_asia_peaks_lesser.py::fixture=peaks": {"peaks"},
+    "tests/test_asia_peaks_near.py::fixture=peaks": {"peaks"},
+    "tests/test_asia_peaks_1_2km.py::fixture=peaks": {"peaks"},
+    "tests/test_europe_peaks_lesser.py::test_lesser_peak_overrides": {"peaks"},
+    "tests/test_europe_peaks_lesser.py::test_lesser_peaks_built": {"peaks"},
+    "tests/test_gmba.py::fixture=atlas": {"mountains"},
+}
+
+# What a changed file can affect. A file matched by none of these (or by ALL) runs every slow test.
+LAYER_FILES = {
+    "peaks": ["pipeline/features/peaks.py", "pipeline/features/peak_overrides.yaml"],
+    "rivers": ["pipeline/features/rivers.py", "pipeline/features/river_overrides.yaml",
+               "pipeline/features/river_gapfill.yaml", "pipeline/features/river_preview.py"],
+    "terrain": ["pipeline/features/terrain.py", "pipeline/features/terrain_overrides.yaml",
+                "pipeline/features/local_words.yaml"],
+    "basemap": ["pipeline/raster/"],
+    "fonts": ["pipeline/build/"],
+}
+# Touch no layer's results: no slow test runs for them (the quick tests still run).
+NO_LAYER = ["docs/", "app/", "CLAUDE.md", ".gitignore", "Start Relief Atlas.bat"]
+# Built files a review test reads, per layer, to compare with the changed fix files' times.
+BUILT = {"peaks": "peaks.json", "rivers": "rivers.json", "terrain": "terrain.json"}
+
+
+def pytest_addoption(parser):
+    g = parser.getgroup("changed", "run only the slow tests the uncommitted changes can affect")
+    g.addoption("--changed", action="store_true", help="skip slow tests whose layers did not change")
+    g.addoption("--changed-paths", default=None, help="comma-separated changed files (instead of git)")
+
+
+def changed_files(config) -> list[str]:
+    given = config.getoption("--changed-paths")
+    if given is not None:
+        return [p.strip().replace("\\", "/") for p in given.split(",") if p.strip()]
+
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True,
+                              check=True).stdout.splitlines()
+    # Staged and unstaged changes against the last commit, deletions and both sides of a rename,
+    # and new files not yet added.
+    return sorted(set(git("diff", "HEAD", "--name-only", "--no-renames"))
+                  | set(git("ls-files", "--others", "--exclude-standard")))
+
+
+def layers_of(path: str) -> set[str] | None:
+    """The layers a changed file can affect; None: any (shared code, sources, tests' own setup)."""
+    if any(path == p or path.startswith(p) for p in NO_LAYER):
+        return set()
+    if path.startswith("tests/") and path != "tests/conftest.py":
+        return set()          # a changed test file runs itself whole (see `selected`)
+    hit = {layer for layer, pats in LAYER_FILES.items()
+           if any(path == p or (p.endswith("/") and path.startswith(p)) for p in pats)}
+    return hit or None
+
+
+def slow_layers(item) -> set[str] | None:
+    file = item.nodeid.split("::")[0]
+    name = item.originalname or item.name
+    found = SLOW.get(f"{file}::{name}")
+    for fixture in item.fixturenames:
+        found = found or SLOW.get(f"{file}::fixture={fixture}")
+    return found
+
+
+def pytest_configure(config):
+    config._changed_report = []
+
+
+def pytest_collection_modifyitems(config, items):
+    if not config.getoption("--changed") and config.getoption("--changed-paths") is None:
+        return
+    report = config._changed_report
+    paths = changed_files(config)
+    per_path = {p: layers_of(p) for p in paths}
+    unknown = [p for p, layers in per_path.items() if layers is None]
+    layers = set().union(*[v for v in per_path.values() if v]) if per_path else set()
+    test_files = {p for p in paths if p.startswith("tests/") and p.endswith(".py")}
+    report.append(f"--changed: {len(paths)} changed file(s); layers: {', '.join(sorted(layers)) or 'none'}")
+    if unknown:
+        report.append("--changed: every slow test runs, for " + ", ".join(unknown))
+        warn_stale(paths, report)
+        return
+    keep, skip = [], []
+    for item in items:
+        slow = slow_layers(item)
+        if slow is None or slow & layers or item.nodeid.split("::")[0] in test_files:
+            keep.append(item)
+        else:
+            skip.append(item)
+    if skip:
+        config.hook.pytest_deselected(items=skip)
+        items[:] = keep
+    report.append(f"--changed: {len(skip)} slow test(s) left out, "
+                  f"{sum(1 for i in keep if slow_layers(i) is not None)} slow test(s) run")
+    warn_stale(paths, report)
+
+
+def warn_stale(paths: list[str], report: list[str]) -> None:
+    """Name the maps whose built file is older than a changed file of its layer."""
+    for layer, built in BUILT.items():
+        changed = [ROOT / p for p in paths if p in LAYER_FILES[layer] and (ROOT / p).exists()]
+        if not changed or not (ROOT / "data" / "out").is_dir():
+            continue
+        newest = max(p.stat().st_mtime for p in changed)
+        old = sorted(d.name for d in (ROOT / "data" / "out").iterdir()
+                     if (d / built).exists() and (d / built).stat().st_mtime < newest)
+        if old:
+            report.append(f"--changed: WARNING {built} is older than the edited {layer} files on these maps: "
+                          f"{', '.join(old)}. Their review tests read the old file: re-run the {layer} "
+                          f"step for each map the edit is for before trusting them")
+
+
+def pytest_report_collectionfinish(config, start_path, items):
+    return config._changed_report

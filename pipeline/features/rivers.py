@@ -301,13 +301,28 @@ def gapfill_in(region: dict, src: dict, entries: list[dict] | None = None) -> li
     """The gap-fill entries of the region (the list covers every region): their mouth segment lies
     in its extent, and on its focus land if it has one (mouths_on_land). `src`: the manifest. Reads
     only HydroRIVERS' mouth segments there. None for a region without `hydrorivers`."""
-    parts = [read_in_bbox(hydrorivers_shp(src[s]), region["bbox"], columns=["HYRIV_ID"])
-             for s in hydrorivers_ids(region["rivers"])]
-    if not parts:
+    files = tuple(hydrorivers_shp(src[s]) for s in hydrorivers_ids(region["rivers"]))
+    if not files:
         return []
-    segs = gpd.pd.concat(parts).set_index("HYRIV_ID").geometry
     entries = read_gapfill() if entries is None else entries
+    segs = mouth_segments(files, region["bbox"], {e["mouth"] for e in entries})
     return mouths_on_land([e for e in entries if e["mouth"] in segs.index], segs, region)
+
+
+_MOUTH_SEGS: dict = {}   # (files, bbox) -> (the mouth IDs looked for, the segments found among them)
+
+
+def mouth_segments(files: tuple[Path, ...], bbox, mouths: set[int]):
+    """HydroRIVERS geometry by ID of the segments in the extent that are among `mouths` or the gap-fill
+    file's mouths. Reading the files takes up to a minute for Asia's four, so what was found is kept for
+    the next call on the same extent (the tests ask for one region several times)."""
+    key = (files, tuple(bbox))
+    hit = _MOUTH_SEGS.get(key)
+    if hit is None or not mouths <= hit[0]:
+        segs = gpd.pd.concat([read_in_bbox(f, bbox, columns=["HYRIV_ID"]) for f in files]).set_index("HYRIV_ID").geometry
+        wanted = frozenset(mouths | {e["mouth"] for e in read_gapfill()})
+        hit = _MOUTH_SEGS[key] = (wanted, segs[segs.index.isin(wanted)])
+    return hit[1]
 
 
 def mouths_on_land(entries: list[dict], segs, region: dict) -> list[dict]:
@@ -402,12 +417,14 @@ class Network:
 
     def from_source(self, mouth: int, source) -> list[int]:
         """Path from the segment nearest `source` (inside the mouth's basin) down to the mouth, mouth first."""
-        basin = sorted(self.basin(mouth))
+        # Looked up by IDs of the index's own type: Asia's files read as int32, and a list of Python
+        # ints made pandas convert all 3 million IDs on every call (0.3 s each, half the Asia build).
+        basin = pd.Index(sorted(self.basin(mouth)), dtype=self.segs.index.dtype)
         geoms = self.segs.loc[basin, "geometry"]
         # Candidates by distance in degrees first, then the nearest few measured properly.
         planar = shapely.distance(geoms.values, shapely.Point(source))
         nearest = geoms.index[planar.argsort()[:10]]
-        start = min(nearest, key=lambda i: (distance_km(geoms[i], source), i))
+        start = int(min(nearest, key=lambda i: (distance_km(geoms[i], source), i)))
         d = distance_km(geoms[start], source)
         if d > SOURCE_REACH_KM:
             raise ValueError(f"source {source} is {d:.1f} km from the nearest segment of basin {mouth}")
