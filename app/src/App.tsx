@@ -48,14 +48,16 @@ export function App() {
   }, []);
 
   const switchMode = useCallback((to: Mode) => {
-    if (to === "quiz") setQuizSet(current);
-    else {
+    if (to === "quiz") {
+      setQuizSet(current);
+      quiz.restart(); // a new round even on the set left last time (a new set starts its own anyway)
+    } else {
       // Back to exploring where the quiz was.
       setCurrent(quizSet);
       setSelected(quizSet);
     }
     setMode(to);
-  }, [current, quizSet]);
+  }, [current, quizSet, quiz.restart]);
 
   // A range with sub-ranges is drilled into; a leaf is selected while its siblings stay drawn.
   // A river, plain, plateau or desert is selected without changing the ranges drawn.

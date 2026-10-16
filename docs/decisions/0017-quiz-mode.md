@@ -34,7 +34,8 @@ Checked in a headless Chrome on the Africa map (2026-10-16):
 - with a question open, no name is rendered;
 - a wrong click outlines both ranges, and the missed range came back three questions later;
 - a full round stored one round, 5 of 6;
-- leaving the quiz brings back the names, the colours and the list.
+- leaving the quiz brings back the names, the colours and the list;
+- entering the quiz again on the same set starts a new round, after a finished round and after leaving mid-question.
 
 ## Not done in this stage
 
