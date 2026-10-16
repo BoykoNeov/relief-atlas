@@ -50,6 +50,8 @@ export function Panel({ region, selected, onPick }: Props) {
   const highest = top[0];
   // Every shown height whose sources disagree gets a numbered note (ADR 0007).
   const noted = top.filter((p) => heightDisagreement(p).length > 0);
+  // A listed peak beyond the map's edge (south of 85° S, ADR 0016) is not on the map, so not picked.
+  const drawn = (p: Peak) => region.peakPointById.has(p.id);
   const mark = (p: Peak) => {
     const n = noted.indexOf(p) + 1;
     return n > 0 && <sup className="fn">{n}</sup>;
@@ -89,9 +91,13 @@ export function Panel({ region, selected, onPick }: Props) {
             <dd>
               {highest ? (
                 <>
-                  <button className="link" onClick={() => onPick(highest.id)}>
-                    {peakName(highest)}
-                  </button>
+                  {drawn(highest) ? (
+                    <button className="link" onClick={() => onPick(highest.id)}>
+                      {peakName(highest)}
+                    </button>
+                  ) : (
+                    peakName(highest)
+                  )}
                   , {metres(peakHeight(highest)!.value)}
                   {mark(highest)}
                 </>
@@ -151,13 +157,23 @@ export function Panel({ region, selected, onPick }: Props) {
           <ul className="children peaks">
             {top.map((p) => (
               <li key={p.id}>
-                <button onClick={() => onPick(p.id)}>
-                  <span>{peakName(p)}</span>
-                  <span className="num">
-                    {metres(peakHeight(p)!.value)}
-                    {mark(p)}
-                  </span>
-                </button>
+                {drawn(p) ? (
+                  <button onClick={() => onPick(p.id)}>
+                    <span>{peakName(p)}</span>
+                    <span className="num">
+                      {metres(peakHeight(p)!.value)}
+                      {mark(p)}
+                    </span>
+                  </button>
+                ) : (
+                  <div className="row-plain">
+                    <span>{peakName(p)}</span>
+                    <span className="num">
+                      {metres(peakHeight(p)!.value)}
+                      {mark(p)}
+                    </span>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

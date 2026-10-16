@@ -128,6 +128,14 @@ h2 {
   cursor: pointer;
 }
 
+.children .row-plain {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
 .children button:hover {
   color: var(--accent);
 }
