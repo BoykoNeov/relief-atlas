@@ -3,13 +3,14 @@ affect. Plain `uv run pytest` still runs everything.
 
 The slow tests (listed below by name, from a timed run of 2026-10-16) rebuild a map's peaks, rivers,
 terrain or basemap in memory, or read a large built file; together they take about 13 of the suite's
-15 minutes. Each is filed under the layers whose code, fixes or built files it reads. A slow test runs
-when its own file changed or one of its layers did; any other change runs it too unless the change is
-known to touch no layer (docs, the app). Layers are chosen per file, never per map: the fix files'
+15 minutes. Each is filed under the layers whose fix files or built files it reads. A slow test runs
+when its own file changed or a fix file of one of its layers did; any other change (pipeline code
+included: the layers' modules import from one another) runs it too unless the change is known to touch
+no layer (docs, the app). Layers are chosen per file, never per map: the fix files'
 section comments do not name the map reliably, and a river entry can be drawn on two maps.
 
 The tests that check a review read the built files in data/out, so re-run the map's data step before
-the tests; `--changed` warns when a built file is older than a changed fix file.
+the tests; `--changed` warns when no map's built file is newer than a changed fix file (no map rebuilt).
 
 `--changed-paths a,b` takes the list of changed files instead of asking git (to try the rule).
 """
@@ -47,15 +48,14 @@ SLOW = {
     "tests/test_gmba.py::fixture=atlas": {"mountains"},
 }
 
-# What a changed file can affect. A file matched by none of these (or by ALL) runs every slow test.
+# What a changed fix file can affect. Only data files: the layers' code imports from one another
+# (rivers.py from peaks.py), so a changed .py file, like any file matched by none of these, runs every
+# slow test.
 LAYER_FILES = {
-    "peaks": ["pipeline/features/peaks.py", "pipeline/features/peak_overrides.yaml"],
-    "rivers": ["pipeline/features/rivers.py", "pipeline/features/river_overrides.yaml",
-               "pipeline/features/river_gapfill.yaml", "pipeline/features/river_preview.py"],
-    "terrain": ["pipeline/features/terrain.py", "pipeline/features/terrain_overrides.yaml",
-                "pipeline/features/local_words.yaml"],
-    "basemap": ["pipeline/raster/"],
-    "fonts": ["pipeline/build/"],
+    "peaks": ["pipeline/features/peak_overrides.yaml"],
+    "rivers": ["pipeline/features/river_overrides.yaml", "pipeline/features/river_gapfill.yaml"],
+    "terrain": ["pipeline/features/terrain_overrides.yaml", "pipeline/features/local_words.yaml"],
+    "basemap": ["pipeline/raster/basemap.yaml"],
 }
 # Touch no layer's results: no slow test runs for them (the quick tests still run).
 NO_LAYER = ["docs/", "app/", "CLAUDE.md", ".gitignore", "Start Relief Atlas.bat"]
@@ -137,18 +137,17 @@ def pytest_collection_modifyitems(config, items):
 
 
 def warn_stale(paths: list[str], report: list[str]) -> None:
-    """Name the maps whose built file is older than a changed file of its layer."""
+    """Warn when no map's built file of a layer is newer than its changed fix files: no map was rebuilt
+    since the edit. (Only the map an edit is for gets rebuilt, so the others are always older.)"""
     for layer, built in BUILT.items():
         changed = [ROOT / p for p in paths if p in LAYER_FILES[layer] and (ROOT / p).exists()]
         if not changed or not (ROOT / "data" / "out").is_dir():
             continue
         newest = max(p.stat().st_mtime for p in changed)
-        old = sorted(d.name for d in (ROOT / "data" / "out").iterdir()
-                     if (d / built).exists() and (d / built).stat().st_mtime < newest)
-        if old:
-            report.append(f"--changed: WARNING {built} is older than the edited {layer} files on these maps: "
-                          f"{', '.join(old)}. Their review tests read the old file: re-run the {layer} "
-                          f"step for each map the edit is for before trusting them")
+        times = [(d / built).stat().st_mtime for d in (ROOT / "data" / "out").iterdir() if (d / built).exists()]
+        if times and max(times) < newest:
+            report.append(f"--changed: WARNING no map's {built} was built after the {layer} fix files were edited; "
+                          f"the review tests read the old files: re-run the {layer} step for the map the edit is for")
 
 
 def pytest_report_collectionfinish(config, start_path, items):
