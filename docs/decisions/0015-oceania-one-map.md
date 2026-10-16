@@ -121,3 +121,22 @@ Every one of the 108 rows on the map was drawn on HydroRIVERS (the Australasia f
 - Plains, plateaus and deserts (the Barkly Tableland and Kimberley Plateau drawn twice, "Nullabor Plain", the Great Artesian Basin).
 - Natural Earth's Australia river supplement and rivers traced from HydroRIVERS (the Murrumbidgee among them).
 - Peaks without a stated height drawn within 1 km of Wikidata's point.
+
+## Stage 3: plains, plateaus and deserts (2026-10-16)
+
+The owner asked for the first item of stage 2's "Not done". All 58 features were read against Wikidata, GeoNames, Natural Earth's layers and English Wikipedia; the fixes are in `terrain_overrides.yaml`, "Oceania (ADR 0015, stage 3)". Four were the owner's decisions, asked in plain terms with a recommendation; the rest follow earlier rules.
+
+- **Drawn twice** (`same`, as North America's Horn Plateau): Natural Earth's Barkly Tableland and Kimberley Plateau outlines have no Wikidata ID, and Wikidata's items, whose points lie inside them, were drawn again as points. Each is now one feature, the outline with the item's names, facts and country.
+- **Outlines linked** (`wikidata`): the Darling Downs (Q1166361, "farming region of Queensland"; still a plain, Natural Earth's class, as the item's class is none of ours). Natural Earth's playa outline "Fortescue River Floodout", English name "Fortescue Plains", is the Fortescue Marshes (Q24185321, a wetland, its point inside the outline): linked and shown under the item's name, still a salt flat, dry most years (owner's decision; a seasonal lake was the other option). Natural Earth's names in other languages, which name the river or its floodout, are left out (`drop_langs`).
+- **Misspelt:** Natural Earth's English name and Wikidata's English label are "Nullabor Plain"; shown as Nullarbor Plain, as Natural Earth's own NAME field, GeoNames and English Wikipedia spell it (`name`).
+- **Summit heights given as the plateau's** (`hide_fact`, the owner's rule of ADR 0012 stage 6): the North Island Volcanic Plateau's 2,797 m is Mount Ruapehu's summit; the Great Papuan Plateau's 2,650 m is Mount Sisa's, a peak on its northern edge (English Wikipedia). Hidden, with a note.
+- **Not drawn** (`drop`, owner's decision): the Ninety Mile Desert (Coonalpyn Downs, South Australia). Wikidata's point and GeoNames' (144 E, 36 S, rounded to the degree) lie in Victoria, about 350 km east; no cleared source gives its place, and none is estimated. Leaving it with a note was the other option.
+- **Kept, with a note** (owner's decisions; dropping was the recommendation): the Great Artesian Basin, a groundwater basin, not a landform (a `type` entry carries the note; its type stays basin); the Tirari–Sturt stony desert, a WWF ecoregion that takes in the Tirari, Sturt Stony and Pedirka deserts, whose only point lies 5 km from the Pedirka Desert's.
+- **Seen, not changed:** the Mamaku Ranges, which Wikidata classes as a plateau (also called the Mamaku Plateau, an ignimbrite plateau), stay a plateau linked to GMBA's range; Knobs Flat, Makerua Swamp (drained) and the Wakatipu Basin stay plains as Wikidata classes them; Sunset Country, mallee scrub, stays a desert; Natural Earth's German and Spanish names for the Kimberley Plateau are in capitals.
+
+The Oceania terrain snapshot was fetched again (2026-10-16) for the two linked items; nothing else in it changed but the order of one Japanese item's classes. **Results:** 55 features (58 before), 17 outlined, 38 points; `feature_ids.csv` gained two rows, the linked items under their outlines' IDs. The other maps' terrain is unchanged (every entry is keyed on an Oceania item). Tests: `tests/test_oceania_review.py`.
+
+### Not done in this stage
+
+- Natural Earth's Australia river supplement and rivers traced from HydroRIVERS (the Murrumbidgee among them).
+- Peaks without a stated height drawn within 1 km of Wikidata's point.

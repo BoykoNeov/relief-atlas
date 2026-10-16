@@ -3802,9 +3802,9 @@ sources:
                 Q26988, Q34020, Q36823, Q31057, Q35672, Q33788, Q30971, Q35555, Q16641, Q16635, Q16644,
                 Q16645, Q142, Q30, Q252, Q298, Q17]
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 947885
-    sha256: bf5fb82b28fd0d63a771371f4f1da5fc0bef5fc6c402fb02f1c1d80020ab515f
-    fetched: 2026-10-15
+    bytes: 948809
+    sha256: 573a47756d6ea4104c83f1d959c119e5e13e9813abad9bd5a918e5f8ffaa40bd
+    fetched: 2026-10-16   # again, for the Darling Downs and Fortescue Marshes items (ADR 0015, stage 3)
 
   # Antarctica (region antarctica, ADR 0016). Natural Earth's ice shelves (painted as ice, not sea: its land
   # layer stops at the grounding line) and its Antarctic claims (the panel's note on who claims a feature).

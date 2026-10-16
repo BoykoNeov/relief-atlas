@@ -15,6 +15,7 @@ from pipeline.features import rivers
 
 PEAKS_OUT = OUT / "oceania" / "peaks.json"
 RIVERS_OUT = OUT / "oceania" / "rivers.json"
+TERRAIN_OUT = OUT / "oceania" / "terrain.json"
 
 
 @pytest.fixture(scope="module")
@@ -37,6 +38,14 @@ def river_index():
         pytest.skip("Oceania rivers not built")
     with RIVERS_OUT.open(encoding="utf-8") as f:
         return {r["source_ids"]["wikidata"] or r["name"]: r for r in json.load(f)["rivers"]}
+
+
+@pytest.fixture(scope="module")
+def terrain():
+    if not TERRAIN_OUT.exists():
+        pytest.skip("Oceania terrain not built")
+    with TERRAIN_OUT.open(encoding="utf-8") as f:
+        return json.load(f)["features"]
 
 
 def height(p):
@@ -153,3 +162,28 @@ def test_hide_facts_leaves_out_a_stated_value_and_stops_when_stale():
     assert facts == {"length_km": [{"value": 396, "source": "computed"}]}
     with pytest.raises(ValueError, match="no longer states"):
         rivers.hide_facts({"length_km": [{"value": 80, "source": "wikidata"}]}, {"hide": {"length_km": [70]}}, "Baliem")
+
+
+def test_terrain_review(terrain):
+    # Stage 3 (ADR 0015): plains, plateaus and deserts.
+    by_wd = {}
+    for f in terrain:
+        by_wd.setdefault(f["source_ids"]["wikidata"], []).append(f)
+    # The Barkly Tableland and the Kimberley Plateau are drawn once, as Natural Earth's outline.
+    for q, ne in (("Q2671409", 1730071987), ("Q3576688", 1730072967)):
+        [f] = by_wd[q]
+        assert f["outline"] and f["source_ids"]["ne"] == ne and f["countries"] == ["Australia"]
+    # Outlines linked: the Darling Downs, and the Fortescue Marshes (not "Fortescue Plains", a salt flat still).
+    assert by_wd["Q1166361"][0]["type"] == "plain" and by_wd["Q1166361"][0]["outline"]
+    [marsh] = by_wd["Q24185321"]
+    assert marsh["name"] == "Fortescue Marshes" and marsh["type"] == "chott" and marsh["names"] == {"en": "Fortescue Marshes"}
+    assert by_wd["Q381050"][0]["name"] == "Nullarbor Plain"
+    # The Ninety Mile Desert's points lie in Victoria, 350 km off: not drawn (owner's decision).
+    assert "Q16886712" not in by_wd
+    # Summit heights stated as plateau heights are hidden, with a note.
+    for q in ("Q190309", "Q5599740"):
+        [f] = by_wd[q]
+        assert "elevation_m" not in f["facts"] and "so it is not shown" in f["note"]
+    # Kept by the owner, with a note: the Great Artesian Basin and the Tirari-Sturt ecoregion.
+    assert "underground water basin" in by_wd["Q656985"][0]["note"]
+    assert "WWF ecoregion" in by_wd["Q7809139"][0]["note"]

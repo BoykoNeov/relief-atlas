@@ -471,6 +471,17 @@ drop:
       of the valley)"; the Carson Sink is drawn. GeoNames has no record of the name. Owner's decision
       (2026-10-14): not drawn; leaving it was the other option.
     checked: 2026-10-14
+  # Oceania (ADR 0015, stage 3).
+  - wikidata: Q16886712
+    name: Ninety Mile Desert
+    why: >
+      The Ninety Mile Desert (officially Coonalpyn Downs since 1949) lies in South Australia, between
+      Tailem Bend and Bordertown (English Wikipedia). Wikidata's only point (144 E, 36 S) and GeoNames'
+      record 2155253 (the same point, filed under South Australia, admin code 05) are rounded to the
+      degree and lie in Victoria (Natural Earth's provinces: AU-VIC), about 350 km east. No source
+      cleared in docs/licensing.md gives its place, and no location is estimated. Owner's decision
+      (2026-10-16): not drawn; leaving it with a note was the other option.
+    checked: 2026-10-16
 
 
 type:
@@ -817,6 +828,31 @@ type:
       A seasonal lake of fresh water, not a salt flat. Drained for farming, it fills again in wet
       years.
     checked: 2026-10-14
+  # Oceania (ADR 0015, stage 3).
+  - wikidata: Q7809139
+    name: Tirari-Sturt stony desert
+    type: desert
+    why: >
+      Wikidata classes it as a desert and a WWF ecoregion (English Wikipedia: "Tirari-Sturt stony desert"
+      ecoregion), which takes in the Tirari, Sturt Stony and Pedirka deserts, all drawn. Its only point
+      (134.858 E, 26.926 S) lies 5 km from the Pedirka Desert's, not at its middle. Owner's decision
+      (2026-10-16): kept as a desert point; dropping it was the other option.
+    public_note: >-
+      A WWF ecoregion that takes in the Tirari, Sturt Stony and Pedirka deserts; Wikidata places it in
+      the Pedirka Desert, not at its middle.
+    checked: 2026-10-16
+  - ne_id: 1159104163
+    name: Great Artesian Basin
+    type: basin
+    why: >
+      Natural Earth classes it as a basin; Wikidata as a groundwater basin (English Wikipedia: "the
+      largest and deepest artesian basin in the world", 1.7 million km² under a fifth of Australia).
+      It is water underground, not a landform; its outline lies under the deserts and plains drawn on
+      it. Owner's decision (2026-10-16): kept, with a note; dropping it was the other option.
+    public_note: >-
+      An underground water basin (an aquifer), not a landform: its outline shows where the water lies
+      beneath the surface.
+    checked: 2026-10-16
 
 
 same:
@@ -879,6 +915,26 @@ same:
       6,500 km², GeoNames 5977125) is the same plateau, its point (119.25 W, 62.25 N) inside the
       outline. It was drawn a second time as a point beside it. North America map (ADR 0014).
     checked: 2026-10-14
+  # Oceania (ADR 0015, stage 3).
+  - wikidata: Q2671409
+    ne_id: 1730071987
+    name: Barkly Tableland
+    why: >
+      Natural Earth's "Barkly Tableland" outline (116,982 km², 133.5-139.0 E, 15.3-19.4 S, Northern
+      Territory and Queensland) has no Wikidata ID; Wikidata's Barkly Tableland (plateau, 14 sitelinks,
+      GeoNames 2077157) is the same plateau, its point (138.0 E, 19.0 S) inside the outline. It was drawn
+      a second time as a point beside it.
+    checked: 2026-10-16
+  - wikidata: Q3576688
+    ne_id: 1730072967
+    name: Kimberley Plateau
+    why: >
+      Natural Earth's "KIMBERLEY PLATEAU" outline (117,417 km², 124.7-128.4 E, 14.2-18.0 S, Western
+      Australia) has no Wikidata ID; Wikidata's Kimberley Plateau (plateau, 8 sitelinks) is the same
+      plateau, its point (126.5 E, 16.0 S) inside the outline. It was drawn a second time as a point
+      beside it.
+    checked: 2026-10-16
+
 
 wikidata:
   - ne_id: 1159111113
@@ -1031,6 +1087,28 @@ wikidata:
       no item for the dunes themselves (as Lençóis Maranhenses in South America). Owner's decision
       (2026-10-14).
     checked: 2026-10-14
+  # Oceania (ADR 0015, stage 3).
+  - ne_id: 1730072131
+    name: Darling Downs
+    wikidata: Q1166361
+    why: >
+      Natural Earth's "Darling Downs" outline (78,900 km², 148.2-151.6 E, 26.1-28.8 S, Queensland) has no
+      Wikidata ID. Wikidata's Darling Downs (Q1166361, "farming region of Queensland", 10 sitelinks,
+      English Wikipedia: "a farming region on the western slopes of the Great Dividing Range in southern
+      Queensland") is the plain it outlines; its point (151.64 E, 27.82 S, by Toowoomba) lies 7 km east
+      of the outline's edge. The other items of the name are electoral districts and a suburb of Perth.
+    checked: 2026-10-16
+  - ne_id: 1159111573
+    name: Fortescue Marshes
+    wikidata: Q24185321
+    why: >
+      Natural Earth's playa outline "Fortescue River Floodout" (English name "Fortescue Plains"; 857 km²,
+      119.0-119.9 E, 22.3-22.6 S, Pilbara) has no Wikidata ID. It is the Fortescue Marshes (Q24185321,
+      wetland, English Wikipedia: an ephemeral wetland on the upper Fortescue River, flooded after heavy
+      rain), whose point (119.44 E, 22.45 S) lies inside the outline. "Fortescue Plains" is no source's
+      name for it. Owner's decision (2026-10-16): linked and shown under the item's name, still as a salt
+      flat, dry most years; a seasonal lake was the other option.
+    checked: 2026-10-16
 
 
 range:
@@ -1353,6 +1431,22 @@ name:
       lake in Coal Valley, Lincoln County, Nevada (Wikidata Q49788763; GeoNames 5501959, the valley, at
       115.30 W, 37.96 N, with stock reservoirs on the lake bed).
     checked: 2026-10-14
+  # Oceania (ADR 0015, stage 3).
+  - ne_id: 1159104055
+    name: Nullarbor Plain
+    why: >
+      Natural Earth's English name and Wikidata's English label (Q381050) are spelt "Nullabor Plain".
+      The plain is the Nullarbor (Latin nullus arbor, no tree): Natural Earth's own NAME field
+      ("NULLARBOR PLAIN"), GeoNames 2064394 and English Wikipedia spell it so.
+    checked: 2026-10-16
+  - ne_id: 1159111573
+    name: Fortescue Marshes
+    drop_langs: [fr, de, es, pt, ru, zh, ar]
+    why: >
+      Natural Earth's names for this playa outline name the Fortescue River (French, Russian, Chinese)
+      or its floodout (German, Spanish, Portuguese, Arabic), not the marsh; it is linked to the Fortescue
+      Marshes (Q24185321, the `wikidata` entry above), whose labels are used instead.
+    checked: 2026-10-16
 
 
 coord:
@@ -1472,6 +1566,31 @@ hide_fact:
       Wikidata's stated elevation, 2,056 m, is that of Red Desert, a settlement in the desert, so it is
       not shown.
     checked: 2026-10-14
+  # Oceania (ADR 0015, stage 3).
+  - wikidata: Q190309
+    name: North Island Volcanic Plateau
+    hide: {elevation_m: [2797]}
+    why: >
+      Wikidata's elevation, 2,797 m, is Mount Ruapehu's summit (2,797 m on this map's peaks), the highest
+      point on the plateau, not the plateau's height (English Wikipedia: a plateau of volcanoes, lava
+      plateaus and crater lakes, about 500 to 600 m high around Lake Taupō). Owner's rule (2026-10-05):
+      wrong stated values are hidden.
+    public_note: >
+      Wikidata's elevation, 2,797 m, is Mount Ruapehu's summit, the plateau's highest point, so it is
+      not shown.
+    checked: 2026-10-16
+  - wikidata: Q5599740
+    name: Great Papuan Plateau
+    hide: {elevation_m: [2650]}
+    why: >
+      Wikidata's elevation, 2,650 m, is Mount Sisa's (English Wikipedia: the plateau is bordered "to the
+      north by the Karius Range ... including Mount Sisa (2,650 m), and Mount Bosavi (2,507 m) to the
+      south"), a peak on its edge, not the plateau's height. Owner's rule (2026-10-05): wrong stated values
+      are hidden.
+    public_note: >
+      Wikidata's elevation, 2,650 m, is that of Mount Sisa, a peak on the plateau's northern edge, so it
+      is not shown.
+    checked: 2026-10-16
 
 
 add:
