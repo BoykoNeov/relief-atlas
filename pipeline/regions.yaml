@@ -594,8 +594,9 @@ regions:
       # Island with Mount Erebus, Marie Byrd Land's volcanoes), so peaks are kept on all of the focus land.
       keep: focus
       note: >
-        Peaks in Antarctica have not been checked by hand yet: a peak may appear twice, and some may be drawn
-        away from their summit. Peaks outside the few range outlines are drawn but counted in no range.
+        Peaks in Antarctica were checked by hand for duplicates and placement, but many points and heights are
+        rough survey values that the elevation model cannot confirm: some peaks may still be drawn away from
+        their summit. Peaks outside the few range outlines are drawn but counted in no range.
     rivers:
       natural_earth: ne_10m_rivers
       wikidata: wikidata_rivers_antarctica
