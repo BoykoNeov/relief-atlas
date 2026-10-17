@@ -19678,6 +19678,43 @@ same_peak:
       400 m); East Peak was drawn at its own GeoNames record, rounded to whole minutes, 743 m off on
       2,201 m. A mountain next to its own summit is merged (stage 2).
 
+  # Africa and Asia clean-up (2026-10-17)
+  # Five pairs ADR 0009 stage 3 found and took back out only because the merge would have drawn the
+  # peak at the GeoNames point, off the summit. Merged now and drawn at Wikidata's point (draw_at
+  # below), as the 2026-10-06 asia-dupes clean-up did for its merges. Heights from Copernicus GLO-30.
+  - keys: [wikidata:Q6919937, geonames:342633, wikidata:Q24032011]
+    why: >-
+      Mount Bwahit (Simien, 4,437 m) and GeoNames' Bauhit (no height) with its bot-made item, one name
+      spelt two ways, 3.0 km apart. Wikidata's point is on the summit (4,417 m within 400 m);
+      GeoNames' point, rounded to whole minutes, is on 4,123 m (4,212 m within 400 m).
+  - keys: [wikidata:Q3049274, geonames:2425533, wikidata:Q31597926]
+    why: >-
+      Ehi Sunni (Tibesti, 2,820 m) and GeoNames' Ehi Soni (no height) with its bot-made item, 1.7 km
+      apart. Wikidata's point is on the summit (2,783 m within 400 m); GeoNames', rounded to whole
+      minutes, on 2,506 m (2,515 m).
+  - keys: [wikidata:Q3196490, geonames:157786, wikidata:Q31626135]
+    why: >-
+      Kyejo (2,175 m, Tanzania) and GeoNames' Kiejo (no height) with its bot-made item, 1.9 km apart.
+      Both points are rounded to whole minutes and neither is on the summit; Wikidata's is the nearer
+      (2,088 m within 400 m, against 1,925 m at GeoNames'), so the peak is drawn there (ADR 0010,
+      stage 8).
+  - keys: [wikidata:Q3294585, geonames:1060064, wikidata:Q27572959]
+    why: >-
+      Marojejy (Madagascar, 2,132 m) and GeoNames' Marojezy (no height) with its bot-made item, 1.7 km
+      apart. Wikidata's point is on the summit (2,124 m within 400 m); GeoNames' on 1,633 m (1,804 m).
+  - keys: [wikidata:Q3322154, geonames:2280437, wikidata:Q23092405]
+    why: >-
+      Mont Tonkoui (Côte d'Ivoire, 1,189 m) and GeoNames' Mont Tonkoui (no height) with its bot-made
+      item, 3.8 km apart. Wikidata's point is on the summit (1,199 m within 400 m); GeoNames' on 742 m
+      (785 m). GeoNames' other Mont Tonkoui (2280438), 37 km west in another range, stays apart.
+  # Africa and Asia clean-up (2026-10-17): an item cut from a namesake far away (not_same_peak below)
+  # and joined to the record at its own point.
+  - keys: [wikidata:Q23987170, geonames:10295284]
+    why: >-
+      Montaña del Cuervo, the volcano on Lanzarote (Wikidata: "mountain on Lanzarote in the Canary
+      Islands"; Spanish, French and Swedish articles), and GeoNames' Volcán El Cuervo, a volcano
+      record 219 m from the item's point (Copernicus GLO-30: one cone, 379 m within 400 m of both).
+
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
   # Oceania, duplicate peaks (ADR 0015, stage 2)
@@ -23875,6 +23912,28 @@ not_same_peak:
       Peak's point under its own name with Helmet Peak's heights. Two peaks: the item's point is English
       Wikipedia's for Great Needle Peak (Copernicus GLO-30: 1,638 m within 400 m), Helmet Peak's record stands
       on its own top (1,206 m). Kept apart; Helmet Peak keeps its item (Q8528039).
+
+  # Africa and Asia clean-up (2026-10-17): items linked to a record of another mountain far away
+  # (ADR 0011 stage 4: a namesake more than 10 km off is cut; ADR 0009 stage 7 listed them).
+  - keys: [wikidata:Q23987170, geonames:2519024]
+    why: >-
+      Montaña del Cuervo on Lanzarote (Wikidata's point at 13.694 W, 28.991 N; joined to GeoNames'
+      Volcán El Cuervo there, same_peak above) is linked to GeoNames' Montaña del Cuervo on Tenerife,
+      263 km west, a hill of its own (Copernicus GLO-30 474 m at its point, 521 m within 400 m), where
+      the peak was drawn. The record becomes a peak of its own.
+  - keys: [wikidata:Q22542937, geonames:216280]
+    why: >-
+      Mount Goma (Mont Goma; Wikidata's point lies in the town of Goma on Lake Kivu, 1,494 m) is
+      linked to GeoNames' Mont Goma, 152 km south-west in South Kivu (28.217 E, 2.600 S, rounded to
+      whole minutes; 1,202 m), where the peak was drawn. The record becomes a peak of its own; the
+      item is drawn at its own point.
+  - keys: [wikidata:Q31783070, geonames:3354519]
+    why: >-
+      Omavanda (Kaokoveld, Namibia; a bot-made item) is linked to GeoNames 3354519, which GeoNames
+      now names Omaheva (Omavanda among its other names), 11.8 km west on a slope (Copernicus GLO-30
+      1,461 m, 1,502 m within 400 m). GeoNames has a new Omavanda record (12909757, a range) 0.3 km
+      from the item's point, which is on a top (2,065 m, 2,068 m within 400 m). The item is drawn at
+      its own point; the record becomes a peak of its own, Omaheva.
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -44160,6 +44219,28 @@ draw_at:
       Ōuewheki (467 m). Copernicus GLO-30 458 m at Wikidata's point, on a top of 476 m within 400 m; 308 m at
       GeoNames' point (rounded to whole minutes), 532 m west, below a top of 458 m within 400 m.
 
+  # Africa and Asia clean-up (2026-10-17): the five merges above (same_peak), drawn at Wikidata's point.
+  - key: wikidata:Q6919937
+    why: >-
+      Mount Bwahit (4,437 m), merged with GeoNames' Bauhit: Copernicus GLO-30 4,417 m within 400 m of
+      Wikidata's point; 4,212 m at GeoNames', 3.0 km south.
+  - key: wikidata:Q3049274
+    why: >-
+      Ehi Sunni (2,820 m), merged with GeoNames' Ehi Soni: 2,783 m within 400 m of Wikidata's point;
+      2,515 m at GeoNames', 1.7 km west.
+  - key: wikidata:Q3196490
+    why: >-
+      Kyejo (2,175 m), merged with GeoNames' Kiejo: 2,088 m within 400 m of Wikidata's point, 1,925 m
+      at GeoNames' (both rounded); Wikidata's is the nearer.
+  - key: wikidata:Q3294585
+    why: >-
+      Marojejy (2,132 m), merged with GeoNames' Marojezy: 2,124 m within 400 m of Wikidata's point;
+      1,804 m at GeoNames'.
+  - key: wikidata:Q3322154
+    why: >-
+      Mont Tonkoui (1,189 m), merged with GeoNames' Mont Tonkoui (2280437): 1,199 m within 400 m of
+      Wikidata's point; 785 m at GeoNames'.
+
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
 # of its records. The name must be one the peak's own records give (a GeoNames name or alternate
@@ -44957,6 +45038,19 @@ name:
       The ridge's English name (GeoNames' name for both records; English Wikipedia), not "Mount Beazley", the
       item's label, which is the Spanish "Monte Beazley" and also the name of another mountain.
 
+  # Africa and Asia clean-up (2026-10-17): two of the merges above, which the name rule would name after
+  # the GeoNames record (the main item has no English label).
+  - key: wikidata:Q3294585
+    name: "Marojejy"
+    why: >-
+      Marojejy, merged with GeoNames' Marojezy: shown under the main item's French label, the
+      massif's name (Marojejy National Park), as it was before the merge.
+  - key: wikidata:Q3049274
+    name: "Ehi Sunni"
+    why: >-
+      Ehi Sunni, merged with GeoNames' Ehi Soni: shown under the main item's French and German label,
+      as it was before the merge.
+
 show_height:
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
   - key: geonames:4019908
@@ -45343,3 +45437,437 @@ show_height:
       Mount Widerøe: Wikidata gives 3,180 m at a point 8.4 km east (Copernicus GLO-30 1,623 m within 400 m);
       GeoNames' record, where the peak is drawn (not rounded), gives 2,994 m and Copernicus reads 3,010 m
       within 400 m of it, and nowhere within 2 km more.
+
+  # Africa and Asia clean-up (2026-10-17): the shown height is a bot item's value (mostly an old
+  # GeoNames model height) that Copernicus GLO-30 contradicts at the drawn point, while another record
+  # of the peak states a height that fits (within 60 m of the highest cell within 400 m; 150 m below
+  # above 5,000 m), as ADR 0010 stage 13. Peaks with at least three sitelinks where the fitting value
+  # is lower than the one shown are held for the owner instead (Copernicus can read sharp summits low).
+  - key: geonames:7605707
+    why: >-
+      Marenga (Africa): showed 2,770 m (Q31329731); Copernicus GLO-30 2,892 m within 400 m of the drawn
+      point; this record's 2,875 m fits.
+  - key: geonames:34504
+    why: >-
+      Kūh-e Mūl Kūh (Asia): showed 2,822 m (Q26871518); Copernicus GLO-30 2,952 m within 400 m of the
+      drawn point; this record's 2,922 m fits.
+  - key: geonames:1120762
+    why: >-
+      Kōh-e Zowzah (Asia): showed 2,155 m (Q21737651); Copernicus GLO-30 2,222 m within 400 m of the drawn
+      point; this record's 2,242 m fits.
+  - key: geonames:1124388
+    why: >-
+      Sidānō Sar (Asia): showed 3,470 m (Q21745330); Copernicus GLO-30 3,647 m within 400 m of the drawn
+      point; this record's 3,609 m fits.
+  - key: geonames:1126597
+    why: >-
+      Kharah-ye Safēd (Asia): showed 2,841 m (Q21746569); Copernicus GLO-30 2,939 m within 400 m of the
+      drawn point; this record's 2,951 m fits.
+  - key: geonames:1128714
+    why: >-
+      Band-e Rabadū (Asia): showed 2,961 m (Q21748004); Copernicus GLO-30 3,082 m within 400 m of the
+      drawn point; this record's 3,048 m fits.
+  - key: geonames:1131466
+    why: >-
+      Uruk Ghar (Asia): showed 1,302 m (Q21750883); Copernicus GLO-30 1,400 m within 400 m of the drawn
+      point; this record's 1,435 m fits.
+  - key: geonames:1147311
+    why: >-
+      Sar-e Bālāy Walī (Asia): showed 3,601 m (Q21765314); Copernicus GLO-30 3,683 m within 400 m of the
+      drawn point; this record's 3,653 m fits.
+  - key: geonames:1345672
+    why: >-
+      Marmanjākah (Asia): showed 1,164 m (Q21766281); Copernicus GLO-30 1,250 m within 400 m of the drawn
+      point; this record's 1,208 m fits.
+  - key: geonames:1410114
+    why: >-
+      Kāfar Qal‘ah (Asia): showed 1,533 m (Q21769537); Copernicus GLO-30 1,603 m within 400 m of the drawn
+      point; this record's 1,603 m fits.
+  - key: geonames:1422478
+    why: >-
+      Kōh-e Paytow (Asia): showed 2,156 m (Q21769212); Copernicus GLO-30 2,235 m within 400 m of the drawn
+      point; this record's 2,253 m fits.
+  - key: geonames:1422955
+    why: >-
+      Kōh-e Zarmast (Asia): showed 2,893 m (Q21770868); Copernicus GLO-30 2,963 m within 400 m of the
+      drawn point; this record's 2,965 m fits.
+  - key: geonames:1423123
+    why: >-
+      Kōh-e Gōnawak (Asia): showed 3,713 m (Q21770722); Copernicus GLO-30 3,792 m within 400 m of the
+      drawn point; this record's 3,828 m fits.
+  - key: geonames:1423753
+    why: >-
+      Kōh-e Gaḏwāl (Asia): showed 3,345 m (Q21771619); Copernicus GLO-30 3,411 m within 400 m of the drawn
+      point; this record's 3,415 m fits.
+  - key: geonames:1423943
+    why: >-
+      Widā Ghar (Asia): showed 4,108 m (Q21771426); Copernicus GLO-30 4,248 m within 400 m of the drawn
+      point; this record's 4,253 m fits.
+  - key: geonames:1424068
+    why: >-
+      Takhtō Ghar (Asia): showed 2,504 m (Q21771958); Copernicus GLO-30 2,569 m within 400 m of the drawn
+      point; this record's 2,548 m fits.
+  - key: geonames:1425081
+    why: >-
+      Guldarē Ghar (Asia): showed 2,336 m (Q21774964); Copernicus GLO-30 2,436 m within 400 m of the drawn
+      point; this record's 2,484 m fits.
+  - key: geonames:1428001
+    why: >-
+      Balū Pus̲h̲tah (Asia): showed 2,517 m (Q21776521); Copernicus GLO-30 2,607 m within 400 m of the
+      drawn point; this record's 2,565 m fits.
+  - key: geonames:1428944
+    why: >-
+      Pōdoūt (Asia): showed 3,188 m (Q21776664); Copernicus GLO-30 3,304 m within 400 m of the drawn
+      point; this record's 3,345 m fits.
+  - key: geonames:1429446
+    why: >-
+      Kōh-e Sharsharah (Asia): showed 3,769 m (Q21777180); Copernicus GLO-30 3,853 m within 400 m of the
+      drawn point; this record's 3,870 m fits.
+  - key: geonames:1429591
+    why: >-
+      Kōh-e Farazh Gul (Asia): showed 2,783 m (Q21777106); Copernicus GLO-30 2,846 m within 400 m of the
+      drawn point; this record's 2,853 m fits.
+  - key: geonames:1435056
+    why: >-
+      Chahār Khēl Ghar (Asia): showed 2,293 m (Q21778638); Copernicus GLO-30 2,372 m within 400 m of the
+      drawn point; this record's 2,390 m fits.
+  - key: geonames:1438556
+    why: >-
+      Aḏawar Ghar (Asia): showed 2,331 m (Q21782413); Copernicus GLO-30 2,395 m within 400 m of the drawn
+      point; this record's 2,372 m fits.
+  - key: geonames:1438569
+    why: >-
+      Sēray Ghar (Asia): showed 2,715 m (Q21782401); Copernicus GLO-30 2,807 m within 400 m of the drawn
+      point; this record's 2,802 m fits.
+  - key: geonames:201759
+    why: >-
+      Mushabarara (Africa): showed 2,433 m (Q31704802); Copernicus GLO-30 2,597 m within 400 m of the
+      drawn point; this record's 2,588 m fits.
+  - key: geonames:201887
+    why: >-
+      Remera (Africa): showed 2,060 m (Q31704875); Copernicus GLO-30 2,258 m within 400 m of the drawn
+      point; this record's 2,265 m fits.
+  - key: geonames:225892
+    why: >-
+      Watamagufu (Africa): showed 3,980 m (Q31525893); Copernicus GLO-30 4,248 m within 400 m of the drawn
+      point; this record's 4,253 m fits.
+  - key: geonames:226612
+    why: >-
+      Rukenga (Africa): showed 4,000 m (Q31395890); Copernicus GLO-30 4,161 m within 400 m of the drawn
+      point; this record's 4,152 m fits.
+  - key: geonames:227381
+    why: >-
+      Nyamyalilo (Africa): showed 3,902 m (Q31395930); Copernicus GLO-30 4,015 m within 400 m of the drawn
+      point; this record's 4,008 m fits.
+  - key: geonames:232542
+    why: >-
+      Kaleveru (Africa): showed 2,551 m (Q31529029); Copernicus GLO-30 2,719 m within 400 m of the drawn
+      point; this record's 2,716 m fits.
+  - key: geonames:340494
+    why: >-
+      Asavyo (Africa): showed 1,200 m (Q507979); Copernicus GLO-30 1,353 m within 400 m of the drawn
+      point; this record's 1,324 m fits.
+  - key: geonames:372671
+    why: >-
+      Jabal Kedong (Africa): showed 1,046 m (Q20915549); Copernicus GLO-30 2,439 m within 400 m of the
+      drawn point; this record's 2,445 m fits.
+  - key: geonames:382459
+    why: >-
+      Lobolla (Africa): showed 1,339 m (Q20914363); Copernicus GLO-30 1,671 m within 400 m of the drawn
+      point; this record's 1,675 m fits.
+  - key: geonames:421976
+    why: >-
+      Sevyanda (Africa): showed 1,777 m (Q21331979); Copernicus GLO-30 1,865 m within 400 m of the drawn
+      point; this record's 1,861 m fits.
+  - key: geonames:422048
+    why: >-
+      Rukambasi (Africa): showed 1,528 m (Q21331945); Copernicus GLO-30 1,620 m within 400 m of the drawn
+      point; this record's 1,625 m fits.
+  - key: geonames:422086
+    why: >-
+      Kigari (Africa): showed 1,888 m (Q21331924); Copernicus GLO-30 1,994 m within 400 m of the drawn
+      point; this record's 2,001 m fits.
+  - key: geonames:422113
+    why: >-
+      Muhemera (Africa): showed 1,500 m (Q21331910); Copernicus GLO-30 1,623 m within 400 m of the drawn
+      point; this record's 1,622 m fits.
+  - key: geonames:422239
+    why: >-
+      Gatungurwe (Africa): showed 1,603 m (Q21331857); Copernicus GLO-30 1,674 m within 400 m of the drawn
+      point; this record's 1,672 m fits.
+  - key: geonames:422286
+    why: >-
+      Nyakirinzi (Africa): showed 1,537 m (Q21331842); Copernicus GLO-30 1,670 m within 400 m of the drawn
+      point; this record's 1,671 m fits.
+  - key: geonames:422814
+    why: >-
+      Nyarukona (Africa): showed 1,976 m (Q21331640); Copernicus GLO-30 2,056 m within 400 m of the drawn
+      point; this record's 2,058 m fits.
+  - key: geonames:422894
+    why: >-
+      Mwanzwe (Africa): showed 1,627 m (Q21331613); Copernicus GLO-30 1,741 m within 400 m of the drawn
+      point; this record's 1,747 m fits.
+  - key: geonames:422950
+    why: >-
+      Kanywangiri (Africa): showed 1,452 m (Q21331590); Copernicus GLO-30 1,529 m within 400 m of the
+      drawn point; this record's 1,527 m fits.
+  - key: geonames:422972
+    why: >-
+      Gisikara (Africa): showed 1,520 m (Q21331579); Copernicus GLO-30 1,679 m within 400 m of the drawn
+      point; this record's 1,683 m fits.
+  - key: geonames:423367
+    why: >-
+      Bushingwa (Africa): showed 1,297 m (Q21331482); Copernicus GLO-30 1,396 m within 400 m of the drawn
+      point; this record's 1,389 m fits.
+  - key: geonames:423609
+    why: >-
+      Gomvyi (Africa): showed 1,686 m (Q21331415); Copernicus GLO-30 2,038 m within 400 m of the drawn
+      point; this record's 2,042 m fits.
+  - key: geonames:423723
+    why: >-
+      Nyaruyaga (Africa): showed 2,145 m (Q21331380); Copernicus GLO-30 2,564 m within 400 m of the drawn
+      point; this record's 2,571 m fits.
+  - key: geonames:424716
+    why: >-
+      Ruhungabane (Africa): showed 1,628 m (Q21331188); Copernicus GLO-30 1,727 m within 400 m of the
+      drawn point; this record's 1,725 m fits.
+  - key: geonames:424759
+    why: >-
+      Gitwaro (Africa): showed 1,651 m (Q21331177); Copernicus GLO-30 1,761 m within 400 m of the drawn
+      point; this record's 1,767 m fits.
+  - key: geonames:424918
+    why: >-
+      Kwitaba (Africa): showed 1,881 m (Q21331141); Copernicus GLO-30 1,972 m within 400 m of the drawn
+      point; this record's 1,977 m fits.
+  - key: geonames:425437
+    why: >-
+      Mont Mboza (Africa): showed 1,643 m (Q21331032); Copernicus GLO-30 1,804 m within 400 m of the drawn
+      point; this record's 1,808 m fits.
+  - key: geonames:425958
+    why: >-
+      Mugarure (Africa): showed 1,838 m (Q21330935); Copernicus GLO-30 1,988 m within 400 m of the drawn
+      point; this record's 1,986 m fits.
+  - key: geonames:426214
+    why: >-
+      Higiro (Africa): showed 1,814 m (Q21330887); Copernicus GLO-30 1,878 m within 400 m of the drawn
+      point; this record's 1,881 m fits.
+  - key: geonames:426796
+    why: >-
+      Nyarwana (Africa): showed 1,710 m (Q21330725); Copernicus GLO-30 1,959 m within 400 m of the drawn
+      point; this record's 1,958 m fits.
+  - key: geonames:426917
+    why: >-
+      Kagahigwa (Africa): showed 1,798 m (Q21332429); Copernicus GLO-30 1,875 m within 400 m of the drawn
+      point; this record's 1,882 m fits.
+  - key: geonames:426937
+    why: >-
+      Migabo (Africa): showed 1,621 m (Q21332421); Copernicus GLO-30 1,690 m within 400 m of the drawn
+      point; this record's 1,691 m fits.
+  - key: geonames:426940
+    why: >-
+      Muhera (Africa): showed 1,910 m (Q21332418); Copernicus GLO-30 1,981 m within 400 m of the drawn
+      point; this record's 1,981 m fits.
+  - key: geonames:428548
+    why: >-
+      Rwamkoko (Africa): showed 1,058 m (Q21333659); Copernicus GLO-30 1,161 m within 400 m of the drawn
+      point; this record's 1,165 m fits.
+  - key: geonames:429925
+    why: >-
+      Nyagitwa (Africa): showed 1,773 m (Q21333319); Copernicus GLO-30 1,906 m within 400 m of the drawn
+      point; this record's 1,914 m fits.
+  - key: geonames:430124
+    why: >-
+      Rwengero (Africa): showed 1,772 m (Q21333263); Copernicus GLO-30 2,201 m within 400 m of the drawn
+      point; this record's 2,201 m fits.
+  - key: geonames:430132
+    why: >-
+      Ntsindo (Africa): showed 1,919 m (Q21333258); Copernicus GLO-30 2,009 m within 400 m of the drawn
+      point; this record's 2,011 m fits.
+  - key: geonames:430175
+    why: >-
+      Nyampwe (Africa): showed 1,796 m (Q21333245); Copernicus GLO-30 1,998 m within 400 m of the drawn
+      point; this record's 2,001 m fits.
+  - key: geonames:431007
+    why: >-
+      Mikiko (Africa): showed 2,337 m (Q21333075); Copernicus GLO-30 2,554 m within 400 m of the drawn
+      point; this record's 2,554 m fits.
+  - key: geonames:431323
+    why: >-
+      Kungoma (Africa): showed 1,474 m (Q21333017); Copernicus GLO-30 1,744 m within 400 m of the drawn
+      point; this record's 1,743 m fits.
+  - key: geonames:935933
+    why: >-
+      Dimitile (Africa): showed 2,200 m (Q3028104); Copernicus GLO-30 1,814 m within 400 m of the drawn
+      point; this record's 1,800 m fits.
+  - key: geonames:2330819
+    why: >-
+      Marama (Africa): showed 636 m (Q31796602); Copernicus GLO-30 832 m within 400 m of the drawn point;
+      this record's 836 m fits.
+  - key: geonames:2598101
+    why: >-
+      Tchirenkadene (Africa): showed 1,260 m (Q31793559); Copernicus GLO-30 1,443 m within 400 m of the
+      drawn point; this record's 1,462 m fits.
+  - key: wikidata:Q206024
+    why: >-
+      Zisabspitze (Africa): showed 1,638 m (Q31781522); Copernicus GLO-30 2,181 m within 400 m of the
+      drawn point; this record's 2,169 m fits.
+  - key: geonames:3360865
+    why: >-
+      Suther Peak (Africa): showed 531 m (Q31522433); Copernicus GLO-30 649 m within 400 m of the drawn
+      point; this record's 653 m fits.
+  - key: geonames:3366457
+    why: >-
+      Jonaskop (Africa): showed 1,499 m (Q31530881); Copernicus GLO-30 1,640 m within 400 m of the drawn
+      point; this record's 1,646 m fits.
+  - key: geonames:3368573
+    why: >-
+      The Dome (Africa): showed 471 m (Q31534076); Copernicus GLO-30 1,120 m within 400 m of the drawn
+      point; this record's 1,137 m fits.
+  - key: geonames:6421169
+    why: >-
+      Ad Adolo (Africa): showed 2,491 m (Q23944528); Copernicus GLO-30 2,693 m within 400 m of the drawn
+      point; this record's 2,676 m fits.
+  - key: geonames:6421182
+    why: >-
+      Alil' (Africa): showed 2,653 m (Q23944522); Copernicus GLO-30 2,716 m within 400 m of the drawn
+      point; this record's 2,714 m fits.
+  - key: geonames:6421183
+    why: >-
+      Aualo (Africa): showed 2,308 m (Q23944520); Copernicus GLO-30 2,394 m within 400 m of the drawn
+      point; this record's 2,392 m fits.
+  - key: geonames:6997798
+    why: >-
+      Rutare (Africa): showed 2,626 m (Q31329305); Copernicus GLO-30 2,891 m within 400 m of the drawn
+      point; this record's 2,884 m fits.
+  - key: geonames:6997897
+    why: >-
+      Matyazo (Africa): showed 2,373 m (Q31329323); Copernicus GLO-30 2,607 m within 400 m of the drawn
+      point; this record's 2,609 m fits.
+  - key: geonames:7021741
+    why: >-
+      Urugongo (Africa): showed 2,396 m (Q31705688); Copernicus GLO-30 2,600 m within 400 m of the drawn
+      point; this record's 2,601 m fits.
+  - key: geonames:7303253
+    why: >-
+      Klute Peak (Africa): showed 3,589 m (Q31626796); Copernicus GLO-30 3,935 m within 400 m of the drawn
+      point; this record's 3,952 m fits.
+  - key: geonames:7622498
+    why: >-
+      Rwinzovu (Africa): showed 1,950 m (Q21332644); Copernicus GLO-30 2,087 m within 400 m of the drawn
+      point; this record's 2,085 m fits.
+  - key: geonames:7662543
+    why: >-
+      Muhewe (Africa): showed 2,142 m (Q31707371); Copernicus GLO-30 2,433 m within 400 m of the drawn
+      point; this record's 2,421 m fits.
+  - key: geonames:8532991
+    why: >-
+      West Peak (Africa): showed 899 m (Q31537031); Copernicus GLO-30 993 m within 400 m of the drawn
+      point; this record's 1,003 m fits.
+  - key: geonames:319273
+    why: >-
+      Catalkaya Tepesi (Asia): showed 691 m (Q31385916); Copernicus GLO-30 871 m within 400 m of the drawn
+      point; this record's 875 m fits.
+  - key: geonames:611252
+    why: >-
+      Utviri (Asia): showed 4,618 m (Q12869753); Copernicus GLO-30 3,262 m within 400 m of the drawn
+      point; this record's 3,268 m fits.
+  - key: geonames:748112
+    why: >-
+      Mount Dikmen (Asia): showed 2,000 m (Q21211352); Copernicus GLO-30 1,774 m within 400 m of the drawn
+      point; this record's 1,762 m fits.
+  - key: geonames:799339
+    why: >-
+      Gora Lysaya (Asia): showed 1,411 m (Q31555871); Copernicus GLO-30 1,664 m within 400 m of the drawn
+      point; this record's 1,663 m fits.
+  - key: geonames:800139
+    why: >-
+      Kaprebis Mta (Asia): showed 1,183 m (Q24686692); Copernicus GLO-30 1,244 m within 400 m of the drawn
+      point; this record's 1,272 m fits.
+  - key: geonames:1120779
+    why: >-
+      Zawar Ghar (Asia): showed 3,396 m (Q21737642); Copernicus GLO-30 3,523 m within 400 m of the drawn
+      point; this record's 3,515 m fits.
+  - key: geonames:1126923
+    why: >-
+      Kōh-e Sar Khāsh (Asia): showed 1,349 m (Q21746455); Copernicus GLO-30 1,438 m within 400 m of the
+      drawn point; this record's 1,421 m fits.
+  - key: geonames:1128545
+    why: >-
+      Randūkī (Asia): showed 1,743 m (Q21748052); Copernicus GLO-30 1,881 m within 400 m of the drawn
+      point; this record's 1,876 m fits.
+  - key: geonames:1130898
+    why: >-
+      Pāy Chināb (Asia): showed 1,720 m (Q21749931); Copernicus GLO-30 1,997 m within 400 m of the drawn
+      point; this record's 2,027 m fits.
+  - key: geonames:1136067
+    why: >-
+      Kōh-e Khwājah Sar (Asia): showed 2,221 m (Q21751663); Copernicus GLO-30 2,438 m within 400 m of the
+      drawn point; this record's 2,482 m fits.
+  - key: geonames:1137110
+    why: >-
+      Khangīrī Ghar (Asia): showed 3,494 m (Q21753835); Copernicus GLO-30 3,593 m within 400 m of the
+      drawn point; this record's 3,650 m fits.
+  - key: geonames:1139881
+    why: >-
+      Kōh-e Hūmī (Asia): showed 1,175 m (Q21754930); Copernicus GLO-30 1,237 m within 400 m of the drawn
+      point; this record's 1,260 m fits.
+  - key: geonames:1141087
+    why: >-
+      Kōh-e Ghōrmah (Asia): showed 2,980 m (Q21755737); Copernicus GLO-30 3,318 m within 400 m of the
+      drawn point; this record's 3,314 m fits.
+  - key: geonames:1141701
+    why: >-
+      Kōh-e Gāwshamar (Asia): showed 4,040 m (Q21757577); Copernicus GLO-30 4,173 m within 400 m of the
+      drawn point; this record's 4,164 m fits.
+  - key: geonames:1142811
+    why: >-
+      Kōh-e Dū Sang (Asia): showed 3,325 m (Q21757277); Copernicus GLO-30 3,394 m within 400 m of the
+      drawn point; this record's 3,381 m fits.
+  - key: geonames:1148212
+    why: >-
+      Kōh-e Āsmānī (Asia): showed 2,866 m (Q21765085); Copernicus GLO-30 3,027 m within 400 m of the drawn
+      point; this record's 3,036 m fits.
+  - key: geonames:1149680
+    why: >-
+      Band-e Āb Bakhsh (Asia): showed 3,436 m (Q21766482); Copernicus GLO-30 3,578 m within 400 m of the
+      drawn point; this record's 3,580 m fits.
+  - key: geonames:1151849
+    why: >-
+      Ngayanni Kyauk Taung (Asia): showed 1,330 m (Q27696823); Copernicus GLO-30 1,399 m within 400 m of
+      the drawn point; this record's 1,419 m fits.
+  - key: geonames:1170075
+    why: >-
+      Lori (Asia): showed 696 m (Q31756226); Copernicus GLO-30 1,207 m within 400 m of the drawn point;
+      this record's 1,214 m fits.
+  - key: geonames:1278690
+    why: >-
+      Anamudi (Asia): showed 2,236 m (Q485550); Copernicus GLO-30 2,680 m within 400 m of the drawn point;
+      this record's 2,695 m fits.
+  - key: geonames:1427011
+    why: >-
+      Kōh-e Kaj Āb (Asia): showed 3,376 m (Q21774591); Copernicus GLO-30 3,474 m within 400 m of the drawn
+      point; this record's 3,490 m fits.
+  - key: wikidata:Q138223354
+    why: >-
+      Xiaoxue Shan (Asia): showed 2,874 m (Q31603385); Copernicus GLO-30 2,998 m within 400 m of the drawn
+      point; this record's 2,997 m fits.
+  - key: geonames:1685711
+    why: >-
+      South Peak (Asia): showed 1,751 m (Q31474459); Copernicus GLO-30 1,870 m within 400 m of the drawn
+      point; this record's 1,850 m fits.
+  - key: geonames:1697533
+    why: >-
+      North Peak (Asia): showed 1,720 m (Q31481174); Copernicus GLO-30 2,181 m within 400 m of the drawn
+      point; this record's 2,183 m fits.
+  - key: geonames:7423808
+    why: >-
+      North Peak (Asia): showed 7,737 m (Q31783717); Copernicus GLO-30 7,801 m within 400 m of the drawn
+      point; this record's 7,809 m fits.
+  - key: geonames:7427787
+    why: >-
+      Raminj Sar (Asia): showed 4,302 m (Q31783958); Copernicus GLO-30 4,690 m within 400 m of the drawn
+      point; this record's 4,710 m fits.
+  - key: geonames:8533851
+    why: >-
+      Rosa Khutor Peak 2320 (Asia): showed 2,209 m (Q31702628); Copernicus GLO-30 2,330 m within 400 m of
+      the drawn point; this record's 2,320 m fits.
