@@ -19565,6 +19565,54 @@ same_peak:
       GeoNames. Named Stonethrow Ridge (below), drawn at the first record, whose 400 m disc holds the higher
       top (318 m against 312 m).
 
+  # Antarctica, east sector 1 (ADR 0016, stage 2)
+  - keys: [wikidata:Q4281547, geonames:9180857, wikidata:Q31537258]
+    why: >-
+      Mascarin Peak (1,230 m), Marion Island's highest, and State President Swart Peak, its name until 2003
+      (English Wikipedia: "until 2003 called State President Swart Peak"), 1.5 km apart, both on the summit
+      dome. Copernicus GLO-30: 1,165 m at Wikidata's point and 1,219 m within 400 m; 1,203 m at GeoNames'
+      Swart record and 1,240 m within 400 m. Drawn at the Swart record, nearer the top.
+  - keys: [geonames:1546013, wikidata:Q1945447, ne:1159108109, geonames:1546685, wikidata:Q31604904]
+    why: >-
+      Mont Ross (1,850 m), Kerguelen's highest, and GeoNames' Grand Ross, its summit: Wikidata gives "Grand
+      Ross" among Mont Ross's names, Natural Earth names its Mont Ross point "Grand Ross", and the Grand Ross
+      item's point is Mont Ross's item's (69.5 E, 49.6 S). A mountain next to its own summit, as Kilimanjaro.
+      The Grand Ross item's 1,151 m is GeoNames' model height at its record, not a stated one. Petit Ross,
+      the other summit, stays.
+  - keys: [geonames:6624489, wikidata:Q6923347, geonames:6633054, wikidata:Q5445857]
+    why: >-
+      Mount Ruhnke and Festninga Mountain, both 2,535 m, 4.7 km apart: English Wikipedia calls Mount Ruhnke
+      "a peak (2,535 m) in the northwest part of Festninga Mountain", and GeoNames gives "Ruhnkeberg" among
+      Festninga's names. A mountain next to its own summit, as Kilimanjaro; drawn at Mount Ruhnke's record,
+      at the coordinates English Wikipedia gives (72°5′S 3°38′E).
+  - keys: [geonames:6633804, wikidata:Q7484832, geonames:6626125, wikidata:Q7620076]
+    why: >-
+      Gessner Peak, "at 3,020 metres, the highest peak of Storkvarvet Mountain" (English Wikipedia), and
+      Storkvarvet Mountain (Wikidata: 3,020 m), 1.9 km apart: a mountain next to its own summit. Drawn at
+      Gessner Peak's record. GeoNames' Storkvarvet record shares its rounded point with Slettefjellet's.
+  - keys: [geonames:6635750, wikidata:Q4588424, geonames:6635749, wikidata:Q6321430]
+    why: >-
+      Jøkulkyrkja Mountain and Jøkulhest Dome, "the high icecapped summit of Jokulkyrkja Mountain"
+      (English Wikipedia), both 3,148 m, 3.7 km apart. Drawn at GeoNames' Jøkulhest record, which is also
+      Wikidata's point for Jøkulkyrkja (Copernicus GLO-30: 3,125 m within 400 m); Jøkulkyrkja's own GeoNames
+      record lies 3.7 km south (2,696 m).
+  - keys: [geonames:6626575, wikidata:Q7702949, geonames:6626576, wikidata:Q7702951]
+    why: >-
+      Terningen Peak (2,678 m), "a small rock peak marking the summit of Terningskarvet Mountain" (English
+      Wikipedia), and Terningskarvet Mountain (no stated height), 1.9 km apart: a mountain next to its own
+      summit. Drawn at Terningen's record (Copernicus GLO-30: 2,689 m within 400 m).
+  - keys: [geonames:6635873, wikidata:Q6359735, geonames:6631982, wikidata:Q5252790]
+    why: >-
+      Kamskaya Peak (2,690 m), "the highest peak of Dekefjellet Mountain" (English Wikipedia), and Dekefjellet
+      Mountain (GeoNames: 2,640 m), 1.1 km apart: a mountain next to its own summit. Drawn at GeoNames'
+      Kamskaya record (Copernicus GLO-30: 2,664 m within 400 m; 2,539 m at Dekefjellet's).
+  - keys: [geonames:6624496, wikidata:Q6923349, geonames:6624488, wikidata:Q21472737]
+    why: >-
+      Mount Rukhin and "Ruhina, gora", its Russian name (gora Rukhina, transliterated with h), 1.85 km apart.
+      Both records lie on flat ice (Copernicus GLO-30: 1,481 to 1,487 m along the line between them, no knob):
+      one name, as the pairs of one name more than 1.5 km apart merged in Oceania (owner's decision,
+      2026-10-16). Drawn at Mount Rukhin's record.
+
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
   # Oceania, duplicate peaks (ADR 0015, stage 2)
@@ -21179,6 +21227,42 @@ not_a_peak:
   - key: geonames:6636079
     why: >-
       "Kinnear Mountains", a range, filed as a mountain with a height (875 m).
+
+  # Antarctica, east sector 1 (ADR 0016, stage 2): ranges filed as mountains with a height (Europe's stage-2
+  # rule; North America's stage 8), with their Wikidata items, and a site on the plateau.
+  - key: geonames:6636354
+    why: >-
+      "Kraulberge" (Kraul Mountains), a chain of mountains and nunataks about 130 km long (English Wikipedia).
+  - key: wikidata:Q1435644
+    why: >-
+      Kraul Mountains, the range's item (1,123 m, a range's highest point), with GeoNames' record above.
+  - key: geonames:6627487
+    why: >-
+      Vestfjella, another name of the Kraul Mountains (a Wikidata alias of Q1435644), filed as a mountain at
+      300 m at the same point.
+  - key: wikidata:Q21474916
+    why: >-
+      Vestfjella's item, linked to the record above.
+  - key: geonames:6623619
+    why: >-
+      Prince de Ligne Mountains, a range, filed as a mountain at 2,285 m.
+  - key: geonames:6625708
+    why: >-
+      Sør Rondane Mountains, a range about 160 km long (English Wikipedia), filed as a mountain at its highest
+      peaks' 3,400 m.
+  - key: geonames:6633404
+    why: >-
+      Framnes Mountains, a range, filed as a mountain at 1,491 m.
+  - key: geonames:6634515
+    why: >-
+      Hansen Mountains, "a large group of nunataks" (English Wikipedia), filed as a mountain at 2,140 m.
+  - key: wikidata:Q5651051
+    why: >-
+      Hansen Mountains' item, linked to the record above.
+  - key: wikidata:Q1387121
+    why: >-
+      Ridge A, a site on the Antarctic Plateau's ice (4,053 m), "identified in 2009 as the best suited location
+      ... for astronomical research" (English Wikipedia), filed as a mountain; not a peak.
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -38772,6 +38856,113 @@ draw_at:
       Stonethrow Ridge, its two GeoNames records merged (above): drawn at the first, whose 400 m disc holds
       the higher top.
 
+  # Antarctica, east sector 1 (ADR 0016, stage 2): duplicates and peaks stacked at one rounded point
+  - key: geonames:9180857
+    why: >-
+      Mascarin Peak, merged with State President Swart Peak (same_peak above): drawn at the Swart record,
+      nearer the top.
+  - key: geonames:6635749
+    why: >-
+      Jøkulkyrkja, merged with Jøkulhest Dome, its summit: drawn at Jøkulhest's record (same_peak above).
+  - key: geonames:6624489
+    why: >-
+      Mount Ruhnke, merged with Festninga Mountain (same_peak above): drawn at Ruhnke's record; both records
+      give 2,535 m, so the rule alone does not decide which is drawn.
+  - key: geonames:6635873
+    why: >-
+      Kamskaya Peak, merged with Dekefjellet Mountain: drawn at Kamskaya's record; the tie between the two
+      records' 2,640 m would draw it at Dekefjellet's.
+  - key: wikidata:Q2114101
+    why: >-
+      Mawson Peak (2,745 m), Heard Island's summit: GeoNames' point is rounded to whole minutes, 500 m off and
+      below the summit (Copernicus GLO-30: 2,502 m at the point), and shared with Campbell Peak's record;
+      Wikidata's is on it (2,732 m at the point, 2,750 m within 400 m).
+  - key: wikidata:Q5501498
+    why: >-
+      Fremantle Peak (2,375 m): GeoNames' rounded point is shared with the Dome's record, though English
+      Wikipedia puts Fremantle Peak 0.7 km north-east of the Dome. Wikidata's point, 1.05 km east, fits
+      (Copernicus GLO-30: 2,361 m within 400 m). The Dome stays at GeoNames' point.
+  - key: wikidata:Q6580766
+    why: >-
+      Mount Olsen (635 m): GeoNames' rounded point, shared with Hayter Peak and Gilchrist Aiguilles, reads 499
+      m at most within 400 m (251 m at the point); Wikidata's, 774 m away, reads 628 m.
+  - key: wikidata:Q5687290
+    why: >-
+      Hayter Peak (565 m), 400 m west of Mount Olsen (English Wikipedia): GeoNames' point is Mount Olsen's
+      (499 m within 400 m); Wikidata's, 430 m west of Olsen's, reads 597 m within 400 m.
+  # Antarctica, east sector 1 (ADR 0016, stage 2): peaks drawn more than 1 km from their Wikidata point
+  - key: wikidata:Q6920782
+    why: >-
+      Mount Flånuten (2,725 m). Copernicus GLO-30 2,687 m within 400 m of Wikidata's point; 2,277 m at
+      GeoNames' (rounded to whole minutes), 2.2 km away.
+  - key: wikidata:Q5612118
+    why: >-
+      Grunehogna Peaks (1,390 m). Copernicus GLO-30 1,402 m within 400 m of Wikidata's point; 1,102 m at
+      GeoNames' (rounded to whole minutes), 2.2 km away.
+  - key: wikidata:Q7534030
+    why: >-
+      Skarshaugane Peaks (2,895 m). Copernicus GLO-30 2,838 m within 400 m of Wikidata's point; 2,780 m at
+      GeoNames' (rounded to whole minutes), 1.9 km away.
+  - key: wikidata:Q7336782
+    why: >-
+      Ritscher Peak (2,790 m). Copernicus GLO-30 2,774 m within 400 m of Wikidata's point; 2,073 m at
+      GeoNames' (rounded to whole minutes), 1.9 km away.
+  - key: wikidata:Q6580653
+    why: >-
+      Little Matterhorn (Heard Island, 1,480 m). Copernicus GLO-30 1,450 m within 400 m of Wikidata's point;
+      1,231 m at GeoNames' (rounded to whole minutes), 1.8 km away.
+  - key: wikidata:Q21489834
+    why: >-
+      Langbogfjellet (2,610 m). Copernicus GLO-30 2,653 m within 400 m of Wikidata's point; 2,408 m at
+      GeoNames', 1.3 km away.
+  - key: wikidata:Q31602539
+    why: >-
+      Mont Richard-Foy (Crozet, 853 m). Copernicus GLO-30 851 m within 400 m of Wikidata's point; 684 m at
+      GeoNames', 1.2 km away.
+  - key: wikidata:Q7540164
+    why: >-
+      Slettefjellet (2,638 m). Copernicus GLO-30 2,613 m within 400 m of Wikidata's point; 2,301 m at
+      GeoNames' (rounded to whole minutes and shared with Storkvarvet Mountain's record), 1.2 km away.
+  - key: wikidata:Q6419436
+    why: >-
+      Kjellberg Peak (2,130 m). Copernicus GLO-30 2,135 m within 400 m of Wikidata's point; 1,950 m at
+      GeoNames', 1.1 km away.
+  - key: wikidata:Q6584161
+    why: >-
+      Pardoe Peak (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,940 m at the point, 2,002 m within 400 m); Wikidata's point, 2.8 km away, is on a
+      higher top (2,090 m, 2,093 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q21471754
+    why: >-
+      Pestelja (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 1,839 m at the point, 1,927 m within 400 m); Wikidata's point, 2.0 km away, is on a
+      higher top (2,170 m, 2,193 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q5935624
+    why: >-
+      Huldreskorvene Peaks (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
+      (Copernicus GLO-30 2,641 m at the point, 2,692 m within 400 m); Wikidata's point, 1.1 km away, is on a
+      higher top (2,760 m, 2,789 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q6419620
+    why: >-
+      Klakknabben Peak (2,080 m). Copernicus GLO-30 2,035 m within 400 m of Wikidata's point (45 m off); 2,007 m at
+      GeoNames' (rounded to whole minutes, 73 m off), 2.6 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6294612
+    why: >-
+      Joungane Peaks (1,040 m). Copernicus GLO-30 1,064 m within 400 m of Wikidata's point (24 m off); 1,120 m at
+      GeoNames' (rounded to whole minutes, 80 m off), 2.2 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6583706
+    why: >-
+      Mount Kjerka (865 m). Copernicus GLO-30 821 m within 400 m of Wikidata's point (44 m off); 785 m at GeoNames'
+      (rounded to whole minutes, 80 m off), 2.0 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6420734
+    why: >-
+      Klevekåpa Mountain (2,910 m). Copernicus GLO-30 2,895 m within 400 m of Wikidata's point (15 m off); 2,842 m
+      at GeoNames' (rounded to whole minutes, 68 m off), 1.8 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6583465
+    why: >-
+      Mount Gavaghan (1,525 m). Copernicus GLO-30 1,511 m within 400 m of Wikidata's point (14 m off); 1,613 m at
+      GeoNames' (rounded to whole minutes, 88 m off), 1.2 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
 # of its records. The name must be one the peak's own records give (a GeoNames name or alternate
@@ -39932,3 +40123,14 @@ show_height:
     why: >-
       Mount Kialagvik, merged in this stage: shows this record's 1,582 m; Copernicus GLO-30 reads 1,579 m
       within 400 m of the drawn point; the value the rule would show, 1,677 m, does not fit.
+  # Antarctica, east sector 1 (ADR 0016, stage 2)
+  - key: geonames:6637047
+    why: >-
+      Bamse Mountain: Wikidata gives 2,500 m at a point 13.4 km east (Copernicus GLO-30 1,716 m within 400 m,
+      2,210 m within 2 km of any record); GeoNames' record, where the peak is drawn, gives 2,188 m and
+      Copernicus reads 2,205 m within 400 m of it.
+  - key: geonames:6628071
+    why: >-
+      Mount Widerøe: Wikidata gives 3,180 m at a point 8.4 km east (Copernicus GLO-30 1,623 m within 400 m);
+      GeoNames' record, where the peak is drawn (not rounded), gives 2,994 m and Copernicus reads 3,010 m
+      within 400 m of it, and nowhere within 2 km more.
