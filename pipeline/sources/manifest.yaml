@@ -3945,3 +3945,102 @@ sources:
     bytes: 65439
     sha256: 1c21e6bf18c767e2f907445a81ffa20a7c34a7ced1eedcfca5d55c7464ab40e0
     fetched: 2026-10-15
+
+  # Wikidata items linked to each map's mountain ranges (GMBA's links; on the Antarctica map Natural Earth's
+  # too): their sitelinks and the Wikipedias with an article, for the ranges' difficulty tiers (ADR 0017,
+  # stage 2). `region`: the map whose ranges' items are asked for (gmba.py finds its snapshot by it).
+  wikidata_ranges:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of north-west Africa (the Atlas test region)
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/ranges.json
+    region: atlas
+    bytes: 9459
+    sha256: f85aac01b64119a5b9a06c07b9adbe7a2f91979999eee0c9305477f16636b0e6
+    fetched: 2026-10-17
+
+  wikidata_ranges_africa:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of Africa
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/africa/ranges.json
+    region: africa
+    bytes: 87238
+    sha256: 7481df81c991b8bfe7f8b916fbe5fdfcb85b5b625e7c62596165cec3ee161875
+    fetched: 2026-10-17
+
+  wikidata_ranges_asia:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of Asia
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/asia/ranges.json
+    region: asia
+    bytes: 253550
+    sha256: ffa19ea67b9d2f4e3f9c0be5a5fa2f261ddcb74389d034edf4dd4cfa765486dd
+    fetched: 2026-10-17
+
+  wikidata_ranges_europe:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of Europe
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/europe/ranges.json
+    region: europe
+    bytes: 245730
+    sha256: e8cee3bbbb6d860a1b038dc31d543028e3656d5ed4ca0d0138700370bb8a1843
+    fetched: 2026-10-17
+
+  wikidata_ranges_south_america:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of South America
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/south_america/ranges.json
+    region: south_america
+    bytes: 67370
+    sha256: 04580420ae8d591b167c4ea96598c8ef9829ee8dc771d96d89a2e5844fda5a72
+    fetched: 2026-10-17
+
+  wikidata_ranges_north_america:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of North America
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/north_america/ranges.json
+    region: north_america
+    bytes: 184415
+    sha256: dc9ba8e721334bf69bee60cd389402f3773c1592115dc37d862659d22a68bb04
+    fetched: 2026-10-17
+
+  wikidata_ranges_oceania:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of Oceania
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/oceania/ranges.json
+    region: oceania
+    bytes: 106131
+    sha256: 4dc7082a738b5044671c5b4afbf9e0ca5ebd10d52369f36dbdf2e92a9ceeda32
+    fetched: 2026-10-17
+
+  wikidata_ranges_antarctica:
+    name: Wikidata sitelinks of the items linked to the mountain ranges of Antarctica
+    licence: CC0
+    access: query
+    snapshot: true
+    query: fetch_ranges
+    path: wikidata/antarctica/ranges.json
+    region: antarctica
+    bytes: 11921
+    sha256: 8dd0f04bbc0df25d183299f5fc16c0d239ec1dff1ca9da47d35d380bb3d943fb
+    fetched: 2026-10-17

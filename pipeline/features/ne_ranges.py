@@ -54,12 +54,23 @@ def text(v) -> str | None:
     return v.strip() if isinstance(v, str) and v.strip() else None
 
 
-def read(region: dict, land, equal_area: str) -> list[Range]:
-    """The region's Natural Earth ranges (`ne_ranges` in regions.yaml), tops first, on `land` (the focus)."""
+def read_polygons(region: dict):
+    """Natural Earth's `Range/mtn` polygons in the region's bbox, on its focus land or not."""
     src = manifest()[region["ne_ranges"]["source"]]
     z = raw_file(src)
     ne = read_in_bbox(z.with_suffix("") / (z.stem + ".shp"), region["bbox"], encoding="utf-8")
-    ne = ne[ne["FEATURECLA"] == "Range/mtn"].reset_index(drop=True)
+    return ne[ne["FEATURECLA"] == "Range/mtn"].reset_index(drop=True)
+
+
+def linked_qids(region: dict) -> set[str]:
+    """The Wikidata items of every `Range/mtn` polygon in the region's bbox: those `read` keeps, and some
+    more (for the ranges' Wikidata snapshot, which can hold more than the map needs)."""
+    return {q for q in read_polygons(region)["WIKIDATAID"].map(text) if q}
+
+
+def read(region: dict, land, equal_area: str) -> list[Range]:
+    """The region's Natural Earth ranges (`ne_ranges` in regions.yaml), tops first, on `land` (the focus)."""
+    ne = read_polygons(region)
     ne["geometry"] = [shapely.make_valid(g) for g in ne.geometry]
     ea = ne.geometry.to_crs(equal_area).area
     on = gpd.GeoSeries(ne.geometry.intersection(land), crs=ne.crs).to_crs(equal_area).area
