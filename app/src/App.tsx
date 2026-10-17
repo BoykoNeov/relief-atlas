@@ -4,7 +4,7 @@ import { REGIONS, storedRegion, storeRegion, type RegionId } from "./region";
 import { MapView } from "./MapView";
 import { Panel } from "./Panel";
 import { QuizPanel, QuizSide } from "./QuizPanel";
-import { useQuiz } from "./quiz";
+import { storedKind, storeKind, useQuiz, type QuizKind } from "./quiz";
 import { Tree } from "./Tree";
 
 type Mode = "explore" | "quiz";
@@ -39,7 +39,8 @@ export function App() {
   // Quiz mode (ADR 0017): the set is the sub-ranges of one range, at first the one being explored.
   const [mode, setMode] = useState<Mode>("explore");
   const [quizSet, setQuizSet] = useState("");
-  const quiz = useQuiz(region, quizSet);
+  const [quizKind, setQuizKind] = useState<QuizKind>(storedKind); // stage 2: or "Name the highlighted range"
+  const quiz = useQuiz(region, quizSet, quizKind);
 
   useEffect(() => {
     // Only the latest load counts (StrictMode runs this effect twice in dev; a second switch may
@@ -64,6 +65,11 @@ export function App() {
     storeRegion(id);
     setRegionId(id);
     setMode("explore");
+  }, []);
+
+  const switchKind = useCallback((kind: QuizKind) => {
+    storeKind(kind);
+    setQuizKind(kind); // a new round starts (useQuiz)
   }, []);
 
   const switchZoom = useCallback((on: boolean) => {
@@ -117,13 +123,16 @@ export function App() {
   );
   if (mode === "quiz") {
     // The map stays mounted (same place in the tree), so the view is kept between modes.
+    // A name chosen by mistake is outlined only when its range is drawn (it may be from a sibling set).
     const a = quiz.answer;
+    const wrong = a && !a.right && region.byId.get(a.clicked)?.parent === quizSet ? a.clicked : null;
+    const ask = quiz.kind === "name" ? quiz.target : null;
     return (
       <div className="app">
-        <QuizSide region={region} setId={quizSet} onSet={setQuizSet} top={top} />
+        <QuizSide region={region} setId={quizSet} kind={quizKind} onSet={setQuizSet} top={top} />
         <MapView region={region} current={quizSet} selected={quizSet} colour={false} zoom={zoom} onPick={quiz.click}
-          quiz={{ right: a ? quiz.target : null, wrong: a && !a.right ? a.clicked : null }} />
-        <QuizPanel region={region} quiz={quiz} onExit={() => switchMode("explore")} />
+          quiz={{ right: a ? quiz.target : null, wrong, ask }} />
+        <QuizPanel region={region} quiz={quiz} onKind={switchKind} onExit={() => switchMode("explore")} />
       </div>
     );
   }

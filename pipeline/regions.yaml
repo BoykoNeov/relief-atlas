@@ -526,13 +526,15 @@ regions:
         and peaks without a stated height drawn closer to Wikidata's point are not checked, so some may
         be drawn away from their summit.
     rivers:
-      natural_earth: ne_10m_rivers
+      natural_earth: [ne_10m_rivers, ne_10m_rivers_australia]
+      hydrorivers: hydrorivers_au
       wikidata: wikidata_rivers_oceania
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map, checked line by line against Wikidata and
-        HydroSHEDS. Rivers it lacks are not drawn yet, so some rivers shown end at a river that is not
-        drawn (the Lachlan runs on down the last stretch of the Murrumbidgee, which is not drawn).
+        Rivers come from Natural Earth's small-scale map and, in Australia, its Australia supplement, checked
+        line by line against Wikidata and HydroSHEDS. Rivers they lack that have articles in 10 or more
+        Wikipedias were traced from HydroSHEDS; none east of the 180th meridian (Hawaii, Samoa, Tonga,
+        French Polynesia), which HydroSHEDS' Australasian rivers do not cover.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas
@@ -606,8 +608,8 @@ regions:
       wikidata: wikidata_terrain_antarctica
       min_wikipedias: 1
       note: >
-        Plains, plateaus and ice domes in Antarctica have not been checked by hand yet. A feature shown only by
-        its location needs an article in at least one Wikipedia.
+        Plains and plateaus in Antarctica were checked by hand (October 2026); the ice domes are shown as
+        plateaus. A feature shown only by its location needs an article in at least one Wikipedia.
     basemap:
       min_zoom: 1
       max_zoom: 6
