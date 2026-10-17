@@ -71,8 +71,23 @@ In a headless Chrome at 1600×950, on the Africa and Europe maps (2026-10-17):
 ### Not done in stage 2
 
 - Quizzes on rivers, plains, plateaus and deserts, and peaks.
-- Difficulty tiers (ranges' scores are being added by the pipeline; not yet used by the quiz).
+- Difficulty tiers in the app: ranges carry `importance` and `tier` since the pipeline part of stage 2 (below), but the quiz does not use them yet.
 - Help for very small ranges in "Click the range" beyond the 6 px allowance.
 - A wrong name's orange outline may lie outside the view; the panel does not say so.
 - Where the map crosses the 180th meridian or circles the pole (Asia, Oceania, Antarctica), the check whether the range is in view may fail and the map is framed again on every question.
 
+
+## Stage 2 (pipeline): difficulty tiers for ranges (2026-10-17)
+
+Each range in `mountains.json` now carries `sitelinks`, `wikipedias`, `importance` and `tier` (`pipeline/features/range_tiers.py`; `null` where they do not apply). The app does not use them yet.
+
+- **Counts.** A Wikidata snapshot per map (`wikidata_ranges_<region>`, `wikidata_ranges` for the Atlas; `fetch_ranges`) holds the sitelinks and the Wikipedias with an article of every item GMBA links the map's ranges and their ancestors to, and on the Antarctica map the items of Natural Earth's range polygons. The GMBA step finds the snapshot by the manifest entry's `region`. Items that are now redirects are read through them (82 on the Asia map, 47 on Oceania's, 1 to 16 elsewhere). One item the query service does not have (Q65962313, Southern San Juan Mountains) counts as none.
+- **What counts.** Wikipedias with an article, not counting Cebuano (bot-made, as `min_wikipedias`; ADR 0009, stage 4). GMBA's field holds two items for Haramoshi Range; the better-known counts.
+- **Score.** A range counts as max(W, A) Wikipedias, where W is its item's count and A is its mapped area as one Wikipedia per 5,000 km², halved for each hierarchy level below 4, and never above 29. So ranges with no item (GMBA's groupings) or almost no articles still rank by size and depth, and area alone never makes tier 1. `importance` = log2(1 + max(W, A)), with the mapped area as a tie-break.
+- **Tiers.** Tier 1 from 30 counted Wikipedias, tier 2 from 10, else tier 3. One set of cut-offs on every map (a school atlas is one standard). Tier 1 includes the Atlas, Drakensberg, Ethiopian Highlands, Himalaya, Urals, Caucasus, Tian Shan, Alps, Pyrenees, Apennines, Andes, Rockies, Appalachians, Sierra Nevada and Transantarctic Mountains. Tier 1 counts: Atlas 8, Africa 60, Asia 192, Europe 198, South America 30, North America 87, Oceania 78, Antarctica 7.
+- **Which ranges.** Only ranges the quiz can ask (stage 1, point 3) get an importance and a tier. Where one item is linked from a range and a deeper sub-range on the same map (Guadarrama and Sierra de Guadarrama, Sierras de Ventania and Sierra de la Ventana, The Hokonuis and Hokonui Hills, Lubovnianska Vrchovina and its western part), the sub-range ranks by area and depth alone; ranges at one depth keep it (Taskyl Range twice, Cordillera del Mahuidanche and de Oncol). On such a sub-range `wikipedias` still shows the item's count, which is not the reason for its tier.
+- **Within a set.** Tiers are on one scale for every map, so many sets are all tier 3 (North America 312 of 425); the app can rank a set's ranges by `importance`.
+
+Held for the owner: where tier 1 starts (30, built, or 40, which would move the Sierra Madres, Brooks Range, Coast Mountains and the High, Middle and Anti-Atlas to tier 2); one scale for all maps or tiers within each set; ranges GMBA links to an item of another kind (Dominica and Saint Lucia to their countries, Meghalaya to the state, islands such as Corsica and Crete), which take that item's fame.
+
+Tests: `tests/test_range_tiers.py`.
