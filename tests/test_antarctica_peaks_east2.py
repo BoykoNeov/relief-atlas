@@ -80,6 +80,17 @@ def test_mountains_merged_with_their_summits(peaks, index):
     assert "wikidata:Q21475736" not in peaks
 
 
+def test_ridges_at_their_peaks_point_are_one_peak(peaks):
+    # Owner's decision (2026-10-17): a ridge listed at exactly its peak's point is one peak, named after the peak.
+    [thumb] = peaks["wikidata:Q21470791"]
+    assert thumb["name"] == "Devils Thumb" and height(thumb) == 245 and peaks["wikidata:Q5267442"] == [thumb]
+    [friedmann] = peaks["wikidata:Q5503701"]
+    assert friedmann["name"] == "Friedmann Peak" and peaks.get("geonames:6635997", [friedmann]) == [friedmann]
+    [hayton] = peaks["wikidata:Q6921099"]
+    assert hayton["name"] == "Mount Hayton" and height(hayton) == 2240
+    assert peaks.get("geonames:6630741", [hayton]) == [hayton]
+
+
 def test_ranges_groups_and_a_formation_are_not_peaks(peaks, index):
     names = {p["name"] for p in index["peaks"]}
     for n in ["Wilkniss Mountains", "Darwin Mountains", "Grosvenor Mountains", "Lashly Mountains",

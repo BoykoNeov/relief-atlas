@@ -19576,6 +19576,23 @@ same_peak:
       Ridge: "Höchste Erhebung ist mit 1550 m der Mount Swinford". Copernicus GLO-30 finds one top within
       400 m of both records (1,479 m). Merged as Kilimanjaro; drawn at Mount Swinford's record (draw_at),
       not at Stone Ridge's, which the rule would pick for its stated height.
+  # A ridge listed at exactly its peak's point is one peak, across Antarctica: North America's ridge rule
+  # (ADR 0014, stage 8) extended (owner's decision, 2026-10-17). Named after the peak.
+  - keys: [geonames:6621959, wikidata:Q21470791, geonames:6632083, wikidata:Q5267442]
+    why: >-
+      Devils Thumb (245 m) and Devils Ridge (Granite Harbour), GeoNames' records at the same point
+      (162.36667 E, 77.01667 S), Wikidata's within 9 m; German Wikipedia: the Thumb rises in the centre of the
+      ridge. One peak, named Devils Thumb (owner's decision, 2026-10-17).
+  - keys: [geonames:6629490, wikidata:Q5503701, geonames:6635997]
+    why: >-
+      Friedmann Peak (1,920 m) and Kennett Ridge (Darwin Mountains), at the same point (156.75 E, 79.85 S);
+      German Wikipedia: the peak rises in the centre of Kennett Ridge. One peak, Friedmann Peak (owner's
+      decision, 2026-10-17).
+  - keys: [geonames:6634688, wikidata:Q6921099, geonames:6630741]
+    why: >-
+      Mount Hayton (2,240 m) and Camp Ridge (East Quartzite Range), at the same point (165.2 E, 72.05 S);
+      German Wikipedia: Mount Hayton rises from Camp Ridge. One peak, Mount Hayton (owner's decision,
+      2026-10-17).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -39219,6 +39236,11 @@ name:
       Mount Cerberus (Olympus Range): its Wikidata item's English label is "Mount Young (Alaska)", the name
       of the Alaskan Mount Cerberus since 2022 (ADR 0014, stage 12), a mistake in Wikidata; the item's
       German label, GeoNames ("Cerberus, Mount") and English and German Wikipedia name it Mount Cerberus.
+  - key: geonames:6621959
+    name: "Devils Thumb"
+    why: >-
+      Devils Thumb, merged with Devils Ridge (same_peak, owner's decision, 2026-10-17): the name rule would
+      take the ridge's item (6 sitelinks, against the Thumb's 4); the merged peak is named after the peak.
 
 # Which record's stated height a peak shows, where the display rule (peaks.py `describe`: Wikidata
 # first, the value merged items agree on, else the best-known item's) shows a value that Copernicus
