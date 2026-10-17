@@ -96,7 +96,9 @@ def test_left_where_no_rule_moves_them(peaks):
 def test_east_peak_is_mount_earnslaws_summit(peaks):
     _, by = peaks
     [earnslaw] = by["wikidata:Q6920530"]
-    assert by["wikidata:Q31480651"] == [earnslaw] and by["geonames:2191472"] == [earnslaw]
+    # East Peak's item and GeoNames record are no peak of their own: the item's height is Earnslaw's.
+    assert "wikidata:Q31480651" not in by and "geonames:2191472" not in by
+    assert any(h["note"].startswith("Q31480651,") for h in earnslaw["facts"]["height_m"])
     assert earnslaw["name"] == "Mount Earnslaw / Pikirakatahi" and earnslaw["coord"] == [168.41054, -44.62243]
 
 
