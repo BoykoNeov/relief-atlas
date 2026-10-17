@@ -6716,7 +6716,6 @@ split:
     at: [-76.204167, -10.125833]  # Wikidata's Huertas point (Q35387154, at its mouth on the Huallaga; GeoNames 6669646 the same)
     piece: [-76.59434, -10.57]    # the line's own upper end
     wikidata: Q35387154
-    rank: 9
     why: >
       ADR 0012, stage 3's seen item ("the Huallaga's head runs up a headstream"). Natural Earth's Huallaga
       line starts at 76.59 W, 10.57 S, 40 km west of Wikidata's Huallaga source point (76.17 W, 10.65 S),
@@ -6725,7 +6724,8 @@ split:
       (Q35387154, labelled Río Huertas, 2 sitelinks, mouth the Huallaga), which lies 0.4 km from the line.
       Above it the line is the Huertas valley: GeoNames' Río Chaupihuaranga (6669679), a stream of its
       head, lies 1.0 km from the piece. The piece goes to the Huertas, as the Salado's head went to the
-      Arias in stage 3; it is a side river, so it takes rank 9, not the Huallaga's 7. The Huallaga's own
+      Arias in stage 3; being the line's upper course, it keeps the line's rank, as the Arias does (owner's
+      choice, ADR 0012, stage 11). The Huallaga's own
       top (about 50 km from its source to Ambo) is not drawn: Natural Earth has no line for it.
     checked: 2026-10-17
 drop:

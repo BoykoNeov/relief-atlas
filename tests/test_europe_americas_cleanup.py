@@ -130,7 +130,8 @@ def test_huallaga_no_longer_runs_up_the_huertas():
     huallaga = points(lines[rivers["Q611388"]["id"]])
     assert min(_km(p, [-76.59434, -10.57]) for p in huallaga) > 20   # its old upper end
     huertas = rivers["Q35387154"]
-    assert huertas["parent"] == rivers["Q611388"]["id"] and huertas["rank"] == 9
+    assert huertas["parent"] == rivers["Q611388"]["id"]
+    assert huertas["rank"] == rivers["Q611388"]["rank"]  # the line's upper course keeps its rank
     assert min(_km(p, [-76.59434, -10.57]) for p in points(lines[huertas["id"]])) < 1
 
 
