@@ -4218,6 +4218,63 @@ wikidata:
       mouth the Motueka) has its point 1.2 km from the line's lower end, where Natural Earth's Motueka line
       begins. No item for the Left Branch was found; it stays unlinked.
     checked: 2026-10-15
+  # Africa and Asia clean-up (2026-10-17): Natural Earth lines in Africa with no Wikidata ID (found in
+  # ADR 0009 stage 4), linked to the river item of the same name whose point lies on or near the line,
+  # as the Aïna (stage 5). Items found by a search of Wikidata around each line (2026-10-17). Left
+  # unlinked: Igombe and Shama (their items have no label in the app's languages), Aoukalé (its item's
+  # only point lies 37 km from the line), Bunga (96 km), Mariga, Dongwe and Gombe (no river item found),
+  # and the Lua tributary (stage 2).
+  - ne_id: 1159113949
+    name: Damietta Branch
+    wikidata: Q9201098
+    why: >-
+      Natural Earth's "Damietta Branch" (Egypt, 226 km) has no Wikidata ID. Q9201098 is the Damietta
+      branch, the Nile's eastern branch in its delta (4 sitelinks, 240 km stated, mouth the
+      Mediterranean); its point, at the mouth, lies 0.05 km from the line's end. A delta channel, so
+      it nests under no river (ADR 0009 stage 6: the Chinde, the Nun).
+    checked: 2026-10-17
+  - ne_id: 1159113693
+    name: Rosetta Branch
+    wikidata: Q23938824
+    why: >-
+      Natural Earth's "Rosetta Branch" (Egypt, 235 km) has no Wikidata ID. Q23938824 is the Rosetta
+      Branch (Arabic label "Nile - Rosetta branch"; 1 sitelink, mouth the Mediterranean, GeoNames
+      350204); its point, at the mouth by Rosetta, lies 4.2 km from the line's end. A delta channel, so
+      it nests under no river.
+    checked: 2026-10-17
+  - ne_id: 1159116551
+    name: Mananantanana
+    wikidata: Q12958300
+    why: >-
+      Natural Earth's "Mananantanana" (Madagascar, 253 km) has no Wikidata ID. Q12958300 is the
+      Mananantanana river (9 sitelinks); its only point lies 8.9 km from the line, by its lower end.
+    checked: 2026-10-17
+  - ne_id: 1159128749
+    name: Ugalla
+    wikidata: Q65329720
+    why: >-
+      Natural Earth's "Ugalla" (Tanzania, 279 km) has no Wikidata ID. Q65329720 is the Ugalla River
+      (Swahili article); its point marked as the mouth lies 4.6 km from the
+      line's lower end, its other point 1.7 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1159128969
+    name: Ligonha
+    wikidata: Q59993206
+    display_name: Ligonha River     # the label "Rio Ligonha" without "Rio" (river_gapfill.yaml rule)
+    why: >-
+      Natural Earth's "Ligonha" (Mozambique, 326 km) has no Wikidata ID. Q59993206 is the Ligonha (English
+      label "Rio Ligonha", German "Ligonha"; mouth the Indian Ocean, GeoNames 1043789); its point, at
+      the mouth, lies 4 km from the line's lower end.
+    checked: 2026-10-17
+  - ne_id: 1159110173
+    name: Licungo
+    wikidata: Q4786422
+    why: >-
+      Natural Earth's "Licungo" (Mozambique, 306 km) has no Wikidata ID. Q4786422 is the Licungo River
+      (9 sitelinks; mouth the Indian Ocean), the only river item of that name; its point, marked as
+      the mouth, lies on the coast 24 km south-west of where the line ends; no other Licungo is in
+      Wikidata or near the line.
+    checked: 2026-10-17
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.

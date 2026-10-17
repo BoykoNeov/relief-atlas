@@ -2520,9 +2520,9 @@ sources:
     query: fetch_rivers
     path: wikidata/africa/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 1062322
-    sha256: 51d5ba51f83ca0285018f0b6bbe98ce43f16fca3cf176ac765debfd8b2ad27b5
-    fetched: 2026-10-06
+    bytes: 1065165
+    sha256: edd16034a0cbe89b5305892b7bba6f9a335b321dc11fdbb9bb3852ea50286568
+    fetched: 2026-10-17
 
   wikidata_terrain_africa:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Africa and its islands
