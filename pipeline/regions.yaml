@@ -527,6 +527,7 @@ regions:
         be drawn away from their summit.
     rivers:
       natural_earth: ne_10m_rivers
+      hydrorivers: hydrorivers_au
       wikidata: wikidata_rivers_oceania
       zoom_shift: 2
       note: >
