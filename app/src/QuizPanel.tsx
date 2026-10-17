@@ -135,7 +135,7 @@ export function QuizPanel({ region, quiz, onKind, onExit }: {
   );
 }
 
-/** "Name the highlighted range" (stage 2): the range is outlined in blue on the map, and its name is one
+/** "Name the highlighted range" (stage 2): the range is highlighted in blue on the map, and its name is one
  * of up to four, numbered for the keys 1 to 4. Once answered, the right name is marked, and a wrong
  * choice too, with an icon as well as colour (CLAUDE.md). */
 function NameQuestion({ region, quiz, target }: { region: Region; quiz: Quiz; target: Feature }) {
@@ -145,7 +145,7 @@ function NameQuestion({ region, quiz, target }: { region: Region; quiz: Quiz; ta
   const drawn = chosen?.parent === quiz.setId; // a name from a sibling set is not drawn
   return (
     <>
-      <p className="quiz-kind">Name the range outlined in blue</p>
+      <p className="quiz-kind">Name the range highlighted in blue</p>
       <ol className="quiz-choices">
         {quiz.choices.map((id, i) => {
           const f = region.byId.get(id);
@@ -176,7 +176,7 @@ function NameQuestion({ region, quiz, target }: { region: Region; quiz: Quiz; ta
         <p className="quiz-feedback wrong" role="status">
           <span className="quiz-icon" aria-hidden>✗</span>
           <span>
-            Not quite. The range outlined in blue is {name}, and will come up again.{" "}
+            Not quite. The range highlighted in blue is {name}, and will come up again.{" "}
             {chosen && (drawn
               ? <>{displayName(chosen)}, your choice, is outlined in orange.</>
               : <>{displayName(chosen)}, your choice, is a range of another set.</>)}
@@ -222,6 +222,9 @@ function SetCrumbs({ region, setId }: { region: Region; setId: string }) {
   );
 }
 
+/** How a row names its best round, by the kind of question asked. */
+const BEST: Record<QuizKind, string> = { click: "best clicking", name: "best naming" };
+
 /** Sets with ranges due, listed at most in the left column (most due first). */
 const DUE_SETS = 8;
 
@@ -233,7 +236,8 @@ export function QuizSide({ region, setId, kind, onSet, top }: {
   const set = region.byId.get(setId);
   const parent = set?.parent ? region.byId.get(set.parent) : undefined;
   const smaller = askable(region, setId).filter((f) => askable(region, f.id).length >= MIN_SET);
-  // Best rounds are per kind of question; ranges due are per range, whichever kind asked them.
+  // Best rounds are per kind of question (the rows show the kind being asked); ranges due are per
+  // range, whichever kind asked them.
   const row = (f: Feature, label: string) => {
     const p = progressOf(region.index.region, f.id, kind);
     const due = memoryOf(region, f.id).due;
@@ -242,13 +246,17 @@ export function QuizSide({ region, setId, kind, onSet, top }: {
         <button className="quiz-set" onClick={() => onSet(f.id)}>
           <span>{label}</span>
           <span className="muted">
-            {askable(region, f.id).length} ranges{p && ` · best ${p.best} of ${p.size}`}{due > 0 && ` · ${due} due`}
+            {askable(region, f.id).length} ranges{p && ` · ${BEST[kind]} ${p.best} of ${p.size}`}{due > 0 && ` · ${due} due`}
           </span>
         </button>
       </li>
     );
   };
-  const mine = set && progressOf(region.index.region, set.id, kind);
+  const played = (k: QuizKind) => {
+    const p = set && progressOf(region.index.region, set.id, k);
+    const what = KINDS.find(([kk]) => kk === k)![1];
+    return p ? `${what}: best round ${p.best} of ${p.size} · ${p.rounds} played` : `${what}: not played yet`;
+  };
   const memory = memoryOf(region, setId);
   const due = dueSets(region).filter((d) => d.id !== setId).map((d) => region.byId.get(d.id)!);
   return (
@@ -257,7 +265,8 @@ export function QuizSide({ region, setId, kind, onSet, top }: {
       <h2>This set</h2>
       <p className="quiz-here">
         Sub-ranges of {set ? displayName(set) : ""}
-        <span className="muted">{mine ? `Best round ${mine.best} of ${mine.size} · ${mine.rounds} played` : "Not played yet"}</span>
+        <span className="muted">{played("click")}</span>
+        <span className="muted">{played("name")}</span>
         <span className="muted">
           {memory.due > 0 ? `${memory.due} due for review today, asked first` : "None due for review today"}
           {memory.fresh > 0 && ` · ${memory.fresh} never asked`}
