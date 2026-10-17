@@ -47,6 +47,7 @@ SLOW = {
     "tests/test_europe_peaks_lesser.py::test_lesser_peaks_built": {"peaks"},
     "tests/test_gmba.py::fixture=atlas": {"mountains"},
     "tests/test_africa_asia_cleanup.py::fixture=asia_peaks": {"peaks"},
+    "tests/test_europe_americas_cleanup.py::fixture=peaks": {"peaks"},
 }
 
 # What a changed fix file can affect. Only data files: the layers' code imports from one another
