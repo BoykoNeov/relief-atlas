@@ -885,7 +885,8 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     const terrain = region.terrainById.get(selected);
     const chosen = [
       ...ranges.filter((f) => f.properties?.id === selected),
-      ...(terrain && !terrain.background ? [point(terrain.label, { id: terrain.id, name: terrain.name })] : []),
+      // `sort`: the selected layers order by it as range names do; without it MapLibre warned on every pick.
+      ...(terrain && !terrain.background ? [point(terrain.label, { id: terrain.id, name: terrain.name, sort: 0 })] : []),
     ];
     const others = ranges.filter((f) => f.properties?.id !== selected);
     const flat = <G extends Geometry>(fs: GeoFeature<G>[]) => collection(fs.filter((f) => f.geometry.type === "Point"));
