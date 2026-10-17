@@ -723,6 +723,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     detailShift.current = 0;
     if (opening && opening.camera.zoom! < GLOBE_TO) {
       map.jumpTo(opening.camera);
+      // Again once the style has loaded: until then MapLibre holds the camera to the flat map, where at a
+      // globe's zoom no centre but the equator fits, and Antarctica opened on the equator (ADR 0016).
+      map.once("style.load", () => map.jumpTo(opening.camera));
       detailShift.current = opening.shift;
     }
     const detail = () => detailZoom(map, detailShift.current);
