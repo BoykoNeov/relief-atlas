@@ -44,3 +44,35 @@ Checked in a headless Chrome on the Africa map (2026-10-16):
 - Spaced repetition. A round is only a round; nothing is scheduled for another day.
 - Difficulty tiers. Ranges carry no sitelink count or importance score in `mountains.json` (peaks do), so tiers need a pipeline change first. The formula is to live in one function with tests (CLAUDE.md).
 - Help for very small ranges beyond the 6 px allowance, such as zooming to the set's smaller pieces.
+
+## Stage 2: "Name the highlighted range", and spaced repetition (2026-10-17)
+
+### Decision
+
+1. **A second kind of question: "Name the highlighted range".** The map highlights one range of the set in blue (a fill and a thick line on a light edge); the panel offers four names, numbered for the keys 1 to 4 (Enter then moves on, from the focused button). The other names come from the same set first, then from the sub-ranges of the set's sibling ranges when the set has fewer than four; a name is never offered twice. A switch in the quiz panel picks the kind of question; the choice is kept in this browser (`relief-atlas.quiz-kind`) and a new round starts on a switch.
+2. **The same no-leak rules as stage 1.** No name on the map, no tooltips, the even tint; a map click answers nothing while a range is to be named. Once answered, the right name is marked ✓ and a wrong one ✗ (icon and text, blue and orange). The range of a wrong name is outlined in orange where it is drawn; a name from a sibling set is told apart in text only.
+3. **The range is brought into view, whatever the zoom switch says**, since it cannot be named unseen; the view is left alone when the range's extent is in view and its mapped area is that of a square at least 24 px across (an island group's extent can be large while its islands are specks). It is then framed with room round it, its extent a third of the view across, but never farther out than the set's view: a range within the set's view whose room would fill it is shown in the set's view; one outside it (Oceania's Hawaii, which the opening view leaves out, Antarctica's sub-Antarctic islands) is centred. When a round of naming ends or the kind of question changes, the set is framed again.
+4. **Spaced repetition: Leitner boxes.** Each range has a box from 1 to 5, due again 1, 2, 4, 8 or 16 days later. A range's first answer in a round counts (a missed range asked again later in the round does not): right moves it up one box when it was due or never asked (a new range answered right goes to box 2, due in 2 days), and leaves it as it is before its day; wrong puts it in box 1, due the next day. Both kinds of question feed the same memory. Days are counted in local time.
+5. **Due ranges first.** Every round asks the set's due ranges first, then the others, each part shuffled. The left column shows for the set how many ranges are due today and how many were never asked, a due count on each listed set, and a "Due for review" list of up to eight sets on the map with ranges due, most first. A finished round says when the set's next ranges are due.
+6. **Progress format, version 2** (`relief-atlas.quiz`): `{ version: 2, sets: { "<map>/<set id>": { click?, name? } }, ranges: { "<map>/<range id>": { box, due } } }`, keyed by internal IDs (stable, ADR 0004). Best rounds are per set and per kind of question. A stage-1 value (no version) is read as "Click the range" progress and written in the new format on the next answer; a value that cannot be read, or of a later version, is never written over (nothing is stored then).
+7. **Ranges cut at the 180th meridian** are outlined in the quiz as in Explore (ADR 0016, app fixes): their outlines are stroked from lines without the meridian edges, and the quiz fills are not antialiased.
+
+Code: `app/src/quiz.ts` (choices, Leitner boxes, the store and its migration), `app/src/QuizPanel.tsx` (the kind switch, the names, due counts), `app/src/MapView.tsx` (`quiz.ask`: the highlight, framing, clicks ignored), `app/src/App.tsx`.
+
+### Checked
+
+In a headless Chrome at 1600×950, on the Africa and Europe maps (2026-10-17):
+- with a question of either kind open, every symbol layer but the peak triangles (icons, no text) is hidden, and no tooltip is shown (MapLibre's query of drawn features returns nothing at globe zooms, so the check is that every name layer is hidden, with screenshots);
+- a round of each kind completed, with one wrong answer each (the wrong range outlined in orange, the range asked again later);
+- a stage-1 value seeded before loading showed its best round, became a version-2 value after the first answer, and both kinds' progress and the ranges' boxes survived a reload;
+- ranges seeded as due were asked first, in both kinds; the due counts and the "Due for review" list showed; a version-3 value was left as it was;
+- framing spot-checked on Antarctica (the sub-Antarctic islands), Asia (Wrangel Island, across the 180th meridian) and Oceania (Polynesia).
+
+### Not done in stage 2
+
+- Quizzes on rivers, plains, plateaus and deserts, and peaks.
+- Difficulty tiers (ranges' scores are being added by the pipeline; not yet used by the quiz).
+- Help for very small ranges in "Click the range" beyond the 6 px allowance.
+- A wrong name's orange outline may lie outside the view; the panel does not say so.
+- Where the map crosses the 180th meridian or circles the pole (Asia, Oceania, Antarctica), the check whether the range is in view may fail and the map is framed again on every question.
+

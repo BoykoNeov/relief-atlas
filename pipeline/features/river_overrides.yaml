@@ -4166,6 +4166,7 @@ wikidata:
   - ne_id: 1159122407
     name: Baliem
     wikidata: Q7942747
+    flows_into: Q694188   # the Pulau (English Wikipedia; Wikidata gives no mouth); ADR 0015 stage 4
     why: >
       Natural Earth's Baliem (396 km, Highland Papua to South Papua) has no Wikidata ID. It is the Baliem
       River (Q7942747, 7 sitelinks), whose point lies 1.2 km from the line. Q127993447, a second "Baliem
@@ -4218,6 +4219,301 @@ wikidata:
       mouth the Motueka) has its point 1.2 km from the line's lower end, where Natural Earth's Motueka line
       begins. No item for the Left Branch was found; it stays unlinked.
     checked: 2026-10-15
+  # Oceania, Australia supplement (ADR 0015, stage 4, 2026-10-17): Natural Earth's Australia supplement
+  # (ne_10m_rivers_australia). Every row was drawn against HydroRIVERS (Australasia), Wikidata's points for
+  # its river and that river's tributaries, and the lines already drawn, and viewed.
+  - ne_id: 1746286575
+    name: "Palmer (Northern Territory; Natural Earth's \"Finke\" row west of the Finke)"
+    wikidata: Q1234964
+    why: >
+      Natural Earth links this row (157 km) to the Finke, but it runs from the west into the Finke's
+      line and ends 0.6 km from Wikidata's point of the Palmer River of the Northern Territory
+      (Q1234964, 130 km, mouth the Finke). Walker Creek, an unlinked supplement row, flows into it.
+      Wikidata's Finke source point lies on the Finke's other row, 84 km away.
+    checked: 2026-10-17
+  - ne_id: 1746286531
+    name: "Georgina (Natural Earth's \"Buckley\" row through Camooweal)"
+    wikidata: Q1509393
+    why: >
+      Natural Earth links this row (188 km) to the Buckley River, but it passes Camooweal (GeoNames 1.0
+      km), which lies on the Georgina, and Wikidata's Georgina source point lies 0.8 km from it; the row
+      ends where Natural Earth's Georgina row begins, at the Ranken's mouth. The Buckley's own point
+      lies where a stream joins it from the east, the Buckley itself. The row is the Georgina's upper
+      course.
+    checked: 2026-10-17
+  - ne_id: 1746286811
+    name: "Gregory (Natural Earth's link is a 15.7 km Gregory 640 km away)"
+    wikidata: Q1509122
+    why: >
+      Natural Earth links this row (77 km) to Q21912222, a 15.7 km Gregory River whose point lies 640 km
+      east. The row ends where its Gregory row (Q1509122) begins and runs up to 6.4 km from that item's
+      source point: it is that Gregory's upper course.
+    checked: 2026-10-17
+  - ne_id: 1746286745
+    name: "Lennard (Natural Earth's \"May\" above the Lennard's mouth)"
+    wikidata: Q14935849
+    why: >
+      Natural Earth's May River line (221 km in four rows; Wikidata gives the May 69 km) runs on east
+      past Wikidata's point of the Lennard River (Q14935849, 180 km, mouth the May), 0.1 km from this
+      row's lower end. Its tributaries the Barker and the Richenda (Wikidata, mouth the Lennard) lie
+      along this row and the next. This row and the next are the Lennard.
+    checked: 2026-10-17
+  - ne_id: 1746286747
+    name: "Lennard (Natural Earth's \"May\", upper row)"
+    wikidata: Q14935849
+    why: >
+      As the previous row: the Lennard's upper course.
+    checked: 2026-10-17
+  - ne_id: 1746286653
+    name: "Pentecost (Natural Earth's \"Chamberlain\" below the Chamberlain's mouth)"
+    wikidata: Q2069392
+    why: >
+      Wikidata's Chamberlain point (its mouth, on the Pentecost) lies on the row above this one; this
+      row (18 km) runs on north past the Salmond's mouth and Wikidata's Pentecost point (Q2069392, 2.4
+      km) to where Natural Earth's Durack line meets it. English Wikipedia: the Pentecost flows north
+      through El Questro Station, where it joins the Chamberlain, and on to Cambridge Gulf. It is the
+      Pentecost.
+    checked: 2026-10-17
+  - ne_id: 1746286867
+    name: "Merivale (Natural Earth's \"Maranoa\" upper row)"
+    wikidata: Q1921764
+    why: >
+      This row (128 km) ends at Wikidata's point of the Merivale River (Q1921764, 205 km, mouth the
+      Maranoa), 1.0 km off. HydroRIVERS' path down from Wikidata's Maranoa source point comes down the
+      western branch to that point, not this one: the row is the Merivale.
+    checked: 2026-10-17
+  - ne_id: 1746286903
+    name: "Mehi (Natural Earth's \"Gwydir\" below Moree)"
+    wikidata: Q1917246
+    why: >
+      English Wikipedia: the Mehi River branches from the Gwydir west of Pallamallawa and flows west
+      through Moree to the Barwon near Collarenebri. This row (147 km) runs from where Natural Earth's
+      other Gwydir row ends near Pallamallawa through Moree to the Barwon near Collarenebri, and
+      Wikidata's Mehi point (Q1917246) lies 1.4 km from it.
+    checked: 2026-10-17
+  - ne_id: 1746286939
+    name: "Balonne (Natural Earth's \"Balonne Minor\", unlinked)"
+    wikidata: Q14934759
+    why: >
+      Natural Earth's unlinked "Balonne Minor" row (78 km) leaves its Balonne row where its Culgoa row
+      begins and passes Dirranbandi (GeoNames, 0.6 km); Wikidata's Balonne point lies 0.9 km from it,
+      and it ends where the Bokhara begins (the Bokhara's tributary point "Balonne River"). English
+      Wikipedia: the eastern branch continues as the Balonne through Dirranbandi, then splits into the
+      Bokhara and the Narran. It is the Balonne's own course.
+    checked: 2026-10-17
+  - ne_id: 1746286949
+    name: "Gordon (Tasmania; Natural Earth's \"Florentine\" lake centreline in Lake Gordon)"
+    wikidata: Q1012142
+    why: >
+      Natural Earth names this row and the next Florentine, but the Florentine River (Q1151415, mouth
+      the Derwent) flows north to the Derwent; its point lies 30 km away. The two rows run from 1.3 km
+      of Wikidata's Gordon source point south into Lake Gordon, the reservoir on the Gordon, where
+      Natural Earth's Gordon rows go on: they are the Gordon's upper course.
+    checked: 2026-10-17
+  - ne_id: 1746286963
+    name: "Gordon (Tasmania; Natural Earth's \"Florentine\")"
+    wikidata: Q1012142
+    why: >
+      As the previous row.
+    checked: 2026-10-17
+  - ne_id: 1746287007
+    name: "Gordon (Western Australia; Natural Earth's \"Frankland\" upper row)"
+    wikidata: Q5585742
+    why: >
+      English Wikipedia: the Gordon River of Western Australia rises near Broomehill, flows south-west
+      beside the Great Southern Highway to Tambellup, then west north of Cranbrook into the Frankland.
+      This row starts 4.6 km from Broomehill and passes Tambellup (GeoNames, 1.6 km); with the next it
+      ends 0.6 km from Wikidata's point of that Gordon (Q5585742, mouth the Frankland). The Frankland's
+      own line begins there.
+    checked: 2026-10-17
+  - ne_id: 1746287009
+    name: "Gordon (Western Australia; Natural Earth's \"Frankland\" middle row)"
+    wikidata: Q5585742
+    why: >
+      As the previous row.
+    checked: 2026-10-17
+  - ne_id: 1746287167
+    name: "Liverpool (Natural Earth's unlinked \"East Alligator River\", lowest row)"
+    wikidata: Q1260895
+    why: >
+      Natural Earth names three unlinked rows "East Alligator River", but they reach the sea at
+      Maningrida, 75 km east of the East Alligator's mouth, 5.6 km from Wikidata's mouth point of the
+      Liverpool River (Q1260895). This row (35 km) runs from the Mann River's point (Q1515732, mouth the
+      Liverpool) to the sea, past the Tomkinson's (mouth the Liverpool): it is the Liverpool.
+    checked: 2026-10-17
+  - ne_id: 1746287075
+    name: "Mann (Natural Earth's unlinked \"East Alligator River\" above the Mann's mouth)"
+    wikidata: Q1515732
+    why: >
+      This row and the next (173 km) run up from Wikidata's Mann River point (Q1515732, 240 km, mouth
+      the Liverpool) at the head of the Liverpool's row. At that point HydroRIVERS has two branches: the
+      larger (4,154 km2, 189 km) runs up beside these rows, the smaller (1,865 km2) passes Wikidata's
+      other Liverpool point, 20 km from them. These rows are the Mann.
+    checked: 2026-10-17
+  - ne_id: 1746287077
+    name: "Mann (Natural Earth's unlinked \"East Alligator River\", upper row)"
+    wikidata: Q1515732
+    why: >
+      As the previous row.
+    checked: 2026-10-17
+  - ne_id: 1746287243
+    name: "Cooyar Creek (Natural Earth's \"Brisbane\" upper row)"
+    wikidata: Q21916657
+    why: >
+      This row (64 km) joins the Brisbane's next row at Wikidata's point of Cooyar Creek (Q21916657, 0.4
+      km), and HydroRIVERS' branch there (1,058 km2) runs up beside it to its end. The path down from
+      Wikidata's Brisbane source point never comes within 1 km of the row: the Brisbane's upper course
+      is the other branch, not drawn. The row is Cooyar Creek.
+    checked: 2026-10-17
+  # Unlinked rows of the supplement linked to the one Wikidata item of their name near them (most are
+  # GeoNames-made items with one or two sitelinks), as Europe's and North America's unlinked lines were.
+  # Left unlinked: Ponton, Cresswell and Walker (no item of the name near), Lyndon (two items at its mouth).
+  - ne_id: 1746286917
+    name: "East Alligator (unlinked)"
+    wikidata: Q21893208
+    why: >
+      Unlinked in Natural Earth ("East Alligator"). The only Wikidata item of that name near it is
+      Q21893208, its mouth point on the coast of Van Diemen Gulf, 6.3 km from the row's sea end (Natural
+      Earth's coast and the item's point differ); the line passes Cahills Crossing; its point lies 6.3
+      km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286919
+    name: "East Alligator (unlinked)"
+    wikidata: Q21893208
+    why: >
+      As row 1746286917: the same river.
+    checked: 2026-10-17
+  - ne_id: 1746286925
+    name: "East Alligator (unlinked)"
+    wikidata: Q21893208
+    why: >
+      As row 1746286917: the same river.
+    checked: 2026-10-17
+  - ne_id: 1746287081
+    name: "South Alligator (unlinked)"
+    wikidata: Q21885759
+    why: >
+      Unlinked in Natural Earth ("South Alligator"). The only Wikidata item of that name near it is
+      Q21885759, its mouth point at the head of Van Diemen Gulf, 14.5 km beyond the row's end at the
+      estuary's head; its point lies 14.5 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746287083
+    name: "South Alligator (unlinked)"
+    wikidata: Q21885759
+    why: >
+      As row 1746287081: the same river.
+    checked: 2026-10-17
+  - ne_id: 1746287169
+    name: "South Alligator (unlinked)"
+    wikidata: Q21885759
+    why: >
+      As row 1746287081: the same river.
+    checked: 2026-10-17
+  - ne_id: 1746287171
+    name: "South Alligator (unlinked)"
+    wikidata: Q21885759
+    why: >
+      As row 1746287081: the same river.
+    checked: 2026-10-17
+  - ne_id: 1746287097
+    name: "Glyde (unlinked)"
+    wikidata: Q21959925
+    why: >
+      Unlinked in Natural Earth ("Glyde"). The only Wikidata item of that name near it is Q21959925, at
+      the row's sea end; the Goyder flows into it; its point lies 0.7 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286921
+    name: "Sampan (unlinked)"
+    wikidata: Q138589980
+    why: >
+      Unlinked in Natural Earth ("Sampan"). The only Wikidata item of that name near it is Q138589980,
+      Sampan Creek, at the row's sea end, below the Mary River of the Northern Territory; its point lies
+      1.2 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286535
+    name: "Peake (unlinked)"
+    wikidata: Q21887838
+    why: >
+      Unlinked in Natural Earth ("Peake"). The only Wikidata item of that name near it is Q21887838,
+      Peake Creek; its point lies 0.9 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286555
+    name: "Newcastle (unlinked)"
+    wikidata: Q21887160
+    why: >
+      Unlinked in Natural Earth ("Newcastle"). The only Wikidata item of that name near it is Q21887160,
+      Newcastle Creek (two other items of the name lie 8 and 27 km off); its point lies 1.4 km from the
+      line.
+    checked: 2026-10-17
+  - ne_id: 1746286621
+    name: "Sturt (unlinked)"
+    wikidata: Q21882955
+    why: >
+      Unlinked in Natural Earth ("Sturt"). The only Wikidata item of that name near it is Q21882955,
+      Sturt Creek (another item of the name lies 7 km off); its point lies 0.5 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286643
+    name: "Savory (unlinked)"
+    wikidata: Q21885377
+    why: >
+      Unlinked in Natural Earth ("Savory"). The only Wikidata item of that name near it is Q21885377,
+      Savory Creek, at Lake Disappointment; its point lies 0.3 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286761
+    name: "Palm (unlinked)"
+    wikidata: Q21887678
+    why: >
+      Unlinked in Natural Earth ("Palm"). The only Wikidata item of that name near it is Q21887678, Palm
+      Creek, a tributary of the Fitzmaurice; its point lies 1.9 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286783
+    name: "Birdum (unlinked)"
+    wikidata: Q21894165
+    why: >
+      Unlinked in Natural Earth ("Birdum"). The only Wikidata item of that name near it is Q21894165,
+      Birdum Creek; its point lies 0.3 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286787
+    name: "Birdum (unlinked)"
+    wikidata: Q21894165
+    why: >
+      As row 1746286783: the same river.
+    checked: 2026-10-17
+  - ne_id: 1746286789
+    name: "Elsey (unlinked)"
+    wikidata: Q21893416
+    why: >
+      Unlinked in Natural Earth ("Elsey"). The only Wikidata item of that name near it is Q21893416,
+      Elsey Creek, at its mouth on the Roper; its point lies 2.7 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286849
+    name: "Native Companion (unlinked)"
+    wikidata: Q21906858
+    why: >
+      Unlinked in Natural Earth ("Native Companion"). The only Wikidata item of that name near it is
+      Q21906858, Native Companion Creek, a tributary of the Belyando; its point lies 1.3 km from the
+      line.
+    checked: 2026-10-17
+  - ne_id: 1746286851
+    name: "Alpha (unlinked)"
+    wikidata: Q21922763
+    why: >
+      Unlinked in Natural Earth ("Alpha"). The only Wikidata item of that name near it is Q21922763,
+      Alpha Creek, a tributary of Native Companion Creek; its point lies 0.5 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286889
+    name: "Nebine (unlinked)"
+    wikidata: Q21906889
+    why: >
+      Unlinked in Natural Earth ("Nebine"). The only Wikidata item of that name near it is Q21906889,
+      Nebine Creek, a tributary of the Culgoa; its point lies 0.6 km from the line.
+    checked: 2026-10-17
+  - ne_id: 1746286891
+    name: "Nebine (unlinked)"
+    wikidata: Q21906889
+    why: >
+      As row 1746286889: the same river.
+    checked: 2026-10-17
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -6690,16 +6986,21 @@ split:
       km down the Tamar to where its Tamar line begins.
     checked: 2026-10-15
   - ne_id: 1159126777
-    name: "Waterhouse (Natural Earth's Roper above Mataranka)"
+    name: "Roper Creek (Natural Earth's Roper above Mataranka; stage 2 gave it to the Waterhouse)"
     at: [133.1495, -14.933]       # Wikidata's Roper source point (Q743160), the Waterhouse's point (Q2552558)
     piece: [132.7507, -14.4702]   # the row's own upper end
-    wikidata: Q2552558
+    wikidata: Q137793511
     why: >
       The Roper begins where the Waterhouse River meets Roper Creek near Mataranka (Wikidata's Roper source
       point, which is also its Waterhouse point, 0.2 km from the line). The row's first 88 km, up toward
       Katherine, are the Waterhouse River (Q2552558, 3 sitelinks, mouth the Roper). The Roper's other row,
       with the same ID, lies 154 km away and is not cut.
-    checked: 2026-10-15
+      Corrected in stage 4 (2026-10-17): this piece is Roper Creek (Q137793511), whose Wikidata point lies
+      0.1 km from it near the confluence. The Waterhouse is the northern branch, which the Australia
+      supplement draws (row 1746286595): HydroRIVERS gives it 3,678 km2 at the confluence against this
+      branch's 2,109, GeoNames puts the West Branch Waterhouse River's mouth near it, and English
+      Wikipedia gives the Waterhouse 199 km and Roper Creek 110 km (this piece 88 km).
+    checked: 2026-10-17
   - ne_id: 1159127399
     name: "Comet (Natural Earth's Mackenzie above the Nogoa)"
     at: [148.5333, -23.5667]      # Wikidata's Comet point (Q911313), at its mouth; the Nogoa's is 1.8 km north
@@ -6710,6 +7011,145 @@ split:
       line). Natural Earth's Mackenzie line (472 km; Wikidata 275 km) runs on 221 km south up the Comet to
       the Carnarvon Range; that stretch is the Comet River's (Q911313, 8 sitelinks, mouth the Mackenzie).
     checked: 2026-10-15
+  # Oceania, Australia supplement (ADR 0015, stage 4, 2026-10-17). Cut points are Wikidata's points for the
+  # rivers concerned, another Natural Earth line's end, or where HydroRIVERS' path down from Wikidata's source
+  # point joins the line (the fork). A piece given to no item is dropped.
+  - ne_id: 1746286663
+    name: "Alberga (Natural Earth's Macumba above the Alberga's mouth)"
+    at: [135.535, -27.1046]      # Wikidata's Alberga point (Q2637372), at its mouth
+    piece: [132.3943, -26.3193]   # the row's own upper end
+    wikidata: Q2637372
+    why: >
+      Natural Earth's Macumba row is 609 km; Wikidata gives the Macumba 240 km and the Alberga River
+      (Q2637372, mouth the Macumba) 330 km. The row passes the Alberga's point (1.0 km); the 370 km
+      above it, west to the Musgrave country, are the Alberga.
+    checked: 2026-10-17
+  - ne_id: 1746286779
+    name: "Baines (Natural Earth's West Baines below the junction)"
+    at: [130.0308, -15.5987]      # Wikidata's point of the West Baines, East Baines and Baines (Q803894), where they meet
+    piece: [130.1294, -15.4415]   # the row's own lower end, at the Victoria
+    wikidata: Q803894
+    why: >
+      The West and East Baines meet to form the Baines River (Q803894, 31.8 km, mouth the Victoria); all
+      three items have their point there, 0.4 km from the row. Natural Earth's West Baines row runs on
+      to the Victoria: that last stretch is the Baines.
+    checked: 2026-10-17
+  - ne_id: 1746286959
+    name: "Eldon (Natural Earth's King above its first point)"
+    at: [145.6933, -42.0125]      # Wikidata's point of the Eldon and the South Eldon (Q1325609, Q2304439), their mouth
+    piece: [145.9235, -42.0248]   # the row's own upper end
+    wikidata: Q1325609
+    why: >
+      English Wikipedia: the King River is formed by the confluence of the Eldon and South Eldon rivers,
+      and the Eldon rises below Eldon Bluff and flows north, west and then south to it. Natural Earth's
+      King row runs on 1.6 km past that point and 20 km east up the Eldon (Q1325609, 21.4 km).
+    checked: 2026-10-17
+  - ne_id: 1746287123
+    name: "Suttor (Natural Earth's Belyando below the Belyando's mouth)"
+    at: [146.9014, -21.4719]      # Wikidata's Belyando point (Q816304), its mouth on the Suttor
+    piece: [146.8565, -20.8197]   # the row's own lower end, at Lake Dalrymple
+    wikidata: Q1477913
+    why: >
+      Wikidata gives the Belyando's mouth as the Suttor River (Q1477913, 200 km, mouth the Burdekin Dam,
+      its point at Lake Dalrymple). The row passes the Belyando's point (0.7 km) and runs on 75 km north
+      to Lake Dalrymple: that stretch is the Suttor's.
+    checked: 2026-10-17
+  - ne_id: 1746286981
+    name: "Warrego (above Wikidata's source point)"
+    at: [147.4806, -25.0567]      # Wikidata's Warrego source point (Q923232)
+    piece: [147.7604, -24.9502]   # the row's own upper end
+    wikidata: null
+    why: >
+      The row runs on about 30 km east past Wikidata's Warrego source point (0.3 km from the line). The
+      piece above is not the Warrego; dropped, as North America's lines past a source point were.
+    checked: 2026-10-17
+  - ne_id: 1746287071
+    name: "Murchison (above Wikidata's source point)"
+    at: [118.8672, -25.8678]      # Wikidata's Murchison source point (Q1703677)
+    piece: [119.0996, -25.6484]   # the row's own upper end
+    wikidata: null
+    why: >
+      The row runs on about 30 km past Wikidata's Murchison source point (0.04 km from the line); the
+      piece is dropped.
+    checked: 2026-10-17
+  - ne_id: 1746286797
+    name: "McArthur (a branch above the fork)"
+    at: [135.5467, -17.0481]      # where HydroRIVERS' path down from Wikidata's McArthur source point (135.6657, -17.363) joins the line (0.6 km)
+    piece: [135.5317, -17.3218]   # the row's own upper end
+    wikidata: null
+    why: >
+      Above that fork the row follows another branch 30 km south-west; Wikidata's source point lies 15
+      km from it on the other branch. The piece is dropped.
+    checked: 2026-10-17
+  - ne_id: 1746286721
+    name: "Fortescue (a branch above the fork)"
+    at: [119.6867, -23.5103]      # where HydroRIVERS' path down from Wikidata's Fortescue source point (119.5594, -23.7428) joins the line (1.0 km)
+    piece: [119.0681, -23.2931]   # the row's own upper end
+    wikidata: null
+    why: >
+      Above that fork the row turns 65 km west, away from the source point, which lies 25 km south of
+      the line. The piece is dropped.
+    checked: 2026-10-17
+  - ne_id: 1746287103
+    name: "Mitta Mitta (a branch above the fork)"
+    at: [147.6691, -36.7521]      # where HydroRIVERS' path down from Wikidata's Mitta Mitta source point (147.5114, -36.9894, at the Big River's mouth) joins the line (0.9 km)
+    piece: [147.9352, -36.7805]   # the row's own upper end
+    wikidata: null
+    why: >
+      Above that fork the row runs about 55 km south and east up another stream. The piece is dropped.
+    checked: 2026-10-17
+  - ne_id: 1746287227
+    name: "South Esk (a branch above the fork)"
+    at: [147.743, -41.4525]      # where HydroRIVERS' path down from Wikidata's South Esk source point (147.7681, -41.3408) joins the line (1.0 km)
+    piece: [147.6529, -41.4396]   # the row's own upper end
+    wikidata: null
+    why: >
+      Above that fork the row runs 8 km west, away from the source. The piece is dropped.
+    checked: 2026-10-17
+  - ne_id: 1746287269
+    name: "Goulburn (Victoria; Black River above its mouth)"
+    at: [146.3056, -37.5158]      # Wikidata's point of the Black River, its mouth on the Goulburn (Q880499, Q18358565)
+    piece: [146.4621, -37.6289]   # the row's own upper end
+    wikidata: null
+    why: >
+      Wikidata's Goulburn source point lies 8.4 km west of the row; HydroRIVERS' path from it joins the
+      line at the Black River's mouth (0.6 km), and the row runs on 20 km south-east up the Black River.
+      Wikidata has two Black River items at that point, so the piece is dropped, not given to either.
+    checked: 2026-10-17
+  - ne_id: 1746286589
+    name: "Pentecost (Natural Earth's Chamberlain below the Chamberlain's mouth)"
+    at: [127.9253, -15.9703]      # Wikidata's Chamberlain point (Q1060661), its mouth on the Pentecost
+    piece: [127.8656, -15.7616]   # the row's own lower end
+    wikidata: Q2069392
+    why: >
+      The row passes Wikidata's Chamberlain point (0.6 km), its mouth on the Pentecost River (Q2069392),
+      and runs on 25 km north past the Salmond's mouth: that stretch is the Pentecost's, as is the next
+      row (relinked).
+    checked: 2026-10-17
+  - ne_id: 1159121149
+    name: "Murrumbidgee (Natural Earth's Lachlan below the Lachlan's mouth)"
+    at: [143.8711, -34.3508]      # the lower end of the supplement's Murrumbidgee row 1746287279, which ends on the Lachlan's line (0.0 km)
+    piece: [143.2212, -34.7333]   # the line's own lower end, at the Murray
+    wikidata: Q475597
+    why: >
+      Natural Earth's main Lachlan line runs on 85 km down the Murrumbidgee to the Murray (ADR 0015,
+      stage 2: the cut was refused then, the Lachlan's Wikidata mouth point lying 6.3 km from the line).
+      The supplement's Murrumbidgee rows reach the line 7 km west of that point and end on it (0.0 km): the
+      stretch below is the Murrumbidgee's. Wikidata's Murrumbidgee mouth point lies at the piece's end.
+    checked: 2026-10-17
+  # Oceania, New Zealand, New Guinea and the Pacific (ADR 0015, stage 4; 2026-10-17)
+  - ne_id: 1159122407
+    name: "Pulau (Natural Earth's Baliem below its mouth)"
+    at: [138.883, -5.46667]       # Wikidata's only Baliem point (Q7942747), at its confluence with the Pulau
+    piece: [138.363, -5.679]      # the line's own lower end, on the coast
+    wikidata: null
+    why: >
+      The Baliem flows into the Pulau (Eilanden) River (English Wikipedia, "Pulau River" and "Baliem
+      River"). Wikidata's Baliem point lies 1.2 km from Natural Earth's Baliem line, where HydroRIVERS'
+      Baliem (12,838 km2) and Pulau (13,812 km2) branches meet (0.9 km from the line); the line runs on 73
+      km below it to the sea, along the Pulau's lower course, which the Pulau's trace (river_gapfill.yaml)
+      draws. The piece is dropped so that stretch is drawn once. The Baliem keeps 323 km.
+    checked: 2026-10-17
   # Europe and the Americas clean-up (2026-10-17)
   - ne_id: 1159121893
     name: "Huertas (Natural Earth's Huallaga above Ambo)"
@@ -13286,6 +13726,105 @@ drop:
       This Waiau row (12 km) lies wholly in Lake Manapouri. The Waiau's own line, from the lake to the sea,
       is the row relinked above.
     checked: 2026-10-15
+  # Oceania, Australia supplement (ADR 0015, stage 4, 2026-10-17)
+  - ne_id: 1746286559
+    name: "Great Darling Anabranch (held for the owner)"
+    why: >
+      The Great Darling Anabranch (Q1544248, 5 sitelinks, 229 km) leaves the Darling below Menindee and
+      joins the Murray: an anabranch, not a delta channel. Earlier stages left distributaries out of the
+      traced rivers (the Akhtuba, the Little Danube; ADR 0011, stage 6) and delta channels off the map
+      (ADR 0014, stage 14), but no rule settles an inland anabranch with its own item and article. Held
+      for the owner, off the map meanwhile.
+    checked: 2026-10-17
+  - ne_id: 1746286651
+    name: "Bynoe (an arm of the Flinders delta)"
+    why: >
+      English Wikipedia: the Bynoe River "is an arm of the Flinders River delta". Delta channels are
+      left out (ADR 0014, stage 14, the owner's decision; ADR 0011).
+    checked: 2026-10-17
+  - ne_id: 1746286945
+    name: "McPartlan Pass Canal (lake centreline; held for the owner)"
+    why: >
+      A canal linking Lake Pedder and Lake Gordon (Natural Earth's own name). Held for the owner, off the
+      map meanwhile, as North America's canals were left out (ADR 0011 stage 2; ADR 0014 stage 14, the
+      owner's decision).
+    checked: 2026-10-17
+  - ne_id: 1746286953
+    name: "McPartlan Pass Canal (held for the owner)"
+    why: >
+      As the previous row: the canal.
+    checked: 2026-10-17
+  - ne_id: 1746287085
+    name: "Mitchell (Victoria; a lake centreline across the Gippsland Lakes)"
+    why: >
+      This row (27 km) runs from Wikidata's Mitchell mouth point across Lake King, one of the Gippsland
+      Lakes, a natural coastal lagoon: beyond the river's mouth, as the lake centrelines across Lake
+      Taupō (stage 2) and Lake Winnipeg were dropped.
+    checked: 2026-10-17
+  # Cooper Creek's channel country: Natural Earth draws it as 17 rows, several parallel braided channels
+  # between Windorah and Innamincka. Kept: the chain nearest HydroRIVERS' path from the Thomson-Barcoo
+  # confluence (rows ...679, ...699, ...701, ...711, ...703, ...707). Side channels dropped, as North
+  # America's side branches were (ADR 0014, stage 14).
+  - ne_id: 1746286675
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (15% of it within 2.5 km of HydroRIVERS'
+      path; a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286697
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (29% of it within 2.5 km of HydroRIVERS'
+      path; a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286691
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (13% of it within 2.5 km of HydroRIVERS'
+      path; a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286693
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (100% of it within 2.5 km of HydroRIVERS'
+      path; a 9 km link between two kept rows' ends).
+    checked: 2026-10-17
+  - ne_id: 1746286683
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (48% of it within 2.5 km of HydroRIVERS'
+      path; a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286681
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (0% of it within 2.5 km of HydroRIVERS' path;
+      a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286685
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (0% of it within 2.5 km of HydroRIVERS' path;
+      a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286687
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (0% of it within 2.5 km of HydroRIVERS' path;
+      a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286689
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (0% of it within 2.5 km of HydroRIVERS' path;
+      a parallel channel).
+    checked: 2026-10-17
+  - ne_id: 1746286709
+    name: "Cooper Creek (side channel)"
+    why: >
+      A side channel of Cooper Creek beside the kept chain (21% of it within 2.5 km of HydroRIVERS'
+      path; a parallel channel).
+    checked: 2026-10-17
 
 
 drawn_as:
@@ -13336,3 +13875,16 @@ hide_fact:
       item's point lies on the line. The value is hidden, as the Pantanal's stated areas were
       (terrain_overrides.yaml, ADR 0012).
     checked: 2026-10-15
+  # Oceania, Australia supplement (ADR 0015, stage 4, 2026-10-17)
+  - wikidata: Q1608979
+    name: Herbert River
+    hide:
+      length_km: [16]
+    public_note: >
+      Wikidata gives the Herbert a length of 15.8 km; English Wikipedia gives 288 km, and the line drawn
+      here is about 210 km long, so the 15.8 km is not shown.
+    why: >
+      English Wikipedia's Herbert River: "The river descends 642 metres (2,106 ft) over its 288-kilometre
+      (179 mi) course." Natural Earth's supplement draws it 210 km from the Atherton Tableland to Hinchinbrook
+      Channel. Wikidata's 15.8 km (P2043) is hidden, as the Baliem's 70 km (stage 2).
+    checked: 2026-10-17
