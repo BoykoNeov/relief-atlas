@@ -19538,6 +19538,32 @@ same_peak:
     why: >-
       Primer Pico Palma Mocha (678 m) and Pico Palma Mocha (Cuba): Wikidata's point for the first lies
       16 m from the second (held in stage 13) (owner's decision, 2026-10-15).
+  # Antarctica, west sector (ADR 0016, stage 2)
+  - keys: [geonames:6626832, wikidata:Q2441639, geonames:6624135, wikidata:Q6960630]
+    why: >-
+      Toney Mountain (3,595 m), a shield volcano, and Richmond Peak (3,595 m), its summit: English Wikipedia,
+      "rising to 3,595 metres at Richmond Peak". The records lie 455 m apart (both items at Richmond Peak's
+      point). A mountain next to its own summit, merged as Kilimanjaro; drawn at Richmond Peak's record
+      (Copernicus GLO-30: 3,594 m within 400 m; 3,580 m at Toney Mountain's).
+  - keys: [geonames:6634485, wikidata:Q1422565, geonames:6637562, wikidata:Q6771386]
+    why: >-
+      Mount Hampton (3,323 and 3,325 m) and Marks Peak (3,325 m), "the main summit of Mount Hampton" (English
+      Wikipedia), "a rocky peak on the south side of the crater rim" (the Executive Committee Range article),
+      2.3 km apart. A mountain next to its own summit, merged; drawn at Marks Peak's record (Copernicus
+      GLO-30: 3,305 m within 400 m; 3,237 m at Mount Hampton's), named Mount Hampton after its best-known
+      item.
+  - keys: [geonames:6623261, wikidata:Q34235390, geonames:6624323, wikidata:Q21473170]
+    why: >-
+      Mount Pico (GeoNames "Pico, Mount", 1,700 m) and GeoNames' "Pico, monte" with its item "Pico": one name
+      at one point (the two GeoNames records share their point; the second item lies 281 m from it), one top
+      (Copernicus GLO-30: 1,761 and 1,775 m within 400 m).
+  - keys: [geonames:6626105, geonames:8521250, wikidata:Q21489980]
+    why: >-
+      Stonethrow Ridge on Deception Island, twice in GeoNames (555 m apart, both MT, no height); the first
+      lists "Beazley, Mount" among its names, and the second's Wikidata item is "Mount Beazley" (no other
+      source; English Wikipedia's Mount Beazley is another, in the Queen Maud Mountains). One name, linked by
+      GeoNames. Named Stonethrow Ridge (below), drawn at the first record, whose 400 m disc holds the higher
+      top (318 m against 312 m).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -21055,6 +21081,104 @@ not_a_peak:
   - key: geonames:6622071
     why: >-
       "Napier Mountains", the range, at Mount Elkins' height (2,300 m).
+  # Antarctica, west sector (ADR 0016, stage 2)
+  - key: geonames:6624285
+    why: >-
+      Berlin Crater, "a high and circular ice-filled crater near the summit of Mount Berlin" (English
+      Wikipedia, Flood Range), filed as a mountain (MT) at Mount Berlin's point: a crater, not a peak.
+  - key: wikidata:Q21472837
+    why: >-
+      Berlin Crater's item (class mountain, no height); dropped with its record.
+  - key: geonames:6629471
+    why: >-
+      Clarke Glacier (Marie Byrd Land), a glacier filed as a mountain (MT); English Wikipedia: Clarke Glacier
+      (Marie Byrd Land).
+  - key: wikidata:Q5127484
+    why: >-
+      Clarke Glacier's item (class mountain); dropped with its record.
+  - key: geonames:6629445
+    why: >-
+      St. Ivan Rilski Col, "an ice-covered col linking the Great Needle Peak and Levski Peak" (English
+      Wikipedia), filed as a peak: a saddle, dropped as Europe's (ADR 0011, stage 2).
+  - key: wikidata:Q7588377
+    why: >-
+      St. Ivan Rilski Col's item (class mountain); dropped with its record.
+  - key: wikidata:Q25248146
+    why: >-
+      Argo Point, "a prominent rock headland rising steeply to 260 m" on the Jason Peninsula (English
+      Wikipedia), classed as a volcano in Wikidata: a headland, not a peak.
+  - key: geonames:6637961
+    why: >-
+      Melnik Ridge (Livingston Island), the whole ridge, filed as a peak with its summit's height (700 m) at
+      Etropole Peak's point, 80 m from Etropole Peak's record (620 m), so Etropole's top was drawn twice, once
+      under the ridge's name and height. The ridge's summit, Melnik Peak (696 m, English Wikipedia), is a
+      record of its own 726 m west. Dropped as a range record beside a peak of its own (ADR 0014); other
+      ridge records with heights are left, as North America's "… Hills" were.
+  # (Antarctica, west sector) GeoNames records of whole ranges filed as mountains (MT) with a height, as the first build's
+  # Transantarctic and Napier Mountains: ranges filed as peaks are dropped (ADR 0011, stage 2; ADR 0014, stage 8).
+  - key: geonames:6623917
+    why: >-
+      "Rawson Mountains", a range, filed as a mountain with a height (2,700 m).
+  - key: geonames:6623938
+    why: >-
+      "Read Mountains", a range, filed as a mountain with a height (1,830 m) (English Wikipedia: "a group of
+      rocky summits, the highest being Holmes Summit at 1,875 metres"; it was among the Shackleton Range's
+      five highest).
+  - key: geonames:6624419
+    why: >-
+      "Rouen Mountains", a range, filed as a mountain with a height (2,800 m).
+  - key: geonames:6625086
+    why: >-
+      "Seward Mountains", a range, filed as a mountain with a height (1,525 m).
+  - key: geonames:6625644
+    why: >-
+      "Sofia Mountains", a range, filed as a mountain with a height (1,500 m).
+  - key: geonames:6625684
+    why: >-
+      "Solvay Mountains", a range, filed as a mountain with a height (1,500 m).
+  - key: geonames:6626624
+    why: >-
+      "Theron Mountains", a range, filed as a mountain with a height (1,175 m).
+  - key: geonames:6626627
+    why: >-
+      "Thiel Mountains", a range, filed as a mountain with a height (2,810 m).
+  - key: geonames:6626935
+    why: >-
+      "Traverse Mountains", a range, filed as a mountain with a height (1,550 m).
+  - key: geonames:6627766
+    why: >-
+      "Walton Mountains", a range, filed as a mountain with a height (1,450 m).
+  - key: geonames:6628165
+    why: >-
+      "Wilson Mountains", a range, filed as a mountain with a height (1,600 m).
+  - key: geonames:6631222
+    why: >-
+      "Clark Mountains", a range, filed as a mountain with a height (1,200 m).
+  - key: geonames:6631327
+    why: >-
+      "Colbert Mountains", a range, filed as a mountain with a height (1,500 m).
+  - key: geonames:6631608
+    why: >-
+      "Crary Mountains", a range, filed as a mountain with a height (3,655 m) (English Wikipedia: "a group of
+      ice-covered volcanoes": Mount Rees, Mount Steere and Mount Frakes).
+  - key: geonames:6632061
+    why: >-
+      "Desko Mountains", a range, filed as a mountain with a height (1,000 m).
+  - key: geonames:6632392
+    why: >-
+      "Du Toit Mountains", a range, filed as a mountain with a height (1,700 m).
+  - key: geonames:6632440
+    why: >-
+      "Duncan Mountains", a range, filed as a mountain with a height (1,500 m).
+  - key: geonames:6632641
+    why: >-
+      "Eland Mountains", a range, filed as a mountain with a height (2,440 m).
+  - key: geonames:6634863
+    why: >-
+      "Hess Mountains", a range, filed as a mountain with a height (1,500 m).
+  - key: geonames:6636079
+    why: >-
+      "Kinnear Mountains", a range, filed as a mountain with a height (875 m).
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -23552,6 +23676,15 @@ not_same_peak:
       Unterer Großer Buchberg (359 m) were joined by the name rule; their names differ by a qualifier
       (higher and lower, front and rear, east and west...): two summits, each with its own record (ADR
       0011 stage 2).
+  # Antarctica, west sector (ADR 0016, stage 2)
+  - keys: [geonames:6634770, wikidata:Q5599616]
+    why: >-
+      Great Needle Peak (Livingston Island, 1,679.5 m by English Wikipedia; its item has no height or GeoNames
+      link) was joined by the build's name rule to GeoNames' Helmet Peak, 2.1 km east, through Helmet Peak's
+      alternate name "Falsa Aguja, Pico" (the item's Spanish label is "Pico Falsa Aguja"), and drawn at Helmet
+      Peak's point under its own name with Helmet Peak's heights. Two peaks: the item's point is English
+      Wikipedia's for Great Needle Peak (Copernicus GLO-30: 1,638 m within 400 m), Helmet Peak's record stands
+      on its own top (1,206 m). Kept apart; Helmet Peak keeps its item (Q8528039).
 
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
@@ -38495,6 +38628,149 @@ draw_at:
     why: >-
       Primer Pico Palma Mocha, merged with Pico Palma Mocha: drawn at Wikidata's point, 16 m from
       GeoNames' Pico Palma Mocha (owner's decision, 2026-10-15).
+  # Antarctica, west sector (ADR 0016, stage 2)
+  - key: wikidata:Q6922400
+    why: >-
+      Mount Newman (1,150 m) was drawn at GeoNames' point, 1.4 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 1,697 m at GeoNames' point, 1,115 m at Wikidata's point. The stated height
+      fits there (within 60 m), not at GeoNames' point. English Wikipedia gives the same point.
+  - key: wikidata:Q7087721
+    why: >-
+      Oliver Nunatak (620 m) was drawn at GeoNames' point, 1.9 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 482 m at GeoNames' point, 577 m at Wikidata's point. The stated height fits
+      there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q21471862
+    why: >-
+      Mount Paterson (690 m) was drawn at GeoNames' point, 9.4 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 367 m at GeoNames' point, 653 m at Wikidata's point. The stated height fits
+      there (within 60 m), not at GeoNames' point. English Wikipedia gives the same point.
+  - key: wikidata:Q6922777
+    why: >-
+      Mount Pisgah (1,860 m) was drawn at GeoNames' point, 1.3 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 1,487 m at GeoNames' point, 1,793 m at Wikidata's point (1,605 m at the point
+      itself). Wikidata's point lies on a top 306 m higher, 67 m from the stated height (rule: on a top, 100 m
+      or more higher, nearer the height; stage 2). English Wikipedia gives the same point.
+  - key: wikidata:Q645451
+    why: >-
+      Mount Berlin (3,478 m and 3,500 m) was drawn at GeoNames' point, 1.2 km from Wikidata's point.
+      Copernicus GLO-30, highest cell within 400 m: 3,272 m at GeoNames' point, 3,467 m at Wikidata's point.
+      The stated height fits there (within 60 m), not at GeoNames' point. English Wikipedia gives the same
+      point.
+  - key: wikidata:Q21472807
+    why: >-
+      Romero (no stated height): the slope rule. GeoNames' point is rounded to whole minutes and lies on a
+      slope (Copernicus GLO-30: 145 m, rising to 355 m at 400 m); Wikidata's point, 1.6 km away, is on a top
+      (468 m within 400 m).
+  - key: wikidata:Q519736
+    why: >-
+      Mount Shinn (4,661 m and 4,666 m) was drawn at GeoNames' point, 1.8 km from Wikidata's point. Copernicus
+      GLO-30, highest cell within 400 m: 3,753 m at GeoNames' point, 4,733 m at Wikidata's point. Wikidata's
+      point lies on a top 980 m higher, 67 m from the stated height (rule: on a top, 100 m or more higher,
+      nearer the height; stage 2). English Wikipedia gives the same point.
+  - key: wikidata:Q678102
+    why: >-
+      Mount Siple (3,110 m) was drawn at GeoNames' point, 6.7 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 1,730 m at GeoNames' point, 3,028 m at Wikidata's point (2,898 m at the point
+      itself). GeoNames' point lies on the island's lower slopes, 1,380 m below the stated height; Wikidata's
+      is on the summit dome (rising beyond 400 m), 82 m below it, as Copernicus reads Antarctic tops (stage
+      2's calibration). Hand decision. English Wikipedia gives the same point.
+  - key: ne:1159105415
+    why: >-
+      Mount Takahe (3,460 m) was drawn at GeoNames' point, 5.1 km from Natural Earth's point. Copernicus
+      GLO-30, highest cell within 400 m: 3,359 m at GeoNames' point, 3,487 m at Natural Earth's point. The
+      stated height fits there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q1950776
+    why: >-
+      Mount Tyree (4,852 m) was drawn at GeoNames' point, 1.8 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 4,295 m at GeoNames' point, 4,919 m at Wikidata's point (4,853 m at the point
+      itself). Wikidata's point lies on a top 624 m higher, 67 m from the stated height (rule: on a top, 100 m
+      or more higher, nearer the height; stage 2). English Wikipedia gives the same point.
+  - key: wikidata:Q6578563
+    why: >-
+      Mount Vartdal (1,505 m) was drawn at GeoNames' point, 1.6 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 1,226 m at GeoNames' point, 1,550 m at Wikidata's point (1,460 m at the point
+      itself). The stated height fits there (within 60 m), not at GeoNames' point. English Wikipedia gives the
+      same point.
+  - key: wikidata:Q6177653
+    why: >-
+      Mount Viets (3,600 m) was drawn at GeoNames' point, 3.5 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 2,776 m at GeoNames' point, 3,364 m at Wikidata's point (3,326 m at the point
+      itself). Wikidata's point lies on a top 588 m higher, 236 m from the stated height (rule: on a top, 100
+      m or more higher, nearer the height; stage 2). English Wikipedia gives the same point.
+  - key: wikidata:Q3502556
+    why: >-
+      Mount Zdarsky (997 m) was drawn at GeoNames' point, 3.6 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 2,053 m at GeoNames' point, 1,055 m at Wikidata's point (959 m at the point
+      itself). The stated height fits there (within 60 m), not at GeoNames' point. English Wikipedia gives the
+      same point.
+  - key: wikidata:Q6922311
+    why: >-
+      Mount Mullen (2,400 m) was drawn at GeoNames' point, 4.0 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 1,553 m at GeoNames' point, 2,467 m at Wikidata's point. Wikidata's point
+      lies on a top 914 m higher, 67 m from the stated height (rule: on a top, 100 m or more higher, nearer
+      the height; stage 2). English Wikipedia gives the same point.
+  - key: wikidata:Q12716966
+    why: >-
+      Mount Allen (3,248 m and 3,430 m) was drawn at GeoNames' point, 3.0 km from Wikidata's point. Copernicus
+      GLO-30, highest cell within 400 m: 2,346 m at GeoNames' point, 3,224 m at Wikidata's point. The stated
+      height fits there (within 60 m), not at GeoNames' point. English Wikipedia gives the same point.
+  - key: wikidata:Q21477043
+    why: >-
+      Collins Ridge (no stated height): the slope rule. GeoNames' point is rounded to whole minutes and lies
+      on a slope (Copernicus GLO-30: 672 m, rising to 826 m at 400 m); Wikidata's point, 1.1 km away, is on a
+      top (971 m within 400 m).
+  - key: wikidata:Q21476989
+    why: >-
+      Mount Cooper (530 m) was drawn at GeoNames' point, 1.9 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 452 m at GeoNames' point, 586 m at Wikidata's point. The stated height fits
+      there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q5398838
+    why: >-
+      Espenschied Nunatak (500 m) was drawn at GeoNames' point, 8.1 km from Wikidata's point. Copernicus
+      GLO-30, highest cell within 400 m: 290 m at GeoNames' point, 461 m at Wikidata's point. The stated
+      height fits there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q6919441
+    why: >-
+      Mount Argus (1,220 m) was drawn at GeoNames' point, 2.9 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 1,149 m at GeoNames' point, 1,169 m at Wikidata's point (1,035 m at the point
+      itself). The stated height fits there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q6803195
+    why: >-
+      Mount Avers (939 m) was drawn at GeoNames' point, 2.6 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 1,074 m at GeoNames' point, 983 m at Wikidata's point. The stated height fits
+      there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q6485607
+    why: >-
+      Lang Nunatak (2,300 m) was drawn at GeoNames' point, 14.7 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 2,159 m at GeoNames' point, 2,261 m at Wikidata's point. The stated height
+      fits there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q6773723
+    why: >-
+      Marshall Nunatak (1,000 m) was drawn at GeoNames' point, 3.4 km from Wikidata's point. Copernicus
+      GLO-30, highest cell within 400 m: 918 m at GeoNames' point, 995 m at Wikidata's point. The stated
+      height fits there (within 60 m), not at GeoNames' point.
+  - key: wikidata:Q6913544
+    why: >-
+      Morrill Peak (550 m) was drawn at GeoNames' point, 4.7 km from Wikidata's point. Copernicus GLO-30,
+      highest cell within 400 m: 473 m at GeoNames' point, 609 m at Wikidata's point (485 m at the point
+      itself). The stated height fits there (within 60 m), not at GeoNames' point. English Wikipedia gives the
+      same point.
+  - key: wikidata:Q6721918
+    why: >-
+      MacGregor Peaks (Livingston Island, 340 m): GeoNames' point lies 108 m from Castellvi Peak's record, on
+      Castellvi Peak's top (Copernicus GLO-30: 279 m within 400 m, 18 m from Castellvi Peak's point); English
+      Wikipedia: Castellvi Peak is "800 m northeast of MacGregor Peaks". Wikidata's point, 630 m south-west,
+      is on a top of its own (279 m within 400 m). Drawn there.
+  - key: geonames:6624135
+    why: >-
+      Toney Mountain, merged with Richmond Peak, its summit (above): drawn at Richmond Peak's record.
+  - key: geonames:6637562
+    why: >-
+      Mount Hampton, merged with Marks Peak, its main summit (above): drawn at Marks Peak's record.
+  - key: geonames:6626105
+    why: >-
+      Stonethrow Ridge, its two GeoNames records merged (above): drawn at the first, whose 400 m disc holds
+      the higher top.
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
@@ -39274,6 +39550,12 @@ name:
     name: "Vetter Peak"
     why: >-
       Xhlawit and Vetter Peak, merged: shown under its English name (owner's decision, 2026-10-15).
+  # Antarctica, west sector (ADR 0016, stage 2)
+  - key: geonames:6626105
+    name: "Stonethrow Ridge"
+    why: >-
+      The ridge's English name (GeoNames' name for both records; English Wikipedia), not "Mount Beazley", the
+      item's label, which is the Spanish "Monte Beazley" and also the name of another mountain.
 
 show_height:
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
