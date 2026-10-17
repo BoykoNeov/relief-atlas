@@ -482,6 +482,244 @@ drop:
       cleared in docs/licensing.md gives its place, and no location is estimated. Owner's decision
       (2026-10-16): not drawn; leaving it with a note was the other option.
     checked: 2026-10-16
+  # Antarctica (ADR 0016, stage 3). Items that are not plains, plateaus or deserts, each by what its own
+  # Wikipedia article calls it (the rule of the towns, the mine and the neighbourhoods of ADR 0012 stage 5
+  # and ADR 0014 stage 6; mountains never come from here, ADR 0008). Most are items a bot made from
+  # GeoNames, which files every named feature of Antarctica it has under PLAT (plateau), beaches and
+  # hills included, and which Wikidata then classed as plains.
+  # Sixteen beaches and a point of Cape Shirreff, Livingston Island (60.77-60.80 W, 62.45-62.47 S),
+  # named by Chile's 45th Antarctic expedition: GeoNames spells each "<name>, Playa" ("playa" is Spanish
+  # for beach).
+  - wikidata: Q21476053
+    name: Playa Alcázar
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629601), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476049
+    name: Playa Angosta
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629606), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476044
+    name: Playa Aranda
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629612), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476041
+    name: Playa Bahamonde
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629615), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476040
+    name: Playa Ballena Norte
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629616), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476039
+    name: Playa Ballena Sur
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629617), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476508
+    name: Playa Cachorros
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629624), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476034
+    name: Playa Chica
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629627), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476030
+    name: Playa Chungungo
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629631), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476028
+    name: Playa Copihue
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629634), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476025
+    name: Playa Daniel
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629639), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476024
+    name: Playa Del Canal
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629640), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476022
+    name: Playa Del Lobero
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629642), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476020
+    name: Playa Del Plástico
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629644), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476009
+    name: Playa El Módulo
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629656), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476008
+    name: Playa El Remanso
+    why: >
+      A beach on Cape Shirreff, Livingston Island (German Wikipedia: "ein Strand"; GeoNames
+      6629657), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476021
+    name: Punta Del Medio
+    why: >
+      A point (cape) on Cape Shirreff, Livingston Island (German Wikipedia: "eine Landspitze";
+      GeoNames 6629643 "Del Medio, Punta"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q2913029
+    name: Koke Strand
+    why: >
+      A beach in Fukuro Cove, Langhovde Hills, Prince Harald Coast (German Wikipedia: "ein
+      Strand", Japanese Koke-daira, "moss beach"; Wikidata: beach and plain), not a plain. English
+      Wikipedia's link goes to the Langhovde Hills.
+    checked: 2026-10-17
+  - wikidata: Q2563675
+    name: Skarvsnes Foreland
+    why: >
+      A headland in Lützow-Holm Bay (English Wikipedia: "an extensive foreland surmounted by bare
+      rock peaks"; German: "eine ausladende Landspitze oder Halbinsel"; Wikidata: headland and
+      plain). A peninsula is not a plain (as the Iberian Peninsula above).
+    checked: 2026-10-17
+  - wikidata: Q21474658
+    name: West Foreland
+    why: >
+      An ice-free headland at the west end of King George Island (German Wikipedia: "ein eisfreier
+      Landvorsprung"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q15223503
+    name: Heirtzler Ice Piedmont
+    why: >
+      A piedmont glacier on the Black Coast, Palmer Land (German Wikipedia: "Vorlandgletscher", 11
+      km; GeoNames 6639330, class H, ice), not a plateau. Glaciers are not drawn as features (ADR
+      0016, not done).
+    checked: 2026-10-17
+  - wikidata: Q21471669
+    name: Pingding Shan
+    why: >
+      A small columnar hill with a flattened top on King George Island (German Wikipedia: "ein
+      kleiner, säulenartiger Hügel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21471843
+    name: Pazifikblick
+    why: >
+      A hill of 862 m on the Oates Coast (German Wikipedia: "ein 862 m hoher Hügel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21472587
+    name: Sansyoku Dai
+    why: >
+      A flat-topped hill on the Prince Olav Coast (German Wikipedia: "ein Hügel mit abgeflachtem
+      Gipfel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21472726
+    name: Berrheia
+    why: >
+      A summit of the Balchenfjella, Sør Rondane (German Wikipedia: "ein Berggipfel"), not a
+      plain.
+    checked: 2026-10-17
+  - wikidata: Q21474899
+    name: Veteheia
+    why: >
+      A rocky mountain in the Schirmacher Oasis (German Wikipedia: "ein unvereister, felsiger
+      Berg"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21486866
+    name: Gropeheia
+    why: >
+      A mountain of the Sør Rondane (German Wikipedia: "ein Berg"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21479538
+    name: Starheimtind
+    why: >
+      A nunatak of 1,278 m in the Lingetoppane (German Wikipedia: "ein 1278 m hoher Nunatak";
+      Norwegian tind, peak), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21472897
+    name: Sundsvassheia
+    why: >
+      A ridge at the centre of the Schirmacher Oasis (German Wikipedia: "ein Höhenzug"), not a
+      plain.
+    checked: 2026-10-17
+  - wikidata: Q21474429
+    name: Xinghu Taidi
+    why: >
+      A table-shaped hill of 53 m in the Larsemann Hills (German Wikipedia: "ein 53 m hoher,
+      tafelbergartiger Hügel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21474468
+    name: Xi Pingtai
+    why: >
+      A platform-like hill in the Larsemann Hills (German Wikipedia: "ein plattformartiger
+      Hügel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21474431
+    name: Xi'nan Gaodi
+    why: >
+      A platform-like rise of 30 m in the Larsemann Hills (German Wikipedia: "eine 30 m hohe,
+      plattformartige Anhöhe"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21477408
+    name: Butuzô Daira
+    why: >
+      A flat-topped hill of the Balchenfjella, Sør Rondane (German Wikipedia, under its Norwegian
+      name Butuzoflya: "ein Hügel mit abgeflachtem Gipfel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21475631
+    name: Cross Mesa
+    why: >
+      A hill of 40 m on the Fildes Peninsula, King George Island (German Wikipedia: "ein 40 m
+      hoher und bewachsener Hügel mit abgeflachtem Gipfel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21477085
+    name: Clearwater Mesa
+    why: >
+      A flat-topped hill on James Ross Island (German Wikipedia: "ein Hügel mit abgeflachtem
+      Gipfel"), not a plain.
+    checked: 2026-10-17
+  - wikidata: Q21489948
+    name: Woodman Highlands
+    why: >
+      A mountain area of the Nordenskjöld Coast rising to 1,425 m, with Mount Tucker, Mount
+      Brading and Downham Peak (German Wikipedia: "eine bis zu 1425 m hohe Gebirgsregion"), not a
+      plain.
+    checked: 2026-10-17
+  - wikidata: Q16867189
+    name: Sostra Heights
+    why: >
+      Mountain heights of the Sentinel Range rising to 2,352 m at Mount Malone, 22 by 16.5 km
+      (English Wikipedia), not a plateau.
+    checked: 2026-10-17
+  - wikidata: Q5395951
+    name: Erul Heights
+    why: >
+      Mountain heights on Trinity Peninsula rising to 1,083 m at Gigen Peak (English Wikipedia;
+      Wikidata's description: "mountains in Antarctica"), not a plateau.
+    checked: 2026-10-17
 
 
 type:
@@ -853,6 +1091,233 @@ type:
       An underground water basin (an aquifer), not a landform: its outline shows where the water lies
       beneath the surface.
     checked: 2026-10-16
+  # Antarctica (ADR 0016, stage 3). Plateaus that Wikidata classes as plains (as the Fish Lake Hightop
+  # in North America): only where the name and the item's own article both say plateau or table-land.
+  # Items named Flat, Terrace, -sletta or -flya stay plains as Wikidata classes them, even where the
+  # German article calls them a Hochebene (as Knobs Flat in Oceania).
+  - wikidata: Q14864340
+    name: Edward VIII Plateau
+    type: plateau
+    why: >
+      A dome-shaped, ice-covered upland between Magnet Bay and Edward VIII Bay (English Wikipedia;
+      first named Gulfplataet, "the gulf plateau"); Wikidata classes it as a plain and a
+      peninsula.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21474294
+    name: Boucot Plateau
+    type: plateau
+    why: >
+      German Wikipedia: "ein kleines und vereistes Hochplateau" in the Geologists Range.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21475732
+    name: Bordogna Plateau
+    type: plateau
+    why: >
+      German Wikipedia: a triangular plateau of 72 km², 3,000 to 4,000 m high, in the Holland
+      Range.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q4828398
+    name: Avery Plateau
+    type: plateau
+    why: >
+      English Wikipedia: "an ice-covered plateau, about 40 miles long and rising to about 2,000
+      metres" in Graham Land.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21488530
+    name: Joerg Plateau
+    type: plateau
+    why: >
+      German Wikipedia: "eine Hochebene" on the Orville Coast.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21489776
+    name: Law Plateau
+    type: plateau
+    why: >
+      German Wikipedia: an icy "Hochebene" about 1,100 m high east of the Mawson Escarpment.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476138
+    name: Rosemary Plateau
+    type: plateau
+    why: >
+      German Wikipedia: "ein bis zu 1728 m hohes Plateau" on the south side of the Mackay Glacier.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21485283
+    name: Plateau Fritz Loewe
+    type: plateau
+    why: >
+      German Wikipedia: a "Hochebene" up to 800 m in Adélie Land, part of the ice sheet; GeoNames
+      6633485 "Fritz Loewe, Plateau".
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21477604
+    name: Plateau des Djinns
+    type: plateau
+    why: >
+      German Wikipedia: "ein 50 m hohes und vergletschertes Plateau" on the Adélie Coast.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q7227396
+    name: Pomona Plateau
+    type: plateau
+    why: >
+      English Wikipedia: "an ice-covered plateau, over 300 metres" on Coronation Island.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q6485436
+    name: Lane Plateau
+    type: plateau
+    why: >
+      German Wikipedia: a flat, icy "Hochebene" 18 by 4 km at 3,000 m in the Hughes Range.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q25379999
+    name: Saratoga Table
+    type: plateau
+    why: >
+      English Wikipedia: "a high, flat, snow-covered plateau" in the Forrestal Range; Wikidata
+      classes it as a plain and a mountain.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q25380001
+    name: Lexington Table
+    type: plateau
+    why: >
+      English Wikipedia: "a high, flat, snow-covered plateau" in the Forrestal Range; Wikidata
+      classes it as a mountain and a plain.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q6121709
+    name: Jaeger Table
+    type: plateau
+    why: >
+      English Wikipedia: "the ice-covered summit plateau of Dufek Massif".
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21476466
+    name: Buckeye Table
+    type: plateau
+    why: >
+      German Wikipedia: a snow-covered "Hochebene" 20 km long in the Ohio Range, rising to the
+      Polar Plateau in the south.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q4364592
+    name: Korotkevicha plato
+    type: plateau
+    why: >
+      German Wikipedia: "eine Hochebene des Eisschilds" (Russian Plato Korotkevicha), south of
+      Mirny.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21489344
+    name: Marinerplateau
+    type: plateau
+    why: >
+      German Wikipedia: "eine Hochebene der Mountaineer Range".
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21489587
+    name: Loesenerplatte
+    type: plateau
+    why: >
+      German Wikipedia: "ein Plateau" in the Mühlig-Hofmann Mountains.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21489833
+    name: Lange Platform
+    type: plateau
+    why: >
+      German Wikipedia: "eine Hochebene" in Fimbulheimen.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q5367498
+    name: Else Platform
+    type: plateau
+    why: >
+      English Wikipedia: "an elevated, flat-topped mass of rock"; German: "Die Hochebene liegt am
+      nördlichen Ende der Jetty-Halbinsel"; Wikidata classes it as a rock formation and a plain.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21471826
+    name: Beibu Taidi
+    type: plateau
+    why: >
+      German Wikipedia: "eine im Mittel 120 m hohe Hochebene" on the Fildes Peninsula; its Chinese
+      name means "north plateau".
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q7713264
+    name: The Altiplano
+    type: plateau
+    why: >
+      German Wikipedia: "eine kleine, 550 m hoch gelegene Hochebene" in the Denton Hills, named
+      after the Andean Altiplano.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q7734883
+    name: The Fortress
+    type: plateau
+    why: >
+      German Wikipedia: "ein 300 m hoch gelegenes Plateau aus Sandstein"; Wikidata classes it as a
+      geographical feature and a plain.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21486774
+    name: Hala
+    type: plateau
+    why: >
+      English Wikipedia: "a plateau on the King George Island".
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q21474252
+    name: Heirtzler Highland
+    type: plateau
+    why: >
+      German Wikipedia: "ein bis zu 500 m hohes Hochland" on the Black Coast (as the American
+      Highland, a plateau); Wikidata classes it as a hillock and a plain.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-17
+  - wikidata: Q15262348
+    name: Nils Plain
+    type: plain
+    why: >
+      English Wikipedia: "an ice plain of about 25 nautical miles extent" north of Mount Roer,
+      Sverdrup Mountains; Wikidata classes it as a plateau.
+    public_note: >-
+      Shown as a plain: Wikidata classes it as a plateau.
+    checked: 2026-10-17
 
 
 same:
@@ -1447,6 +1912,21 @@ name:
       or its floodout (German, Spanish, Portuguese, Arabic), not the marsh; it is linked to the Fortescue
       Marshes (Q24185321, the `wikidata` entry above), whose labels are used instead.
     checked: 2026-10-16
+  # Antarctica (ADR 0016, stage 3).
+  - wikidata: Q21490401
+    name: Mizuho Plateau
+    why: >
+      Wikidata's English label is the Japanese name, "Mizuho Kôgen". English Wikipedia's title,
+      GeoNames 6638236's alternate name and the French label ("Plateau Mizuho") give Mizuho
+      Plateau.
+    checked: 2026-10-17
+  - wikidata: Q21485283
+    name: Plateau Fritz Loewe
+    why: >
+      Wikidata's English label, "Fritz Loewe", leaves out the landform. French scientists named it
+      Plateau Fritz Loewe in 1977 (German Wikipedia; GeoNames 6633485 "Fritz Loewe, Plateau", in
+      its inverted form), as the Plateau des Djinns nearby.
+    checked: 2026-10-17
 
 
 coord:
@@ -1464,6 +1944,21 @@ coord:
       Wikidata places this desert at the Kumtag dunes by Shanshan, 400 km to the north-west; the label
       uses GeoNames' location (GeoNames 1280798).
     checked: 2026-09-29
+  # Antarctica (ADR 0016, stage 3).
+  - wikidata: Q5367498
+    name: Else Platform
+    coord: [68.75806, -70.39389]
+    why: >
+      Wikidata's point (66.8 E, 70.367 S) is English Wikipedia's figure (70°22′S 66°48′E), so the
+      two are one source; it lies in the Aramis Range, about 73 km west. The same article and
+      German Wikipedia put the platform "at the north end of Jetty Peninsula", which GeoNames
+      (6635668) places at 68.78 E, 70.65 S. GeoNames 6632703 (Else Platform) gives 68.758 E,
+      70.394 S, at the peninsula's north end. The coordinate is GeoNames' (CC BY 4.0,
+      docs/licensing.md).
+    public_note: >-
+      Wikidata places it 73 km to the west, in the Aramis Range; the label uses GeoNames' location
+      at the north end of Jetty Peninsula (GeoNames 6632703).
+    checked: 2026-10-17
 
 hide_fact:
   # South America (ADR 0012, stage 6).
