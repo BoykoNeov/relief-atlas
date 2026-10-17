@@ -23557,11 +23557,12 @@ not_same_peak:
   - keys: [wikidata:Q3328243, wikidata:Q12397465]
     why: >-
       Trevinca (2,127 m) and Peña Trevinca Norte (Q12397465, 2,041 m, labelled only in Spanish), 1.7 km
-      apart: two summits, the second named for the first with a qualifier (Norte), each on a top of its
-      own stated height (Copernicus GLO-30: 2,118 m at Trevinca's drawn point, 2,040 m within 400 m of
-      Norte's point; the col between them about 2,030 m). The `same_peak` entry for Trevinca (Europe,
-      stage 2) joined them because the ID file could not split one feature then; ADR 0011 stage 3's
-      `<source>_apart` now can, and stage 10 split such qualifier joins. Trevinca keeps its ID; Peña
+      apart: two summits, the second named for the first with a qualifier (Norte), as stage 10's qualifier
+      splits (ADR 0011), with a Wikidata item of its own whose height Copernicus GLO-30 matches (2,040 m
+      within 400 m of its point; 2,118 m at Trevinca's drawn point). Norte stands only about 10 m above
+      the col between them (about 2,030 m), so it is the qualified name and its own item, not its
+      prominence, that make it a summit of its own. The stage-2 `same_peak` entry for Trevinca still
+      lists it (written when the ID file could not split a feature); this entry overrides that link. Trevinca keeps its ID; Peña
       Trevinca Norte becomes a peak of its own (ADR 0011, stage 2's open item).
   - keys: [wikidata:Q7994583, wikidata:Q7994585, wikidata:Q8537506]
     why: >-
