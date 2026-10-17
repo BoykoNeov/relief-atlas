@@ -725,9 +725,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
       clearTimeout(resized);
       resized = setTimeout(storeFits, 300);
     });
-    map.on("styleimagemissing", (e) => {
-      if (e.id === "peak") map.addImage("peak", peakIcon(), { pixelRatio: 2 });
-    });
+    // The peak triangle is added before any tile asks for it. Added only when MapLibre found it missing
+    // (styleimagemissing), it came too late for the tiles that asked, and MapLibre warned on every map.
+    map.addImage("peak", peakIcon(), { pixelRatio: 2 });
     let step = -1;
     const thin = () => {
       const z = Math.floor(detail() * 2) / 2;
