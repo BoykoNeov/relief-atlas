@@ -6,7 +6,7 @@
 // for a region with focus land, the land around it from pipeline/features/focus.py (land.geojson,
 // neighbours.geojson).
 
-import type { FeatureCollection, Geometry } from "geojson";
+import type { Feature as GeoFeature, FeatureCollection, Geometry, MultiLineString, Position } from "geojson";
 
 export type Bbox = [number, number, number, number]; // west, south, east, north
 
@@ -189,6 +189,10 @@ export interface Region {
   index: RegionIndex;
   byId: Map<string, Feature>;
   outlines: FeatureCollection;
+  /** Range outlines cut at the 180th meridian (Chukotka's on the Asia map, the Transantarctic and Queen Maud
+   * Mountains on Antarctica's), as lines without the cut edges, for the outline layers; those outlines are
+   * marked `cut` in `outlines` (see cutEdges). */
+  rangeEdges: FeatureCollection;
   /** Extent of every range outline and river line, by ID. */
   bounds: Map<string, Bbox>;
   /** On a map round the pole (Antarctica, ADR 0016), where a longitude-latitude extent says little: the
@@ -229,6 +233,7 @@ export async function loadRegion(region: string): Promise<Region> {
     fetchOptional<FeatureCollection>(`/${region}/neighbours.geojson`),
   ]);
   const byId = new Map(index.features.map((f) => [f.id, f]));
+  const rangeEdges = cutEdges(outlines);
   const wrap = crossesAntimeridian(index.bbox);
   const bounds = new Map<string, Bbox>();
   for (const f of outlines.features) {
@@ -277,7 +282,7 @@ export async function loadRegion(region: string): Promise<Region> {
     if (caps && capParts?.length && !caps.has(f.id)) caps.set(f.id, mergeCaps(capParts));
   }
   return {
-    index, byId, outlines, bounds, caps, peaks, peakById, peakPointById, peakPoints, rivers, riverById, riverLines,
+    index, byId, outlines, rangeEdges, bounds, caps, peaks, peakById, peakPointById, peakPoints, rivers, riverById, riverLines,
     terrain, terrainById, terrainByRange, terrainOutlines, land, neighbours,
   };
 }
@@ -342,6 +347,74 @@ export function crossesAntimeridian(bbox: Bbox): boolean {
 export function frameBounds(b: Bbox): Bbox {
   const cut = (b[2] - b[0] - 179) / 2;
   return cut > 0 ? [b[0] + cut, b[1], b[2] - cut, b[3]] : b;
+}
+
+/** A ring's edge along the 180th meridian: both ends on it, on the same side. */
+const onAntimeridian = (a: Position, b: Position) => Math.abs(a[0]) === 180 && a[0] === b[0];
+
+type Span = [number, number]; // south, north
+
+/** What is left of a stretch of latitudes once `cuts` are taken out of it. */
+function spanMinus(span: Span, cuts: Span[]): Span[] {
+  let left: Span[] = [span];
+  for (const [s, n] of cuts) {
+    left = left.flatMap(([a, b]): Span[] => (n <= a || s >= b ? [[a, b]] : [
+      ...(s > a ? [[a, s] as Span] : []),
+      ...(n < b ? [[n, b] as Span] : []),
+    ]));
+  }
+  return left;
+}
+
+/** The outlines that touch the 180th meridian, as lines without their cut edges. GeoJSON cuts a range
+ * across the meridian into pieces on either side; their outlines, stroked whole, drew a line where the
+ * pieces meet. An edge on the meridian is dropped where the other side has one at the same latitudes;
+ * where it has none, it is the outline's real edge and stays (the Transantarctic Mountains' pieces
+ * meet the meridian over different stretches). Each such outline is marked `cut: true`, so the outline
+ * layers skip it and stroke these lines instead (MapView). Only those few are copied: a second copy of
+ * every outline would be indexed again by MapLibre (Asia's is 1.9 MB). */
+function cutEdges(outlines: FeatureCollection): FeatureCollection {
+  const features: GeoFeature<MultiLineString>[] = [];
+  for (const f of outlines.features) {
+    const g = f.geometry;
+    if (g.type !== "Polygon" && g.type !== "MultiPolygon") continue;
+    const rings = g.type === "Polygon" ? g.coordinates : g.coordinates.flat();
+    if (!rings.some((r) => r.some(([lon]) => Math.abs(lon) === 180))) continue;
+    // The edges on the meridian, by side, as stretches of latitude; and where both sides have one.
+    const sides = new Map<number, Span[]>([[180, []], [-180, []]]);
+    for (const ring of rings) {
+      ring.forEach((p, i) => {
+        const q = ring[i + 1];
+        if (q && onAntimeridian(p, q)) sides.get(p[0])!.push([Math.min(p[1], q[1]), Math.max(p[1], q[1])]);
+      });
+    }
+    const shared = sides.get(180)!.flatMap(([s1, n1]) => sides.get(-180)!.flatMap(([s2, n2]): Span[] =>
+      Math.max(s1, s2) < Math.min(n1, n2) ? [[Math.max(s1, s2), Math.min(n1, n2)]] : []));
+    const lines: Position[][] = [];
+    for (const closed of rings) {
+      // Start the ring just after an edge on the meridian, so no line is broken elsewhere.
+      const ring = closed.slice(0, -1);
+      const k = ring.findIndex((p, i) => onAntimeridian(p, ring[(i + 1) % ring.length]));
+      const from = k < 0 ? 0 : (k + 1) % ring.length;
+      const walk = [...ring.slice(from), ...ring.slice(0, from), ring[from]];
+      let run: Position[] = [walk[0]];
+      for (let i = 1; i < walk.length; i++) {
+        const [a, b] = [walk[i - 1], walk[i]];
+        if (onAntimeridian(a, b)) {
+          if (run.length > 1) lines.push(run);
+          run = [b];
+          const kept = spanMinus([Math.min(a[1], b[1]), Math.max(a[1], b[1])], shared);
+          for (const [s, n] of kept) lines.push([[a[0], s], [a[0], n]]);
+        } else {
+          run.push(b);
+        }
+      }
+      if (run.length > 1) lines.push(run);
+    }
+    f.properties = { ...f.properties, cut: true };
+    features.push({ type: "Feature", geometry: { type: "MultiLineString", coordinates: lines }, properties: { id: f.properties.id } });
+  }
+  return { type: "FeatureCollection", features };
 }
 
 /** Extent of a geometry. With `wrap` (a region crossing the 180th meridian), longitudes west of 0

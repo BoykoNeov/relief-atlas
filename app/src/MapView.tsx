@@ -161,6 +161,9 @@ export interface QuizMarks {
 }
 
 const idIn = (ids: string[]): FilterSpecification => ["in", ["get", "id"], ["literal", ids]];
+/** Outlines among `ids` not cut at the 180th meridian (Region.rangeEdges strokes those). */
+const uncut = (ids: string[]): FilterSpecification =>
+  ["all", ["in", ["get", "id"], ["literal", ids]], ["!=", ["get", "cut"], true]];
 
 function style(region: Region): StyleSpecification {
   const id = region.index.region;
@@ -187,6 +190,7 @@ function style(region: Region): StyleSpecification {
       // 512 px images on the 256 px grid (pipeline/raster/basemap.yaml): tileSize must be 256.
       basemap: { type: "raster", url: `pmtiles://${location.origin}/${id}/basemap.pmtiles`, tileSize: 256 },
       ranges: { type: "geojson", data: region.outlines },
+      "range-edges": { type: "geojson", data: region.rangeEdges },
       peaks: { type: "geojson", data: region.peakPoints },
       rivers: { type: "geojson", data: region.riverLines },
       terrain: { type: "geojson", data: region.terrainOutlines },
@@ -222,11 +226,23 @@ function style(region: Region): StyleSpecification {
       },
       // Parents equal the union of their children, so only the current level is drawn and hit-tested.
       // Colours are chosen by the pipeline (pipeline/features/display.py).
-      { id: "ranges-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": ["get", "fill"], "fill-opacity": FILL_OPACITY } },
+      // Fills are not antialiased: at the 180th meridian the antialiased edges of a range's two pieces
+      // overlapped in a thin line of double colour. The outline drawn over every edge hides the steps.
+      {
+        id: "ranges-fill",
+        type: "fill",
+        source: "ranges",
+        filter: idIn([]),
+        paint: { "fill-color": ["get", "fill"], "fill-opacity": FILL_OPACITY, "fill-antialias": false },
+      },
       { id: "ranges-hit", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": OUTLINE, "fill-opacity": 0 } },
-      { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)" } },
+      { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)", "fill-antialias": false } },
+      // An outline cut at the 180th meridian is stroked from its edges without the cut (Region.rangeEdges),
+      // else a line is drawn where its two pieces meet.
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
+      { id: "ranges-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
+      { id: "selected-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
       { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3 } },
       { id: "quiz-right-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.3 } },
       { id: "quiz-wrong-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_WRONG, "line-width": 2.6 } },
@@ -817,9 +833,11 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     map.setFilter("terrain-selected-fill", idIn(outlined));
     map.setFilter("terrain-selected-edge", idIn(outlined));
     map.setFilter("ranges-hit", idIn(shown));
-    map.setFilter("ranges-line", idIn(shown));
+    map.setFilter("ranges-line", uncut(shown));
+    map.setFilter("ranges-cut-line", idIn(shown));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
-    map.setFilter("selected-line", idIn(leaf));
+    map.setFilter("selected-line", uncut(leaf));
+    map.setFilter("selected-cut-line", idIn(leaf));
     map.setFilter("ranges-fill", idIn(colour || quizOn ? shown : []));
     const opacity: ExpressionSpecification | number = quizOn ? QUIZ_FILL : leaf.length
       ? ["case", ["==", ["get", "id"], selected], FILL_SELECTED, FILL_FADED]
