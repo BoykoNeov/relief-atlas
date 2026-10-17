@@ -1464,6 +1464,25 @@ coord:
       Wikidata places this desert at the Kumtag dunes by Shanshan, 400 km to the north-west; the label
       uses GeoNames' location (GeoNames 1280798).
     checked: 2026-09-29
+  # Europe and the Americas clean-up (2026-10-17)
+  - wikidata: Q22643081
+    name: Llano de la Paciencia
+    coord: [-68.54701, -23.31637]
+    why: >
+      GeoNames has two plains of this name 120 km apart: 3877817 (69.66 W, 22.78 S), south-west of
+      Calama, at which Wikidata's point (69.69 W, 22.79 S) lies, and 3877816 (68.55 W, 23.32 S), in the
+      Salar de Atacama's basin. The item's only real article, Spanish Wikipedia's, describes the second:
+      it "se extiende entre las cordilleras de la Sal y Domeyko", "dentro de la misma cuenca endorreica del
+      Salar de Atacama", and its map caption names "otro llano del mismo nombre al suroeste de Calama"
+      (the article's own coordinate is that other one's, copied from Wikidata). Copernicus GLO-30 reads
+      2,323 m at GeoNames 3877816 (the article: 2,427 m) and 1,476 m at Wikidata's point. As the Kumtag
+      Desert, the label goes to GeoNames' point (CC BY 4.0, docs/licensing.md). ADR 0012, stage 5's
+      seen item.
+    public_note: >
+      Wikidata places this plain at another Llano de la Paciencia, south-west of Calama; the label uses
+      GeoNames' location in the Salar de Atacama's basin (GeoNames 3877816), which the Spanish Wikipedia
+      article describes.
+    checked: 2026-10-17
 
 hide_fact:
   # South America (ADR 0012, stage 6).
@@ -1591,6 +1610,30 @@ hide_fact:
       Wikidata's elevation, 2,650 m, is that of Mount Sisa, a peak on the plateau's northern edge, so it
       is not shown.
     checked: 2026-10-16
+  # Europe and the Americas clean-up (2026-10-17)
+  - wikidata: Q22643081
+    name: Llano de la Paciencia
+    hide: {elevation_m: [1479]}
+    why: >
+      Wikidata's elevation, 1,479 m, is that of the other Llano de la Paciencia, south-west of Calama, at
+      whose point the item lies (Copernicus GLO-30: 1,476 m there); the plain the item's article describes,
+      in the Salar de Atacama's basin, lies at about 2,300 to 2,400 m (Copernicus 2,323 m at GeoNames
+      3877816; Spanish Wikipedia 2,427 m). See its `coord` entry. Owner's rule (ADR 0012, stage 6): wrong
+      stated values are hidden.
+    public_note: >
+      Wikidata's elevation, 1,479 m, is that of another plain of the same name south-west of Calama, so it
+      is not shown.
+    checked: 2026-10-17
+  - wikidata: Q47484585
+    name: Montagne de Suerme
+    hide: {area_km2: [0]}
+    why: >
+      Wikidata's only area, 38.27 ha (0.383 km², shown rounded as 0 km²), is that of a protected area on
+      the plateau (the item is classed both protected area and plateau), not the plateau's. As
+      Kroppefjäll's parts (ADR 0011, stage 8), it is not shown. ADR 0011, stage 8's seen item.
+    public_note: >
+      Wikidata's only area, 38 hectares, is a protected area's on the plateau, so it is not shown.
+    checked: 2026-10-17
 
 
 add:

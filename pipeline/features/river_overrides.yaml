@@ -6710,6 +6710,24 @@ split:
       line). Natural Earth's Mackenzie line (472 km; Wikidata 275 km) runs on 221 km south up the Comet to
       the Carnarvon Range; that stretch is the Comet River's (Q911313, 8 sitelinks, mouth the Mackenzie).
     checked: 2026-10-15
+  # Europe and the Americas clean-up (2026-10-17)
+  - ne_id: 1159121893
+    name: "Huertas (Natural Earth's Huallaga above Ambo)"
+    at: [-76.204167, -10.125833]  # Wikidata's Huertas point (Q35387154, at its mouth on the Huallaga; GeoNames 6669646 the same)
+    piece: [-76.59434, -10.57]    # the line's own upper end
+    wikidata: Q35387154
+    rank: 9
+    why: >
+      ADR 0012, stage 3's seen item ("the Huallaga's head runs up a headstream"). Natural Earth's Huallaga
+      line starts at 76.59 W, 10.57 S, 40 km west of Wikidata's Huallaga source point (76.17 W, 10.65 S),
+      and runs 68 km north-east down to Ambo. HydroRIVERS' path down from the source point meets the line
+      only at Ambo (76.194 W, 10.144 S), 2.3 km from Wikidata's and GeoNames' mouth point of the Huertas
+      (Q35387154, labelled Río Huertas, 2 sitelinks, mouth the Huallaga), which lies 0.4 km from the line.
+      Above it the line is the Huertas valley: GeoNames' Río Chaupihuaranga (6669679), a stream of its
+      head, lies 1.0 km from the piece. The piece goes to the Huertas, as the Salado's head went to the
+      Arias in stage 3; it is a side river, so it takes rank 9, not the Huallaga's 7. The Huallaga's own
+      top (about 50 km from its source to Ambo) is not drawn: Natural Earth has no line for it.
+    checked: 2026-10-17
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)

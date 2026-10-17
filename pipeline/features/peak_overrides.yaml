@@ -23553,6 +23553,28 @@ not_same_peak:
       (higher and lower, front and rear, east and west...): two summits, each with its own record (ADR
       0011 stage 2).
 
+  # Europe and the Americas clean-up (2026-10-17)
+  - keys: [wikidata:Q3328243, wikidata:Q12397465]
+    why: >-
+      Trevinca (2,127 m) and Peña Trevinca Norte (Q12397465, 2,041 m, labelled only in Spanish), 1.7 km
+      apart: two summits, the second named for the first with a qualifier (Norte), each on a top of its
+      own stated height (Copernicus GLO-30: 2,118 m at Trevinca's drawn point, 2,040 m within 400 m of
+      Norte's point; the col between them about 2,030 m). The `same_peak` entry for Trevinca (Europe,
+      stage 2) joined them because the ID file could not split one feature then; ADR 0011 stage 3's
+      `<source>_apart` now can, and stage 10 split such qualifier joins. Trevinca keeps its ID; Peña
+      Trevinca Norte becomes a peak of its own (ADR 0011, stage 2's open item).
+  - keys: [wikidata:Q7994583, wikidata:Q7994585, wikidata:Q8537506]
+    why: >-
+      White Cloud Peak 6 (3,126 m), White Cloud Peak 7 (Q7994585, 3,285 m, 1.0 km south-west) and White
+      Cloud Peak 5 (Q8537506, 3,230 m, 1.0 km north-west), three Wikidata items of the White Cloud
+      Mountains (Idaho) with no GeoNames record, which the name rule joined into one peak because their
+      names differ only by a number. Three tops (Copernicus GLO-30 within 300 m: 3,116, 3,276 and 3,180 m;
+      cols 2,945 m between 6 and 7 and 3,027 m between 6 and 5): numbered summits are kept apart as
+      qualified names are (ADR 0011, stage 10). Peak 6 keeps the ID (ADR 0014, stage 12's seen item).
+  - keys: [wikidata:Q7994585, wikidata:Q8537506]
+    why: >-
+      White Cloud Peak 7 and White Cloud Peak 5, 1.5 km apart: see the entry above.
+
 # Peaks drawn at another of their records than GeoNames' (ADR 0011, stage 3): where GeoNames' point is
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
@@ -39275,6 +39297,302 @@ name:
     why: >-
       Xhlawit and Vetter Peak, merged: shown under its English name (owner's decision, 2026-10-15).
 
+  # Europe and the Americas clean-up (2026-10-17)
+  - key: geonames:254650
+    name: "Profitis Ilias"
+    why: >-
+      Europe: Wikidata's label (Q15104260) carries a disambiguator, "Profitis Ilias, Thira"; GeoNames' name (254650) gives
+      "Profitis Ilias", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:261361
+    name: "Kalon Oros"
+    why: >-
+      Europe: Wikidata's label (Q6354242) carries a disambiguator, "Kalon Oros, Cephalonia"; a GeoNames alternate name (261361) gives
+      "Kalon Oros", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:12902729
+    name: "Gotsev Vrah"
+    why: >-
+      Europe: Wikidata's label (Q12277264) carries a disambiguator, "Gotsev Vrah (peak)"; GeoNames' name (12902729) gives
+      "Gotsev Vrah", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:731288
+    name: "Golyam Perelik"
+    why: >-
+      Europe: Wikidata's label (Q1548833) carries a disambiguator, "Golyam Perelik (peak)"; GeoNames' name (731288) gives
+      "Golyam Perelik", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:786189
+    name: "Ruen"
+    why: >-
+      Europe: Wikidata's label (Q46499) carries a disambiguator, "Ruen (peak)"; GeoNames' name (786189) gives
+      "Ruen", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:789892
+    name: "Jankov kamen"
+    why: >-
+      Europe: Wikidata's label (Q3162043) carries a disambiguator, "Jankov kamen (Golija)"; the item's own fr label gives
+      "Jankov kamen", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:2629539
+    name: "Jörundur"
+    why: >-
+      Europe: Wikidata's label (Q27005363) carries a disambiguator, "Jörundur (volcano)"; GeoNames' name (2629539) gives
+      "Jörundur", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:2765818
+    name: "Schneeberg"
+    why: >-
+      Europe: Wikidata's label (Q21865522) carries a disambiguator, "Schneeberg (Dientner Berge)"; GeoNames' name (2765818) gives
+      "Schneeberg", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:2891418
+    name: "Kesselberg"
+    why: >-
+      Europe: Wikidata's label (Q1331460) carries a disambiguator, "Kesselberg (Palatinate)"; GeoNames' name (2891418) gives
+      "Kesselberg", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:2903336
+    name: "Hochberg"
+    why: >-
+      Europe: Wikidata's label (Q1621685) carries a disambiguator, "Hochberg (Haardt)"; GeoNames' name (2903336) gives
+      "Hochberg", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:12541502
+    name: "Cabrera"
+    why: >-
+      Europe: Wikidata's label (Q5015822) carries a disambiguator, "Cabrera (Santa Maria de Corcó)"; GeoNames' name (12541502) gives
+      "Cabrera", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3143550
+    name: "Omnfjellet"
+    why: >-
+      Europe: Wikidata's label (Q19384540) carries a disambiguator, "Omnfjellet (Orkland kommune)"; GeoNames' name (3143550) gives
+      "Omnfjellet", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3189826
+    name: "Stol"
+    why: >-
+      Europe: Wikidata's label (Q3862046) carries a disambiguator, "Stol (Julian Alps)"; GeoNames' name (3189826) gives
+      "Stol", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3197803
+    name: "Konj"
+    why: >-
+      Europe: Wikidata's label (Q18337824) carries a disambiguator, "Konj (Kamešnica)"; GeoNames' name (3197803) gives
+      "Konj", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3204010
+    name: "Bjelašnica"
+    why: >-
+      Europe: Wikidata's label (Q47545493) carries a disambiguator, "Bjelašnica (peak)"; GeoNames' name (3204010) gives
+      "Bjelašnica", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3373208
+    name: "Pico do Carvão"
+    why: >-
+      Europe: Wikidata's label (Q10349547) carries a disambiguator, "Pico do Carvão (São Jorge)"; GeoNames' name (3373208) gives
+      "Pico do Carvão", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3373210
+    name: "Pico do Carvão"
+    why: >-
+      Europe: Wikidata's label (Q10349545) carries a disambiguator, "Pico do Carvão (São Miguel)"; GeoNames' name (3373210) gives
+      "Pico do Carvão", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:7284126
+    name: "Monte Nero"
+    why: >-
+      Europe: Wikidata's label (Q3861777) carries a disambiguator, "Monte Nero (Ligurian Apennine)"; GeoNames' name (7284126) gives
+      "Monte Nero", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:8259936
+    name: "Monte Penna"
+    why: >-
+      Europe: Wikidata's label (Q3861825) carries a disambiguator, "Monte Penna (province of Arezzo)"; GeoNames' name (8259936) gives
+      "Monte Penna", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:9146605
+    name: "Lassefjellet"
+    why: >-
+      Europe: Wikidata's label (Q11252022) carries a disambiguator, "Lassefjellet, Alta"; GeoNames' name (9146605) gives
+      "Lassefjellet", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q102043502
+    name: "Profitis Ilias"
+    why: >-
+      Europe: Wikidata's label (Q102043502) carries a disambiguator, "Profitis Ilias (Arhangelos)"; the item's own de label gives
+      "Profitis Ilias", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q106857280
+    name: "Monte San Antón"
+    why: >-
+      Europe: Wikidata's label (Q106857280) carries a disambiguator, "Monte San Antón, Málaga"; the item's own es label gives
+      "Monte San Antón", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q15119978
+    name: "Mavrovouni"
+    why: >-
+      Europe: Wikidata's label (Q15119978) carries a disambiguator, "Mavrovouni (Oligyrtos)"; the item's own de label gives
+      "Mavrovouni", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q20191051
+    name: "Mavrovouni"
+    why: >-
+      Europe: Wikidata's label (Q20191051) carries a disambiguator, "Mavrovouni (Agnanteris-Larisas)"; the item's own de label gives
+      "Mavrovouni", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q576796
+    name: "Golyam Bogdan"
+    why: >-
+      Europe: Wikidata's label (Q576796) carries a disambiguator, "Golyam Bogdan (peak)"; the item's own es label gives
+      "Golyam Bogdan", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q6022380
+    name: "Monte Coronado"
+    why: >-
+      Europe: Wikidata's label (Q6022380) carries a disambiguator, "Monte Coronado, Málaga"; the item's own es label gives
+      "Monte Coronado", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q64539154
+    name: "Corona Alta"
+    why: >-
+      Europe: Wikidata's label (Q64539154) carries a disambiguator, "Corona Alta, Beratón"; the item's own es label gives
+      "Corona Alta", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3901230
+    name: "Wila Qullu"
+    why: >-
+      South America: Wikidata's label (Q18233206) carries a disambiguator, "Wila Qullu (K'ulta)"; a label of one of its merged records gives
+      "Wila Qullu", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3945256
+    name: "Casiri"
+    why: >-
+      South America: Wikidata's label (Q8537841) carries a disambiguator, "Casiri (Arequipa)"; a GeoNames alternate name (3945256) gives
+      "Casiri", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q13191227
+    name: "Huaynaccapac"
+    why: >-
+      South America: Wikidata's label (Q13191227) carries a disambiguator, "Huaynaccapac (Puno)"; the item's own es label gives
+      "Huaynaccapac", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3888536
+    name: "Guallatiri"
+    why: >-
+      South America: Wikidata's label (Q252081) carries a disambiguator, "Guallatiri, Chile"; the item's own pt/fr/de label gives
+      "Guallatiri", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:3577951
+    name: "Mount Brisbane"
+    why: >-
+      North America: Wikidata's label (Q31538687) carries a disambiguator, "Mount Brisbane, St Vincent"; GeoNames' name (3577951) gives
+      "Mount Brisbane", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:4492274
+    name: "Snake Mountain"
+    why: >-
+      North America: Wikidata's label (Q8536024) carries a disambiguator, "Snake Mountain (North Carolina)"; GeoNames' name (4492274) gives
+      "Snake Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:4779056
+    name: "Pine Mountain"
+    why: >-
+      North America: Wikidata's label (Q41104698) carries a disambiguator, "Pine Mountain (Grayson County, Virginia)"; GeoNames' name (4779056) gives
+      "Pine Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:4958749
+    name: "Mount Blue"
+    why: >-
+      North America: Wikidata's label (Q8521228) carries a disambiguator, "Mount Blue (Maine)"; GeoNames' name (4958749) gives
+      "Mount Blue", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:4961733
+    name: "Crocker Mountain"
+    why: >-
+      North America: Wikidata's label (Q8523151) carries a disambiguator, "Crocker Mountain (Maine)"; GeoNames' name (4961733) gives
+      "Crocker Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5083587
+    name: "Mount Blue"
+    why: >-
+      North America: Wikidata's label (Q8521243) carries a disambiguator, "Mount Blue (New Hampshire)"; GeoNames' name (5083587) gives
+      "Mount Blue", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5093113
+    name: "Mount Starr King"
+    why: >-
+      North America: Wikidata's label (Q8523204) carries a disambiguator, "Mount Starr King (New Hampshire)"; GeoNames' name (5093113) gives
+      "Mount Starr King", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5414225
+    name: "Blair Mountain"
+    why: >-
+      North America: Wikidata's label (Q14684319) carries a disambiguator, "Blair Mountain (Colorado)"; GeoNames' name (5414225) gives
+      "Blair Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5422762
+    name: "Garfield Peak"
+    why: >-
+      North America: Wikidata's label (Q16887326) carries a disambiguator, "Garfield Peak (Colorado)"; GeoNames' name (5422762) gives
+      "Garfield Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5424148
+    name: "Mount Guyot"
+    why: >-
+      North America: Wikidata's label (Q16911141) carries a disambiguator, "Mount Guyot (Colorado)"; GeoNames' name (5424148) gives
+      "Mount Guyot", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5425392
+    name: "Mount Hope"
+    why: >-
+      North America: Wikidata's label (Q14684989) carries a disambiguator, "Mount Hope (Colorado)"; GeoNames' name (5425392) gives
+      "Mount Hope", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5425889
+    name: "Ice Mountain"
+    why: >-
+      North America: Wikidata's label (Q14684616) carries a disambiguator, "Ice Mountain (Colorado)"; GeoNames' name (5425889) gives
+      "Ice Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5433650
+    name: "Mount Oso"
+    why: >-
+      North America: Wikidata's label (Q14685004) carries a disambiguator, "Mount Oso (Colorado)"; GeoNames' name (5433650) gives
+      "Mount Oso", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5434040
+    name: "Mount Parnassus"
+    why: >-
+      North America: Wikidata's label (Q8537181) carries a disambiguator, "Mount Parnassus (Colorado)"; GeoNames' name (5434040) gives
+      "Mount Parnassus", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5441254
+    name: "Peak 10"
+    why: >-
+      North America: Wikidata's label (Q14685050) carries a disambiguator, "Peak 10 (Tenmile Range)"; a GeoNames alternate name (5441254) gives
+      "Peak 10", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5444311
+    name: "Williams Peak"
+    why: >-
+      North America: Wikidata's label (Q14685191) carries a disambiguator, "Williams Peak (Colorado)"; GeoNames' name (5444311) gives
+      "Williams Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5510555
+    name: "Powell Mountain"
+    why: >-
+      North America: Wikidata's label (Q55630338) carries a disambiguator, "Powell Mountain (Mineral County, Nevada)"; GeoNames' name (5510555) gives
+      "Powell Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5571318
+    name: "Signal Peak"
+    why: >-
+      North America: Wikidata's label (Q16900212) carries a disambiguator, "Signal Peak (Humboldt County, California)"; GeoNames' name (5571318) gives
+      "Signal Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5600742
+    name: "Mica Peak"
+    why: >-
+      North America: Wikidata's label (Q8527618) carries a disambiguator, "Mica Peak (Idaho)"; GeoNames' name (5600742) gives
+      "Mica Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5655686
+    name: "Gunsight Mountain"
+    why: >-
+      North America: Wikidata's label (Q8531062) carries a disambiguator, "Gunsight Mountain (Montana)"; GeoNames' name (5655686) gives
+      "Gunsight Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5704991
+    name: "Humboldt Peak"
+    why: >-
+      North America: Wikidata's label (Q8522520) carries a disambiguator, "Humboldt Peak (Nevada)"; GeoNames' name (5704991) gives
+      "Humboldt Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5809958
+    name: "Sentinel Peak"
+    why: >-
+      North America: Wikidata's label (Q14713890) carries a disambiguator, "Sentinel Peak (Washington)"; GeoNames' name (5809958) gives
+      "Sentinel Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5832571
+    name: "Mitchell Peak"
+    why: >-
+      North America: Wikidata's label (Q16895262) carries a disambiguator, "Mitchell Peak (Wyoming)"; GeoNames' name (5832571) gives
+      "Mitchell Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5841495
+    name: "Turret Peak"
+    why: >-
+      North America: Wikidata's label (Q8525757) carries a disambiguator, "Turret Peak (Wyoming)"; GeoNames' name (5841495) gives
+      "Turret Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:5866270
+    name: "Mount Kimball"
+    why: >-
+      North America: Wikidata's label (Q8523184) carries a disambiguator, "Mount Kimball (Alaska)"; GeoNames' name (5866270) gives
+      "Mount Kimball", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:6157671
+    name: "Storm Mountain"
+    why: >-
+      North America: Wikidata's label (Q8523068) carries a disambiguator, "Storm Mountain (Misty Range)"; GeoNames' name (6157671) gives
+      "Storm Mountain", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: geonames:7248940
+    name: "Lavender Peak"
+    why: >-
+      North America: Wikidata's label (Q8525646) carries a disambiguator, "Lavender Peak (Colorado)"; GeoNames' name (7248940) gives
+      "Lavender Peak", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  - key: wikidata:Q1739883
+    name: "Ketil"
+    why: >-
+      North America: Wikidata's label (Q1739883) carries a disambiguator, "Ketil (mountain)"; the item's own fr label gives
+      "Ketil", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
 show_height:
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
   - key: geonames:4019908
@@ -39650,3 +39968,10 @@ show_height:
     why: >-
       Mount Kialagvik, merged in this stage: shows this record's 1,582 m; Copernicus GLO-30 reads 1,579 m
       within 400 m of the drawn point; the value the rule would show, 1,677 m, does not fit.
+  # Europe and the Americas clean-up (2026-10-17)
+  - key: geonames:3878115
+    why: >-
+      Olca (Chile–Bolivia border): Wikidata gives 5,705 m, GeoNames' Olca (merged, the drawn point) 5,407 m;
+      Copernicus GLO-30 reads 5,340 m at the drawn point and 5,361 m within 400 m, which fits GeoNames'
+      value (46 m below; 150 m allowed above 5,000 m) and not Wikidata's (344 m). ADR 0012, stage 13's
+      seen item.

@@ -5781,13 +5781,18 @@ rivers:
   - wikidata: Q828570
     name: Bodrog
     mouth: 20422425
-    source: [21.8195, 48.4546]
-    checked: 2026-10-01
+    source: [21.81875, 48.4458]
+    source_by_hand: true
+    checked: 2026-10-17
     checked_by: claude
     note: >-
-      Starts where the Ondava and the Latorica meet (Wikidata's source point). Its first 12 km lie
-      along the Europe file's Latorica line, whose piece beyond the Latorica's mouth stops a little
-      downstream of it.
+      Starts where the Ondava and the Latorica meet, at Zemplín. Wikidata's source point there (21.8195,
+      48.4546) lies 0.12 km from HydroRIVERS' segment 20413013, the Latorica's last 9.4 km above the
+      meeting (from the Laborec's water at 21.906, 48.502), and 0.29 km from the Bodrog's first segment
+      (20414869), which starts at the meeting; so the trace began 12 km too high, along the Europe file's
+      Latorica line, which ends at the meeting as Wikidata's Latorica and Ondava mouth points do. The
+      start is a vertex of segment 20414869, 0.7 km below the meeting (ADR 0011, stage 6's seen item;
+      clean-up of 2026-10-17).
   - wikidata: Q1232261
     name: Dyoma
     mouth: 20257713
