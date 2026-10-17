@@ -19613,6 +19613,62 @@ same_peak:
       one name, as the pairs of one name more than 1.5 km apart merged in Oceania (owner's decision,
       2026-10-16). Drawn at Mount Rukhin's record.
 
+  # Antarctica, east sector 2 (ADR 0016, stage 2): peaks from 75° E to 180°. Copernicus GLO-30 read at each
+  # point (highest cell within 400 m); German Wikipedia, which has an article on nearly every Antarctic
+  # feature, read for each item that has one.
+  - keys: [geonames:6626263, wikidata:Q21472906, wikidata:Q115130281]
+    why: >-
+      Gora Sumgina (Grove Mountains) and the item "Jiangjun Feng" (German label only, nunatak), at the same
+      point. German Wikipedia's Gora Sumgina says the Composite Gazetteer of Antarctica also lists, at very
+      similar coordinates, a mountain Chinese scientists named Jiangjun Feng in 2000; the second item's own
+      German Wikipedia link redirects to that article. Copernicus GLO-30: 1,896 m within 400 m.
+  - keys: [geonames:6629062, wikidata:Q21476264, geonames:6628842]
+    why: >-
+      Bullfinch Ridge and GeoNames' "Bulfinch Ridge" (Prince Albert Mountains): one name spelt two ways, at
+      the same point (as Thackeray and Thickery, ADR 0015).
+  - keys: [geonames:6637146, wikidata:Q6921881, geonames:6637143, wikidata:Q21489568]
+    why: >-
+      Mount Longhurst (Cook Mountains, 2,845 m) and "Mount Longburst" (GeoNames and a bot-made item from it,
+      2,845 m), one name misspelt, at the same point. Copernicus GLO-30: 2,852 m within 400 m; the shown
+      2,845 m fits.
+  - keys: [geonames:6638495, wikidata:Q6933980, geonames:6629132, wikidata:Q7173450]
+    why: >-
+      Mulgrew Nunatak and Peter Crest, its summit (German Wikipedia: "Peter Crest ist der 1600 m hohe
+      Gipfel des Mulgrew-Nunatak"; the nunatak's article: "Sein Gipfel trägt den Namen Peter Crest"), 333 m
+      apart: a mountain next to its own summit, merged as Kilimanjaro. Drawn at Peter Crest (draw_at).
+  - keys: [geonames:6629081, wikidata:Q7733372, geonames:6632949]
+    why: >-
+      The Fang (Mount Erebus, 3,159 m) and Fang Ridge, the ridge it tops (German Wikipedia: "ragt als
+      höchste Erhebung des Fang Ridge auf"); Fang Ridge's record is the Fang item's second point, 402 m from
+      the first. A mountain next to its own summit, merged as Kilimanjaro; drawn at The Fang's record.
+  - keys: [geonames:6635920, wikidata:Q6921603, geonames:6632540]
+    why: >-
+      Mount Kathleen (900 m) and Ebony Ridge, 402 m apart: German Wikipedia's Mount Kathleen is "der höchste
+      Gipfel des Ebony Ridge". Merged as Kilimanjaro; drawn at Mount Kathleen's record.
+  - keys: [geonames:6626371, wikidata:Q6923965, geonames:6630076, wikidata:Q21475736]
+    why: >-
+      Mount Swinford (1,550 m) and Stone Ridge (GeoNames 1,550 m), 511 m apart: German Wikipedia's Stone
+      Ridge: "Höchste Erhebung ist mit 1550 m der Mount Swinford". Copernicus GLO-30 finds one top within
+      400 m of both records (1,479 m). Merged as Kilimanjaro; drawn at Mount Swinford's record (draw_at),
+      not at Stone Ridge's, which the rule would pick for its stated height.
+  # A ridge listed at exactly its peak's point is one peak, across Antarctica: North America's ridge rule
+  # (ADR 0014, stage 8) extended (owner's decision, 2026-10-17). Named after the peak.
+  - keys: [geonames:6621959, wikidata:Q21470791, geonames:6632083, wikidata:Q5267442]
+    why: >-
+      Devils Thumb (245 m) and Devils Ridge (Granite Harbour), GeoNames' records at the same point
+      (162.36667 E, 77.01667 S), Wikidata's within 9 m; German Wikipedia: the Thumb rises in the centre of the
+      ridge. One peak, named Devils Thumb (owner's decision, 2026-10-17).
+  - keys: [geonames:6629490, wikidata:Q5503701, geonames:6635997]
+    why: >-
+      Friedmann Peak (1,920 m) and Kennett Ridge (Darwin Mountains), at the same point (156.75 E, 79.85 S);
+      German Wikipedia: the peak rises in the centre of Kennett Ridge. One peak, Friedmann Peak (owner's
+      decision, 2026-10-17).
+  - keys: [geonames:6634688, wikidata:Q6921099, geonames:6630741]
+    why: >-
+      Mount Hayton (2,240 m) and Camp Ridge (East Quartzite Range), at the same point (165.2 E, 72.05 S);
+      German Wikipedia: Mount Hayton rises from Camp Ridge. One peak, Mount Hayton (owner's decision,
+      2026-10-17).
+
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
   # Oceania, duplicate peaks (ADR 0015, stage 2)
@@ -21263,6 +21319,47 @@ not_a_peak:
     why: >-
       Ridge A, a site on the Antarctic Plateau's ice (4,053 m), "identified in 2009 as the best suited location
       ... for astronomical research" (English Wikipedia), filed as a mountain; not a peak.
+
+  # Antarctica, east sector 2 (ADR 0016, stage 2): peaks from 75° E to 180°. GeoNames records of whole
+  # ranges filed as mountains (MT) with a height, dropped as North America's (ADR 0014, stage 8) and this
+  # map's first build; group records and a rock formation found among the candidate pairs.
+  - key: geonames:6628116
+    why: >-
+      "Wilkniss Mountains", a range of the Transantarctic Mountains, filed as a mountain with 2,340 m.
+  - key: geonames:6631847
+    why: >-
+      "Darwin Mountains", a range, filed as a mountain with 1,900 m (Midnight Plateau is its central feature).
+  - key: geonames:6634262
+    why: >-
+      "Grosvenor Mountains", a range of the Queen Maud Mountains, filed as a mountain with 3,200 m.
+  - key: geonames:6636701
+    why: >-
+      "Lashly Mountains", a range, filed as a mountain with 2,620 m, 2.2 km from Mount Crean.
+  - key: geonames:6637584
+    why: >-
+      "Marshall Mountains", a range, filed as a mountain with 3,048 m.
+  - key: geonames:8520941
+    why: >-
+      "Helicopter Mountains", a range (English Wikipedia: a series of rugged mountains rising to 1,700 m at
+      Mount James, with Touchstone Crag, Mick Peak and Hott Peak), filed as a mountain at Mick Peak's point.
+  - key: geonames:6623375
+    why: >-
+      "The Pleiades", a group of volcanoes 13 km long (English and German Wikipedia), with the height of its
+      highest, Mount Atlas (3,040 m), which is a peak of its own, as is Mount Pleiones.
+  - key: wikidata:Q3298150
+    why: >-
+      The Pleiades' item (13 sitelinks); dropped with its record.
+  - key: geonames:6635441
+    why: >-
+      "Inland Forts", a line of peaks between Northwest Mountain and Saint Pauls Mountain (English
+      Wikipedia), filed as a peak.
+  - key: wikidata:Q6034779
+    why: >-
+      Inland Forts' item, with a height of 1,796 m; dropped with its record.
+  - key: wikidata:Q2768686
+    why: >-
+      Hanson Formation, a geological formation (English Wikipedia; also classed a mountain), at a point 3.8
+      km from Mount Kirkpatrick.
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -38963,6 +39060,137 @@ draw_at:
       Mount Gavaghan (1,525 m). Copernicus GLO-30 1,511 m within 400 m of Wikidata's point (14 m off); 1,613 m at
       GeoNames' (rounded to whole minutes, 88 m off), 1.2 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
 
+  # Antarctica, east sector 2 (ADR 0016, stage 2): peaks from 75° E to 180° drawn more than 1 km from their
+  # Wikidata point. Copernicus GLO-30, highest cell within 400 m of each point.
+  - key: geonames:6629132
+    why: >-
+      Mulgrew Nunatak, merged with Peter Crest, its summit (same_peak): drawn at Peter Crest's record.
+      Copernicus GLO-30 1,575 m within 400 m (stated 1,600 m); 1,484 m at Mulgrew Nunatak's.
+  - key: geonames:6626371
+    why: >-
+      Mount Swinford, merged with Stone Ridge (same_peak): drawn at Mount Swinford's record, not at Stone
+      Ridge's, 511 m off on the same top.
+  - key: wikidata:Q1950619
+    why: >-
+      Mount Nansen (2,740 m). Copernicus GLO-30 2,735 m within 400 m of Wikidata's point; 392 m at
+      GeoNames', 13.7 km off on the Nansen Ice Sheet.
+  - key: wikidata:Q6920389
+    why: >-
+      Mount Deakin (2,810 m; German Wikipedia: by the mouth of the Osicki Glacier on the Beardmore
+      Glacier's east side). Copernicus GLO-30 2,789 m within 400 m of Wikidata's point; GeoNames' point,
+      10.4 km off, lies on a 3,825 m mountain.
+  - key: wikidata:Q21489529
+    why: >-
+      Low Nunatak (450 m). Copernicus GLO-30 470 m within 400 m of Wikidata's point; 762 m at GeoNames',
+      8.7 km off.
+  - key: wikidata:Q5377463
+    why: >-
+      Engebretson Peak (3,271 m). Copernicus GLO-30 3,269 m within 400 m of Wikidata's point; 2,942 m at
+      GeoNames', 7.4 km off.
+  - key: wikidata:Q5651047
+    why: >-
+      Hansen Nunatak (Wikidata 965 m, GeoNames 800 m). Copernicus GLO-30 854 m within 400 m of Wikidata's
+      point (930 m within 1 km), which fits GeoNames' height; 583 m at GeoNames' point, 3.7 km north.
+      Wikidata's point lies 5 km north-east of Mount Larsen, as German Wikipedia places it. The shown
+      height stays Wikidata's 965 m (no show_height), which German Wikipedia gives too: Copernicus reads 930 m
+      within 1 km of the point, and the nunatak stands in a glacier.
+  - key: wikidata:Q6922481
+    why: >-
+      Mount Odishaw (3,965 m). Copernicus GLO-30 3,925 m within 400 m of Wikidata's point; 2,618 m at
+      GeoNames', 3.5 km off.
+  - key: wikidata:Q7988876
+    why: >-
+      Westhaven Nunatak (2,240 m). Copernicus GLO-30 2,248 m within 400 m of Wikidata's point; 2,010 m at
+      GeoNames', 2.3 km off.
+  - key: wikidata:Q6919867
+    why: >-
+      Mount Brooke (2,675 m). Copernicus GLO-30 2,636 m within 400 m of Wikidata's point; 2,300 m at
+      GeoNames', 2.0 km off.
+  - key: wikidata:Q3321699
+    why: >-
+      Mount Bird (Ross Island, 1,765 m). Copernicus GLO-30 1,783 m within 400 m of Wikidata's point; 1,622 m
+      at GeoNames', 2.0 km off.
+  - key: wikidata:Q6919674
+    why: >-
+      Mount Belolikov (1,120 m). Copernicus GLO-30 1,091 m within 400 m of Wikidata's point; 1,047 m at
+      GeoNames', 1.9 km south.
+  - key: wikidata:Q8356702
+    why: >-
+      Mount Kuipers (1,940 m). Copernicus GLO-30 1,914 m within 400 m of Wikidata's point; 1,719 m at
+      GeoNames', 1.9 km off.
+  - key: wikidata:Q6920836
+    why: >-
+      Mount Fuller (1,925 m). Copernicus GLO-30 1,873 m within 400 m of Wikidata's point; 1,539 m at
+      GeoNames', 1.8 km off.
+  - key: wikidata:Q6920392
+    why: >-
+      Mount Dearborn (2,300 m). Copernicus GLO-30 2,296 m within 400 m of Wikidata's point; 2,229 m at
+      GeoNames', 1.6 km off.
+  - key: wikidata:Q25204002
+    point: 2
+    why: >-
+      Mount Saga (Asgard Range, 1,750 m; German Wikipedia: 2.5 km south-west of Hetha Peak). Wikidata's
+      second point lies 2.0 km west-south-west of Hetha Peak, Copernicus GLO-30 1,769 m within 400 m;
+      GeoNames' point is 18 km north (1,168 m), and Wikidata's first point near it (1,420 m).
+  - key: wikidata:Q6923454
+    why: >-
+      Mount Sandow (GeoNames 1,380 m). Copernicus GLO-30 1,323 m within 400 m of Wikidata's point; 1,309 m
+      at GeoNames', 1.4 km off.
+  - key: wikidata:Q7112912
+    why: >-
+      Outrider Nunatak (1,249 m). Copernicus GLO-30 1,250 m within 400 m of Wikidata's point; 961 m at
+      GeoNames', 1.3 km off.
+  - key: wikidata:Q7271151
+    why: >-
+      Queer Mountain (1,180 m; GeoNames 1,036 m). Copernicus GLO-30 1,045 m within 400 m of Wikidata's
+      point; 583 m at GeoNames', 1.2 km off.
+  - key: wikidata:Q6796720
+    why: >-
+      Maya Mountain (2,000 m). Copernicus GLO-30 1,968 m within 400 m of Wikidata's point; 1,679 m at
+      GeoNames', 1.2 km off.
+  - key: wikidata:Q5227786
+    why: >-
+      Datum Peak (1,575 m). Copernicus GLO-30 1,573 m within 400 m of Wikidata's point; 1,503 m at
+      GeoNames', 1.2 km off.
+  - key: wikidata:Q5701286
+    why: >-
+      Heke Peak (2,175 m). Copernicus GLO-30 2,167 m within 400 m of Wikidata's point; 2,036 m at
+      GeoNames', 1.1 km off.
+  - key: wikidata:Q21490116
+    why: >-
+      Jatko Peak (2,050 m). Copernicus GLO-30 1,993 m within 400 m of Wikidata's point; 1,982 m at
+      GeoNames', 1.1 km off.
+  # The slope rule (ADR 0012, stage 9): no stated height; GeoNames' point is rounded to whole minutes and
+  # lies on a slope, Wikidata's is on a higher top (within 30 m of the highest cell within 400 m).
+  - key: wikidata:Q6920859
+    why: >-
+      Mount Garan: GeoNames' point 1,232 m (1,272 m within 400 m); Wikidata's, 2.3 km off, 1,324 m (1,342 m).
+  - key: wikidata:Q21479486
+    why: >-
+      Dumasrücken: GeoNames' point 1,524 m (1,834 m within 400 m); Wikidata's, 1.8 km off, 2,199 m (2,227 m).
+  - key: wikidata:Q6921048
+    why: >-
+      Mount Handsley: GeoNames' point 1,660 m (1,847 m within 400 m); Wikidata's, 1.3 km off, 2,106 m
+      (2,119 m).
+  - key: wikidata:Q13943123
+    why: >-
+      Detour Nunatak: GeoNames' point 1,412 m (1,503 m within 400 m); Wikidata's, 1.2 km off, 1,482 m
+      (1,512 m).
+  - key: wikidata:Q21485863
+    why: >-
+      Armbrustspitze: GeoNames' point 1,023 m (1,130 m within 400 m); Wikidata's, 1.2 km off, 1,149 m
+      (1,171 m).
+  - key: wikidata:Q21474335
+    why: >-
+      Gora Zavarzina: GeoNames' point 1,546 m (1,578 m within 400 m); Wikidata's, 1.2 km off, 1,606 m
+      (1,623 m).
+  - key: wikidata:Q8351642
+    why: >-
+      Idun Peak: GeoNames' point 1,763 m (1,879 m within 400 m); Wikidata's, 1.1 km off, 2,135 m (2,149 m).
+  - key: wikidata:Q21477074
+    why: >-
+      Cloosberg: GeoNames' point 1,757 m (1,903 m within 400 m); Wikidata's, 1.0 km off, 2,123 m (2,150 m).
+
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
 # of its records. The name must be one the peak's own records give (a GeoNames name or alternate
@@ -39471,6 +39699,18 @@ name:
       Held-peaks: merged above, the peak would be named 'Monte Moiazza' (a Wikidata label with a place
       in brackets or GeoNames' comma form) where one of its parts showed a plain name; 'Cima Moiazza
       Nord' is a name its records give.
+  # Antarctica, east sector 2 (ADR 0016, stage 2)
+  - key: geonames:6621726
+    name: "Mount Cerberus"
+    why: >-
+      Mount Cerberus (Olympus Range): its Wikidata item's English label is "Mount Young (Alaska)", the name
+      of the Alaskan Mount Cerberus since 2022 (ADR 0014, stage 12), a mistake in Wikidata; the item's
+      German label, GeoNames ("Cerberus, Mount") and English and German Wikipedia name it Mount Cerberus.
+  - key: geonames:6621959
+    name: "Devils Thumb"
+    why: >-
+      Devils Thumb, merged with Devils Ridge (same_peak, owner's decision, 2026-10-17): the name rule would
+      take the ridge's item (6 sitelinks, against the Thumb's 4); the merged peak is named after the peak.
 
 # Which record's stated height a peak shows, where the display rule (peaks.py `describe`: Wikidata
 # first, the value merged items agree on, else the best-known item's) shows a value that Copernicus
