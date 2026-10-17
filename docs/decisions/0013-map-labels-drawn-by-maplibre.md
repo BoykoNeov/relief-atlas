@@ -102,3 +102,5 @@ Changes from the HTML labels:
 - Terskey Ala-too and Trans-Ili Alatau selected (ranges with no sub-ranges): each selected name follows its range.
 
 A script counted, in each view, the curved names sent for a range in view and not drawn: one (Kakshaal Too, above) before the fallback; none in any of the 27 views on the final code, which ran with no errors and settled in every view. The opening views show the same range names as before; river and peak names are added where there is room. Asia's opening view took 11.8 to 19 s to settle in headless Chrome (software drawing, runs vary) against 10.2 s in the one run before the change; loading time and how smoothly the map pans were not measured properly.
+
+The selected plain, plateau or desert's name now carries a `sort` value; without it MapLibre warned on every pick (2026-10-17).
