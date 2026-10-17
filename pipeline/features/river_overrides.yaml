@@ -6710,6 +6710,44 @@ split:
       line). Natural Earth's Mackenzie line (472 km; Wikidata 275 km) runs on 221 km south up the Comet to
       the Carnarvon Range; that stretch is the Comet River's (Q911313, 8 sitelinks, mouth the Mackenzie).
     checked: 2026-10-15
+  # Africa and Asia clean-up (2026-10-17): three Natural Earth lines that run on along a traced river,
+  # so a stretch was drawn twice under two names (ADR 0009 stage 4, ADR 0010 stage 2; left then because
+  # a line could not be cut, which `split` allows since ADR 0009 stage 6). The piece is dropped: the
+  # traced line already draws it under its own name.
+  - ne_id: 1159128195
+    name: Auob (Natural Earth's, down the lower Nossob)
+    at: [20.61667, -26.43333]     # the Auob's mouth (GeoNames 877350 "Auobrivier" and Wikidata's point)
+    piece: [20.69238, -26.89583]  # the line's own lower end
+    wikidata: null
+    why: >-
+      Natural Earth's Auob line runs on past the Auob's mouth at Twee Rivieren (0.05 km from the line)
+      down the Nossob to the Molopo, 55 km within 0.6 km of the traced Nossob (ADR 0009 stage 4), so
+      that stretch was drawn twice. The piece below the mouth is dropped; the Auob keeps 609 km.
+    checked: 2026-10-17
+  - ne_id: 1159110417
+    name: Kelkit (Natural Earth's, down the lower Yeşilırmak)
+    at: [36.5095, 40.7657]        # the Kelkit's mouth (Wikidata, Q3045328)
+    piece: [36.66064, 41.36647]   # the line's own lower end
+    wikidata: null
+    why: >-
+      Natural Earth's Kelkit line runs on past the Kelkit's mouth (Wikidata's point, 0.25 km from the
+      line) 101 km down the Yeşilırmak, all of it within 3 km of the traced Yeşilırmak (ADR 0010 stage
+      2), so that stretch was drawn twice. The piece below the mouth is dropped; the Kelkit keeps 334
+      km (Wikidata: 356 km).
+    checked: 2026-10-17
+  - ne_id: 1159128543
+    name: Aras (Natural Earth's, up the Akhurian and the Kars)
+    at: [43.6485, 40.1314]        # the Akhurian's mouth (Wikidata, Q1996981)
+    piece: [43.46655, 40.7978]    # the line's own upper end
+    wikidata: null
+    why: >-
+      Natural Earth's Aras line does not follow the Aras above the Akhurian's mouth (Wikidata's point,
+      0.58 km from the line): its upper 106 km run up the Akhurian (75 km within 1 km of the traced
+      Akhurian, ADR 0010 stage 2, so drawn twice) and then up the Kars Çayı, a tributary of the
+      Akhurian (GeoNames 743947 lies on the line at their meeting, GeoNames 10201794 1.5 km from it
+      near its upper end). The piece above the mouth is dropped; the Aras keeps 559 km from there to
+      the Kura. Its own upper course in Turkey is drawn by no line.
+    checked: 2026-10-17
 drop:
   - ne_id: 1159114169
     name: Semliki (lake centrelines through Lake Edward and Lake Albert)
