@@ -39352,6 +39352,18 @@ name:
     name: "Vetter Peak"
     why: >-
       Xhlawit and Vetter Peak, merged: shown under its English name (owner's decision, 2026-10-15).
+  # Africa and Asia clean-up (2026-10-17): two of the merges above, which the name rule would name after
+  # the GeoNames record (the main item has no English label).
+  - key: wikidata:Q3294585
+    name: "Marojejy"
+    why: >-
+      Marojejy, merged with GeoNames' Marojezy: shown under the main item's French label, the
+      massif's name (Marojejy National Park), as it was before the merge.
+  - key: wikidata:Q3049274
+    name: "Ehi Sunni"
+    why: >-
+      Ehi Sunni, merged with GeoNames' Ehi Soni: shown under the main item's French and German label,
+      as it was before the merge.
 
 show_height:
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
