@@ -519,12 +519,12 @@ regions:
       natural_earth: ne_10m_elevation_points
       note: >
         Peaks listed twice by the sources (a mountain next to its own summit, one peak under two names or
-        spellings) were checked by hand among all peaks, and every peak drawn more than 1 km from where
-        Wikidata places it. Two records with different names were kept apart unless a source links them,
-        so a peak known under two names may still appear twice. Many Australian, New Zealand and New
-        Caledonian records share points rounded to the minute: several peaks may be drawn at one point,
-        and peaks without a stated height drawn closer to Wikidata's point are not checked, so some may
-        be drawn away from their summit.
+        spellings) were checked by hand among all peaks, and every peak drawn more than 100 m from where
+        Wikidata places it was checked against an elevation model. Two records with different names were
+        kept apart unless a source links them, so a peak known under two names may still appear twice.
+        Many Australian, New Zealand and New Caledonian records share points rounded to the minute, and
+        Wikidata often repeats those points, so several peaks may still be drawn at one point, and some
+        may be drawn up to a kilometre from their summit.
     rivers:
       natural_earth: [ne_10m_rivers, ne_10m_rivers_australia]
       hydrorivers: hydrorivers_au

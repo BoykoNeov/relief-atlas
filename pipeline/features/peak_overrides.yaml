@@ -45225,11 +45225,13 @@ name:
     why: >-
       South America: Wikidata's label (Q13191227) carries a disambiguator, "Huaynaccapac (Puno)"; the item's own es label gives
       "Huaynaccapac", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
-  - key: geonames:3888536
+  - key: wikidata:Q252081
     name: "Guallatiri"
     why: >-
       South America: Wikidata's label (Q252081) carries a disambiguator, "Guallatiri, Chile"; the item's own pt/fr/de label gives
-      "Guallatiri", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+      "Guallatiri", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest. Keyed on the item, not
+      GeoNames 3888536: the Oceania map reads Chile's GeoNames dump (Easter Island) without the item, so there the name
+      is not one the record gives.
   - key: geonames:3577951
     name: "Mount Brisbane"
     why: >-

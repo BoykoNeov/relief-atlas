@@ -356,3 +356,21 @@ The owner asked for the five peaks held in stage 7 to be put in the right place 
 **Results.** Africa: 26,144 peaks (one fewer, the Elgon merge); three moved (Mount Elgon, Mount Loolmalasin, Jebel Kissane); 8 change their first zoom. The Atlas region: Jebel Kissane moved; 3 first zooms change. Africa's rivers: only the Kagera changes. Tests: `tests/test_draw_at_point.py`, `tests/test_africa_kagera_stretch.py` and `tests/test_owner_decisions_2026_10_07.py`.
 
 **Open, for the owner:** whether a peak with no source point on its summit (Mount Batu, and others on every map) may be drawn on a Copernicus top. That would make Copernicus a source of positions, not only a review aid, so it needs the owner's word and a line in `docs/licensing.md`.
+
+## Clean-up (2026-10-17)
+
+The open items of stages 2 to 9 were checked against the current build; those an existing rule settles are fixed, the rest are listed. Fixes in `peak_overrides.yaml` and `river_overrides.yaml`, "Africa and Asia clean-up (2026-10-17)".
+
+- **Peaks.**
+  - Stage 3's five merges taken back out because they would have moved a summit onto a GeoNames point off it (Mount Bwahit, Ehi Sunni, Kyejo, Marojejy, Mont Tonkoui) are merged and drawn at Wikidata's point (`draw_at`), as the Asia clean-up of 2026-10-06 did. Merged peaks keep the lower ID, so Mount Bwahit carries Bauhit's; two `name` entries keep Marojejy and Ehi Sunni, whose main items have no English label.
+  - Three items drawn at a namesake 12 to 263 km away are cut (ADR 0011 stage 4): Montaña del Cuervo (Lanzarote, joined to GeoNames' Volcán El Cuervo; outside every range, so off the map), Mount Goma (its own point, in Goma town, is outside every range) and Omavanda (GeoNames' record is now Omaheva). The three records cut off become peaks of their own (Mont Goma, Montaña del Cuervo on Tenerife, Omaheva).
+  - Where a bot item's stated height is contradicted by Copernicus GLO-30 at the drawn point and another record's fits, that record's is shown (`show_height`, ADR 0010 stage 13): 57 peaks, among them Dimitile 1,800 m (the item's 2,200 m, seen in stage 7), Asavyo 1,324 m and The Dome 1,137 m. Three ranges' highest point changed.
+  - Held: Mount Baker, Mount Cameroon, Mount Guna and others whose fitting record is lower than a well-known summit's stated height (Copernicus can read sharp or icy summits low).
+  - Liebenstein and Regenstein (stage 3) stand on one Copernicus top, but no source names one as the other; kept apart.
+  - Stays open: Assekrem's 2,180 m (no record has a fitting height); Jebel Tafraout, Songa, Aourir n' Ou gouni and Foudrar, drawn far from their bot item's point (GeoNames moved or renamed the record, and nothing shows which point is right); Jebel Skand's two heights come from one item, which `show_height` cannot split; Mount Batu (whether Copernicus may place a peak).
+- **Rivers.**
+  - The Auob no longer runs on 55 km down the Nossob (stage 4): cut at its mouth (GeoNames 877350, Wikidata's point) and the piece dropped.
+  - Six of the 15 Natural Earth lines with no Wikidata ID (stage 4) are linked: Damietta branch and Rosetta Branch (delta channels, nested under no river), Mananantanana, Ugalla, Ligonha (shown as "Ligonha River") and Licungo.
+  - Left unlinked: Igombe and Shama (no label in the app's languages), Aoukalé (its point 37 km off), Bunga (96 km off), Mariga, Dongwe and Gombe (no item found), the Lua tributary (stage 2).
+  - The Africa river snapshot was fetched again (2026-10-17); upstream, only sitelink counts, tributary lists and one label changed (Levubu, now Luvuvhu).
+- **Results:** 26,140 peaks (26,144 before; 5 merges, 3 records cut off as peaks of their own, 2 off the map), 6 moved, 57 shown heights changed. Tests: `tests/test_africa_asia_cleanup.py`.

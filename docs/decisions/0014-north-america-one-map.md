@@ -288,3 +288,15 @@ The owner decided what stages 12 to 14 held, each as recommended.
 - **Stage 14's 688 rows:** the 477 rows along traced rivers are dropped and the traces kept; the 118 rows linked to far namesakes, the 36 Mackenzie delta rows, the 48 rows with abbreviated, common-word or damaged names, the canals and "Old Channel", and the Chagres row are left out (`drop`, each entry's reason saying so). The Beluga at Cook Inlet is drawn under Natural Earth's name, unlinked. Ontario's Mississippi is drawn from the supplement (owner: "draw it, your discretion"): a check image showed its two rows running from Wikidata's source point at Mackavoy Lake to its mouth point on the Ottawa, down the valley where HydroRIVERS routes the water elsewhere (stage 11); its undrawn trace entry is removed from `river_gapfill.yaml`. The 298 rivers drawn without a Wikidata link stay drawn.
 
 **Results.** 73,995 peaks (74,019 before), 37,133 with a stated height; Oceania's peaks unchanged byte for byte (no entry names another map's record). 1,920 rivers (1,918 before): the Mississippi, a tributary of the Ottawa, and the Beluga. Tests: `test_held_pairs_decided_by_the_owner` in `tests/test_north_america_peaks_lesser.py`, `test_held_rows_decided` in `tests/test_north_america_rivers_supplement.py`, and `tests/test_north_america_rivers_held.py` updated for the Mississippi.
+
+## Clean-up (2026-10-17)
+
+The open items of the earlier stages were read against the current outputs, with Europe's and South America's (ADR 0011, clean-up of 2026-10-17).
+
+White Cloud Peaks 5, 6 and 7 (Idaho), three Wikidata items without GeoNames records that the name rule joined because their names differ only by a number, are three peaks (`not_same_peak`; Copernicus: three tops, cols of 2,945 and 3,027 m). 22 peaks among a range's five highest drop a disambiguator ("Mount Blue (Maine)", "Snake Mountain (North Carolina)", "Peak 10 (Tenmile Range)"…).
+
+Checked and left: Whiteshield Mountain, Mount Cobb, Tricouni Peak and Ayesha Peak are drawn at their own GeoNames records, so their wrong Wikidata points do not show; Mount Gandalf and Mount Aragorn, and Yellowhead Mountain and Bingley Peak, are different names at different records. Stays open: Bald Knob (New Hampshire), whose item and GeoNames record both stand on Turtleback Mountain's summit and no source gives its own point; Clark Bjerg's 121 m; Maskehorne Hill's 32 m; Quebec and Labrador supplement lines that run on past a river's source.
+
+Held for the owner: the Echo Peaks cluster (Yosemite), eleven numbered pinnacle items within 300 m drawn as one peak named "Echo Peak #3", beside GeoNames' "Echo Peaks" (split into 11; one peak "Echo Peaks" at #0, 3,367 m, recommended; or leave); the 266 "… Range(s)" or "… Group" records without a height and the 110 "… Hills" records with one, drawn as peaks (drop by stage 8's range rule, or keep); the Chihuahuan Desert's Spanish label "Desierto de monterrey".
+
+Results: 73,997 peaks (73,995 before: White Cloud Peaks 5 and 7); 22 names changed.
