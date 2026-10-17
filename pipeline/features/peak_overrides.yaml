@@ -38604,7 +38604,9 @@ draw_at:
     why: >-
       Hansen Nunatak (Wikidata 965 m, GeoNames 800 m). Copernicus GLO-30 854 m within 400 m of Wikidata's
       point (930 m within 1 km), which fits GeoNames' height; 583 m at GeoNames' point, 3.7 km north.
-      Wikidata's point lies 5 km north-east of Mount Larsen, as German Wikipedia places it.
+      Wikidata's point lies 5 km north-east of Mount Larsen, as German Wikipedia places it. The shown
+      height stays Wikidata's 965 m (no show_height), which German Wikipedia gives too: Copernicus reads 930 m
+      within 1 km of the point, and the nunatak stands in a glacier.
   - key: wikidata:Q6922481
     why: >-
       Mount Odishaw (3,965 m). Copernicus GLO-30 3,925 m within 400 m of Wikidata's point; 2,618 m at
