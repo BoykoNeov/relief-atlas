@@ -12356,7 +12356,11 @@ rivers:
     note: >-
       The Maro (English Wikipedia's name; Wikidata's English label is Merauke River). Its outlet is at
       Merauke, 1.8 km from Wikidata's only point and 3.3 km from GeoNames' Sungai Merauke. Traced up the larger branch,
-      300 km; English Wikipedia gives 207 km and Wikidata no length.
+      300 km; English Wikipedia gives 207 km and Wikidata no length. No source names its head: above the
+      fork 156 km up (3,364 and 2,110 km2, beside the Wanggoe River's point) the line is HydroRIVERS'
+      larger branch, which passes the points of the Ceruke, Wawai and Both rivers (one-article items from
+      GeoNames, 3.0, 3.5 and 0.2 km off). English Wikipedia names the Obat as its main tributary; no Obat
+      point was found to check against (GeoNames was being restored, 2026-10-17).
   - wikidata: Q694188
     name: "Pulau River"
     mouth: 50342431
