@@ -14,9 +14,10 @@ entry with the region's `region`), read through redirects; an item Wikidata no l
     hierarchy level below DEPTH_FREE_LEVEL and kept below TIER1 (area and depth alone never make a range
     tier 1). The range counts as max(W, A) Wikipedias: a range with no item, or an item with almost no
     articles, still ranks by its size and depth (East African Highlands, no item, 763,848 km²: tier 2).
-  - importance = log2(1 + max(W, A)), plus a tie-break of at most 0.007 from the mapped area, too small
-    to move a range across a tier line.
-  - tier 1 from TIER1 Wikipedias, tier 2 from TIER2, else tier 3; one set of cut-offs for every map.
+  - importance = log2(1 + max(W, A)), plus a tie-break of at most 0.007 from the mapped area: the order
+    of ranges, within a quiz set or across a map.
+  - tier 1 from TIER1 counted Wikipedias (max(W, A)), tier 2 from TIER2, else tier 3; one set of cut-offs
+    for every map.
 
 Only ranges the quiz can ask get an importance and a tier: in the region, not GMBA's unnamed filler
 (ADR 0017, point 3). Where several of a map's ranges link to one item (Sierras de Ventania and Sierra de la
@@ -50,7 +51,7 @@ def score(wikipedias: int | None, area_km2: float, level: int) -> tuple[float, i
     `area_km2` of mapped area, at GMBA hierarchy `level`."""
     w = max(wikipedias or 0, area_term(area_km2, level))
     importance = round(math.log2(1 + w) + AREA_TIE * math.log10(1 + max(area_km2, 0.0)), 4)
-    tier = 1 if importance >= math.log2(1 + TIER1) else 2 if importance >= math.log2(1 + TIER2) else 3
+    tier = 1 if w >= TIER1 else 2 if w >= TIER2 else 3
     return importance, tier
 
 

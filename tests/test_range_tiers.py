@@ -31,6 +31,7 @@ def test_more_wikipedias_rank_higher_and_area_only_breaks_ties():
     # The tie-break never moves a range across a tier line.
     assert score(29, 10_000_000.0, 4)[1] == 2
     assert score(9, 10_000.0, 4)[1] == 3
+    assert score(None, 49_900.0, 4)[1] == 3  # the area counts for 9.98 Wikipedias
 
 
 def test_area_and_depth_fall_back_but_never_reach_tier_1():
