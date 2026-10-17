@@ -12324,11 +12324,15 @@ rivers:
   - wikidata: Q319332
     name: "Abercrombie River"
     mouth: 50773419
+    note: >-
+      Ends on the Lachlan at Wyangala; Wikidata's only point lies 45 km upstream, on its course.
     checked: 2026-10-17
     checked_by: claude
   - wikidata: Q908974
     name: "Barron River"
     mouth: 50480291
+    note: >-
+      Stops at HydroRIVERS' outlet, 6 km from Wikidata's point near Cairns.
     checked: 2026-10-17
     checked_by: claude
   - wikidata: Q809667
@@ -12345,6 +12349,8 @@ rivers:
   - wikidata: Q130517
     name: "Canning River"
     mouth: 50749003
+    note: >-
+      Ends on the Swan; Wikidata's only point lies 5 km off, in the Swan's estuary.
     checked: 2026-10-17
     checked_by: claude
   - wikidata: Q2496032
@@ -12381,6 +12387,9 @@ rivers:
     name: "Huon River"
     mouth: 50822297
     source: [146.2961, -43.0311]
+    note: >-
+      Stops at HydroRIVERS' outlet at the head of the Huon estuary, 22 km short of Wikidata's mouth
+      point at the Tasman Sea.
     checked: 2026-10-17
     checked_by: claude
   - wikidata: Q1742080
@@ -12410,6 +12419,9 @@ rivers:
     name: "Mary River"
     mouth: 50624422
     source: [152.9011, -26.7953]
+    note: >-
+      Stops at HydroRIVERS' outlet at the head of its estuary, 14 km short of Wikidata's mouth point in
+      the Great Sandy Strait.
     checked: 2026-10-17
     checked_by: claude
   - wikidata: Q571223
@@ -12421,13 +12433,14 @@ rivers:
   - wikidata: Q1041876
     name: "Molonglo River"
     mouth: 50784560
-    source: [149.4875, -35.6375]
+    source: [149.4511, -35.5817]
     source_by_hand: true
     note: >-
-      Wikidata has no source point. At the Queanbeyan's mouth HydroRIVERS' larger branch is the
-      Queanbeyan River; English Wikipedia: the Molonglo rises in Tallaganda State Forest and flows north
-      through Captains Flat. The trace starts at the head of the other branch, which passes Captains Flat
-      (Wikidata Q2937659, 0.6 km).
+      Wikidata has no source point, and at the Queanbeyan's mouth HydroRIVERS' larger branch is the
+      Queanbeyan River. English Wikipedia: the Molonglo rises in Tallaganda State Forest and flows north
+      through Captains Flat. The trace starts from Captains Flat (Wikidata Q2937659's point, 0.6 km from
+      the river): the HydroRIVERS segment nearest it, the head of the other branch, which reaches a
+      few km above the town (93 km traced).
     checked: 2026-10-17
     checked_by: claude
   - wikidata: Q1946840
@@ -12485,6 +12498,8 @@ rivers:
   - wikidata: Q1639548
     name: "Tweed River"
     mouth: 50679059
+    note: >-
+      Stops 4 km short of Wikidata's point at Tweed Heads, at HydroRIVERS' outlet.
     checked: 2026-10-17
     checked_by: claude
   - wikidata: Q3569244

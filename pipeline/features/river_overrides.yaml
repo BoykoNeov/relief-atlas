@@ -13711,13 +13711,14 @@ drop:
       left out (ADR 0014, stage 14, the owner's decision; ADR 0011).
     checked: 2026-10-17
   - ne_id: 1746286945
-    name: "McPartlan Pass Canal (lake centreline)"
+    name: "McPartlan Pass Canal (lake centreline; held for the owner)"
     why: >
-      A canal linking Lake Pedder and Lake Gordon; canals are left out (ADR 0011 stage 2; ADR 0014 stage
-      14, the owner's decision).
+      A canal linking Lake Pedder and Lake Gordon (Natural Earth's own name). Held for the owner, off the
+      map meanwhile, as North America's canals were left out (ADR 0011 stage 2; ADR 0014 stage 14, the
+      owner's decision).
     checked: 2026-10-17
   - ne_id: 1746286953
-    name: "McPartlan Pass Canal"
+    name: "McPartlan Pass Canal (held for the owner)"
     why: >
       As the previous row: the canal.
     checked: 2026-10-17

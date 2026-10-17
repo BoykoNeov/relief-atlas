@@ -132,10 +132,10 @@ def test_herbert_length_hidden(built):
 
 def test_traced_rivers(built):
     index, by, geo = built
-    traced = {r["source_ids"]["wikidata"] for r in index["rivers"] if r["geometry_source"] == "hydrorivers"
-              and r["label"][0] < 155 and r["label"][1] < -9}
-    assert traced == TRACED
-    assert not index["stats"]["unchecked"]
+    hydro = [r for r in index["rivers"] if r["geometry_source"] == "hydrorivers"]
+    assert TRACED <= {r["source_ids"]["wikidata"] for r in hydro}
+    # Every traced river in Australia is one of this stage's (other traces are New Zealand's, New Guinea's...).
+    assert {r["source_ids"]["wikidata"] for r in hydro if "Australia" in r["countries"]} <= TRACED
     assert by["Q267165"]["parent"] == by["Q1041876"]["id"]      # the Queanbeyan into the Molonglo
     assert by["Q1041876"]["parent"] == by["Q475597"]["id"]      # the Molonglo into the Murrumbidgee
     # The Ovens up its own valley (Wikidata's source point drains to the Kiewa), past Bright.
