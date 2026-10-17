@@ -69,7 +69,7 @@ Exhibit B (p. 29), with our product name filled in. The app shows it in the pane
 
 HydroRIVERS citation (its Technical Documentation v1.0, §4.2): Lehner, B., Grill G. (2013): Global river hydrography and network routing: baseline data and new approaches to study the world's large river systems. Hydrological Processes, 27(15): 2171–2186.
 
-Map attribution short form: "Rivers: Natural Earth, Wikidata, HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)", on a map with rivers traced from HydroRIVERS (Africa, Asia and Europe; Europe's also from Natural Earth's Europe river supplement, public domain like the rest of Natural Earth). If the app ever becomes public, this row flips to blocked: ask the HydroSHEDS team for written permission, or switch to HydroSHEDS v2 (CC BY 4.0) once it covers Africa and Asia. This is our reading of the licence text, not legal advice.
+Map attribution short form: "Rivers: Natural Earth, Wikidata, HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)", on a map with rivers traced from HydroRIVERS (Africa, Asia and Europe; Europe's also from Natural Earth's Europe river supplement, North America's from its North America supplement, and Natural Earth's Australia supplement downloaded for Oceania's review, all public domain like the rest of Natural Earth). If the app ever becomes public, this row flips to blocked: ask the HydroSHEDS team for written permission, or switch to HydroSHEDS v2 (CC BY 4.0) once it covers Africa and Asia. This is our reading of the licence text, not legal advice.
 
 ### ESA CCI Land Cover — why it is not used
 Its licence covers educational and scientific use, and commercial promotion needs prior approval from the project. WorldCover (CC BY 4.0) covers the same need.

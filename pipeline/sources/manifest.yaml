@@ -113,6 +113,20 @@ sources:
     sha256: 7fbe85a2acbf1f3ef4361a16bb39677ad1ea86f888be1689f7a4caeafc7529e8
     fetched: 2026-10-15
 
+  # Natural Earth's supplement for Australia: smaller rivers, with lake centrelines. Not read by any
+  # map until its lines are reviewed, as the Europe and North America supplements' were (ADR 0015).
+  ne_10m_rivers_australia:
+    name: Natural Earth 1:10m rivers and lake centrelines, Australia supplement
+    licence: Public domain
+    access: download
+    version: "5.0.0"
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_australia.zip
+    path: natural_earth/ne_10m_rivers_australia.zip
+    extract: true
+    bytes: 411260
+    sha256: 725ad2c6b5db36dfb467b6e901699c9efe9774f934e8b735a84482da4dfefac7
+    fetched: 2026-10-17
+
   # Gap-fill only (ADR 0006): rivers Natural Earth lacks, one reviewed entry each in
   # pipeline/features/river_gapfill.yaml. Private use only (docs/licensing.md).
   # Fields: HydroRIVERS Technical Documentation v1.0 (HYRIV_ID, NEXT_DOWN, UPLAND_SKM, ...).
