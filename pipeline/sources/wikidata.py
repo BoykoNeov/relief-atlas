@@ -1,7 +1,8 @@
 """Wikidata snapshots: run the SPARQL queries described in manifest.yaml, save the answers.
 
 Peaks (`fetch_peaks`, ADR 0007), rivers (`fetch_rivers`, ADR 0006) and terrain features
-(`fetch_terrain`, ADR 0008: plains, plateaus, deserts).
+(`fetch_terrain`, ADR 0008: plains, plateaus, deserts), and the items linked to mountain ranges
+(`fetch_ranges`, ADR 0017: their sitelinks, for difficulty tiers).
 
 Wikidata changes all the time, so the query results are a dated snapshot kept in data/raw/.
 fetch.py calls `fetch_peaks` only when the snapshot file is missing.
@@ -369,6 +370,64 @@ def fetch_terrain(src: dict, dest: Path) -> None:
                       | {"outlined": outlined, "properties": {k: p for k, p, *_ in TERRAIN_PROPS}},
         "items": list(items.values()),
         "others": others,
+    }
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_suffix(dest.suffix + ".part")
+    with part.open("w", encoding="utf-8", newline="\n") as f:
+        json.dump(snapshot, f, ensure_ascii=False, indent=0)
+        f.write("\n")
+    part.replace(dest)
+
+
+# Mountain ranges (ADR 0017, stage 2): the sitelinks and Wikipedias of the items GMBA (or, on the Antarctica
+# map, Natural Earth) links the map's ranges to, for their difficulty tiers. An item GMBA links to that is now
+# a redirect has no sitelinks of its own; it is recorded with the item it redirects to, whose counts are read.
+REDIRECTS = """
+SELECT ?item ?target WHERE {{
+  VALUES ?item {{ {items} }}
+  ?item owl:sameAs ?target .
+}}
+"""
+
+
+def fetch_ranges(src: dict, dest: Path) -> None:
+    """Sitelinks and Wikipedias (language codes) of the items linked to a region's ranges
+    (pipeline.features.gmba.wanted_qids). `redirects`: linked items that are redirects, and their targets;
+    `missing`: linked items Wikidata no longer has (deleted), neither in `items`."""
+    from pipeline.features.gmba import wanted_qids  # here: fetch.py runs without geopandas otherwise
+
+    linked = wanted_qids(src["id"])
+
+    def counts(qids: list[str]) -> dict[str, dict]:
+        found = {}
+        for vals in batches(qids):
+            for r in query(SITELINKS.format(items=vals)):
+                found[qid(r["item"])] = {"qid": qid(r["item"]), "sitelinks": int(r["sitelinks"]), "wikipedias": set()}
+        for vals in batches(sorted(found, key=lambda q: int(q[1:]))):
+            for r in query(WIKIPEDIAS.format(items=vals)):
+                found[qid(r["item"])]["wikipedias"].add(r["site"].split("//")[1].split(".")[0])
+        return found
+
+    items = counts(linked)
+    gone = [q for q in linked if q not in items]
+    redirects = {}
+    for vals in batches(gone):
+        for r in query(REDIRECTS.format(items=vals)):
+            redirects[qid(r["item"])] = qid(r["target"])
+    targets = sorted(set(redirects.values()) - set(items), key=lambda q: int(q[1:]))
+    items |= counts(targets)
+    missing = [q for q in gone if q not in redirects]
+    print(f"  {len(linked)} linked items: {len(redirects)} redirects, {len(missing)} missing")
+
+    snapshot = {
+        "fetched": dt.date.today().isoformat(),
+        "endpoint": ENDPOINT,
+        "queries": {"sitelinks": SITELINKS.strip(), "wikipedias": WIKIPEDIAS.strip(), "redirects": REDIRECTS.strip()},
+        "parameters": {"region": src["region"], "linked": linked},
+        "items": [{**it, "wikipedias": sorted(it["wikipedias"])}
+                  for it in sorted(items.values(), key=lambda it: int(it["qid"][1:]))],
+        "redirects": dict(sorted(redirects.items(), key=lambda kv: int(kv[0][1:]))),
+        "missing": missing,
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_suffix(dest.suffix + ".part")
