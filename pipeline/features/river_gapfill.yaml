@@ -12312,3 +12312,138 @@ rivers:
     checked_by: claude
     note: >-
       stops at the head of the Choptank's tidal estuary, 29 km above Wikidata's mouth point.
+
+  # Oceania, New Zealand, New Guinea and the Pacific (ADR 0015, stage 4; 2026-10-17): every Wikidata river
+  # with articles in 10 or more Wikipedias (Cebuano counted; the owner's cut-off, confirmed for Oceania on
+  # 2026-10-17) whose mouth is on the Oceania map's land outside Australia and Tasmania and that no Natural
+  # Earth line draws: 16, found by a query per country (New Zealand, Papua New Guinea, Indonesia, the Pacific
+  # states) and by box (the United States' and France's Pacific islands), cross-checked by a query over every
+  # kind of watercourse in boxes over the area, which found no more. None lies east of the 180th meridian
+  # (Hawaii, Samoa, Tonga, French Polynesia), where HydroRIVERS' Australasia file, the map's only one, has no
+  # data. Mouth segments picked as North America's; each trace checked on its preview image and measured
+  # against every Natural Earth line on the map and GeoNames' stream points.
+  - wikidata: Q1633207
+    name: "Rewa River"
+    mouth: 50497293
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1496618
+    name: "Sigatoka River"
+    mouth: 50497707
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q779872
+    name: "Ba River"
+    mouth: 50487189
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q2078399
+    name: "Navua River"
+    mouth: 50498660
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q3715295
+    name: "Dreketi River"
+    mouth: 50476723
+    source: [179.1622, -16.51]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q742926
+    name: "Merauke River"
+    mouth: 50423481
+    checked: 2026-10-17
+    checked_by: claude
+    note: >-
+      The Maro (English Wikipedia's name; Wikidata's English label is Merauke River). Its outlet is at
+      Merauke, 1.8 km from Wikidata's only point and 3.3 km from GeoNames' Sungai Merauke. Traced up the larger branch,
+      300 km; English Wikipedia gives 207 km and Wikidata no length.
+  - wikidata: Q694188
+    name: "Pulau River"
+    mouth: 50342431
+    source: [140.4142, -4.8239]
+    checked: 2026-10-17
+    checked_by: claude
+    note: >-
+      The Eilanden. Traced down from Wikidata's source point, 338 km (Wikidata: 674 and 403 km). HydroRIVERS'
+      outlet lies on the delta coast, 7 km inside Natural Earth's coast and 35 km from Wikidata's mouth point
+      (27 km from GeoNames' Sungai Eilanden), which lie on another channel of the delta. Below the Baliem's
+      mouth (Wikidata's Baliem point, 138.883 E, 5.467 S) Natural Earth's Baliem line ran on 73 km down this
+      course to the sea; that piece is cut off (river_overrides.yaml), so the stretch is drawn once, as the
+      Pulau's.
+  - wikidata: Q1548977
+    name: "Undir River"
+    mouth: 50335908
+    note: >-
+      Not drawn (held for the owner, 2026-10-17). The Lorentz River (English Wikipedia), which reaches the
+      sea at Flamingo Bay (Wikidata's mouth; GeoNames' Sungai Lorentz at 138.043 E, 5.504 S). HydroRIVERS
+      has no river there (its largest segment within 15 km drains 102 km2); this mouth segment, picked to
+      look, is the Baliem's, which Natural Earth draws (154 km of the trace lie on its line).
+  - wikidata: Q791289
+    name: "Avon River / Ōtakaro"
+    mouth: 50824407
+    source: [172.556572222, -43.521825]
+    note: >-
+      Not drawn (held for the owner, 2026-10-17). From the segment nearest Wikidata's source point (1.6 km
+      off) HydroRIVERS runs three segments north-east to an outlet on the open coast at 172.723 E, 43.490 S,
+      4.3 km north of Wikidata's mouth point on the Avon Heathcote Estuary; the river through Christchurch to
+      the estuary is not in HydroRIVERS.
+  - wikidata: Q2095309
+    name: "Strickland River"
+    mouth: 50404088
+    checked: 2026-10-17
+    checked_by: claude
+    note: >-
+      Mouth at Everill Junction, where it joins the Fly (Wikidata's and GeoNames' point, 0.3 km off). Traced
+      up the larger branch, 737 km: up the Lagaip past the Porgera's mouth (GeoNames' Lagaip and Porgera
+      points 0.5 and 0.3 km from the line); English Wikipedia gives 824 km "including the Lagaip River", the
+      farthest source, Wikidata 620 km. The Lagaip has no Wikidata item of its own. Its lower course lies on
+      Natural Earth's unnamed line from Lake Murray to the Fly (left out of the map, ADR 0015 stage 2).
+  - wikidata: Q1900767
+    name: "Markham River"
+    mouth: 50377460
+    source: [146.18328, -6.23259]
+    source_by_hand: true
+    checked: 2026-10-17
+    checked_by: claude
+    note: >-
+      Up the larger branch the trace ran up the Watut to the Bulolo Valley (English Wikipedia: the Watut is
+      the Markham's largest tributary). English Wikipedia: its headwaters, the Umi and the Bitjia, rise in the
+      Finisterre Range, and from their confluence it flows south-east to the Huon Gulf at Lae. It starts at
+      GeoNames' Umi River point (2084714), where two branches of 710 and 402 km2 meet in HydroRIVERS:
+      traced 139 km to Lae (Wikidata: 180 km).
+  - wikidata: Q1741220
+    name: "Kikori River"
+    mouth: 50402026
+    source: [142.830305, -5.750932]
+    checked: 2026-10-17
+    checked_by: claude
+    note: >-
+      HydroRIVERS' outlet lies at the head of the Kikori delta, 3.8 km from Natural Earth's coast and 18 km
+      from Wikidata's mouth point (20 km from GeoNames' Kikori River mouth), on the delta's outer coast.
+  - wikidata: Q2074564
+    name: "Turama River"
+    mouth: 50399698
+    source: [143.002, -6.816388]
+    checked: 2026-10-17
+    checked_by: claude
+    note: >-
+      HydroRIVERS' outlet lies 0.8 km from Natural Earth's coast, in the delta's channels, 33 km from
+      Wikidata's mouth point (and 37 km from GeoNames' Turama River point) on the delta's outer coast.
+  - wikidata: Q2017009
+    name: "Ok Tedi River"
+    mouth: 50359794
+    source: [141.218055555, -5.09]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q349382
+    name: "Matanikau River"
+    mouth: 50433662
+    checked: 2026-10-17
+    checked_by: claude
+    note: Outlet at Honiara, 0.3 km from GeoNames' Mataniko River point.
+  - wikidata: Q349460
+    name: "Lunga River"
+    mouth: 50433505
+    checked: 2026-10-17
+    checked_by: claude
+    note: Outlet at Lunga Point, 1.2 km from GeoNames' Lungga River point.

@@ -3799,9 +3799,9 @@ sources:
     query: fetch_rivers
     path: wikidata/oceania/rivers.json
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 450766
-    sha256: 2d8b894a1f65c7c9d5d60fac610e25af9e96e47c412eaaac246fd00f9717b294
-    fetched: 2026-10-15
+    bytes: 459494
+    sha256: 5af20780dd00ba0f3266de79a84f3ae9198356c8c188bbbcf5c7c335cc50d237
+    fetched: 2026-10-17
 
   wikidata_terrain_oceania:
     name: Wikidata plains, plateaus, deserts, ergs, hamadas and chotts in Oceania
