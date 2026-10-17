@@ -347,9 +347,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MA.zip
     extract: true
-    bytes: 4201007
-    sha256: 66e156a8a3d03bdd38008b1d901a5aab4e3deb938ab1598849a9877b97e32e5e
-    fetched: 2026-09-27
+    bytes: 4201008
+    sha256: d1d2d58befd169d157afedd3f348449cc2ee781a355d8eeffde5008a8835fef7
+    fetched: 2026-10-17
 
   geonames_dz:
     name: GeoNames country dump, Algeria
@@ -360,9 +360,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/DZ.zip
     extract: true
-    bytes: 1779641
-    sha256: c7e4c0d68032c2c393e9ca425e6ac85cfa0ec3f8335dd0a8586dda0977921cce
-    fetched: 2026-09-27
+    bytes: 1779724
+    sha256: bb974fd33f91b296ddba68ffcd8b5596dd99196080a1a0d5e9c3661417c947b1
+    fetched: 2026-10-17
 
   geonames_tn:
     name: GeoNames country dump, Tunisia
@@ -373,9 +373,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TN.zip
     extract: true
-    bytes: 903951
-    sha256: 1c5031abc5690ebdfc1f7f3109abcd17a78cb6618524da90385b14755966840d
-    fetched: 2026-09-27
+    bytes: 904074
+    sha256: 06b9b28afc5e31c4cf0e8328ea2ae5fd922483e957d9b38c1d3c6245c07a3aeb
+    fetched: 2026-10-17
 
   geonames_es:
     name: GeoNames country dump, Spain (for Ceuta and Melilla, inside the Rif outlines)
@@ -386,9 +386,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ES.zip
     extract: true
-    bytes: 3333267
-    sha256: f5f48c784a6dbe59bd919c056a88871e5582119f972c1ff779a4b7bf0f20c448
-    fetched: 2026-09-27
+    bytes: 3334409
+    sha256: 788155074e0ff7a345a655bc93cdf3f45a06d516bed2beb9baef21d971692cc7
+    fetched: 2026-10-17
 
   # The rest of Africa (region africa), same terms. Morocco, Algeria, Tunisia and Spain are above.
   geonames_ao:
@@ -400,9 +400,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AO.zip
     extract: true
-    bytes: 1708436
-    sha256: 7a6dd35d85e289b9ea7152e292ee8c6b5edee6864da8e52ed3297cfcf0356ddd
-    fetched: 2026-09-27
+    bytes: 1708482
+    sha256: 6db0e3a8b4919b1d2ec539b3b62826fc5d79c7a4eda014210ea4f39771dd0645
+    fetched: 2026-10-17
 
   geonames_bf:
     name: GeoNames country dump, Burkina Faso
@@ -413,9 +413,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BF.zip
     extract: true
-    bytes: 330419
-    sha256: cb639a1228057cc06f98e1c68be7247b50a1461e25c31fa3c8196ddcc3d3f998
-    fetched: 2026-09-27
+    bytes: 330418
+    sha256: e26f708cef3f1f20f77611f91f4efdc9ea14f20ce2019b9912508dafa3f484f4
+    fetched: 2026-10-17
 
   geonames_bi:
     name: GeoNames country dump, Burundi
@@ -426,9 +426,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BI.zip
     extract: true
-    bytes: 331141
-    sha256: 6c69c4a624c331652980ffc58ff4319e3fbe8fd3eb730943e119ad435f465e95
-    fetched: 2026-09-27
+    bytes: 331144
+    sha256: 600d96a483aebb55bad8df62fdda6cb38f8210fd7c0b7b6325ed621bca5be513
+    fetched: 2026-10-17
 
   geonames_bj:
     name: GeoNames country dump, Benin
@@ -439,9 +439,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BJ.zip
     extract: true
-    bytes: 166519
-    sha256: 47df618cd3a03982d38733190aa2fe2347d57e31c055d52b914d6e5bc91552a7
-    fetched: 2026-09-27
+    bytes: 166520
+    sha256: 5b17a1b170d3b39798243ef674f43ba863a508cade691be3409e42f6659af949
+    fetched: 2026-10-17
 
   geonames_bw:
     name: GeoNames country dump, Botswana
@@ -452,9 +452,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BW.zip
     extract: true
-    bytes: 117314
-    sha256: 897c86177b7efebc2456d67d48653a4b6ec722a27b70b1a2c06096742d3ae338
-    fetched: 2026-09-27
+    bytes: 117329
+    sha256: b7bf101a5e0aac048766fd9e9cfe3af7416cf05e4b5c29cdb37094e422662d7c
+    fetched: 2026-10-17
 
   geonames_cd:
     name: GeoNames country dump, Democratic Republic of the Congo
@@ -465,9 +465,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CD.zip
     extract: true
-    bytes: 1583340
-    sha256: edb53ad62d99212d1c09e7c2e7317db973702c2cfd94504e13770a7a508f66a9
-    fetched: 2026-09-27
+    bytes: 1583358
+    sha256: 62b1b3f76834818ff735490a2fa84876b106423a896137396784a64a3932db8e
+    fetched: 2026-10-17
 
   geonames_cf:
     name: GeoNames country dump, Central African Republic
@@ -478,9 +478,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CF.zip
     extract: true
-    bytes: 366448
-    sha256: 4a45662512bbfe45b22c3ad1129d95446b6fe3054666b707b1c4f52188a62efb
-    fetched: 2026-09-27
+    bytes: 366473
+    sha256: eaa496dead45e2d96a22843bf2c52917b986f1bb7fd3d98c1668063dea092c48
+    fetched: 2026-10-17
 
   geonames_cg:
     name: GeoNames country dump, Republic of the Congo
@@ -491,9 +491,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CG.zip
     extract: true
-    bytes: 259809
-    sha256: a67de44d3b73e954cc9ff1035844558347161478d21ee1ff0dc0d83718e13dd6
-    fetched: 2026-09-27
+    bytes: 259817
+    sha256: ace82490507bb539808da95746b5b9138426e5a1ff50f36be34294fcb2d6022f
+    fetched: 2026-10-17
 
   geonames_ci:
     name: GeoNames country dump, Ivory Coast
@@ -504,9 +504,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CI.zip
     extract: true
-    bytes: 545362
-    sha256: 1674bf7ec2698362bb3a1e2b384b82ce38d1e6a6f787c6af3f950131f7d0b2da
-    fetched: 2026-09-27
+    bytes: 545405
+    sha256: 81501ac7383c544d5588a2ef0126daddaebea27a161c24193d790c1f9fded0e0
+    fetched: 2026-10-17
 
   geonames_cm:
     name: GeoNames country dump, Cameroon
@@ -517,9 +517,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CM.zip
     extract: true
-    bytes: 575361
-    sha256: 84785ffa4f8312db9d9a00f2261584b9bfbf3aac376582c003797ce53391c59f
-    fetched: 2026-09-27
+    bytes: 575364
+    sha256: ef41cf5b1128a5ef8243147d47eeabf832c94c4abc498a491a633b431909194e
+    fetched: 2026-10-17
 
   geonames_cv:
     name: GeoNames country dump, Cape Verde
@@ -530,9 +530,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CV.zip
     extract: true
-    bytes: 214869
-    sha256: 2ade9612525781fad3b2a4e1c3de30f737319c5fa462563c7a2a60c7fc6b1264
-    fetched: 2026-09-27
+    bytes: 214865
+    sha256: d71e2201beb7e9ea311e84078bffc38f9dc61dd7b225d29619075aa05ca7f739
+    fetched: 2026-10-17
 
   geonames_dj:
     name: GeoNames country dump, Djibouti
@@ -543,9 +543,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/DJ.zip
     extract: true
-    bytes: 171819
-    sha256: 2fad44e0a8213520496ba9921a285da1de7c3f6575c6b06a0300a0903cc51acb
-    fetched: 2026-09-27
+    bytes: 171820
+    sha256: 2b3931bf2b57e9604eb5109917da7fbff16f87eecc82cb0acc77724dcae5c3cd
+    fetched: 2026-10-17
 
   geonames_eg:
     name: GeoNames country dump, Egypt
@@ -556,9 +556,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/EG.zip
     extract: true
-    bytes: 1858996
-    sha256: f69a1843330ad80ec72aac486b201e5c5fdb15203608cbc8ac0057d82cad3c28
-    fetched: 2026-09-27
+    bytes: 1859071
+    sha256: 25e385135f1dac468a74f8d83ba9e751f179ea5ad9f53fdd127c8b8d8402b424
+    fetched: 2026-10-17
 
   geonames_eh:
     name: GeoNames country dump, Western Sahara
@@ -570,8 +570,8 @@ sources:
     path: geonames/EH.zip
     extract: true
     bytes: 70065
-    sha256: 241d032ca055fa36ff515e8204f9e5a8ae3437b32a76d463aa151878692d4808
-    fetched: 2026-09-27
+    sha256: 0a20974f5e3ba9b96761c2a088828e98a51bfc1495f07cd0dbe9197c432d277e
+    fetched: 2026-10-17
 
   geonames_er:
     name: GeoNames country dump, Eritrea
@@ -582,9 +582,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ER.zip
     extract: true
-    bytes: 197180
-    sha256: de341a0db4773a4c8c27d3b46acde45ec1d63e0e72209ab5a6cf0af54856577b
-    fetched: 2026-09-27
+    bytes: 197184
+    sha256: d6230e76eb5cfa4953ee48e660d26e21caa64dce656cd09874b309f0ec9222c5
+    fetched: 2026-10-17
 
   geonames_et:
     name: GeoNames country dump, Ethiopia
@@ -595,9 +595,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ET.zip
     extract: true
-    bytes: 598217
-    sha256: 9c9a642b5f371acc3e5e9f6547f6cdab44183181d55350dfad8e60face00df14
-    fetched: 2026-09-27
+    bytes: 598219
+    sha256: 0999476905264612c735499a696ddbdb07055a09e3371a22e5ac986c3850a877
+    fetched: 2026-10-17
 
   geonames_ga:
     name: GeoNames country dump, Gabon
@@ -608,9 +608,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GA.zip
     extract: true
-    bytes: 171316
-    sha256: 8b3efb61bb7965f5e31fef9de7fafa481b0cc0d869433257874e2c6417237218
-    fetched: 2026-09-27
+    bytes: 171411
+    sha256: df3aa272d1ce4df84f9f0eb9fa47f6a5198ad49f568774fdee354ab88439736c
+    fetched: 2026-10-17
 
   geonames_gh:
     name: GeoNames country dump, Ghana
@@ -621,9 +621,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GH.zip
     extract: true
-    bytes: 605601
-    sha256: 279d3b644921b3a7f0234d8194d5367a10d39d935e31b91f12fd9b684ea518fb
-    fetched: 2026-09-27
+    bytes: 605598
+    sha256: 788b358402864d64c24ae1ff41336846a8224b7b226f032f00d0d2287d631cac
+    fetched: 2026-10-17
 
   geonames_gm:
     name: GeoNames country dump, The Gambia
@@ -634,9 +634,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GM.zip
     extract: true
-    bytes: 66656
-    sha256: c1767c1b8c421574c8a485a95e263dc20ca5d6962e4bcbd362fec0e2200bc79f
-    fetched: 2026-09-27
+    bytes: 66655
+    sha256: 8b36bfba630a8983d7f6abd7fb3b9dc45eaf6f923c53ef91b47b086b4f180b48
+    fetched: 2026-10-17
 
   geonames_gn:
     name: GeoNames country dump, Guinea
@@ -647,9 +647,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GN.zip
     extract: true
-    bytes: 259254
-    sha256: 9302c2c5c4753599a5821b1296add407bdff8744c7b030893792a5ed5ec50e3b
-    fetched: 2026-09-27
+    bytes: 259267
+    sha256: fabdf6efb13f7c3e65ce29b515a0c4f110398d2a4f15450ebf20c5ff9b80a52f
+    fetched: 2026-10-17
 
   geonames_gq:
     name: GeoNames country dump, Equatorial Guinea
@@ -660,9 +660,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GQ.zip
     extract: true
-    bytes: 113650
-    sha256: 3b7a1d5bfe12bc5506c59e89f585b5b4b55faad611bd94ca4e0c50617959cfb3
-    fetched: 2026-09-27
+    bytes: 113680
+    sha256: 078d123bed21e150322df28fd281491141961b672aa3f707f5aa965cc5b74e90
+    fetched: 2026-10-17
 
   geonames_gw:
     name: GeoNames country dump, Guinea-Bissau
@@ -673,9 +673,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GW.zip
     extract: true
-    bytes: 148080
-    sha256: c875767cb5092eaecaa13688693022107d36c34e46203d400fe9ca9ba9a6d7e7
-    fetched: 2026-09-27
+    bytes: 148075
+    sha256: 48867e5f044e54b5690a2b195afd6212269b43ce6fb08d208fec43aa1f1027f3
+    fetched: 2026-10-17
 
   geonames_ke:
     name: GeoNames country dump, Kenya
@@ -686,9 +686,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KE.zip
     extract: true
-    bytes: 859668
-    sha256: b2e6a2dde6b1c3af4ba42a2f74930256202f293a2a3a29459303a756408d30e6
-    fetched: 2026-09-27
+    bytes: 859699
+    sha256: 93448601bbc9b2371dee91b95f8c9a5e3d939c56665bfce229f8d30d19d4a23b
+    fetched: 2026-10-17
 
   geonames_km:
     name: GeoNames country dump, Comoros
@@ -699,9 +699,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KM.zip
     extract: true
-    bytes: 38388
-    sha256: b472e831d05e4a1b37456fe1751357434bbd8ccb1c3ae7a3ffdcfe44a32511fa
-    fetched: 2026-09-27
+    bytes: 38390
+    sha256: dc75367858de8eb85a3be787886658006d39ae18d2f99ca8b167527a7a2c1751
+    fetched: 2026-10-17
 
   geonames_lr:
     name: GeoNames country dump, Liberia
@@ -712,9 +712,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LR.zip
     extract: true
-    bytes: 250121
-    sha256: 9962ce7323cd2ed15ca10af6d6a7ddd232d8bfac280931b23cc9ab38f7139f0e
-    fetched: 2026-09-27
+    bytes: 250124
+    sha256: c6423c049e52a8253b33a20611b935b87501541a01723c98356a65d3090624f8
+    fetched: 2026-10-17
 
   geonames_ls:
     name: GeoNames country dump, Lesotho
@@ -725,9 +725,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LS.zip
     extract: true
-    bytes: 51548
-    sha256: 8e825e38b5754cd29577258f6688bcc8a702c627f3112366a0418f8276a335ba
-    fetched: 2026-09-27
+    bytes: 51585
+    sha256: f79b67652b13e76502cf44a20a4c8b2009ef448cc7fa81896e6c58c3fb5dcb52
+    fetched: 2026-10-17
 
   geonames_ly:
     name: GeoNames country dump, Libya
@@ -738,9 +738,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LY.zip
     extract: true
-    bytes: 973808
-    sha256: 1f906be7900cf66411da08db1e0336d0ecd606587c3a1fc7f8657cd8ad1237b9
-    fetched: 2026-09-27
+    bytes: 973835
+    sha256: 3ed90185ff57ad3415e9ddf1b3026df29be1531503351a1342d245f3e2acac14
+    fetched: 2026-10-17
 
   geonames_mg:
     name: GeoNames country dump, Madagascar
@@ -751,9 +751,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MG.zip
     extract: true
-    bytes: 1383075
-    sha256: 217e81dc456084503a8e3d987ba08dbe0a5dabc3b47f8340beaa56a2e4b23b4d
-    fetched: 2026-09-27
+    bytes: 1383062
+    sha256: 908cd43a4d31d7608e45bef85b6f4e4654ec2ea6e679c14ab08d19125b1189a6
+    fetched: 2026-10-17
 
   geonames_ml:
     name: GeoNames country dump, Mali
@@ -765,8 +765,8 @@ sources:
     path: geonames/ML.zip
     extract: true
     bytes: 684413
-    sha256: 79eb864ace6b693f0ad8c49aaf129a4f81f120f9f2407d1d62486b5671cbd7c2
-    fetched: 2026-09-27
+    sha256: 65531397a69c8889cca3dc7c3c07bc398dd6a3157faea5eeba51b1d841eb716f
+    fetched: 2026-10-17
 
   geonames_mr:
     name: GeoNames country dump, Mauritania
@@ -777,9 +777,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MR.zip
     extract: true
-    bytes: 556105
-    sha256: b994a028532b0da41832bb0469bb908e066fb9429e4919d0f19fe50b8fdff6c5
-    fetched: 2026-09-27
+    bytes: 556109
+    sha256: 26f3ad0d074d17688f96eedc9a1df7533eff8e9f599ac046ccbef254626a9841
+    fetched: 2026-10-17
 
   geonames_mu:
     name: GeoNames country dump, Mauritius
@@ -790,9 +790,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MU.zip
     extract: true
-    bytes: 64125
-    sha256: cd085344db9be415a6275f1cd42973d99707c19b5899f15c87761859aa81962b
-    fetched: 2026-09-27
+    bytes: 64131
+    sha256: 0c6ec0af8d3033d367b0f091a166d85b4290ca5d0fe7b98a827e6cacb04f5c79
+    fetched: 2026-10-17
 
   geonames_mw:
     name: GeoNames country dump, Malawi
@@ -803,9 +803,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MW.zip
     extract: true
-    bytes: 343489
-    sha256: 43d4c672ddf3d92b49255f05233f56261ec8f440aa0d06ad05640a5db478222a
-    fetched: 2026-09-27
+    bytes: 343490
+    sha256: 4d694079bbc29da66ac7d291242d7fedc2582e25c80d6bd3cf460134f2408e74
+    fetched: 2026-10-17
 
   geonames_mz:
     name: GeoNames country dump, Mozambique
@@ -816,9 +816,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MZ.zip
     extract: true
-    bytes: 1216082
-    sha256: ae99a4af999ac933467e2589d2b6c9b0cd92a5e27cf70f7ad1290bf14930f2a3
-    fetched: 2026-09-27
+    bytes: 1216084
+    sha256: 590824ca2dbe569ceb98d12c142c46585fc5e472e0d036082cb2310152f15c5a
+    fetched: 2026-10-17
 
   geonames_na:
     name: GeoNames country dump, Namibia
@@ -829,9 +829,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/NA.zip
     extract: true
-    bytes: 360361
-    sha256: ff37402bba1ed497a558f265384b2862d1561de8f8fe2a97ddde2bca6361da7e
-    fetched: 2026-09-27
+    bytes: 360365
+    sha256: d6a9846d6d497efa554693555f3ec1c88863e41b5e226ac3399166afed01ad1f
+    fetched: 2026-10-17
 
   geonames_ne:
     name: GeoNames country dump, Niger
@@ -842,9 +842,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/NE.zip
     extract: true
-    bytes: 641140
-    sha256: 68b0daeb5b25743cd5f233fce8d56fed51eb5521a5bfa4bb09a04e5be170f5fe
-    fetched: 2026-09-27
+    bytes: 641144
+    sha256: 2b1e62f94ef6622bf4b2ce2b1896662fd45096f850a791a9a280d51c004a1400
+    fetched: 2026-10-17
 
   geonames_ng:
     name: GeoNames country dump, Nigeria
@@ -855,9 +855,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/NG.zip
     extract: true
-    bytes: 1957750
-    sha256: 536d4222afe23a868eb7d33cf33b69975b21d2e0fe597ad53a1ea278558d7a54
-    fetched: 2026-09-27
+    bytes: 1957781
+    sha256: 39aeadaaae2745ea8e479ca6c3f38c3ff0ba34528dbbaa9a21ed26e9cae43133
+    fetched: 2026-10-17
 
   geonames_pt:
     name: GeoNames country dump, Portugal (for Madeira)
@@ -868,9 +868,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PT.zip
     extract: true
-    bytes: 1166322
-    sha256: 16db78e69e1e4be281b61575f0576bd365e5e73946e0b536facc86647e6a86ed
-    fetched: 2026-09-27
+    bytes: 1166349
+    sha256: 6e0586d23c2a983a9ac29a8d3a6a54814c6b7788111aa116c02acb0de7d324aa
+    fetched: 2026-10-17
 
   geonames_re:
     name: GeoNames country dump, Réunion
@@ -882,8 +882,8 @@ sources:
     path: geonames/RE.zip
     extract: true
     bytes: 68388
-    sha256: b306962061323844e690f89557e682e6ea3254824b981984c05b9b6076d458bd
-    fetched: 2026-09-27
+    sha256: 7a0a6e24cee47266b2529daa3b0f6302f579a73b50eaf2703b8a8d6f97610032
+    fetched: 2026-10-17
 
   geonames_rw:
     name: GeoNames country dump, Rwanda
@@ -894,9 +894,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/RW.zip
     extract: true
-    bytes: 487348
-    sha256: 8634787379925153fb02ed66fc4a7bdd904f6a3c9c86091b3179530c3153558b
-    fetched: 2026-09-27
+    bytes: 487347
+    sha256: 454a520e21ded6317f25cfbba1920ade502ae5c232806978adf745ffb84990fb
+    fetched: 2026-10-17
 
   geonames_sc:
     name: GeoNames country dump, Seychelles
@@ -907,9 +907,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SC.zip
     extract: true
-    bytes: 33761
-    sha256: bd3711c387ae8daabe10e52c1967f263aa2305e37890e0859d09c09c5bd17ab6
-    fetched: 2026-09-27
+    bytes: 33758
+    sha256: 95e82706bd4e087243d181120206451f75c325c0e1d9590c04d96764d617f238
+    fetched: 2026-10-17
 
   geonames_sd:
     name: GeoNames country dump, Sudan
@@ -920,9 +920,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SD.zip
     extract: true
-    bytes: 804612
-    sha256: 05513171ab5ef7f44b9fdbdb4aefbab17536fccb1127b8d049a594d13054a813
-    fetched: 2026-09-27
+    bytes: 804610
+    sha256: 99af69a07ca5d781eff3562f235475bc5d381018f09d414e35031646b28ca937
+    fetched: 2026-10-17
 
   geonames_sl:
     name: GeoNames country dump, Sierra Leone
@@ -933,9 +933,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SL.zip
     extract: true
-    bytes: 387090
-    sha256: d3a4f252064c1bb08f152514d239fdd5fbb457955ddb95ae3ba35f8dccbff6ce
-    fetched: 2026-09-27
+    bytes: 387092
+    sha256: 395650e7f3bf33188af44f7b996d23a6713e9e8cf164018b616e9b36a69126ca
+    fetched: 2026-10-17
 
   geonames_sn:
     name: GeoNames country dump, Senegal
@@ -946,9 +946,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SN.zip
     extract: true
-    bytes: 414088
-    sha256: 32be94fefd1e1f7da3c1e7391931f3b0baa248b11b26b1be258326e476187d17
-    fetched: 2026-09-27
+    bytes: 414093
+    sha256: 428a7a403fb8d3d3a2532c940f14c75834f56563508aff5c636166e4766b7ccf
+    fetched: 2026-10-17
 
   geonames_so:
     name: GeoNames country dump, Somalia
@@ -959,9 +959,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SO.zip
     extract: true
-    bytes: 490546
-    sha256: 0d2f49244340b6f7cdec51cae6bf2711ba78b57d316c91b439e62c396b0e362b
-    fetched: 2026-09-27
+    bytes: 490553
+    sha256: 570c934244498056b46d3b489c6c43d74a7ccc65ac707154567e38173cc512b0
+    fetched: 2026-10-17
 
   geonames_ss:
     name: GeoNames country dump, South Sudan
@@ -972,9 +972,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SS.zip
     extract: true
-    bytes: 324535
-    sha256: d8580717be17aad55a40775cd1a1060e47faa71849f4e2092da764cebd612082
-    fetched: 2026-09-27
+    bytes: 324536
+    sha256: 2b44c0773d757f7561acc7f2922f5e21e7cc0505374c4e034a2042ab3b2dff2f
+    fetched: 2026-10-17
 
   geonames_st:
     name: GeoNames country dump, São Tomé and Príncipe
@@ -985,9 +985,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ST.zip
     extract: true
-    bytes: 46143
-    sha256: 6cc9dd8137a1dd6da189a00efe7d3d60c60d3c66ae7fa16e17e2e49046904ee0
-    fetched: 2026-09-27
+    bytes: 46146
+    sha256: ff5a9fc292cef198e3ae2614920da8e1776596244072dcfb810fe82506b75b22
+    fetched: 2026-10-17
 
   geonames_sz:
     name: GeoNames country dump, Eswatini
@@ -998,9 +998,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SZ.zip
     extract: true
-    bytes: 58762
-    sha256: afff6473085847bea2a57d51992515b58012943ca501ec50b271d754011bfc20
-    fetched: 2026-09-27
+    bytes: 58761
+    sha256: 2a7fb2bdfaae70f2c057684b9f1aef897ef5ad25b02121365443549ba26d53b0
+    fetched: 2026-10-17
 
   geonames_td:
     name: GeoNames country dump, Chad
@@ -1011,9 +1011,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TD.zip
     extract: true
-    bytes: 606479
-    sha256: d7a56516c9c91350feb9a90cba961a5370259dd3cc940668506ac15a3b67396f
-    fetched: 2026-09-27
+    bytes: 606493
+    sha256: 9f58c14430db253ba22c0852affa0cda0e21111695c628e00013491a49dcc12f
+    fetched: 2026-10-17
 
   geonames_tg:
     name: GeoNames country dump, Togo
@@ -1024,9 +1024,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TG.zip
     extract: true
-    bytes: 135320
-    sha256: 8c2822eb7422c7d2fe30ed086356e462eb97618a54b8979411eedf27668f44a2
-    fetched: 2026-09-27
+    bytes: 135316
+    sha256: 04088be3bf509209b1c6bbec7f72b8ea8db4e88fb5090fded47483a3ba61b55a
+    fetched: 2026-10-17
 
   geonames_tz:
     name: GeoNames country dump, Tanzania
@@ -1037,9 +1037,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TZ.zip
     extract: true
-    bytes: 531716
-    sha256: e14eaad3c2bc72103780aa57cfb5f0299498577b1c29137c3864bbd9f37e4490
-    fetched: 2026-09-27
+    bytes: 531723
+    sha256: 141f33fe17e448064144e0d42d2da6c4a7dcb8c9691e0e6a2c977a22512d7d14
+    fetched: 2026-10-17
 
   geonames_ug:
     name: GeoNames country dump, Uganda
@@ -1051,8 +1051,8 @@ sources:
     path: geonames/UG.zip
     extract: true
     bytes: 735570
-    sha256: 78f7b183bffdb0573061ecab29af58769bd0615b683bc69ad3949202a61a00b2
-    fetched: 2026-09-27
+    sha256: 55230d2bad040688188ebc68c05a4c37add963e5260a2b6e8828f002cf5812a5
+    fetched: 2026-10-17
 
   geonames_ye:
     name: GeoNames country dump, Yemen (for Socotra)
@@ -1063,9 +1063,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/YE.zip
     extract: true
-    bytes: 3810009
-    sha256: 69ee5e26c2e0d6afec5e9d6f1972a4679d5faa4415002328941b831050ece233
-    fetched: 2026-09-27
+    bytes: 3810029
+    sha256: ef5baa8ff086ba209294fd268cb18af790c2f14bab7b13d00d58564cfa434569
+    fetched: 2026-10-17
 
   geonames_yt:
     name: GeoNames country dump, Mayotte
@@ -1076,9 +1076,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/YT.zip
     extract: true
-    bytes: 26227
-    sha256: 0d09fbe33a34ea44eff65c1da8a0ecffbe96a6d219396585cf8dabc6da1452a3
-    fetched: 2026-09-27
+    bytes: 26234
+    sha256: 9981506eea68e999efb6496eef1cd8d4bb8d9bad9dce584d9b367adb98c8a9f0
+    fetched: 2026-10-17
 
   geonames_za:
     name: GeoNames country dump, South Africa
@@ -1089,9 +1089,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ZA.zip
     extract: true
-    bytes: 2694932
-    sha256: 5d0a2d3ad8ca85d84f18db08c7714c7f6e035e3c3e86c4dfc9a5b9c50ce1adf8
-    fetched: 2026-09-27
+    bytes: 2694967
+    sha256: 2e1895b44953214c80db4f1e741992411725c5d59e9de3a18e067b326ac42253
+    fetched: 2026-10-17
 
   geonames_zm:
     name: GeoNames country dump, Zambia
@@ -1102,9 +1102,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ZM.zip
     extract: true
-    bytes: 672520
-    sha256: 10fdfd3894a4fd4683b1be661dc86c9918af8109fddda6bf0dbbb1e3d37f6b6c
-    fetched: 2026-09-27
+    bytes: 672524
+    sha256: 7b0527cd59430318061c8bce44b8f7634186719b46acfbc27db986c1aa586614
+    fetched: 2026-10-17
 
   geonames_zw:
     name: GeoNames country dump, Zimbabwe
@@ -1115,9 +1115,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ZW.zip
     extract: true
-    bytes: 650562
-    sha256: bbd05f255f2f0c21f0436160ec3437fa09bc3028785b67247fd62afe52d99a22
-    fetched: 2026-09-27
+    bytes: 650561
+    sha256: 77b2f8f313786f32f574917bf4f4f943f6801b03bdd0b97f5eb49d42f28f37ec
+    fetched: 2026-10-17
 
   # Asia (region asia, ADR 0010). Checksums recorded after the first download.
   geonames_ae:
@@ -1129,9 +1129,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AE.zip
     extract: true
-    bytes: 345305
-    sha256: 8bd4a4654fe1e163787445c27ba1f31f73acc94b1e55a5a5872f67fb6a0049dd
-    fetched: 2026-09-28
+    bytes: 345308
+    sha256: 4412103e86bc338d25667029afebdcfb1552cec7889224e65c1c86565a6b5f30
+    fetched: 2026-10-17
 
   geonames_af:
     name: GeoNames country dump, Afghanistan
@@ -1142,9 +1142,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AF.zip
     extract: true
-    bytes: 4867372
-    sha256: 49ef9536e72ebbc1f0d6aaef9cc8d4f52cd564705ab9747c79d09f1d360906d9
-    fetched: 2026-09-28
+    bytes: 4867388
+    sha256: 71ab1c947c3342b14113b3a9f30f1bf57591fb64cc893543de0aff4a9353bf11
+    fetched: 2026-10-17
 
   geonames_am:
     name: GeoNames country dump, Armenia
@@ -1155,9 +1155,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AM.zip
     extract: true
-    bytes: 1169483
-    sha256: 20a277002dc472fc305997d54b55ccab7e926caa674682a70be385b44684d301
-    fetched: 2026-09-28
+    bytes: 1169594
+    sha256: 2b7a31ae2357dddb23b0caf8ab5f5576ac60873e1229ca7bfca8ec423c683d46
+    fetched: 2026-10-17
 
   geonames_az:
     name: GeoNames country dump, Azerbaijan
@@ -1168,9 +1168,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AZ.zip
     extract: true
-    bytes: 631249
-    sha256: b2ab76c82828a68fc2093bd0778cbd8c736a80b403b0e229b8a4f9cfcb22cc14
-    fetched: 2026-09-28
+    bytes: 631382
+    sha256: 4118d4da27a28e38ad28d437878c149b58ec60eed45990006d4132b75d69dd6d
+    fetched: 2026-10-17
 
   geonames_bd:
     name: GeoNames country dump, Bangladesh
@@ -1181,9 +1181,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BD.zip
     extract: true
-    bytes: 1665556
-    sha256: 69c39962577db0ffd41297ccacc52983ca22d051f01778842988146cb4ce0a23
-    fetched: 2026-09-28
+    bytes: 1665566
+    sha256: dcfba5113056c599b813de4b9195428d7d7168211fe4bcc20eaef557caf66303
+    fetched: 2026-10-17
 
   geonames_bh:
     name: GeoNames country dump, Bahrain
@@ -1194,9 +1194,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BH.zip
     extract: true
-    bytes: 77156
-    sha256: 502497663f96cf8604fcb540377418423b22bc6a76a8f2d8c84c9da5a816b817
-    fetched: 2026-09-28
+    bytes: 77163
+    sha256: cfcd6af19c2b255fffc69aa43b1c1473e16acd6616757085b086152610d916d3
+    fetched: 2026-10-17
 
   geonames_bn:
     name: GeoNames country dump, Brunei
@@ -1207,9 +1207,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BN.zip
     extract: true
-    bytes: 42419
-    sha256: 3588390060998e3f679b7ce680301ab71780e470d69a88faea435b485f8a9d12
-    fetched: 2026-09-28
+    bytes: 42417
+    sha256: d2ae0455b3250a1c5680f84180c9917b0f0ba7fa35769402bf5f987ab75feb45
+    fetched: 2026-10-17
 
   geonames_bt:
     name: GeoNames country dump, Bhutan
@@ -1220,9 +1220,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BT.zip
     extract: true
-    bytes: 29892
-    sha256: ada33ed7e484ea4cee1379601c5472055da7373e879fa08068ddae83ac6d8422
-    fetched: 2026-09-28
+    bytes: 29897
+    sha256: 89312c7517f7ce0664cbd566a27db6f572409cbabf53347d3c7c17adcaef707b
+    fetched: 2026-10-17
 
   geonames_cn:
     name: GeoNames country dump, China
@@ -1233,9 +1233,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CN.zip
     extract: true
-    bytes: 32196388
-    sha256: 3843cfc2eaac265cb893dd76f73438972847cfe322896c686e689cafc3d8b6db
-    fetched: 2026-09-28
+    bytes: 32196606
+    sha256: 5b6dfb4e9c2d88ba0f01b41552954b6ad8af3833ce6e42ccac1242304e204e45
+    fetched: 2026-10-17
 
   geonames_cy:
     name: GeoNames country dump, Cyprus
@@ -1246,9 +1246,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CY.zip
     extract: true
-    bytes: 292529
-    sha256: 43188b5858bec51b4790a8b6c84650c778ef2abb19aea987e044e9ba3612e810
-    fetched: 2026-09-28
+    bytes: 292528
+    sha256: b16809c2e95040ed83fad78cef3554d9cd5377f132959f176f5d865c100ae11f
+    fetched: 2026-10-17
 
   geonames_ge:
     name: GeoNames country dump, Georgia
@@ -1259,9 +1259,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GE.zip
     extract: true
-    bytes: 448545
-    sha256: 9a8903eb144acaf6993053941c9f23adb36edd5ef8cbb86c90d1bcc69b148457
-    fetched: 2026-09-28
+    bytes: 448652
+    sha256: ebef09d71775d1ff8290f9ea5fe59bc0c4b634ca3dd0a6c68f2bc9936182482e
+    fetched: 2026-10-17
 
   geonames_gr:
     name: GeoNames country dump, Greece (for the Aegean islands GMBA files under the Anatolian highlands)
@@ -1272,9 +1272,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GR.zip
     extract: true
-    bytes: 1738597
-    sha256: e71b24a515472009a99156fc059b1fa9df1e20048e3231698dea64516bafee1c
-    fetched: 2026-09-28
+    bytes: 1738871
+    sha256: b3d89d5d1ac87c45d73da02b120383fd28b5cb6506d2e50a3f9f9cab579aa9bc
+    fetched: 2026-10-17
 
   geonames_hk:
     name: GeoNames country dump, Hong Kong
@@ -1285,9 +1285,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/HK.zip
     extract: true
-    bytes: 121014
-    sha256: bc382571c840e5f22ae8d5f5a3cf019e0e52ccaa4f9efd7e757ab8c39b526fe6
-    fetched: 2026-09-28
+    bytes: 121006
+    sha256: e74701a11e4c9ad238389eee8829047a5ddf863afa5b27057fea06c548faf8ec
+    fetched: 2026-10-17
 
   geonames_id:
     name: GeoNames country dump, Indonesia
@@ -1298,9 +1298,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ID.zip
     extract: true
-    bytes: 10389517
-    sha256: bd39d78ba0bf3554eff63b313c8ae80e0eaa0326490267ef5aa003981ab3479c
-    fetched: 2026-09-28
+    bytes: 10389683
+    sha256: a2819bfcaa1ea98fc396c9124ddd64760ca07baff2e1e47d59f8f4f158d673ab
+    fetched: 2026-10-17
 
   geonames_il:
     name: GeoNames country dump, Israel
@@ -1311,9 +1311,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/IL.zip
     extract: true
-    bytes: 582645
-    sha256: 88db4414e58f6270d054f6ddb4670785d19a82f274f8aecca616b8a30e41387b
-    fetched: 2026-09-28
+    bytes: 582641
+    sha256: 998b5865fbdab047bb24b2bc409f6720675daf638d2e73bc31f8405b0ac7f06f
+    fetched: 2026-10-17
 
   geonames_in:
     name: GeoNames country dump, India
@@ -1324,9 +1324,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/IN.zip
     extract: true
-    bytes: 15751840
-    sha256: 5b4d525d3a8ed9b5e06dce235af30117e94ef9dd7d34e7f60cfbd6abbef9ed77
-    fetched: 2026-09-28
+    bytes: 15752614
+    sha256: 9e6374d0fe7d9a5268a432daa9aba6f5a545041c05ea6e67c9427edefc93a5ba
+    fetched: 2026-10-17
 
   geonames_iq:
     name: GeoNames country dump, Iraq
@@ -1337,9 +1337,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/IQ.zip
     extract: true
-    bytes: 2800458
-    sha256: 25752faa666b21417d0c9b0044dfa0fc7655afa745b5110aceec29dad9a31c13
-    fetched: 2026-09-28
+    bytes: 2800439
+    sha256: c6c4fd821aecb04634ed1dee10c363f24a4cd769e96164fc6b1dc4f4f4b08d6a
+    fetched: 2026-10-17
 
   geonames_ir:
     name: GeoNames country dump, Iran
@@ -1350,9 +1350,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/IR.zip
     extract: true
-    bytes: 13644341
-    sha256: f090ed8efb4c65af61600e7bd69e83f44d93a2e35f71e688a37501bd42e9ea5b
-    fetched: 2026-09-28
+    bytes: 13651323
+    sha256: 53026ab92da0f056de58422fe5511fd4e0f79e73dd055e04ac663149d6757c5f
+    fetched: 2026-10-17
 
   geonames_jo:
     name: GeoNames country dump, Jordan
@@ -1363,9 +1363,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/JO.zip
     extract: true
-    bytes: 693116
-    sha256: 46bc75c4c2a487430883d9c8d5d534b89dbb83788da6a94d4732f8ea0dd06605
-    fetched: 2026-09-28
+    bytes: 693127
+    sha256: a2fcc4f3da50c1b580b7d288943e123ea2e12f3c6f4ae10a63c570eccaad1c02
+    fetched: 2026-10-17
 
   geonames_jp:
     name: GeoNames country dump, Japan
@@ -1376,9 +1376,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/JP.zip
     extract: true
-    bytes: 4959038
-    sha256: 4e3ccdea1db6c0f8a43b3c19ddac52438d5e4a6e2e659a16db01db96295a850a
-    fetched: 2026-09-28
+    bytes: 4959408
+    sha256: 0c94317b0984aa1d1a7166b9a0369cfb0047dfc7b20d3eccafe25a4ee812b9a3
+    fetched: 2026-10-17
 
   geonames_kg:
     name: GeoNames country dump, Kyrgyzstan
@@ -1389,9 +1389,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KG.zip
     extract: true
-    bytes: 346116
-    sha256: 3031236d7fa9f34b50d43823195aa28758f7be57f5c772a79be7819b32a1042b
-    fetched: 2026-09-28
+    bytes: 346122
+    sha256: 49226d3e4aac1ff18f82d583dad266b7816690414367c8df74b22da0838b05e3
+    fetched: 2026-10-17
 
   geonames_kh:
     name: GeoNames country dump, Cambodia
@@ -1402,9 +1402,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KH.zip
     extract: true
-    bytes: 785527
-    sha256: 5a61d3979ca4f2aef2cdee6235785d116de07643f3090a313377fc22ec589c72
-    fetched: 2026-09-28
+    bytes: 785547
+    sha256: 7ceb9bf799d781443b3fea59dea41c2fe958c1c44d35fc1575b935a088bab20e
+    fetched: 2026-10-17
 
   geonames_kp:
     name: GeoNames country dump, North Korea
@@ -1415,9 +1415,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KP.zip
     extract: true
-    bytes: 2529771
-    sha256: 8420006f80e8855768adc97c11c1161108d7d9a3708a717454cbeac955d62854
-    fetched: 2026-09-28
+    bytes: 2529773
+    sha256: 7fca9624e1a5f2d0d048488621dd365e18869b853b711948c5c1f88f3950f2da
+    fetched: 2026-10-17
 
   geonames_kr:
     name: GeoNames country dump, South Korea
@@ -1428,9 +1428,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KR.zip
     extract: true
-    bytes: 5409063
-    sha256: 3f861cfcdc0afb0cf07a078b4eb7ef1188982b100a6110ae215f1b6a4099f8e5
-    fetched: 2026-09-28
+    bytes: 5409092
+    sha256: b1aee47a5d4d3da1c39924d13df8bbf0d857b7a1cdedd8d9ed73b392503667a7
+    fetched: 2026-10-17
 
   geonames_kw:
     name: GeoNames country dump, Kuwait
@@ -1441,9 +1441,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KW.zip
     extract: true
-    bytes: 58071
-    sha256: 711452aa677460b0815a66623f7b12dc13d588726f2f133d240a9d8c181a6c35
-    fetched: 2026-09-28
+    bytes: 58077
+    sha256: bcc634708bf5a378ddd0b040b2c8b2c5e8a4110234da07c8a66df5019c3ebc4b
+    fetched: 2026-10-17
 
   geonames_kz:
     name: GeoNames country dump, Kazakhstan
@@ -1454,9 +1454,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KZ.zip
     extract: true
-    bytes: 2721669
-    sha256: e7abc94f0722a4ed3c81ddd6442fbb1a9f015ae55d6618018866b1aa1554b3ca
-    fetched: 2026-09-28
+    bytes: 2721683
+    sha256: 580567f2e832ed0f35dd2bf4c544f29deafd3c8d555d73bea7bcc0669f07bce7
+    fetched: 2026-10-17
 
   geonames_la:
     name: GeoNames country dump, Laos
@@ -1467,9 +1467,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LA.zip
     extract: true
-    bytes: 716846
-    sha256: 3d41810fd5bbb26a0733388a4ec2b55dcb2ef480c7deaf0844c1d70b01dc9abb
-    fetched: 2026-09-28
+    bytes: 716852
+    sha256: d4e66ce5f50f86b9100b9c43966a9f7d5946a7dcb9a3fff328bcc209809be440
+    fetched: 2026-10-17
 
   geonames_lb:
     name: GeoNames country dump, Lebanon
@@ -1480,9 +1480,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LB.zip
     extract: true
-    bytes: 1139468
-    sha256: 3c84b955b614a0133a3baa99d1d21323f3497ecd1bd3c9ee825bbf0398824ba6
-    fetched: 2026-09-28
+    bytes: 1139472
+    sha256: 94470274269745008524d0d49160aa551103d0ad22a0d287aaf60319264a6b3f
+    fetched: 2026-10-17
 
   geonames_lk:
     name: GeoNames country dump, Sri Lanka
@@ -1494,8 +1494,8 @@ sources:
     path: geonames/LK.zip
     extract: true
     bytes: 1515587
-    sha256: 28edd4a3f5cc751a59d58915b5caaf6436bebd751df17d82c3be12bab13c1ea1
-    fetched: 2026-09-28
+    sha256: 7693df1b26a8749cc597731112bb543a971a5f5266733795873377fd8ad50eb9
+    fetched: 2026-10-17
 
   geonames_mm:
     name: GeoNames country dump, Myanmar
@@ -1506,9 +1506,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MM.zip
     extract: true
-    bytes: 1936167
-    sha256: 89d887efa04c110a6059d856d4d4ea3f26f8f75f25e1aed319d0ad84ad41eded
-    fetched: 2026-09-28
+    bytes: 1936140
+    sha256: a80bb90c94325c65aca42df35b45f78cb0e5019d1367bc094a1ac1468e81cd8c
+    fetched: 2026-10-17
 
   geonames_mn:
     name: GeoNames country dump, Mongolia
@@ -1519,9 +1519,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MN.zip
     extract: true
-    bytes: 306744
-    sha256: d648279452a8a00d5fe0ffcaf073bb78d64d4e1842717c7d4d201242c60ac1e5
-    fetched: 2026-09-28
+    bytes: 306748
+    sha256: 5ba4ee6f7019da42a1d0636e2d7c5ca2c27f504598af4ae2da080e8722678384
+    fetched: 2026-10-17
 
   geonames_mo:
     name: GeoNames country dump, Macao
@@ -1532,9 +1532,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MO.zip
     extract: true
-    bytes: 15537
-    sha256: 4ce691fe5d54454659ed7f623196816593e30933028319d55d5e7abb21c883d3
-    fetched: 2026-09-28
+    bytes: 15536
+    sha256: 19bc6554e5daa476be327179f38196786e3db9144eade140a578fe3a5ec8087c
+    fetched: 2026-10-17
 
   geonames_mv:
     name: GeoNames country dump, Maldives
@@ -1545,9 +1545,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MV.zip
     extract: true
-    bytes: 69980
-    sha256: 8efac3e25c08ba8e56fdb12327ce2f431a72531f558387aa04ecad968af7fc94
-    fetched: 2026-09-28
+    bytes: 69982
+    sha256: bf7e9618b6c86bbe9387923ef78db9cf320008744d35814a839e74f49fab11af
+    fetched: 2026-10-17
 
   geonames_my:
     name: GeoNames country dump, Malaysia
@@ -1558,9 +1558,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MY.zip
     extract: true
-    bytes: 1764913
-    sha256: af73359091b1203d730171c168deec8cb32555617620527d052f18979ebdf8e2
-    fetched: 2026-09-28
+    bytes: 1765017
+    sha256: fa3ca5fa2bab13dbfe8c899d251bb2d6ba0d8ebd958cc4e96a515c1f0efa9a90
+    fetched: 2026-10-17
 
   geonames_np:
     name: GeoNames country dump, Nepal
@@ -1571,9 +1571,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/NP.zip
     extract: true
-    bytes: 3459487
-    sha256: fdde9f4362cc598d3d739d4e6a78ff3d6cb953cf0d15f086027fbd0883d78612
-    fetched: 2026-09-28
+    bytes: 3459480
+    sha256: e34491a77b4bd613b96d8264872c5e5f7db237720405a0cde27f6a5ce3dd7f1c
+    fetched: 2026-10-17
 
   geonames_om:
     name: GeoNames country dump, Oman
@@ -1584,9 +1584,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/OM.zip
     extract: true
-    bytes: 587797
-    sha256: 96afe699319358c4f0a67b670a39211fe2b6de57a3d2dea4144b190e04da8cd5
-    fetched: 2026-09-28
+    bytes: 587820
+    sha256: fe08871b033fcca420415003a2beebd6c41d2e1589d7374605eb4f713027c928
+    fetched: 2026-10-17
 
   geonames_ph:
     name: GeoNames country dump, Philippines
@@ -1597,9 +1597,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PH.zip
     extract: true
-    bytes: 2555368
-    sha256: e00e993709a0369970c083c0cef41ea90f771d11ef8a5841973cd7f8f2c2f76a
-    fetched: 2026-09-28
+    bytes: 2555597
+    sha256: 75203e7792aaf609a8a5aa56bb42e98ef7296449589445a46cc7345ac659cdd8
+    fetched: 2026-10-17
 
   geonames_pk:
     name: GeoNames country dump, Pakistan
@@ -1611,8 +1611,8 @@ sources:
     path: geonames/PK.zip
     extract: true
     bytes: 6238013
-    sha256: e31b204fbc3e342e5db670fa0ae629e77dd346570345fd54d5ca00b6f96256f4
-    fetched: 2026-09-28
+    sha256: 0a28b90076b0d03d49f9605681bd6564a62986a87b74e75512e698d8752a2ab0
+    fetched: 2026-10-17
 
   geonames_ps:
     name: GeoNames country dump, Palestine
@@ -1623,9 +1623,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PS.zip
     extract: true
-    bytes: 308148
-    sha256: 1ced6d43b399e8133dd5f74583f12e856e7b8e5357160eb1b7b4e6c7cd9c06f2
-    fetched: 2026-09-28
+    bytes: 308231
+    sha256: f92963daf38191d9171dd0efa8428d293a2af3794b0a49a1e6de1bb1ef114ff0
+    fetched: 2026-10-17
 
   geonames_qa:
     name: GeoNames country dump, Qatar
@@ -1636,9 +1636,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/QA.zip
     extract: true
-    bytes: 237620
-    sha256: bd12dec244bce3768a5dc8675669037d4d6573cb83c80919289859a80aa3adb2
-    fetched: 2026-09-28
+    bytes: 237626
+    sha256: 62af99a7b1e22f00b63600724cd4a702afe46e20935614a7e9ad924d3de95543
+    fetched: 2026-10-17
 
   geonames_ru:
     name: GeoNames country dump, Russia
@@ -1649,9 +1649,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/RU.zip
     extract: true
-    bytes: 15248418
-    sha256: dd664466aa785f8d8c163854e182062357a3ae98c976ebf5c7d0bab768727570
-    fetched: 2026-09-28
+    bytes: 15250397
+    sha256: 154c605305b7f35cd8cc620e8c254c64660f0535a54e1e6bb1e7f9105e77f2ef
+    fetched: 2026-10-17
 
   geonames_sa:
     name: GeoNames country dump, Saudi Arabia
@@ -1662,9 +1662,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SA.zip
     extract: true
-    bytes: 1232460
-    sha256: f7a68d37a8f456991f6549edaf8690c51c54683f6d870653395c603da61f1d79
-    fetched: 2026-09-28
+    bytes: 1232462
+    sha256: 25a3d1cd952d317f58ca1f246609440c0237ea68a7c6438be313f8c6966bd55a
+    fetched: 2026-10-17
 
   geonames_sg:
     name: GeoNames country dump, Singapore
@@ -1675,9 +1675,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SG.zip
     extract: true
-    bytes: 69019
-    sha256: 0e118188651af7b988192215a21f26caac979ef88ba477952e738858910f3bf7
-    fetched: 2026-09-28
+    bytes: 69029
+    sha256: b7f5700b7c374c380bcfc9adab9cc3f40b2a3467bf19acf5328def8da5e991cf
+    fetched: 2026-10-17
 
   geonames_sy:
     name: GeoNames country dump, Syria
@@ -1688,9 +1688,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SY.zip
     extract: true
-    bytes: 1999104
-    sha256: 99be0d04edf23987b2d4a91278ee30a827b36ffc48ab2bd5038ba5ebf2380031
-    fetched: 2026-09-28
+    bytes: 1999100
+    sha256: 6ef93853319098cc397de4429358125fe439313a9e64c359125407ab36fb2e68
+    fetched: 2026-10-17
 
   geonames_th:
     name: GeoNames country dump, Thailand
@@ -1701,9 +1701,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TH.zip
     extract: true
-    bytes: 9811047
-    sha256: 448236f02ceb7ceaf2a63d308e9e03f0632fc4bb6e2f7e7c4fea1cd6c4ed033c
-    fetched: 2026-09-28
+    bytes: 9811030
+    sha256: 7f20ee565f83858636f42c874d7e97453c345849ec600b4c2bf9e261537df239
+    fetched: 2026-10-17
 
   geonames_tj:
     name: GeoNames country dump, Tajikistan
@@ -1714,9 +1714,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TJ.zip
     extract: true
-    bytes: 188375
-    sha256: 62d5b2a8ecc47ed0bbeb68be840ab5b78e65320c1d457bf8a2657c741812b1c8
-    fetched: 2026-09-28
+    bytes: 188383
+    sha256: aa876fd466671ea6ffe51998ebef9911f11ee6737953887a78295e5d666095af
+    fetched: 2026-10-17
 
   geonames_tl:
     name: GeoNames country dump, Timor-Leste
@@ -1727,9 +1727,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TL.zip
     extract: true
-    bytes: 215736
-    sha256: 4bacbb70749902bb1d16d109e3897c5a2f06a013b7dda9b53da67062c5392bdc
-    fetched: 2026-09-28
+    bytes: 215743
+    sha256: 2676103042cca2bcdf9ab801536006884c470344630f356741d287506709ce1e
+    fetched: 2026-10-17
 
   geonames_tm:
     name: GeoNames country dump, Turkmenistan
@@ -1740,9 +1740,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TM.zip
     extract: true
-    bytes: 219151
-    sha256: ce7751c31681aed4f8eb70525d167c29a1738924a8c4e93a143e9e84dec270cb
-    fetched: 2026-09-28
+    bytes: 221056
+    sha256: db7206340b87f78680690b6de4002bec9fec5dad1b34e39b1242da9c4fe0cf74
+    fetched: 2026-10-17
 
   geonames_tr:
     name: GeoNames country dump, Turkey
@@ -1753,9 +1753,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TR.zip
     extract: true
-    bytes: 3603685
-    sha256: c2c2c0d3ab25d521783009fcfa7c0d0e00a239f7daa47b3d2f70f9579084d5f0
-    fetched: 2026-09-28
+    bytes: 3612197
+    sha256: 0beba99ba9f21949f9213fe9fa29e47d4cfc00fe0571d8fabb0b99cf769073b5
+    fetched: 2026-10-17
 
   geonames_tw:
     name: GeoNames country dump, Taiwan
@@ -1766,9 +1766,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TW.zip
     extract: true
-    bytes: 2299633
-    sha256: ce54d80174f8c0bbed9519160eedade053507e2055d0939499a06f7314ece64a
-    fetched: 2026-09-28
+    bytes: 2299668
+    sha256: 97d3e663a89833c65a0434f66d1c66249c332686d474cae33898368c52c51c16
+    fetched: 2026-10-17
 
   geonames_uz:
     name: GeoNames country dump, Uzbekistan
@@ -1779,9 +1779,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/UZ.zip
     extract: true
-    bytes: 367048
-    sha256: f2e18a9f9d81f6b3a290ecee10f9ed49556ff311a24131fbfe53ae49cf9c4458
-    fetched: 2026-09-28
+    bytes: 367050
+    sha256: 63cf21bb105a5ba9582ba3369a96ec7ba39e27f77a2a3567d5374fb678663d05
+    fetched: 2026-10-17
 
   geonames_vn:
     name: GeoNames country dump, Vietnam
@@ -1792,9 +1792,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/VN.zip
     extract: true
-    bytes: 1967629
-    sha256: 0ce1a69350fc224edd593e04075586a64c1d809c34eb579fd8fb415a2b355d1b
-    fetched: 2026-09-28
+    bytes: 1967680
+    sha256: 2ebcf7df76c10a2ff34e6444182ae74cd9b8f6136c589dc8b5143ea95ead7e1e
+    fetched: 2026-10-17
 
   # Europe (region europe, ADR 0011). Checksums recorded after the first download. Russia, Spain,
   # Portugal, Greece and the Caucasus countries (ge, am, az, tr) are listed above.
@@ -1807,9 +1807,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AL.zip
     extract: true
-    bytes: 385405
-    sha256: 1e98676931d4f63af7596849d980439927d86f04abf114aa47ab19589f014689
-    fetched: 2026-09-29
+    bytes: 385404
+    sha256: 65d857b84680587b69eaa03acb1471765ee2a01c4e397dd5c76e389c1f5b799f
+    fetched: 2026-10-17
 
   geonames_ad:
     name: GeoNames country dump, Andorra
@@ -1821,8 +1821,8 @@ sources:
     path: geonames/AD.zip
     extract: true
     bytes: 97846
-    sha256: 0d6211502ad8e8d9418c4bb6434096f72f7916fd85b999f18bfec1f398b6a7c3
-    fetched: 2026-09-29
+    sha256: 0c87246d3a602f9e1fc19fdc3f4c8dd48837cce9e0c89dc4ec64e1bce22fcaf2
+    fetched: 2026-10-17
 
   geonames_at:
     name: GeoNames country dump, Austria
@@ -1833,9 +1833,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AT.zip
     extract: true
-    bytes: 1566400
-    sha256: 90929a433cd05af5a0e2a6c87d77f88cfacc8fe35e14923ad2a9d4a64fe82df1
-    fetched: 2026-09-29
+    bytes: 1570288
+    sha256: 3b61a1a4ae130b502402ae0da341a364b089372ffd95ff51dea311c8807eb736
+    fetched: 2026-10-17
 
   geonames_ax:
     name: GeoNames country dump, Åland
@@ -1846,9 +1846,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AX.zip
     extract: true
-    bytes: 95159
-    sha256: 79328957047c9e7f893358e8bec57e18c23a9bc5dceb46ee4b874cd4c2587e0a
-    fetched: 2026-09-29
+    bytes: 95166
+    sha256: ddb4681316e8e0233c649430148369bc244fd18f1048aba85a8b1701d1bef1f7
+    fetched: 2026-10-17
 
   geonames_ba:
     name: GeoNames country dump, Bosnia and Herzegovina
@@ -1859,9 +1859,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BA.zip
     extract: true
-    bytes: 1349411
-    sha256: 71f0a5c9109dc4e583c14e824ba2644d2eea844a655e3dc8583f10375bba9d7b
-    fetched: 2026-09-29
+    bytes: 1349412
+    sha256: ced22f2603d32f3ca3093c4c7cd0b140aa3c59190fb3cbf54c87b22344a893e6
+    fetched: 2026-10-17
 
   geonames_be:
     name: GeoNames country dump, Belgium
@@ -1872,9 +1872,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BE.zip
     extract: true
-    bytes: 678019
-    sha256: 743ef5b069261aaddb3835b90cf6b09e3720d88d5b7863ee52cff68fc7de5fc3
-    fetched: 2026-09-29
+    bytes: 678348
+    sha256: 91853ff050b6f9987ff2f86408939ce2abb1931ae3ae9f101b053c2bfb047c68
+    fetched: 2026-10-17
 
   geonames_bg:
     name: GeoNames country dump, Bulgaria
@@ -1885,9 +1885,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BG.zip
     extract: true
-    bytes: 763211
-    sha256: fc69e0ab5b40dda4e7ea1a601bbbd411494452d48ab4cd155c2194f0fc31b05b
-    fetched: 2026-09-29
+    bytes: 763567
+    sha256: 5774b568e3c6c3c9f1425bfab76656cce7d9b05fd5b7d6522848f1712410c906
+    fetched: 2026-10-17
 
   geonames_by:
     name: GeoNames country dump, Belarus
@@ -1898,9 +1898,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BY.zip
     extract: true
-    bytes: 1401192
-    sha256: 18e6b10ae9fefbaaad2b9b3641add910b5138ae420942a1059d1de0722292099
-    fetched: 2026-09-29
+    bytes: 1410144
+    sha256: 89af2f1b585e4d5dad6d688b1560daa422c5532695f75df8f635c2ee296dae86
+    fetched: 2026-10-17
 
   geonames_ch:
     name: GeoNames country dump, Switzerland
@@ -1911,9 +1911,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CH.zip
     extract: true
-    bytes: 2701979
-    sha256: 8ff9d63b13ceecc45f6ea69cfd7ef15aa6d371610c53f6f4756254b1776e5ccd
-    fetched: 2026-09-29
+    bytes: 2702135
+    sha256: f1e49b98b6d78659290162310ff5b03dd6b25f637e96286557607b9032e4d4a6
+    fetched: 2026-10-17
 
   geonames_cz:
     name: GeoNames country dump, Czechia
@@ -1924,9 +1924,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CZ.zip
     extract: true
-    bytes: 1605399
-    sha256: 6c28f38f4fc3ff082062284956d0bf6e1fc676dc39d5604da88d10b8fb83519e
-    fetched: 2026-09-29
+    bytes: 1608115
+    sha256: 04ace1fa08bc4582cd8766c936e2980a8c8399f9feef870b07ea0dccf7d6ff20
+    fetched: 2026-10-17
 
   geonames_de:
     name: GeoNames country dump, Germany
@@ -1937,9 +1937,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/DE.zip
     extract: true
-    bytes: 7457346
-    sha256: 12e3470c6ede67166e6f805c03d40fc786765e3daba0aaa23163cfab03827241
-    fetched: 2026-09-29
+    bytes: 7496871
+    sha256: 5c4b73c9662c4ce89fca73fcee1e91acc84d84471b185be754c9d75f022697f0
+    fetched: 2026-10-17
 
   geonames_dk:
     name: GeoNames country dump, Denmark
@@ -1950,9 +1950,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/DK.zip
     extract: true
-    bytes: 472597
-    sha256: bdaf069110ae30e960974cbb56de91a23e349765a5798272376972750e3b1921
-    fetched: 2026-09-29
+    bytes: 472907
+    sha256: 6c5631065c88eb5ba7ff543699b8c68d8cc852610dab6de39132f8b601031749
+    fetched: 2026-10-17
 
   geonames_ee:
     name: GeoNames country dump, Estonia
@@ -1963,9 +1963,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/EE.zip
     extract: true
-    bytes: 556821
-    sha256: 9a568dba3e27beeef5aac77d7ffad96378f39b354409e3a7223bebac7adc7fd3
-    fetched: 2026-09-29
+    bytes: 557825
+    sha256: c499bc0f683020fdb5078f00c43128da55b0daab9e1c8f91ab6448bace4edad8
+    fetched: 2026-10-17
 
   geonames_fi:
     name: GeoNames country dump, Finland
@@ -1976,9 +1976,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/FI.zip
     extract: true
-    bytes: 13938004
-    sha256: 14569c30fe950afcde55b9f187ca800fce0e8ff10b93078cda9bf3c10f27b4ce
-    fetched: 2026-09-29
+    bytes: 13938019
+    sha256: dd15bbd6de2d9df1c61b51bb2a55cad23a821970319c5ff29a5d5c6a73ca0368
+    fetched: 2026-10-17
 
   geonames_fo:
     name: GeoNames country dump, Faroe Islands
@@ -1989,9 +1989,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/FO.zip
     extract: true
-    bytes: 69990
-    sha256: f463aa9ff39ad1d0d703183754b3f73e5e33d2140fab39ea044a54f2649118cc
-    fetched: 2026-09-29
+    bytes: 69987
+    sha256: 45b8d85912656dcb11dd95d1ffa5b691fdf611ef5f6b30ea36dd608c3b3ccfe1
+    fetched: 2026-10-17
 
   geonames_fr:
     name: GeoNames country dump, France
@@ -2002,9 +2002,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/FR.zip
     extract: true
-    bytes: 7302471
-    sha256: bd202a8eaab290aaaee78a7e22a3791d298a31359e9cc65e0632cccd78fc8e37
-    fetched: 2026-09-29
+    bytes: 7304905
+    sha256: de3272ae1eaf37540d095f237a998541b3ba45935c03d68e81cd083eff6887ae
+    fetched: 2026-10-17
 
   geonames_gb:
     name: GeoNames country dump, United Kingdom
@@ -2015,9 +2015,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GB.zip
     extract: true
-    bytes: 3639090
-    sha256: 19a9a3b9b3ba62e3de57aec8aa3a4fa28c13a80dfd9a49e4703a1c0a687f65b9
-    fetched: 2026-09-29
+    bytes: 3639231
+    sha256: fe4c4da30f5dc6961556ecf56f3600b4902332509db258c6246423e111532fe2
+    fetched: 2026-10-17
 
   geonames_gg:
     name: GeoNames country dump, Guernsey
@@ -2028,9 +2028,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GG.zip
     extract: true
-    bytes: 28782
-    sha256: c979c609da3ec48ad242720e3cb8751de1e3614930c8856fff0a3733a8c4945f
-    fetched: 2026-09-29
+    bytes: 28863
+    sha256: ac42a05671019c32411fdc6b201fcc807c50a6cc3654fddbf20d28bd33f2e5d6
+    fetched: 2026-10-17
 
   geonames_gi:
     name: GeoNames country dump, Gibraltar
@@ -2041,9 +2041,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GI.zip
     extract: true
-    bytes: 15497
-    sha256: 5d4ce9877b8d65e936d64cffa0701912530f4b65500cfb4de6e74a9487e115f7
-    fetched: 2026-09-29
+    bytes: 15499
+    sha256: 182bf63119507afd0c479b5c99f3359bb73dbf2c26830765a82b57d7b7be00ba
+    fetched: 2026-10-17
 
   geonames_hr:
     name: GeoNames country dump, Croatia
@@ -2054,9 +2054,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/HR.zip
     extract: true
-    bytes: 800166
-    sha256: 44a43bb3ec1074393120a94349a9594ce7f50b33fb36d3fd3120d6f00b7050d8
-    fetched: 2026-09-29
+    bytes: 800228
+    sha256: 2e122d51f8fb42cda12e66d854475bda00304d4afcb1d7e4e268b0942c978b23
+    fetched: 2026-10-17
 
   geonames_hu:
     name: GeoNames country dump, Hungary
@@ -2067,9 +2067,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/HU.zip
     extract: true
-    bytes: 695741
-    sha256: 80c06e2dd47eb7b900b90fad005e9c9defd3d91ace72ac5f6ea9144aa27557e5
-    fetched: 2026-09-29
+    bytes: 701634
+    sha256: 1144b2fea9a0f1599335f67ff5a476edb1dc2e6579709049bc9bd175a401e547
+    fetched: 2026-10-17
 
   geonames_ie:
     name: GeoNames country dump, Ireland
@@ -2080,9 +2080,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/IE.zip
     extract: true
-    bytes: 817600
-    sha256: d28e19dcac0038abf0aa0d863d373dc209be933d165a541493f512a74c9502fc
-    fetched: 2026-09-29
+    bytes: 817601
+    sha256: 161b97cd4f617b1212b3a5869aecc61c679c6c31c2e8a70f1529132753dfc459
+    fetched: 2026-10-17
 
   geonames_im:
     name: GeoNames country dump, Isle of Man
@@ -2094,8 +2094,8 @@ sources:
     path: geonames/IM.zip
     extract: true
     bytes: 12698
-    sha256: 0f7e354e1155542eb2024970d82cd0be386ce6ddaca7fbe037dc1fe774097e75
-    fetched: 2026-09-29
+    sha256: 8810dd6fbff41bde716a82b1f3baf5be19da7d21e3c4f355a56453c8d55c0e75
+    fetched: 2026-10-17
 
   geonames_is:
     name: GeoNames country dump, Iceland
@@ -2106,9 +2106,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/IS.zip
     extract: true
-    bytes: 469626
-    sha256: 6adb054cce70153fce18edaaf8f8fc8cab99bc355ab64d57783e2aa869c03e62
-    fetched: 2026-09-29
+    bytes: 469659
+    sha256: 0ad4ff77a8e6be01e76f61025f9d0b21fe267a4b1e6401ac9c75823f1353f9de
+    fetched: 2026-10-17
 
   geonames_it:
     name: GeoNames country dump, Italy
@@ -2119,9 +2119,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/IT.zip
     extract: true
-    bytes: 4360024
-    sha256: 19406b4c9bcd80ef43c8b03c3d778aeb704776504649c8ceeb43f59312e87bd6
-    fetched: 2026-09-29
+    bytes: 4361603
+    sha256: 014ea29c3a248d3a6ab5d3e1701cf0cb37ca48f5744d51ff4a5ebeadc8064725
+    fetched: 2026-10-17
 
   geonames_je:
     name: GeoNames country dump, Jersey
@@ -2132,9 +2132,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/JE.zip
     extract: true
-    bytes: 19821
-    sha256: 9211fcf2e741535e4ec24329105ccb700f894129ef5c308ceed1f3aa847469bd
-    fetched: 2026-09-29
+    bytes: 19808
+    sha256: dc12233e300cd325a9858f629c2cb64c416906739b6ae84ea9b7ba90284b5714
+    fetched: 2026-10-17
 
   geonames_li:
     name: GeoNames country dump, Liechtenstein
@@ -2145,9 +2145,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LI.zip
     extract: true
-    bytes: 52203
-    sha256: bd43a15a1d1b3719d29600a576779f8d44171e489476b0ebf1ddd63beb2b899e
-    fetched: 2026-09-29
+    bytes: 52204
+    sha256: 7516d856d022773b5b7d8d8d29b99e2c7fdf70470295070ebdb0cc68e7bdf504
+    fetched: 2026-10-17
 
   geonames_lt:
     name: GeoNames country dump, Lithuania
@@ -2158,9 +2158,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LT.zip
     extract: true
-    bytes: 1293574
-    sha256: c24a4f79dddf96fb4f6724b5ed53a79310e64fcc9a05cbe7a4a530feddfff27d
-    fetched: 2026-09-29
+    bytes: 1298171
+    sha256: 77facb5a0279183214620d9ea465a15b2f073ad8f2e76c679b7b64f9ea0ec3fd
+    fetched: 2026-10-17
 
   geonames_lu:
     name: GeoNames country dump, Luxembourg
@@ -2171,9 +2171,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LU.zip
     extract: true
-    bytes: 54846
-    sha256: 487e0842f455d9598457fc3df27ebe8c1f8cb999c21f169d4e49486ea9aa72fb
-    fetched: 2026-09-29
+    bytes: 54933
+    sha256: c03e82dac582130886b00259c2857dbd11642ba6781eb9d611668f3f3470c4c2
+    fetched: 2026-10-17
 
   geonames_lv:
     name: GeoNames country dump, Latvia
@@ -2184,9 +2184,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LV.zip
     extract: true
-    bytes: 1068796
-    sha256: ddcb52833b8971eb17b2627ea80693f67207dcf6c46f5bdb531b53c4950201c2
-    fetched: 2026-09-29
+    bytes: 1070352
+    sha256: 8800a6cd29e32d981a64332ff9e5aa5bffe7505f68d02b1e19a0d3b74baa2731
+    fetched: 2026-10-17
 
   geonames_mc:
     name: GeoNames country dump, Monaco
@@ -2197,9 +2197,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MC.zip
     extract: true
-    bytes: 9030
-    sha256: d54beb2bab7d77cd117825a0e0f5778eadf7aac8bb266e7a2aa68a40dd66581a
-    fetched: 2026-09-29
+    bytes: 9035
+    sha256: cb7887e9542b309b03388d0d0eb374554caad610907658ac575e8b22f8a8e187
+    fetched: 2026-10-17
 
   geonames_md:
     name: GeoNames country dump, Moldova
@@ -2210,9 +2210,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MD.zip
     extract: true
-    bytes: 154753
-    sha256: d1d2e92768a261f1342a2204ca249043ab07e53603f5ec45130c9e49bf5accc3
-    fetched: 2026-09-29
+    bytes: 155016
+    sha256: 176b629a83ec3683d85d48711cea7eff5af78192f554b4a6bdf73cb1a157b02d
+    fetched: 2026-10-17
 
   geonames_me:
     name: GeoNames country dump, Montenegro
@@ -2223,9 +2223,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/ME.zip
     extract: true
-    bytes: 376333
-    sha256: 7363a7a3f1d66cd81ebdaf4a8d96ea637474cab5b31017cd9ea1ae46c1e288b2
-    fetched: 2026-09-29
+    bytes: 376330
+    sha256: 806f17d24b21f4f5c083aee94164f70ecabf6a10504c7b29c2bb07289cfc5082
+    fetched: 2026-10-17
 
   geonames_mk:
     name: GeoNames country dump, North Macedonia
@@ -2236,9 +2236,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MK.zip
     extract: true
-    bytes: 926879
-    sha256: 054ce7862600c54c44079eb034dfe99bc1ad78bd3529473f2fa4845335de4402
-    fetched: 2026-09-29
+    bytes: 926932
+    sha256: cb5ae63fd5e84231d741249d3453919a32b44d940df927c330496163ecb34c89
+    fetched: 2026-10-17
 
   geonames_mt:
     name: GeoNames country dump, Malta
@@ -2249,9 +2249,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MT.zip
     extract: true
-    bytes: 106117
-    sha256: 9851e1ff8b2db953ed78e2ed389120b14acc3457284eb569f381e8ff0879eb81
-    fetched: 2026-09-29
+    bytes: 106122
+    sha256: 0eea7f7574a7cf17c8a1233bd3a13e2cbc25b7763922eab73e14cfa3f5810261
+    fetched: 2026-10-17
 
   geonames_nl:
     name: GeoNames country dump, Netherlands
@@ -2262,9 +2262,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/NL.zip
     extract: true
-    bytes: 726300
-    sha256: 84b94e0f22ef883b44f6f4639dcceb20515475c85959d15b33dbd3607c326486
-    fetched: 2026-09-29
+    bytes: 727423
+    sha256: fd509d4ccee6efcd6169286f32f4b4620ad05ba45818abfab935819d861124aa
+    fetched: 2026-10-17
 
   geonames_no:
     name: GeoNames country dump, Norway
@@ -2275,9 +2275,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/NO.zip
     extract: true
-    bytes: 15771152
-    sha256: 4338414dd6ca6311e9d666cdc4cef98718854395ffd970b2d3652c64b3c9239c
-    fetched: 2026-09-29
+    bytes: 15771668
+    sha256: 24f8ba0b1030e4ce96209ca63c1f36fc0a8a5ec65c02135f7ffeb1c0656b6e8d
+    fetched: 2026-10-17
 
   geonames_pl:
     name: GeoNames country dump, Poland
@@ -2288,9 +2288,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PL.zip
     extract: true
-    bytes: 2017590
-    sha256: e8c6db0998059eb4dab0aea5b80c32d3d499328b73d0bde2e5aa83461484d6c2
-    fetched: 2026-09-29
+    bytes: 2044772
+    sha256: f17c0f2b3011887325a9e3fc44693125786411a7e9b06a069a5264f68aec6663
+    fetched: 2026-10-17
 
   geonames_ro:
     name: GeoNames country dump, Romania
@@ -2301,9 +2301,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/RO.zip
     extract: true
-    bytes: 2002628
-    sha256: e31d3fdab6682786346ec729a51b043d456e25b97130d0ba8b3644881be8ea34
-    fetched: 2026-09-29
+    bytes: 2004221
+    sha256: 41d6fbb99847eb5d4268baff02650cb709d185e1788119ba76a36677573afb0c
+    fetched: 2026-10-17
 
   geonames_rs:
     name: GeoNames country dump, Serbia
@@ -2314,9 +2314,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/RS.zip
     extract: true
-    bytes: 758066
-    sha256: afbfe24b586d1cbfd37c868ef8507af8928a8150d2f278e2e1307619b933e046
-    fetched: 2026-09-29
+    bytes: 758299
+    sha256: e35e436b0378b4e549e3757300c432ec9a817b20f06e8a97be9422108106e779
+    fetched: 2026-10-17
 
   geonames_se:
     name: GeoNames country dump, Sweden
@@ -2327,9 +2327,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SE.zip
     extract: true
-    bytes: 2611141
-    sha256: fc8a2e07eaa5e3a8e7e28469cfdfc14d40107a867d8a2b7f97bdad0ed060f5e5
-    fetched: 2026-09-29
+    bytes: 2611144
+    sha256: 3bf56d75ed68439408dcc97242fb3cc28a4a053a63bdf0133cf520aec4e42e6d
+    fetched: 2026-10-17
 
   geonames_si:
     name: GeoNames country dump, Slovenia
@@ -2340,9 +2340,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SI.zip
     extract: true
-    bytes: 417271
-    sha256: dcb32b8074374957cb6bbc3752eb00680b0ca51b08c4fd2d5fba1210dc6952d5
-    fetched: 2026-09-29
+    bytes: 417380
+    sha256: fb7c1f8a92f8b9bde2c61e71cdf31ac99c92850cef9fc6da5eade3f6c4971f46
+    fetched: 2026-10-17
 
   geonames_sj:
     name: GeoNames country dump, Svalbard and Jan Mayen
@@ -2353,9 +2353,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SJ.zip
     extract: true
-    bytes: 196843
-    sha256: cb92de39bdf9d3f054d4d68caabd160a8e70339615736387ea43e31dec20edaa
-    fetched: 2026-09-29
+    bytes: 196838
+    sha256: b3ea7cb3235248e539f4d4169938206af89e8f79bafbb0aea9d109974a5b523d
+    fetched: 2026-10-17
 
   geonames_sk:
     name: GeoNames country dump, Slovakia
@@ -2366,9 +2366,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SK.zip
     extract: true
-    bytes: 452508
-    sha256: d57aa738efdd607b1e6b2f8349ad2df12192357292e57aea91150ac304c4f6ea
-    fetched: 2026-09-29
+    bytes: 453375
+    sha256: 3184e48f2099ef89d8c9b2363c7bcbae953fc572f83d0090311f6064ee80f6e3
+    fetched: 2026-10-17
 
   geonames_sm:
     name: GeoNames country dump, San Marino
@@ -2379,9 +2379,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SM.zip
     extract: true
-    bytes: 12138
-    sha256: 0690848287ee07d3d8642b1973dac0afc985c8df67bc86d329f396556bff6d62
-    fetched: 2026-09-29
+    bytes: 12137
+    sha256: c7c1cada9a0f2ec0ab276703b0564ef7dae26775e5561950d19e0fc0790918b1
+    fetched: 2026-10-17
 
   geonames_ua:
     name: GeoNames country dump, Ukraine
@@ -2392,9 +2392,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/UA.zip
     extract: true
-    bytes: 2381879
-    sha256: b0efad183ebfcf7dc55c071c735921ca045d308c2816ab5c7eaefdc0a6e68ca9
-    fetched: 2026-09-29
+    bytes: 2393154
+    sha256: 6f2d8a5324b099fe168c850cdff14439fefc54413b47f4585e5d8d8db1fbb8b1
+    fetched: 2026-10-17
 
   geonames_va:
     name: GeoNames country dump, Vatican City
@@ -2406,8 +2406,8 @@ sources:
     path: geonames/VA.zip
     extract: true
     bytes: 12646
-    sha256: 48b277f76c5ae71f89e1358c7a9e8ab0f42fdb43bf401abad7a4164d6a7eaf4c
-    fetched: 2026-09-29
+    sha256: 8ebb656c7fa9a24442be3aec0973ebefb46d71572f072bc4c3ebd890f8d8ee68
+    fetched: 2026-10-17
 
   geonames_xk:
     name: GeoNames country dump, Kosovo
@@ -2418,9 +2418,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/XK.zip
     extract: true
-    bytes: 221994
-    sha256: cc98b019c9cc45d54903d6689732bd7bdc03e95f7feff4a7e897876f1b38a278
-    fetched: 2026-09-29
+    bytes: 221995
+    sha256: 842bb3bae6064635ea1e5209b12fefa9360254f9a73272ce8f87aaba6395cfa3
+    fetched: 2026-10-17
 
   # Wikidata peaks (ADR 0007), a SPARQL snapshot written by pipeline/sources/wikidata.py.
   # Items whose "instance of" (P31) is one of `classes` and whose country (P17) is one of
@@ -2687,9 +2687,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AR.zip
     extract: true
-    bytes: 1908271
-    sha256: a50e67184c9c4c10145526a8273bc0ff9f1317eb5f7c0cbfc51d8ac837061e2e
-    fetched: 2026-10-01
+    bytes: 1908277
+    sha256: 8bfad6c3ec9404b8254608d1c859cf528ed3a2f433a93398d1fe3f7aebe00bf7
+    fetched: 2026-10-17
 
   geonames_aw:
     name: GeoNames country dump, Aruba
@@ -2700,9 +2700,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AW.zip
     extract: true
-    bytes: 18295
-    sha256: 8cf8bd39806d0b58511dae17e07835aee0cdcb78fd376ff0c6389d44c316feba
-    fetched: 2026-10-01
+    bytes: 18293
+    sha256: d60493006f0d6b789ca1a4a96ff342ff18ac507d08e996b9f9c8f97e94bb7272
+    fetched: 2026-10-17
 
   geonames_bo:
     name: GeoNames country dump, Bolivia
@@ -2713,9 +2713,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BO.zip
     extract: true
-    bytes: 1073550
-    sha256: da51e5db90853a8e890668e46c7c922130d1c84ffdee1a36a61871e3d13e77c6
-    fetched: 2026-10-01
+    bytes: 1073557
+    sha256: b7d6cc864c1adb740d283baca7f0ac958a1213e8468509dd894c2e2562ee998a
+    fetched: 2026-10-17
 
   geonames_bq:
     name: GeoNames country dump, Caribbean Netherlands (Bonaire, Sint Eustatius, Saba)
@@ -2726,9 +2726,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BQ.zip
     extract: true
-    bytes: 23922
-    sha256: d9c0745d51681ad3a1f99b78af1d4cfcbf39ec61544978abf5afde21b25d6a59
-    fetched: 2026-10-01
+    bytes: 23927
+    sha256: a8f33f362a250e0f2974570a2c9597b30aa158d81f8c9ed6061273c68415325b
+    fetched: 2026-10-17
 
   geonames_br:
     name: GeoNames country dump, Brazil
@@ -2739,9 +2739,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BR.zip
     extract: true
-    bytes: 7177281
-    sha256: b7c122fc46782e7f44a35215616a2dcb2371dbf14b54f85cf9550139762137b4
-    fetched: 2026-10-01
+    bytes: 7177383
+    sha256: b4952a54e0b3c58ea77de7c47e248eebd403f929af5d2a0d989c6086fb998035
+    fetched: 2026-10-17
 
   geonames_cl:
     name: GeoNames country dump, Chile
@@ -2752,9 +2752,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CL.zip
     extract: true
-    bytes: 1421407
-    sha256: b97d10d82ee0a489d6fad6460be58212494ece75e4a882ac498c13178bb895c1
-    fetched: 2026-10-01
+    bytes: 1421424
+    sha256: 2d543fc46e798881e0540732daa43fc738befe808c01f8b3a31d2f0d32db561e
+    fetched: 2026-10-17
 
   geonames_co:
     name: GeoNames country dump, Colombia
@@ -2765,9 +2765,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CO.zip
     extract: true
-    bytes: 2248809
-    sha256: 422d378408aec9f41dca992abd4ade60f4d53657f78941fe023984448991b968
-    fetched: 2026-10-01
+    bytes: 2248925
+    sha256: 62dbd89ec75e3ed0e86e24b18afe582ec87fe2cd0cbda2f673b7885f36dc558b
+    fetched: 2026-10-17
 
   geonames_cw:
     name: GeoNames country dump, Curaçao
@@ -2779,8 +2779,8 @@ sources:
     path: geonames/CW.zip
     extract: true
     bytes: 18034
-    sha256: be877a0591e89480b3fc2e619421479b2f4e7e314d0f0e3d3774db67277e7e1d
-    fetched: 2026-10-01
+    sha256: cd75c9b7d5b1efad8daefb2718ea851f3097d2db895af0808bd9bb658c72958e
+    fetched: 2026-10-17
 
   geonames_ec:
     name: GeoNames country dump, Ecuador
@@ -2791,9 +2791,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/EC.zip
     extract: true
-    bytes: 633370
-    sha256: 0a551914efe913a9f764043a7db645a4f97a80176956e01ab62983bcf20b25dc
-    fetched: 2026-10-01
+    bytes: 633378
+    sha256: 3832853457063401ccd11e072f2b7b5854aa6957f5586b9568af89dace8f30df
+    fetched: 2026-10-17
 
   geonames_fk:
     name: GeoNames country dump, Falkland Islands
@@ -2805,8 +2805,8 @@ sources:
     path: geonames/FK.zip
     extract: true
     bytes: 39573
-    sha256: 2b9aac57045f4c34ed16301411022c7340c4127d2be187fdec40f8e51280a323
-    fetched: 2026-10-01
+    sha256: c3f63f64193c88325537c566964bd195bd1c148270ad7beb5e2d7015930eec35
+    fetched: 2026-10-17
 
   geonames_gf:
     name: GeoNames country dump, French Guiana
@@ -2818,8 +2818,8 @@ sources:
     path: geonames/GF.zip
     extract: true
     bytes: 118913
-    sha256: 634a4174df4148f2e5173ac8e73d0bc27a0c0aed289012835965f179aff1c196
-    fetched: 2026-10-01
+    sha256: ff9c504edc32525afec71d09f78ba5335de17fc3fb7ba61e7de5423a7bdcfcdd
+    fetched: 2026-10-17
 
   geonames_gs:
     name: GeoNames country dump, South Georgia and the South Sandwich Islands
@@ -2831,8 +2831,8 @@ sources:
     path: geonames/GS.zip
     extract: true
     bytes: 36519
-    sha256: b06cc09b12cfe67a4893b20a3b671c0ac9d585353a5af0aba8936d34d70b5221
-    fetched: 2026-10-01
+    sha256: 615feb9117ec56c6e18df65a704ac7aebd1183191aaff24c79b7862d15c5434e
+    fetched: 2026-10-17
 
   geonames_gy:
     name: GeoNames country dump, Guyana
@@ -2843,9 +2843,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GY.zip
     extract: true
-    bytes: 174049
-    sha256: 3e05375027884ffc2cce08f47c738842af7ca68f9656dc977650016fdfac6990
-    fetched: 2026-10-01
+    bytes: 174050
+    sha256: aebfd17c3a00aa0e76c660c47aedb1466e04e8f5e32c6f362f4784e952c1a391
+    fetched: 2026-10-17
 
   geonames_pa:
     name: GeoNames country dump, Panama
@@ -2856,9 +2856,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PA.zip
     extract: true
-    bytes: 931930
-    sha256: e3e6308a2c46c35eb01a2add6cc61906386a7edb4db55f87eb573de15a7c69f9
-    fetched: 2026-10-01
+    bytes: 931970
+    sha256: df694dabad9b682f1a3d381a2948519d6fc8441d002bca366ab8326ba0e2b684
+    fetched: 2026-10-17
 
   geonames_pe:
     name: GeoNames country dump, Peru
@@ -2869,9 +2869,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PE.zip
     extract: true
-    bytes: 3087236
-    sha256: 9edb9fa3e9e3e59787bc1790fe1338d06f2ad99cd793c3d80a044ce0c0b603e9
-    fetched: 2026-10-01
+    bytes: 3087239
+    sha256: c1edc1e5e8e5a3ac179c6129ccef6cde17fa38c72d2c449e19d28e109c51c804
+    fetched: 2026-10-17
 
   geonames_py:
     name: GeoNames country dump, Paraguay
@@ -2882,9 +2882,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PY.zip
     extract: true
-    bytes: 551326
-    sha256: 7b86e219cfbc23343c1782c81c3dc6c9346ed4acb728a6e59e86198f04e3711f
-    fetched: 2026-10-01
+    bytes: 551327
+    sha256: f4debcc0ef51feabc5feaa8dc9786477c1c49e622ca371887b812fbd346ab4db
+    fetched: 2026-10-17
 
   geonames_sr:
     name: GeoNames country dump, Suriname
@@ -2895,9 +2895,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SR.zip
     extract: true
-    bytes: 83050
-    sha256: e2e4ca55694dfb1afcbbc717b2df03680d0ace7427cf0af9ea7e2e4b1042e90d
-    fetched: 2026-10-01
+    bytes: 83048
+    sha256: 3e5afa699b6b923eb3a16b5bba625e18efbab802a825f18cbeba91ca1a7dfaf3
+    fetched: 2026-10-17
 
   geonames_tt:
     name: GeoNames country dump, Trinidad and Tobago
@@ -2908,9 +2908,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TT.zip
     extract: true
-    bytes: 68424
-    sha256: a809bbe587fd66baa2c3930ba81f5443936cda80df10bc56e124ef97b5a8d739
-    fetched: 2026-10-01
+    bytes: 68434
+    sha256: 4b8b46660f9e8a821764f6233e4ec1e4df62e50df20e60ed9df76dfea7e7aabb
+    fetched: 2026-10-17
 
   geonames_uy:
     name: GeoNames country dump, Uruguay
@@ -2921,9 +2921,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/UY.zip
     extract: true
-    bytes: 276105
-    sha256: 2df283fc17f36e9c52f4b59c3e8584a136f7703810dc3dd078a34a77a5b115ff
-    fetched: 2026-10-01
+    bytes: 276131
+    sha256: f25c8dbbb61a1d50876713fb9025b407f97137c461b8ff4061a196d222bad318
+    fetched: 2026-10-17
 
   geonames_ve:
     name: GeoNames country dump, Venezuela
@@ -2934,9 +2934,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/VE.zip
     extract: true
-    bytes: 1824593
-    sha256: d74463f8f38262260ac2204207139737e9b628053961d7f11a4763fe801c81b8
-    fetched: 2026-10-01
+    bytes: 1824599
+    sha256: d6f43446ea1ba1eb1fb893c68f5dabc9224eba71642941e59c8991e9b67e8374
+    fetched: 2026-10-17
 
   # South America (ADR 0012): the same queries as Africa's. Country IDs found from their ISO codes (P297)
   # on 2026-10-01, not recalled. Wikidata gives most peaks of French Guiana France (Q142), of the
@@ -2997,9 +2997,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/US.zip
     extract: true
-    bytes: 71108195
-    sha256: afac8986f21002694bf4a19bc67e70662855cf4e161f69a34e8fb41d876627fc
-    fetched: 2026-10-07
+    bytes: 71108454
+    sha256: eebc60058d7519b0abfb431ff75893eac40e2e11d17afb8b88d6741b3d30ffd6
+    fetched: 2026-10-17
 
   geonames_ca:
     name: GeoNames country dump, Canada
@@ -3010,9 +3010,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CA.zip
     extract: true
-    bytes: 8105570
-    sha256: 7f27d15353e7ec4c1357618aefb1c4e07cbad0dcce4bec6a50997414b76a3a56
-    fetched: 2026-10-07
+    bytes: 8108554
+    sha256: 3fd55314b3c4c7bfecee4734b35fd0a10f9e70e24b29daa901b56470d054f3dc
+    fetched: 2026-10-17
 
   geonames_mx:
     name: GeoNames country dump, Mexico
@@ -3023,9 +3023,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MX.zip
     extract: true
-    bytes: 15069389
-    sha256: 4a630c5c9e0652a5b682907d44da1da2899814ef23856ef3e4a211904c9b4cd1
-    fetched: 2026-10-07
+    bytes: 15069484
+    sha256: 74a74c1ec039b0acf880563bba1009f110ee9064fe06e8a9d5b27092480c70e0
+    fetched: 2026-10-17
 
   geonames_gl:
     name: GeoNames country dump, Greenland
@@ -3036,9 +3036,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GL.zip
     extract: true
-    bytes: 224853
-    sha256: fcc19dc54a3c0f550af801b5fd780b365570a63244f1ad629a16f36f3fe754a6
-    fetched: 2026-10-07
+    bytes: 224858
+    sha256: 27503b6a30ccc9733c6a1675ef9a6a23d42b8a513cc35f396e6445fb7d588274
+    fetched: 2026-10-17
 
   geonames_bm:
     name: GeoNames country dump, Bermuda
@@ -3049,9 +3049,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BM.zip
     extract: true
-    bytes: 24838
-    sha256: 212af60ec5b38aab042dc73be1497fcacb65f5bb5481347974836b6df065d349
-    fetched: 2026-10-07
+    bytes: 24831
+    sha256: 3fcd534c5bbedbc5ba553fb438300503948665c730352745cf447b888819bb20
+    fetched: 2026-10-17
 
   geonames_pm:
     name: GeoNames country dump, Saint Pierre and Miquelon
@@ -3062,9 +3062,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PM.zip
     extract: true
-    bytes: 20763
-    sha256: e23389dd3771327d3d16aa56d2c64747908e36f83c681f57f127daf8dbff57c2
-    fetched: 2026-10-07
+    bytes: 20767
+    sha256: 44ee9b84520ce42bda8760868ba311b8d74049a8b16eda0cbf11cf4f3a9db0ac
+    fetched: 2026-10-17
 
   geonames_bz:
     name: GeoNames country dump, Belize
@@ -3075,9 +3075,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BZ.zip
     extract: true
-    bytes: 78365
-    sha256: 65765d4e50eef4d5046b92d43fa9fe203f39a08af8021c42c13591ed68f3e959
-    fetched: 2026-10-07
+    bytes: 78367
+    sha256: c719f835d45e4aaa6122c8f25432bc7dbb29f6b44b166818848f386b1cd1cfa9
+    fetched: 2026-10-17
 
   geonames_gt:
     name: GeoNames country dump, Guatemala
@@ -3088,9 +3088,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GT.zip
     extract: true
-    bytes: 1047276
-    sha256: 2866b0c16a8f8d2fc881645dfc8f0018ca4a5337bdb297de094c992a75f1864b
-    fetched: 2026-10-07
+    bytes: 1047270
+    sha256: a0a4c703ca169df8f3290901b5d22c8c5f077545970b41f4a53a0486664db486
+    fetched: 2026-10-17
 
   geonames_sv:
     name: GeoNames country dump, El Salvador
@@ -3101,9 +3101,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SV.zip
     extract: true
-    bytes: 231939
-    sha256: 0b4199bbefb2257c13c703d88777fb7983a376848e34af2a5c7b4c8f5d98b690
-    fetched: 2026-10-07
+    bytes: 231950
+    sha256: b6501ec1cb4d809177fc59d1aa04687b9c2e94d87865bd08cc94003af4d7b183
+    fetched: 2026-10-17
 
   geonames_hn:
     name: GeoNames country dump, Honduras
@@ -3114,9 +3114,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/HN.zip
     extract: true
-    bytes: 482873
-    sha256: fa9e2531116c1258c76437ba04dfc8befe5f94f922accc7613efd960c4563950
-    fetched: 2026-10-07
+    bytes: 482858
+    sha256: b43eb9075103324b71e5a2f4dbba4a98d67bdddbeb6a3e497e173ba653a50c96
+    fetched: 2026-10-17
 
   geonames_ni:
     name: GeoNames country dump, Nicaragua
@@ -3127,9 +3127,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/NI.zip
     extract: true
-    bytes: 234789
-    sha256: 58be4a3008404bf1b58aa0c1d37856a4668f775c611a904d70888e9e82950630
-    fetched: 2026-10-07
+    bytes: 234794
+    sha256: e12ed20177bed041a6c3adc3021a774ddc92f77199834deac6c05240e8369bd3
+    fetched: 2026-10-17
 
   geonames_cr:
     name: GeoNames country dump, Costa Rica
@@ -3140,9 +3140,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CR.zip
     extract: true
-    bytes: 586155
-    sha256: 3c5825a8d2adf042bad197a77f832f4566f96844a08c1d5d78d3c957813defc3
-    fetched: 2026-10-07
+    bytes: 586165
+    sha256: a20665ae58fa7cd49b62108349a07e2329b7ef5e311c936e1f7a8e46da8a2221
+    fetched: 2026-10-17
 
   geonames_cu:
     name: GeoNames country dump, Cuba
@@ -3153,9 +3153,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/CU.zip
     extract: true
-    bytes: 1171928
-    sha256: 8b4e0cde3a6e77697f307168e5817e69d9cf87b630e3e677878ba7de652d691d
-    fetched: 2026-10-07
+    bytes: 1171932
+    sha256: 2479ee0ebe4ba453ae37769ada6484391a546480f90bd9a4d20ca60ebb8ed9e1
+    fetched: 2026-10-17
 
   geonames_jm:
     name: GeoNames country dump, Jamaica
@@ -3167,8 +3167,8 @@ sources:
     path: geonames/JM.zip
     extract: true
     bytes: 236672
-    sha256: 9dff486f1c75ad7c0af32678fa9297c5eb10eff19d064cb0007a2dc65d001c9b
-    fetched: 2026-10-07
+    sha256: a4b5a378e815272231e76cc8d49d436ea5ece213413c862a6d00f3b400ab10a8
+    fetched: 2026-10-17
 
   geonames_ht:
     name: GeoNames country dump, Haiti
@@ -3179,9 +3179,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/HT.zip
     extract: true
-    bytes: 426216
-    sha256: 0b975709fe7d4545c421de16b96bd39b7c3388454077d22f68ed81cae8cab44d
-    fetched: 2026-10-07
+    bytes: 426217
+    sha256: 623d10686d97f02545ae9ed325690e803599dc1832162c2327d0d1b8b5f53b9f
+    fetched: 2026-10-17
 
   geonames_do:
     name: GeoNames country dump, Dominican Republic
@@ -3192,9 +3192,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/DO.zip
     extract: true
-    bytes: 1068111
-    sha256: 41ca8004feec0a865e82312c9247f253c7734d5af08808fd04ffdb3bd6e8db47
-    fetched: 2026-10-07
+    bytes: 1068125
+    sha256: 3cbc4d10adbc1a32fbcb6c507878c31e5f75e3613f938840ed03e077bc0ffea7
+    fetched: 2026-10-17
 
   geonames_pr:
     name: GeoNames country dump, Puerto Rico
@@ -3205,9 +3205,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/PR.zip
     extract: true
-    bytes: 280421
-    sha256: 0d1b5acb0a8e85204cbe4193a553fbfcd04d54b5f3ce57cffbaaf2fe44926d80
-    fetched: 2026-10-07
+    bytes: 280474
+    sha256: 5713debda4a78e61dec399c8137622b21896fe367323a0e97962aea64b3045dd
+    fetched: 2026-10-17
 
   geonames_bs:
     name: GeoNames country dump, The Bahamas
@@ -3218,9 +3218,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BS.zip
     extract: true
-    bytes: 96315
-    sha256: c2662deafa920b5e2356b132ea4f09776462d0fa31b363ac95119d6db6468978
-    fetched: 2026-10-07
+    bytes: 96352
+    sha256: af0f255fcd5d4852dafeae7075ffc5860c1a159ade8bd6bb73b40a568d6f465a
+    fetched: 2026-10-17
 
   geonames_tc:
     name: GeoNames country dump, Turks and Caicos Islands
@@ -3231,9 +3231,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/TC.zip
     extract: true
-    bytes: 24345
-    sha256: 82fdb8d67bb9622726c69b8896945384a4afb007315ca0903cdd8edb8615748b
-    fetched: 2026-10-07
+    bytes: 24347
+    sha256: 7d9f6f617c98c0cefe3536488279f327b465b7f2389f8f3e8cf4b381f2ecf599
+    fetched: 2026-10-17
 
   geonames_ky:
     name: GeoNames country dump, Cayman Islands
@@ -3245,8 +3245,8 @@ sources:
     path: geonames/KY.zip
     extract: true
     bytes: 18935
-    sha256: c6e026a24d251cb1c821af99f8aad66134a65dc3e2d35c896ded53461549f93f
-    fetched: 2026-10-07
+    sha256: d57222050caa6f5ad3eedd017939535164faa18a293b36cdd90e6bb49549d803
+    fetched: 2026-10-17
 
   geonames_vg:
     name: GeoNames country dump, British Virgin Islands
@@ -3257,9 +3257,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/VG.zip
     extract: true
-    bytes: 28415
-    sha256: 38a6f083e2afe4d5230229db95147bb4b01edaed4ddf7b07e0a268cb21ea05a5
-    fetched: 2026-10-07
+    bytes: 28419
+    sha256: 8a7180bf3c28c3c68b8ad1b40228855ef3a0d88781bbf0ecfca883bb9e0014e9
+    fetched: 2026-10-17
 
   geonames_vi:
     name: GeoNames country dump, United States Virgin Islands
@@ -3270,9 +3270,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/VI.zip
     extract: true
-    bytes: 72413
-    sha256: 6c1d33e823753b3af810b06ac83141c104340b0e0b6e5e8fc75f7cf4434400b5
-    fetched: 2026-10-07
+    bytes: 72412
+    sha256: 39bf4f85bb8c66f7ebc6ecd60d105495eae52afbe3a9ca5524477a071e63c009
+    fetched: 2026-10-17
 
   geonames_ai:
     name: GeoNames country dump, Anguilla
@@ -3284,8 +3284,8 @@ sources:
     path: geonames/AI.zip
     extract: true
     bytes: 16182
-    sha256: a8896870068b013bd4ce4d8ee1649a33e23019ed9965a5f6bf5da1dab3378f19
-    fetched: 2026-10-07
+    sha256: 80fb26a3e73906c8cf7c75ec8ceb9664ea528729a4f678717ab1f9e41c6ddddd
+    fetched: 2026-10-17
 
   geonames_ag:
     name: GeoNames country dump, Antigua and Barbuda
@@ -3296,9 +3296,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/AG.zip
     extract: true
-    bytes: 34504
-    sha256: 2fa68166582899b367bdca3dfbf4af1096e530f986e3bad14696c1ef1ccc7b47
-    fetched: 2026-10-07
+    bytes: 34507
+    sha256: 0ca9e85ef6259c864cf7a67fdc9dfc50a7fddbb293aba847b100dfb667f88779
+    fetched: 2026-10-17
 
   geonames_kn:
     name: GeoNames country dump, Saint Kitts and Nevis
@@ -3309,9 +3309,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/KN.zip
     extract: true
-    bytes: 28914
-    sha256: cc2e2bff6d067b12fba2eebe729a3d97a83451a7ee0165b538fbe18ec837cc14
-    fetched: 2026-10-07
+    bytes: 28935
+    sha256: 862874acf809d1bc12b863e6eb40d581f94c7305a301c2a297110bc2eb8f8ff7
+    fetched: 2026-10-17
 
   geonames_ms:
     name: GeoNames country dump, Montserrat
@@ -3322,9 +3322,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MS.zip
     extract: true
-    bytes: 14555
-    sha256: cbe7100498ad5b346b13daaf951cf8ec6e7925bcdb2006835a6f5564edc6b1e6
-    fetched: 2026-10-07
+    bytes: 14550
+    sha256: dcae7ef6e143cc1dc525a811e96dabbb8a08db769aaee555f7cee89d5c05dff4
+    fetched: 2026-10-17
 
   geonames_gp:
     name: GeoNames country dump, Guadeloupe
@@ -3336,8 +3336,8 @@ sources:
     path: geonames/GP.zip
     extract: true
     bytes: 116156
-    sha256: 7e3be8c7eae706ee95f1f2fc825501139610d63432a8762aed3e289b5c82e61f
-    fetched: 2026-10-07
+    sha256: 72d3dfe5e0dccfe8d1ca4654a4c2da52233a1547f27124ca3361ef79cc8058b0
+    fetched: 2026-10-17
 
   geonames_mq:
     name: GeoNames country dump, Martinique
@@ -3349,8 +3349,8 @@ sources:
     path: geonames/MQ.zip
     extract: true
     bytes: 97869
-    sha256: e1e8aaf7d473aaa894f716b2cb526b16e1ec6d9b09c077963db959f598486017
-    fetched: 2026-10-07
+    sha256: f644a1ee3b3c86e21cde8314ae6fea4f9cb1e9179c42d52391b57e7b394584b1
+    fetched: 2026-10-17
 
   geonames_dm:
     name: GeoNames country dump, Dominica
@@ -3361,9 +3361,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/DM.zip
     extract: true
-    bytes: 26394
-    sha256: 60e931faf861970f3bef0f0112345f74bb8d2b2e3dde00f8bf5ee7ab5f03efa2
-    fetched: 2026-10-07
+    bytes: 26396
+    sha256: cf258b026bd38290c4ecd1ab110dbd75c99c5c3064f62924a0b63ac4596ba18a
+    fetched: 2026-10-17
 
   geonames_lc:
     name: GeoNames country dump, Saint Lucia
@@ -3374,9 +3374,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/LC.zip
     extract: true
-    bytes: 53684
-    sha256: 1285a816ea5cc3532c8dbaa2b2af58528c4eec5237ab4923e4b3d7c9c6d4f866
-    fetched: 2026-10-07
+    bytes: 53682
+    sha256: 40802e716a8b25f1571bbd3542ca1894d5221a34defd29b2475ff12f23a07105
+    fetched: 2026-10-17
 
   geonames_vc:
     name: GeoNames country dump, Saint Vincent and the Grenadines
@@ -3387,9 +3387,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/VC.zip
     extract: true
-    bytes: 31844
-    sha256: 7485f6303f2e970d8f2d8daa88b413190f65eeb0bbe004d5474e251f70e813aa
-    fetched: 2026-10-07
+    bytes: 31849
+    sha256: 5961e28e360d613684b05552a4671e45456b9e47fd4768e6914b485e171f2267
+    fetched: 2026-10-17
 
   geonames_gd:
     name: GeoNames country dump, Grenada
@@ -3400,9 +3400,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/GD.zip
     extract: true
-    bytes: 31482
-    sha256: bf9899aac4f3b5fa353bd1b0c7f989995dcaa13da0bb130772fdd57235252138
-    fetched: 2026-10-07
+    bytes: 31479
+    sha256: 5538a4510e762406130ac81ab689a8f36f2fbbbf345a6defe8ed27df77ecd329
+    fetched: 2026-10-17
 
   geonames_bb:
     name: GeoNames country dump, Barbados
@@ -3413,9 +3413,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/BB.zip
     extract: true
-    bytes: 40426
-    sha256: 324cdf9871b326abd0f5af0ef8b2321b1f92666568db135492aadde7f53df628
-    fetched: 2026-10-07
+    bytes: 40421
+    sha256: e4d326c307a62ab004ae8a6561303134f515cf3aade99d274e63bf913c967ab7
+    fetched: 2026-10-17
 
   geonames_sx:
     name: GeoNames country dump, Sint Maarten
@@ -3426,9 +3426,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/SX.zip
     extract: true
-    bytes: 12828
-    sha256: f0d0cf8acebd70e08c6f48dc610fa8b94d6a52614eecd166e3f1e239c8c9ab93
-    fetched: 2026-10-07
+    bytes: 12831
+    sha256: 352975c43a69d7dfcd6a4cac2dd2408b210f653b3cf68c1cd2ec584210a5bc9b
+    fetched: 2026-10-17
 
   geonames_mf:
     name: GeoNames country dump, Saint Martin
@@ -3439,9 +3439,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/MF.zip
     extract: true
-    bytes: 13350
-    sha256: b871f03d34843264893e51aa0ffb703dddca6a5edf983364755c18ccf7eb8088
-    fetched: 2026-10-07
+    bytes: 13348
+    sha256: c4379556d50a30f1fe3aaf45225e7d9b896e6084f285bf023bfd7d602389bfe4
+    fetched: 2026-10-17
 
   geonames_bl:
     name: GeoNames country dump, Saint Barthélemy
@@ -3453,8 +3453,8 @@ sources:
     path: geonames/BL.zip
     extract: true
     bytes: 10803
-    sha256: a084259e095cec0ac3dab6aac4e1e5e57e69ffbf795a39541c9b568af885a3f5
-    fetched: 2026-10-07
+    sha256: da6b1499e07be908abed63293528925f2a615a3674ee036d7620a6d813b438dc
+    fetched: 2026-10-17
 
   geonames_um:
     name: GeoNames country dump, United States Minor Outlying Islands
@@ -3465,9 +3465,9 @@ sources:
     info: https://download.geonames.org/export/dump/readme.txt
     path: geonames/UM.zip
     extract: true
-    bytes: 21116
-    sha256: 244621762d2b1adf8e977a3b0e1bcf9347a30d8a1468897bb047079b78da1106
-    fetched: 2026-10-07
+    bytes: 21124
+    sha256: 8145d21f58e28ff3de9eefb2169aa4c2693ba80399159d4e0dbd7fe42f67a271
+    fetched: 2026-10-17
 
   wikidata_peaks_north_america:
     name: Wikidata mountains, summits and volcanoes in North America
@@ -3593,8 +3593,8 @@ sources:
     path: geonames/AS.zip
     extract: true
     bytes: 35222
-    sha256: bb5026b1603fd07d00dc7d0344f7c7e0bf4d4720f853e514e77ebdadd7ba6c8a
-    fetched: 2026-10-15
+    sha256: 10a4bc1363fce7d818ffa3f7ff712d514ceb01d28d26adbcb428047ba01f6ede
+    fetched: 2026-10-17
 
   geonames_au:
     name: GeoNames country dump, Australia
@@ -3606,8 +3606,8 @@ sources:
     path: geonames/AU.zip
     extract: true
     bytes: 5745040
-    sha256: 1c64d1d15a5bb34bb4c38acd0b9e25ce008cfddaabfea20c2fb27f85633eb16d
-    fetched: 2026-10-15
+    sha256: 6b5eb6fd30571c1d1fbcc79f128bb73177b7c40343fcc3294372a28d669e3d7b
+    fetched: 2026-10-17
 
   geonames_fj:
     name: GeoNames country dump, Fiji
@@ -3619,8 +3619,8 @@ sources:
     path: geonames/FJ.zip
     extract: true
     bytes: 458720
-    sha256: 464bfd4b050e0fe6f1f26f3bb400285125b82a57b02f2324829fea8d6a9280ac
-    fetched: 2026-10-15
+    sha256: 90228f1738c34826e79c0494ef77ecc2a47e8b25890823c086cda47c98360397
+    fetched: 2026-10-17
 
   geonames_fm:
     name: GeoNames country dump, Federated States of Micronesia
@@ -3632,8 +3632,8 @@ sources:
     path: geonames/FM.zip
     extract: true
     bytes: 105084
-    sha256: ac1c06d58683e875c79e9d9f7948f8f9a965733a49a0888b41abc0b922488c84
-    fetched: 2026-10-15
+    sha256: 93fd0a5059a21f6f6e961569ce0d00712d5d908b30326f3700778b75bbd2c74b
+    fetched: 2026-10-17
 
   geonames_gu:
     name: GeoNames country dump, Guam
@@ -3645,8 +3645,8 @@ sources:
     path: geonames/GU.zip
     extract: true
     bytes: 52950
-    sha256: 0d134f14e932bad8ad807c30a31cfb5915ec09675e7581059181bd3de544e909
-    fetched: 2026-10-15
+    sha256: c6a18128a0f6b7ff5cd44868db61ab3a45f45884d34ea9451e7e82512cf9b289
+    fetched: 2026-10-17
 
   geonames_mp:
     name: GeoNames country dump, Northern Mariana Islands
@@ -3658,8 +3658,8 @@ sources:
     path: geonames/MP.zip
     extract: true
     bytes: 46681
-    sha256: f60f139ae11c6721ba31d3bfe48b9991bf3b1b718ab20e99a837b93db1e7fdd9
-    fetched: 2026-10-15
+    sha256: 07ec0ac94c4f2e7b0707f0efd018285562c294e191e83a78ba186c1c10430b6c
+    fetched: 2026-10-17
 
   geonames_nc:
     name: GeoNames country dump, New Caledonia
@@ -3671,8 +3671,8 @@ sources:
     path: geonames/NC.zip
     extract: true
     bytes: 144402
-    sha256: e4ba3a65cc80af27ba035a8ba9399cf759bae6eb1e1e1e36186edafedcfef125
-    fetched: 2026-10-15
+    sha256: 237c3ce618a104cce1b602c86a66cb9db3442789fdb05d3f5c5dfb10162a2727
+    fetched: 2026-10-17
 
   geonames_nz:
     name: GeoNames country dump, New Zealand
@@ -3684,8 +3684,8 @@ sources:
     path: geonames/NZ.zip
     extract: true
     bytes: 1434838
-    sha256: cec9d0e024185ffa05c35941cdf409ffa5b7a2c15295b7627d2f5f1f21de1092
-    fetched: 2026-10-15
+    sha256: fdddad63ef5529d205a520bcc170800d5512cad4bacf7bbfa0392c55035fbada
+    fetched: 2026-10-17
 
   geonames_pf:
     name: GeoNames country dump, French Polynesia
@@ -3697,8 +3697,8 @@ sources:
     path: geonames/PF.zip
     extract: true
     bytes: 128908
-    sha256: 931b3f9e1aa90c40149060655aa3cb2b45f51cf083be3340359dc1e93806e2fc
-    fetched: 2026-10-15
+    sha256: 46895f608dfc6f0d7cd687d9993bb010cf5016d089f0a8d0fd6cc0f8db33bc86
+    fetched: 2026-10-17
 
   geonames_pg:
     name: GeoNames country dump, Papua New Guinea
@@ -3710,8 +3710,8 @@ sources:
     path: geonames/PG.zip
     extract: true
     bytes: 618836
-    sha256: f913f4190cff18a24cee2e8b8907d32ff8e5f73a2a7ad7921f4a8d8a97b1aecc
-    fetched: 2026-10-15
+    sha256: d409a33ce208032dd38d575c7e0304cbca06e91526e84ca8a4ce69d42ad0d8d0
+    fetched: 2026-10-17
 
   geonames_sb:
     name: GeoNames country dump, Solomon Islands
@@ -3723,8 +3723,8 @@ sources:
     path: geonames/SB.zip
     extract: true
     bytes: 263245
-    sha256: 1b95a0fa3ce5a37354c536a4fe90a119a1aa1f0c9b1f292e29f060a93ce70eb7
-    fetched: 2026-10-15
+    sha256: 9055f65be545f1e710349947d192ed1cb2557b5350ada4e230a3d4327ddf546c
+    fetched: 2026-10-17
 
   geonames_vu:
     name: GeoNames country dump, Vanuatu
@@ -3736,8 +3736,8 @@ sources:
     path: geonames/VU.zip
     extract: true
     bytes: 135955
-    sha256: d1cb09d2f5b61d0e02233f949205cf72c67a1960846e80403412977b7df7c356
-    fetched: 2026-10-15
+    sha256: 6696429e542ab8a91e9e4f8bef8f4a0d9374246699aeaba7eb5e94b0a25a1565
+    fetched: 2026-10-17
 
   geonames_wf:
     name: GeoNames country dump, Wallis and Futuna
@@ -3749,8 +3749,8 @@ sources:
     path: geonames/WF.zip
     extract: true
     bytes: 23568
-    sha256: 6723b155570edd19400b16d66ce57dc851f2e23fb4038676abee7f52bea0203f
-    fetched: 2026-10-15
+    sha256: 0a916b76a9830ce798d7d93015e4e27933e5e8e77ff9dab0e94e8437ee3eae6e
+    fetched: 2026-10-17
 
   geonames_ws:
     name: GeoNames country dump, Samoa
@@ -3762,8 +3762,8 @@ sources:
     path: geonames/WS.zip
     extract: true
     bytes: 38133
-    sha256: f5e5a8423cc57446358b00dff8335d74c0ff1b6d9b1d75329f3c096f9f7180ff
-    fetched: 2026-10-15
+    sha256: 471cc25f99a61b8404f849c7b29b7de6f2acd0a7160d7f11c5277391017d4cb3
+    fetched: 2026-10-17
 
   wikidata_peaks_oceania:
     name: Wikidata mountains, summits and volcanoes in Oceania
@@ -3856,8 +3856,8 @@ sources:
     path: geonames/AQ.zip
     extract: true
     bytes: 576792
-    sha256: 52096ccbc2c5d9f7865f913e71162d7d4c09ec9eb54532b452a180b70404225b
-    fetched: 2026-10-15
+    sha256: 7df859b7c9c15366f62f55ad7077976e4eb2cc0de20f988e6482009e28c4c44c
+    fetched: 2026-10-17
 
   geonames_tf:
     name: GeoNames country dump, French Southern Territories (Kerguelen, Crozet)
@@ -3869,8 +3869,8 @@ sources:
     path: geonames/TF.zip
     extract: true
     bytes: 60211
-    sha256: 72d40d530d04f8e828f0feb05ea3480b77b6f6d67064e0eef70cc81da941a7f4
-    fetched: 2026-10-15
+    sha256: 10ca2e0588d4450d1b45934075e8a9a093eb775a7da6181e13404e99b72161bb
+    fetched: 2026-10-17
 
   geonames_hm:
     name: GeoNames country dump, Heard Island and McDonald Islands
@@ -3882,8 +3882,8 @@ sources:
     path: geonames/HM.zip
     extract: true
     bytes: 10014
-    sha256: 76b9e449de9026c335843e8838d45b41312bfc720081db8cf5f99bd9b19c9760
-    fetched: 2026-10-15
+    sha256: 1c75abe8e31811827c4df618408216efadc6ce392ab47c7d4ed4bbf864282c24
+    fetched: 2026-10-17
 
   geonames_bv:
     name: GeoNames country dump, Bouvet Island
@@ -3895,8 +3895,8 @@ sources:
     path: geonames/BV.zip
     extract: true
     bytes: 7317
-    sha256: 1a700d2a163ab9fb308755e711b32a80f048b853827cc0650835c5ac2927cfb3
-    fetched: 2026-10-15
+    sha256: 54e81c2980512121966ebd8d8e40179d4ea1d5db3f2d58d56b2932fa81c7a137
+    fetched: 2026-10-17
 
   # Wikidata: most Antarctic mountains have no country statement, so items are asked for by area, whatever
   # their country (`areas`, wikidata.py): Antarctica south of 60 S in four quarters, and boxes over the
