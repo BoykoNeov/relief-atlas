@@ -253,13 +253,17 @@ function style(region: Region): StyleSpecification {
       { id: "ranges-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
       { id: "selected-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
-      { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3 } },
-      { id: "quiz-right-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.3 } },
+      { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3, "fill-antialias": false } },
+      { id: "quiz-right-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.3, "fill-antialias": false } },
       { id: "quiz-wrong-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_WRONG, "line-width": 2.6 } },
+      { id: "quiz-wrong-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": QUIZ_WRONG, "line-width": 2.6 } },
       { id: "quiz-right-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
-      { id: "quiz-ask-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.35 } },
+      { id: "quiz-right-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
+      { id: "quiz-ask-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.35, "fill-antialias": false } },
       { id: "quiz-ask-edge", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": "#fff", "line-width": 5, "line-opacity": 0.8 } },
+      { id: "quiz-ask-cut-edge", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": "#fff", "line-width": 5, "line-opacity": 0.8 } },
       { id: "quiz-ask-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
+      { id: "quiz-ask-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
       // Rivers from the zoom the pipeline gives them (min_zoom; 0 for every river in a region without
       // `zoom_shift`). The hit layer is a wide invisible line, so rivers are easy to click.
       // A light edge under each river keeps it apart from blue range fills and outlines.
@@ -937,12 +941,17 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const mark = (ids: (string | null | undefined)[]) => idIn(ids.filter((id): id is string => !!id));
-    map.setFilter("quiz-right-fill", mark([quiz?.right]));
-    map.setFilter("quiz-right-line", mark([quiz?.right]));
-    map.setFilter("quiz-wrong-fill", mark([quiz?.wrong]));
-    map.setFilter("quiz-wrong-line", mark([quiz?.wrong]));
-    for (const layer of ["quiz-ask-fill", "quiz-ask-edge", "quiz-ask-line"]) map.setFilter(layer, mark([quiz?.ask]));
+    const ids = (id: string | null | undefined) => (id ? [id] : []);
+    // Outlines cut at the 180th meridian are stroked from Region.rangeEdges, as in Explore.
+    const marks: [string, string | null | undefined][] = [["right", quiz?.right], ["wrong", quiz?.wrong]];
+    for (const [kind, id] of marks) {
+      map.setFilter(`quiz-${kind}-fill`, idIn(ids(id)));
+      map.setFilter(`quiz-${kind}-line`, uncut(ids(id)));
+      map.setFilter(`quiz-${kind}-cut-line`, idIn(ids(id)));
+    }
+    map.setFilter("quiz-ask-fill", idIn(ids(quiz?.ask)));
+    for (const layer of ["quiz-ask-edge", "quiz-ask-line"]) map.setFilter(layer, uncut(ids(quiz?.ask)));
+    for (const layer of ["quiz-ask-cut-edge", "quiz-ask-cut-line"]) map.setFilter(layer, idIn(ids(quiz?.ask)));
   }, [ready, quiz?.right, quiz?.wrong, quiz?.ask]);
 
   // "Name the highlighted range": bring the range into view whatever the zoom switch says, as the
