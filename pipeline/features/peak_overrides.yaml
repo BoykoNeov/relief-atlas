@@ -38663,6 +38663,26 @@ draw_at:
       Huldreskorvene Peaks (no stated height): GeoNames' point is rounded to whole minutes and lies on a slope
       (Copernicus GLO-30 2,641 m at the point, 2,692 m within 400 m); Wikidata's point, 1.1 km away, is on a
       higher top (2,760 m, 2,789 m within 400 m). The slope rule (ADR 0012, stage 9).
+  - key: wikidata:Q6419620
+    why: >-
+      Klakknabben Peak (2,080 m). Copernicus GLO-30 2,035 m within 400 m of Wikidata's point (45 m off); 2,007 m at
+      GeoNames' (rounded to whole minutes, 73 m off), 2.6 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6294612
+    why: >-
+      Joungane Peaks (1,040 m). Copernicus GLO-30 1,064 m within 400 m of Wikidata's point (24 m off); 1,120 m at
+      GeoNames' (rounded to whole minutes, 80 m off), 2.2 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6583706
+    why: >-
+      Mount Kjerka (865 m). Copernicus GLO-30 821 m within 400 m of Wikidata's point (44 m off); 785 m at GeoNames'
+      (rounded to whole minutes, 80 m off), 2.0 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6420734
+    why: >-
+      Klevekåpa Mountain (2,910 m). Copernicus GLO-30 2,895 m within 400 m of Wikidata's point (15 m off); 2,842 m
+      at GeoNames' (rounded to whole minutes, 68 m off), 1.8 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
+  - key: wikidata:Q6583465
+    why: >-
+      Mount Gavaghan (1,525 m). Copernicus GLO-30 1,511 m within 400 m of Wikidata's point (14 m off); 1,613 m at
+      GeoNames' (rounded to whole minutes, 88 m off), 1.2 km away (owner's decision, 2026-10-17: the existing rule applies across Antarctica).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
