@@ -531,9 +531,10 @@ regions:
       wikidata: wikidata_rivers_oceania
       zoom_shift: 2
       note: >
-        Rivers come from Natural Earth's small-scale map, checked line by line against Wikidata and
-        HydroSHEDS. Rivers it lacks are not drawn yet, so some rivers shown end at a river that is not
-        drawn (the Lachlan runs on down the last stretch of the Murrumbidgee, which is not drawn).
+        Rivers come from Natural Earth's small-scale map and, in Australia, its Australia supplement, checked
+        line by line against Wikidata and HydroSHEDS. Rivers they lack that have articles in 10 or more
+        Wikipedias were traced from HydroSHEDS; none east of the 180th meridian (Hawaii, Samoa, Tonga,
+        French Polynesia), which HydroSHEDS' Australasian rivers do not cover.
     terrain:
       natural_earth: ne_10m_regions_polys
       playas: ne_10m_playas

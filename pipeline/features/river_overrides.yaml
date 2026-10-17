@@ -4166,6 +4166,7 @@ wikidata:
   - ne_id: 1159122407
     name: Baliem
     wikidata: Q7942747
+    flows_into: Q694188   # the Pulau (English Wikipedia; Wikidata gives no mouth); ADR 0015 stage 4
     why: >
       Natural Earth's Baliem (396 km, Highland Papua to South Papua) has no Wikidata ID. It is the Baliem
       River (Q7942747, 7 sitelinks), whose point lies 1.2 km from the line. Q127993447, a second "Baliem
@@ -7135,6 +7136,19 @@ split:
       stage 2: the cut was refused then, the Lachlan's Wikidata mouth point lying 6.3 km from the line).
       The supplement's Murrumbidgee rows reach the line 7 km west of that point and end on it (0.0 km): the
       stretch below is the Murrumbidgee's. Wikidata's Murrumbidgee mouth point lies at the piece's end.
+    checked: 2026-10-17
+  # Oceania, New Zealand, New Guinea and the Pacific (ADR 0015, stage 4; 2026-10-17)
+  - ne_id: 1159122407
+    name: "Pulau (Natural Earth's Baliem below its mouth)"
+    at: [138.883, -5.46667]       # Wikidata's only Baliem point (Q7942747), at its confluence with the Pulau
+    piece: [138.363, -5.679]      # the line's own lower end, on the coast
+    wikidata: null
+    why: >
+      The Baliem flows into the Pulau (Eilanden) River (English Wikipedia, "Pulau River" and "Baliem
+      River"). Wikidata's Baliem point lies 1.2 km from Natural Earth's Baliem line, where HydroRIVERS'
+      Baliem (12,838 km2) and Pulau (13,812 km2) branches meet (0.9 km from the line); the line runs on 73
+      km below it to the sea, along the Pulau's lower course, which the Pulau's trace (river_gapfill.yaml)
+      draws. The piece is dropped so that stretch is drawn once. The Baliem keeps 323 km.
     checked: 2026-10-17
 drop:
   - ne_id: 1159114169
