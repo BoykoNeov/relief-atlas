@@ -2,7 +2,8 @@
 
 Writes, for one region from pipeline/regions.yaml:
   data/out/<region>/mountains.json     feature index: names, hierarchy, areas, source IDs,
-                                       map fill colour, label point and label line (display.py)
+                                       map fill colour, label point and label line (display.py),
+                                       sitelinks, importance and difficulty tier (range_tiers.py)
   data/out/<region>/mountains.geojson  outlines (EPSG:4326) with fill colour, joined to the index by `id`
 
 The region's top ranges (`gmba_root`, one or several) and everything below them are extracted.
@@ -31,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,8 +43,9 @@ import shapely
 import yaml
 
 from pipeline.config import INTERIM, OUT, RAW, drawable, load_region
-from pipeline.features import display, gmba_check, naming, ne_ranges
+from pipeline.features import display, gmba_check, naming, ne_ranges, range_tiers
 from pipeline.features.ids import ID_FILE, assign_ids, assign_linked
+from pipeline.features.peaks import manifest
 
 SHP = RAW / "gmba" / "GMBA_Inventory_v2.0_standard" / "GMBA_Inventory_v2.0_standard.shp"
 MANIFEST_ID = "gmba_v2_standard"
@@ -132,6 +135,12 @@ def qid(url) -> str | None:
     return url.rstrip("/").rsplit("/", 1)[-1] if isinstance(url, str) and url else None
 
 
+def linked_qids(url) -> list[str]:
+    """Every Wikidata ID in a GMBA `WikiDataUR` field. Two hold more than a URL: Haramoshi Range's names two
+    items ("…/Q31757794 / Q31757785", the Haramosh Group and Range), Tagula Island's ends in "*"."""
+    return re.findall(r"Q[1-9][0-9]*", url) if isinstance(url, str) else []
+
+
 def text(v) -> str | None:
     return v.strip() if isinstance(v, str) and v.strip() else None
 
@@ -152,11 +161,8 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     if (stray := set(frame) - set(tops + ne_tops)) or (frame and len(tops + ne_tops) == 1):
         raise ValueError(f"top_frame must name some of several gmba_root IDs: {sorted(stray) or frame}")
     attrs = read_attributes(shp)
-    inside = subtree(attrs, tops)
     excluded = [int(g) for g in region.get("gmba_exclude", [])]
-    if excluded:
-        inside = inside[~inside["gmba_id"].isin(subtree(attrs, excluded)["gmba_id"])]
-    above = ancestors(attrs, tops)
+    above, inside = region_rows(attrs, region)
     rows = pd.concat([above, inside])
 
     problems = gmba_check.check_attributes(attrs, only=set(inside["gmba_id"]))
@@ -252,6 +258,11 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "display": {"fill": fill[r.key], "label": display.label_point(geom), "line": display.label_line(geom)},
         })
 
+    # Wikipedias, importance and difficulty tier (range_tiers.py, ADR 0017 stage 2).
+    linked = {internal[g]: linked_qids(u) for g, u in zip(rows["gmba_id"], rows["WikiDataUR"])}
+    linked |= {internal[r.key]: [r.wikidata] if r.wikidata else [] for r in ner}
+    range_tiers.apply(features, linked, range_tiers.read_counts(region, manifest()))
+
     # Several top ranges get a top entry for the region: no outline, no source, only a grouping. One top
     # range is the top itself; a `top_note` then goes on it, saying what the map holds (North America,
     # ADR 0014).
@@ -270,6 +281,7 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "local_names": None, "gmba_kind": None, "support": None, "level": 0, "parent": None,
             "children": [internal[g] for g in by_size(all_tops)], "in_region": True, "children_complete": True,
             "countries": [], "facts": {}, "source_ids": {"gmba": None, "wikidata": None},
+            "sitelinks": None, "wikipedias": None, "importance": None, "tier": None,
             "note": " ".join(region.get("top_note", "").split()),
             # The roots the app frames the top entry on, where not all of them (Oceania, ADR 0015; Antarctica's
             # mainland, ADR 0016).
@@ -314,6 +326,28 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             more["full_geometry"] = [r.geometry for r in ner]
         geo = gpd.GeoDataFrame(pd.concat([geo, more], ignore_index=True), crs="EPSG:4326")
     return index, geo
+
+
+def region_rows(attrs: pd.DataFrame, region: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(ancestors, inside): GMBA's records above the region's top ranges, and the top ranges with
+    everything below them but what `gmba_exclude` leaves out."""
+    tops = roots(region)
+    inside = subtree(attrs, tops)
+    if excluded := [int(g) for g in region.get("gmba_exclude", [])]:
+        inside = inside[~inside["gmba_id"].isin(subtree(attrs, excluded)["gmba_id"])]
+    return ancestors(attrs, tops), inside
+
+
+def wanted_qids(snapshot: str) -> list[str]:
+    """The Wikidata items the ranges' snapshot `snapshot` (manifest ID, with the `region` it is for) must
+    cover: those GMBA links the region's ranges and their ancestors to, and on a map with `ne_ranges`, those
+    Natural Earth links its range polygons in the region's bbox to. Called by pipeline/sources/wikidata.py."""
+    region = load_region(manifest()[snapshot]["region"])
+    above, inside = region_rows(read_attributes(), region)
+    qids = {q for u in pd.concat([above, inside])["WikiDataUR"] for q in linked_qids(u)}
+    if region.get("ne_ranges"):
+        qids |= ne_ranges.linked_qids(region)
+    return sorted(qids, key=lambda q: int(q[1:]))
 
 
 def cut_excluded(attrs: pd.DataFrame, outlines: gpd.GeoDataFrame, excluded: list[int], shp: Path) -> dict[int, str]:
