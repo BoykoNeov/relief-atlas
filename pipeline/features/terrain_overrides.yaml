@@ -1092,9 +1092,10 @@ type:
       beneath the surface.
     checked: 2026-10-16
   # Antarctica (ADR 0016, stage 3). Plateaus that Wikidata classes as plains (as the Fish Lake Hightop
-  # in North America): only where the name and the item's own article both say plateau or table-land.
-  # Items named Flat, Terrace, -sletta or -flya stay plains as Wikidata classes them, even where the
-  # German article calls them a Hochebene (as Knobs Flat in Oceania).
+  # in North America): where the item's own article calls it a plateau, a Hochebene, a highland or a
+  # high table-land, and its name does not call it a flat, a plain or a terrace. Items named Flat, Plain,
+  # Terrace, -sletta or -flya stay plains as Wikidata classes them, even where the German article calls
+  # them a Hochebene (as Knobs Flat in Oceania).
   - wikidata: Q14864340
     name: Edward VIII Plateau
     type: plateau
