@@ -82,8 +82,11 @@ def test_mountains_merged_with_their_summits(peaks, index):
 
 def test_ridges_at_their_peaks_point_are_one_peak(peaks):
     # Owner's decision (2026-10-17): a ridge listed at exactly its peak's point is one peak, named after the peak.
-    [thumb] = peaks["wikidata:Q21470791"]
+    # The ridge's item has more sitelinks, so it is the peak's Wikidata ID; the Thumb's GeoNames record (with its
+    # height) is its GeoNames ID; the name entry keeps the Thumb's name.
+    [thumb] = peaks["geonames:6621959"]
     assert thumb["name"] == "Devils Thumb" and height(thumb) == 245 and peaks["wikidata:Q5267442"] == [thumb]
+    assert "wikidata:Q21470791" not in peaks and "geonames:6632083" not in peaks
     [friedmann] = peaks["wikidata:Q5503701"]
     assert friedmann["name"] == "Friedmann Peak" and peaks.get("geonames:6635997", [friedmann]) == [friedmann]
     [hayton] = peaks["wikidata:Q6921099"]
