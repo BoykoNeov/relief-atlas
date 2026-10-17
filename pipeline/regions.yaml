@@ -526,7 +526,7 @@ regions:
         and peaks without a stated height drawn closer to Wikidata's point are not checked, so some may
         be drawn away from their summit.
     rivers:
-      natural_earth: ne_10m_rivers
+      natural_earth: [ne_10m_rivers, ne_10m_rivers_australia]
       hydrorivers: hydrorivers_au
       wikidata: wikidata_rivers_oceania
       zoom_shift: 2

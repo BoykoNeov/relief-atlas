@@ -12312,3 +12312,183 @@ rivers:
     checked_by: claude
     note: >-
       stops at the head of the Choptank's tidal estuary, 29 km above Wikidata's mouth point.
+
+  # Oceania, Australia (ADR 0015, stage 4)
+  # Every Wikidata river with articles in 10 or more Wikipedias (Cebuano counted; the owner's cut-off for
+  # Oceania, 2026-10-17, as for South America and North America) whose mouth is on Australia's land
+  # (mainland and Tasmania) and that no Natural Earth line on this map draws, after the review of
+  # Natural Earth's Australia supplement. Mouth segments picked by script (the segment where the path down
+  # from Wikidata's source point passes nearest its mouth point; without a source point, the largest
+  # segment near the mouth point, or for a tributary the largest one off the main river's path) and by
+  # hand where noted; each trace checked on its preview image.
+  - wikidata: Q319332
+    name: "Abercrombie River"
+    mouth: 50773419
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q908974
+    name: "Barron River"
+    mouth: 50480291
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q809667
+    name: "Barwon River"
+    mouth: 50801774
+    source: [143.7405, -38.4221]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q612296
+    name: "Campaspe River"
+    mouth: 50789682
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q130517
+    name: "Canning River"
+    mouth: 50749003
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q2496032
+    name: "Denmark River"
+    mouth: 50782256
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q527474
+    name: "Endeavour River"
+    mouth: 50466017
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1326299
+    name: "Franklin River"
+    mouth: 50819331
+    source: [146.0698, -42.0939]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q603258
+    name: "Georges River"
+    mouth: 50774151
+    source: [150.7986, -34.1306]
+    note: >-
+      Wikidata gives two source points; the other (150.8235, -34.2403) lies outside the basin of the
+      Georges at Botany Bay in HydroRIVERS, so the trace starts at this one.
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1588812
+    name: "Hastings River"
+    mouth: 50738894
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1628207
+    name: "Huon River"
+    mouth: 50822297
+    source: [146.2961, -43.0311]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1742080
+    name: "King River"
+    mouth: 50791001
+    source: [146.6156, -37.1503]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q620524
+    name: "Lane Cove River"
+    mouth: 50772553
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1500022
+    name: "Latrobe River"
+    mouth: 50800765
+    source: [145.7942, -37.8258]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1533714
+    name: "Maribyrnong River"
+    mouth: 50798731
+    source: [144.8047, -37.6694]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1356950
+    name: "Mary River"
+    mouth: 50624422
+    source: [152.9011, -26.7953]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q571223
+    name: "Mersey River"
+    mouth: 50811437
+    source: [146.2156, -41.9078]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1041876
+    name: "Molonglo River"
+    mouth: 50784560
+    source: [149.4875, -35.6375]
+    source_by_hand: true
+    note: >-
+      Wikidata has no source point. At the Queanbeyan's mouth HydroRIVERS' larger branch is the
+      Queanbeyan River; English Wikipedia: the Molonglo rises in Tallaganda State Forest and flows north
+      through Captains Flat. The trace starts at the head of the other branch, which passes Captains Flat
+      (Wikidata Q2937659, 0.6 km).
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1946840
+    name: "Moore River"
+    mouth: 50737565
+    note: >-
+      Traced 389 km, against Wikidata's 193 km. English Wikipedia: its headwaters lie in the Perenjori,
+      Carnamah and Dalwallinu shires, and it drains south through Moora and west past Mogumber; the trace
+      follows that course (Moora 1.6 km, Mogumber 4.2 km) up into the Dalwallinu country.
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1861761
+    name: "Ovens River"
+    mouth: 50789466
+    source_not_used: [147.1203, -36.949]
+    note: >-
+      Wikidata's source point lies on HydroRIVERS' Kiewa side of the divide: traced from it, the river
+      ran down the Kiewa and 110 km along the Murray. The trace goes up the larger branch from the Ovens's
+      own segment at Lake Mulwala.
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q648392
+    name: "Parramatta River"
+    mouth: 50772588
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q971114
+    name: "Pieman River"
+    mouth: 50814134
+    source: [145.5342, -41.7353]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q4116195
+    name: "Pioneer River"
+    mouth: 50541219
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q267165
+    name: "Queanbeyan River"
+    mouth: 50784917   # the larger branch at its Wikidata point (972 km2), not the Molonglo's (582)
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q251224
+    name: "River Torrens"
+    mouth: 50782077
+    source: [139.0708, -34.7455]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q2428732
+    name: "Thomson River"
+    mouth: 50800931
+    source: [146.1783, -37.7458]
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q1639548
+    name: "Tweed River"
+    mouth: 50679059
+    checked: 2026-10-17
+    checked_by: claude
+  - wikidata: Q3569244
+    name: "Wimmera River"
+    mouth: 50789486
+    checked: 2026-10-17
+    checked_by: claude
