@@ -21109,10 +21109,11 @@ not_a_peak:
       Wikipedia), classed as a volcano in Wikidata: a headland, not a peak.
   - key: geonames:6637961
     why: >-
-      Melnik Ridge (Livingston Island), the ridge, filed as a peak with its summit's height (700 m) at
-      Etropole Peak's point (80 m from it); its summit, Melnik Peak (696 m, English Wikipedia), is a peak of
-      its own 726 m west. A ridge filed as a peak at its summit's height is dropped (ADR 0011, stage 2; ADR
-      0014).
+      Melnik Ridge (Livingston Island), the whole ridge, filed as a peak with its summit's height (700 m) at
+      Etropole Peak's point, 80 m from Etropole Peak's record (620 m), so Etropole's top was drawn twice, once
+      under the ridge's name and height. The ridge's summit, Melnik Peak (696 m, English Wikipedia), is a
+      record of its own 726 m west. Dropped as a range record beside a peak of its own (ADR 0014); other
+      ridge records with heights are left, as North America's "… Hills" were.
   # (Antarctica, west sector) GeoNames records of whole ranges filed as mountains (MT) with a height, as the first build's
   # Transantarctic and Napier Mountains: ranges filed as peaks are dropped (ADR 0011, stage 2; ADR 0014, stage 8).
   - key: geonames:6623917

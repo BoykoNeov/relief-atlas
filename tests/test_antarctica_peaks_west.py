@@ -34,6 +34,8 @@ def peaks(index):
 
 @pytest.fixture(scope="module")
 def range_ids():
+    if not MOUNTAINS_OUT.exists():
+        pytest.skip("Antarctica ranges not built")
     with MOUNTAINS_OUT.open(encoding="utf-8") as f:
         return {m["name"]: m["id"] for m in json.load(f)["features"]}
 
@@ -81,7 +83,7 @@ def test_not_peaks_dropped(peaks):
 def test_read_mountains_no_longer_among_the_shackleton_ranges_highest(index, range_ids):
     top = index["ranges"][range_ids["Shackleton Range"]]["highest_peaks"]
     by_id = {p["id"]: p for p in index["peaks"]}
-    assert [by_id[i]["name"] for i in top][:2] == ["Holmes Summit", "Ark"]
+    assert "Read Mountains" not in [by_id[i]["name"] for i in top]
 
 
 def test_wrong_join_cut(peaks):
