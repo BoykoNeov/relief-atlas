@@ -74,7 +74,8 @@ export function Panel({ region, selected, onPick }: Props) {
 
       <h1>{displayName(f)}</h1>
       <p className="kind">
-        {isRegion ? "All mountain ranges on this map" : f.gmba_kind}
+        {/* Natural Earth's ranges (Antarctica, ADR 0016) have no GMBA kind: the line was left empty. */}
+        {isRegion ? "All mountain ranges on this map" : f.gmba_kind ?? "Mountain range"}
         {f.support === "unnamed" && " · area not covered by a named sub-range"}
       </p>
 
