@@ -5,7 +5,8 @@ Sources, as listed under `rivers` in pipeline/regions.yaml:
                         region extent (its focus land, if it has one: focus.py) is drawn. One river can be several rows (Tajo and Tejo,
                         a lake centreline across a reservoir); rows are grouped by Wikidata ID.
                         `natural_earth` names one file or a list: Europe adds Natural Earth's
-                        Europe supplement, whose lines were checked one by one (ADR 0011, stage 6).
+                        Europe supplement, whose lines were checked one by one (ADR 0011, stage 6),
+                        North America and Oceania theirs (ADR 0014 stage 14, ADR 0015 stage 4).
   HydroRIVERS           only for the rivers in river_gapfill.yaml, traced from a hand-picked mouth
                         segment (see that file). Entries not yet `checked` are left out. Two entries
                         (`joins`) add a stretch to a Natural Earth line: the Paraguay's upper course
@@ -222,25 +223,29 @@ def read_natural_earth(src: dict | list[dict], bbox=None, overrides: dict | None
     intermittent stretch one ID, Amu Darya). Supplements, the files after the first, are made to key
     each row once (ADR 0014, stage 14), since the fixes and the feature IDs are keyed on `ne_id`:
     - Natural Earth's North America supplement reuses two IDs of the main file for other lines,
-      unnamed and unlinked in both. A supplement row whose `ne_id` an earlier file has is left out
-      (the main file's 1730008699 is the Thelon's head); one with a name or a Wikidata link stops the build.
+      unnamed and unlinked in both. A supplement row without a name or a link whose `ne_id` an earlier
+      file has is left out (the main file's 1730008699 is the Thelon's head).
     - It also gives one ID to many rows of different rivers (618 IDs, 2,438 rows; 1159107059 is a
       Washita row and a Washita lake centreline, 1159107235 the Eno's and the Flat's). Each row of a
       supplement whose `ne_id` repeats in that file gets `ne_id` x 1000 + its order among those rows
-      in the file (1, 2…), so 1159107235001 is a row of its own. Europe's supplement repeats none."""
+      in the file (1, 2…), so 1159107235001 is a row of its own. Europe's supplement repeats none.
+    - The Australia supplement gives its South Esk row the ID of the main file's South Esk row, a
+      shorter line (ADR 0015, stage 4). A supplement row with a name or a link whose `ne_id` an earlier
+      file has is numbered the same way (1746287225001), so the two rows are keyed apart."""
     o = read_overrides() if overrides is None else overrides
     parts, seen = [], set()
     for k, s in enumerate([src] if isinstance(src, dict) else src):
         p = (read_in_bbox(ne_path(s), bbox, encoding="utf-8", fid_as_index=True) if bbox
              else pyogrio.read_dataframe(ne_path(s), encoding="utf-8", fid_as_index=True))
         # The whole file's IDs, so a bbox read keys its rows as a full read does.
-        ids = pyogrio.read_dataframe(ne_path(s), columns=["ne_id"], read_geometry=False, fid_as_index=True)["ne_id"]
+        whole = pyogrio.read_dataframe(ne_path(s), columns=["ne_id", "name", "wikidataid"], read_geometry=False,
+                                       fid_as_index=True)
+        ids = whole["ne_id"]
         if k:
-            again = p["ne_id"].isin(seen)
-            if (again & (p["name"].fillna("").ne("") | p["wikidataid"].fillna("").ne(""))).any():
-                raise ValueError(f"Natural Earth river files share named ne_id values: {sorted(p.loc[again, 'ne_id'])}")
-            p = p[~again].copy()
-            rep = ids[ids.duplicated(keep=False)]
+            shared = ids.isin(seen)
+            named = whole["name"].fillna("").ne("") | whole["wikidataid"].fillna("").ne("")
+            p = p[~p.index.isin(ids.index[shared & ~named])].copy()
+            rep = ids[ids.duplicated(keep=False) | ids.isin(ids[shared & named])]
             numbered = rep.astype("int64") * 1000 + rep.groupby(rep).cumcount() + 1
             at = p.index.isin(numbered.index)
             p.loc[at, "ne_id"] = numbered.loc[p.index[at]].to_numpy()

@@ -67,6 +67,13 @@ const QUIZ_WRONG = "#C8641E";
 const QUIZ_TINT = "#5A4632";
 const QUIZ_FILL = 0.45;
 const QUIZ_HIT = 6; // px
+// "Name the highlighted range" (ADR 0017, stage 2): the range is outlined in blue on a light edge, and
+// brought into view unless it is in view already and its mapped area is at least that of a square this
+// many px across (an archipelago's extent can be large while its islands are specks). It is then
+// framed with room round it, its extent about a third of the view across, so its place among its
+// neighbours shows.
+const QUIZ_SEEN = 24; // px
+const QUIZ_ROOM = 3;
 // Plains, plateaus and deserts have no agreed boundaries (CLAUDE.md): their Natural Earth outlines
 // are drawn as a blurred edge, never a crisp line.
 const TERRAIN_EDGE = "#7a5a36";
@@ -156,11 +163,17 @@ interface Props {
 export interface QuizMarks {
   /** The range asked for, once the question is answered. */
   right: string | null;
-  /** The range clicked by mistake. */
+  /** The range clicked or named by mistake. */
   wrong: string | null;
+  /** "Name the highlighted range" (stage 2): the range to name, outlined and brought into view. A
+   * click on the map then answers nothing. */
+  ask: string | null;
 }
 
 const idIn = (ids: string[]): FilterSpecification => ["in", ["get", "id"], ["literal", ids]];
+/** Outlines among `ids` not cut at the 180th meridian (Region.rangeEdges strokes those). */
+const uncut = (ids: string[]): FilterSpecification =>
+  ["all", ["in", ["get", "id"], ["literal", ids]], ["!=", ["get", "cut"], true]];
 
 function style(region: Region): StyleSpecification {
   const id = region.index.region;
@@ -187,6 +200,7 @@ function style(region: Region): StyleSpecification {
       // 512 px images on the 256 px grid (pipeline/raster/basemap.yaml): tileSize must be 256.
       basemap: { type: "raster", url: `pmtiles://${location.origin}/${id}/basemap.pmtiles`, tileSize: 256 },
       ranges: { type: "geojson", data: region.outlines },
+      "range-edges": { type: "geojson", data: region.rangeEdges },
       peaks: { type: "geojson", data: region.peakPoints },
       rivers: { type: "geojson", data: region.riverLines },
       terrain: { type: "geojson", data: region.terrainOutlines },
@@ -222,15 +236,34 @@ function style(region: Region): StyleSpecification {
       },
       // Parents equal the union of their children, so only the current level is drawn and hit-tested.
       // Colours are chosen by the pipeline (pipeline/features/display.py).
-      { id: "ranges-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": ["get", "fill"], "fill-opacity": FILL_OPACITY } },
+      // Fills are not antialiased: at the 180th meridian the antialiased edges of a range's two pieces
+      // overlapped in a thin line of double colour. The outline drawn over every edge hides the steps.
+      {
+        id: "ranges-fill",
+        type: "fill",
+        source: "ranges",
+        filter: idIn([]),
+        paint: { "fill-color": ["get", "fill"], "fill-opacity": FILL_OPACITY, "fill-antialias": false },
+      },
       { id: "ranges-hit", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": OUTLINE, "fill-opacity": 0 } },
-      { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)" } },
+      { id: "selected-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": "rgba(30,84,118,0.20)", "fill-antialias": false } },
+      // An outline cut at the 180th meridian is stroked from its edges without the cut (Region.rangeEdges),
+      // else a line is drawn where its two pieces meet.
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
+      { id: "ranges-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
-      { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3 } },
-      { id: "quiz-right-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.3 } },
+      { id: "selected-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
+      { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3, "fill-antialias": false } },
+      { id: "quiz-right-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.3, "fill-antialias": false } },
       { id: "quiz-wrong-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_WRONG, "line-width": 2.6 } },
+      { id: "quiz-wrong-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": QUIZ_WRONG, "line-width": 2.6 } },
       { id: "quiz-right-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
+      { id: "quiz-right-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
+      { id: "quiz-ask-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_RIGHT, "fill-opacity": 0.35, "fill-antialias": false } },
+      { id: "quiz-ask-edge", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": "#fff", "line-width": 5, "line-opacity": 0.8 } },
+      { id: "quiz-ask-cut-edge", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": "#fff", "line-width": 5, "line-opacity": 0.8 } },
+      { id: "quiz-ask-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
+      { id: "quiz-ask-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": QUIZ_RIGHT, "line-width": 2.6 } },
       // Rivers from the zoom the pipeline gives them (min_zoom; 0 for every river in a region without
       // `zoom_shift`). The hit layer is a wide invisible line, so rivers are easy to click.
       // A light edge under each river keeps it apart from blue range fills and outlines.
@@ -569,6 +602,32 @@ function frameOf(region: Region, id: string): Bbox | undefined {
   return b && frameBounds(b);
 }
 
+/** An extent grown about its middle by `factor` each way, within the map's latitudes. */
+function withRoom(b: Bbox, factor: number): Bbox {
+  const [dx, dy] = [((b[2] - b[0]) * (factor - 1)) / 2, ((b[3] - b[1]) * (factor - 1)) / 2];
+  return frameBounds([b[0] - dx, Math.max(-85, b[1] - dy), b[2] + dx, Math.min(85, b[3] + dy)]);
+}
+
+/** Whether a range is seen in the current view: its extent inside the map's window, and its mapped
+ * area that of a square at least QUIZ_SEEN px across (measured at its label point, so on the globe as
+ * on the flat map), or its extent that wide where it has no area or label point. */
+function inView(map: MapLibre, region: Region, id: string): boolean {
+  const b = region.bounds.get(id);
+  const f = region.byId.get(id);
+  if (!b || !f) return true; // nothing to frame on
+  const { clientWidth: w, clientHeight: h } = map.getContainer();
+  const corners = [[b[0], b[1]], [b[0], b[3]], [b[2], b[1]], [b[2], b[3]]].map((c) => map.project(c as [number, number]));
+  const xs = corners.map((p) => p.x);
+  const ys = corners.map((p) => p.y);
+  if (Math.min(...xs) < 0 || Math.max(...xs) > w || Math.min(...ys) < 0 || Math.max(...ys) > h) return false;
+  const area = mappedArea(f)?.value;
+  const at = f.display?.label;
+  if (!area || !at) return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) >= QUIZ_SEEN;
+  const side = Math.sqrt(area) / 111.2; // degrees of latitude
+  const [p, q] = [map.project(at), map.project([at[0], at[1] + (at[1] > 0 ? -side : side)])];
+  return Math.hypot(p.x - q.x, p.y - q.y) >= QUIZ_SEEN;
+}
+
 /** A camera framing a feature on the globe (globeCamera), and how much its zoom was raised over
  * MapLibre's fit to keep the globe's size. */
 interface GlobeFit {
@@ -643,6 +702,43 @@ function polarCamera(map: MapLibre, cap: Cap): GlobeFit {
   return { camera: { center: at, zoom: Math.log2(worldSize / 512), bearing: 0, pitch: 0 }, shift };
 }
 
+/** Bring a range to name into view (see the quiz effect in MapView): with room round it, but never
+ * farther out than the set's view (`setId`). A range within the set's view whose room would fill it is
+ * shown in the set's view; one outside it (an island group the map's opening view leaves out, as
+ * Oceania's Hawaii or Antarctica's sub-Antarctic islands) is centred. */
+function showRange(map: MapLibre, region: Region, fits: Map<string, GlobeFit>, setId: string, id: string,
+  shift: { current: number }): void {
+  const cap = region.caps?.get(id);
+  const setCap = region.caps?.get(setId);
+  if (cap) {
+    // A map round the pole (Antarctica) frames by caps (polarCamera).
+    const factor = setCap ? Math.max(1, Math.min(QUIZ_ROOM, setCap.radius / cap.radius)) : QUIZ_ROOM;
+    const within = !!setCap && arc(cap.center, setCap.center) + cap.radius <= setCap.radius;
+    if (within && factor < QUIZ_ROOM) return frame(map, region, fits, setId, shift);
+    const fit = polarCamera(map, { ...cap, radius: cap.radius * factor });
+    shift.current = fit.shift;
+    return void map.flyTo({ ...fit.camera, maxDuration: 1200 });
+  }
+  const b = frameOf(region, id);
+  const set = frameOf(region, setId);
+  if (!b) return;
+  const factor = set
+    ? Math.max(1, Math.min(QUIZ_ROOM, (set[2] - set[0]) / (b[2] - b[0]), (set[3] - set[1]) / (b[3] - b[1])))
+    : QUIZ_ROOM;
+  const within = !!set && b[0] >= set[0] && b[1] >= set[1] && b[2] <= set[2] && b[3] <= set[3];
+  if (within && factor < QUIZ_ROOM) return frame(map, region, fits, setId, shift);
+  const room = withRoom(b, factor);
+  const cam = map.cameraForBounds(room, { padding: PADDING });
+  const fit = cam?.zoom !== undefined && cam.zoom < GLOBE_TO ? globeCamera(map, room) : undefined;
+  if (fit) {
+    shift.current = fit.shift;
+    map.flyTo({ ...fit.camera, maxDuration: 1200 });
+  } else {
+    shift.current = 0;
+    map.fitBounds(room, { padding: PADDING, maxDuration: 1200 });
+  }
+}
+
 /** Store, while the map is a globe, the camera that frames each feature MapLibre would show on it. */
 function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, GlobeFit>): void {
   if (region.caps || fits.size || map.getZoom() >= GLOBE_TO) return; // a polar map frames by caps (polarCamera)
@@ -662,6 +758,8 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
   const quizOn = !!quiz;
   const quizzing = useRef(quizOn); // read by the map's event handlers
   quizzing.current = quizOn;
+  const naming = useRef(false); // a range to name is shown: map clicks answer nothing
+  naming.current = !!quiz?.ask;
   // Read by the framing effects below, not a dependency of them: flipping the switch alone does
   // not move the map, only the next pick does.
   const framing = useRef(zoom);
@@ -707,6 +805,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     detailShift.current = 0;
     if (opening && opening.camera.zoom! < GLOBE_TO) {
       map.jumpTo(opening.camera);
+      // Again once the style has loaded: until then MapLibre holds the camera to the flat map, where at a
+      // globe's zoom no centre but the equator fits, and Antarctica opened on the equator (ADR 0016).
+      map.once("style.load", () => map.jumpTo(opening.camera));
       detailShift.current = opening.shift;
     }
     const detail = () => detailZoom(map, detailShift.current);
@@ -725,9 +826,9 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
       clearTimeout(resized);
       resized = setTimeout(storeFits, 300);
     });
-    map.on("styleimagemissing", (e) => {
-      if (e.id === "peak") map.addImage("peak", peakIcon(), { pixelRatio: 2 });
-    });
+    // The peak triangle is added before any tile asks for it. Added only when MapLibre found it missing
+    // (styleimagemissing), it came too late for the tiles that asked, and MapLibre warned on every map.
+    map.addImage("peak", peakIcon(), { pixelRatio: 2 });
     let step = -1;
     const thin = () => {
       const z = Math.floor(detail() * 2) / 2;
@@ -764,6 +865,7 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     };
     // In quiz mode only a drawn range counts: no names are shown, and a river must not take the click.
     const quizAt = (e: MapLayerMouseEvent) => {
+      if (naming.current) return undefined;
       const on = map.queryRenderedFeatures(e.point, { layers: ["ranges-hit"] })[0];
       if (on) return on.properties?.id as string;
       const { x, y } = e.point;
@@ -817,9 +919,11 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     map.setFilter("terrain-selected-fill", idIn(outlined));
     map.setFilter("terrain-selected-edge", idIn(outlined));
     map.setFilter("ranges-hit", idIn(shown));
-    map.setFilter("ranges-line", idIn(shown));
+    map.setFilter("ranges-line", uncut(shown));
+    map.setFilter("ranges-cut-line", idIn(shown));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
-    map.setFilter("selected-line", idIn(leaf));
+    map.setFilter("selected-line", uncut(leaf));
+    map.setFilter("selected-cut-line", idIn(leaf));
     map.setFilter("ranges-fill", idIn(colour || quizOn ? shown : []));
     const opacity: ExpressionSpecification | number = quizOn ? QUIZ_FILL : leaf.length
       ? ["case", ["==", ["get", "id"], selected], FILL_SELECTED, FILL_FADED]
@@ -837,12 +941,44 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const mark = (ids: (string | null | undefined)[]) => idIn(ids.filter((id): id is string => !!id));
-    map.setFilter("quiz-right-fill", mark([quiz?.right]));
-    map.setFilter("quiz-right-line", mark([quiz?.right]));
-    map.setFilter("quiz-wrong-fill", mark([quiz?.wrong]));
-    map.setFilter("quiz-wrong-line", mark([quiz?.wrong]));
-  }, [ready, quiz?.right, quiz?.wrong]);
+    const ids = (id: string | null | undefined) => (id ? [id] : []);
+    // Outlines cut at the 180th meridian are stroked from Region.rangeEdges, as in Explore.
+    const marks: [string, string | null | undefined][] = [["right", quiz?.right], ["wrong", quiz?.wrong]];
+    for (const [kind, id] of marks) {
+      map.setFilter(`quiz-${kind}-fill`, idIn(ids(id)));
+      map.setFilter(`quiz-${kind}-line`, uncut(ids(id)));
+      map.setFilter(`quiz-${kind}-cut-line`, idIn(ids(id)));
+    }
+    map.setFilter("quiz-ask-fill", idIn(ids(quiz?.ask)));
+    for (const layer of ["quiz-ask-edge", "quiz-ask-line"]) map.setFilter(layer, uncut(ids(quiz?.ask)));
+    for (const layer of ["quiz-ask-cut-edge", "quiz-ask-cut-line"]) map.setFilter(layer, idIn(ids(quiz?.ask)));
+  }, [ready, quiz?.right, quiz?.wrong, quiz?.ask]);
+
+  // "Name the highlighted range": bring the range into view whatever the zoom switch says, as the
+  // question cannot be answered unseen; but leave the view alone where it is seen already. The view is
+  // the set's when the range with room round it would be larger, so it moves no farther out than that.
+  useEffect(() => {
+    const map = mapRef.current;
+    const id = quiz?.ask;
+    if (!map || !ready || !id) return;
+    // Checked once any framing started by the same change (a new set) has ended.
+    const check = () => !inView(map, region, id) && showRange(map, region, globeFits.current, current, id, detailShift);
+    const later = setTimeout(() => (map.isMoving() ? map.once("moveend", check) : check()));
+    return () => {
+      clearTimeout(later);
+      map.off("moveend", check);
+    };
+  }, [ready, region, current, quiz?.ask]);
+  // Once there is no range to name (the round is over, or the question is "Click the range" now), the
+  // set is framed again: the view was the last range's.
+  const named = useRef<string | null>(null);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const was = named.current;
+    named.current = quiz?.ask ?? null;
+    if (was && quizOn && !quiz?.ask) frame(map, region, globeFits.current, current, detailShift);
+  }, [ready, region, current, quiz?.ask, quizOn]);
 
   // Names on the map (ADR 0013). The coloured sub-ranges are named along their middle line where
   // the name fits (stage 2), else at the pipeline's label point; a range that is also a plateau
@@ -864,7 +1000,8 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     const terrain = region.terrainById.get(selected);
     const chosen = [
       ...ranges.filter((f) => f.properties?.id === selected),
-      ...(terrain && !terrain.background ? [point(terrain.label, { id: terrain.id, name: terrain.name })] : []),
+      // `sort`: the selected layers order by it as range names do; without it MapLibre warned on every pick.
+      ...(terrain && !terrain.background ? [point(terrain.label, { id: terrain.id, name: terrain.name, sort: 0 })] : []),
     ];
     const others = ranges.filter((f) => f.properties?.id !== selected);
     const flat = <G extends Geometry>(fs: GeoFeature<G>[]) => collection(fs.filter((f) => f.geometry.type === "Point"));
