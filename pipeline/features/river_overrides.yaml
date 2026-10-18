@@ -9,7 +9,8 @@
 #             when the line was drawn as a river of its own under Natural Earth's name; the line
 #             then gets its river's own feature ID instead of claiming that feature's (Ruki, Drau).
 #             `flows_into`: the drawn river it joins, when Wikidata's mouth is wrong (Auob).
-#             `display_name`: the name shown, under the rule of river_gapfill.yaml (Desaguadero).
+#             `display_name`: the name shown, under the rule of river_gapfill.yaml (Desaguadero); on
+#             an unlinked line (`wikidata: null`), one of Natural Earth's own names for it (Ponton Creek).
 #             `rank`: a higher (less important) scale rank for the whole line, with Natural Earth's
 #             first zoom for that rank; pieces cut off it take it too (Ucayali; ADR 0012, stage 11).
 #             An entry may keep the line's own link to carry only `flows_into`, `display_name` or
@@ -4580,6 +4581,30 @@ wikidata:
       label is "Gilbert-Einasleigh River"; its German label, and Natural Earth's name, is the Einasleigh.
       The link is kept; the name shown is "Einasleigh River" (owner's decision, 2026-10-18), the item's
       German label. The Gilbert itself (Q15111636), into which it flows, is drawn apart.
+    checked: 2026-10-18
+  - ne_id: 1746286527
+    name: "Ponton (unlinked)"
+    wikidata: null
+    display_name: Ponton Creek
+    why: >
+      Unlinked in Natural Earth (no Wikidata item of the name near it; stage 4). Natural Earth's name is
+      "Ponton", its other name (name_alt) "Ponton Creek", which is shown (owner's decision, 2026-10-18).
+    checked: 2026-10-18
+  - ne_id: 1746286557
+    name: "Cresswell (unlinked)"
+    wikidata: null
+    display_name: Cresswell Creek
+    why: >
+      As Ponton: Natural Earth's other name for its "Cresswell" is "Cresswell Creek", shown (owner's
+      decision, 2026-10-18).
+    checked: 2026-10-18
+  - ne_id: 1746286573
+    name: "Walker (unlinked)"
+    wikidata: null
+    display_name: Walker Creek
+    why: >
+      As Ponton: Natural Earth's other name for its "Walker" is "Walker Creek", shown (owner's decision,
+      2026-10-18). It flows into the Palmer of the Northern Territory (the relinked "Finke" row).
     checked: 2026-10-18
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and

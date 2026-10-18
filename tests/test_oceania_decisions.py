@@ -102,11 +102,28 @@ def test_einasleigh_name(built):
         in by_q[GILBERT]["tributaries"]
 
 
-def test_unlinked_rows_keep_natural_earths_name(built):
+def test_unlinked_rows_show_natural_earths_other_name(built):
     index, _ = built
-    # Held: no name mechanism reaches an unlinked line (ADR 0015, owner's decisions 2026-10-18).
-    names = {r["name"] for r in index["rivers"] if not r["source_ids"]["wikidata"]}
-    assert {"Ponton", "Cresswell", "Walker", "Lyndon"} <= names
+    # Natural Earth's name_alt for its unlinked "Ponton", "Cresswell" and "Walker" rows; the Lyndon unchanged.
+    by_ne = {n: r for r in index["rivers"] if not r["source_ids"]["wikidata"] for n in r["source_ids"]["ne"]}
+    assert by_ne[1746286527]["name"] == "Ponton Creek"
+    assert by_ne[1746286557]["name"] == "Cresswell Creek"
+    assert by_ne[1746286573]["name"] == "Walker Creek"
+    assert by_ne[1746286723]["name"] == "Lyndon"
+
+
+def test_unlinked_display_name_must_be_natural_earths():
+    """A display_name on an unlinked row is checked against Natural Earth's own names for its line."""
+    line = lambda: {"wikidata": None, "ne_ids": [1746286527], "ne_names": {"Ponton", "Ponton Creek"}}
+    entry = {"ne_id": 1746286527, "wikidata": None, "display_name": "Ponton Creek"}
+    ok = line()
+    rivers.unlinked_display_names([ok], {1746286527: entry})
+    assert ok["display_name"] == "Ponton Creek"
+    with pytest.raises(ValueError, match="Ponton River"):
+        rivers.unlinked_display_names([line()], {1746286527: entry | {"display_name": "Ponton River"}})
+    linked = line() | {"wikidata": "Q1"}          # a linked river is left to the label rule
+    rivers.unlinked_display_names([linked], {1746286527: entry})
+    assert "display_name" not in linked
 
 
 def test_pulau_shows_with_the_baliem(built):

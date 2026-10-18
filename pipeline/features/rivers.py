@@ -547,6 +547,9 @@ def natural_earth_rivers(ne: gpd.GeoDataFrame) -> list[dict]:
             "ne_name": next((r.name_en for r in rows if isinstance(r.name_en, str) and r.name_en), rows[0].name),
             "names": {lang: v.strip() for lang in LANGS for r in rows
                       if isinstance(v := getattr(r, f"name_{lang}", None), str) and v.strip()},
+            # Natural Earth's own names for the line, which a `display_name` on an unlinked row may pick.
+            "ne_names": {v.strip() for r in rows for c in ("name", "name_alt", "name_en")
+                         if isinstance(v := getattr(r, c, None), str) and v.strip()},
             "provenance": "natural_earth",
         })
     return out
@@ -586,6 +589,20 @@ def gapfill_rivers(entries: list[dict], net: Network, ne_all_qids: set[str]) -> 
             "display_name": e.get("display_name"),
         })
     return out, joins, unchecked
+
+
+def unlinked_display_names(rivers: list[dict], entries: dict) -> None:
+    """Reviewed display names on unlinked Natural Earth lines (`display_name` on a `wikidata: null` entry
+    of river_overrides.yaml). Such a line has no labels to pick from: the name must be one of Natural
+    Earth's own names for it (name, name_alt, name_en), and is shown on the river the row belongs to
+    ("Ponton Creek", Natural Earth's other name for its "Ponton"; ADR 0015, owner's decisions 2026-10-18)."""
+    for n, e in entries.items():
+        if e.get("display_name") and not e["wikidata"]:
+            for r in (r for r in rivers if not r["wikidata"] and n in r.get("ne_ids", [])):
+                if e["display_name"] not in r["ne_names"]:
+                    raise ValueError(f"display_name {e['display_name']!r} for Natural Earth row {n} is not a "
+                                     f"name Natural Earth gives it ({sorted(r['ne_names'])})")
+                r["display_name"] = e["display_name"]
 
 
 def join_trace(river: dict, stretch: dict) -> None:
@@ -670,6 +687,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
     for e in [*(e for es in o["split"].values() for e in es), *o["wikidata"].values()]:
         if e.get("display_name") and e["wikidata"] in by_qid:
             by_qid[e["wikidata"]]["display_name"] = e["display_name"]
+    unlinked_display_names(rivers, o["wikidata"])
     # A `drawn_as` entry's `note` is shown on the river whose line it is drawn as (the Salí, the
     # Dulce's upper course under another name).
     for e in o["drawn_as"].values():
@@ -678,7 +696,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
             r["note"] = " ".join(filter(None, [r.get("note"), " ".join(e["note"].split())]))
     shown = {r["wikidata"]: checked_display_name(r["display_name"], items.get(r["wikidata"], {}),
                                                  f"{r['ne_name']} ({r['wikidata']})")
-             for r in rivers if r.get("display_name")}
+             for r in rivers if r.get("display_name") and r["wikidata"]}
 
     # Which drawn river each one flows into: `flows_into` from the gap-fill list or from a relinked
     # line's entry in river_overrides.yaml (Auob), its Wikidata
@@ -735,7 +753,7 @@ def build(region: dict, id_file: Path = ID_FILE, gapfill_file: Path = GAPFILL) -
         index.append({
             "id": r["id"],
             "type": "river",
-            "name": shown.get(r["wikidata"]) or label(it) or r["ne_name"],
+            "name": shown.get(r["wikidata"]) or label(it) or r.get("display_name") or r["ne_name"],
             "names": {lang: names[lang] for lang in LANGS if lang in names},
             "parent": r["parent"],
             "children": sorted(p["id"] for p in rivers if p["parent"] == r["id"]),
