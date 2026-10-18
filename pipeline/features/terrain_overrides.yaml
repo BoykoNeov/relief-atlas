@@ -720,6 +720,23 @@ drop:
       Mountain heights on Trinity Peninsula rising to 1,083 m at Gigen Peak (English Wikipedia;
       Wikidata's description: "mountains in Antarctica"), not a plateau.
     checked: 2026-10-17
+  # Antarctica, owner's decisions (2026-10-18), on the items ADR 0016 stage 3 held.
+  - wikidata: Q1134547
+    name: Ellsworth Land
+    why: >
+      A portion of the continent between Marie Byrd Land, the Bellingshausen Sea, the base of the
+      Antarctic Peninsula and the Filchner-Ronne Ice Shelf, from 103°24' W to 79°45' W (English
+      Wikipedia), a region, not a landform; Wikidata classes it as a plateau and a region. Owner's
+      decision (2026-10-18): not drawn, as the Algerian Desert.
+    checked: 2026-10-18
+  - wikidata: Q6884793
+    name: Thorshavnheiane
+    why: >
+      Norwegian (Nynorsk) Wikipedia describes it as the ice-covered plateau that the Japanese expedition
+      named Mizuho Kogen, drawn as the Mizuho Plateau (Q21490401); Norwegian (Bokmål) Wikipedia as an area
+      of Queen Maud Land from the Belgica Mountains to 45° E. Either way not a second plateau to draw.
+      Owner's decision (2026-10-18): not drawn.
+    checked: 2026-10-18
 
 
 type:
@@ -1319,6 +1336,144 @@ type:
     public_note: >-
       Shown as a plain: Wikidata classes it as a plateau.
     checked: 2026-10-17
+  # Antarctica, owner's decisions (2026-10-18), on the items ADR 0016 stage 3 held.
+  # Ice domes: a type of their own, `ice_dome` (shown "ice dome"). Natural Earth outlines all four and
+  # classes them Plateau; Wikidata classes Domes A, C and F as ice domes (Q22009162, "plateau made of
+  # ice"), a class terrain.py does not map, so they were plateaus by Natural Earth's class.
+  - wikidata: Q593197
+    name: Dome A
+    type: ice_dome
+    why: >
+      Dome Argus, the highest ice dome of the Antarctic Plateau (Wikidata: ice dome). Owner's decision
+      (2026-10-18): ice domes get a type of their own.
+    public_note: >-
+      Shown as an ice dome, as Wikidata classes it; Natural Earth classes it as a plateau.
+    checked: 2026-10-18
+  - wikidata: Q3045552
+    name: Dome C
+    type: ice_dome
+    why: >
+      Dome C (Dome Charlie; Wikidata: ice dome). Owner's decision (2026-10-18).
+    public_note: >-
+      Shown as an ice dome, as Wikidata classes it; Natural Earth classes it as a plateau.
+    checked: 2026-10-18
+  - wikidata: Q2007598
+    name: Dome F
+    type: ice_dome
+    why: >
+      Dome Fuji (Wikidata: ice dome, and Antarctic research station: the item is also the Dome Fuji
+      station). Owner's decision (2026-10-18).
+    public_note: >-
+      Shown as an ice dome, as Wikidata classes it; Natural Earth classes it as a plateau.
+    checked: 2026-10-18
+  - wikidata: Q7680307
+    name: Talos Dome
+    type: ice_dome
+    why: >
+      English Wikipedia: "a large ice dome rising to 2,300 m to the southwest of the Usarp Mountains".
+      Wikidata classes it only as a landform. Owner's decision (2026-10-18).
+    public_note: >-
+      Shown as an ice dome: Natural Earth classes it as a plateau, Wikidata as a landform.
+    checked: 2026-10-18
+  # Under the ice: kept, with a note, as the Great Artesian Basin (ADR 0015, stage 3).
+  - wikidata: Q7499628
+    name: Shmidt Subglacial Basin
+    type: basin
+    why: >
+      English Wikipedia: "a large subglacial basin situated southward of Knox Coast in East
+      Antarctica"; Wikidata classes it as a plain and a structural basin. Owner's decision
+      (2026-10-18): shown as a basin, with a note that it lies under the ice.
+    public_note: >-
+      Shown as a basin: Wikidata classes it as a plain. It lies under the ice sheet, in the bedrock below
+      the surface, not on it.
+    checked: 2026-10-18
+  - wikidata: Q4126470
+    name: Vostochnaja
+    type: plain
+    why: >
+      Russian Wikipedia: "Восточная равнина — подлёдная равнина" (a subglacial plain) in the south-east
+      of East Antarctica; Wikidata's German label is "Podlëjnaja Ravnina Vostochnaja" (subglacial plain).
+      Owner's decision (2026-10-18): kept as a plain, with a note that it lies under the ice.
+    public_note: >-
+      A plain under the ice sheet, in the bedrock below the surface, not on it.
+    checked: 2026-10-18
+  # Table mountains (mesas and tables), which Wikidata classes as plains: shown as plateaus, as Dais,
+  # which Wikidata classes as a plateau. Owner's decision (2026-10-18).
+  - wikidata: Q21475687
+    name: Tumbledown Mesa
+    type: plateau
+    why: >
+      A mesa (table mountain) on James Ross Island (German Wikipedia: "ein ... Tafelberg"); Wikidata
+      classes it as a plain. Owner's decision
+      (2026-10-18): table mountains are shown as plateaus.
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
+  - wikidata: Q21475693
+    name: Kipling Mesa
+    type: plateau
+    why: >
+      A mesa (table mountain) on James Ross Island (German Wikipedia: "ein ... Tafelberg"); Wikidata
+      classes it as a plain. Owner's decision
+      (2026-10-18).
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
+  - wikidata: Q21475694
+    name: Jonkers Mesa
+    type: plateau
+    why: >
+      A mesa (table mountain) on James Ross Island (German Wikipedia: "ein ... Tafelberg"); Wikidata
+      classes it as a plain. Owner's decision (2026-10-18).
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
+  - wikidata: Q21475695
+    name: Johnson Mesa
+    type: plateau
+    why: >
+      A mesa (table mountain) on James Ross Island (German Wikipedia: "ein ... Tafelberg"); Wikidata
+      classes it as a plain. Owner's decision
+      (2026-10-18).
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
+  - wikidata: Q21475755
+    name: Halzen Mesa
+    type: plateau
+    why: >
+      A mesa (table mountain) of the Insel Range, Victoria Land (English Wikipedia's Insel Range); Wikidata
+      classes it as a plain. Owner's decision (2026-10-18).
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
+  - wikidata: Q7138347
+    name: Parker Mesa
+    type: plateau
+    why: >
+      A mesa (table mountain) of the Clare Range, Victoria Land; Wikidata classes it as a landform and a
+      plain. Owner's decision (2026-10-18).
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
+  - wikidata: Q7194947
+    name: Pinckard Table
+    type: plateau
+    why: >
+      A table mountain of the Random Hills, Victoria Land; Wikidata classes it as a plain. Owner's decision
+      (2026-10-18).
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
+  - wikidata: Q5687082
+    name: Haynes Table
+    type: plateau
+    why: >
+      A table mountain of the Hughes Range, Queen Maud Mountains (Wikidata: 3,390 m); Wikidata classes it as a
+      landform and a plain. Owner's decision (2026-10-18).
+    public_note: >-
+      Shown as a plateau: Wikidata classes it as a plain.
+    checked: 2026-10-18
 
 
 same:

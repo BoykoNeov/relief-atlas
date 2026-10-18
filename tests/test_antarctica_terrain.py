@@ -71,15 +71,3 @@ def test_names_and_points(by_wd):
     # Else Platform: at the north end of Jetty Peninsula (GeoNames), not in the Aramis Range 73 km west.
     [el] = by_wd["Q5367498"]
     assert el["label"] == [68.75806, -70.39389] and "GeoNames 6632703" in el["note"]
-
-
-def test_held_for_the_owner_are_unchanged(by_wd):
-    # The ice domes stay plateaus; the subglacial basin and plain, Ellsworth Land, Thorshavnheiane and the
-    # table mountains stay as built until the owner decides.
-    for q in ("Q593197", "Q3045552", "Q2007598", "Q7680307"):
-        [f] = by_wd[q]
-        assert f["outline"] and f["type"] == "plateau"
-    for q in ("Q7499628", "Q4126470", "Q1134547", "Q6884793", "Q21475693", "Q5687082", "Q1157651"):
-        assert q in by_wd
-    # 113 features: 8 outlines and 105 points.
-    assert sum(len(v) for v in by_wd.values()) == 113
