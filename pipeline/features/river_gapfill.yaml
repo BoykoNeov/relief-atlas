@@ -12565,6 +12565,7 @@ rivers:
     name: "Pulau River"
     mouth: 50342431
     source: [140.4142, -4.8239]
+    rank: 7   # shown with the Baliem at wide zooms (owner's decision, 2026-10-18; ADR 0015)
     checked: 2026-10-17
     checked_by: claude
     note: >-
@@ -12578,7 +12579,7 @@ rivers:
     name: "Undir River"
     mouth: 50335908
     note: >-
-      Not drawn (held for the owner, 2026-10-17). The Lorentz River (English Wikipedia), which reaches the
+      Not drawn (owner's decision, 2026-10-18). The Lorentz River (English Wikipedia), which reaches the
       sea at Flamingo Bay (Wikidata's mouth; GeoNames' Sungai Lorentz at 138.043 E, 5.504 S). HydroRIVERS
       has no river there (its largest segment within 15 km drains 102 km2); this mouth segment, picked to
       look, is the Baliem's, which Natural Earth draws (154 km of the trace lie on its line).
@@ -12587,7 +12588,7 @@ rivers:
     mouth: 50824407
     source: [172.556572222, -43.521825]
     note: >-
-      Not drawn (held for the owner, 2026-10-17). From the segment nearest Wikidata's source point (1.6 km
+      Not drawn (owner's decision, 2026-10-18). From the segment nearest Wikidata's source point (1.6 km
       off) HydroRIVERS runs three segments north-east to an outlet on the open coast at 172.723 E, 43.490 S,
       4.3 km north of Wikidata's mouth point on the Avon Heathcote Estuary; the river through Christchurch to
       the estuary is not in HydroRIVERS.

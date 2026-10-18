@@ -44283,6 +44283,20 @@ draw_at:
       Wikipedia puts it "1.2 nautical miles (2.2 km) northeast of Mawson Peak", which fits Wikidata's point.
       Owner's decision (2026-10-18).
 
+  # Oceania, owner's decisions (2026-10-18): the two moves held in ADR 0015, stage 5, drawn at
+  # Wikidata's point, on the summit, though another peak's record lies about 115 m away.
+  - key: wikidata:Q1165152
+    why: >-
+      Pago (742 m, New Britain). Drawn at GeoNames' point (2088819), about 380 m below its summit;
+      Wikidata's point is on it (Copernicus GLO-30: 741 m). It lies 113 m from Witori (Q23925896),
+      which the owner keeps a separate peak (2026-10-16). Owner's decision (2026-10-18): drawn there.
+  - key: wikidata:Q6355310
+    why: >-
+      Kamakou (1,512 m, Molokaʻi's highest). Drawn at GeoNames' Kamaku Peak (10339437), about 390 m
+      below its summit; Wikidata's point is on it (Copernicus GLO-30: 1,519 m), 115 m from GeoNames'
+      Uapa (5853851), which no source links to Kamakou, so the two stay apart. Owner's decision
+      (2026-10-18): drawn there.
+
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
 # of its records. The name must be one the peak's own records give (a GeoNames name or alternate
