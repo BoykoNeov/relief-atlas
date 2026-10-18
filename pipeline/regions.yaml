@@ -609,8 +609,8 @@ regions:
       wikidata: wikidata_terrain_antarctica
       min_wikipedias: 1
       note: >
-        Plains and plateaus in Antarctica were checked by hand (October 2026); the ice domes are shown as
-        plateaus. A feature shown only by its location needs an article in at least one Wikipedia.
+        Plains and plateaus in Antarctica were checked by hand (October 2026); the ice domes have a type of
+        their own. A feature shown only by its location needs an article in at least one Wikipedia.
     basemap:
       min_zoom: 1
       max_zoom: 6
