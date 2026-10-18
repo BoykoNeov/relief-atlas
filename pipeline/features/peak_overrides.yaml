@@ -50234,6 +50234,45 @@ name:
     trim: true
     why: >-
       North America: the shown name "Middle Pyramid, Oregon" without its qualifier.
+  # Kamchatka volcanoes whose English label is a translation that, without its qualifier, would
+  # be an ordinary English word ("Big (volcano)"): shown under their Russian label without its
+  # qualifier, the only other label Wikidata gives them, in the Latin script by English
+  # Wikipedia's rules (`transliterate`; owner's decision, 2026-10-18).
+  - key: wikidata:Q4092497
+    name: "Bolshoy"
+    transliterate: true
+    why: >-
+      Asia: the Russian label "Большой (вулкан)" without its qualifier, in the Latin script; not the English "Big (volcano)".
+  - key: wikidata:Q4182084
+    name: "Zhyolty"
+    transliterate: true
+    why: >-
+      Asia: the Russian label "Жёлтый (вулкан)" without its qualifier, in the Latin script; not the English "Yellow (volcano)".
+  - key: wikidata:Q4216914
+    name: "Kastryulya"
+    transliterate: true
+    why: >-
+      Asia: the Russian label "Кастрюля (вулкан)" without its qualifier, in the Latin script; not the English "Pan (volcano)".
+  - key: wikidata:Q4287517
+    name: "Medvezhy"
+    transliterate: true
+    why: >-
+      Asia: the Russian label "Медвежий (вулкан на Камчатке)" without its qualifier, in the Latin script; not the English "Bear (volcano in Kamchatka)".
+  - key: wikidata:Q4330618
+    name: "Ovalny"
+    transliterate: true
+    why: >-
+      Asia: the Russian label "Овальный (вулкан)" without its qualifier, in the Latin script; not the English "Oval (volcano)".
+  - key: wikidata:Q4465503
+    name: "Tundrovy"
+    transliterate: true
+    why: >-
+      Asia: the Russian label "Тундровый (вулкан)" without its qualifier, in the Latin script; not the English "Tundra (volcano)".
+  - key: wikidata:Q4504236
+    name: "Tsentralny"
+    transliterate: true
+    why: >-
+      Asia: the Russian label "Центральный (вулкан)" without its qualifier, in the Latin script; not the English "Central (volcano)".
 
 show_height:
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)

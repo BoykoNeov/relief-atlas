@@ -17,7 +17,8 @@ Wikidata items whose GeoNames record is a hill, ridge or whole range are not pea
 type codes are finer than Wikidata's "mountain", which bots applied to all of them.
 A peak's name is the English label of its best-known Wikidata item, else GeoNames' name, else a
 label in the Latin script, unless peak_overrides.yaml sets another of its sources' names (`set_name`),
-or one of them without Wikipedia's qualifier ("Mount Blue (Maine)": Mount Blue; `trim`).
+or one of them without Wikipedia's qualifier ("Mount Blue (Maine)": Mount Blue; `trim`), or a
+Russian label without its qualifier in the Latin script ("Большой (вулкан)": Bolshoy; `transliterate`).
 A peak is drawn at its GeoNames record, unless peak_overrides.yaml names another of its records
 (`draw_at`: GeoNames rounds some points to whole minutes). A `draw_at` entry for a Wikidata item
 can name which of the item's points (`point`, counted from 1; the first if not given).
@@ -166,12 +167,15 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
     key = lambda s: tuple(s.split(":", 1))  # noqa: E731
     names: dict[tuple, str] = {}
     trimmed: set[tuple] = set()
+    transliterated: set[tuple] = set()
     for e in o.get("name") or []:
         if key(e["key"]) in names:
             raise ValueError(f"peak_overrides.yaml: two `name` entries for {e['key']}")
         names[key(e["key"])] = e["name"]
         if e.get("trim"):
             trimmed.add(key(e["key"]))
+        if e.get("transliterate"):
+            transliterated.add(key(e["key"]))
     # Which of a Wikidata item's points to draw at; an entry may be written twice (the Caucasus
     # and the Urals are reviewed on two maps), but not with two different points.
     draw_point: dict[tuple, int] = {}
@@ -192,6 +196,7 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         "show_height": {key(e["key"]) for e in o.get("show_height") or []},
         "name": names,
         "name_trim": trimmed,
+        "name_transliterate": transliterated,
     }
 
 
@@ -332,7 +337,8 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
                 raise ValueError(f"peak_overrides.yaml: not_same_peak {keys[0]} and {k} are still one peak "
                                  f"through other records")
     for r in recs:
-        set_name(r, overrides.get("name", {}), peaks_gn, overrides.get("name_trim", set()))
+        set_name(r, overrides.get("name", {}), peaks_gn, overrides.get("name_trim", set()),
+                 overrides.get("name_transliterate", set()))
     return recs, stats
 
 
@@ -352,12 +358,37 @@ def without_qualifier(name: str) -> str | None:
     return (m.group(1) or m.group(2)).strip() if m else None
 
 
-def set_name(rec: dict, names: dict, gn: pd.DataFrame, trimmed: set = frozenset()) -> None:
+# English Wikipedia's romanization of Russian (WP:RUS), as the Latin names of Russian peaks in
+# Wikidata mostly are (Kamenisty, Polovinny): "е" is "ye" at the start of a word and after a vowel
+# or a sign, and "-ий" and "-ый" at the end of a word are "-y".
+RUSSIAN_LATIN = dict(zip(
+    "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+    ["a", "b", "v", "g", "d", "e", "yo", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s",
+     "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya"]))
+
+
+def transliterated(name: str) -> str:
+    """A Russian name in the Latin script by English Wikipedia's rules ("Тундровый": Tundrovy)."""
+    name = re.sub(r"[иы]й(?![а-яё])", "ы", name, flags=re.IGNORECASE)   # -ий, -ый at the end of a word: -y
+    out = []
+    for i, c in enumerate(name):
+        low = c.lower()
+        latin = RUSSIAN_LATIN.get(low, c)
+        if low == "е" and (i == 0 or not name[i - 1].isalpha() or name[i - 1].lower() in "аеёиоуыэюяъь"):
+            latin = "ye"
+        out.append(latin.capitalize() if c != low else latin)
+    return "".join(out)
+
+
+def set_name(rec: dict, names: dict, gn: pd.DataFrame, trimmed: set = frozenset(),
+             transliterate: set = frozenset()) -> None:
     """A reviewed display name (peak_overrides.yaml `name`), set after matching so it cannot change
     which records merge. It must be a name one of the peak's own records gives (GeoNames name or
     alternate name, a Wikidata label, Natural Earth's names): the entry picks a name, it never
     makes one up. An entry with `trim: true` may instead give such a name without its qualifier
-    (`without_qualifier`), where no record gives the bare name."""
+    (`without_qualifier`), where no record gives the bare name; one with `transliterate: true` a
+    Russian label, without its qualifier, in the Latin script (`transliterated`), where no record
+    spells it so."""
     hits = [(k, names[k]) for k in rec["keys"] if k in names]
     if not hits:
         return
@@ -368,7 +399,12 @@ def set_name(rec: dict, names: dict, gn: pd.DataFrame, trimmed: set = frozenset(
     for gid in (i for s, i in rec["keys"] if s == "geonames"):
         g = gn.loc[gid]
         given |= {g["name"], g["asciiname"], *g["alternatenames"].split(",")}
-    if k in trimmed and name in given:
+    if k in transliterate:
+        russian = {without_qualifier(x) or x for x in given if x and re.search("[а-яё]", x, re.IGNORECASE)}
+        if name not in {capitalised(transliterated(x)) for x in russian}:
+            raise ValueError(f"peak_overrides.yaml: {name!r} (for {k[0]}:{k[1]}) is not a Russian name its "
+                             f"sources give, in the Latin script")
+    elif k in trimmed and name in given:
         print(f"  note: peak_overrides.yaml `trim` for {k[0]}:{k[1]} is no longer needed ({name!r} is given)")
     elif k in trimmed:
         cut = {without_qualifier(x) for x in given if x} - {None}

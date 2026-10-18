@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 from pipeline.config import OUT
-from pipeline.features.peaks import capitalised, without_qualifier
+from pipeline.features.peaks import capitalised, transliterated, without_qualifier
 
 FIXES = OUT.parents[1] / "pipeline" / "features"
 REGIONS = ("atlas", "africa", "asia", "europe", "south_america", "north_america", "oceania", "antarctica")
@@ -42,6 +42,8 @@ def peaks():
     ("asia", "wikidata", "Q26877245", "Mount Zarrin"),            # trimmed: "Mount Zarrin (Damavand County)"
     ("europe", "wikidata", "Q2908938", "Bois Noirs"),            # trimmed: only "bois Noirs" was given
     ("south_america", "wikidata", "Q13189573", "Ichocollo"),      # trimmed: "Ichocollo (Bolivia-Peru)"
+    ("asia", "wikidata", "Q4092497", "Bolshoy"),                  # Russian label trimmed and transliterated,
+    ("asia", "wikidata", "Q4287517", "Medvezhy"),                 # not "Big (volcano)", "Bear (volcano in Kamchatka)"
 ])
 def test_qualifiers_left_out(peaks, region, source, sid, name):
     by_wd, by_gn = peaks[region]
@@ -64,3 +66,12 @@ def test_trim_entries_drop_only_a_qualifier():
     for e in trimmed:
         label = e["why"].split('"')[1]   # the label the entry cuts, quoted in its note
         assert capitalised(without_qualifier(label)) == e["name"], e
+
+
+def test_transliterate_entries_give_a_russian_label_in_the_latin_script():
+    entries = yaml.safe_load((FIXES / "peak_overrides.yaml").read_text(encoding="utf-8"))["name"]
+    spelt = [e for e in entries if e.get("transliterate")]
+    assert len(spelt) == 7
+    for e in spelt:
+        label = e["why"].split('"')[1]   # the Russian label, quoted first in its note
+        assert capitalised(transliterated(without_qualifier(label))) == e["name"], e
