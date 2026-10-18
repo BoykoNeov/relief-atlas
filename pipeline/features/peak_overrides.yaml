@@ -19714,6 +19714,14 @@ same_peak:
       Montaña del Cuervo, the volcano on Lanzarote (Wikidata: "mountain on Lanzarote in the Canary
       Islands"; Spanish, French and Swedish articles), and GeoNames' Volcán El Cuervo, a volcano
       record 219 m from the item's point (Copernicus GLO-30: one cone, 379 m within 400 m of both).
+  # Antarctica, owner's decisions (2026-10-18), on the peaks ADR 0016 stage 2 held
+  - keys: [geonames:6627671, wikidata:Q7757072, geonames:6626113, wikidata:Q21472981]
+    why: >-
+      Vystrel Mountain (Gora Vystrel) and Storebusen, Lomonosov Mountains, Queen Maud Land: GeoNames and
+      Wikidata both give "Storebusen" as another name of Vystrel, though their points lie 7.4 km apart.
+      English Wikipedia: "a partly snow-covered mountain, 1,995 m, standing 1 nautical mile south of
+      Mount Rukhin". Owner's decision (2026-10-18): one peak, named Vystrel Mountain, showing 1,995 m
+      (show_height below).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -44263,6 +44271,17 @@ draw_at:
     why: >-
       Mont Tonkoui (1,189 m), merged with GeoNames' Mont Tonkoui (2280437): 1,199 m within 400 m of
       Wikidata's point; 785 m at GeoNames'.
+  # Antarctica, owner's decisions (2026-10-18), on the peaks ADR 0016 stage 2 held
+  - key: wikidata:Q7691398
+    why: >-
+      Teall Nunatak (1,190 m): GeoNames' record reads 74°30' S, which puts it 37 km north, on a 2,630 m
+      mountain; German Wikipedia's description, 5 km south-east of Hansen Nunatak, fits Wikidata's point at
+      74°50' S. The stated 1,190 m fits neither point and is shown as stated. Owner's decision (2026-10-18).
+  - key: wikidata:Q5028131
+    why: >-
+      Campbell Peak (2,415 m), Heard Island: GeoNames' record is at Mawson Peak's rounded point; English
+      Wikipedia puts it "1.2 nautical miles (2.2 km) northeast of Mawson Peak", which fits Wikidata's point.
+      Owner's decision (2026-10-18).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
@@ -46200,3 +46219,10 @@ show_height:
       Copernicus GLO-30 reads 5,340 m at the drawn point and 5,361 m within 400 m, which fits GeoNames'
       value (46 m below; 150 m allowed above 5,000 m) and not Wikidata's (344 m). ADR 0012, stage 13's
       seen item.
+
+  # Antarctica, owner's decisions (2026-10-18), on the peaks ADR 0016 stage 2 held
+  - key: geonames:6627671
+    why: >-
+      Vystrel Mountain, merged with Storebusen (same_peak above): neither Wikidata item states a height;
+      GeoNames gives Vystrel 1,995 m, as English Wikipedia does, and Storebusen 1,890 m. Owner's decision
+      (2026-10-18): 1,995 m is shown.
