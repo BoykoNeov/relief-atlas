@@ -141,6 +141,12 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
             if override_key(e) in out[s]:
                 raise ValueError(f"terrain_overrides.yaml: two `{s}` entries for {override_key(e)}; make them one")
             out[s][override_key(e)] = e
+    # Natural Earth's own name kept for an outline a reviewed `wikidata` entry links (owner's decision,
+    # 2026-10-18): the entry is keyed on the outline and names no other name.
+    for k, e in out["name"].items():
+        if e.get("natural_earth_name") and (k[0] != "natural_earth" or "name" in e or k not in out["wikidata"]):
+            raise ValueError(f"terrain_overrides.yaml: `natural_earth_name` for {k} needs an `ne_id` key, no `name`, "
+                             f"and a `wikidata` entry linking that outline")
     out["same"] = {e["wikidata"]: e for e in o.get("same") or []}
     out["add"] = {}
     for e in o.get("add") or []:
@@ -367,8 +373,11 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         feats.append({
             "keys": keys,
             "wikidata": q, "ne_id": ne_id, "geonames": (it.get("geonames") or [None])[0],
-            "type": kind, "name": (rename or {}).get("name") or capitalised(label(it) or text(row.NAME_EN) or text(row.NAME)),
-            "names": {**names, **(it.get("labels") or {})},
+            "type": kind, "name": (rename or {}).get("name") or capitalised(
+                (None if (rename or {}).get("natural_earth_name") else label(it)) or text(row.NAME_EN) or text(row.NAME)),
+            # Natural Earth's own name kept (`natural_earth_name`) is the English name too.
+            "names": {**names, **(it.get("labels") or {}),
+                      **({"en": text(row.NAME_EN) or text(row.NAME)} if (rename or {}).get("natural_earth_name") else {})},
             "outline": geom, "outline_source": row.source, "background": q in BACKGROUND,
             # Label inside the part of the outline on the map (only ~27% of the Sahara is; the Polar Plateau
             # reaches the pole, past the map's edge at 85.05 S).

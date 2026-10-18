@@ -20,6 +20,9 @@
 #   name:  the source's name is misspelt. The first letter is always capitalised, so lower-case
 #          labels ("plaine de Mornag") need no entry. `drop_langs` leaves out Natural Earth's name in
 #          those languages (other names only; the display name is unchanged without `name`).
+#          `natural_earth_name: true` (no `name`) keeps Natural Earth's own name (its English name, else
+#          NAME) for an outline a `wikidata` entry links, instead of the item's label: only by a reviewed
+#          entry keyed on `ne_id` (owner's decision, 2026-10-18; Kavir-e Namak, not "Bardaskan Playa").
 #   coord: Wikidata's point for a named point is in the wrong place; `coord` ([lon, lat]) is where the
 #          label goes, from a source cleared in docs/licensing.md, named in `why` and in `public_note`
 #          (shown in the app).
@@ -1575,6 +1578,56 @@ wikidata:
       name for it. Owner's decision (2026-10-16): linked and shown under the item's name, still as a salt
       flat, dry most years; a seasonal lake was the other option.
     checked: 2026-10-16
+  # Asia, owner's decisions (2026-10-18; ADR 0010): Natural Earth playa outlines with no Wikidata ID, linked
+  # to the item whose point lies inside the outline. Each keeps Natural Earth's name (`natural_earth_name`
+  # entries under `name`). Hamun Lake (Q611729's point 37 km outside), Kavīr-e Namak-e Sīrjān (no item
+  # inside it), Haj Aligholi Salt Lake (Q5740870 and GeoNames 39801, its only records, lie 148 km away,
+  # near Damghan) and Hamun-i-Lora (no item or GeoNames record found) stay unlinked.
+  - ne_id: 1159110935
+    name: Kavir-e Namak
+    wikidata: Q6559285
+    why: >
+      Natural Earth's playa outline "Kavir-e Namak" (NAME "Kevir-e Namak", 33.9-35.2 N, 57.3-59.6 E) has no
+      Wikidata ID. Q6559285 ("Bardaskan Playa", "salt lake in South and Razavi Khorasan Province", classes
+      salt lake and salt pan, Persian Wikipedia کفه نمکی بردسکن) has its point 7.8 km inside the outline.
+    checked: 2026-10-18
+  - ne_id: 1159111165
+    name: Hamun-i-Mashkel
+    wikidata: Q110471991
+    why: >
+      Natural Earth's playa outline has no Wikidata ID. Q110471991 ("Hamun-e Mashkel", "lake in
+      Baluchistan, Pakistan", Persian Wikipedia هامون ماشکل) has its point 9.4 km inside the outline.
+    checked: 2026-10-18
+  - ne_id: 1159111299
+    name: Daqq-e Patergan
+    wikidata: Q596768
+    why: >
+      Natural Earth's playa outline has no Wikidata ID. Q596768 ("Petregan playa", "intermittent salt lake
+      in Iran and Afghanistan", Persian label دق پترگان, English Wikipedia) has its point 6.0 km inside
+      the outline.
+    checked: 2026-10-18
+  - ne_id: 1159111535
+    name: Hamun-e Saberi
+    wikidata: Q33244087
+    why: >
+      Natural Earth's playa outline has no Wikidata ID. Q33244087 ("Daryācheh-ye Hāmūn Şāberī", "lake in
+      Iran", Russian label Сабари (озеро)) has two points: the second (61.291 E, 31.511 N) lies 8.3 km
+      inside the outline, the first 0.9 km outside its southern edge.
+    checked: 2026-10-18
+  - ne_id: 1159111877
+    name: Biger Nuur
+    wikidata: Q9171586
+    why: >
+      Natural Earth's playa outline has no Wikidata ID. Q9171586 ("Biger Lake", "salt lake in Mongolia")
+      has its point 2.3 km inside the outline (the `type` entry above already named it as the same lake).
+    checked: 2026-10-18
+  - ne_id: 1159111923
+    name: Gaxun Nur
+    wikidata: Q28809433
+    why: >
+      Natural Earth's playa outline has no Wikidata ID. Q28809433 ("Gaxun Nur", class salt lake, Russian
+      Гашун-Нур) has its point 4.9 km inside the outline.
+    checked: 2026-10-18
 
 
 range:
@@ -1928,6 +1981,28 @@ name:
       Plateau Fritz Loewe in 1977 (German Wikipedia; GeoNames 6633485 "Fritz Loewe, Plateau", in
       its inverted form), as the Plateau des Djinns nearby.
     checked: 2026-10-17
+  # Asia, owner's decisions (2026-10-18; ADR 0010): outlines linked above (`wikidata`) keep Natural Earth's
+  # name, not the item's English label.
+  - ne_id: 1159110935   # Kavir-e Namak, not "Bardaskan Playa"
+    natural_earth_name: true
+    why: Owner's decision (2026-10-18). Natural Earth's English name; the item's label is a local name for it.
+    checked: 2026-10-18
+  - ne_id: 1159111165   # Hamun-i-Mashkel, not "Hamun-e Mashkel"
+    natural_earth_name: true
+    why: Owner's decision (2026-10-18). Natural Earth's spelling; the item's label spells it otherwise.
+    checked: 2026-10-18
+  - ne_id: 1159111299   # Daqq-e Patergan, not "Petregan playa"
+    natural_earth_name: true
+    why: Owner's decision (2026-10-18). Natural Earth's name; the item's English label is "Petregan playa".
+    checked: 2026-10-18
+  - ne_id: 1159111535   # Hamun-e Saberi, not "Daryācheh-ye Hāmūn Şāberī"
+    natural_earth_name: true
+    why: Owner's decision (2026-10-18). Natural Earth's name; the item's label is a bot transliteration.
+    checked: 2026-10-18
+  - ne_id: 1159111877   # Biger Nuur, not "Biger Lake"
+    natural_earth_name: true
+    why: Owner's decision (2026-10-18). Natural Earth's name (nuur, Mongolian for lake).
+    checked: 2026-10-18
 
 
 coord:
