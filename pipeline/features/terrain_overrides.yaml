@@ -18,8 +18,9 @@
 #          the two share no Wikidata ID. Both are kept and linked (terrain.py); a range with the same
 #          Wikidata ID is linked without an entry.
 #   name:  the source's name is misspelt. The first letter is always capitalised, so lower-case
-#          labels ("plaine de Mornag") need no entry. `drop_langs` leaves out Natural Earth's name in
-#          those languages (other names only; the display name is unchanged without `name`).
+#          labels ("plaine de Mornag") need no entry. `drop_langs` leaves out the names in those
+#          languages, Natural Earth's and Wikidata's (other names only; the display name is unchanged
+#          without `name`).
 #   coord: Wikidata's point for a named point is in the wrong place; `coord` ([lon, lat]) is where the
 #          label goes, from a source cleared in docs/licensing.md, named in `why` and in `public_note`
 #          (shown in the app).
@@ -2083,6 +2084,23 @@ name:
       Plateau Fritz Loewe in 1977 (German Wikipedia; GeoNames 6633485 "Fritz Loewe, Plateau", in
       its inverted form), as the Plateau des Djinns nearby.
     checked: 2026-10-17
+  # Europe and the Americas, owner's decisions (2026-10-18): wrong labels in one language, Wikidata's
+  # as well as Natural Earth's (`drop_langs` now filters both).
+  - wikidata: Q939994
+    drop_langs: [pt]
+    why: >
+      South America: Wikidata's Portuguese label for the Sechura Desert (northern Peru, 80.7 W, 5.8 S)
+      is "Deserto de Nazca", the name of another desert, the Nazca, about 1,100 km south-east; its other
+      labels all name Sechura. Owner's decision (2026-10-18, ADR 0012 clean-up): left out.
+    checked: 2026-10-18
+  - ne_id: 1159103641
+    drop_langs: [es]
+    why: >
+      North America: the Chihuahuan Desert's Spanish name is "Desierto de monterrey" in both Natural
+      Earth's NAME_ES and Wikidata's Spanish label (Q855658); Monterrey is a city at the desert's
+      eastern edge, and its other names (French, Portuguese, German) are the Chihuahua's. Owner's
+      decision (2026-10-18, ADR 0014 clean-up): left out.
+    checked: 2026-10-18
 
 
 coord:

@@ -264,6 +264,14 @@ def fixed(overrides: dict, section: str, keys: list) -> dict | None:
     return next((overrides[section][k] for k in keys if k in overrides[section]), None)
 
 
+def kept_names(names: dict, rename: dict | None) -> dict:
+    """A feature's names without those a `name` entry's `drop_langs` leaves out: wrong names in
+    those languages, Natural Earth's or Wikidata's (Sechura's Portuguese label is the Nazca
+    Desert's)."""
+    drop = set((rename or {}).get("drop_langs", []))
+    return {lang: n for lang, n in names.items() if lang not in drop}
+
+
 def real_wikipedias(it: dict) -> int:
     """Wikipedias with an article on the item, not counting BOT_WIKIPEDIAS."""
     return sum(w not in BOT_WIKIPEDIAS for w in it["wikipedias"])
@@ -363,12 +371,12 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         kind = fix["type"] if fix else wikidata_type(it) or NE_CLASSES[row.FEATURECLA]
         geom = shapely.set_precision(row.geometry.simplify(SIMPLIFY_DEG, preserve_topology=True), 10 ** -COORD_DIGITS)
         names = {lang: text(getattr(row, f"NAME_{lang.upper()}", None)) for lang in LANGS}
-        names = {lang: n for lang, n in names.items() if n and lang not in (rename or {}).get("drop_langs", [])}
+        names = {lang: n for lang, n in names.items() if n}
         feats.append({
             "keys": keys,
             "wikidata": q, "ne_id": ne_id, "geonames": (it.get("geonames") or [None])[0],
             "type": kind, "name": (rename or {}).get("name") or capitalised(label(it) or text(row.NAME_EN) or text(row.NAME)),
-            "names": {**names, **(it.get("labels") or {})},
+            "names": kept_names({**names, **(it.get("labels") or {})}, rename),
             "outline": geom, "outline_source": row.source, "background": q in BACKGROUND,
             # Label inside the part of the outline on the map (only ~27% of the Sahara is; the Polar Plateau
             # reaches the pole, past the map's edge at 85.05 S).
@@ -407,7 +415,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         feats.append({
             "keys": keys, "wikidata": q, "ne_id": None, "geonames": (it.get("geonames") or [None])[0],
             "type": kind, "name": (rename or {}).get("name") or capitalised(label(it)),
-            "names": dict(it.get("labels") or {}),
+            "names": kept_names(it.get("labels") or {}, rename),
             "outline": None, "outline_source": None, "background": False,
             "label": [round(c, COORD_DIGITS) for c in coord],
             "facts": facts(it), "it": it, "type_fix": fix, "coord_fix": moved,
