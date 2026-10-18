@@ -46200,3 +46200,22 @@ show_height:
       Copernicus GLO-30 reads 5,340 m at the drawn point and 5,361 m within 400 m, which fits GeoNames'
       value (46 m below; 150 m allowed above 5,000 m) and not Wikidata's (344 m). ADR 0012, stage 13's
       seen item.
+
+  # Africa and Asia, owner's decisions (2026-10-18; ADR 0009, ADR 0010): of the well-known summits the clean-up
+  # of 2026-10-17 held (the record that fits Copernicus GLO-30 at the drawn point is lower than the height
+  # shown), a fitting height is shown only where two records agree on it; the others keep the height shown.
+  - key: geonames:2233386
+    why: >-
+      Mount Cameroon (Africa): showed 4,095 m (Q190562 and GeoNames 2231712); Copernicus GLO-30 4,029 m within
+      400 m of the drawn point (66 m below). Two records agree on 4,040 m, which fits: this GeoNames record and
+      Natural Earth's elevation point 1159105349. Owner's decision, 2026-10-18.
+  - key: ne:1159105659
+    why: >-
+      Jabal Sawda (Asia): showed 3,133 m (Q1261892); Copernicus GLO-30 2,992 m within 400 m of the drawn point.
+      Two records agree on a fitting height: Natural Earth's elevation point, 3,000 m, and GeoNames 102345,
+      3,015 m; Natural Earth's, the nearer to Copernicus, is shown. Owner's decision, 2026-10-18.
+  - key: geonames:824149
+    why: >-
+      Khimsa (Asia and Europe): showed 3,138 m (Q3196177); Copernicus GLO-30 3,005 m within 400 m of the drawn
+      point. Two records agree on a fitting height: this GeoNames record, 3,032 m, and the item's own second
+      stated height, 3,033 m. Owner's decision, 2026-10-18.
