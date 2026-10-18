@@ -8,9 +8,10 @@ Sources, as listed under `rivers` in pipeline/regions.yaml:
                         Europe supplement, whose lines were checked one by one (ADR 0011, stage 6),
                         North America and Oceania theirs (ADR 0014 stage 14, ADR 0015 stage 4).
   HydroRIVERS           only for the rivers in river_gapfill.yaml, traced from a hand-picked mouth
-                        segment (see that file). Entries not yet `checked` are left out. Two entries
-                        (`joins`) add a stretch to a Natural Earth line: the Paraguay's upper course
-                        and the Kagera's first stretch below Lake Rweru.
+                        segment (see that file). Entries not yet `checked` are left out. Four entries
+                        (`joins`) add a stretch to a Natural Earth line: the Paraguay's upper course,
+                        the Kagera's first stretch below Lake Rweru, the St. Lawrence below Cornwall
+                        and the Aras's upper course above the Akhurian's mouth.
   Wikidata snapshot     stated length, basin area, mouth, tributaries, countries, names.
 
 Reviewed fixes to Natural Earth's lines (a wrong Wikidata link, a canal in the rivers layer, a piece

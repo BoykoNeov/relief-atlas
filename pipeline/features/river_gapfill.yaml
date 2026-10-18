@@ -38,9 +38,11 @@
 #   joins:    natural_earth for a stretch of a river Natural Earth draws only in part: the trace is
 #             added to that river's Natural Earth line, which must end within 3 km of the trace's
 #             lower end, or the build stops. Only the Paraguay's upper course (owner's choice; ADR
-#             0012, stage 10) and the Kagera's first stretch below Lake Rweru (the owner asked for
-#             it to be drawn, 2026-10-07; ADR 0009, stage 9); every other entry must be a river
-#             Natural Earth lacks
+#             0012, stage 10), the Kagera's first stretch below Lake Rweru (the owner asked for
+#             it to be drawn, 2026-10-07; ADR 0009, stage 9), the St. Lawrence below Cornwall (a
+#             stretch below the line; ADR 0014, stage 11) and the Aras's upper course above the
+#             Akhurian's mouth (owner's decision, 2026-10-18; ADR 0010); every other entry must be a
+#             river Natural Earth lacks
 #   note:     anything a later reader needs to know
 #
 # Mouth segments were picked on 2026-09-27 by listing the HydroRIVERS segments near Wikidata's
@@ -12651,3 +12653,24 @@ rivers:
     checked: 2026-10-17
     checked_by: claude
     note: Outlet at Lunga Point, 1.2 km from GeoNames' Lungga River point.
+
+  # The Aras's own upper course (owner's decision, 2026-10-18; ADR 0010). The clean-up of 2026-10-17 cut
+  # Natural Earth's Aras line where the Akhurian joins: above there the line ran up the Akhurian and the Kars
+  # Çayı, so the Aras's upper course in Turkey was drawn by no line. Traced and joined to the Natural Earth
+  # line (`joins`), the owner's exception to ADR 0006's rule, as for the Paraguay and the Kagera.
+  - wikidata: Q179751
+    name: Aras (upper course, from the Bingöl Mountains to the Akhurian's mouth)
+    mouth: 20611621   # last segment above the Akhurian's water (10,240 km² against the Akhurian's 9,678)
+    source: [41.32823, 39.33792]
+    joins: natural_earth
+    checked: 2026-10-18
+    checked_by: claude
+    note: >-
+      Natural Earth's Aras line starts at the Akhurian's mouth (since the clean-up of 2026-10-17, which
+      cut off its run up the Akhurian and the Kars Çayı), so the Aras's upper 330 km in Turkey were drawn
+      by no line. Traced down from Wikidata's source point in the Bingöl Mountains (3.2 km off; English
+      Wikipedia's source point 0.4 km off; HydroRIVERS' larger branch at every fork is the same path),
+      past the Çobandede Bridge at Köprüköy (Wikidata Q6471500, 0.1 km), Horasan (1.9 km) and Kağızman
+      (2.0 km), to the Akhurian's mouth (Wikidata's point and GeoNames' Aras Nehri, 0.1 km). At the
+      mouth the Akhurian's branch drains 9,678 km² (Wikidata: 9,670 km²), the Aras's 10,240 km².
+      Traced 330 km, drawn 302 km.

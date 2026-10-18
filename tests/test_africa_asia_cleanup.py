@@ -137,6 +137,8 @@ def test_asia_rivers():
     # The Kelkit ends at its mouth on the Yeşilırmak; the Aras starts at the Akhurian's mouth.
     _, kelkit = rivers["Q3045328"]
     assert 325 < km(kelkit) < 345
+    # Its own upper course above the Akhurian's mouth is traced and joined since the owner's decision
+    # of 2026-10-18 (tests/test_africa_asia_decisions.py), so it no longer starts there.
     _, aras = rivers["Q179751"]
-    assert 550 < km(aras) < 570
-    assert min(pt[0] for line in getattr(aras, "geoms", [aras]) for pt in line.coords) > 43.6
+    assert 850 < km(aras) < 875
+    assert min(pt[0] for line in getattr(aras, "geoms", [aras]) for pt in line.coords) > 41.3
