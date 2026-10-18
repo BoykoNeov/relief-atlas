@@ -573,3 +573,13 @@ Settled earlier and not reopened: the Cuiabá / São Lourenço stretch (stage 11
 Held for the owner: the three salt flats named "Salinas Grandes" (one name, or the province added, as the French labels do); the Huallaga's own top 50 km, which no Natural Earth line draws (trace and join it, an exception, or leave it); Sechura's Portuguese label "Deserto de Nazca" (no fix-list entry can drop a Wikidata label; a small code change would let `drop_langs` filter them).
 
 Results: 37,215 peaks, as before; Olca's height and four names changed; rivers 349 (one more, the Huertas); terrain 94, as before.
+
+## Owner's decisions (2026-10-18)
+
+Applied with Europe's and North America's (ADR 0011, owner's decisions of 2026-10-18).
+
+- **Disambiguators:** 43 peaks show the bare name a record gives (eleven "Cerro Pan de Azúcar (Chile, …)", eleven "Cerro Guanaco (Chile, …)", "Q'asiri (Larecaja)", "Yuraq Urqu (Ayacucho)"…); 131 have no record giving it (107 Wikidata items without a GeoNames record) and stay.
+- **Sechura's Portuguese label.** `drop_langs` in `terrain_overrides.yaml` now leaves out Wikidata's labels in the listed languages as well as Natural Earth's names (`kept_names`, `pipeline/features/terrain.py`). The Sechura Desert (Q939994) loses Wikidata's Portuguese "Deserto de Nazca", another desert's name. No other feature's names changed on any of the eight maps.
+- **Unchanged, by the owner's decision:** the three "Salinas Grandes" keep one name for now; the Huallaga's own top 50 km stay undrawn.
+
+Results: 37,215 peaks, as before; 43 names changed. Terrain 94, as before.

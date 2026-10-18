@@ -374,3 +374,7 @@ The open items of stages 2 to 9 were checked against the current build; those an
   - Left unlinked: Igombe and Shama (no label in the app's languages), Aoukalé (its point 37 km off), Bunga (96 km off), Mariga, Dongwe and Gombe (no item found), the Lua tributary (stage 2).
   - The Africa river snapshot was fetched again (2026-10-17); upstream, only sitelink counts, tributary lists and one label changed (Levubu, now Luvuvhu).
 - **Results:** 26,140 peaks (26,144 before; 5 merges, 3 records cut off as peaks of their own, 2 off the map), 6 moved, 57 shown heights changed. Tests: `tests/test_africa_asia_cleanup.py`.
+
+## Owner's decisions (2026-10-18)
+
+The owner decided the heights held in the clean-up: a fitting record's height is shown (`show_height`) only where two records agree on it. Of the held summits checked again (Copernicus GLO-30 within 400 m of the drawn point, 60 m allowed), on this map only Mount Cameroon qualifies: it shows 4,040 m (GeoNames 2233386 and Natural Earth 1159105349), not 4,095 m. Mount Baker, Mount Guna, Galala Mountain and the others have one fitting record each and keep their heights. The clean-up's count of 23 held peaks was not reproduced: its rule as written gives 39 with three or more sitelinks on the Africa and Asia maps, and 39 more in the Caucasus cannot be checked (Copernicus's public tiles leave out Armenia and Azerbaijan). Tests: `tests/test_africa_asia_decisions.py`.
