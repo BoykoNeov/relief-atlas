@@ -612,7 +612,9 @@ regions:
         Plains and plateaus in Antarctica were checked by hand (October 2026); the ice domes have a type of
         their own. A feature shown only by its location needs an article in at least one Wikipedia.
     basemap:
-      min_zoom: 1
+      # Zoom 0: seen from above the pole the whole continent fits only below zoom 0 on smaller windows
+      # (-1.03 at 1280 x 720), where MapLibre asks for no tile of level 1 (ADR 0016).
+      min_zoom: 0
       max_zoom: 6
       # The ice shelves are painted as ice, from the source raster, not as sea.
       extra_land: [ne_10m_antarctic_ice_shelves]

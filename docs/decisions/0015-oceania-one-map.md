@@ -203,3 +203,15 @@ The last peak item of stage 2's "Not done". GeoNames' Australian, New Zealand an
 **Seen, not changed:** different names now within 300 m of a moved peak (McKinnon and Cumine Peaks 242 m apart, Mont Tahafe and Foawendiy, Paramavok and Matsimen, Mont Parata by Mont Arapao and Mont Pafatu); Dixon Peak's two points lie on different tops that both fit 3,004 m.
 
 **Not done:** peaks drawn under 100 m from Wikidata's point (1,735); peaks at a GeoNames point that is not rounded, without a stated height (1,262), which no rule moves.
+
+## Owner's decisions (2026-10-18)
+
+The owner decided the items held in stages 4 and 5; fixes in each fix list's section "Oceania, owner's decisions (2026-10-18)".
+
+- **Pago** (742 m, New Britain) is drawn at Wikidata's point, on its summit (Copernicus GLO-30 741 m), 548 m from GeoNames' point, where it was drawn; it now lies 112 m from Witori, which stays a separate peak. **Kamakou** (1,512 m, Molokaʻi's highest) is drawn at Wikidata's point, on its summit (1,519 m), 618 m from where it was drawn; it now lies 115 m from GeoNames' Uapa, and no source links the two names, so they stay apart. Six nearby peaks show from a different zoom; no name, range or highest point changed. Stage 5's stricter summit test is kept, with its 301 moves.
+- **The Great Darling Anabranch** is drawn as a river of its own: the Australia supplement's row (229 km; Wikidata 244 km) from the Darling to the Murray, its `drop` entry removed. It nests under the Murray, as Wikidata gives its mouth, and shows from zoom 5.5. The McPartlan Pass Canal stays off the map.
+- **Names.** The Einasleigh shows "Einasleigh River", its item's German label (`display_name` on its Natural Earth row), not the English label "Gilbert-Einasleigh River". Ponton, Cresswell and Walker show "Ponton Creek", "Cresswell Creek" and "Walker Creek", Natural Earth's other name for each (`name_alt`): these lines have no Wikidata link, so `rivers.py` now lets a `display_name` on an unlinked row's entry (`wikidata: null`) pick one of Natural Earth's own names for the line, and the build stops on any other (`unlinked_display_names`). No other map uses it, and their rivers are unchanged. The Lyndon stays unlinked, under Natural Earth's name.
+- **The Pulau** has `rank: 7` on its gap-fill entry: the whole trace shows from zoom 4.0, as the Baliem does, instead of 5.1, so at wide zooms the Baliem no longer seems to end in the swamp.
+- **Unchanged:** the Undir (Lorentz) and the Avon / Ōtakaro stay undrawn.
+
+**Results:** 9,657 peaks (unchanged in number), 2 moved; 293 rivers (292 before): 251 from Natural Earth's two files, 42 traced. The river snapshot already held the Anabranch's item. Tests: `tests/test_oceania_decisions.py`.
