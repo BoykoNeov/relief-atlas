@@ -20,6 +20,10 @@ Other names (same choice, ADR 0014): a feature keeps the name most sources give,
 name a government uses instead (`NAME_NOTES`, by Wikidata item): Denali, which the United States
 government calls Mount McKinley, and the Gulf of Mexico, which it calls the Gulf of America. A peak
 carries the note itself (peaks.py), a river the note of the water it flows into (rivers.py).
+
+Historical states (owner's choice, 2026-10-18; ADR 0010, ADR 0011): Wikidata gives some rivers and plains
+a country that no longer exists (the Soviet Union, the Russian Empire) beside today's. The Countries line
+names today's countries only, so the labels in `HISTORICAL`, a reviewed list, are left out (`countries`).
 """
 
 from __future__ import annotations
@@ -216,9 +220,20 @@ def lies_in(geom, land) -> bool:
     return abs(GEOD.geometry_area_perimeter(part)[0]) / 1e6 > MIN_KM2
 
 
+# Wikidata's labels of historical states found in the Countries line, reviewed one by one (2026-10-18):
+# Asia's Upper Angara, Ryn Desert, Golan Heights and Ustyurt Plateau, Europe's Sal, Cheptsa, Sviyaga,
+# Istra, Pshish and Lubusz Land. A label not listed here is kept.
+HISTORICAL = frozenset({
+    "Soviet Union", "Russian Empire", "French Mandate for Syria and the Lebanon",
+    "Lands of the Bohemian Crown", "Kingdom of Poland",
+})
+
+
 def countries(listed: list[str], geom) -> list[str]:
-    """`listed` (a feature's countries, as its source writes them) with Russia and Ukraine replaced by
-    "Crimea" where they are named only because of the part of `geom` (EPSG:4326) in Crimea."""
+    """`listed` (a feature's countries, as its source writes them) without the historical states in
+    HISTORICAL, and with Russia and Ukraine replaced by "Crimea" where they are named only because of
+    the part of `geom` (EPSG:4326) in Crimea."""
+    listed = [c for c in listed if c not in HISTORICAL]
     if geom is None or not any(c in NAMED for c in listed) or not shapely.intersects(crimea(), geom):
         return listed
     out = []

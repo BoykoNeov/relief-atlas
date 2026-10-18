@@ -2626,9 +2626,9 @@ sources:
     classes: [Q160091, Q193071, Q75520, Q8514, Q319120, Q757301, Q1335003]   # as wikidata_terrain
     countries: *asia_countries
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 1177516
-    sha256: 6f5af16c1a5cb727698f221615a59f9c060ecdfd7f4e4c6db83a71269e198e86
-    fetched: 2026-10-06
+    bytes: 1179940
+    sha256: 430b904cd72225311ed1489e4e6fb3a6477e0f3115081eeb1745d15ee165d719
+    fetched: 2026-10-18   # again, for the playa outlines linked on 2026-10-18 (ADR 0010)
 
   wikidata_peaks_europe:
     name: Wikidata mountains, summits and volcanoes in Europe

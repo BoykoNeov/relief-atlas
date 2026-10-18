@@ -48182,3 +48182,16 @@ show_height:
       Echo Peaks: #0's 3,367 m, the highest of the group's pinnacles (owner's decision, 2026-10-18). Without
       it the display rule shows 3,306 m, the value three numbered items (#4, #7, #9) agree on. Copernicus
       GLO-30 reads 3,318 m within 300 m of #0 (49 m below; 30 m cells smooth a pinnacle).
+  # Africa and Asia, owner's decisions (2026-10-18; ADR 0009, ADR 0010): of the well-known summits the clean-up
+  # of 2026-10-17 held (the record that fits Copernicus GLO-30 at the drawn point is lower than the height
+  # shown), a fitting height is shown only where two records agree on it; the others keep the height shown.
+  - key: geonames:2233386
+    why: >-
+      Mount Cameroon (Africa): showed 4,095 m (Q190562 and GeoNames 2231712); Copernicus GLO-30 4,029 m within
+      400 m of the drawn point (66 m below). Two records agree on 4,040 m, which fits: this GeoNames record and
+      Natural Earth's elevation point 1159105349. Owner's decision, 2026-10-18.
+  - key: ne:1159105659
+    why: >-
+      Jabal Sawda (Asia): showed 3,133 m (Q1261892); Copernicus GLO-30 2,992 m within 400 m of the drawn point.
+      Two records agree on a fitting height: Natural Earth's elevation point, 3,000 m, and GeoNames 102345,
+      3,015 m; Natural Earth's, the nearer to Copernicus, is shown. Owner's decision, 2026-10-18.

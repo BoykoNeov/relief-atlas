@@ -88,9 +88,10 @@ def test_shown_heights_africa(africa_peaks):
     assert shown(by_gn[201759][0]) == 2588       # Mushabarara (Burundi)
     assert shown(by_gn[3368573][0]) == 1137                            # The Dome (Western Cape)
     assert shown(by_gn[340494][0]) == 1324                             # Asavyo
-    # Held for the owner, unchanged: Mount Baker shows 4,844 m, Mount Cameroon 4,095 m.
+    # Held for the owner, unchanged: Mount Baker shows 4,844 m. Mount Cameroon shows 4,040 m since the
+    # owner's decision of 2026-10-18 (two records agree on it; tests/test_africa_asia_decisions.py).
     assert shown(by_wd["Q253593"][0]) == 4844
-    assert shown(by_wd["Q190562"][0]) == 4095
+    assert shown(by_wd["Q190562"][0]) == 4040
 
 
 def test_shown_heights_asia(asia_peaks):
@@ -137,6 +138,8 @@ def test_asia_rivers():
     # The Kelkit ends at its mouth on the Yeşilırmak; the Aras starts at the Akhurian's mouth.
     _, kelkit = rivers["Q3045328"]
     assert 325 < km(kelkit) < 345
+    # Its own upper course above the Akhurian's mouth is traced and joined since the owner's decision
+    # of 2026-10-18 (tests/test_africa_asia_decisions.py), so it no longer starts there.
     _, aras = rivers["Q179751"]
-    assert 550 < km(aras) < 570
-    assert min(pt[0] for line in getattr(aras, "geoms", [aras]) for pt in line.coords) > 43.6
+    assert 850 < km(aras) < 875
+    assert min(pt[0] for line in getattr(aras, "geoms", [aras]) for pt in line.coords) > 41.2

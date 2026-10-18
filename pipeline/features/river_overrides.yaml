@@ -265,12 +265,16 @@ wikidata:
     name: Yarlung Tsangpo (Natural Earth's "Yarlung")
     wikidata: Q3244259
     moved_from: Q2599627
+    flows_into: Q45403
     why: >
       Natural Earth's "Yarlung" line (757 km, Tibet, 87.7-94.4 E) is the main stem of the Yarlung
       Tsangpo, the Brahmaputra's course in Tibet, but is linked to Q2599627 "Yarlung" (3 sitelinks,
       no stated length), the small tributary at Tsetang that gives the name. A trace of the Yarlung
       Tsangpo ran along it and Natural Earth's "Maquan" (the Matsang Tsangpo, its uppermost course,
       linked to its own item) for 1,530 of 1,615 km.
+      Wikidata gives the Ganges (Q5089) as its mouth, which nested it under the Ganges; the Yarlung
+      Tsangpo is the Brahmaputra's upper course, so it is nested under the Brahmaputra (Q45403;
+      owner's decision, 2026-10-18, as the Solimões was decided in ADR 0012 stage 11).
     checked: 2026-09-28
 
   # Asia, found in ADR 0009 stage 4 and fixed in ADR 0010 stage 9: a line linked to a redirect.
