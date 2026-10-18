@@ -21421,7 +21421,9 @@ not_a_peak:
   # point (ADR 0014, stage 13), so only the ground shows what the point is. Copernicus GLO-30 read
   # around each point: the highest ground within 300 m, and the tops within 2.5 km (cells highest
   # in a 600 m square, 25 m above the lowest ground within 450 m). Kept: Old Man of the Hills, one
-  # summit (English Wikipedia). Each record's Wikidata item (bot-made from GeoNames) goes with it.
+  # summit (English Wikipedia); Steamboat Hills (GeoNames 5513016, Nevada), held for the owner: its
+  # point is on the only top above 1,800 m within 5 km (Copernicus) and no source calls it a group.
+  # Each record's Wikidata item (bot-made from GeoNames) goes with it.
   - key: geonames:4780448
     why: >-
       Prospect Hills (Virginia, 79.30 W, 37.83 N, 464 m), a group of hills filed at one point. Copernicus
@@ -21876,16 +21878,6 @@ not_a_peak:
   - key: wikidata:Q49035761
     why: >-
       Heart Hills' item (geonames:5505365); dropped with its record.
-  - key: geonames:5513016
-    why: >-
-      Steamboat Hills (Nevada, 119.79 W, 39.37 N, 1,875 m), a group of hills filed at one point. Copernicus
-      GLO-30: the point is on a 1,881 m top; other tops within 2.5 km: 1,770 m at 1.8 km, 1,691 m at 2.5 km,
-      1,641 m at 2.3 km. The point is on the highest top for 1.8 km around; no source describes one hill, and
-      the Steamboat Hills south of Reno spread beyond it. Dropped by stage 8's range rule (owner's decision,
-      2026-10-18).
-  - key: wikidata:Q49077806
-    why: >-
-      Steamboat Hills' item (geonames:5513016); dropped with its record.
   - key: geonames:5534089
     why: >-
       Wolf Camp Hills (Texas, 103.12 W, 30.35 N, 1,476 m), a group of hills filed at one point. Copernicus

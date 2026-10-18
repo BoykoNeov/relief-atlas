@@ -131,12 +131,12 @@ def test_chihuahuan_desert_loses_its_spanish_monterrey_name():
 
 def test_hills_group_records_are_not_drawn(peaks):
     by_wd, by_gn, notes, index = peaks["north_america"]
-    for gid in (4780448, 5676805, 5744726, 5513016, 5285275, 5876976):   # Prospect, Scratchgravel, Painted,
-        assert gid not in by_gn and f"GeoNames {gid}" not in notes        # Steamboat, Black, Twin Hills
-    for q in ("Q49064240", "Q7438852", "Q5978455", "Q49077806"):          # their items, dropped with them
+    for gid in (4780448, 5676805, 5744726, 5285275, 5876976):   # Prospect, Scratchgravel, Painted,
+        assert gid not in by_gn and f"GeoNames {gid}" not in notes  # Black and Twin Hills
+    for q in ("Q49064240", "Q7438852", "Q5978455"):                # their items, dropped with them
         assert q not in by_wd and q not in notes
     left = [p["name"] for p in index["peaks"] if (p["name"] or "").endswith("Hills") and "height_m" in p["facts"]]
-    assert left == ["Old Man of the Hills"]
+    assert sorted(left) == ["Old Man of the Hills", "Steamboat Hills"]   # a summit; held for the owner
 
 
 def test_old_man_of_the_hills_stays(peaks):
