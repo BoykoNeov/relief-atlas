@@ -22,7 +22,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  arc, crossesAntimeridian, displayName, frameBounds, mappedArea, terrainLabelClass, type Bbox, type Cap,
+  arc, capPoints, crossesAntimeridian, displayName, frameBounds, mappedArea, mergeCaps, terrainLabelClass, type Bbox, type Cap,
   type Feature, type PeakPoint, type Region, type Terrain,
 } from "./data";
 
@@ -610,13 +610,25 @@ function withRoom(b: Bbox, factor: number): Bbox {
 
 /** Whether a range is seen in the current view: its extent inside the map's window, and its mapped
  * area that of a square at least QUIZ_SEEN px across (measured at its label point, so on the globe as
- * on the flat map), or its extent that wide where it has no area or label point. */
+ * on the flat map), or its extent that wide where it has no area or label point. On a map round the
+ * pole the extent is the range's cap, by points round its edge: the corners of a box of longitudes and
+ * latitudes round the pole are meaningless (the Transantarctic Mountains' runs from -180° to 180°).
+ * Elsewhere it is the box's corners, on the copy of the world nearest the view's centre: past the 180th
+ * meridian an extent's longitudes run beyond 180°, while the centre's are within ±180°, so on the flat
+ * map Hawaii's or Chukotka's box was projected a world away, never seen, and the map was framed again
+ * on every question (ADR 0017, stage 3). */
 function inView(map: MapLibre, region: Region, id: string): boolean {
   const b = region.bounds.get(id);
   const f = region.byId.get(id);
+  const cap = region.caps?.get(id);
   if (!b || !f) return true; // nothing to frame on
   const { clientWidth: w, clientHeight: h } = map.getContainer();
-  const corners = [[b[0], b[1]], [b[0], b[3]], [b[2], b[1]], [b[2], b[3]]].map((c) => map.project(c as [number, number]));
+  const centre = map.getCenter();
+  const shift = Math.round((centre.lng - (b[0] + b[2]) / 2) / 360) * 360;
+  const points = cap ? capPoints(cap) : [[b[0], b[1]], [b[0], b[3]], [b[2], b[1]], [b[2], b[3]]].map(([x, y]) => [x + shift, y]);
+  // On the globe a point on its far side is projected too, as if the globe were glass.
+  if (points.some((c) => arc(c, [centre.lng, centre.lat]) > 85)) return false;
+  const corners = points.map((c) => map.project(c as [number, number]));
   const xs = corners.map((p) => p.x);
   const ys = corners.map((p) => p.y);
   if (Math.min(...xs) < 0 || Math.max(...xs) > w || Math.min(...ys) < 0 || Math.max(...ys) > h) return false;
@@ -727,16 +739,36 @@ function showRange(map: MapLibre, region: Region, fits: Map<string, GlobeFit>, s
     : QUIZ_ROOM;
   const within = !!set && b[0] >= set[0] && b[1] >= set[1] && b[2] <= set[2] && b[3] <= set[3];
   if (within && factor < QUIZ_ROOM) return frame(map, region, fits, setId, shift);
-  const room = withRoom(b, factor);
-  const cam = map.cameraForBounds(room, { padding: PADDING });
-  const fit = cam?.zoom !== undefined && cam.zoom < GLOBE_TO ? globeCamera(map, room) : undefined;
+  showExtent(map, withRoom(b, factor), shift);
+}
+
+/** Frame an extent: on the globe's camera (globeCamera) where it is framed at a globe's zoom, else by
+ * MapLibre's fit. */
+function showExtent(map: MapLibre, b: Bbox, shift: { current: number }): void {
+  const cam = map.cameraForBounds(b, { padding: PADDING });
+  const fit = cam?.zoom !== undefined && cam.zoom < GLOBE_TO ? globeCamera(map, b) : undefined;
   if (fit) {
     shift.current = fit.shift;
     map.flyTo({ ...fit.camera, maxDuration: 1200 });
   } else {
     shift.current = 0;
-    map.fitBounds(room, { padding: PADDING, maxDuration: 1200 });
+    map.fitBounds(b, { padding: PADDING, maxDuration: 1200 });
   }
+}
+
+/** After a wrong answer, frame the range asked for and the one clicked or named by mistake together
+ * (stage 3): by their caps on a map round the pole, else by their extents, which are in the same
+ * longitudes (Region.bounds). */
+function showBoth(map: MapLibre, region: Region, a: string, b: string, shift: { current: number }): void {
+  const [ca, cb] = [region.caps?.get(a), region.caps?.get(b)];
+  if (ca && cb) {
+    const fit = polarCamera(map, mergeCaps([ca, cb]));
+    shift.current = fit.shift;
+    return void map.flyTo({ ...fit.camera, maxDuration: 1200 });
+  }
+  const [ba, bb] = [region.bounds.get(a), region.bounds.get(b)];
+  if (!ba || !bb) return;
+  showExtent(map, frameBounds([Math.min(ba[0], bb[0]), Math.min(ba[1], bb[1]), Math.max(ba[2], bb[2]), Math.max(ba[3], bb[3])]), shift);
 }
 
 /** Store, while the map is a globe, the camera that frames each feature MapLibre would show on it. */
@@ -969,6 +1001,20 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
       map.off("moveend", check);
     };
   }, [ready, region, current, quiz?.ask]);
+  // After a wrong answer the blue range or the orange one may lie outside the view (zoomed in by hand,
+  // or a name chosen whose range is far off): both are then framed together.
+  useEffect(() => {
+    const map = mapRef.current;
+    const [right, wrong] = [quiz?.right, quiz?.wrong];
+    if (!map || !ready || !right || !wrong) return;
+    const check = () =>
+      (!inView(map, region, right) || !inView(map, region, wrong)) && showBoth(map, region, right, wrong, detailShift);
+    const later = setTimeout(() => (map.isMoving() ? map.once("moveend", check) : check()));
+    return () => {
+      clearTimeout(later);
+      map.off("moveend", check);
+    };
+  }, [ready, region, quiz?.right, quiz?.wrong]);
   // Once there is no range to name (the round is over, or the question is "Click the range" now), the
   // set is framed again: the view was the last range's.
   const named = useRef<string | null>(null);

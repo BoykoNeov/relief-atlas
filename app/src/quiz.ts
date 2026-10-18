@@ -3,13 +3,16 @@
 // range" (stage 1) and "Name the highlighted range" (stage 2), four names to choose from. A round asks
 // each range once, in random order after the ranges due for review; one missed comes up again a few
 // questions later, and the round ends when each has been answered right once. Each range's memory is
-// kept in Leitner boxes (stage 2), so ranges come back on later days. Progress is kept in this browser
-// only (a private, single-user app; CLAUDE.md).
+// kept in Leitner boxes (stage 2), so ranges come back on later days. A round asks all of a set's
+// ranges or its best-known only, and asks new ranges better known first (stage 3). Progress is kept in
+// this browser only (a private, single-user app; CLAUDE.md).
 
 import { useCallback, useEffect, useState } from "react";
-import { displayName, type Feature, type Region } from "./data";
+import { displayName, mappedArea, type Feature, type Region } from "./data";
 
 export type QuizKind = "click" | "name";
+/** Which of a set's ranges a round asks (stage 3): the best-known only, or all of them. */
+export type QuizScope = "known" | "all";
 
 /** Questions until a missed range is asked again. */
 const ASK_AGAIN_AFTER = 3;
@@ -17,6 +20,7 @@ const ASK_AGAIN_AFTER = 3;
 const CHOICES = 4;
 const STORE_KEY = "relief-atlas.quiz";
 const KIND_KEY = "relief-atlas.quiz-kind";
+const SCOPE_KEY = "relief-atlas.quiz-scope";
 /** The store's format: 1 was a flat record of set progress (stage 1), with no version field. */
 const VERSION = 2;
 /** Leitner boxes (stage 2): days until a range in box 1, 2, … 5 is due again. A range answered right
@@ -34,6 +38,22 @@ export function askable(region: Region, setId: string): Feature[] {
 /** A set needs two ranges or more: with one, the question answers itself. */
 export const MIN_SET = 2;
 
+/** Better known first: by importance (pipeline/features/range_tiers.py), then by mapped area. */
+function byFame(a: Feature, b: Feature): number {
+  return (b.importance ?? -1) - (a.importance ?? -1) || (mappedArea(b)?.value ?? 0) - (mappedArea(a)?.value ?? 0);
+}
+
+/** The ranges a round over a set asks (stage 3). "All ranges": every askable one. "Best-known only":
+ * those of tier 1 or 2; where fewer than two are, the better-known half of the set (at least two), by
+ * importance, which holds any tier-1 or tier-2 range, as tiers are cut from the same count. */
+export function rangesOf(region: Region, setId: string, scope: QuizScope): Feature[] {
+  const all = askable(region, setId);
+  if (scope === "all" || all.length <= MIN_SET) return all;
+  const known = all.filter((f) => f.tier === 1 || f.tier === 2);
+  if (known.length >= MIN_SET) return known;
+  return [...all].sort(byFame).slice(0, Math.max(MIN_SET, Math.ceil(all.length / 2)));
+}
+
 export interface SetProgress {
   /** Rounds finished. */
   rounds: number;
@@ -50,10 +70,16 @@ export interface Card {
   due: string;
 }
 
+/** Where a set's progress is kept for a kind of question and a scope: "All ranges" under the kind, as
+ * before stage 3; "Best-known only" under "<kind>-known", so the two never overwrite each other's best
+ * round (it is reset when the set's size changes, and the two sizes differ). */
+type ProgressKey = QuizKind | `${QuizKind}-known`;
+const progressKey = (kind: QuizKind, scope: QuizScope): ProgressKey => (scope === "all" ? kind : `${kind}-known`);
+
 interface Store {
   version: typeof VERSION;
-  /** Per map and set ("africa/f0…"), the progress of each kind of question. */
-  sets: Record<string, Partial<Record<QuizKind, SetProgress>>>;
+  /** Per map and set ("africa/f0…"), the progress of each kind of question and scope. */
+  sets: Record<string, Partial<Record<ProgressKey, SetProgress>>>;
   /** Per map and range ("africa/f0…"): internal IDs are stable (ADR 0004). */
   ranges: Record<string, Card>;
 }
@@ -116,8 +142,8 @@ function addDays(day: string, days: number): string {
   return dayString(new Date(y, m - 1, d + days));
 }
 
-export function progressOf(region: string, setId: string, kind: QuizKind): SetProgress | undefined {
-  return readStore()?.sets[key(region, setId)]?.[kind];
+export function progressOf(region: string, setId: string, kind: QuizKind, scope: QuizScope): SetProgress | undefined {
+  return readStore()?.sets[key(region, setId)]?.[progressKey(kind, scope)];
 }
 
 /** What spaced repetition knows of a set's ranges: how many are due today (seen before and due on or
@@ -128,11 +154,11 @@ export interface SetMemory {
   next: { day: string; count: number } | null;
 }
 
-export function memoryOf(region: Region, setId: string): SetMemory {
+export function memoryOf(region: Region, setId: string, scope: QuizScope): SetMemory {
   const cards = readStore()?.ranges ?? {};
   const now = today();
   const memory: SetMemory = { due: 0, fresh: 0, next: null };
-  for (const f of askable(region, setId)) {
+  for (const f of rangesOf(region, setId, scope)) {
     const card = cards[key(region.index.region, f.id)];
     if (!card) memory.fresh++;
     else if (card.due <= now) memory.due++;
@@ -142,18 +168,21 @@ export function memoryOf(region: Region, setId: string): SetMemory {
   return memory;
 }
 
-/** Sets on this map with ranges due today, most due first: spaced repetition is per range, so the
- * ranges to review can be in any set. */
-export function dueSets(region: Region): { id: string; due: number }[] {
+/** Sets on this map with ranges due today among those the scope asks, most due first: spaced
+ * repetition is per range, so the ranges to review can be in any set. */
+export function dueSets(region: Region, scope: QuizScope): { id: string; due: number }[] {
   const cards = readStore()?.ranges ?? {};
   const now = today();
   const prefix = key(region.index.region, "");
   const count = new Map<string, number>();
+  const asked = new Map<string, Set<string>>(); // per set, the ranges its rounds ask
   for (const [k, card] of Object.entries(cards)) {
     if (!k.startsWith(prefix) || card.due > now) continue;
     const f = region.byId.get(k.slice(prefix.length));
-    if (!f?.parent || f.support === "unnamed" || !f.name || !f.in_region) continue;
-    count.set(f.parent, (count.get(f.parent) ?? 0) + 1);
+    if (!f?.parent) continue;
+    let ids = asked.get(f.parent);
+    if (!ids) asked.set(f.parent, (ids = new Set(rangesOf(region, f.parent, scope).map((r) => r.id))));
+    if (ids.has(f.id)) count.set(f.parent, (count.get(f.parent) ?? 0) + 1);
   }
   return [...count]
     .filter(([id]) => askable(region, id).length >= MIN_SET)
@@ -173,13 +202,14 @@ function recordAnswer(region: string, id: string, right: boolean): void {
   });
 }
 
-function recordRound(region: string, setId: string, kind: QuizKind, firstTry: number, size: number): SetProgress {
-  const was = progressOf(region, setId, kind);
+function recordRound(region: string, setId: string, kind: QuizKind, scope: QuizScope, firstTry: number,
+  size: number): SetProgress {
+  const was = progressOf(region, setId, kind, scope);
   // A set's size changes only when the pipeline is re-run; a best score from another size is not comparable.
   const best = was && was.size === size ? Math.max(was.best, firstTry) : firstTry;
   const now = { rounds: (was?.rounds ?? 0) + 1, best, size, last: today() };
   updateStore((s) => {
-    s.sets[key(region, setId)] = { ...s.sets[key(region, setId)], [kind]: now };
+    s.sets[key(region, setId)] = { ...s.sets[key(region, setId)], [progressKey(kind, scope)]: now };
   });
   return now;
 }
@@ -201,6 +231,23 @@ export function storeKind(kind: QuizKind): void {
   }
 }
 
+/** The scope last chosen in this browser, else "All ranges" (as before stage 3). */
+export function storedScope(): QuizScope {
+  try {
+    return localStorage.getItem(SCOPE_KEY) === "known" ? "known" : "all";
+  } catch {
+    return "all"; // storage blocked
+  }
+}
+
+export function storeScope(scope: QuizScope): void {
+  try {
+    localStorage.setItem(SCOPE_KEY, scope);
+  } catch {
+    // storage blocked: the choice lasts until the page is reloaded
+  }
+}
+
 function shuffle<T>(items: T[]): T[] {
   const a = [...items];
   for (let i = a.length - 1; i > 0; i--) {
@@ -210,20 +257,27 @@ function shuffle<T>(items: T[]): T[] {
   return a;
 }
 
-/** A round's order: the ranges due for review first, then the others (never asked, or not due yet),
- * each part shuffled. */
+/** A round's order: the ranges due for review first, shuffled; then those never asked, better known
+ * first (stage 3), so a new set's famous ranges come before its specialist ones; then the rest (not due
+ * yet), shuffled. */
 function roundOrder(region: Region | null, ids: string[]): string[] {
   if (!region) return shuffle(ids);
   const cards = readStore()?.ranges ?? {};
   const now = today();
-  const isDue = (id: string) => (cards[key(region.index.region, id)]?.due ?? "9999") <= now;
-  return [...shuffle(ids.filter(isDue)), ...shuffle(ids.filter((id) => !isDue(id)))];
+  const card = (id: string) => cards[key(region.index.region, id)];
+  const fresh = ids.filter((id) => !card(id)).map((id) => region.byId.get(id)!).sort(byFame).map((f) => f.id);
+  return [
+    ...shuffle(ids.filter((id) => card(id) && card(id).due <= now)),
+    ...fresh,
+    ...shuffle(ids.filter((id) => card(id) && card(id).due > now)),
+  ];
 }
 
-/** The names offered for a highlighted range, in random order: it and up to three others from its
- * set, filled up from the sub-ranges of the set's sibling ranges when the set is small. Names are
- * told apart by their text, so a range named as the answer is never offered twice. */
-function choicesFor(region: Region | null, setId: string, target: string | undefined): string[] {
+/** The names offered for a highlighted range, in random order: it and up to three others, from the
+ * ranges the round asks first, then from the rest of its set, then from the sub-ranges of the set's
+ * sibling ranges when the set is small. Names are told apart by their text, so a range named as the
+ * answer is never offered twice. */
+function choicesFor(region: Region | null, setId: string, scope: QuizScope, target: string | undefined): string[] {
   const f = target ? region?.byId.get(target) : undefined;
   if (!region || !f) return [];
   const seen = new Set([displayName(f)]);
@@ -236,6 +290,7 @@ function choicesFor(region: Region | null, setId: string, target: string | undef
       others.push(o.id);
     }
   };
+  take(rangesOf(region, setId, scope));
   take(askable(region, setId));
   const parent = region.byId.get(setId)?.parent;
   const cousins = (parent ? region.byId.get(parent)?.children ?? [] : [])
@@ -257,7 +312,8 @@ export interface Answer {
 export interface Quiz {
   setId: string;
   kind: QuizKind;
-  /** Ranges in the set that can be asked. */
+  scope: QuizScope;
+  /** Ranges the round asks (rangesOf). */
   size: number;
   /** The range asked for, or null once the round is over. */
   target: string | null;
@@ -279,7 +335,7 @@ export interface Quiz {
 }
 
 interface State {
-  /** The region, set and kind the round is for (a new one starts a render after they change). */
+  /** The region, set, kind and scope the round is for (a new one starts a render after they change). */
   of: string;
   queue: string[];
   choices: string[];
@@ -288,14 +344,16 @@ interface State {
   asked: number;
 }
 
-/** One round over a set; a new round starts when the set or the kind of question changes. */
-export function useQuiz(region: Region | null, setId: string, kind: QuizKind): Quiz {
+/** One round over a set; a new round starts when the set, the kind of question or the scope changes. */
+export function useQuiz(region: Region | null, setId: string, kind: QuizKind, scope: QuizScope): Quiz {
   const regionId = region?.index.region ?? "";
-  const of = `${key(regionId, setId)}/${kind}`;
-  const idsOf = (r: Region | null) => (r ? askable(r, setId).map((f) => f.id) : []);
+  const of = `${key(regionId, setId)}/${kind}/${scope}`;
+  const idsOf = (r: Region | null) => (r ? rangesOf(r, setId, scope).map((f) => f.id) : []);
   const fresh = (ids: string[]): State => {
     const queue = roundOrder(region, ids);
-    return { of, queue, choices: kind === "name" ? choicesFor(region, setId, queue[0]) : [], missed: new Set(), answer: null, asked: 0 };
+    return {
+      of, queue, choices: kind === "name" ? choicesFor(region, setId, scope, queue[0]) : [], missed: new Set(), answer: null, asked: 0,
+    };
   };
   const [ids, setIds] = useState(() => idsOf(region));
   const [state, setState] = useState<State>(() => fresh(ids));
@@ -306,7 +364,7 @@ export function useQuiz(region: Region | null, setId: string, kind: QuizKind): Q
     setIds(next);
     setState(fresh(next));
     setFinished(null);
-  }, [region, setId, kind]); // `of`, idsOf and fresh follow these three
+  }, [region, setId, kind, scope]); // `of`, idsOf and fresh follow these four
 
   // Each answer is stored once, here, not in a state update (React may run those twice).
   useEffect(() => {
@@ -318,8 +376,8 @@ export function useQuiz(region: Region | null, setId: string, kind: QuizKind): Q
   const over = state.of === of && ids.length > 0 && state.queue.length === 0;
   const firstTry = ids.length - state.missed.size;
   useEffect(() => {
-    if (over) setFinished(recordRound(regionId, setId, kind, firstTry, ids.length));
-  }, [over, regionId, setId, kind, firstTry, ids.length]);
+    if (over) setFinished(recordRound(regionId, setId, kind, scope, firstTry, ids.length));
+  }, [over, regionId, setId, kind, scope, firstTry, ids.length]);
 
   const click = useCallback((id: string) => {
     setState((s) => {
@@ -343,10 +401,10 @@ export function useQuiz(region: Region | null, setId: string, kind: QuizKind): Q
       const queue = s.answer.right
         ? rest
         : [...rest.slice(0, ASK_AGAIN_AFTER), target, ...rest.slice(ASK_AGAIN_AFTER)];
-      const choices = kind === "name" ? choicesFor(region, setId, queue[0]) : [];
+      const choices = kind === "name" ? choicesFor(region, setId, scope, queue[0]) : [];
       return { ...s, queue, choices, answer: null };
     });
-  }, [region, setId, kind]);
+  }, [region, setId, kind, scope]);
 
   const restart = useCallback(() => {
     setState(fresh(ids));
@@ -356,6 +414,7 @@ export function useQuiz(region: Region | null, setId: string, kind: QuizKind): Q
   return {
     setId,
     kind,
+    scope,
     size: ids.length,
     target: state.queue[0] ?? null,
     choices: state.choices,

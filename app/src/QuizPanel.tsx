@@ -1,10 +1,18 @@
 import { useEffect, type ReactNode } from "react";
 import { ancestry, displayName, type Feature, type Region } from "./data";
-import { askable, dueSets, memoryOf, MIN_SET, progressOf, type Quiz, type QuizKind } from "./quiz";
+import { askable, dueSets, memoryOf, MIN_SET, progressOf, rangesOf, type Quiz, type QuizKind, type QuizScope } from "./quiz";
 
 const count = (v: number) => v.toLocaleString("en-GB");
 
 const KINDS: [QuizKind, string][] = [["click", "Click the range"], ["name", "Name the range"]];
+const SCOPES: [QuizScope, string][] = [["known", "Best-known only"], ["all", "All ranges"]];
+
+/** Which of a set's ranges a round asks, in words: "all 12", or "the 5 best-known of 12". */
+function scopeText(region: Region, setId: string, scope: QuizScope): string {
+  const all = askable(region, setId).length;
+  const asked = rangesOf(region, setId, scope).length;
+  return asked < all ? `the ${count(asked)} best-known of ${count(all)}` : `all ${count(all)}`;
+}
 
 /** A day as "on 18 Oct", or "tomorrow". */
 function onDay(day: string): string {
@@ -26,8 +34,8 @@ function clickedName(f: Feature | undefined): string {
 
 /** Right-hand panel in quiz mode: the question, then whether the click was right (icon and text,
  * not colour alone: CLAUDE.md), then the round's result. */
-export function QuizPanel({ region, quiz, onKind, onExit }: {
-  region: Region; quiz: Quiz; onKind: (kind: QuizKind) => void; onExit: () => void;
+export function QuizPanel({ region, quiz, onKind, onScope, onExit }: {
+  region: Region; quiz: Quiz; onKind: (kind: QuizKind) => void; onScope: (scope: QuizScope) => void; onExit: () => void;
 }) {
   const set = region.byId.get(quiz.setId);
   const target = quiz.target ? region.byId.get(quiz.target) : undefined;
@@ -70,7 +78,7 @@ export function QuizPanel({ region, quiz, onKind, onExit }: {
         <p className="muted">
           Best round for this set: {count(quiz.finished.best)} of {count(quiz.finished.size)} · rounds played: {count(quiz.finished.rounds)}
         </p>
-        <NextReview region={region} setId={quiz.setId} />
+        <NextReview region={region} setId={quiz.setId} scope={quiz.scope} />
         <div className="quiz-actions">
           <button className="quiz-button primary" onClick={quiz.restart} autoFocus>Play again</button>
           <button className="quiz-button" onClick={onExit}>Back to exploring</button>
@@ -120,11 +128,19 @@ export function QuizPanel({ region, quiz, onKind, onExit }: {
     <aside className="panel quiz">
       <SetCrumbs region={region} setId={quiz.setId} />
       <h1>Quiz</h1>
-      <p className="kind">Sub-ranges of {displayName(set)}</p>
+      <p className="kind">Sub-ranges of {displayName(set)} · {scopeText(region, quiz.setId, quiz.scope)}</p>
       <div className="region-switch two quiz-kinds" role="radiogroup" aria-label="Question">
         {KINDS.map(([k, label]) => (
           <button key={k} role="radio" aria-checked={k === quiz.kind} className={k === quiz.kind ? "option on" : "option"}
             onClick={() => k !== quiz.kind && onKind(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="region-switch two quiz-scopes" role="radiogroup" aria-label="Ranges asked">
+        {SCOPES.map(([k, label]) => (
+          <button key={k} role="radio" aria-checked={k === quiz.scope} className={k === quiz.scope ? "option on" : "option"}
+            onClick={() => k !== quiz.scope && onScope(k)}>
             {label}
           </button>
         ))}
@@ -198,8 +214,8 @@ function NameQuestion({ region, quiz, target }: { region: Region; quiz: Quiz; ta
 }
 
 /** When the set's ranges come back (spaced repetition, ADR 0017 stage 2). */
-function NextReview({ region, setId }: { region: Region; setId: string }) {
-  const m = memoryOf(region, setId);
+function NextReview({ region, setId, scope }: { region: Region; setId: string; scope: QuizScope }) {
+  const m = memoryOf(region, setId, scope);
   if (m.due > 0) return <p className="muted">{count(m.due)} of its ranges are due for review today.</p>;
   if (!m.next) return null;
   return (
@@ -230,41 +246,49 @@ const DUE_SETS = 8;
 
 /** Left-hand column in quiz mode, in place of the list of features (which would give the answers
  * away): which set is asked, larger and smaller sets to switch to, and each one's best round. */
-export function QuizSide({ region, setId, kind, onSet, top }: {
-  region: Region; setId: string; kind: QuizKind; onSet: (id: string) => void; top: ReactNode;
+export function QuizSide({ region, setId, kind, scope, onSet, onScope, top }: {
+  region: Region; setId: string; kind: QuizKind; scope: QuizScope; onSet: (id: string) => void;
+  onScope: (scope: QuizScope) => void; top: ReactNode;
 }) {
   const set = region.byId.get(setId);
   const parent = set?.parent ? region.byId.get(set.parent) : undefined;
   const smaller = askable(region, setId).filter((f) => askable(region, f.id).length >= MIN_SET);
-  // Best rounds are per kind of question (the rows show the kind being asked); ranges due are per
-  // range, whichever kind asked them.
+  // Best rounds are per kind of question and scope (the rows show those being asked); ranges due are
+  // per range, whichever kind asked them, counted among the ranges the scope asks.
   const row = (f: Feature, label: string) => {
-    const p = progressOf(region.index.region, f.id, kind);
-    const due = memoryOf(region, f.id).due;
+    const p = progressOf(region.index.region, f.id, kind, scope);
+    const due = memoryOf(region, f.id, scope).due;
+    const asked = rangesOf(region, f.id, scope).length;
+    const all = askable(region, f.id).length;
     return (
       <li key={f.id}>
         <button className="quiz-set" onClick={() => onSet(f.id)}>
           <span>{label}</span>
           <span className="muted">
-            {askable(region, f.id).length} ranges{p && ` · ${BEST[kind]} ${p.best} of ${p.size}`}{due > 0 && ` · ${due} due`}
+            {asked < all ? `${asked} of ${all}` : all} ranges{p && ` · ${BEST[kind]} ${p.best} of ${p.size}`}{due > 0 && ` · ${due} due`}
           </span>
         </button>
       </li>
     );
   };
   const played = (k: QuizKind) => {
-    const p = set && progressOf(region.index.region, set.id, k);
+    const p = set && progressOf(region.index.region, set.id, k, scope);
     const what = KINDS.find(([kk]) => kk === k)![1];
     return p ? `${what}: best round ${p.best} of ${p.size} · ${p.rounds} played` : `${what}: not played yet`;
   };
-  const memory = memoryOf(region, setId);
-  const due = dueSets(region).filter((d) => d.id !== setId).map((d) => region.byId.get(d.id)!);
+  const memory = memoryOf(region, setId, scope);
+  const due = dueSets(region, scope).filter((d) => d.id !== setId).map((d) => region.byId.get(d.id)!);
+  // "Best-known only" counts only the ranges its rounds ask, so ranges learnt under "All ranges" that are
+  // due would go unseen: they are counted here, with a way back to them.
+  const total = (s: QuizScope) => dueSets(region, s).reduce((n, d) => n + d.due, 0);
+  const hidden = scope === "known" ? total("all") - total("known") : 0;
   return (
     <nav className="tree quiz-side" aria-label="Quiz sets">
       {top}
       <h2>This set</h2>
       <p className="quiz-here">
         Sub-ranges of {set ? displayName(set) : ""}
+        <span className="muted">Asked: {scopeText(region, setId, scope)}</span>
         <span className="muted">{played("click")}</span>
         <span className="muted">{played("name")}</span>
         <span className="muted">
@@ -272,12 +296,18 @@ export function QuizSide({ region, setId, kind, onSet, top }: {
           {memory.fresh > 0 && ` · ${memory.fresh} never asked`}
         </span>
       </p>
+      {(due.length > 0 || hidden > 0) && <h2>Due for review</h2>}
       {due.length > 0 && (
         <>
-          <h2>Due for review</h2>
           <ul>{due.slice(0, DUE_SETS).map((f) => row(f, `Sub-ranges of ${displayName(f)}`))}</ul>
           {due.length > DUE_SETS && <p className="muted quiz-more">and {count(due.length - DUE_SETS)} more sets</p>}
         </>
+      )}
+      {hidden > 0 && (
+        <p className="muted quiz-more">
+          {count(hidden)} less-known {hidden === 1 ? "range is" : "ranges are"} due on this map, not asked in
+          best-known rounds. <button className="link" onClick={() => onScope("all")}>Switch to all ranges</button>
+        </p>
       )}
       {parent?.in_region && askable(region, parent.id).length >= MIN_SET && (
         <>

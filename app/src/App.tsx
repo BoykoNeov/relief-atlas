@@ -4,7 +4,7 @@ import { REGIONS, storedRegion, storeRegion, type RegionId } from "./region";
 import { MapView } from "./MapView";
 import { Panel } from "./Panel";
 import { QuizPanel, QuizSide } from "./QuizPanel";
-import { storedKind, storeKind, useQuiz, type QuizKind } from "./quiz";
+import { storedKind, storeKind, storedScope, storeScope, useQuiz, type QuizKind, type QuizScope } from "./quiz";
 import { Tree } from "./Tree";
 
 type Mode = "explore" | "quiz";
@@ -40,7 +40,8 @@ export function App() {
   const [mode, setMode] = useState<Mode>("explore");
   const [quizSet, setQuizSet] = useState("");
   const [quizKind, setQuizKind] = useState<QuizKind>(storedKind); // stage 2: or "Name the highlighted range"
-  const quiz = useQuiz(region, quizSet, quizKind);
+  const [quizScope, setQuizScope] = useState<QuizScope>(storedScope); // stage 3: or the best-known only
+  const quiz = useQuiz(region, quizSet, quizKind, quizScope);
 
   useEffect(() => {
     // Only the latest load counts (StrictMode runs this effect twice in dev; a second switch may
@@ -70,6 +71,11 @@ export function App() {
   const switchKind = useCallback((kind: QuizKind) => {
     storeKind(kind);
     setQuizKind(kind); // a new round starts (useQuiz)
+  }, []);
+
+  const switchScope = useCallback((scope: QuizScope) => {
+    storeScope(scope);
+    setQuizScope(scope); // a new round starts (useQuiz)
   }, []);
 
   const switchZoom = useCallback((on: boolean) => {
@@ -129,10 +135,10 @@ export function App() {
     const ask = quiz.kind === "name" ? quiz.target : null;
     return (
       <div className="app">
-        <QuizSide region={region} setId={quizSet} kind={quizKind} onSet={setQuizSet} top={top} />
+        <QuizSide region={region} setId={quizSet} kind={quizKind} scope={quizScope} onSet={setQuizSet} onScope={switchScope} top={top} />
         <MapView region={region} current={quizSet} selected={quizSet} colour={false} zoom={zoom} onPick={quiz.click}
           quiz={{ right: a ? quiz.target : null, wrong, ask }} />
-        <QuizPanel region={region} quiz={quiz} onKind={switchKind} onExit={() => switchMode("explore")} />
+        <QuizPanel region={region} quiz={quiz} onKind={switchKind} onScope={switchScope} onExit={() => switchMode("explore")} />
       </div>
     );
   }

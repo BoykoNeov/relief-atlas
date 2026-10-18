@@ -44,6 +44,12 @@ export interface Feature {
   /** Map fill colour, label point and, for an elongated range, the middle line its name follows
    * (pipeline/features/display.py); only for ranges in the region. */
   display?: { fill: string; label: [number, number] | null; line: [number, number][] | null };
+  /** How well known the range is (pipeline/features/range_tiers.py; ADR 0017, stage 2): its item's
+   * Wikipedias other than Cebuano, log2 of the count it is ranked by, and its tier (1 a school atlas
+   * would label, 3 specialist). Only for ranges the quiz can ask, else null. */
+  wikipedias: number | null;
+  importance: number | null;
+  tier: 1 | 2 | 3 | null;
 }
 
 export interface RegionIndex {
@@ -479,9 +485,28 @@ function geometryCap(g: Geometry): Cap {
 }
 
 /** A cap holding several caps. */
-function mergeCaps(caps: Cap[]): Cap {
+export function mergeCaps(caps: Cap[]): Cap {
   const { center } = capOfPoints(caps.map((c) => c.center));
   return { center, radius: Math.max(...caps.map((c) => arc(center, c.center) + c.radius)) };
+}
+
+/** `n` points evenly round a cap's edge (and its centre, first): where a cap's extent is to be seen in a
+ * view, as the corners of a longitude-latitude box are meaningless round the pole. */
+export function capPoints(cap: Cap, n = 12): [number, number][] {
+  const c = toVec(cap.center);
+  // Two unit vectors at right angles to the centre and to each other.
+  const ref: Vec = Math.abs(c[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+  const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = (a: Vec): Vec => a.map((v) => v / Math.hypot(...a)) as Vec;
+  const e1 = unit(cross(c, ref));
+  const e2 = cross(c, e1);
+  const r = Math.min(cap.radius, 179) * RAD;
+  const points: [number, number][] = [cap.center];
+  for (let i = 0; i < n; i++) {
+    const t = (2 * Math.PI * i) / n;
+    points.push(toLonLat(c.map((v, k) => v * Math.cos(r) + (e1[k] * Math.cos(t) + e2[k] * Math.sin(t)) * Math.sin(r)) as Vec));
+  }
+  return points;
 }
 
 /** Chain from the top ancestor down to `id`. */

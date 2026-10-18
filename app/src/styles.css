@@ -524,6 +524,11 @@ h2 {
   margin: 12px 0 0;
 }
 
+/* Stage 3: all of a set's ranges, or the best-known only. */
+.quiz-scopes {
+  margin: 6px 0 0;
+}
+
 .quiz-choices {
   display: flex;
   flex-direction: column;
