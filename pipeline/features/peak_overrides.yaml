@@ -19714,6 +19714,15 @@ same_peak:
       Montaña del Cuervo, the volcano on Lanzarote (Wikidata: "mountain on Lanzarote in the Canary
       Islands"; Spanish, French and Swedish articles), and GeoNames' Volcán El Cuervo, a volcano
       record 219 m from the item's point (Copernicus GLO-30: one cone, 379 m within 400 m of both).
+  # North America, owner's decisions (2026-10-18)
+  - keys: [geonames:5345290, wikidata:Q49027189, wikidata:Q121069182, wikidata:Q121069144, wikidata:Q121069204, wikidata:Q121069235, wikidata:Q120731257, wikidata:Q121069293, wikidata:Q121069320, wikidata:Q121069422, wikidata:Q121069443, wikidata:Q121069464, wikidata:Q121069480]
+    why: >-
+      Echo Peaks (Yosemite, Cathedral Range): GeoNames' Echo Peaks (3,275 m) with its item (no height), and
+      eleven Wikidata items "Echo Peak #0" to "#9" (with "#2.5"), the group's numbered pinnacles, all within
+      260 m of #0 and GeoNames' point 145 m from it. The name rule, which ignores numbers, joined the eleven
+      into one peak named "Echo Peak #3", beside GeoNames' Echo Peaks. One peak, "Echo Peaks", drawn at #0
+      (3,367 m, the highest), as a plural group record is kept with its main summit (ADR 0011, stage 10);
+      owner's decision (2026-10-18). The name is the GeoNames record's item's label (the most sitelinks).
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
@@ -21406,6 +21415,873 @@ not_a_peak:
     why: >-
       Hanson Formation, a geological formation (English Wikipedia; also classed a mountain), at a point 3.8
       km from Mount Kirkpatrick.
+  # North America, owner's decisions (2026-10-18): "... Hills" records with a stated height, drawn
+  # as peaks, that name a group of hills filed at one point, dropped by stage 8's range rule (ADR
+  # 0014). US GeoNames records (from GNIS): the stated height is mostly the ground model's at the
+  # point (ADR 0014, stage 13), so only the ground shows what the point is. Copernicus GLO-30 read
+  # around each point: the highest ground within 300 m, and the tops within 2.5 km (cells highest
+  # in a 600 m square, 25 m above the lowest ground within 450 m). Kept: Old Man of the Hills, one
+  # summit (English Wikipedia). Each record's Wikidata item (bot-made from GeoNames) goes with it.
+  - key: geonames:4780448
+    why: >-
+      Prospect Hills (Virginia, 79.30 W, 37.83 N, 464 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 479 m top; other tops within 2.5 km: 576 m at 1.8 km, 532 m at 1.9 km, 527 m
+      at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49064240
+    why: >-
+      Prospect Hills' item (geonames:4780448); dropped with its record.
+  - key: geonames:4781635
+    why: >-
+      Rich Hills (Virginia, 79.56 W, 38.41 N, 1,000 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,002 m; 1,017 m 291 m away); other tops within 2.5 km: 1,225 m at
+      2.3 km, 1,019 m at 0.3 km, 995 m at 0.8 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49068411
+    why: >-
+      Rich Hills' item (geonames:4781635); dropped with its record.
+  - key: geonames:4784970
+    why: >-
+      Seybert Hills (Virginia, 79.54 W, 38.43 N, 967 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 983 m top; other tops within 2.5 km: 1,029 m at 1.8 km, 1,003 m at 0.9 km, 995
+      m at 1.7 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49072454
+    why: >-
+      Seybert Hills' item (geonames:4784970); dropped with its record.
+  - key: geonames:4799503
+    why: >-
+      Bland Hills (79.41 W, 38.71 N, 878 m), a group of hills filed at one point. Copernicus GLO-30: the point
+      is not on a top (886 m; 978 m 295 m away); other tops within 2.5 km: 1,246 m at 1.2 km, 1,135 m at 1.3
+      km, 1,130 m at 1.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q31505747
+    why: >-
+      Bland Hills' item (geonames:4799503); dropped with its record.
+  - key: geonames:4800679
+    why: >-
+      Buffalo Hills (79.34 W, 38.70 N, 732 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 745 m top; other tops within 2.5 km: 950 m at 2.5 km, 897 m at 1.3 km, 871 m at 1.4 km.
+      Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q31516219
+    why: >-
+      Buffalo Hills' item (geonames:4800679); dropped with its record.
+  - key: geonames:4827585
+    why: >-
+      Wolf Hills (Virginia, 80.31 W, 37.62 N, 916 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 923 m top; other tops within 2.5 km: 973 m at 1.5 km, 972 m at 1.5 km, 969 m at 1.9
+      km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q31591834
+    why: >-
+      Wolf Hills' item (geonames:4827585); dropped with its record.
+  - key: geonames:5109587
+    why: >-
+      Blue Hills (New York, 74.17 W, 43.55 N, 877 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (870 m; 894 m 129 m away); other tops within 2.5 km: 899 m at 0.6 km, 895 m at
+      0.5 km, 777 m at 2.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q34805747
+    why: >-
+      Blue Hills' item (geonames:5109587); dropped with its record.
+  - key: geonames:5130765
+    why: >-
+      Peaked Hills (73.79 W, 43.91 N, 593 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (605 m; 670 m 286 m away); other tops within 2.5 km: 1,130 m at 2.2 km, 724 m at
+      0.5 km, 697 m at 0.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q34829231
+    why: >-
+      Peaked Hills' item (geonames:5130765); dropped with its record.
+  - key: geonames:5140033
+    why: >-
+      Sturges Hills (74.50 W, 43.71 N, 750 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (752 m; 808 m 286 m away); other tops within 2.5 km: 986 m at 2.0 km, 908 m at 2.4
+      km, 865 m at 2.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q34838688
+    why: >-
+      Sturges Hills' item (geonames:5140033); dropped with its record.
+  - key: geonames:5284506
+    why: >-
+      Blue Hills (Arizona, 111.17 W, 33.85 N, 1,276 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,280 m; 1,348 m 294 m away); other tops within 2.5 km: 1,690 m at
+      1.9 km, 1,378 m at 0.4 km, 1,289 m at 0.5 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49014368
+    why: >-
+      Blue Hills' item (geonames:5284506); dropped with its record.
+  - key: geonames:5285275
+    why: >-
+      Black Hills (109.32 W, 32.86 N, 1,506 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 1,509 m top; other tops within 2.5 km: 1,719 m at 1.1 km, 1,700 m at 1.3 km, 1,631 m at
+      2.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5285287
+    why: >-
+      Black Hills (Arizona, 111.94 W, 34.55 N, 1,387 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,398 m; 1,547 m 295 m away); other tops within 2.5 km: 1,647 m at
+      0.8 km, 1,628 m at 1.0 km, 1,610 m at 1.7 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49013433
+    why: >-
+      Black Hills' item (geonames:5285287); dropped with its record.
+  - key: geonames:5285307
+    why: >-
+      Black Hills (Arizona, 109.95 W, 33.07 N, 1,106 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,107 m top; other tops within 2.5 km: 1,150 m at 1.4 km, 1,124 m at 1.0 km,
+      1,105 m at 1.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49013421
+    why: >-
+      Black Hills' item (geonames:5285307); dropped with its record.
+  - key: geonames:5287364
+    why: >-
+      Buckskin Hills (Arizona, 111.63 W, 34.46 N, 1,821 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,824 m top; other tops within 2.5 km: 1,913 m at 2.3 km, 1,878 m at 2.3 km,
+      1,865 m at 1.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49016354
+    why: >-
+      Buckskin Hills' item (geonames:5287364); dropped with its record.
+  - key: geonames:5289895
+    why: >-
+      Cimarron Hills (Arizona, 111.66 W, 34.42 N, 1,401 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,399 m; 1,561 m 255 m away); other tops within 2.5 km: 1,705 m at
+      1.9 km, 1,694 m at 2.1 km, 1,672 m at 1.6 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49020652
+    why: >-
+      Cimarron Hills' item (geonames:5289895); dropped with its record.
+  - key: geonames:5289901
+    why: >-
+      Cinder Hills (Arizona, 111.44 W, 35.34 N, 2,097 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (2,096 m; 2,195 m 294 m away); other tops within 2.5 km: 2,436 m at
+      1.1 km, 2,397 m at 1.9 km, 2,285 m at 1.3 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49020703
+    why: >-
+      Cinder Hills' item (geonames:5289901); dropped with its record.
+  - key: geonames:5293294
+    why: >-
+      Dry Lake Hills (Arizona, 111.64 W, 35.27 N, 2,540 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (2,535 m; 2,576 m 292 m away); other tops within 2.5 km: 2,687 m at
+      1.6 km, 2,679 m at 2.2 km, 2,664 m at 1.0 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49025921
+    why: >-
+      Dry Lake Hills' item (geonames:5293294); dropped with its record.
+  - key: geonames:5295789
+    why: >-
+      Gerald Hills (Arizona, 110.89 W, 33.49 N, 1,198 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,206 m; 1,207 m 288 m away); other tops within 2.5 km: 1,294 m at
+      1.3 km, 1,288 m at 0.8 km, 1,262 m at 2.5 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49031308
+    why: >-
+      Gerald Hills' item (geonames:5295789); dropped with its record.
+  - key: geonames:5296017
+    why: >-
+      Globe Hills (Arizona, 110.78 W, 33.47 N, 1,415 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,414 m top; other tops within 2.5 km: 1,555 m at 1.8 km, 1,543 m at 0.8 km,
+      1,446 m at 2.2 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49031688
+    why: >-
+      Globe Hills' item (geonames:5296017); dropped with its record.
+  - key: geonames:5296926
+    why: >-
+      Grosvenor Hills (Arizona, 110.90 W, 31.58 N, 1,600 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,612 m top; other tops within 2.5 km: 1,641 m at 1.8 km, 1,600 m at 2.4 km,
+      1,590 m at 1.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49034069
+    why: >-
+      Grosvenor Hills' item (geonames:5296926); dropped with its record.
+  - key: geonames:5298225
+    why: >-
+      Hochderffer Hills (Arizona, 111.76 W, 35.38 N, 2,784 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (2,780 m; 2,799 m 296 m away); other tops within 2.5 km: 2,802 m at
+      0.3 km, 2,739 m at 1.5 km, 2,705 m at 0.7 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49036632
+    why: >-
+      Hochderffer Hills' item (geonames:5298225); dropped with its record.
+  - key: geonames:5300055
+    why: >-
+      Johnny Lyon Hills (110.23 W, 32.14 N, 1,747 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,743 m top; other tops within 2.5 km: 1,721 m at 2.4 km, 1,594 m at 1.4 km, 1,577 m
+      at 2.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5301919
+    why: >-
+      Limestone Hills (Arizona, 111.62 W, 34.24 N, 1,516 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,520 m top; other tops within 2.5 km: 1,593 m at 2.2 km, 1,543 m at 2.1 km,
+      1,505 m at 0.8 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49044301
+    why: >-
+      Limestone Hills' item (geonames:5301919); dropped with its record.
+  - key: geonames:5304984
+    why: >-
+      Million Hills (Arizona, 114.05 W, 36.25 N, 623 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (628 m; 660 m 294 m away); other tops within 2.5 km: 888 m at 2.5 km,
+      867 m at 1.5 km, 849 m at 1.2 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49050347
+    why: >-
+      Million Hills' item (geonames:5304984); dropped with its record.
+  - key: geonames:5306059
+    why: >-
+      Mustang Hills (Arizona, 111.84 W, 34.21 N, 1,208 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,202 m; 1,252 m 192 m away); other tops within 2.5 km: 1,296 m at
+      1.7 km, 1,265 m at 0.7 km, 1,223 m at 2.0 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49056017
+    why: >-
+      Mustang Hills' item (geonames:5306059); dropped with its record.
+  - key: geonames:5306113
+    why: >-
+      Naco Hills (109.98 W, 31.40 N, 1,748 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (1,726 m; 1,764 m 49 m away); other tops within 2.5 km: 1,729 m at 0.8 km, 1,698 m
+      at 1.4 km, 1,686 m at 2.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5308552
+    why: >-
+      Petal Hills (111.64 W, 36.69 N, 1,490 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (1,487 m; 1,531 m 284 m away); other tops within 2.5 km: 2,009 m at 1.5 km, 1,929
+      m at 1.9 km, 1,928 m at 1.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49060790
+    why: >-
+      Petal Hills' item (geonames:5308552); dropped with its record.
+  - key: geonames:5310743
+    why: >-
+      Red Hills (Arizona, 111.26 W, 34.15 N, 1,244 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (1,246 m; 1,278 m 169 m away); other tops within 2.5 km: 1,449 m at 2.3 km,
+      1,433 m at 1.9 km, 1,370 m at 2.2 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49067467
+    why: >-
+      Red Hills' item (geonames:5310743); dropped with its record.
+  - key: geonames:5310744
+    why: >-
+      Red Hills (Arizona, 109.93 W, 33.11 N, 1,479 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (1,468 m; 1,510 m 198 m away); other tops within 2.5 km: 1,644 m at 2.1 km,
+      1,508 m at 0.4 km, 1,502 m at 1.6 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49067469
+    why: >-
+      Red Hills' item (geonames:5310744); dropped with its record.
+  - key: geonames:5310745
+    why: >-
+      Red Hills (Arizona, 109.15 W, 33.68 N, 2,247 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (2,247 m; 2,300 m 261 m away); other tops within 2.5 km: 2,463 m at 2.2 km,
+      2,371 m at 1.2 km, 2,365 m at 2.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49067471
+    why: >-
+      Red Hills' item (geonames:5310745); dropped with its record.
+  - key: geonames:5310747
+    why: >-
+      Red Hills (Arizona, 111.38 W, 33.47 N, 824 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (826 m; 843 m 47 m away); other tops within 2.5 km: 1,284 m at 2.1 km, 1,022 m
+      at 2.2 km, 928 m at 1.8 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49067473
+    why: >-
+      Red Hills' item (geonames:5310747); dropped with its record.
+  - key: geonames:5310749
+    why: >-
+      Red Hills (111.18 W, 32.25 N, 942 m), a group of hills filed at one point. Copernicus GLO-30: the point
+      is on a 957 m top; other tops within 2.5 km: 1,216 m at 1.6 km, 1,143 m at 1.4 km, 1,075 m at 1.8 km.
+      Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49067475
+    why: >-
+      Red Hills' item (geonames:5310749); dropped with its record.
+  - key: geonames:5310750
+    why: >-
+      Red Hills (Arizona, 111.00 W, 33.20 N, 775 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (781 m; 851 m 292 m away); other tops within 2.5 km: 1,360 m at 2.2 km, 877 m
+      at 0.9 km, 795 m at 2.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49067476
+    why: >-
+      Red Hills' item (geonames:5310750); dropped with its record.
+  - key: geonames:5310751
+    why: >-
+      Red Hills (Arizona, 111.64 W, 34.15 N, 1,236 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (1,229 m; 1,376 m 283 m away); other tops within 2.5 km: 1,602 m at 2.1 km,
+      1,498 m at 1.0 km, 1,497 m at 1.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49067478
+    why: >-
+      Red Hills' item (geonames:5310751); dropped with its record.
+  - key: geonames:5320629
+    why: >-
+      White Horse Hills (Arizona, 111.70 W, 35.39 N, 2,760 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,762 m top; other tops within 2.5 km: 2,751 m at 0.6 km, 2,693 m at 1.2 km,
+      2,594 m at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49089312
+    why: >-
+      White Horse Hills' item (geonames:5320629); dropped with its record.
+  - key: geonames:5322905
+    why: >-
+      Alcalde Hills (120.44 W, 36.17 N, 478 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (479 m; 531 m 207 m away); other tops within 2.5 km: 609 m at 1.7 km, 597 m at 2.0
+      km, 583 m at 1.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q35723874
+    why: >-
+      Alcalde Hills' item (geonames:5322905); dropped with its record.
+  - key: geonames:5337475
+    why: >-
+      Cigarette Hills (116.50 W, 33.08 N, 854 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (849 m; 888 m 207 m away); other tops within 2.5 km: 888 m at 0.5 km, 841 m at 1.9
+      km, 818 m at 1.8 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q35734755
+    why: >-
+      Cigarette Hills' item (geonames:5337475); dropped with its record.
+  - key: geonames:5337489
+    why: >-
+      Cigarette Hills (116.51 W, 33.10 N, 842 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 841 m top; other tops within 2.5 km: 888 m at 2.0 km, 888 m at 2.4 km, 818 m at 1.2 km.
+      Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q35734762
+    why: >-
+      Cigarette Hills' item (geonames:5337489); dropped with its record.
+  - key: geonames:5368539
+    why: >-
+      Los Machos Hills (120.15 W, 35.18 N, 659 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 660 m top; other tops within 2.5 km: 753 m at 1.2 km, 731 m at 2.0 km, 730 m at 1.6 km.
+      Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49046862
+    why: >-
+      Los Machos Hills' item (geonames:5368539); dropped with its record.
+  - key: geonames:5393317
+    why: >-
+      Santa Rosa Hills (California, 120.28 W, 34.57 N, 488 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (476 m; 524 m 226 m away); other tops within 2.5 km: 546 m at 1.1 km,
+      539 m at 0.4 km, 535 m at 2.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49071386
+    why: >-
+      Santa Rosa Hills' item (geonames:5393317); dropped with its record.
+  - key: geonames:5425726
+    why: >-
+      Huckleberry Hills (Colorado, 104.97 W, 37.94 N, 2,321 m), a group of hills filed at one point.
+      Copernicus GLO-30: the point is on a 2,328 m top; other tops within 2.5 km: 2,870 m at 2.4 km, 2,558 m
+      at 2.5 km, 2,335 m at 1.2 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49037783
+    why: >-
+      Huckleberry Hills' item (geonames:5425726); dropped with its record.
+  - key: geonames:5430555
+    why: >-
+      McIntyre Hills (Colorado, 105.46 W, 38.44 N, 2,458 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,463 m top; other tops within 2.5 km: 2,510 m at 1.7 km, 2,439 m at 1.0 km,
+      2,425 m at 1.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49048858
+    why: >-
+      McIntyre Hills' item (geonames:5430555); dropped with its record.
+  - key: geonames:5435780
+    why: >-
+      Rampart Hills (Colorado, 108.20 W, 37.43 N, 2,869 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,878 m top; other tops within 2.5 km: 2,869 m at 0.7 km, 2,837 m at 1.0 km.
+      Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49066515
+    why: >-
+      Rampart Hills' item (geonames:5435780); dropped with its record.
+  - key: geonames:5444576
+    why: >-
+      Winter Hills (Colorado, 106.90 W, 37.17 N, 2,562 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,565 m top; other tops within 2.5 km: 2,564 m at 1.7 km, 2,553 m at 1.9 km,
+      2,527 m at 0.9 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49090607
+    why: >-
+      Winter Hills' item (geonames:5444576); dropped with its record.
+  - key: geonames:5458116
+    why: >-
+      Blue Hills (107.59 W, 33.43 N, 2,306 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 2,310 m top; other tops within 2.5 km: 2,516 m at 2.2 km, 2,512 m at 2.4 km, 2,461 m at
+      2.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5472624
+    why: >-
+      Indian Hills (New Mexico, 107.15 W, 33.80 N, 1,773 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,773 m; 1,875 m 296 m away); other tops within 2.5 km: 2,223 m at
+      1.5 km, 2,215 m at 2.3 km, 2,206 m at 1.5 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49038589
+    why: >-
+      Indian Hills' item (geonames:5472624); dropped with its record.
+  - key: geonames:5491588
+    why: >-
+      Sim Yaten Hills (107.53 W, 33.69 N, 2,521 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 2,524 m top; other tops within 2.5 km: 2,551 m at 0.9 km, 2,525 m at 2.3 km, 2,501 m
+      at 1.9 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5494425
+    why: >-
+      Three Little Hills (107.58 W, 32.09 N, 1,534 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,506 m top; other tops within 2.5 km: 1,642 m at 1.6 km, 1,611 m at 1.3 km, 1,552 m
+      at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5495645
+    why: >-
+      Twin Hills (New Mexico, 107.12 W, 32.56 N, 1,611 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,605 m; 1,621 m 169 m away); other tops within 2.5 km: 1,793 m at
+      2.3 km, 1,772 m at 1.2 km, 1,698 m at 1.3 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49085999
+    why: >-
+      Twin Hills' item (geonames:5495645); dropped with its record.
+  - key: geonames:5501072
+    why: >-
+      C P Hills (Nevada, 116.08 W, 36.93 N, 1,532 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (1,518 m; 1,541 m 95 m away); other tops within 2.5 km: 1,624 m at 1.4 km,
+      1,622 m at 1.9 km, 1,619 m at 2.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49017432
+    why: >-
+      C P Hills' item (geonames:5501072); dropped with its record.
+  - key: geonames:5501124
+    why: >-
+      Calico Hills (Nevada, 115.44 W, 36.17 N, 1,505 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,501 m top; other tops within 2.5 km: 1,904 m at 1.7 km, 1,647 m at 2.0 km,
+      1,506 m at 0.9 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q44716577
+    why: >-
+      Calico Hills' item (geonames:5501124); dropped with its record.
+  - key: geonames:5501126
+    why: >-
+      Calico Hills (Nevada, 116.50 W, 36.87 N, 1,347 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,345 m; 1,381 m 291 m away); other tops within 2.5 km: 1,410 m at
+      1.8 km, 1,374 m at 0.9 km, 1,239 m at 2.3 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49017639
+    why: >-
+      Calico Hills' item (geonames:5501126); dropped with its record.
+  - key: geonames:5501585
+    why: >-
+      Chalk Hills (119.56 W, 39.39 N, 1,831 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 1,830 m top; other tops within 2.5 km: 2,065 m at 1.5 km, 2,049 m at 2.3 km, 1,928 m at
+      2.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5502131
+    why: >-
+      Confusion Hills (Nevada, 116.16 W, 38.72 N, 1,984 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,975 m; 1,998 m 293 m away); other tops within 2.5 km: 2,064 m at
+      1.7 km, 2,060 m at 2.3 km, 2,056 m at 2.4 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49021709
+    why: >-
+      Confusion Hills' item (geonames:5502131); dropped with its record.
+  - key: geonames:5502644
+    why: >-
+      Dacite Hills (116.79 W, 37.67 N, 1,992 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 2,005 m top; other tops within 2.5 km: 2,125 m at 1.8 km, 2,116 m at 2.3 km, 2,099 m at
+      1.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5503535
+    why: >-
+      Echo Hills (Nevada, 114.51 W, 36.25 N, 840 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (849 m; 906 m 95 m away); other tops within 2.5 km: 1,066 m at 2.0 km, 1,061 m
+      at 2.4 km, 887 m at 0.6 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49027162
+    why: >-
+      Echo Hills' item (geonames:5503535); dropped with its record.
+  - key: geonames:5504929
+    why: >-
+      Granite Hills (Nevada, 119.95 W, 39.66 N, 1,799 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,803 m top; other tops within 2.5 km: 1,832 m at 1.2 km, 1,751 m at 0.7 km,
+      1,714 m at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49032709
+    why: >-
+      Granite Hills' item (geonames:5504929); dropped with its record.
+  - key: geonames:5505365
+    why: >-
+      Heart Hills (Nevada, 116.11 W, 38.62 N, 2,029 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (2,024 m; 2,035 m 299 m away); other tops within 2.5 km: 2,178 m at
+      1.1 km, 2,060 m at 1.6 km, 2,039 m at 0.3 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49035761
+    why: >-
+      Heart Hills' item (geonames:5505365); dropped with its record.
+  - key: geonames:5513016
+    why: >-
+      Steamboat Hills (Nevada, 119.79 W, 39.37 N, 1,875 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,881 m top; other tops within 2.5 km: 1,770 m at 1.8 km, 1,691 m at 2.5 km,
+      1,641 m at 2.3 km. The point is on the highest top for 1.8 km around; no source describes one hill, and
+      the Steamboat Hills south of Reno spread beyond it. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49077806
+    why: >-
+      Steamboat Hills' item (geonames:5513016); dropped with its record.
+  - key: geonames:5534089
+    why: >-
+      Wolf Camp Hills (Texas, 103.12 W, 30.35 N, 1,476 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,485 m; 1,537 m 114 m away); other tops within 2.5 km: 1,761 m at
+      2.5 km, 1,541 m at 2.3 km, 1,508 m at 0.7 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q31591580
+    why: >-
+      Wolf Camp Hills' item (geonames:5534089); dropped with its record.
+  - key: geonames:5535371
+    why: >-
+      Black Hills (Utah, 113.75 W, 37.50 N, 1,960 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,957 m top; other tops within 2.5 km: 2,059 m at 2.1 km, 2,019 m at 1.0 km, 2,008 m
+      at 1.2 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49013459
+    why: >-
+      Black Hills' item (geonames:5535371); dropped with its record.
+  - key: geonames:5536189
+    why: >-
+      Burning Hills (Utah, 111.37 W, 37.26 N, 1,694 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,694 m top; other tops within 2.5 km: 1,770 m at 2.0 km, 1,742 m at 1.3 km,
+      1,741 m at 1.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49016898
+    why: >-
+      Burning Hills' item (geonames:5536189); dropped with its record.
+  - key: geonames:5536655
+    why: >-
+      Cedar Hills (Utah, 111.49 W, 39.65 N, 1,996 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (2,005 m; 2,053 m 297 m away); other tops within 2.5 km: 2,252 m at 2.5 km,
+      2,251 m at 2.4 km, 2,091 m at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49018949
+    why: >-
+      Cedar Hills' item (geonames:5536655); dropped with its record.
+  - key: geonames:5537016
+    why: >-
+      Clay Hills (Utah, 110.38 W, 37.34 N, 1,787 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (1,727 m; 1,786 m 82 m away); other tops within 2.5 km: 1,820 m at 1.5 km,
+      1,809 m at 1.7 km, 1,761 m at 1.7 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49020915
+    why: >-
+      Clay Hills' item (geonames:5537016); dropped with its record.
+  - key: geonames:5539889
+    why: >-
+      Gray Hills (Utah, 113.49 W, 38.68 N, 1,870 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,877 m top; other tops within 2.5 km: 1,993 m at 1.4 km, 1,916 m at 2.4 km, 1,890 m
+      at 2.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49033236
+    why: >-
+      Gray Hills' item (geonames:5539889); dropped with its record.
+  - key: geonames:5545417
+    why: >-
+      Rainbow Hills (Utah, 111.94 W, 38.79 N, 1,977 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,985 m top; other tops within 2.5 km: 2,050 m at 1.7 km, 1,986 m at 1.9 km,
+      1,943 m at 2.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49066433
+    why: >-
+      Rainbow Hills' item (geonames:5545417); dropped with its record.
+  - key: geonames:5545542
+    why: >-
+      Red Hills (112.84 W, 38.01 N, 2,036 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (2,048 m; 2,094 m 298 m away); other tops within 2.5 km: 2,205 m at 2.5 km, 2,162
+      m at 1.8 km, 2,155 m at 0.6 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5547287
+    why: >-
+      South Hills (Utah, 112.67 W, 38.17 N, 2,196 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (2,199 m; 2,239 m 298 m away); other tops within 2.5 km: 2,354 m at 2.2 km,
+      2,319 m at 2.1 km, 2,304 m at 1.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49075843
+    why: >-
+      South Hills' item (geonames:5547287); dropped with its record.
+  - key: geonames:5547950
+    why: >-
+      Sweet Alice Hills (Utah, 109.90 W, 37.87 N, 2,552 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,547 m top; other tops within 2.5 km: 2,593 m at 1.1 km, 2,536 m at 0.4 km,
+      2,520 m at 1.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49080480
+    why: >-
+      Sweet Alice Hills' item (geonames:5547950); dropped with its record.
+  - key: geonames:5547969
+    why: >-
+      Swett Hills (Utah, 113.29 W, 37.66 N, 2,081 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 2,085 m top; other tops within 2.5 km: 2,143 m at 1.6 km, 2,098 m at 2.4 km, 1,872 m
+      at 2.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49080511
+    why: >-
+      Swett Hills' item (geonames:5547969); dropped with its record.
+  - key: geonames:5548006
+    why: >-
+      Tables of the Sun Hills (110.10 W, 37.54 N, 2,113 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (2,095 m; 2,230 m 288 m away); other tops within 2.5 km: 2,253 m at
+      1.1 km, 2,243 m at 0.4 km, 2,053 m at 2.5 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: geonames:5548833
+    why: >-
+      Twin Hills (Utah, 112.20 W, 37.46 N, 2,394 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 2,392 m top; other tops within 2.5 km: 2,445 m at 1.6 km, 2,411 m at 2.3 km, 2,408 m
+      at 2.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49086008
+    why: >-
+      Twin Hills' item (geonames:5548833); dropped with its record.
+  - key: geonames:5549530
+    why: >-
+      White Hills (Utah, 112.16 W, 38.48 N, 2,348 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (2,335 m; 2,400 m 240 m away); other tops within 2.5 km: 2,473 m at 0.5 km,
+      2,439 m at 1.7 km, 2,365 m at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49089301
+    why: >-
+      White Hills' item (geonames:5549530); dropped with its record.
+  - key: geonames:5608832
+    why: >-
+      Statue Hills (Idaho, 116.87 W, 43.09 N, 1,806 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,815 m; 1,889 m 280 m away); other tops within 2.5 km: 2,229 m at
+      2.4 km, 2,207 m at 2.4 km, 2,156 m at 1.3 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49077772
+    why: >-
+      Statue Hills' item (geonames:5608832); dropped with its record.
+  - key: geonames:5638317
+    why: >-
+      Bald Hills (Montana, 111.13 W, 46.97 N, 1,855 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,851 m top; other tops within 2.5 km: 2,112 m at 2.3 km, 2,069 m at 1.3 km,
+      1,762 m at 0.9 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49009836
+    why: >-
+      Bald Hills' item (geonames:5638317); dropped with its record.
+  - key: geonames:5639481
+    why: >-
+      Belton Hills (113.93 W, 48.52 N, 1,906 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is not on a top (1,918 m; 1,930 m 154 m away); other tops within 2.5 km: 1,905 m at 1.2 km, 1,882
+      m at 0.7 km, 1,847 m at 1.8 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5640908
+    why: >-
+      Blacktail Hills (113.40 W, 48.31 N, 1,834 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (1,832 m; 1,838 m 293 m away); other tops within 2.5 km: 1,858 m at 0.8 km,
+      1,851 m at 0.4 km, 1,774 m at 2.2 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49014115
+    why: >-
+      Blacktail Hills' item (geonames:5640908); dropped with its record.
+  - key: geonames:5655124
+    why: >-
+      Grassy Hills (Montana, 112.67 W, 47.27 N, 2,015 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,021 m top; other tops within 2.5 km: 2,219 m at 2.5 km, 2,113 m at 2.2 km,
+      1,905 m at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49033069
+    why: >-
+      Grassy Hills' item (geonames:5655124); dropped with its record.
+  - key: geonames:5659162
+    why: >-
+      Ironrod Hills (Montana, 112.34 W, 45.67 N, 1,800 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,795 m; 1,845 m 294 m away); other tops within 2.5 km: 2,020 m at
+      1.9 km, 2,017 m at 2.3 km, 2,003 m at 0.9 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49039163
+    why: >-
+      Ironrod Hills' item (geonames:5659162); dropped with its record.
+  - key: geonames:5662925
+    why: >-
+      Little Red Hills (Montana, 113.14 W, 47.10 N, 1,558 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,565 m top; other tops within 2.5 km: 1,615 m at 0.9 km, 1,611 m at 0.9 km,
+      1,551 m at 2.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49045431
+    why: >-
+      Little Red Hills' item (geonames:5662925); dropped with its record.
+  - key: geonames:5663290
+    why: >-
+      London Hills (Montana, 111.86 W, 45.80 N, 1,839 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,856 m; 1,884 m 282 m away); other tops within 2.5 km: 1,912 m at
+      0.8 km, 1,880 m at 1.4 km, 1,873 m at 0.6 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49045990
+    why: >-
+      London Hills' item (geonames:5663290); dropped with its record.
+  - key: geonames:5672711
+    why: >-
+      Puzzle Hills (Montana, 113.29 W, 48.23 N, 1,996 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,007 m top; other tops within 2.5 km: 2,194 m at 2.4 km, 2,130 m at 0.8 km,
+      2,076 m at 0.9 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49065004
+    why: >-
+      Puzzle Hills' item (geonames:5672711); dropped with its record.
+  - key: geonames:5676805
+    why: >-
+      Scratchgravel Hills (112.08 W, 46.68 N, 1,595 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,601 m top; other tops within 2.5 km: 1,525 m at 1.3 km, 1,472 m at 2.1 km,
+      1,440 m at 1.5 km. English Wikipedia: "a small summit of hills" north-west of Helena, el. 1,595 m, the
+      record's height: the group's highest point, given to the group. Dropped by stage 8's range rule (owner's
+      decision, 2026-10-18).
+  - key: wikidata:Q7438852
+    why: >-
+      Scratchgravel Hills' item (geonames:5676805); dropped with its record.
+  - key: geonames:5680053
+    why: >-
+      Spruce Hills (Montana, 112.16 W, 46.48 N, 1,926 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,924 m; 1,931 m 177 m away); other tops within 2.5 km: 2,036 m at
+      2.4 km, 2,000 m at 1.8 km, 1,979 m at 1.7 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49076825
+    why: >-
+      Spruce Hills' item (geonames:5680053); dropped with its record.
+  - key: geonames:5681739
+    why: >-
+      Taylor Hills (Montana, 111.03 W, 46.97 N, 1,882 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,886 m top; other tops within 2.5 km: 2,026 m at 2.2 km, 1,981 m at 2.4 km,
+      1,943 m at 2.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49081587
+    why: >-
+      Taylor Hills' item (geonames:5681739); dropped with its record.
+  - key: geonames:5703428
+    why: >-
+      Dry Hills (116.56 W, 40.11 N, 2,333 m), a group of hills filed at one point. Copernicus GLO-30: the
+      point is on a 2,337 m top; other tops within 2.5 km: 2,493 m at 1.2 km. Dropped by stage 8's range rule
+      (owner's decision, 2026-10-18).
+  - key: geonames:5704379
+    why: >-
+      Granite Hills (Nevada, 117.53 W, 40.94 N, 1,458 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,456 m; 1,518 m 298 m away); other tops within 2.5 km: 1,556 m at
+      2.2 km, 1,529 m at 0.3 km, 1,495 m at 0.7 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49032708
+    why: >-
+      Granite Hills' item (geonames:5704379); dropped with its record.
+  - key: geonames:5704963
+    why: >-
+      Huber Hills (Nevada, 115.91 W, 41.84 N, 2,111 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 2,125 m top; other tops within 2.5 km: 2,079 m at 1.2 km, 2,070 m at 0.6 km,
+      2,029 m at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49037755
+    why: >-
+      Huber Hills' item (geonames:5704963); dropped with its record.
+  - key: geonames:5707961
+    why: >-
+      Rocky Hills (Nevada, 116.44 W, 40.04 N, 2,232 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (2,236 m; 2,258 m 296 m away); other tops within 2.5 km: 2,287 m at
+      0.5 km, 2,239 m at 2.1 km, 2,225 m at 2.5 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49069105
+    why: >-
+      Rocky Hills' item (geonames:5707961); dropped with its record.
+  - key: geonames:5708731
+    why: >-
+      Sou Hills (Nevada, 117.73 W, 40.14 N, 1,611 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,617 m top; other tops within 2.5 km: 1,576 m at 1.0 km, 1,534 m at 2.3 km, 1,528 m
+      at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49075668
+    why: >-
+      Sou Hills' item (geonames:5708731); dropped with its record.
+  - key: geonames:5710345
+    why: >-
+      Windermere Hills (114.74 W, 41.24 N, 2,167 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (2,165 m; 2,184 m 293 m away); other tops within 2.5 km: 2,370 m at 1.1 km,
+      2,322 m at 1.7 km, 2,196 m at 2.3 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: geonames:5712258
+    why: >-
+      Bald Hills (Oregon, 120.13 W, 42.03 N, 2,071 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (2,067 m; 2,094 m 292 m away); other tops within 2.5 km: 2,206 m at 2.1 km,
+      2,184 m at 1.5 km, 2,124 m at 1.7 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49009840
+    why: >-
+      Bald Hills' item (geonames:5712258); dropped with its record.
+  - key: geonames:5712324
+    why: >-
+      Baldwin Hills (Oregon, 120.97 W, 44.60 N, 1,193 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,186 m; 1,228 m 271 m away); other tops within 2.5 km: 1,271 m at
+      1.2 km, 1,234 m at 0.4 km, 1,229 m at 1.3 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49010329
+    why: >-
+      Baldwin Hills' item (geonames:5712324); dropped with its record.
+  - key: geonames:5714486
+    why: >-
+      Black Hills (Oregon, 121.22 W, 42.57 N, 1,599 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,603 m; 1,679 m 296 m away); other tops within 2.5 km: 1,940 m at
+      2.3 km, 1,917 m at 1.6 km, 1,912 m at 1.3 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49013451
+    why: >-
+      Black Hills' item (geonames:5714486); dropped with its record.
+  - key: geonames:5718970
+    why: >-
+      Chicken Hills (Oregon, 122.03 W, 42.06 N, 1,666 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,675 m top; other tops within 2.5 km: 1,592 m at 0.9 km, 1,587 m at 1.4 km,
+      1,545 m at 1.1 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49020139
+    why: >-
+      Chicken Hills' item (geonames:5718970); dropped with its record.
+  - key: geonames:5721241
+    why: >-
+      Coyote Hills (Oregon, 119.96 W, 42.54 N, 1,758 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,759 m top; other tops within 2.5 km: 1,821 m at 1.8 km, 1,818 m at 1.4 km,
+      1,808 m at 2.2 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49022601
+    why: >-
+      Coyote Hills' item (geonames:5721241); dropped with its record.
+  - key: geonames:5744726
+    why: >-
+      Painted Hills (Oregon, 120.27 W, 44.66 N, 671 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (660 m; 689 m 70 m away); other tops within 2.5 km: 741 m at 0.8 km,
+      731 m at 1.2 km, 675 m at 0.9 km. English Wikipedia: the Painted Hills are a geologic site of coloured
+      hills, a unit of the John Day Fossil Beds National Monument. Dropped by stage 8's range rule (owner's
+      decision, 2026-10-18).
+  - key: wikidata:Q5978455
+    why: >-
+      Painted Hills' item (geonames:5744726); dropped with its record.
+  - key: geonames:5746190
+    why: >-
+      Plum Hills (Oregon, 121.78 W, 42.30 N, 1,800 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,812 m top; other tops within 2.5 km: 1,726 m at 1.9 km, 1,711 m at 1.0 km, 1,533 m
+      at 2.4 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49062694
+    why: >-
+      Plum Hills' item (geonames:5746190); dropped with its record.
+  - key: geonames:5751115
+    why: >-
+      Sentinel Hills (Oregon, 121.83 W, 44.71 N, 1,896 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is on a 1,893 m top; other tops within 2.5 km: 1,803 m at 1.6 km, 1,788 m at 1.1 km,
+      1,700 m at 1.7 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49072255
+    why: >-
+      Sentinel Hills' item (geonames:5751115); dropped with its record.
+  - key: geonames:5771600
+    why: >-
+      Black Hills (Utah, 113.55 W, 41.83 N, 2,151 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is not on a top (2,132 m; 2,162 m 218 m away); other tops within 2.5 km: 2,196 m at 2.0 km,
+      1,968 m at 1.6 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49013455
+    why: >-
+      Black Hills' item (geonames:5771600); dropped with its record.
+  - key: geonames:5772148
+    why: >-
+      Buckskin Hills (Utah, 109.42 W, 40.50 N, 1,695 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,692 m; 1,744 m 275 m away); other tops within 2.5 km: 1,913 m at
+      2.2 km, 1,889 m at 2.3 km, 1,772 m at 1.0 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49016356
+    why: >-
+      Buckskin Hills' item (geonames:5772148); dropped with its record.
+  - key: geonames:5772999
+    why: >-
+      Clifton Hills (Utah, 113.82 W, 40.10 N, 1,986 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,989 m; 2,065 m 292 m away); other tops within 2.5 km: 2,247 m at
+      1.0 km, 2,216 m at 1.8 km, 2,020 m at 1.1 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49021019
+    why: >-
+      Clifton Hills' item (geonames:5772999); dropped with its record.
+  - key: geonames:5774713
+    why: >-
+      Ferber Hills (Utah, 114.00 W, 40.28 N, 1,673 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,671 m top; other tops within 2.5 km: 1,778 m at 2.1 km, 1,745 m at 1.0 km, 1,736 m
+      at 2.0 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49028726
+    why: >-
+      Ferber Hills' item (geonames:5774713); dropped with its record.
+  - key: geonames:5776601
+    why: >-
+      Junction Hills (Utah, 112.06 W, 41.87 N, 1,822 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,798 m; 1,819 m 103 m away); other tops within 2.5 km: 1,817 m at
+      2.4 km, 1,794 m at 0.8 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49040376
+    why: >-
+      Junction Hills' item (geonames:5776601); dropped with its record.
+  - key: geonames:5779118
+    why: >-
+      Nut Pine Hills (Utah, 113.58 W, 41.85 N, 2,102 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (2,096 m; 2,144 m 295 m away); other tops within 2.5 km: 2,496 m at
+      2.1 km, 2,453 m at 2.0 km, 2,085 m at 1.2 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49057751
+    why: >-
+      Nut Pine Hills' item (geonames:5779118); dropped with its record.
+  - key: geonames:5813110
+    why: >-
+      Tatoosh Hills (Washington, 122.19 W, 45.85 N, 1,036 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,041 m; 1,167 m 289 m away); other tops within 2.5 km: 1,196 m at
+      1.9 km, 1,185 m at 2.0 km, 1,185 m at 0.8 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49081531
+    why: >-
+      Tatoosh Hills' item (geonames:5813110); dropped with its record.
+  - key: geonames:5818924
+    why: >-
+      Black Hills (Wyoming, 104.48 W, 44.55 N, 1,474 m), a group of hills filed at one point. Copernicus
+      GLO-30: the point is not on a top (1,475 m; 1,578 m 297 m away); other tops within 2.5 km: 1,714 m at
+      2.2 km, 1,703 m at 1.6 km, 1,666 m at 1.8 km. Dropped by stage 8's range rule (owner's decision,
+      2026-10-18).
+  - key: wikidata:Q49013461
+    why: >-
+      Black Hills' item (geonames:5818924); dropped with its record.
+  - key: geonames:5876976
+    why: >-
+      Twin Hills (Alaska, 147.65 W, 62.39 N, 1,740 m), a group of hills filed at one point. Copernicus GLO-30:
+      the point is on a 1,733 m top; other tops within 2.5 km: 1,719 m at 1.0 km, 1,707 m at 0.8 km, 1,647 m
+      at 2.5 km. Dropped by stage 8's range rule (owner's decision, 2026-10-18).
+  - key: wikidata:Q49085990
+    why: >-
+      Twin Hills' item (geonames:5876976); dropped with its record.
 
 # Records that rule 1 joins but that are different mountains: Wikidata links some items to a GeoNames
 # record of another mountain with the same name, far away, and the peak was drawn there (ADR 0011,
@@ -44263,6 +45139,12 @@ draw_at:
     why: >-
       Mont Tonkoui (1,189 m), merged with GeoNames' Mont Tonkoui (2280437): 1,199 m within 400 m of
       Wikidata's point; 785 m at GeoNames'.
+  # North America, owner's decisions (2026-10-18)
+  - key: wikidata:Q121069182
+    why: >-
+      Echo Peaks (see same_peak), drawn at Echo Peak #0, the highest pinnacle (3,367 m), not at GeoNames'
+      point 145 m south-west (Copernicus GLO-30: 3,265 m there, 3,316 m at #0; the 30 m cells smooth the
+      pinnacles, whose highest ground within 300 m is 3,318 m). Owner's decision (2026-10-18).
 
 # Display names set by hand, where the name rule (the English label of the peak's best-known
 # Wikidata item, else GeoNames' name; ADR 0007) picks a poor one. One entry per peak, keyed on any
@@ -45372,6 +46254,1068 @@ name:
     why: >-
       North America: Wikidata's label (Q1739883) carries a disambiguator, "Ketil (mountain)"; the item's own fr label gives
       "Ketil", shown, as Mount Victory (ADR 0015, stage 2). One of a range's five highest.
+  # Europe and the Americas, owner's decisions (2026-10-18): Wikipedia's disambiguator left out of
+  # every peak name where one of the peak's own records gives the bare name, as the clean-up did
+  # for a range's five highest. Keyed on the record that gives the bare name (a Wikidata item
+  # where only Wikidata does: other maps read some of these GeoNames records without the item).
+  - key: geonames:6939571
+    name: "Sonnenspitz"
+    why: >-
+      Europe: GeoNames' name (6939569) carries a disambiguator, "Sonnenspitz (Kanisfluh)"; GeoNames 6939571
+      gives "Sonnenspitz", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:6939764
+    name: "Roßkopf"
+    why: >-
+      Europe: Wikidata's label (Q15273581) carries a disambiguator, "Roßkopf (Kitzbühel Alps)"; GeoNames
+      6939764 gives "Roßkopf", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:6939852
+    name: "Seekarspitze"
+    why: >-
+      Europe: Wikidata's label (Q2265074) carries a disambiguator, "Seekarspitze (Vorkarwendel)"; GeoNames
+      6939852 gives "Seekarspitze", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3189827
+    name: "Stol"
+    why: >-
+      Europe: Wikidata's label (Q21715599) carries a disambiguator, "Stol (Republika Srpska)"; GeoNames
+      3189827 gives "Stol", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:3200492
+    name: "Gola Planina"
+    why: >-
+      Europe: Wikidata's label (Q21717121) carries a disambiguator, "Gola Planina (Kozara)"; GeoNames 3200492
+      gives "Gola Planina", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:3292914
+    name: "Bijela Glava"
+    why: >-
+      Europe: Wikidata's label (Q21742606) carries a disambiguator, "Bijela Glava (mountains of Bosnia and
+      Herzegovina, Federation of Bosnia and Herzegovina)"; GeoNames 3292914 gives "Bijela Glava", shown, as
+      the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3344245
+    name: "Stol"
+    why: >-
+      Europe: Wikidata's label (Q21743536) carries a disambiguator, "Stol (Bosnia and Herzegovina)"; GeoNames
+      3344245 gives "Stol", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:12902730
+    name: "Okolchitsa"
+    why: >-
+      Europe: Wikidata's label (Q3321997) carries a disambiguator, "Okolchitsa (peak)"; GeoNames 12902730
+      gives "Okolchitsa", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:6932294
+    name: "Mont Gond"
+    why: >-
+      Europe: Wikidata's label (Q8527731) carries a disambiguator, "Mont Gond (Nendaz)"; GeoNames 6932294
+      gives "Mont Gond", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:6933139
+    name: "Roc de la Vache"
+    why: >-
+      Europe: Wikidata's label (Q22448138) carries a disambiguator, "Roc de la Vache (Bex)"; GeoNames 6933139
+      gives "Roc de la Vache", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:6933786
+    name: "La Chaux"
+    why: >-
+      Europe: Wikidata's label (Q22653811) carries a disambiguator, "La Chaux (Vaud Prealpes)"; GeoNames
+      6933786 gives "La Chaux", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:6933868
+    name: "Mittaghorn"
+    why: >-
+      Europe: Wikidata's label (Q8527685) carries a disambiguator, "Mittaghorn (Rawilpass)"; GeoNames 6933868
+      gives "Mittaghorn", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:6934614
+    name: "L'Aiguille"
+    why: >-
+      Europe: Wikidata's label (Q22565432) carries a disambiguator, "L'Aiguille (Fribourg Prealps)"; GeoNames
+      6934614 gives "L'Aiguille", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:6935658
+    name: "Piz Alpetta"
+    why: >-
+      Europe: Wikidata's label (Q8528154) carries a disambiguator, "Piz Alpetta (Curnera)"; GeoNames 6935658
+      gives "Piz Alpetta", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:6936463
+    name: "Älplihorn"
+    why: >-
+      Europe: Wikidata's label (Q8077052) carries a disambiguator, "Älplihorn (Albula-Alps)"; GeoNames 6936463
+      gives "Älplihorn", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:6937158
+    name: "Seehorn"
+    why: >-
+      Europe: Wikidata's label (Q23656451) carries a disambiguator, "Seehorn (Davos)"; GeoNames 6937158 gives
+      "Seehorn", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:6937772
+    name: "Gandstock"
+    why: >-
+      Europe: Wikidata's label (Q121913273) carries a disambiguator, "Gandstock (2098)"; GeoNames 6937772
+      gives "Gandstock", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:10627568
+    name: "Mittaghorn"
+    why: >-
+      Europe: Wikidata's label (Q22528706) carries a disambiguator, "Mittaghorn (GL)"; GeoNames 10627568 gives
+      "Mittaghorn", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:8435757
+    name: "Skalka"
+    why: >-
+      Europe: Wikidata's label (Q23824266) carries a disambiguator, "Skalka (1238 m)"; GeoNames 8435757 gives
+      "Skalka", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:2844665
+    name: "Roßkopf"
+    why: >-
+      Europe: Wikidata's label (Q2171355) carries a disambiguator, "Roßkopf (Mangfallgebirge)"; GeoNames
+      2844665 gives "Roßkopf", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:2844677
+    name: "Roßkopf"
+    why: >-
+      Europe: Wikidata's label (Q2171357) carries a disambiguator, "Roßkopf (Taunus)"; GeoNames 2844677 gives
+      "Roßkopf", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:2902023
+    name: "Hohe Loog"
+    why: >-
+      Europe: Wikidata's label (Q1610599) carries a disambiguator, "Hohe Loog (Haardt)"; GeoNames 2902023
+      gives "Hohe Loog", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:2912778
+    name: "Hadriwa"
+    why: >-
+      Europe: Wikidata's label (Q18412190) carries a disambiguator, "Hadriwa (Bavarian Forest, Haibach)";
+      GeoNames 2912778 gives "Hadriwa", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: geonames:6939983
+    name: "Laber"
+    why: >-
+      Europe: Wikidata's label (Q1799411) carries a disambiguator, "Laber (Ammergauer Alpen)"; GeoNames
+      6939983 gives "Laber", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:3127986
+    name: "Peña Blanca"
+    why: >-
+      Europe: Wikidata's label (Q24002665) carries a disambiguator, "Peña Blanca (Aragón)"; GeoNames 3127986
+      gives "Peña Blanca", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:3128642
+    name: "Tuc de Sacauva"
+    why: >-
+      Europe: Wikidata's label (Q11953305) carries a disambiguator, "Tuc de Sacauva (Vilamòs)"; GeoNames
+      3128642 gives "Tuc de Sacauva", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: wikidata:Q11943369
+    name: "Puig Estela"
+    why: >-
+      Europe: Wikidata's label (Q11943369) carries a disambiguator, "Puig Estela (Riudaura)"; the item's own
+      es/de/fr label gives "Puig Estela", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: wikidata:Q11918433
+    name: "El Pedró"
+    why: >-
+      Europe: Wikidata's label (Q11918433) carries a disambiguator, "El Pedró (Cercs)"; the item's own es
+      label gives "El Pedró", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:2619128
+    name: "Kambur"
+    why: >-
+      Europe: Wikidata's label (Q3812672) carries a disambiguator, "Kambur (Porkeri)"; GeoNames 2619128 gives
+      "Kambur", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:2993961
+    name: "Crêt du Midi"
+    why: >-
+      Europe: Wikidata's label (Q49752313) carries a disambiguator, "Crêt du Midi (Beaufortain)"; GeoNames
+      2993961 gives "Crêt du Midi", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:7534674
+    name: "Y Garn"
+    why: >-
+      Europe: Wikidata's label (Q8519868) carries a disambiguator, "Y Garn (Glyderau)"; GeoNames 7534674 gives
+      "Y Garn", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:251541
+    name: "Xerovouni"
+    why: >-
+      Europe: Wikidata's label (Q24882452) carries a disambiguator, "Xerovouni (Central Greece)"; GeoNames
+      251541 gives "Xerovouni", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:252411
+    name: "Tsouma"
+    why: >-
+      Europe: Wikidata's label (Q24888271) carries a disambiguator, "Tsouma (Arta)"; GeoNames 252411 gives
+      "Tsouma", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:254190
+    name: "Rouskio"
+    why: >-
+      Europe: Wikidata's label (Q24993046) carries a disambiguator, "Rouskio (1457 m)"; GeoNames 254190 gives
+      "Rouskio", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:254617
+    name: "Profitis Ilias"
+    why: >-
+      Europe: Wikidata's label (Q24992926) carries a disambiguator, "Profitis Ilias (1357 m)"; GeoNames 254617
+      gives "Profitis Ilias", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:259587
+    name: "Kokkinari"
+    why: >-
+      Europe: Wikidata's label (Q25023194) carries a disambiguator, "Kokkinari (Phocis)"; GeoNames 259587
+      gives "Kokkinari", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:261236
+    name: "Kefala"
+    why: >-
+      Europe: Wikidata's label (Q25053917) carries a disambiguator, "Kefala (Crete)"; GeoNames 261236 gives
+      "Kefala", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:264340
+    name: "Avgo"
+    why: >-
+      Europe: Wikidata's label (Q8054153) carries a disambiguator, "Avgo, Pindos"; GeoNames 264340 gives
+      "Avgo", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3302853
+    name: "Croaghaun"
+    why: >-
+      Europe: Wikidata's label (Q5187020) carries a disambiguator, "Croaghaun, County Carlow"; GeoNames
+      3302853 gives "Croaghaun", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3314921
+    name: "Sugarloaf"
+    why: >-
+      Europe: Wikidata's label (Q3777206) carries a disambiguator, "Sugarloaf (West Wicklow)"; GeoNames
+      3314921 gives "Sugarloaf", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3414401
+    name: "Molduxi"
+    why: >-
+      Europe: Wikidata's label (Q27012119) carries a disambiguator, "Molduxi (Westfjords)"; GeoNames 3414401
+      gives "Molduxi", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3417485
+    name: "Fagradalsfjall"
+    why: >-
+      Europe: Wikidata's label (Q27015524) carries a disambiguator, "Fagradalsfjall (Vesturland)"; GeoNames
+      3417485 gives "Fagradalsfjall", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: geonames:3168888
+    name: "Monte Rotondo"
+    why: >-
+      Europe: Wikidata's label (Q3861929) carries a disambiguator, "Monte Rotondo (Sirente-Velino)"; GeoNames
+      3168888 gives "Monte Rotondo", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:6694719
+    name: "Monte Croce"
+    why: >-
+      Europe: Wikidata's label (Q31640196) carries a disambiguator, "Monte Croce (Grigna)"; GeoNames 6694719
+      gives "Monte Croce", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:7932150
+    name: "Monte Camino"
+    why: >-
+      Europe: Wikidata's label (Q8541049) carries a disambiguator, "Monte Camino (Alpi Biellesi)"; GeoNames
+      7932150 gives "Monte Camino", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3298244
+    name: "Gradina"
+    why: >-
+      Europe: Wikidata's label (Q15221993) carries a disambiguator, "Gradina (mountain)"; GeoNames 3298244
+      gives "Gradina", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3133470
+    name: "Tysnessåta"
+    why: >-
+      Europe: Wikidata's label (Q12719210) carries a disambiguator, "Tysnessåta, Tysnes"; GeoNames 3133470
+      gives "Tysnessåta", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:3140075
+    name: "Såta"
+    why: >-
+      Europe: Wikidata's label (Q49754166) carries a disambiguator, "Såta, Ål and Hemsedal"; GeoNames 3140075
+      gives "Såta", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:6285481
+    name: "Przysłop"
+    why: >-
+      Europe: Wikidata's label (Q11830267) carries a disambiguator, "Przysłop (Gorce)"; GeoNames 6285481 gives
+      "Przysłop", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:765658
+    name: "Łysa Góra"
+    why: >-
+      Europe: Wikidata's label (Q9394894) carries a disambiguator, "Łysa Góra (Beskid Wyspowy)"; GeoNames
+      765658 gives "Łysa Góra", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:3082292
+    name: "Kocierz"
+    why: >-
+      Europe: Wikidata's label (Q11740683) carries a disambiguator, "Kocierz (Beskid Mały)"; GeoNames 3082292
+      gives "Kocierz", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:6957029
+    name: "Otryt"
+    why: >-
+      Europe: Wikidata's label (Q11801031) carries a disambiguator, "Otryt (mountain range)"; GeoNames 6957029
+      gives "Otryt", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:7701554
+    name: "Czupel"
+    why: >-
+      Europe: Wikidata's label (Q9199732) carries a disambiguator, "Czupel (736 m n.p.m)"; GeoNames 7701554
+      gives "Czupel", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3373282
+    name: "Pico das Brenhas"
+    why: >-
+      Europe: Wikidata's label (Q10349507) carries a disambiguator, "Pico das Brenhas (Calheta)"; GeoNames
+      3373282 gives "Pico das Brenhas", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: geonames:3188958
+    name: "Tornik"
+    why: >-
+      Europe: Wikidata's label (Q3532353) carries a disambiguator, "Tornik, mountain"; GeoNames 3188958 gives
+      "Tornik", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3197967
+    name: "Kobilja Glava"
+    why: >-
+      Europe: Wikidata's label (Q3198131) carries a disambiguator, "Kobilja Glava, Zlatibor"; GeoNames 3197967
+      gives "Kobilja Glava", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:2712243
+    name: "Getryggen"
+    why: >-
+      Europe: Wikidata's label (Q10504602) carries a disambiguator, "Getryggen, Jämtland"; GeoNames 2712243
+      gives "Getryggen", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3187966
+    name: "Veliki Vrh"
+    why: >-
+      Europe: Wikidata's label (Q31528231) carries a disambiguator, "Veliki vrh (Veža)"; GeoNames 3187966
+      gives "Veliki Vrh", spelt so by the source, shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3190334
+    name: "Šop"
+    why: >-
+      Europe: Wikidata's label (Q31528590) carries a disambiguator, "Šop (Novaška gora)"; GeoNames 3190334
+      gives "Šop", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3218163
+    name: "Vršič"
+    why: >-
+      Europe: Wikidata's label (Q31266262) carries a disambiguator, "Vršič (Julian Alps)"; GeoNames 3218163
+      gives "Vršič", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:724340
+    name: "Kyjov"
+    why: >-
+      Europe: Wikidata's label (Q11751784) carries a disambiguator, "Kyjov (vrch vo Vihorlatských vrchoch)";
+      GeoNames 724340 gives "Kyjov", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3060657
+    name: "Čierny Vrch"
+    why: >-
+      Europe: Wikidata's label (Q31564535) carries a disambiguator, "Čierny vrch, 997 m"; GeoNames 3060657
+      gives "Čierny Vrch", spelt so by the source, shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:789493
+    name: "Kitka"
+    why: >-
+      Europe: Wikidata's label (Q27341978) carries a disambiguator, "Kitka (Kosovo)"; GeoNames 789493 gives
+      "Kitka", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: wikidata:Q118146
+    name: "Schwarzenburg"
+    why: >-
+      Europe: Wikidata's label (Q118146) carries a disambiguator, "Schwarzenburg (Breisgau)"; the item's own
+      es/de label gives "Schwarzenburg", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: wikidata:Q556711
+    name: "Kolitza"
+    why: >-
+      Europe: Wikidata's label (Q556711) carries a disambiguator, "Kolitza (mountain)"; the item's own fr
+      label gives "Kolitza", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: wikidata:Q1739182
+    name: "Rosskopf"
+    why: >-
+      Europe: Wikidata's label (Q1739182) carries a disambiguator, "Rosskopf (Halltal)"; the item's own fr
+      label gives "Rosskopf", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: wikidata:Q2112070
+    name: "Profítis Ilías"
+    why: >-
+      Europe: Wikidata's label (Q2112070) carries a disambiguator, "Profitis Ilias (Rhodes)"; the item's own
+      fr label gives "Profítis Ilías", spelt so by the source, shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: wikidata:Q3074302
+    name: "Florimont"
+    why: >-
+      Europe: Wikidata's label (Q3074302) carries a disambiguator, "Florimont (mountain)"; the item's own fr
+      label gives "Florimont", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: wikidata:Q3113145
+    name: "Gradina"
+    why: >-
+      Europe: Wikidata's label (Q3113145) carries a disambiguator, "Gradina, Zlatibor"; the item's own fr/es
+      label gives "Gradina", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: wikidata:Q3357450
+    name: "Ostrvica"
+    why: >-
+      Europe: Wikidata's label (Q3357450) carries a disambiguator, "Ostrvica (Rudnik)"; the item's own fr
+      label gives "Ostrvica", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: wikidata:Q20183860
+    name: "Buchberg"
+    why: >-
+      Europe: Wikidata's label (Q20183860) carries a disambiguator, "Buchberg (Kocheler Berge)"; the item's
+      own de label gives "Buchberg", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: wikidata:Q21057955
+    name: "Monte Termine"
+    why: >-
+      Europe: Wikidata's label (Q21057955) carries a disambiguator, "Monte Termine (Julian Alps)"; the item's
+      own de label gives "Monte Termine", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: wikidata:Q21163867
+    name: "Armuño"
+    why: >-
+      Europe: Wikidata's label (Q21163867) carries a disambiguator, "Armuño, Urietagaña"; the item's own es
+      label gives "Armuño", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: wikidata:Q22479629
+    name: "Chapeau de Napoléon"
+    why: >-
+      Europe: Wikidata's label (Q22479629) carries a disambiguator, "Chapeau de Napoléon (France)"; the item's
+      own de/fr label gives "Chapeau de Napoléon", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: wikidata:Q29854485
+    name: "Monte Castello"
+    why: >-
+      Europe: Wikidata's label (Q29854485) carries a disambiguator, "Monte Castello (Apuan Alps)"; the item's
+      own fr label gives "Monte Castello", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: wikidata:Q32736427
+    name: "Hausberg"
+    why: >-
+      Europe: Wikidata's label (Q32736427) carries a disambiguator, "Hausberg (Garmisch-Partenkirchen)"; the
+      item's own de label gives "Hausberg", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: wikidata:Q35180605
+    name: "Murter"
+    why: >-
+      Europe: Wikidata's label (Q35180605) carries a disambiguator, "Murter (Mountain)"; the item's own de
+      label gives "Murter", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: wikidata:Q98399658
+    name: "Geisberg"
+    why: >-
+      Europe: Wikidata's label (Q98399658) carries a disambiguator, "Geisberg (Middle Moselle)"; the item's
+      own de label gives "Geisberg", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: wikidata:Q108713677
+    name: "Hausstein"
+    why: >-
+      Europe: Wikidata's label (Q108713677) carries a disambiguator, "Hausstein, Muggendorf"; the item's own
+      de label gives "Hausstein", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: wikidata:Q109314966
+    name: "Châtelard"
+    why: >-
+      Europe: Wikidata's label (Q109314966) carries a disambiguator, "Châtelard (Villers-le-Lac)"; the item's
+      own fr label gives "Châtelard", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: geonames:3833237
+    name: "Cerro Vallecito"
+    why: >-
+      South America: Wikidata's label (Q21832162) carries a disambiguator, "Cerro Vallecito (Argentina,
+      Salta)"; GeoNames 3833237 gives "Cerro Vallecito", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3843265
+    name: "Cerro Negro"
+    why: >-
+      South America: Wikidata's label (Q21837881) carries a disambiguator, "Cerro Negro (Argentina, San
+      Juan)"; GeoNames 3843265 gives "Cerro Negro", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3864124
+    name: "Cerro Blanco"
+    why: >-
+      South America: Wikidata's label (Q21846614) carries a disambiguator, "Cerro Blanco (Mendoza)"; GeoNames
+      3864124 gives "Cerro Blanco", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3865929
+    name: "Cerro Amarillo"
+    why: >-
+      South America: Wikidata's label (Q21845521) carries a disambiguator, "Cerro Amarillo (Cordón del
+      Espinacito)"; GeoNames 3865929 gives "Cerro Amarillo", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3921825
+    name: "Q'asiri"
+    why: >-
+      South America: Wikidata's label (Q594940) carries a disambiguator, "Q'asiri (Larecaja)"; GeoNames
+      3921825 gives "Q'asiri", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:3924102
+    name: "Cerro Amarillo"
+    why: >-
+      South America: Wikidata's label (Q21807834) carries a disambiguator, "Cerro Amarillo, Potosí"; GeoNames
+      3924102 gives "Cerro Amarillo", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: geonames:3877418
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462621) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Coyhaique)"; GeoNames 3877418 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17).
+      Owner's decision (2026-10-18): all such names.
+  - key: geonames:3877419
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462671) carries a disambiguator, "Cerro Pan de Azúcar (Chile, Los
+      Lagos)"; GeoNames 3877419 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3877420
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462738) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Quileco)"; GeoNames 3877420 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3877421
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462729) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Rucué)"; GeoNames 3877421 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3877422
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462717) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Huépil)"; GeoNames 3877422 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3877423
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462748) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Casablanca 2)"; GeoNames 3877423 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17).
+      Owner's decision (2026-10-18): all such names.
+  - key: geonames:3877426
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462691) carries a disambiguator, "Cerro Pan de Azúcar (Chile, Calle
+      Larga)"; GeoNames 3877426 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3877427
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462698) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Putaendo)"; GeoNames 3877427 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3877428
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462661) carries a disambiguator, "Cerro Pan de Azúcar (Chile, Canto
+      de Agua)"; GeoNames 3877428 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3877430
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462633) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Antofagasta)"; GeoNames 3877430 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17).
+      Owner's decision (2026-10-18): all such names.
+  - key: geonames:3877432
+    name: "Cerro Pan de Azúcar"
+    why: >-
+      South America: Wikidata's label (Q22462641) carries a disambiguator, "Cerro Pan de Azúcar (Chile,
+      Surire)"; GeoNames 3877432 gives "Cerro Pan de Azúcar", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3884424
+    name: "Cerros de Las Cruces"
+    why: >-
+      South America: Wikidata's label (Q23638251) carries a disambiguator, "Cerros de Las Cruces (Chile, Los
+      Andes)"; GeoNames 3884424 gives "Cerros de Las Cruces", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3888480
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643804) carries a disambiguator, "Cerro Guanaco (Chile,
+      Magallanes)"; GeoNames 3888480 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3888481
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643803) carries a disambiguator, "Cerro Guanaco (Chile, San
+      Rafael)"; GeoNames 3888481 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3888482
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643802) carries a disambiguator, "Cerro Guanaco (Chile, O'Higgins)";
+      GeoNames 3888482 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3888483
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643801) carries a disambiguator, "Cerro Guanaco (Chile, Melipilla)";
+      GeoNames 3888483 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3888484
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643800) carries a disambiguator, "Cerro Guanaco (Chile, Calle
+      Larga)"; GeoNames 3888484 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3888485
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643799) carries a disambiguator, "Cerro Guanaco (Chile, San
+      Felipe)"; GeoNames 3888485 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3888486
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643798) carries a disambiguator, "Cerro Guanaco (Chile, La Ligua)";
+      GeoNames 3888486 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3888487
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643797) carries a disambiguator, "Cerro Guanaco (Chile, La
+      Higuera)"; GeoNames 3888487 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3888488
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643796) carries a disambiguator, "Cerro Guanaco (Chile, Antofagasta
+      2)"; GeoNames 3888488 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3888490
+    name: "Cerro Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23643795) carries a disambiguator, "Cerro Guanaco (Chile,
+      Antofagasta)"; GeoNames 3888490 gives "Cerro Guanaco", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3890784
+    name: "Cerro El Pelado"
+    why: >-
+      South America: Wikidata's label (Q23645975) carries a disambiguator, "Cerro El Pelado (Chile, Los
+      Andes)"; GeoNames 3890784 gives "Cerro El Pelado", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3890785
+    name: "Cerro El Pelado"
+    why: >-
+      South America: Wikidata's label (Q23645974) carries a disambiguator, "Cerro El Pelado (Chile, Putaendo,
+      Nogalda)"; GeoNames 3890785 gives "Cerro El Pelado", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3890786
+    name: "Cerro El Pelado"
+    why: >-
+      South America: Wikidata's label (Q23645973) carries a disambiguator, "Cerro El Pelado (Chile,
+      Putaendo)"; GeoNames 3890786 gives "Cerro El Pelado", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3890787
+    name: "Cerro El Pelado"
+    why: >-
+      South America: Wikidata's label (Q23645972) carries a disambiguator, "Cerro El Pelado (Chile, La
+      Higuera)"; GeoNames 3890787 gives "Cerro El Pelado", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3891301
+    name: "Cerro El Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23646309) carries a disambiguator, "Cerro El Guanaco (Chile,
+      Machalí)"; GeoNames 3891301 gives "Cerro El Guanaco", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3891302
+    name: "Cerro El Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23646308) carries a disambiguator, "Cerro El Guanaco (Chile, Paine)";
+      GeoNames 3891302 gives "Cerro El Guanaco", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3891303
+    name: "Cerro El Guanaco"
+    why: >-
+      South America: Wikidata's label (Q23646307) carries a disambiguator, "Cerro El Guanaco (Chile,
+      Melipilla)"; GeoNames 3891303 gives "Cerro El Guanaco", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:3891451
+    name: "Cerro El Durazno"
+    why: >-
+      South America: Wikidata's label (Q23646212) carries a disambiguator, "Cerro El Durazno (Melipilla)";
+      GeoNames 3891451 gives "Cerro El Durazno", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3891452
+    name: "Cerro El Durazno"
+    why: >-
+      South America: Wikidata's label (Q23646211) carries a disambiguator, "Cerro El Durazno (Paine)";
+      GeoNames 3891452 gives "Cerro El Durazno", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3891453
+    name: "Cerro El Durazno"
+    why: >-
+      South America: Wikidata's label (Q23646210) carries a disambiguator, "Cerro El Durazno (Quilpué)";
+      GeoNames 3891453 gives "Cerro El Durazno", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3900133
+    name: "Cerro Algarrobo"
+    why: >-
+      South America: Wikidata's label (Q23655826) carries a disambiguator, "Cerro Algarrobo (Chile, Calle
+      Larga)"; GeoNames 3900133 gives "Cerro Algarrobo", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:11364988
+    name: "Cerro El Durazno"
+    why: >-
+      South America: Wikidata's label (Q100779383) carries a disambiguator, "Cerro El Durazno (Machalí)";
+      GeoNames 11364988 gives "Cerro El Durazno", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:6365719
+    name: "Yuraq Urqu"
+    why: >-
+      South America: Wikidata's label (Q20085649) carries a disambiguator, "Yuraq Urqu (Ayacucho)"; GeoNames
+      6365719 gives "Yuraq Urqu", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: wikidata:Q17777889
+    name: "Pucasaya"
+    why: >-
+      South America: Wikidata's label (Q17777889) carries a disambiguator, "Pucasaya (Moquegua)"; the item's
+      own es label gives "Pucasaya", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: wikidata:Q20085510
+    name: "Quello Cocha"
+    why: >-
+      South America: Wikidata's label (Q20085510) carries a disambiguator, "Quello Cocha (Arequipa)"; the
+      item's own es label gives "Quello Cocha", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:6082008
+    name: "Mount Muir"
+    why: >-
+      North America: Wikidata's label (Q8529247) carries a disambiguator, "Mount Muir (High Rock Range)";
+      GeoNames 6082008 gives "Mount Muir", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3559479
+    name: "El Yunque"
+    why: >-
+      North America: Wikidata's label (Q1324721) carries a disambiguator, "El Yunque, Cuba"; GeoNames 3559479
+      gives "El Yunque", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:3580029
+    name: "Mount Nelson"
+    why: >-
+      North America: Wikidata's label (Q24678989) carries a disambiguator, "Mount Nelson, Grenada"; GeoNames
+      3580029 gives "Mount Nelson", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3580171
+    name: "Mount Lebanon"
+    why: >-
+      North America: Wikidata's label (Q24679962) carries a disambiguator, "Mount Lebanon, Grenada"; GeoNames
+      3580171 gives "Mount Lebanon", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3580209
+    name: "Mount Horn"
+    why: >-
+      North America: Wikidata's label (Q24679946) carries a disambiguator, "Mount Horn, Grenada"; GeoNames
+      3580209 gives "Mount Horn", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:3421517
+    name: "Niviarsiat"
+    why: >-
+      North America: Wikidata's label (Q24828771) carries a disambiguator, "Niviarsiat, NE Greenland";
+      GeoNames 3421517 gives "Niviarsiat", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3521135
+    name: "Cerro El Presidente"
+    why: >-
+      North America: Wikidata's label (Q27768018) carries a disambiguator, "Cerro El Presidente (Nuevo León)";
+      GeoNames 3521135 gives "Cerro El Presidente", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3521136
+    name: "Cerro El Presidente"
+    why: >-
+      North America: Wikidata's label (Q27768017) carries a disambiguator, "Cerro El Presidente (Morelos)";
+      GeoNames 3521136 gives "Cerro El Presidente", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:3986625
+    name: "San Javier"
+    why: >-
+      North America: Wikidata's label (Q27781151) carries a disambiguator, "San Javier (mountain)"; GeoNames
+      3986625 gives "San Javier", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:4006720
+    name: "Cerro La Cruz"
+    why: >-
+      North America: Wikidata's label (Q27784737) carries a disambiguator, "Cerro La Cruz (Garcia)"; GeoNames
+      4006720 gives "Cerro La Cruz", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:4013216
+    name: "Cerro Colorado"
+    why: >-
+      North America: Wikidata's label (Q27785671) carries a disambiguator, "Cerro Colorado (Nuevo Leon)";
+      GeoNames 4013216 gives "Cerro Colorado", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:4022664
+    name: "Sierra La Ventana"
+    why: >-
+      North America: Wikidata's label (Q27788967) carries a disambiguator, "Sierra La Ventana (Rayones)";
+      GeoNames 4022664 gives "Sierra La Ventana", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:8657488
+    name: "Cerro el Yerbanís"
+    why: >-
+      North America: Wikidata's label (Q27800790) carries a disambiguator, "Cerro El Yerbanis (Tamaulipas)";
+      GeoNames 8657488 gives "Cerro el Yerbanís", spelt so by the source, shown, as the clean-up's
+      (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:8687543
+    name: "Cerro la Mielera"
+    why: >-
+      North America: Wikidata's label (Q27801979) carries a disambiguator, "Cerro La Mielera (Tamaulipas)";
+      GeoNames 8687543 gives "Cerro la Mielera", spelt so by the source, shown, as the clean-up's
+      (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:8745339
+    name: "Cerro el Yerbanís"
+    why: >-
+      North America: Wikidata's label (Q27807705) carries a disambiguator, "Cerro El Yerbanís (Namiquipa)";
+      GeoNames 8745339 gives "Cerro el Yerbanís", spelt so by the source, shown, as the clean-up's
+      (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:8746977
+    name: "Cerro el Yerbanís"
+    why: >-
+      North America: Wikidata's label (Q27809522) carries a disambiguator, "Cerro El Yerbanis (Chihuahua)";
+      GeoNames 8746977 gives "Cerro el Yerbanís", spelt so by the source, shown, as the clean-up's
+      (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:8998963
+    name: "Cerro la Guitarra"
+    why: >-
+      North America: Wikidata's label (Q27833834) carries a disambiguator, "Cerro La Guitarra (Chihuahua)";
+      GeoNames 8998963 gives "Cerro la Guitarra", spelt so by the source, shown, as the clean-up's
+      (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:9009319
+    name: "Cerro el Centinela"
+    why: >-
+      North America: Wikidata's label (Q27835626) carries a disambiguator, "Cerro El Centinela (Torreón)";
+      GeoNames 9009319 gives "Cerro el Centinela", spelt so by the source, shown, as the clean-up's
+      (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:9184114
+    name: "Cerro La Mota"
+    why: >-
+      North America: Wikidata's label (Q27851051) carries a disambiguator, "Cerro La Mota (Zacatecas)";
+      GeoNames 9184114 gives "Cerro La Mota", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:9185489
+    name: "Cerro El Yerbanís"
+    why: >-
+      North America: Wikidata's label (Q27852591) carries a disambiguator, "Cerro El Yerbanís (Sinaloa)";
+      GeoNames 9185489 gives "Cerro El Yerbanís", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:9192966
+    name: "Cerro El Papantón"
+    why: >-
+      North America: Wikidata's label (Q27855405) carries a disambiguator, "Cerro El Papantón (Sombrerete)";
+      GeoNames 9192966 gives "Cerro El Papantón", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:9263382
+    name: "Cerro los Metates"
+    why: >-
+      North America: Wikidata's label (Q27857766) carries a disambiguator, "Cerro Los Metates (Zacatecas)";
+      GeoNames 9263382 gives "Cerro los Metates", spelt so by the source, shown, as the clean-up's
+      (2026-10-17). Owner's decision (2026-10-18): all such names.
+  - key: geonames:9277638
+    name: "La Hoya"
+    why: >-
+      North America: Wikidata's label (Q31693045) carries a disambiguator, "La Hoya (mountain in Turicato)";
+      GeoNames 9277638 gives "La Hoya", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18):
+      all such names.
+  - key: geonames:11404640
+    name: "Cerro El Yerbanis"
+    why: >-
+      North America: Wikidata's label (Q66036698) carries a disambiguator, "Cerro El Yerbanis (Nuevo Leon)";
+      GeoNames 11404640 gives "Cerro El Yerbanis", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:11405792
+    name: "Cerro La Mielera"
+    why: >-
+      North America: Wikidata's label (Q66149182) carries a disambiguator, "Cerro La Mielera (Nuevo Leon)";
+      GeoNames 11405792 gives "Cerro La Mielera", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:4484385
+    name: "Peak Mountain"
+    why: >-
+      North America: Wikidata's label (Q8530346) carries a disambiguator, "Peak Mountain (North Carolina)";
+      GeoNames 4484385 gives "Peak Mountain", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:4978571
+    name: "Shutdown Mountain"
+    why: >-
+      North America: Wikidata's label (Q16900188) carries a disambiguator, "Shutdown Mountain (Maine)";
+      GeoNames 4978571 gives "Shutdown Mountain", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:5129022
+    name: "North Dome"
+    why: >-
+      North America: Wikidata's label (Q8526324) carries a disambiguator, "North Dome (New York)"; GeoNames
+      5129022 gives "North Dome", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5383870
+    name: "Mount Pluto"
+    why: >-
+      North America: Wikidata's label (Q6923001) carries a disambiguator, "Mount Pluto, California"; GeoNames
+      5383870 gives "Mount Pluto", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5416318
+    name: "Castle Peak"
+    why: >-
+      North America: Wikidata's label (Q14684360) carries a disambiguator, "Castle Peak (Sawatch Range)";
+      GeoNames 5416318 gives "Castle Peak", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:5423813
+    name: "Green Mountain"
+    why: >-
+      North America: Wikidata's label (Q14684535) carries a disambiguator, "Green Mountain (Boulder,
+      Colorado)"; GeoNames 5423813 gives "Green Mountain", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:5425576
+    name: "Horseshoe Mountain"
+    why: >-
+      North America: Wikidata's label (Q14684599) carries a disambiguator, "Horseshoe Mountain (Colorado)";
+      GeoNames 5425576 gives "Horseshoe Mountain", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:5426418
+    name: "Jagged Mountain"
+    why: >-
+      North America: Wikidata's label (Q14684657) carries a disambiguator, "Jagged Mountain (Colorado)";
+      GeoNames 5426418 gives "Jagged Mountain", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:5429147
+    name: "Lone Cone"
+    why: >-
+      North America: Wikidata's label (Q14684908) carries a disambiguator, "Lone Cone (Colorado)"; GeoNames
+      5429147 gives "Lone Cone", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5430299
+    name: "Matterhorn Peak"
+    why: >-
+      North America: Wikidata's label (Q1410533) carries a disambiguator, "Matterhorn Peak (Colorado)";
+      GeoNames 5430299 gives "Matterhorn Peak", shown, as the clean-up's (2026-10-17). Owner's decision
+      (2026-10-18): all such names.
+  - key: geonames:5433714
+    name: "Mount Owen"
+    why: >-
+      North America: Wikidata's label (Q14685007) carries a disambiguator, "Mount Owen (Colorado)"; GeoNames
+      5433714 gives "Mount Owen", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5441253
+    name: "Peak 1"
+    why: >-
+      North America: Wikidata's label (Q49081908) carries a disambiguator, "Peak 1 (Tenmile Range)"; GeoNames
+      5441253 gives "Peak 1", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5441255
+    name: "Peak 3"
+    why: >-
+      North America: Wikidata's label (Q49081912) carries a disambiguator, "Peak 3 (Tenmile Range)"; GeoNames
+      5441255 gives "Peak 3", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5441256
+    name: "Peak 4"
+    why: >-
+      North America: Wikidata's label (Q49081913) carries a disambiguator, "Peak 4 (Tenmile Range)"; GeoNames
+      5441256 gives "Peak 4", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5441257
+    name: "Peak 5"
+    why: >-
+      North America: Wikidata's label (Q49081915) carries a disambiguator, "Peak 5 (Tenmile Range)"; GeoNames
+      5441257 gives "Peak 5", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5441258
+    name: "Peak 6"
+    why: >-
+      North America: Wikidata's label (Q49081917) carries a disambiguator, "Peak 6 (Tenmile Range)"; GeoNames
+      5441258 gives "Peak 6", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5441259
+    name: "Peak 7"
+    why: >-
+      North America: Wikidata's label (Q49081918) carries a disambiguator, "Peak 7 (Tenmile Range)"; GeoNames
+      5441259 gives "Peak 7", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5441260
+    name: "Peak 8"
+    why: >-
+      North America: Wikidata's label (Q49081920) carries a disambiguator, "Peak 8 (Tenmile Range)"; GeoNames
+      5441260 gives "Peak 8", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5441261
+    name: "Peak 9"
+    why: >-
+      North America: Wikidata's label (Q49081923) carries a disambiguator, "Peak 9 (Tenmile Range)"; GeoNames
+      5441261 gives "Peak 9", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all such
+      names.
+  - key: geonames:5576760
+    name: "Elk Mountain"
+    why: >-
+      North America: Wikidata's label (Q14684477) carries a disambiguator, "Elk Mountain (Colorado)"; GeoNames
+      5576760 gives "Elk Mountain", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5577088
+    name: "Flagstaff Mountain"
+    why: >-
+      North America: Wikidata's label (Q5457029) carries a disambiguator, "Flagstaff Mountain, Boulder,
+      Colorado"; GeoNames 5577088 gives "Flagstaff Mountain", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:5648448
+    name: "Mount Despair"
+    why: >-
+      North America: Wikidata's label (Q8533591) carries a disambiguator, "Mount Despair (Montana)"; GeoNames
+      5648448 gives "Mount Despair", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5654852
+    name: "Mount Gould"
+    why: >-
+      North America: Wikidata's label (Q8522147) carries a disambiguator, "Mount Gould (Montana)"; GeoNames
+      5654852 gives "Mount Gould", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5657064
+    name: "Mount Henry"
+    why: >-
+      North America: Wikidata's label (Q8532688) carries a disambiguator, "Mount Henry (Montana)"; GeoNames
+      5657064 gives "Mount Henry", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5731532
+    name: "Hogback Mountain"
+    why: >-
+      North America: Wikidata's label (Q8520950) carries a disambiguator, "Hogback Mountain (Klamath County,
+      Oregon)"; GeoNames 5731532 gives "Hogback Mountain", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:5829775
+    name: "Mount Koven"
+    why: >-
+      North America: Wikidata's label (Q16893648) carries a disambiguator, "Mount Koven (Wyoming)"; GeoNames
+      5829775 gives "Mount Koven", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5841205
+    name: "Torrey Peak"
+    why: >-
+      North America: Wikidata's label (Q14951375) carries a disambiguator, "Torrey Peak, Wyoming"; GeoNames
+      5841205 gives "Torrey Peak", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5841713
+    name: "Union Peak"
+    why: >-
+      North America: Wikidata's label (Q14951376) carries a disambiguator, "Union Peak, Wyoming"; GeoNames
+      5841713 gives "Union Peak", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5846329
+    name: "Flat Top Mountain"
+    why: >-
+      North America: Wikidata's label (Q8521471) carries a disambiguator, "Flat Top Mountain (Sitka City and
+      Borough, Alaska)"; GeoNames 5846329 gives "Flat Top Mountain", shown, as the clean-up's (2026-10-17).
+      Owner's decision (2026-10-18): all such names.
+  - key: geonames:5859407
+    name: "Mount Church"
+    why: >-
+      North America: Wikidata's label (Q14680140) carries a disambiguator, "Mount Church (Alaska)"; GeoNames
+      5859407 gives "Mount Church", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: geonames:5868768
+    name: "Mount Michelson"
+    why: >-
+      North America: Wikidata's label (Q8526207) carries a disambiguator, "Mount Michelson (Chugach
+      Mountains)"; GeoNames 5868768 gives "Mount Michelson", shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
+  - key: geonames:8096104
+    name: "Mount Stevens"
+    why: >-
+      North America: Wikidata's label (Q8535058) carries a disambiguator, "Mount Stevens (Alaska)"; GeoNames
+      8096104 gives "Mount Stevens", shown, as the clean-up's (2026-10-17). Owner's decision (2026-10-18): all
+      such names.
+  - key: wikidata:Q5645440
+    name: "Cerro Rabón"
+    why: >-
+      North America: Wikidata's label (Q5645440) carries a disambiguator, "Cerro rabón, Oaxaca"; the item's
+      own es label gives "Cerro Rabón", spelt so by the source, shown, as the clean-up's (2026-10-17). Owner's
+      decision (2026-10-18): all such names.
 show_height:
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
   - key: geonames:4019908
@@ -46200,3 +48144,10 @@ show_height:
       Copernicus GLO-30 reads 5,340 m at the drawn point and 5,361 m within 400 m, which fits GeoNames'
       value (46 m below; 150 m allowed above 5,000 m) and not Wikidata's (344 m). ADR 0012, stage 13's
       seen item.
+
+  # North America, owner's decisions (2026-10-18)
+  - key: wikidata:Q121069182
+    why: >-
+      Echo Peaks: #0's 3,367 m, the highest of the group's pinnacles (owner's decision, 2026-10-18). Without
+      it the display rule shows 3,306 m, the value three numbered items (#4, #7, #9) agree on. Copernicus
+      GLO-30 reads 3,318 m within 300 m of #0 (49 m below; 30 m cells smooth a pinnacle).
