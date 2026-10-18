@@ -50,6 +50,7 @@ SLOW = {
     "tests/test_europe_americas_cleanup.py::fixture=peaks": {"peaks"},
     "tests/test_europe_americas_decisions.py::fixture=peaks": {"peaks"},
     "tests/test_africa_asia_decisions.py::test_shown_heights_where_two_records_agree": {"peaks"},
+    "tests/test_peak_qualifiers.py::fixture=peaks": {"peaks"},
 }
 
 # What a changed fix file can affect. Only data files: the layers' code imports from one another

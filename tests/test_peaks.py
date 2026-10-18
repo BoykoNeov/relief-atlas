@@ -77,10 +77,42 @@ def test_set_name_picks_only_a_name_the_sources_give(capsys):
     assert "no longer needed" in capsys.readouterr().out
 
 
+def test_set_name_trims_only_a_qualifier_at_the_end(capsys):
+    import pandas as pd
+
+    gn = pd.DataFrame({"name": ["Mount Blue"], "asciiname": ["Mount Blue"], "alternatenames": [""]},
+                      index=pd.Index(["1"], name="geonameid"))
+    rec = lambda en: {"keys": [("wikidata", "Q1")], "name": en, "names": {"en": en}}  # noqa: E731
+    assert peaks.without_qualifier("Ruen (peak)") == "Ruen"
+    assert peaks.without_qualifier("Croaghaun, County Carlow") == "Croaghaun"
+    assert peaks.without_qualifier("Los Morretes, Tías (Lanzarote)") == "Los Morretes"
+    assert peaks.without_qualifier("Mount Kunimi (Nabari and Tsu, Mie and Soni, Nara)") == "Mount Kunimi"
+    assert peaks.without_qualifier("Skålnatten,store") is None   # GeoNames' inverted qualifier: part of the name
+    assert peaks.without_qualifier("Mont Lozere - Pic Cassini") is None
+    for en, bare in (("Ruen (peak)", "Ruen"), ("Croaghaun, County Carlow", "Croaghaun")):
+        r = rec(en)
+        peaks.set_name(r, {("wikidata", "Q1"): bare}, gn, {("wikidata", "Q1")})
+        assert r["name"] == bare and r["names"]["en"] == en
+    r = rec("гора Улутау (Халиловский сельсовет)")   # a lower-case label: the map name starts with a capital
+    peaks.set_name(r, {("wikidata", "Q1"): "Гора Улутау"}, gn, {("wikidata", "Q1")})
+    assert r["name"] == "Гора Улутау"
+    with pytest.raises(ValueError, match="not a name its sources give"):   # without `trim`
+        peaks.set_name(rec("Ruen (peak)"), {("wikidata", "Q1"): "Ruen"}, gn)
+    for cut in ("Ru", "Ruen (pea", "peak"):   # only the whole qualifier at the end
+        with pytest.raises(ValueError, match="without its qualifier"):
+            peaks.set_name(rec("Ruen (peak)"), {("wikidata", "Q1"): cut}, gn, {("wikidata", "Q1")})
+    r = {"keys": [("geonames", "1")], "name": "Mount Blue (Maine)", "names": {"en": "Mount Blue (Maine)"}}
+    peaks.set_name(r, {("geonames", "1"): "Mount Blue"}, gn, {("geonames", "1")})   # a record gives it now
+    assert r["name"] == "Mount Blue" and "no longer needed" in capsys.readouterr().out
+
+
 def test_name_overrides_read_one_per_key(tmp_path):
     path = tmp_path / "o.yaml"
     path.write_text("name:\n  - {key: 'geonames:1', name: A}\n", encoding="utf-8")
     assert peaks.read_overrides(path)["name"] == {("geonames", "1"): "A"}
+    path.write_text("name:\n  - {key: 'geonames:1', name: A}\n  - {key: 'wikidata:Q2', name: B, trim: true}\n",
+                    encoding="utf-8")
+    assert peaks.read_overrides(path)["name_trim"] == {("wikidata", "Q2")}
     path.write_text("name:\n  - {key: 'geonames:1', name: A}\n  - {key: 'geonames:1', name: B}\n", encoding="utf-8")
     with pytest.raises(ValueError, match="two `name` entries"):
         peaks.read_overrides(path)

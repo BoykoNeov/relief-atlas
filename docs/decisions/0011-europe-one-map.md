@@ -541,3 +541,21 @@ The clean-up's held items, decided by the owner, with South America's and North 
 **Unchanged, by the owner's decision:** Merkys, Sázava and Glan, whose Natural Earth lines lie a few km off HydroRIVERS' course.
 
 Results: 92,768 peaks, as before; 80 names changed. Tests: `tests/test_europe_americas_decisions.py`.
+
+## Qualifiers in peak names on every map (2026-10-18)
+
+The owner chose to finish what the decision above left: Wikipedia's qualifiers in every peak name ("Mount Blue (Maine)", "Ruen (peak)", "Croaghaun, County Carlow"), on all eight maps.
+
+1. **A record's bare name, on the other maps.** The rule above (a `name` entry showing a bare name one of the peak's own records gives) now covers Africa, Asia, Oceania, Antarctica and the Atlas: 44 entries ("Djebel Ghorra (Jendouba)", "Gamsberg (Namibia)", "Tiger Hill, Kargil", "Paya Taung(Sagaing)", "Mount D'Urville, Antarctica"…), keyed on the GeoNames record that gives the name, else the Wikidata item; "Baya, Ganassi" shows a merged item's label, Baya Mountain.
+2. **Else the label without its qualifier (`trim`).** Where no record gives the bare name, an entry with `trim: true` shows a source's name with its qualifier cut off: all after the first comma ("X, Y"), else a bracket at the end ("X (Y)"); `without_qualifier` in `pipeline/features/peaks.py`. It is still checked against the peak's own names, so an entry cannot make up a name, only drop the qualifier (and start it with a capital, as every map name: "гора Улутау (Халиловский сельсовет)" as Гора Улутау). 534 entries: Iranian, Turkish and Japanese items qualified by province or county ("Mount Zarrin (Damavand County)", "Mount Küre (Ankara)", "Mount Kunimi (Tokushima)"), Russian labels qualified "(гора)", Polish peaks qualified by range in German ("Kobyła (Isergebirge)"), Andean items qualified by province ("Kunturiri (Sajama)"), heights ("Kalantzi (1331 m)"), and the three the decision above left for their spelling ("Roßkopf (Tuxer Alpen)", "Bois Noirs (Livradois)"). Several peaks now share a name (four Kunturiri, two Mount Bibi Shahrbanu), as their sources' bare names do.
+3. **Kept as they are:** qualifiers that tell summits of one mountain apart ("Jabal Harf Tila (major)" and "(minor)", "Mount Currie (NW summit)", "Meall nan Eun (eastern summit)", "Chandra Parbat (South)", "Veliki Međed (Sjeverni vrh)"), unnamed peaks known by their qualifier ("P. 6809 (NW RIMO)"), numbers ("Peak 11,272"), GeoNames' inverted qualifiers ("Skålnatten,store", "Ringstindane,østre"), Spanish inversions ("Tabar, Sierra de"), the "X - Y" forms, and Antarctica's inverted names (below).
+
+**Held for the owner:**
+- Antarctica's 52 inverted names from GeoNames ("Beck, Mount", "Satellite, The", "Romanovskogo, gora", "Lowel Thomas, Monte"): cutting the end would leave "Beck"; turning them round ("Mount Beck") would be a name no source gives.
+- Dual names in brackets: Mount Ellery (Barumpa), Mount Abrupt (Mount Murdadjoog), Mount Humphries (Whakaihuwaka), Mount Laurie (Îyâmnathka), Anû Kathâ Îpa (Bald Eagle Peak); alternate names: Col Burgiou (o Burgion), Kel Kaya (Dermen Kaya), Kučko Ramo (Trorogi krš), Chorna Hora (Pip Ivan), "Picco di Mezzodì / Weissenfelser Mittagskogel / Poldnik (Kopa)", Leolaco (Dai-Sua), Mount Troun (Sakib).
+- GeoNames' "(historical)", a name no longer in use: Kohala, 1268 Feet Mountain, Mong Fo Shan.
+- Kamchatka volcanoes whose bare label would be an English word: Big, Yellow, Pan, Central, Bear, Oval, Tundra ("(volcano)"); "Republic (peek)".
+- Ranges or fields filed as peaks: Sverdrupfjella (H.U.), Манырак (горы), Лагуна-Бланка (вулканическое поле).
+- Labels that are not a name: "Red Mountain is located in Wadi Maqsi, specifically Wadi Falah…", "Hassan Tayara (film)", "Mountain in Minō, Osaka prefecture, Japan", "Vevčani (North Macedonia : Opština)", "Stari Grad Kaštela(Pećine)", "Ben Bulben, Gleniff and Glenade Complex", "Steamboat Springs, Nevada".
+
+Tests: `tests/test_peak_qualifiers.py`, `test_set_name_trims_only_a_qualifier_at_the_end` in `tests/test_peaks.py`.

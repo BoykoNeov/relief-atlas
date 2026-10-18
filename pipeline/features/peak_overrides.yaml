@@ -47341,6 +47341,2900 @@ name:
       North America: Wikidata's label (Q5645440) carries a disambiguator, "Cerro rabón, Oaxaca"; the item's
       own es label gives "Cerro Rabón", spelt so by the source, shown, as the clean-up's (2026-10-17). Owner's
       decision (2026-10-18): all such names.
+  # Other maps (Africa, Asia, Oceania, Antarctica), 2026-10-18: the same rule as Europe's and the Americas'
+  # (ADR 0011, stage 10), a record that gives the bare name.
+  - key: geonames:2470907
+    name: "Djebel Ghorra"
+    why: >-
+      Africa and Atlas: the shown name carries a qualifier, "Djebel Ghorra (Jendouba)"; GeoNames 2470907 gives
+      "Djebel Ghorra", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:422505
+    name: "Ntega"
+    why: >-
+      Africa: the shown name carries a qualifier, "Ntega (Burundi)"; GeoNames 422505 gives
+      "Ntega", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:932113
+    name: "Sefikeng"
+    why: >-
+      Africa: the shown name carries a qualifier, "Sefikeng, mountain"; GeoNames 932113 gives
+      "Sefikeng", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:2410767
+    name: "São Pedro"
+    why: >-
+      Africa: the shown name carries a qualifier, "São Pedro, São Tomé"; GeoNames 2410767 gives
+      "São Pedro", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:2411208
+    name: "Cantagalo"
+    why: >-
+      Africa: the shown name carries a qualifier, "Cantagalo, Hill, Sao Tomé"; GeoNames 2411208 gives
+      "Cantagalo", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:2521010
+    name: "Montaña Bermeja"
+    why: >-
+      Africa: the shown name carries a qualifier, "Montaña Bermeja, Tenerife"; GeoNames 2521010 gives
+      "Montaña Bermeja", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:2521011
+    name: "Montaña Bermeja"
+    why: >-
+      Africa: the shown name carries a qualifier, "Montaña Bermeja (Tenerife)"; GeoNames 2521011 gives
+      "Montaña Bermeja", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:3357445
+    name: "Gamsberg"
+    why: >-
+      Africa: the shown name carries a qualifier, "Gamsberg (Namibia)"; GeoNames 3357445 gives
+      "Gamsberg", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:3374130
+    name: "Monte Verde"
+    why: >-
+      Africa: the shown name carries a qualifier, "Monte Verde, Cape Verde"; GeoNames 3374130 gives
+      "Monte Verde", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:13441381
+    name: "Piton Rouge"
+    why: >-
+      Africa: the shown name carries a qualifier, "Piton Rouge, Le Tampon"; GeoNames 13441381 gives
+      "Piton Rouge", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:389226
+    name: "Duzdağ"
+    why: >-
+      Asia: the shown name carries a qualifier, "Duzdağ, Nakhichevan"; GeoNames 389226 gives
+      "Duzdağ", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:403629
+    name: "Kuh-e Siah"
+    why: >-
+      Asia: the shown name carries a qualifier, "Kuh-e Siah (Khorheh)"; GeoNames 403629 gives
+      "Kuh-e Siah", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:414545
+    name: "Mazi"
+    why: >-
+      Asia: the shown name carries a qualifier, "Mazi, Cyprus"; GeoNames 414545 gives
+      "Mazi", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:866148
+    name: "Tsmak"
+    why: >-
+      Asia: the shown name carries a qualifier, "Tsmak (Ararat marz)"; GeoNames 866148 gives
+      "Tsmak", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1300637
+    name: "Paya Taung"
+    why: >-
+      Asia: the shown name carries a qualifier, "Paya Taung(Sagaing)"; GeoNames 1300637 gives
+      "Paya Taung", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1300638
+    name: "Paya Taung"
+    why: >-
+      Asia: the shown name carries a qualifier, "Paya Taung(Bago)"; GeoNames 1300638 gives
+      "Paya Taung", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1300640
+    name: "Paya Taung"
+    why: >-
+      Asia: the shown name carries a qualifier, "Paya Taung(Taninthayi)"; GeoNames 1300640 gives
+      "Paya Taung", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1300641
+    name: "Paya Taung"
+    why: >-
+      Asia: the shown name carries a qualifier, "Paya Taung(Taninthayi)"; GeoNames 1300641 gives
+      "Paya Taung", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1834325
+    name: "Dongdaesan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Dongdaesan (Ulsan)"; GeoNames 1834325 gives
+      "Dongdaesan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1838525
+    name: "Busan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Busan (mountain)"; GeoNames 1838525 gives
+      "Busan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1840816
+    name: "Muryongsan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Muryongsan, Ulsan"; GeoNames 1840816 gives
+      "Muryongsan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1846920
+    name: "Ansan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Ansan (Gangwon)"; GeoNames 1846920 gives
+      "Ansan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1874720
+    name: "Maebongsan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Maebongsan (Poptong)"; GeoNames 1874720 gives
+      "Maebongsan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:1893106
+    name: "Taehwasan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Taehwasan (Chungcheongbuk-do/Gangwon-do)"; GeoNames 1893106 gives
+      "Taehwasan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:6571972
+    name: "Samseongsan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Samseongsan (Gyeonggi/Seoul)"; GeoNames 6571972 gives
+      "Samseongsan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:6577384
+    name: "Jeonggwang-san"
+    why: >-
+      Asia: the shown name carries a qualifier, "Jeonggwang-san(jeong-gwangsan)"; GeoNames 6577384 gives
+      "Jeonggwang-san", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:6803244
+    name: "Geomdansan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Geomdansan (Hanam)"; GeoNames 6803244 gives
+      "Geomdansan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:6814063
+    name: "Obongsan"
+    why: >-
+      Asia: the shown name carries a qualifier, "Obongsan (Hwacheon/Chuncheon)"; GeoNames 6814063 gives
+      "Obongsan", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:9631986
+    name: "O Dake"
+    why: >-
+      Asia: the shown name carries a qualifier, "O Dake (Mount Nijō)"; GeoNames 9631986 gives
+      "O Dake", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:9631987
+    name: "Me Dake"
+    why: >-
+      Asia: the shown name carries a qualifier, "Me Dake (Mount Nijō)"; GeoNames 9631987 gives
+      "Me Dake", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:11460519
+    name: "Club Hill"
+    why: >-
+      Asia: the shown name carries a qualifier, "Club Hill, Nilgiris"; GeoNames 11460519 gives
+      "Club Hill", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: wikidata:Q16901632
+    name: "Tiger Hill"
+    why: >-
+      Asia: the shown name carries a qualifier, "Tiger Hill, Darjeeling"; the item's own label (Q16901632) gives
+      "Tiger Hill", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: wikidata:Q7801416
+    name: "Tiger Hill"
+    why: >-
+      Asia: the shown name carries a qualifier, "Tiger Hill, Kargil"; the item's own label (Q7801416) gives
+      "Tiger Hill", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:2135821
+    name: "Nagat"
+    why: >-
+      Oceania: the shown name carries a qualifier, "Nagat, Vanuatu"; GeoNames 2135821 gives
+      "Nagat", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:2138057
+    name: "Tiaré"
+    why: >-
+      Oceania: the shown name carries a qualifier, "Tiaré (summit)"; GeoNames 2138057 gives
+      "Tiaré", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:2165657
+    name: "Gibraltar Peak"
+    why: >-
+      Oceania: the shown name carries a qualifier, "Gibraltar Peak (Canberra)"; GeoNames 2165657 gives
+      "Gibraltar Peak", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:8165081
+    name: "Big Jack Mountain"
+    why: >-
+      Oceania: the shown name carries a qualifier, "Big Jack Mountain, Bega Valley"; GeoNames 8165081 gives
+      "Big Jack Mountain", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:8165571
+    name: "Mount Hopeless"
+    why: >-
+      Oceania: the shown name carries a qualifier, "Mount Hopeless (New South Wales)"; GeoNames 8165571 gives
+      "Mount Hopeless", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:8167743
+    name: "Vinegar Hill"
+    why: >-
+      Oceania: the shown name carries a qualifier, "Vinegar Hill, New South Wales, Australia"; GeoNames 8167743 gives
+      "Vinegar Hill", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:6627107
+    name: "Turks Head Ridge"
+    why: >-
+      Antarctica: the shown name carries a qualifier, "Turks Head Ridge, The"; GeoNames 6627107 gives
+      "Turks Head Ridge", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:6631209
+    name: "Citadel Peak"
+    why: >-
+      Antarctica: the shown name carries a qualifier, "Citadel Peak (Antarctica)"; GeoNames 6631209 gives
+      "Citadel Peak", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: geonames:6631750
+    name: "Mount D'Urville"
+    why: >-
+      Antarctica: the shown name carries a qualifier, "Mount D'Urville, Antarctica"; GeoNames 6631750 gives
+      "Mount D'Urville", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  - key: wikidata:Q21743196
+    name: "Mount Armstrong"
+    why: >-
+      Antarctica: the shown name carries a qualifier, "Mount Armstrong (Antarctica)"; the item's own label (Q21743196) gives
+      "Mount Armstrong", shown, as on the Europe and Americas maps (owner's decision, 2026-10-18).
+  # Wikipedia's qualifier cut off where no record gives the bare name (`trim`; owner's decision, 2026-10-18).
+  - key: wikidata:Q3032824
+    name: "Jebel Gorra"
+    trim: true
+    why: >-
+      Africa and Atlas: the shown name "Jebel Gorra (Beja)" without its qualifier.
+  - key: wikidata:Q23937575
+    name: "Jabal Samrā'"
+    trim: true
+    why: >-
+      Africa: the shown name "Jabal Samrā' (mountain)" without its qualifier.
+  - key: wikidata:Q28407812
+    name: "The Sentinel"
+    trim: true
+    why: >-
+      Africa: the shown name "The Sentinel, Hout Bay" without its qualifier.
+  - key: wikidata:Q138514656
+    name: "Los Morretes"
+    trim: true
+    why: >-
+      Africa: the shown name "Los Morretes, Tías (Lanzarote)" without its qualifier.
+  - key: wikidata:Q2137471
+    name: "Regenstein"
+    trim: true
+    why: >-
+      Africa: the shown name "Regenstein (Namibia)" without its qualifier.
+  - key: wikidata:Q55605777
+    name: "Bordeira"
+    trim: true
+    why: >-
+      Africa: the shown name "Bordeira (Fogo)" without its qualifier.
+  - key: wikidata:Q61357113
+    name: "Cleft Peak"
+    trim: true
+    why: >-
+      Africa: the shown name "Cleft Peak (South Africa)" without its qualifier.
+  - key: wikidata:Q99510748
+    name: "Montaña de Taco"
+    trim: true
+    why: >-
+      Africa: the shown name "Montaña de Taco (embalse)" without its qualifier.
+  - key: wikidata:Q26873522
+    name: "Mount Rostam"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Rostam (Khusf County)" without its qualifier.
+  - key: wikidata:Q26873976
+    name: "Mount Dakhmeh"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Dakhmeh (Shirkuh Rural District)" without its qualifier.
+  - key: wikidata:Q26877245
+    name: "Mount Zarrin"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Zarrin (Damavand County)" without its qualifier.
+  - key: wikidata:Q26878648
+    name: "Mount Rahimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Rahimi (Bushehr Province)" without its qualifier.
+  - key: wikidata:Q96043384
+    name: "Mount Shotor"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Shotor (Zanjan Province)" without its qualifier.
+  - key: wikidata:Q95143873
+    name: "Mount Shahrak"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Shahrak (Fars)" without its qualifier.
+  - key: wikidata:Q26879423
+    name: "Mount Sang-e Surakh"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Sang-e Surakh (Hamadan Province)" without its qualifier.
+  - key: wikidata:Q26884894
+    name: "Mount Hashtad"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Hashtad (Isfahan Province)" without its qualifier.
+  - key: wikidata:Q26898317
+    name: "Mount Bibi Shahrbanu"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Bibi Shahrbanu (Hormozgan)" without its qualifier.
+  - key: wikidata:Q26898850
+    name: "Mount Baba Kuhi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Baba Kuhi (Fars)" without its qualifier.
+  - key: wikidata:Q49042782
+    name: "Mount Köse"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Köse (Manisa)" without its qualifier.
+  - key: wikidata:Q49042825
+    name: "Mount Küre"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Küre (Ankara)" without its qualifier.
+  - key: wikidata:Q49042827
+    name: "Mount Küre"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Küre (İzmir)" without its qualifier.
+  - key: wikidata:Q49042815
+    name: "Mount Küp"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Küp (Hakkari)" without its qualifier.
+  - key: wikidata:Q49042770
+    name: "Mount Köroğlu"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Köroğlu (Sivas)" without its qualifier.
+  - key: wikidata:Q49042404
+    name: "Mount Koç"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Koç (Kayseri)" without its qualifier.
+  - key: wikidata:Q49042403
+    name: "Mount Koç"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Koç (Kahramanmaraş)" without its qualifier.
+  - key: wikidata:Q49041863
+    name: "Kıraç Hill"
+    trim: true
+    why: >-
+      Asia: the shown name "Kıraç Hill (Denizli)" without its qualifier.
+  - key: wikidata:Q49041560
+    name: "Mount Kılınç"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kılınç (Sivas)" without its qualifier.
+  - key: wikidata:Q49041559
+    name: "Mount Kılınç"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kılınç (Manisa)" without its qualifier.
+  - key: wikidata:Q49041566
+    name: "Kılıç Hill"
+    trim: true
+    why: >-
+      Asia: the shown name "Kılıç Hill (Aksaray)" without its qualifier.
+  - key: wikidata:Q49041413
+    name: "Mount Keçi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Keçi (Manisa)" without its qualifier.
+  - key: wikidata:Q5598924
+    name: "Mount Barf Anbar"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Barf Anbar (Qom Province)" without its qualifier.
+  - key: wikidata:Q26900567
+    name: "Mount Bibi Shahrbanu"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Bibi Shahrbanu (Tehran Province)" without its qualifier.
+  - key: wikidata:Q26902457
+    name: "Mount Chahak"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Chahak (Amol County)" without its qualifier.
+  - key: wikidata:Q26902455
+    name: "Mount Tiz"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Tiz (Amol County)" without its qualifier.
+  - key: wikidata:Q26902453
+    name: "Mount Zereshki"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Zereshki (Amol County)" without its qualifier.
+  - key: wikidata:Q26902433
+    name: "Mount Gol Zard"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Gol Zard (Amol County)" without its qualifier.
+  - key: wikidata:Q2961734
+    name: "Shavnabada"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Shavnabada (Samsari)" without its qualifier.
+  - key: wikidata:Q24683493
+    name: "Mtatsminda"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Mtatsminda (Ksani)" without its qualifier.
+  - key: wikidata:Q49042785
+    name: "Mount Köse"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Köse (Çorum)" without its qualifier.
+  - key: wikidata:Q49042780
+    name: "Mount Köse"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Köse (Kars)" without its qualifier.
+  - key: wikidata:Q49042772
+    name: "Mount Köroğlu"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Köroğlu (Tokat)" without its qualifier.
+  - key: wikidata:Q49042397
+    name: "Mount Koç"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Koç (Artvin)" without its qualifier.
+  - key: wikidata:Q49042261
+    name: "Kocaçal Hill"
+    trim: true
+    why: >-
+      Asia: the shown name "Kocaçal Hill (Samsun)" without its qualifier.
+  - key: wikidata:Q49041563
+    name: "Kılıç Hill"
+    trim: true
+    why: >-
+      Asia: the shown name "Kılıç Hill (Giresun)" without its qualifier.
+  - key: wikidata:Q24687188
+    name: "Mtatsminda"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Mtatsminda (Mtskheta-Mtianeti)" without its qualifier.
+  - key: wikidata:Q4081652
+    name: "Belaya Mountain"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Belaya Mountain (Ural)" without its qualifier.
+  - key: wikidata:Q10881803
+    name: "Five Finger Mountain"
+    trim: true
+    why: >-
+      Asia: the shown name "Five Finger Mountain (Hsinchu)" without its qualifier.
+  - key: wikidata:Q10934654
+    name: "Data Mountain"
+    trim: true
+    why: >-
+      Asia: the shown name "Data Mountain (Taiwan)" without its qualifier.
+  - key: wikidata:Q31492071
+    name: "Baya Mountain"
+    why: >-
+      Asia: the shown name, the best-known item's English label, carries a qualifier, "Baya, Ganassi"; a merged
+      item's English label (Q31492071) gives "Baya Mountain", shown.
+  - key: wikidata:Q5409714
+    name: "Eungbongsan"
+    trim: true
+    why: >-
+      Asia: the shown name "Eungbongsan (Gangwon/North Gyeongsang)" without its qualifier.
+  - key: wikidata:Q31687172
+    name: "Mount Tokura"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Tokura (Ina, Komagane)" without its qualifier.
+  - key: wikidata:Q11613971
+    name: "Mount Senjō"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Senjō (Tottori)" without its qualifier.
+  - key: wikidata:Q31696102
+    name: "Mount Masugata"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Masugata (Asahi Mountains)" without its qualifier.
+  - key: wikidata:Q21652974
+    name: "Mount Kunimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kunimi (Kochi, Kochi)" without its qualifier.
+  - key: wikidata:Q11421352
+    name: "Mount Kunimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kunimi (Tokushima)" without its qualifier.
+  - key: wikidata:Q56611814
+    name: "Mount Bishamon"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Bishamon (Ryōhaku Mountains)" without its qualifier.
+  - key: wikidata:Q31708629
+    name: "Mount Kunimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kunimi (Niigata)" without its qualifier.
+  - key: wikidata:Q745231
+    name: "Peak Pobeda"
+    trim: true
+    why: >-
+      Asia: the shown name "Peak Pobeda, Sakha" without its qualifier.
+  - key: wikidata:Q49042406
+    name: "Mount Koç–South"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Koç–South (Van)" without its qualifier.
+  - key: wikidata:Q49042692
+    name: "Kuş Hill"
+    trim: true
+    why: >-
+      Asia: the shown name "Kuş Hill (Bingöl)" without its qualifier.
+  - key: wikidata:Q26907509
+    name: "Mount Ab Sefid"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Ab Sefid (Amol County)" without its qualifier.
+  - key: wikidata:Q26911453
+    name: "Mount Buran"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Buran (Marivan County)" without its qualifier.
+  - key: wikidata:Q5725521
+    name: "Mount Shahbaz"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Shahbaz (Markazi)" without its qualifier.
+  - key: wikidata:Q49041328
+    name: "Mount Kestane"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kestane (Çanakkale)" without its qualifier.
+  - key: wikidata:Q49042408
+    name: "Mount Koç–North"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Koç–North (Van)" without its qualifier.
+  - key: wikidata:Q26929369
+    name: "Mount Qebleh"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Qebleh (Kazerun County)" without its qualifier.
+  - key: wikidata:Q26931738
+    name: "Mount Guni"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Guni (Saveh/Tafresh County)" without its qualifier.
+  - key: wikidata:Q26932201
+    name: "Mount Bar Aftab"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Bar Aftab (Khorheh)" without its qualifier.
+  - key: wikidata:Q26940578
+    name: "Mount Dakhmeh"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Dakhmeh (Nir District)" without its qualifier.
+  - key: wikidata:Q26947311
+    name: "Mount Zardan"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Zardan (Ferdows County)" without its qualifier.
+  - key: wikidata:Q31493842
+    name: "Mount Jōdo"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Jōdo (Saga)" without its qualifier.
+  - key: wikidata:Q11421354
+    name: "Mount Kunimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kunimi (Nagasaki)" without its qualifier.
+  - key: wikidata:Q26978661
+    name: "Mount Sheytan"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Sheytan (Kerman Province)" without its qualifier.
+  - key: wikidata:Q31508629
+    name: "Mount Shaka"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Shaka (Kyōto and Ōsaka)" without its qualifier.
+  - key: wikidata:Q31510132
+    name: "Mount Tengura"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Tengura (Nara)" without its qualifier.
+  - key: wikidata:Q6921722
+    name: "Mount Kunimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kunimi (Matsusaka, Mie and Higashiyoshino, Nara)" without its qualifier.
+  - key: wikidata:Q31510738
+    name: "Mount Kunimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kunimi (Nabari and Tsu, Mie and Soni, Nara)" without its qualifier.
+  - key: wikidata:Q31512710
+    name: "Mount Sanpō"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Sanpō (Saga)" without its qualifier.
+  - key: wikidata:Q31512728
+    name: "Mount Tsubaki"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Tsubaki (Saga)" without its qualifier.
+  - key: wikidata:Q31513148
+    name: "Mount Shiraishi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Shiraishi (Saga)" without its qualifier.
+  - key: wikidata:Q49042400
+    name: "Mount Koç"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Koç (Bayburt)" without its qualifier.
+  - key: wikidata:Q49042248
+    name: "Koca Hill"
+    trim: true
+    why: >-
+      Asia: the shown name "Koca Hill (Çorum)" without its qualifier.
+  - key: wikidata:Q49041973
+    name: "Kızıl Hill"
+    trim: true
+    why: >-
+      Asia: the shown name "Kızıl Hill (Çorum)" without its qualifier.
+  - key: wikidata:Q49042814
+    name: "Mount Küp"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Küp (Elazığ)" without its qualifier.
+  - key: wikidata:Q135983624
+    name: "Snowdon Peak"
+    trim: true
+    why: >-
+      Asia: the shown name "Snowdon Peak, Nilgiris" without its qualifier.
+  - key: wikidata:Q128790245
+    name: "Mount Buran"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Buran (Chalus County)" without its qualifier.
+  - key: wikidata:Q10862992
+    name: "Mount Sheytan"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Sheytan (Gilan Province)" without its qualifier.
+  - key: wikidata:Q108395246
+    name: "Mount Myoho"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Myoho (Ibigawa, Gifu)" without its qualifier.
+  - key: wikidata:Q10894014
+    name: "Guanmenshan"
+    trim: true
+    why: >-
+      Asia: the shown name "Guanmenshan (Benxi)" without its qualifier.
+  - key: wikidata:Q11421353
+    name: "Mount Kunimi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kunimi (Fukushima)" without its qualifier.
+  - key: wikidata:Q11512227
+    name: "Mount Myojo"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Myojo (Niigata)" without its qualifier.
+  - key: wikidata:Q11607992
+    name: "Mount Amigasa"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Amigasa (Ōsaka)" without its qualifier.
+  - key: wikidata:Q11663885
+    name: "鞍掛山"
+    trim: true
+    why: >-
+      Asia: the shown name "鞍掛山 (愛知縣)" without its qualifier.
+  - key: wikidata:Q122724242
+    name: "Гора Улутау"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Гора Улутау (Халиловский сельсовет)" without its qualifier.
+  - key: wikidata:Q12591430
+    name: "Daedeoksan"
+    trim: true
+    why: >-
+      Asia: the shown name "Daedeoksan (Samcheok/Taebaek)" without its qualifier.
+  - key: wikidata:Q12595748
+    name: "Munsusan"
+    trim: true
+    why: >-
+      Asia: the shown name "Munsusan (Yongin)" without its qualifier.
+  - key: wikidata:Q130974740
+    name: "Mount Nabi Yunis"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Nabi Yunis, Syria" without its qualifier.
+  - key: wikidata:Q131838988
+    name: "Mount Takagi"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Takagi (Yoshino)" without its qualifier.
+  - key: wikidata:Q139578993
+    name: "Peak Karlytau"
+    trim: true
+    why: >-
+      Asia: the shown name "Peak Karlytau (Saryjaz)" without its qualifier.
+  - key: wikidata:Q140288984
+    name: "Lotus Mountain"
+    trim: true
+    why: >-
+      Asia: the shown name "Lotus Mountain (Shanwei)" without its qualifier.
+  - key: wikidata:Q16493783
+    name: "Дус-Даг"
+    trim: true
+    why: >-
+      Asia: the shown name "Дус-Даг (гора)" without its qualifier.
+  - key: wikidata:Q19776524
+    name: "Mount Hiba"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Hiba (Hiroshima)" without its qualifier.
+  - key: wikidata:Q20486205
+    name: "Kyzyltau"
+    trim: true
+    why: >-
+      Asia: the shown name "Kyzyltau (Pavlodar Region)" without its qualifier.
+  - key: wikidata:Q21211475
+    name: "Mount Ziyaret"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Ziyaret (Ardahan)" without its qualifier.
+  - key: wikidata:Q21211476
+    name: "Mount Ziyaret"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Ziyaret (Artvin)" without its qualifier.
+  - key: wikidata:Q21695031
+    name: "Ağdağ"
+    trim: true
+    why: >-
+      Asia: the shown name "Ağdağ (Erzurum)" without its qualifier.
+  - key: wikidata:Q21696023
+    name: "Başyurd"
+    trim: true
+    why: >-
+      Asia: the shown name "Başyurd (Ardahan)" without its qualifier.
+  - key: wikidata:Q21697238
+    name: "Mount Ziyaret"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Ziyaret (Kars)" without its qualifier.
+  - key: wikidata:Q23199052
+    name: "Аблей"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Аблей (гора)" without its qualifier.
+  - key: wikidata:Q23995030
+    name: "Gujibong Peak"
+    trim: true
+    why: >-
+      Asia: the shown name "Gujibong Peak, Gimhae" without its qualifier.
+  - key: wikidata:Q28048803
+    name: "Чалпан"
+    trim: true
+    why: >-
+      Asia: the shown name "Чалпан (гора, Хакасия, Таштыпский район)" without its qualifier.
+  - key: wikidata:Q31306287
+    name: "Кюмюркёй"
+    trim: true
+    why: >-
+      Asia: the shown name "Кюмюркёй (гора)" without its qualifier.
+  - key: wikidata:Q4068570
+    name: "Арарат"
+    trim: true
+    why: >-
+      Asia: the shown name "Арарат (Хакасия)" without its qualifier.
+  - key: wikidata:Q4090891
+    name: "Болотная"
+    trim: true
+    why: >-
+      Asia: the shown name "Болотная (гора)" without its qualifier.
+  - key: wikidata:Q4129248
+    name: "Высокая"
+    trim: true
+    why: >-
+      Asia: the shown name "Высокая (гора, Хакасия)" without its qualifier.
+  - key: wikidata:Q4143970
+    name: "Горелая"
+    trim: true
+    why: >-
+      Asia: the shown name "Горелая (гора, Абаканский хребет)" without its qualifier.
+  - key: wikidata:Q4148786
+    name: "Grechishkina"
+    trim: true
+    why: >-
+      Asia: the shown name "Grechishkina (volcano)" without its qualifier.
+  - key: wikidata:Q416948
+    name: "Akdağ"
+    trim: true
+    why: >-
+      Asia: the shown name "Akdağ (Denizli)" without its qualifier.
+  - key: wikidata:Q4210886
+    name: "Kamenisty"
+    trim: true
+    why: >-
+      Asia: the shown name "Kamenisty (volcano)" without its qualifier.
+  - key: wikidata:Q4240420
+    name: "Krestovsky"
+    trim: true
+    why: >-
+      Asia: the shown name "Krestovsky (Near Flat Hill)" without its qualifier.
+  - key: wikidata:Q4247298
+    name: "Kunhilok"
+    trim: true
+    why: >-
+      Asia: the shown name "Kunhilok (volcano)" without its qualifier.
+  - key: wikidata:Q4250394
+    name: "Kuyul"
+    trim: true
+    why: >-
+      Asia: the shown name "Kuyul (volcano)" without its qualifier.
+  - key: wikidata:Q4252361
+    name: "Lagerny"
+    trim: true
+    why: >-
+      Asia: the shown name "Lagerny (volcano)" without its qualifier.
+  - key: wikidata:Q4280248
+    name: "Мангутай"
+    trim: true
+    why: >-
+      Asia: the shown name "Мангутай (гора)" without its qualifier.
+  - key: wikidata:Q4323465
+    name: "Novograblenova"
+    trim: true
+    why: >-
+      Asia: the shown name "Novograblenova (volcano)" without its qualifier.
+  - key: wikidata:Q4333566
+    name: "Oleniy"
+    trim: true
+    why: >-
+      Asia: the shown name "Oleniy (volcano)" without its qualifier.
+  - key: wikidata:Q4334163
+    name: "Olka"
+    trim: true
+    why: >-
+      Asia: the shown name "Olka (volcano in Kamchatka)" without its qualifier.
+  - key: wikidata:Q4347144
+    name: "Pauzhetka"
+    trim: true
+    why: >-
+      Asia: the shown name "Pauzhetka (volcano)" without its qualifier.
+  - key: wikidata:Q4363429
+    name: "Pirozhnikova"
+    trim: true
+    why: >-
+      Asia: the shown name "Pirozhnikova (volcano)" without its qualifier.
+  - key: wikidata:Q4370461
+    name: "Polovinny"
+    trim: true
+    why: >-
+      Asia: the shown name "Polovinny (volcano)" without its qualifier.
+  - key: wikidata:Q4390475
+    name: "Rassoshina"
+    trim: true
+    why: >-
+      Asia: the shown name "Rassoshina (volcano)" without its qualifier.
+  - key: wikidata:Q4416865
+    name: "Sergeeva"
+    trim: true
+    why: >-
+      Asia: the shown name "Sergeeva (volcano)" without its qualifier.
+  - key: wikidata:Q4424142
+    name: "Slyunina"
+    trim: true
+    why: >-
+      Asia: the shown name "Slyunina (volcano)" without its qualifier.
+  - key: wikidata:Q4425889
+    name: "Soboliny"
+    trim: true
+    why: >-
+      Asia: the shown name "Soboliny (volcano)" without its qualifier.
+  - key: wikidata:Q4442861
+    name: "Stolbovoy"
+    trim: true
+    why: >-
+      Asia: the shown name "Stolbovoy (volcano)" without its qualifier.
+  - key: wikidata:Q4446121
+    name: "Сундук"
+    trim: true
+    why: >-
+      Asia: the shown name "Сундук (гора, Камчатский край)" without its qualifier.
+  - key: wikidata:Q4446122
+    name: "Сундук"
+    trim: true
+    why: >-
+      Asia: the shown name "Сундук (гора, Красноярский край)" without its qualifier.
+  - key: wikidata:Q44586691
+    name: "Mount Funabuse"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Funabuse (Motosu, Yamagata)" without its qualifier.
+  - key: wikidata:Q4462194
+    name: "Трапеция"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Трапеция (гора)" without its qualifier.
+  - key: wikidata:Q4503374
+    name: "Цацакой"
+    trim: true
+    why: >-
+      Asia and Europe: the shown name "Цацакой (гора)" without its qualifier.
+  - key: wikidata:Q47493640
+    name: "Mount Futatsumori"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Futatsumori (Gifu)" without its qualifier.
+  - key: wikidata:Q5091656
+    name: "Cheongoksan"
+    trim: true
+    why: >-
+      Asia: the shown name "Cheongoksan (Donghae/Samcheok)" without its qualifier.
+  - key: wikidata:Q56421887
+    name: "Lysaya Sopka"
+    trim: true
+    why: >-
+      Asia: the shown name "Lysaya Sopka, Berkakit" without its qualifier.
+  - key: wikidata:Q6033964
+    name: "Karacadağ"
+    trim: true
+    why: >-
+      Asia: the shown name "Karacadağ (Ankara)" without its qualifier.
+  - key: wikidata:Q69013664
+    name: "تهوا"
+    trim: true
+    why: >-
+      Asia: the shown name "تهوا (جبل)" without its qualifier.
+  - key: wikidata:Q6924434
+    name: "Mount Victoria"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Victoria, Palawan" without its qualifier.
+  - key: wikidata:Q7539856
+    name: "Sleeping Beauty Mountain"
+    trim: true
+    why: >-
+      Asia: the shown name "Sleeping Beauty Mountain, Kalinga" without its qualifier.
+  - key: wikidata:Q7548220
+    name: "Snow Dome"
+    trim: true
+    why: >-
+      Asia: the shown name "Snow Dome, Concordia" without its qualifier.
+  - key: wikidata:Q82258407
+    name: "Mount Shaka"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Shaka (Fuefuki)" without its qualifier.
+  - key: wikidata:Q8525293
+    name: "Mount Haku"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Haku (Hyōgo)" without its qualifier.
+  - key: wikidata:Q8526534
+    name: "Mount Kamui"
+    trim: true
+    why: >-
+      Asia: the shown name "Mount Kamui (Niikappu-Kasai)" without its qualifier.
+  - key: wikidata:Q8533826
+    name: "Mandeoksan"
+    trim: true
+    why: >-
+      Asia: the shown name "Mandeoksan (South Jeolla)" without its qualifier.
+  - key: geonames:2179145
+    name: "Mount White"
+    trim: true
+    why: >-
+      Oceania: the shown name "Mount White, Collingwood" without its qualifier.
+  - key: wikidata:Q24573506
+    name: "Mount Smart"
+    trim: true
+    why: >-
+      Antarctica: the shown name "Mount Smart (Antarctica)" without its qualifier.
+  - key: wikidata:Q25017920
+    name: "Mavri Mt."
+    trim: true
+    why: >-
+      Europe: the shown name "Mavri Mt. (Sfakia)" without its qualifier.
+  - key: wikidata:Q25052981
+    name: "Mount Itamos"
+    trim: true
+    why: >-
+      Europe: the shown name "Mount Itamos, Thessaly" without its qualifier.
+  - key: wikidata:Q62625921
+    name: "Mount Itamos"
+    trim: true
+    why: >-
+      Europe: the shown name "Mount Itamos, Karditsa" without its qualifier.
+  - key: wikidata:Q11849857
+    name: "Afentis Christos"
+    trim: true
+    why: >-
+      Europe: the shown name "Afentis Christos, Lasithi" without its qualifier.
+  - key: wikidata:Q16565187
+    name: "Kamianka"
+    trim: true
+    why: >-
+      Europe: the shown name "Kamianka (hora)" without its qualifier.
+  - key: wikidata:Q31493578
+    name: "Lake Peak"
+    trim: true
+    why: >-
+      Europe: the shown name "Lake Peak (Eastern Šar Mountains)" without its qualifier.
+  - key: wikidata:Q4921915
+    name: "Black Stone"
+    trim: true
+    why: >-
+      Europe: the shown name "Black Stone, Jablanica" without its qualifier.
+  - key: wikidata:Q27005103
+    name: "Hvammsfjall"
+    trim: true
+    why: >-
+      Europe: the shown name "Hvammsfjall (Norðurland vestra)" without its qualifier.
+  - key: wikidata:Q11953301
+    name: "Tuc de Sacauva"
+    trim: true
+    why: >-
+      Europe: the shown name "Tuc de Sacauva (Bausen)" without its qualifier.
+  - key: wikidata:Q11912161
+    name: "Cap dera Sèrra"
+    trim: true
+    why: >-
+      Europe: the shown name "Cap dera Sèrra (Naut Aran)" without its qualifier.
+  - key: wikidata:Q2371759
+    name: "Mount of St. Ilija"
+    trim: true
+    why: >-
+      Europe: the shown name "Mount of St. Ilija, Pelješac" without its qualifier.
+  - key: wikidata:Q21731298
+    name: "Bandera"
+    trim: true
+    why: >-
+      Europe: the shown name "Bandera (mountaintop)" without its qualifier.
+  - key: wikidata:Q10349534
+    name: "Pico do Areeiro"
+    trim: true
+    why: >-
+      Europe: the shown name "Pico do Areeiro (São Jorge)" without its qualifier.
+  - key: wikidata:Q1554366
+    name: "Gulmen"
+    trim: true
+    why: >-
+      Europe: the shown name "Gulmen (SG)" without its qualifier.
+  - key: geonames:6939568
+    name: "Runder Kopf"
+    trim: true
+    why: >-
+      Europe: the shown name "Runder Kopf (Kanisfluh)" without its qualifier.
+  - key: wikidata:Q31563818
+    name: "Sonneberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Sonneberg (Waltersdorf)" without its qualifier.
+  - key: wikidata:Q12054383
+    name: "Na skalce"
+    trim: true
+    why: >-
+      Europe: the shown name "Na skalce (Český les)" without its qualifier.
+  - key: geonames:9968261
+    name: "Mittagspitze"
+    trim: true
+    why: >-
+      Europe: the shown name "Mittagspitze (Omesgrat)" without its qualifier.
+  - key: geonames:11221155
+    name: "Hora Vysokyi Verch"
+    trim: true
+    why: >-
+      Europe: the shown name "Hora Vysokyi Verch (Tysovec)" without its qualifier.
+  - key: geonames:11257051
+    name: "Kniebis"
+    trim: true
+    why: >-
+      Europe: the shown name "Kniebis (Alexanderschanze)" without its qualifier.
+  - key: geonames:11494555
+    name: "Cerro del Lastonar"
+    trim: true
+    why: >-
+      Europe: the shown name "Cerro del Lastonar (Sierra de Marbella)" without its qualifier.
+  - key: geonames:11496407
+    name: "Hartkopf"
+    trim: true
+    why: >-
+      Europe: the shown name "Hartkopf (Bernbach)" without its qualifier.
+  - key: geonames:11972660
+    name: "Sueille"
+    trim: true
+    why: >-
+      Europe: the shown name "Sueille (Pyl)" without its qualifier.
+  - key: geonames:11972671
+    name: "Les Costes"
+    trim: true
+    why: >-
+      Europe: the shown name "Les Costes (Pyl)" without its qualifier.
+  - key: geonames:12189184
+    name: "Caramulinho"
+    trim: true
+    why: >-
+      Europe: the shown name "Caramulinho (Serra Caramulo)" without its qualifier.
+  - key: geonames:12189185
+    name: "Pinoucas"
+    trim: true
+    why: >-
+      Europe: the shown name "Pinoucas (Serra Caramulo)" without its qualifier.
+  - key: wikidata:Q11941439
+    name: "Otal"
+    trim: true
+    why: >-
+      Europe: the shown name "Otal (mountain)" without its qualifier.
+  - key: wikidata:Q101042769
+    name: "Kalantzi"
+    trim: true
+    why: >-
+      Europe: the shown name "Kalantzi (1331 m)" without its qualifier.
+  - key: wikidata:Q101495830
+    name: "Seekopf"
+    trim: true
+    why: >-
+      Europe: the shown name "Seekopf (Ruhpolding)" without its qualifier.
+  - key: wikidata:Q1020270
+    name: "Búrfell"
+    trim: true
+    why: >-
+      Europe: the shown name "Búrfell (Grímsnes og Grafningur)" without its qualifier.
+  - key: wikidata:Q104948175
+    name: "Desmena"
+    trim: true
+    why: >-
+      Europe: the shown name "Desmena (1336 m)" without its qualifier.
+  - key: wikidata:Q105023266
+    name: "Goupata Mt."
+    trim: true
+    why: >-
+      Europe: the shown name "Goupata Mt. (1319 m)" without its qualifier.
+  - key: wikidata:Q105037430
+    name: "Klapa Mt."
+    trim: true
+    why: >-
+      Europe: the shown name "Klapa Mt. (1625 m.)" without its qualifier.
+  - key: wikidata:Q105197553
+    name: "Sarakina Mountain"
+    trim: true
+    why: >-
+      Europe: the shown name "Sarakina Mountain, Central Kastoria Region" without its qualifier.
+  - key: wikidata:Q106557752
+    name: "Homole Mt."
+    trim: true
+    why: >-
+      Europe: the shown name "Homole Mt. (Thessaly)" without its qualifier.
+  - key: wikidata:Q107262346
+    name: "Monte Cimone"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Cimone (Monte Pisano)" without its qualifier.
+  - key: wikidata:Q107342275
+    name: "Zata"
+    trim: true
+    why: >-
+      Europe: the shown name "Zata, Rhodes" without its qualifier.
+  - key: wikidata:Q109043976
+    name: "Sattelhorn"
+    trim: true
+    why: >-
+      Europe: the shown name "Sattelhorn (3723 m)" without its qualifier.
+  - key: wikidata:Q109179719
+    name: "Monte Grosso"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Grosso (Valle Ellero)" without its qualifier.
+  - key: wikidata:Q111281197
+    name: "Skalka"
+    trim: true
+    why: >-
+      Europe: the shown name "Skalka (Moravskoslezské Beskydy)" without its qualifier.
+  - key: wikidata:Q112782244
+    name: "Bikirrio"
+    trim: true
+    why: >-
+      Europe: the shown name "Bikirrio (Beraskola)" without its qualifier.
+  - key: wikidata:Q112782675
+    name: "Albiturri"
+    trim: true
+    why: >-
+      Europe: the shown name "Albiturri (Elgeamendi)" without its qualifier.
+  - key: wikidata:Q112784613
+    name: "Ilarratxa"
+    trim: true
+    why: >-
+      Europe: the shown name "Ilarratxa (San Kristobal)" without its qualifier.
+  - key: wikidata:Q113260654
+    name: "El Fuerte"
+    trim: true
+    why: >-
+      Europe: the shown name "El Fuerte, Frigiliana" without its qualifier.
+  - key: wikidata:Q11688995
+    name: "Brzeźniak"
+    trim: true
+    why: >-
+      Europe: the shown name "Brzeźniak (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q11689166
+    name: "Buława"
+    trim: true
+    why: >-
+      Europe: the shown name "Buława (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q11692748
+    name: "Danek"
+    trim: true
+    why: >-
+      Europe: the shown name "Danek (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q11695898
+    name: "Dłużec"
+    trim: true
+    why: >-
+      Europe: the shown name "Dłużec (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11699365
+    name: "Garb"
+    trim: true
+    why: >-
+      Europe: the shown name "Garb (Karpacz)" without its qualifier.
+  - key: wikidata:Q117029290
+    name: "Młynica"
+    trim: true
+    why: >-
+      Europe: the shown name "Młynica (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11714795
+    name: "Izbica"
+    trim: true
+    why: >-
+      Europe: the shown name "Izbica (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q11723463
+    name: "Jaworzyna"
+    trim: true
+    why: >-
+      Europe: the shown name "Jaworzyna (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11733903
+    name: "Kalwaria"
+    trim: true
+    why: >-
+      Europe: the shown name "Kalwaria (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q11734379
+    name: "Kamienista"
+    trim: true
+    why: >-
+      Europe: the shown name "Kamienista (Góry Wałbrzyskie)" without its qualifier.
+  - key: wikidata:Q11734414
+    name: "Kamienny"
+    trim: true
+    why: >-
+      Europe: the shown name "Kamienny (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11735337
+    name: "Kapliczne Wzgórze"
+    trim: true
+    why: >-
+      Europe: the shown name "Kapliczne Wzgórze (Kowary)" without its qualifier.
+  - key: wikidata:Q11736488
+    name: "Karolówka"
+    trim: true
+    why: >-
+      Europe: the shown name "Karolówka (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11740538
+    name: "Kobyla"
+    trim: true
+    why: >-
+      Europe: the shown name "Kobyla (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11740592
+    name: "Kobyła"
+    trim: true
+    why: >-
+      Europe: the shown name "Kobyła (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11740690
+    name: "Kocioł"
+    trim: true
+    why: >-
+      Europe: the shown name "Kocioł (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11744479
+    name: "Kowalówka"
+    trim: true
+    why: >-
+      Europe: the shown name "Kowalówka (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11744550
+    name: "Kozi Grzbiet"
+    trim: true
+    why: >-
+      Europe: the shown name "Kozi Grzbiet (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11744628
+    name: "Kozińce"
+    trim: true
+    why: >-
+      Europe: the shown name "Kozińce (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11744769
+    name: "Kołowrót"
+    trim: true
+    why: >-
+      Europe: the shown name "Kołowrót (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11748428
+    name: "Krucza Kopa"
+    trim: true
+    why: >-
+      Europe: the shown name "Krucza Kopa (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q117488582
+    name: "Marčeková"
+    trim: true
+    why: >-
+      Europe: the shown name "Marčeková (Slovenský raj)" without its qualifier.
+  - key: wikidata:Q11749953
+    name: "Krzywy"
+    trim: true
+    why: >-
+      Europe: the shown name "Krzywy (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11750555
+    name: "Pfaffenberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Pfaffenberg (Karpacz)" without its qualifier.
+  - key: wikidata:Q11750779
+    name: "Kufel"
+    trim: true
+    why: >-
+      Europe: the shown name "Kufel (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11772561
+    name: "Malý Kriváň"
+    trim: true
+    why: >-
+      Europe: the shown name "Malý Kriváň (Hohe Tatra)" without its qualifier.
+  - key: wikidata:Q11786351
+    name: "Mravenečník"
+    trim: true
+    why: >-
+      Europe: the shown name "Mravenečník (Krkonoše)" without its qualifier.
+  - key: wikidata:Q11788151
+    name: "Młynarz"
+    trim: true
+    why: >-
+      Europe: the shown name "Młynarz (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q11788167
+    name: "Młynica"
+    trim: true
+    why: >-
+      Europe: the shown name "Młynica (Góry Kaczawskie)" without its qualifier.
+  - key: wikidata:Q11797518
+    name: "Okręt"
+    trim: true
+    why: >-
+      Europe: the shown name "Okręt (Tatras)" without its qualifier.
+  - key: wikidata:Q11798447
+    name: "Opaleniec"
+    trim: true
+    why: >-
+      Europe: the shown name "Opaleniec (Isergebirge)" without its qualifier.
+  - key: wikidata:Q11800692
+    name: "Ostre"
+    trim: true
+    why: >-
+      Europe: the shown name "Ostre (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q118070943
+    name: "Monte Pennino"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Pennino (Prealpi Liguri)" without its qualifier.
+  - key: wikidata:Q11815140
+    name: "Pańska Góra"
+    trim: true
+    why: >-
+      Europe: the shown name "Pańska Góra (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q11830272
+    name: "Przysłop"
+    trim: true
+    why: >-
+      Europe: the shown name "Przysłop (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q11837982
+    name: "Wrzosówka"
+    trim: true
+    why: >-
+      Europe: the shown name "Wrzosówka (Isergebirge)" without its qualifier.
+  - key: wikidata:Q118603757
+    name: "Monterosa"
+    trim: true
+    why: >-
+      Europe: the shown name "Monterosa (Lipari)" without its qualifier.
+  - key: wikidata:Q11912160
+    name: "Cap dera Sèrra"
+    trim: true
+    why: >-
+      Europe: the shown name "Cap dera Sèrra (Canejan)" without its qualifier.
+  - key: wikidata:Q11918617
+    name: "El Tossal"
+    trim: true
+    why: >-
+      Europe: the shown name "El Tossal (Fígols)" without its qualifier.
+  - key: wikidata:Q11918619
+    name: "El Tossal"
+    trim: true
+    why: >-
+      Europe: the shown name "El Tossal (Peramola)" without its qualifier.
+  - key: wikidata:Q11931644
+    name: "Les Penyes"
+    trim: true
+    why: >-
+      Europe: the shown name "Les Penyes (Capçanes)" without its qualifier.
+  - key: wikidata:Q11937416
+    name: "Montcabrer"
+    trim: true
+    why: >-
+      Europe: the shown name "Montcabrer (Cabrils)" without its qualifier.
+  - key: wikidata:Q11943421
+    name: "Puig Pelat"
+    trim: true
+    why: >-
+      Europe: the shown name "Puig Pelat, Fogars de la Selva" without its qualifier.
+  - key: wikidata:Q11943919
+    name: "Punta Redona"
+    trim: true
+    why: >-
+      Europe: the shown name "Punta Redona (Tivenys)" without its qualifier.
+  - key: wikidata:Q11949257
+    name: "Serrat de les Forques"
+    trim: true
+    why: >-
+      Europe: the shown name "Serrat de les Forques (Baix Pallars)" without its qualifier.
+  - key: wikidata:Q11949314
+    name: "Serrat del Colom"
+    trim: true
+    why: >-
+      Europe: the shown name "Serrat del Colom (Castellcir)" without its qualifier.
+  - key: wikidata:Q11953333
+    name: "Tuc des Crabes"
+    trim: true
+    why: >-
+      Europe: the shown name "Tuc des Crabes (Canejan)" without its qualifier.
+  - key: wikidata:Q11953549
+    name: "Turó de Pujalt"
+    trim: true
+    why: >-
+      Europe: the shown name "Turó de Pujalt (Marfà)" without its qualifier.
+  - key: wikidata:Q12055509
+    name: "Kočka"
+    trim: true
+    why: >-
+      Europe: the shown name "Kočka (Žitenice)" without its qualifier.
+  - key: wikidata:Q121545580
+    name: "Makrovouni"
+    trim: true
+    why: >-
+      Europe: the shown name "Makrovouni, Grevena" without its qualifier.
+  - key: wikidata:Q121546487
+    name: "Mauvrovouni"
+    trim: true
+    why: >-
+      Europe: the shown name "Mauvrovouni, Grevena" without its qualifier.
+  - key: wikidata:Q121547801
+    name: "Megalovouni"
+    trim: true
+    why: >-
+      Europe: the shown name "Megalovouni, Drama" without its qualifier.
+  - key: wikidata:Q12159175
+    name: "Sjurju-Kaja"
+    trim: true
+    why: >-
+      Europe: the shown name "Sjurju-Kaja, Grand Canyon" without its qualifier.
+  - key: wikidata:Q121814835
+    name: "Profitis Ilias"
+    trim: true
+    why: >-
+      Europe: the shown name "Profitis Ilias, Kamvounia" without its qualifier.
+  - key: wikidata:Q121815739
+    name: "Souliotis"
+    trim: true
+    why: >-
+      Europe: the shown name "Souliotis, Kamvounia" without its qualifier.
+  - key: wikidata:Q121840754
+    name: "Kopa"
+    trim: true
+    why: >-
+      Europe: the shown name "Kopa (Slovenian Prealps)" without its qualifier.
+  - key: wikidata:Q122222217
+    name: "Flambouro"
+    trim: true
+    why: >-
+      Europe: the shown name "Flambouro, Kozani" without its qualifier.
+  - key: wikidata:Q122260668
+    name: "Profitis Ilias"
+    trim: true
+    why: >-
+      Europe: the shown name "Profitis Ilias, Deskati" without its qualifier.
+  - key: wikidata:Q12255737
+    name: "Cervera"
+    trim: true
+    why: >-
+      Europe: the shown name "Cervera (mountain)" without its qualifier.
+  - key: wikidata:Q12257041
+    name: "Erlaitz"
+    trim: true
+    why: >-
+      Europe: the shown name "Erlaitz (mountain)" without its qualifier.
+  - key: wikidata:Q12259594
+    name: "Indo"
+    trim: true
+    why: >-
+      Europe: the shown name "Indo (mountain)" without its qualifier.
+  - key: wikidata:Q12280617
+    name: "Zabat Peak"
+    trim: true
+    why: >-
+      Europe: the shown name "Zabat Peak (Pirin)" without its qualifier.
+  - key: wikidata:Q12294108
+    name: "Snezhanka"
+    trim: true
+    why: >-
+      Europe: the shown name "Snezhanka (Peak)" without its qualifier.
+  - key: wikidata:Q124436543
+    name: "Iluntzar"
+    trim: true
+    why: >-
+      Europe: the shown name "Iluntzar (Garai)" without its qualifier.
+  - key: wikidata:Q124649497
+    name: "Goubel"
+    trim: true
+    why: >-
+      Europe: the shown name "Goubel, Gramos" without its qualifier.
+  - key: wikidata:Q12714087
+    name: "Black Peak"
+    trim: true
+    why: >-
+      Europe: the shown name "Black Peak, Šar Mountains" without its qualifier.
+  - key: wikidata:Q127786669
+    name: "Monte Montello"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Montello (Appennino Modenese)" without its qualifier.
+  - key: wikidata:Q128112918
+    name: "Craig Arthur"
+    trim: true
+    why: >-
+      Europe: the shown name "Craig Arthur, Eglwyseg" without its qualifier.
+  - key: wikidata:Q128116476
+    name: "Monte Rocca"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Rocca (Rocca di Roffeno)" without its qualifier.
+  - key: wikidata:Q131841745
+    name: "La Torre"
+    trim: true
+    why: >-
+      Europe: the shown name "La Torre (Grignetta)" without its qualifier.
+  - key: wikidata:Q132776148
+    name: "Monte Pigna"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Pigna (Vergato)" without its qualifier.
+  - key: wikidata:Q133249734
+    name: "Poggio Mandroli"
+    trim: true
+    why: >-
+      Europe: the shown name "Poggio Mandroli (Cantagallo)" without its qualifier.
+  - key: wikidata:Q133273076
+    name: "Il Frate"
+    trim: true
+    why: >-
+      Europe: the shown name "Il Frate (Grigna)" without its qualifier.
+  - key: wikidata:Q133455756
+    name: "Les Jumelles"
+    trim: true
+    why: >-
+      Europe: the shown name "Les Jumelles (chaîne des Fiz)" without its qualifier.
+  - key: wikidata:Q133849740
+    name: "Petite Aiguille"
+    trim: true
+    why: >-
+      Europe: the shown name "Petite Aiguille (massif des Écrins)" without its qualifier.
+  - key: wikidata:Q134217
+    name: "Shipka"
+    trim: true
+    why: >-
+      Europe: the shown name "Shipka (peak)" without its qualifier.
+  - key: wikidata:Q134319033
+    name: "Бечку"
+    trim: true
+    why: >-
+      Europe: the shown name "Бечку (гора)" without its qualifier.
+  - key: wikidata:Q134410855
+    name: "Сори"
+    trim: true
+    why: >-
+      Europe: the shown name "Сори (гора)" without its qualifier.
+  - key: wikidata:Q134458470
+    name: "Le Colonne"
+    trim: true
+    why: >-
+      Europe: the shown name "Le Colonne (Grigna)" without its qualifier.
+  - key: wikidata:Q134549661
+    name: "Ликон"
+    trim: true
+    why: >-
+      Europe: the shown name "Ликон (гора)" without its qualifier.
+  - key: wikidata:Q135640365
+    name: "Monte Moro"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Moro (Ligurian Apennines)" without its qualifier.
+  - key: wikidata:Q135687055
+    name: "Cima Bianca"
+    trim: true
+    why: >-
+      Europe: the shown name "Cima Bianca, Italy" without its qualifier.
+  - key: wikidata:Q1356949
+    name: "Ernir"
+    trim: true
+    why: >-
+      Europe: the shown name "Ernir (Skutulsfjörður)" without its qualifier.
+  - key: wikidata:Q136450138
+    name: "Караул-Тепе"
+    trim: true
+    why: >-
+      Europe: the shown name "Караул-Тепе (984)" without its qualifier.
+  - key: wikidata:Q136450328
+    name: "Бурлюк"
+    trim: true
+    why: >-
+      Europe: the shown name "Бурлюк (гора)" without its qualifier.
+  - key: wikidata:Q136541127
+    name: "Freienstein"
+    trim: true
+    why: >-
+      Europe: the shown name "Freienstein (berg)" without its qualifier.
+  - key: wikidata:Q137165390
+    name: "Szarcula"
+    trim: true
+    why: >-
+      Europe: the shown name "Szarcula (798 m, Istebna)" without its qualifier.
+  - key: wikidata:Q137392222
+    name: "Roca Foradada"
+    trim: true
+    why: >-
+      Europe: the shown name "Roca Foradada (el Bruc)" without its qualifier.
+  - key: wikidata:Q1394205
+    name: "Falkenfluh"
+    trim: true
+    why: >-
+      Europe: the shown name "Falkenfluh (Oberdiessbach)" without its qualifier.
+  - key: wikidata:Q140565031
+    name: "Форос"
+    trim: true
+    why: >-
+      Europe: the shown name "Форос (гора)" without its qualifier.
+  - key: wikidata:Q14530769
+    name: "Monte Castello"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Castello (Fanesgruppe)" without its qualifier.
+  - key: wikidata:Q1498936
+    name: "Geissflue"
+    trim: true
+    why: >-
+      Europe: the shown name "Geissflue (Zullwil)" without its qualifier.
+  - key: wikidata:Q15115076
+    name: "Hoher Hagen"
+    trim: true
+    why: >-
+      Europe: the shown name "Hoher Hagen (Rothaargebirge)" without its qualifier.
+  - key: wikidata:Q15212021
+    name: "Crni Vrh"
+    trim: true
+    why: >-
+      Europe: the shown name "Crni Vrh (Priboj)" without its qualifier.
+  - key: wikidata:Q15654827
+    name: "El Yelmo"
+    trim: true
+    why: >-
+      Europe: the shown name "El Yelmo (Jaén)" without its qualifier.
+  - key: wikidata:Q15846155
+    name: "Czarna Góra"
+    trim: true
+    why: >-
+      Europe: the shown name "Czarna Góra (Isergebirge)" without its qualifier.
+  - key: wikidata:Q1594389
+    name: "Heidkopf"
+    trim: true
+    why: >-
+      Europe: the shown name "Heidkopf (Schmallenberg)" without its qualifier.
+  - key: wikidata:Q1616670
+    name: "Roßkopf"
+    trim: true
+    why: >-
+      Europe: the shown name "Roßkopf (Rofan)" without its qualifier.
+  - key: wikidata:Q1618948
+    name: "Lysá hora"
+    trim: true
+    why: >-
+      Europe: the shown name "Lysá hora (České středohoří)" without its qualifier.
+  - key: wikidata:Q1619159
+    name: "Himmelsleiter"
+    trim: true
+    why: >-
+      Europe: the shown name "Himmelsleiter (Berg)" without its qualifier.
+  - key: wikidata:Q1623483
+    name: "Hohe Loh"
+    trim: true
+    why: >-
+      Europe: the shown name "Hohe Loh (Suhl)" without its qualifier.
+  - key: wikidata:Q1735799
+    name: "Roßkopf"
+    trim: true
+    why: >-
+      Europe: the shown name "Roßkopf (Tuxer Alpen)" without its qualifier.
+  - key: wikidata:Q17592798
+    name: "Cantacorbs"
+    trim: true
+    why: >-
+      Europe: the shown name "Cantacorbs (Montblanc)" without its qualifier.
+  - key: wikidata:Q17601323
+    name: "Era Montanheta"
+    trim: true
+    why: >-
+      Europe: the shown name "Era Montanheta (Bossòst)" without its qualifier.
+  - key: wikidata:Q1796559
+    name: "Köpfchen"
+    trim: true
+    why: >-
+      Europe: the shown name "Köpfchen (Odenwald)" without its qualifier.
+  - key: wikidata:Q19390690
+    name: "Storfjellet"
+    trim: true
+    why: >-
+      Europe: the shown name "Storfjellet, Bergen" without its qualifier.
+  - key: wikidata:Q1958357
+    name: "Mühlberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Mühlberg (Thüringer Schiefergebirge)" without its qualifier.
+  - key: wikidata:Q1973236
+    name: "Nebelberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Nebelberg (Weinbiet)" without its qualifier.
+  - key: wikidata:Q2031433
+    name: "Oros"
+    trim: true
+    why: >-
+      Europe: the shown name "Oros (Aigina)" without its qualifier.
+  - key: wikidata:Q2153548
+    name: "Ringberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Ringberg (Suhl)" without its qualifier.
+  - key: wikidata:Q2167747
+    name: "Rosskopf"
+    trim: true
+    why: >-
+      Europe: the shown name "Rosskopf (Stubaier Alpen)" without its qualifier.
+  - key: wikidata:Q2231251
+    name: "Scharfenberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Scharfenberg (Ruhla)" without its qualifier.
+  - key: wikidata:Q2254260
+    name: "Schwarzkogel"
+    trim: true
+    why: >-
+      Europe: the shown name "Schwarzkogel (Rosaliengebirge)" without its qualifier.
+  - key: wikidata:Q2364165
+    name: "Mutspitze"
+    trim: true
+    why: >-
+      Europe: the shown name "Mutspitze (Passeier)" without its qualifier.
+  - key: wikidata:Q25042451
+    name: "Crni Vrh"
+    trim: true
+    why: >-
+      Europe: the shown name "Crni Vrh, Zvornik" without its qualifier.
+  - key: wikidata:Q25415326
+    name: "Mała Góra"
+    trim: true
+    why: >-
+      Europe: the shown name "Mała Góra (Isergebirge)" without its qualifier.
+  - key: wikidata:Q25420799
+    name: "Эндек"
+    trim: true
+    why: >-
+      Europe: the shown name "Эндек (гора)" without its qualifier.
+  - key: wikidata:Q25487154
+    name: "Orlovo Oko"
+    trim: true
+    why: >-
+      Europe: the shown name "Orlovo Oko (Eagles eye)" without its qualifier.
+  - key: wikidata:Q2564690
+    name: "Westerberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Westerberg (Rothaargebirge)" without its qualifier.
+  - key: wikidata:Q2587730
+    name: "Wohl"
+    trim: true
+    why: >-
+      Europe: the shown name "Wohl (Lasörlinggruppe)" without its qualifier.
+  - key: wikidata:Q25917484
+    name: "Baba"
+    trim: true
+    why: >-
+      Europe: the shown name "Baba, Pirin" without its qualifier.
+  - key: wikidata:Q26718540
+    name: "Benbaun"
+    trim: true
+    why: >-
+      Europe: the shown name "Benbaun (477 m)" without its qualifier.
+  - key: wikidata:Q27070648
+    name: "Mount Calvario"
+    trim: true
+    why: >-
+      Europe: the shown name "Mount Calvario, Biancavilla" without its qualifier.
+  - key: wikidata:Q28031823
+    name: "Stará hora"
+    trim: true
+    why: >-
+      Europe: the shown name "Stará hora (Hrubý Jeseník)" without its qualifier.
+  - key: wikidata:Q28045209
+    name: "Ostruha"
+    trim: true
+    why: >-
+      Europe: the shown name "Ostruha (Hrubý Jeseník)" without its qualifier.
+  - key: wikidata:Q2908938
+    name: "Bois Noirs"
+    trim: true
+    why: >-
+      Europe: the shown name "Bois Noirs (Livradois)" without its qualifier.
+  - key: wikidata:Q30911261
+    name: "Palenica"
+    trim: true
+    why: >-
+      Europe: the shown name "Palenica (Ustroń)" without its qualifier.
+  - key: wikidata:Q3861467
+    name: "Monte Colombo"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Colombo (Graian Alps)" without its qualifier.
+  - key: wikidata:Q3861481
+    name: "Monte Corno"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Corno (Graian Alps)" without its qualifier.
+  - key: wikidata:Q3861538
+    name: "Monte Femminamorta"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Femminamorta (Sila)" without its qualifier.
+  - key: wikidata:Q3861615
+    name: "Monte Grosso"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Grosso (Ligurian Alps)" without its qualifier.
+  - key: wikidata:Q3861795
+    name: "Орсинья"
+    trim: true
+    why: >-
+      Europe: the shown name "Орсинья (гора)" without its qualifier.
+  - key: wikidata:Q3861813
+    name: "Monte Palon"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Palon (Graian Alps)" without its qualifier.
+  - key: wikidata:Q3861877
+    name: "Monte Pulito"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Pulito (San Marino)" without its qualifier.
+  - key: wikidata:Q3861978
+    name: "Monte Sant'Elia"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Sant'Elia (Palmi)" without its qualifier.
+  - key: wikidata:Q4101345
+    name: "Bjelašnica"
+    trim: true
+    why: >-
+      Europe: the shown name "Bjelašnica (Bileća)" without its qualifier.
+  - key: wikidata:Q4101346
+    name: "Бьелявина"
+    trim: true
+    why: >-
+      Europe: the shown name "Бьелявина (гора)" without its qualifier.
+  - key: wikidata:Q4417523
+    name: "Середня"
+    trim: true
+    why: >-
+      Europe: the shown name "Середня (гора)" without its qualifier.
+  - key: wikidata:Q4426992
+    name: "Куш-Кая"
+    trim: true
+    why: >-
+      Europe: the shown name "Куш-Кая (Судак)" without its qualifier.
+  - key: wikidata:Q4439165
+    name: "Стайки"
+    trim: true
+    why: >-
+      Europe: the shown name "Стайки (гора)" without its qualifier.
+  - key: wikidata:Q4477485
+    name: "Урья"
+    trim: true
+    why: >-
+      Europe: the shown name "Урья (гора)" without its qualifier.
+  - key: wikidata:Q4506915
+    name: "Чалбаш"
+    trim: true
+    why: >-
+      Europe: the shown name "Чалбаш (гора)" without its qualifier.
+  - key: wikidata:Q51541422
+    name: "Homole"
+    trim: true
+    why: >-
+      Europe: the shown name "Homole (Hrubý Jeseník)" without its qualifier.
+  - key: wikidata:Q5562650
+    name: "Gilwern Hill"
+    trim: true
+    why: >-
+      Europe: the shown name "Gilwern Hill, Monmouthshire" without its qualifier.
+  - key: wikidata:Q5651738
+    name: "Almenara"
+    trim: true
+    why: >-
+      Europe: the shown name "Almenara, Robledo de Chavela" without its qualifier.
+  - key: wikidata:Q56649298
+    name: "Selena"
+    trim: true
+    why: >-
+      Europe: the shown name "Selena (Lasithi)" without its qualifier.
+  - key: wikidata:Q57629628
+    name: "Hag's Tooth"
+    trim: true
+    why: >-
+      Europe: the shown name "Hag's Tooth, Kerry" without its qualifier.
+  - key: wikidata:Q5777384
+    name: "Colina"
+    trim: true
+    why: >-
+      Europe: the shown name "Colina (León)" without its qualifier.
+  - key: wikidata:Q5890324
+    name: "Gándara"
+    trim: true
+    why: >-
+      Europe: the shown name "Gándara (montaña)" without its qualifier.
+  - key: wikidata:Q59378855
+    name: "Crni vrh"
+    trim: true
+    why: >-
+      Europe: the shown name "Crni vrh (planina u BiH, Prozor-Rama)" without its qualifier.
+  - key: wikidata:Q6054466
+    name: "Otero"
+    trim: true
+    why: >-
+      Europe: the shown name "Otero (montaña)" without its qualifier.
+  - key: wikidata:Q6073875
+    name: "Peña Negra"
+    trim: true
+    why: >-
+      Europe: the shown name "Peña Negra (sierra de la Cabrera)" without its qualifier.
+  - key: wikidata:Q60808846
+    name: "Monte Lera"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Lera (Viù Valley)" without its qualifier.
+  - key: wikidata:Q7220090
+    name: "Окопи"
+    trim: true
+    why: >-
+      Europe: the shown name "Окопи (гора)" without its qualifier.
+  - key: wikidata:Q759245
+    name: "Auerberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Auerberg (Auerbach)" without its qualifier.
+  - key: wikidata:Q7686370
+    name: "Tarn Crag"
+    trim: true
+    why: >-
+      Europe: the shown name "Tarn Crag (Easedale)" without its qualifier.
+  - key: wikidata:Q7686371
+    name: "Tarn Crag"
+    trim: true
+    why: >-
+      Europe: the shown name "Tarn Crag (Far Eastern Fells)" without its qualifier.
+  - key: wikidata:Q8135434
+    name: "Rocca Bianca"
+    trim: true
+    why: >-
+      Europe: the shown name "Rocca Bianca (Germanasca Valley)" without its qualifier.
+  - key: wikidata:Q8530057
+    name: "Hum"
+    trim: true
+    why: >-
+      Europe: the shown name "Hum (hill)" without its qualifier.
+  - key: wikidata:Q8531591
+    name: "Puig Cornador"
+    trim: true
+    why: >-
+      Europe: the shown name "Puig Cornador (Vilanova de Sau)" without its qualifier.
+  - key: wikidata:Q8539060
+    name: "Montferrier"
+    trim: true
+    why: >-
+      Europe: the shown name "Montferrier (volcán)" without its qualifier.
+  - key: wikidata:Q8553238
+    name: "Hirzstein"
+    trim: true
+    why: >-
+      Europe: the shown name "Hirzstein (Habichtswald)" without its qualifier.
+  - key: wikidata:Q9163768
+    name: "Babiniec"
+    trim: true
+    why: >-
+      Europe: the shown name "Babiniec (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9181234
+    name: "Bucznik"
+    trim: true
+    why: >-
+      Europe: the shown name "Bucznik (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q9181235
+    name: "Bucznik"
+    trim: true
+    why: >-
+      Europe: the shown name "Bucznik (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9181876
+    name: "Bukowna"
+    trim: true
+    why: >-
+      Europe: the shown name "Bukowna (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9189568
+    name: "Chełm"
+    trim: true
+    why: >-
+      Europe: the shown name "Chełm (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9197870
+    name: "Czarna Góra"
+    trim: true
+    why: >-
+      Europe: the shown name "Czarna Góra (Śląski Grzbiet)" without its qualifier.
+  - key: wikidata:Q9198741
+    name: "Czerwień"
+    trim: true
+    why: >-
+      Europe: the shown name "Czerwień (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9210748
+    name: "Drewniak"
+    trim: true
+    why: >-
+      Europe: the shown name "Drewniak (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9249390
+    name: "Dębowiec"
+    trim: true
+    why: >-
+      Europe: the shown name "Dębowiec (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q9265881
+    name: "Garb"
+    trim: true
+    why: >-
+      Europe: the shown name "Garb (Schlesischer Kamm)" without its qualifier.
+  - key: wikidata:Q9274918
+    name: "Gozdawa"
+    trim: true
+    why: >-
+      Europe: the shown name "Gozdawa (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9275190
+    name: "Grabina"
+    trim: true
+    why: >-
+      Europe: the shown name "Grabina (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9325667
+    name: "Równia"
+    trim: true
+    why: >-
+      Europe: the shown name "Równia (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q9337522
+    name: "Skalica mountain"
+    trim: true
+    why: >-
+      Europe: the shown name "Skalica mountain (Poland)" without its qualifier.
+  - key: wikidata:Q9337567
+    name: "Skalnica"
+    trim: true
+    why: >-
+      Europe: the shown name "Skalnica (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9339726
+    name: "Sosnowiec"
+    trim: true
+    why: >-
+      Europe: the shown name "Sosnowiec (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9339951
+    name: "Sośnik"
+    trim: true
+    why: >-
+      Europe: the shown name "Sośnik (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9346356
+    name: "Stożek"
+    trim: true
+    why: >-
+      Europe: the shown name "Stożek (Isergebirge)" without its qualifier.
+  - key: wikidata:Q9347122
+    name: "Strzelczyk"
+    trim: true
+    why: >-
+      Europe: the shown name "Strzelczyk (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9348427
+    name: "Susz"
+    trim: true
+    why: >-
+      Europe: the shown name "Susz (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9348447
+    name: "Suszyca"
+    trim: true
+    why: >-
+      Europe: the shown name "Suszyca (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9351383
+    name: "Szerzawa"
+    trim: true
+    why: >-
+      Europe: the shown name "Szerzawa (Isergebirge)" without its qualifier.
+  - key: wikidata:Q9359012
+    name: "Tokarnia"
+    trim: true
+    why: >-
+      Europe: the shown name "Tokarnia (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q9368927
+    name: "Bandera"
+    trim: true
+    why: >-
+      Europe: the shown name "Bandera (Krivi smet)" without its qualifier.
+  - key: wikidata:Q9372817
+    name: "Wielka Polana"
+    trim: true
+    why: >-
+      Europe: the shown name "Wielka Polana (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q9381503
+    name: "Wężówka"
+    trim: true
+    why: >-
+      Europe: the shown name "Wężówka (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9386014
+    name: "Zajęcznik"
+    trim: true
+    why: >-
+      Europe: the shown name "Zajęcznik (Isergebirge)" without its qualifier.
+  - key: wikidata:Q9386015
+    name: "Zajęcznik"
+    trim: true
+    why: >-
+      Europe: the shown name "Zajęcznik (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9387078
+    name: "Zaroślak"
+    trim: true
+    why: >-
+      Europe: the shown name "Zaroślak (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9395757
+    name: "Mittelberg"
+    trim: true
+    why: >-
+      Europe: the shown name "Mittelberg (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9395771
+    name: "Średniak"
+    trim: true
+    why: >-
+      Europe: the shown name "Średniak (Riesengebirge)" without its qualifier.
+  - key: wikidata:Q9395772
+    name: "Średniak"
+    trim: true
+    why: >-
+      Europe: the shown name "Średniak (Kolbenkamm)" without its qualifier.
+  - key: wikidata:Q9396369
+    name: "Świerczek"
+    trim: true
+    why: >-
+      Europe: the shown name "Świerczek (Isergebirge)" without its qualifier.
+  - key: wikidata:Q9396371
+    name: "Świerczek"
+    trim: true
+    why: >-
+      Europe: the shown name "Świerczek (Słopnice)" without its qualifier.
+  - key: wikidata:Q9397220
+    name: "Żar"
+    trim: true
+    why: >-
+      Europe: the shown name "Żar (Schlesische Beskiden)" without its qualifier.
+  - key: wikidata:Q9397278
+    name: "Zdzar"
+    trim: true
+    why: >-
+      Europe: the shown name "Zdzar (Gorce)" without its qualifier.
+  - key: wikidata:Q94994705
+    name: "Monte Muretto"
+    trim: true
+    why: >-
+      Europe: the shown name "Monte Muretto (Val Chisone)" without its qualifier.
+  - key: wikidata:Q122278380
+    name: "Profitis Ilias"
+    trim: true
+    why: >-
+      Europe: the shown name "Profitis Ilias, Asvestochori" without its qualifier.
+  - key: wikidata:Q23638250
+    name: "Cerro Las Curces"
+    trim: true
+    why: >-
+      South America: the shown name "Cerro Las Curces (Chile, Talca)" without its qualifier.
+  - key: wikidata:Q23638249
+    name: "Cerro Las Curces"
+    trim: true
+    why: >-
+      South America: the shown name "Cerro Las Curces (Chile, Copiapó)" without its qualifier.
+  - key: wikidata:Q21791970
+    name: "Wila Willk'i"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Willk'i (Cairoma)" without its qualifier.
+  - key: wikidata:Q21791966
+    name: "Wila Salla"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Salla (Bolivia)" without its qualifier.
+  - key: wikidata:Q21793789
+    name: "Turini"
+    trim: true
+    why: >-
+      South America: the shown name "Turini (Ingavi)" without its qualifier.
+  - key: wikidata:Q21796623
+    name: "Sacaca"
+    trim: true
+    why: >-
+      South America: the shown name "Sacaca (Bolivia)" without its qualifier.
+  - key: wikidata:Q18536461
+    name: "Laram Q'awa"
+    trim: true
+    why: >-
+      South America: the shown name "Laram Q'awa (Pando)" without its qualifier.
+  - key: wikidata:Q21801257
+    name: "Irpa Chico"
+    trim: true
+    why: >-
+      South America: the shown name "Irpa Chico (Bolivia)" without its qualifier.
+  - key: wikidata:Q21801105
+    name: "Wila Jaqhi"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Jaqhi (Bolivia)" without its qualifier.
+  - key: wikidata:Q4907233
+    name: "Kunturiri"
+    trim: true
+    why: >-
+      South America: the shown name "Kunturiri (Sajama)" without its qualifier.
+  - key: wikidata:Q8537086
+    name: "Kuntur Ikiña"
+    trim: true
+    why: >-
+      South America: the shown name "Kuntur Ikiña (Sajama)" without its qualifier.
+  - key: wikidata:Q21803497
+    name: "Chullunkhäni"
+    trim: true
+    why: >-
+      South America: the shown name "Chullunkhäni (La Paz)" without its qualifier.
+  - key: wikidata:Q21803404
+    name: "Chuqu Chuquni"
+    trim: true
+    why: >-
+      South America: the shown name "Chuqu Chuquni (Bolivia)" without its qualifier.
+  - key: wikidata:Q21805540
+    name: "Ch'aki Mayu"
+    trim: true
+    why: >-
+      South America: the shown name "Ch'aki Mayu (Chuquisaca)" without its qualifier.
+  - key: wikidata:Q21805193
+    name: "Qhapaqa"
+    trim: true
+    why: >-
+      South America: the shown name "Qhapaqa (La Paz)" without its qualifier.
+  - key: wikidata:Q18364078
+    name: "Yawarqucha"
+    trim: true
+    why: >-
+      South America: the shown name "Yawarqucha (Huancavelica)" without its qualifier.
+  - key: wikidata:Q20085611
+    name: "Wayra Q'asa"
+    trim: true
+    why: >-
+      South America: the shown name "Wayra Q'asa (Angaraes)" without its qualifier.
+  - key: wikidata:Q20085474
+    name: "Pichqaqucha"
+    trim: true
+    why: >-
+      South America: the shown name "Pichqaqucha (Ayacucho)" without its qualifier.
+  - key: wikidata:Q21807425
+    name: "Janq'u Willk'i"
+    trim: true
+    why: >-
+      South America: the shown name "Janq'u Willk'i (Oruro)" without its qualifier.
+  - key: wikidata:Q21807349
+    name: "Churi Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Churi Qullu (Bolivia)" without its qualifier.
+  - key: wikidata:Q18347261
+    name: "Phaq'u Q'awa"
+    trim: true
+    why: >-
+      South America: the shown name "Phaq'u Q'awa (Sabaya)" without its qualifier.
+  - key: wikidata:Q20085362
+    name: "Chawpi Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "Chawpi Urqu (Huanca Sancos)" without its qualifier.
+  - key: wikidata:Q16893710
+    name: "Kuntursinqa"
+    trim: true
+    why: >-
+      South America: the shown name "Kuntursinqa (Lima)" without its qualifier.
+  - key: wikidata:Q19917392
+    name: "Alcay"
+    trim: true
+    why: >-
+      South America: the shown name "Alcay (Junin)" without its qualifier.
+  - key: wikidata:Q13189573
+    name: "Ichocollo"
+    trim: true
+    why: >-
+      South America: the shown name "Ichocollo (Bolivia-Peru)" without its qualifier.
+  - key: wikidata:Q13190074
+    name: "Millo"
+    trim: true
+    why: >-
+      South America: the shown name "Millo (Cusco)" without its qualifier.
+  - key: wikidata:Q13190474
+    name: "Quiulacocha"
+    trim: true
+    why: >-
+      South America: the shown name "Quiulacocha (Pasco)" without its qualifier.
+  - key: wikidata:Q13191314
+    name: "Yana Ucsha"
+    trim: true
+    why: >-
+      South America: the shown name "Yana Ucsha (Junin)" without its qualifier.
+  - key: wikidata:Q13191386
+    name: "Yuraqqucha"
+    trim: true
+    why: >-
+      South America: the shown name "Yuraqqucha (Lima-Junín)" without its qualifier.
+  - key: wikidata:Q140724943
+    name: "Pedrão"
+    trim: true
+    why: >-
+      South America: the shown name "Pedrão (Pedralva)" without its qualifier.
+  - key: wikidata:Q140803201
+    name: "Alto da Boa Vista"
+    trim: true
+    why: >-
+      South America: the shown name "Alto da Boa Vista (Minas Gerais)" without its qualifier.
+  - key: wikidata:Q15216923
+    name: "Espíritu Santo"
+    trim: true
+    why: >-
+      South America: the shown name "Espíritu Santo (volcano)" without its qualifier.
+  - key: wikidata:Q15950037
+    name: "Inka Tampu"
+    trim: true
+    why: >-
+      South America: the shown name "Inka Tampu, Vilcabamba" without its qualifier.
+  - key: wikidata:Q16892697
+    name: "Inka Wasi"
+    trim: true
+    why: >-
+      South America: the shown name "Inka Wasi (Apurímac)" without its qualifier.
+  - key: wikidata:Q16893729
+    name: "Kuntur Sinqa"
+    trim: true
+    why: >-
+      South America: the shown name "Kuntur Sinqa (Ayacucho)" without its qualifier.
+  - key: wikidata:Q16902914
+    name: "Wanakawri"
+    trim: true
+    why: >-
+      South America: the shown name "Wanakawri (Cusco)" without its qualifier.
+  - key: wikidata:Q16903562
+    name: "Wiraqucha"
+    trim: true
+    why: >-
+      South America: the shown name "Wiraqucha (Cusco)" without its qualifier.
+  - key: wikidata:Q17678522
+    name: "Corihuayrachina"
+    trim: true
+    why: >-
+      South America: the shown name "Corihuayrachina (Vilcabamba)" without its qualifier.
+  - key: wikidata:Q17774296
+    name: "Minasnioc"
+    trim: true
+    why: >-
+      South America: the shown name "Minasnioc (Cusco)" without its qualifier.
+  - key: wikidata:Q17774556
+    name: "Yanawara"
+    trim: true
+    why: >-
+      South America: the shown name "Yanawara (Puno)" without its qualifier.
+  - key: wikidata:Q17777031
+    name: "Pachakutiq"
+    trim: true
+    why: >-
+      South America: the shown name "Pachakutiq (Arequipa-Moquegua)" without its qualifier.
+  - key: wikidata:Q17777073
+    name: "Qillqata"
+    trim: true
+    why: >-
+      South America: the shown name "Qillqata (Arequipa-Moquegua)" without its qualifier.
+  - key: wikidata:Q17777994
+    name: "Ch'iyar Jaqhi"
+    trim: true
+    why: >-
+      South America: the shown name "Ch'iyar Jaqhi (Tacna)" without its qualifier.
+  - key: wikidata:Q17778522
+    name: "Minasniyuq"
+    trim: true
+    why: >-
+      South America: the shown name "Minasniyuq (Arequipa-Cusco)" without its qualifier.
+  - key: wikidata:Q17780731
+    name: "Pillune"
+    trim: true
+    why: >-
+      South America: the shown name "Pillune (La Unión)" without its qualifier.
+  - key: wikidata:Q17780739
+    name: "Chuañuma"
+    trim: true
+    why: >-
+      South America: the shown name "Chuañuma (La Unión)" without its qualifier.
+  - key: wikidata:Q17782325
+    name: "Quelcata"
+    trim: true
+    why: >-
+      South America: the shown name "Quelcata (Condesuyos-La Unión)" without its qualifier.
+  - key: wikidata:Q17782333
+    name: "Pilluni"
+    trim: true
+    why: >-
+      South America: the shown name "Pilluni (Apurímac-Cusco)" without its qualifier.
+  - key: wikidata:Q17782360
+    name: "Llusca Ritti"
+    trim: true
+    why: >-
+      South America: the shown name "Llusca Ritti (Cusco-Puno)" without its qualifier.
+  - key: wikidata:Q17782362
+    name: "Condori"
+    trim: true
+    why: >-
+      South America: the shown name "Condori (La Unión)" without its qualifier.
+  - key: wikidata:Q17782422
+    name: "Llusca Ritti"
+    trim: true
+    why: >-
+      South America: the shown name "Llusca Ritti (Corani)" without its qualifier.
+  - key: wikidata:Q17782515
+    name: "Wallqa Wallqa"
+    trim: true
+    why: >-
+      South America: the shown name "Wallqa Wallqa (Apurímac)" without its qualifier.
+  - key: wikidata:Q17782818
+    name: "Huilacollo"
+    trim: true
+    why: >-
+      South America: the shown name "Huilacollo (Tacna)" without its qualifier.
+  - key: wikidata:Q17805533
+    name: "Millu"
+    trim: true
+    why: >-
+      South America: the shown name "Millu (Apurímac)" without its qualifier.
+  - key: wikidata:Q17805642
+    name: "Kunturillu"
+    trim: true
+    why: >-
+      South America: the shown name "Kunturillu (Arequipa)" without its qualifier.
+  - key: wikidata:Q17805695
+    name: "Pukaranra"
+    trim: true
+    why: >-
+      South America: the shown name "Pukaranra (Arequipa)" without its qualifier.
+  - key: wikidata:Q17805918
+    name: "Qullpa"
+    trim: true
+    why: >-
+      South America: the shown name "Qullpa (Chumbivilcas-La Unión)" without its qualifier.
+  - key: wikidata:Q17806250
+    name: "Yana Orjo"
+    trim: true
+    why: >-
+      South America: the shown name "Yana Orjo (Canchis)" without its qualifier.
+  - key: wikidata:Q18335867
+    name: "Wisk'achani"
+    trim: true
+    why: >-
+      South America: the shown name "Wisk'achani (Inquisivi-Loayza)" without its qualifier.
+  - key: wikidata:Q18340019
+    name: "Yuraq Q'asa"
+    trim: true
+    why: >-
+      South America: the shown name "Yuraq Q'asa (Cusco)" without its qualifier.
+  - key: wikidata:Q18340023
+    name: "Tuqtu"
+    trim: true
+    why: >-
+      South America: the shown name "Tuqtu (Canchis-Quispicanchi)" without its qualifier.
+  - key: wikidata:Q18346812
+    name: "Pachakutiq"
+    trim: true
+    why: >-
+      South America: the shown name "Pachakutiq (Cusco)" without its qualifier.
+  - key: wikidata:Q18346913
+    name: "P'aqu Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "P'aqu Urqu (Bolivia)" without its qualifier.
+  - key: wikidata:Q18346921
+    name: "Yana Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "Yana Urqu (Sud Lípez)" without its qualifier.
+  - key: wikidata:Q18346933
+    name: "Ñuñu Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Ñuñu Qullu (Dalence)" without its qualifier.
+  - key: wikidata:Q18347257
+    name: "Janq'u Qalani"
+    trim: true
+    why: >-
+      South America: the shown name "Janq'u Qalani (Oruro)" without its qualifier.
+  - key: wikidata:Q18347258
+    name: "Wila Quta"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Quta (La Paz)" without its qualifier.
+  - key: wikidata:Q18347260
+    name: "Janq'u Qalani"
+    trim: true
+    why: >-
+      South America: the shown name "Janq'u Qalani (La Paz)" without its qualifier.
+  - key: wikidata:Q18347263
+    name: "Ñuñu Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Ñuñu Qullu (Sajama)" without its qualifier.
+  - key: wikidata:Q18359379
+    name: "Qutapata"
+    trim: true
+    why: >-
+      South America: the shown name "Qutapata (Murillo)" without its qualifier.
+  - key: wikidata:Q18359398
+    name: "Kimsa Chata"
+    trim: true
+    why: >-
+      South America: the shown name "Kimsa Chata (Sajama)" without its qualifier.
+  - key: wikidata:Q18359423
+    name: "Kimsa Chata"
+    trim: true
+    why: >-
+      South America: the shown name "Kimsa Chata (Los Andes)" without its qualifier.
+  - key: wikidata:Q18362969
+    name: "Wila Quta"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Quta (Oruro)" without its qualifier.
+  - key: wikidata:Q18363518
+    name: "Yanaqucha"
+    trim: true
+    why: >-
+      South America: the shown name "Yanaqucha (Puno)" without its qualifier.
+  - key: wikidata:Q18364300
+    name: "Phaq'u Q'awa"
+    trim: true
+    why: >-
+      South America: the shown name "Phaq'u Q'awa (Sajama)" without its qualifier.
+  - key: wikidata:Q18364306
+    name: "Wila Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Qullu (Curahuara de Carangas)" without its qualifier.
+  - key: wikidata:Q18364309
+    name: "Phaq'u Q'awa"
+    trim: true
+    why: >-
+      South America: the shown name "Phaq'u Q'awa (La Paz)" without its qualifier.
+  - key: wikidata:Q18386399
+    name: "Sóndor"
+    trim: true
+    why: >-
+      South America: the shown name "Sóndor (Cusco)" without its qualifier.
+  - key: wikidata:Q18536445
+    name: "Wila Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Qullu (Qutallani)" without its qualifier.
+  - key: wikidata:Q18536456
+    name: "Ch'iyar Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Ch'iyar Qullu (Palca)" without its qualifier.
+  - key: wikidata:Q18536460
+    name: "Apachita"
+    trim: true
+    why: >-
+      South America: the shown name "Apachita (Pando)" without its qualifier.
+  - key: wikidata:Q18536462
+    name: "Wila Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Qullu (La Paz)" without its qualifier.
+  - key: wikidata:Q18536464
+    name: "Ch'iyar Jaqhi"
+    trim: true
+    why: >-
+      South America: the shown name "Ch'iyar Jaqhi (La Paz)" without its qualifier.
+  - key: wikidata:Q18536467
+    name: "Kunturiri"
+    trim: true
+    why: >-
+      South America: the shown name "Kunturiri (Pacajes)" without its qualifier.
+  - key: wikidata:Q18536471
+    name: "Ch'uxña Quta"
+    trim: true
+    why: >-
+      South America: the shown name "Ch'uxña Quta (Pacajes)" without its qualifier.
+  - key: wikidata:Q18536478
+    name: "Jach'a Kunturiri"
+    trim: true
+    why: >-
+      South America: the shown name "Jach'a Kunturiri (La Paz)" without its qualifier.
+  - key: wikidata:Q18536479
+    name: "Jach'a Pata"
+    trim: true
+    why: >-
+      South America: the shown name "Jach'a Pata (Larecaja)" without its qualifier.
+  - key: wikidata:Q18536482
+    name: "Janq'u K'ark'a"
+    trim: true
+    why: >-
+      South America: the shown name "Janq'u K'ark'a (Larecaja-Omasuyos)" without its qualifier.
+  - key: wikidata:Q18536506
+    name: "Kunturiri"
+    trim: true
+    why: >-
+      South America: the shown name "Kunturiri (Murillo)" without its qualifier.
+  - key: wikidata:Q18536517
+    name: "P'iq'iñ Q'ara"
+    trim: true
+    why: >-
+      South America: the shown name "P'iq'iñ Q'ara (La Paz)" without its qualifier.
+  - key: wikidata:Q18539640
+    name: "Wila Lluxita"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Lluxita (Murillo)" without its qualifier.
+  - key: wikidata:Q18539679
+    name: "Wila Quta"
+    trim: true
+    why: >-
+      South America: the shown name "Wila Quta (Larecaja)" without its qualifier.
+  - key: wikidata:Q18614235
+    name: "Nasa Q'ara"
+    trim: true
+    why: >-
+      South America: the shown name "Nasa Q'ara (Wawanaki)" without its qualifier.
+  - key: wikidata:Q18614625
+    name: "Kunturiri"
+    trim: true
+    why: >-
+      South America: the shown name "Kunturiri (La Paz)" without its qualifier.
+  - key: wikidata:Q18614627
+    name: "Ch'alla Willk'i"
+    trim: true
+    why: >-
+      South America: the shown name "Ch'alla Willk'i (La Paz)" without its qualifier.
+  - key: wikidata:Q18614630
+    name: "Wanakuni"
+    trim: true
+    why: >-
+      South America: the shown name "Wanakuni (Sud Yungas)" without its qualifier.
+  - key: wikidata:Q18614944
+    name: "Ch'uxña Quta"
+    trim: true
+    why: >-
+      South America: the shown name "Ch'uxña Quta (Larecaja)" without its qualifier.
+  - key: wikidata:Q18615278
+    name: "Jukumarini"
+    trim: true
+    why: >-
+      South America: the shown name "Jukumarini (Larecaja)" without its qualifier.
+  - key: wikidata:Q18615289
+    name: "Qala Phusa"
+    trim: true
+    why: >-
+      South America: the shown name "Qala Phusa (Larecaja)" without its qualifier.
+  - key: wikidata:Q18615305
+    name: "Taypi Qullu"
+    trim: true
+    why: >-
+      South America: the shown name "Taypi Qullu (La Paz)" without its qualifier.
+  - key: wikidata:Q18642890
+    name: "Qillwa Quta"
+    trim: true
+    why: >-
+      South America: the shown name "Qillwa Quta (Bolivia)" without its qualifier.
+  - key: wikidata:Q19421538
+    name: "Hueco"
+    trim: true
+    why: >-
+      South America: the shown name "Hueco (mountain)" without its qualifier.
+  - key: wikidata:Q19421567
+    name: "Yanacocha"
+    trim: true
+    why: >-
+      South America: the shown name "Yanacocha (Carabaya-Melgar)" without its qualifier.
+  - key: wikidata:Q20085360
+    name: "Anka Phawa"
+    trim: true
+    why: >-
+      South America: the shown name "Anka Phawa (Puyca)" without its qualifier.
+  - key: wikidata:Q20085363
+    name: "Chawpi Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "Chawpi Urqu (Cangallo)" without its qualifier.
+  - key: wikidata:Q20085369
+    name: "Challwa Q'asa"
+    trim: true
+    why: >-
+      South America: the shown name "Challwa Q'asa (Ayacucho)" without its qualifier.
+  - key: wikidata:Q20085376
+    name: "Chunkara"
+    trim: true
+    why: >-
+      South America: the shown name "Chunkara (Puno)" without its qualifier.
+  - key: wikidata:Q20085407
+    name: "Kunkush"
+    trim: true
+    why: >-
+      South America: the shown name "Kunkush (Bolognesi)" without its qualifier.
+  - key: wikidata:Q20085409
+    name: "Kiswarniyuq"
+    trim: true
+    why: >-
+      South America: the shown name "Kiswarniyuq (Ayacucho)" without its qualifier.
+  - key: wikidata:Q20085417
+    name: "Kuntur Sinqa"
+    trim: true
+    why: >-
+      South America: the shown name "Kuntur Sinqa (Ancash)" without its qualifier.
+  - key: wikidata:Q20085437
+    name: "Llallawi"
+    trim: true
+    why: >-
+      South America: the shown name "Llallawi (Ayacucho)" without its qualifier.
+  - key: wikidata:Q20085447
+    name: "Kunturi"
+    trim: true
+    why: >-
+      South America: the shown name "Kunturi (Ikmaqucha)" without its qualifier.
+  - key: wikidata:Q20085457
+    name: "Millu"
+    trim: true
+    why: >-
+      South America: the shown name "Millu (Ayacucho)" without its qualifier.
+  - key: wikidata:Q20085482
+    name: "Paychi"
+    trim: true
+    why: >-
+      South America: the shown name "Paychi (Antabamba)" without its qualifier.
+  - key: wikidata:Q20085483
+    name: "Pirhuane"
+    trim: true
+    why: >-
+      South America: the shown name "Pirhuane (Cusco)" without its qualifier.
+  - key: wikidata:Q20085513
+    name: "Q'illu Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "Q'illu Urqu (Huancavelica)" without its qualifier.
+  - key: wikidata:Q20085514
+    name: "Q'illu Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "Q'illu Urqu (Ayacucho)" without its qualifier.
+  - key: wikidata:Q20085515
+    name: "Q'illu Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "Q'illu Urqu (Parinacochas)" without its qualifier.
+  - key: wikidata:Q20085533
+    name: "Qiwllaqucha"
+    trim: true
+    why: >-
+      South America: the shown name "Qiwllaqucha (Angaraes)" without its qualifier.
+  - key: wikidata:Q20085643
+    name: "Yuraq Urqu"
+    trim: true
+    why: >-
+      South America: the shown name "Yuraq Urqu (Arequipa-Moquegua)" without its qualifier.
+  - key: wikidata:Q20085645
+    name: "Yuraqqucha"
+    trim: true
+    why: >-
+      South America: the shown name "Yuraqqucha (Yauli)" without its qualifier.
+  - key: wikidata:Q25203248
+    name: "Pucajasa"
+    trim: true
+    why: >-
+      South America: the shown name "Pucajasa (Urubamba)" without its qualifier.
+  - key: wikidata:Q25203263
+    name: "Coscojahuarina"
+    trim: true
+    why: >-
+      South America: the shown name "Coscojahuarina (Totora)" without its qualifier.
+  - key: wikidata:Q25203276
+    name: "Quenamari"
+    trim: true
+    why: >-
+      South America: the shown name "Quenamari (Cusco)" without its qualifier.
+  - key: wikidata:Q25203501
+    name: "Sondor"
+    trim: true
+    why: >-
+      South America: the shown name "Sondor (Abancay-Antabamba)" without its qualifier.
+  - key: wikidata:Q25203937
+    name: "Pumasillo"
+    trim: true
+    why: >-
+      South America: the shown name "Pumasillo (Pumasillococha)" without its qualifier.
+  - key: wikidata:Q28842927
+    name: "Apachita"
+    trim: true
+    why: >-
+      South America: the shown name "Apachita (Chayanta)" without its qualifier.
+  - key: wikidata:Q5763067
+    name: "Cerro La Cruz"
+    trim: true
+    why: >-
+      South America: the shown name "Cerro La Cruz (Santiago de Chile)" without its qualifier.
+  - key: wikidata:Q65965454
+    name: "Azufre Volcano"
+    trim: true
+    why: >-
+      South America: the shown name "Azufre Volcano (Maule)" without its qualifier.
+  - key: wikidata:Q8537880
+    name: "Jonorana"
+    trim: true
+    why: >-
+      South America: the shown name "Jonorana (Carabaya-Melgar)" without its qualifier.
+  - key: wikidata:Q4177455
+    name: "Coronado"
+    trim: true
+    why: >-
+      North America: the shown name "Coronado (volcano)" without its qualifier.
+  - key: wikidata:Q14712583
+    name: "House Mountain"
+    trim: true
+    why: >-
+      North America: the shown name "House Mountain (Rockbridge County, Virginia)" without its qualifier.
+  - key: wikidata:Q55603172
+    name: "Actress"
+    trim: true
+    why: >-
+      North America: the shown name "Actress (Greenland)" without its qualifier.
+  - key: wikidata:Q5762955
+    name: "Cerro Colorado"
+    trim: true
+    why: >-
+      North America: the shown name "Cerro Colorado (estado de México)" without its qualifier.
+  - key: wikidata:Q63435533
+    name: "Cerro del Mirador"
+    trim: true
+    why: >-
+      North America: the shown name "Cerro del Mirador (Nuevo León)" without its qualifier.
+  - key: wikidata:Q8524074
+    name: "Mount Tripyramid"
+    trim: true
+    why: >-
+      North America: the shown name "Mount Tripyramid (New Hampshire)" without its qualifier.
+  - key: wikidata:Q96393088
+    name: "Middle Pyramid"
+    trim: true
+    why: >-
+      North America: the shown name "Middle Pyramid, Oregon" without its qualifier.
+
 show_height:
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
   - key: geonames:4019908

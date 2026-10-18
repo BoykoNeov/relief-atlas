@@ -16,7 +16,8 @@ some items to a GeoNames record of another mountain with the same name, ADR 0011
 Wikidata items whose GeoNames record is a hill, ridge or whole range are not peaks: GeoNames'
 type codes are finer than Wikidata's "mountain", which bots applied to all of them.
 A peak's name is the English label of its best-known Wikidata item, else GeoNames' name, else a
-label in the Latin script, unless peak_overrides.yaml sets another of its sources' names (`set_name`).
+label in the Latin script, unless peak_overrides.yaml sets another of its sources' names (`set_name`),
+or one of them without Wikipedia's qualifier ("Mount Blue (Maine)": Mount Blue; `trim`).
 A peak is drawn at its GeoNames record, unless peak_overrides.yaml names another of its records
 (`draw_at`: GeoNames rounds some points to whole minutes). A `draw_at` entry for a Wikidata item
 can name which of the item's points (`point`, counted from 1; the first if not given).
@@ -164,10 +165,13 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         o = yaml.safe_load(f) or {}
     key = lambda s: tuple(s.split(":", 1))  # noqa: E731
     names: dict[tuple, str] = {}
+    trimmed: set[tuple] = set()
     for e in o.get("name") or []:
         if key(e["key"]) in names:
             raise ValueError(f"peak_overrides.yaml: two `name` entries for {e['key']}")
         names[key(e["key"])] = e["name"]
+        if e.get("trim"):
+            trimmed.add(key(e["key"]))
     # Which of a Wikidata item's points to draw at; an entry may be written twice (the Caucasus
     # and the Urals are reviewed on two maps), but not with two different points.
     draw_point: dict[tuple, int] = {}
@@ -187,6 +191,7 @@ def read_overrides(path: Path = OVERRIDES) -> dict:
         "draw_point": draw_point,
         "show_height": {key(e["key"]) for e in o.get("show_height") or []},
         "name": names,
+        "name_trim": trimmed,
     }
 
 
@@ -327,15 +332,32 @@ def merge(gn: pd.DataFrame, wd: list[dict], ne: gpd.GeoDataFrame, overrides: dic
                 raise ValueError(f"peak_overrides.yaml: not_same_peak {keys[0]} and {k} are still one peak "
                                  f"through other records")
     for r in recs:
-        set_name(r, overrides.get("name", {}), peaks_gn)
+        set_name(r, overrides.get("name", {}), peaks_gn, overrides.get("name_trim", set()))
     return recs, stats
 
 
-def set_name(rec: dict, names: dict, gn: pd.DataFrame) -> None:
+def capitalised(name: str | None) -> str | None:
+    """Wikidata's French labels, and some English ones, start in lower case ("djebel Mghila",
+    "piton Moustabismen"); map names do not (as terrain.py's `capitalised`). A name whose second
+    letter is a capital keeps its lower-case prefix (eMpumalanga)."""
+    if name and not name[1:2].isupper():
+        name = name[:1].upper() + name[1:]
+    return name
+
+
+def without_qualifier(name: str) -> str | None:
+    """A name without Wikipedia's qualifier at its end, "X, Y" (a comma and a space, all after the
+    first comma: "Los Morretes, Tías (Lanzarote)") or "X (Y)", or None if it has none."""
+    m = re.fullmatch(r"([^,()]+), .+|(.+?) \([^()]+\)", name)
+    return (m.group(1) or m.group(2)).strip() if m else None
+
+
+def set_name(rec: dict, names: dict, gn: pd.DataFrame, trimmed: set = frozenset()) -> None:
     """A reviewed display name (peak_overrides.yaml `name`), set after matching so it cannot change
     which records merge. It must be a name one of the peak's own records gives (GeoNames name or
     alternate name, a Wikidata label, Natural Earth's names): the entry picks a name, it never
-    makes one up."""
+    makes one up. An entry with `trim: true` may instead give such a name without its qualifier
+    (`without_qualifier`), where no record gives the bare name."""
     hits = [(k, names[k]) for k in rec["keys"] if k in names]
     if not hits:
         return
@@ -346,7 +368,14 @@ def set_name(rec: dict, names: dict, gn: pd.DataFrame) -> None:
     for gid in (i for s, i in rec["keys"] if s == "geonames"):
         g = gn.loc[gid]
         given |= {g["name"], g["asciiname"], *g["alternatenames"].split(",")}
-    if name not in given:
+    if k in trimmed and name in given:
+        print(f"  note: peak_overrides.yaml `trim` for {k[0]}:{k[1]} is no longer needed ({name!r} is given)")
+    elif k in trimmed:
+        cut = {without_qualifier(x) for x in given if x} - {None}
+        if name not in cut | {capitalised(x) for x in cut}:   # map names start with a capital
+            raise ValueError(f"peak_overrides.yaml: {name!r} (for {k[0]}:{k[1]}) is not a name its sources give "
+                             f"without its qualifier")
+    elif name not in given:
         raise ValueError(f"peak_overrides.yaml: {name!r} (for {k[0]}:{k[1]}) is not a name its sources give")
     if name == rec["name"]:
         print(f"  note: peak_overrides.yaml `name` for {k[0]}:{k[1]} is no longer needed ({name!r})")
@@ -422,11 +451,7 @@ def describe(keys, gn: pd.DataFrame, wd: dict, ne: dict, draw_at: set = frozense
     name = (w_en if w_en and not wikimedia_label(w_en) else None) or (g["name"] if g is not None else None) \
         or names.get("en") or (n.name if n is not None and isinstance(n.name, str) else None) \
         or next((v for v in ordered if latin(v)), None) or next(iter(ordered), None)
-    # Wikidata's French labels, and some English ones, start in lower case ("djebel Mghila",
-    # "piton Moustabismen"); map names do not (as terrain.py's `capitalised`). A name whose second
-    # letter is a capital keeps its lower-case prefix (eMpumalanga).
-    if name and not name[1:2].isupper():
-        name = name[:1].upper() + name[1:]
+    name = capitalised(name)
 
     heights, rejected = [], []
     for it in sorted(w_items, key=lambda it: (it is not w, it["qid"])):

@@ -89,8 +89,9 @@ def test_qualifiers_and_other_spellings_are_not_stripped(peaks):
     by_wd = peaks["europe"][0]
     # GeoNames' inverted "store" (Store Skålnatten) is part of the name, not a disambiguator.
     assert by_gn[3139408][0]["name"] == "Skålnatten,store"
-    # Only a French label gives "Rosskopf": another spelling of Roßkopf, not its bare name.
-    assert by_wd["Q1735799"][0]["name"] == "Roßkopf (Tuxer Alpen)"
+    # Only a French label gives "Rosskopf", another spelling: the label's qualifier is cut off instead
+    # (`trim`, owner's decision of 2026-10-18; tests/test_peak_qualifiers.py).
+    assert by_wd["Q1735799"][0]["name"] == "Roßkopf"
 
 
 def test_disambiguator_entries_are_one_section_keyed_on_records():
