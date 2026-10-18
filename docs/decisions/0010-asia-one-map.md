@@ -453,3 +453,5 @@ The items the clean-up held, decided by the owner; fixes in each fix list's sect
 - **The Aras's upper course** is traced from HydroRIVERS, from Wikidata's source point in the Bingöl Mountains (English Wikipedia's 0.4 km off; HydroRIVERS' larger branch is the same path) to the Akhurian's mouth (mouth segment 20611621), and joined to Natural Earth's line (`joins`, the fourth such exception). It passes the Çobandede Bridge 0.1 km off. The Aras is one line, 862 km drawn (559 before; 1,072 km stated). Only the Aras changes, and the Akhurian, which now ends on the traced junction, 0.6 km shorter.
 
 Tests: `tests/test_africa_asia_decisions.py`.
+
+**Peak names (2026-10-18):** Wikipedia's qualifiers are left out of peak names on this map too ("Tiger Hill, Kargil", "Mount Zarrin (Damavand County)", "Мангутай (гора)"); a few held for the owner; see ADR 0011, "Qualifiers in peak names on every map".

@@ -215,3 +215,5 @@ The owner decided the items held in stages 4 and 5; fixes in each fix list's sec
 - **Unchanged:** the Undir (Lorentz) and the Avon / Ōtakaro stay undrawn.
 
 **Results:** 9,657 peaks (unchanged in number), 2 moved; 293 rivers (292 before): 251 from Natural Earth's two files, 42 traced. The river snapshot already held the Anabranch's item. Tests: `tests/test_oceania_decisions.py`.
+
+**Peak names (2026-10-18):** Wikipedia's qualifiers are left out of peak names on this map too ("Gibraltar Peak (Canberra)", "Mount White, Collingwood"); dual names in brackets (Mount Ellery (Barumpa) and two others) and "Kohala (historical)" are held for the owner; see ADR 0011, "Qualifiers in peak names on every map".
