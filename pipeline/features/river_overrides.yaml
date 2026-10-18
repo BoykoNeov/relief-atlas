@@ -4570,6 +4570,17 @@ wikidata:
     why: >
       As row 1746286889: the same river.
     checked: 2026-10-17
+  # Oceania, owner's decisions (2026-10-18; ADR 0015)
+  - ne_id: 1746286831
+    name: "Einasleigh"
+    wikidata: Q1305975
+    display_name: Einasleigh River
+    why: >
+      Natural Earth's two Einasleigh rows (1746286831, 1746286833) are linked to Q1305975, whose English
+      label is "Gilbert-Einasleigh River"; its German label, and Natural Earth's name, is the Einasleigh.
+      The link is kept; the name shown is "Einasleigh River" (owner's decision, 2026-10-18), the item's
+      German label. The Gilbert itself (Q15111636), into which it flows, is drawn apart.
+    checked: 2026-10-18
 split:
   # Africa, stage 6 (ADR 0009). Each line was measured against the towns it passes (GeoNames) and
   # its rivers' Wikidata points; the lengths are those of the drawn line.
@@ -13819,16 +13830,8 @@ drop:
       This Waiau row (12 km) lies wholly in Lake Manapouri. The Waiau's own line, from the lake to the sea,
       is the row relinked above.
     checked: 2026-10-15
-  # Oceania, Australia supplement (ADR 0015, stage 4, 2026-10-17)
-  - ne_id: 1746286559
-    name: "Great Darling Anabranch (held for the owner)"
-    why: >
-      The Great Darling Anabranch (Q1544248, 5 sitelinks, 229 km) leaves the Darling below Menindee and
-      joins the Murray: an anabranch, not a delta channel. Earlier stages left distributaries out of the
-      traced rivers (the Akhtuba, the Little Danube; ADR 0011, stage 6) and delta channels off the map
-      (ADR 0014, stage 14), but no rule settles an inland anabranch with its own item and article. Held
-      for the owner, off the map meanwhile.
-    checked: 2026-10-17
+  # Oceania, Australia supplement (ADR 0015, stage 4, 2026-10-17). The Great Darling Anabranch's row
+  # (1746286559), held here in stage 4, is drawn since the owner's decision of 2026-10-18 (ADR 0015).
   - ne_id: 1746286651
     name: "Bynoe (an arm of the Flinders delta)"
     why: >
@@ -13836,14 +13839,14 @@ drop:
       left out (ADR 0014, stage 14, the owner's decision; ADR 0011).
     checked: 2026-10-17
   - ne_id: 1746286945
-    name: "McPartlan Pass Canal (lake centreline; held for the owner)"
+    name: "McPartlan Pass Canal (lake centreline)"
     why: >
-      A canal linking Lake Pedder and Lake Gordon (Natural Earth's own name). Held for the owner, off the
-      map meanwhile, as North America's canals were left out (ADR 0011 stage 2; ADR 0014 stage 14, the
-      owner's decision).
+      A canal linking Lake Pedder and Lake Gordon (Natural Earth's own name). Left out, as North
+      America's canals were (ADR 0011 stage 2; ADR 0014 stage 14, the owner's decision); held for the
+      owner in stage 4, left out by the owner's decision of 2026-10-18 (ADR 0015).
     checked: 2026-10-17
   - ne_id: 1746286953
-    name: "McPartlan Pass Canal (held for the owner)"
+    name: "McPartlan Pass Canal"
     why: >
       As the previous row: the canal.
     checked: 2026-10-17

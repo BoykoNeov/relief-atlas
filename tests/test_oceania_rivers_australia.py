@@ -116,7 +116,6 @@ def test_drops(built):
     ids = ne_ids(index)
     assert not ids & {1746286945, 1746286953}   # McPartlan Pass Canal
     assert 1746286651 not in ids                # the Bynoe, an arm of the Flinders delta
-    assert 1746286559 not in ids                # the Great Darling Anabranch, held for the owner
     assert 1746287085 not in ids                # a lake centreline across the Gippsland Lakes
     # Cooper Creek's side channels; the chain along HydroRIVERS' path kept.
     assert not ids & {1746286675, 1746286697, 1746286691, 1746286693, 1746286683, 1746286681, 1746286685,

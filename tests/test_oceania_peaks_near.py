@@ -84,10 +84,8 @@ def test_left_where_no_rule_moves_them(peaks):
     # Tara Tama: Wikidata's point is rounded, GeoNames' precise one on a top above the stated height
     # (ADR 0012, stage 9).
     assert by["wikidata:Q31664586"][0]["coord"] == [171.41416, -42.8196]
-    # Moves held: they would land within 150 m of another peak's record (Pago by Witori, which the owner
-    # keeps apart; Kamakou by Uapa).
-    assert by["wikidata:Q1165152"][0]["coord"] == [150.51984, -5.57252]
-    assert by["wikidata:Q6355310"][0]["coord"] == [-156.87194, 21.11058]
+    # The moves held here (Pago by Witori, Kamakou by Uapa) were made by the owner's decision of 2026-10-18:
+    # tests/test_oceania_decisions.py.
     # Glenlee North and South shared one rounded GeoNames point; North is now on its own top.
     assert by["wikidata:Q31696871"][0]["coord"] == [173.635, -41.817]
     assert by["wikidata:Q31696852"][0]["coord"] == [173.63333, -41.81667]
