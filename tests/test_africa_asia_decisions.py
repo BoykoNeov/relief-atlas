@@ -141,9 +141,10 @@ def test_shown_heights_where_two_records_agree():
     africa, asia, europe = peaks_by_wd("africa"), peaks_by_wd("asia"), peaks_by_wd("europe")
     assert first(africa["Q190562"][0]) == (4040, "GeoNames 2233386, elevation")               # Mount Cameroon
     assert first(asia["Q1261892"][0]) == (3000, "Natural Earth elevation point 1159105659")   # Jabal Sawda
+    # Held with one fitting record only: unchanged. Khimsa (Asia and Europe) too: its 3,033 m is the shown
+    # item's own second value, beside its 3,138 m, so not a second record that agrees.
     for m in (asia, europe):
-        assert first(m["Q3196177"][0]) == (3032, "GeoNames 824149, elevation")              # Khimsa
-    # Held with one fitting record only: unchanged.
+        assert first(m["Q3196177"][0])[0] == 3138
     assert first(africa["Q253593"][0])[0] == 4844      # Mount Baker
     assert first(asia["Q168714"][0])[0] == 2850        # Tambora
     assert first(asia["Q680161"][0])[0] == 808         # Mount Nebo

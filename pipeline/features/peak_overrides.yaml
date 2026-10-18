@@ -46214,8 +46214,3 @@ show_height:
       Jabal Sawda (Asia): showed 3,133 m (Q1261892); Copernicus GLO-30 2,992 m within 400 m of the drawn point.
       Two records agree on a fitting height: Natural Earth's elevation point, 3,000 m, and GeoNames 102345,
       3,015 m; Natural Earth's, the nearer to Copernicus, is shown. Owner's decision, 2026-10-18.
-  - key: geonames:824149
-    why: >-
-      Khimsa (Asia and Europe): showed 3,138 m (Q3196177); Copernicus GLO-30 3,005 m within 400 m of the drawn
-      point. Two records agree on a fitting height: this GeoNames record, 3,032 m, and the item's own second
-      stated height, 3,033 m. Owner's decision, 2026-10-18.
