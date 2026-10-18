@@ -1384,8 +1384,8 @@ type:
       Antarctica"; Wikidata classes it as a plain and a structural basin. Owner's decision
       (2026-10-18): shown as a basin, with a note that it lies under the ice.
     public_note: >-
-      Shown as a basin: Wikidata classes it as a plain. It lies under the ice sheet, in the bedrock below
-      the surface, not on it.
+      Shown as a basin: Wikidata classes it as a plain and a structural basin. It lies under the ice sheet,
+      in the bedrock below the surface, not on it.
     checked: 2026-10-18
   - wikidata: Q4126470
     name: Vostochnaja
