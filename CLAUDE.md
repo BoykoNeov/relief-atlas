@@ -17,7 +17,7 @@ Design reference: the canvas mockup at https://claude.ai/artifact/RAYho7gGts8gko
 - Explore mode: map + side panel, click a feature, see its facts, sub-features and breadcrumb.
 - Quiz mode: "Click the X" on unlabeled outlines, "Name the highlighted feature". Progress per set. Stages 1 to 3 (ADR 0017): "Click the range" and "Name the highlighted range" for mountain ranges, one level at a time, with spaced repetition (Leitner boxes) per range, and a "Best-known only / All ranges" switch from the ranges' difficulty tiers; the rest is listed there as not done.
 - **Desktop web browsers only.** No phone or tablet layouts, no touch-specific design. Native apps are not planned.
-- **Private, single-user app.** Only the owner uses it; it is not published or distributed. This is what allows HydroSHEDS v1 for river gap-filling (see ADR 0006). Making the app public requires re-checking `docs/licensing.md` first.
+- **Private, single-user app; public source repository** (since 2026-11-28, MIT, ADR 0006's update). Only the owner uses the app; it is not hosted or distributed. The repository holds code and hand-made lists, no data. This is what allows HydroSHEDS v1 for river gap-filling (see ADR 0006). **Never publish** `data/`, a built `app/dist`, a hosted copy or a data release while HydroSHEDS v1 is used. Anyone else builds the map themselves with `uv run python -m pipeline.build_all [region]` (README.md walks a new user through it). Making the app itself public requires re-checking `docs/licensing.md` first.
 
 Out of scope: phone and tablet support. Out of scope for MVP: accounts/sync, 3D terrain, teacher mode, offline, languages other than English (but keep multilingual names in the data model from day one).
 

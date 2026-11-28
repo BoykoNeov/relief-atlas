@@ -32,6 +32,7 @@ Starting list: Drâa, Ziz, Chelif.
 - Rivers look coarse when zoomed in far. Acceptable for the first milestone; revisit if deep zoom needs better rivers.
 - Gap-filled rivers are drawn in more detail than Natural Earth ones. Simplify them to a similar level so the map doesn't look uneven.
 - If the app ever becomes public, re-check `docs/licensing.md` first. Gap-filled rivers would then need written permission from the HydroSHEDS team, or replacement with HydroSHEDS v2 once it covers Africa.
+- **Update, 2026-11-28 (owner's decision): the source repository is public, the app and its data are not.** The repository holds code and hand-made lists only; `data/` is gitignored, so it holds no HydroSHEDS data (`river_gapfill.yaml` has segment IDs and Wikidata points, not geometry). Anyone who wants the map builds it on their own machine (`pipeline/build_all.py`), downloading HydroRIVERS from WWF under WWF's own terms. This is not distribution of HydroSHEDS by us. It holds only while we never publish: the built `data/out` files (their `rivers.geojson` carries traced HydroRIVERS lines), a built `app/dist`, a hosted copy of the app, or a data release. Any of those is the "public web app" above and needs the permission or the HydroSHEDS v2 switch first. This is our reading of the licence text, not legal advice.
 
 ## Implementation notes (2026-09-27)
 

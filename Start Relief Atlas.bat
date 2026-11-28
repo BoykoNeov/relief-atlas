@@ -22,9 +22,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "%~dp0data\out\atlas\basemap.pmtiles" (
-    echo Warning: map data not found in data\out\atlas. The map will be empty until the pipeline is run.
-    echo.
+dir /s /b "%~dp0data\out\basemap.pmtiles" >NUL 2>&1
+if errorlevel 1 (
+    echo The map has not been built yet, so the app would be empty.
+    echo Build one continent first, then start again. In a terminal in this folder:
+    echo     uv sync
+    echo     uv run python -m pipeline.build_all africa
+    echo See README.md, step 3, for details.
+    pause
+    exit /b 1
 )
 
 if not exist "node_modules" (

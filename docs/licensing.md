@@ -2,6 +2,8 @@
 
 The app is **private and single-user** (ADR 0006): it is not published or distributed. Statuses below assume that. If the app ever becomes public, re-check every row first; HydroSHEDS v1 in particular would then be blocked.
 
+**Public source repository (2026-11-28, ADR 0006's update).** The code is on GitHub under the MIT licence (`LICENSE`, code only; each data source keeps its own licence). The repository holds no source data and no built map data, so it distributes none of the sources below. Never publish `data/`, a built `app/dist`, a hosted copy of the app or a data release while HydroSHEDS v1 is used: they carry its traced rivers.
+
 A source is used only if it is listed here as **Cleared**. Every source's attribution appears on the app's About/credits screen, and a short form sits in the map's attribution control.
 
 Checked 2026-09-26. "Checked" = read from the provider's own licence text or page on that date. "Not re-checked" = taken from the project brief; confirm before release.
