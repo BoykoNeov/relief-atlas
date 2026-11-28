@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-This licence covers the source code in this repository only. The data the
-code downloads and builds into a map (Natural Earth, GMBA, Wikidata, GeoNames,
-HydroSHEDS, Copernicus DEM and others) keeps its own licence; see
-docs/licensing.md.
