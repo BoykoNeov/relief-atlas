@@ -57,6 +57,11 @@ uv run python -m pipeline.build_all africa
 - You can **stop it and run the same command again**: finished steps and finished downloads are skipped, and if a step fails it says which one.
 - To see what is done and what is left: `uv run python -m pipeline.build_all --list`.
 
+Good to know:
+
+- You need an internet connection for the whole build, including the last step (the relief basemap reads Natural Earth's large colour rasters over the network instead of downloading them).
+- **The build has so far only been run on the owner's machine, with the owner's earlier downloads.** GeoNames and Wikidata change every day, and a fresh download will differ from the data the hand-made fix lists in `pipeline/features/` were checked against. Some steps deliberately stop when they meet data those lists do not cover (for example a pair of peaks that matches only in part), so a first build may stop with an error message. If it does, please [open an issue](https://github.com/BoykoNeov/relief-atlas/issues) and paste the message.
+
 Add the other continents when you want them, one at a time or all at once:
 
 ```powershell
