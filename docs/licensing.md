@@ -12,6 +12,7 @@ Checked 2026-09-26. "Checked" = read from the provider's own licence text or pag
 |---|---|---|---|
 | Natural Earth (vector + NE II rasters) | Cleared | Public domain | Not re-checked |
 | GMBA Mountain Inventory v2.0 | Cleared | CC BY 4.0 | LICENSE file in github.com/GMBA-biodiversity/Inventory (read directly) |
+| SOIUSA mountain groups (ARPA Piemonte) | Cleared | CC BY 4.0 | Metadata record arlpa_to:12.03.01-D_2016-09-20-15:00 on geoportale.piemonte.it (read directly, 2026-11-29) |
 | Wikidata | Cleared | CC0 | Not re-checked |
 | GeoNames | Cleared | CC BY 4.0 | download.geonames.org/export/dump/readme.txt and geonames.org/export "Terms and conditions" (read directly, 2026-09-27) |
 | ESA WorldCover 10 m | Cleared | CC BY 4.0 | ESA WorldCover download/data pages (via search, 2026-09-26) — read the exact citation text from esa-worldcover.org before release |
@@ -49,6 +50,13 @@ Attribution — both must be cited (wording from earthenv.org/mountains, confirm
 - Dataset: Snethlage, M.A., et al. (2022) GMBA Mountain Inventory v2. GMBA-EarthEnv. https://doi.org/10.48601/earthenv-t9k2-1407
 
 Map attribution short form: "Mountain outlines: GMBA Mountain Inventory v2 (CC BY 4.0)".
+
+### SOIUSA mountain groups (ARPA Piemonte) — CC BY 4.0
+The outlines of the Alps' 870 SOIUSA groups, plus three ARPA added on the Klagenfurt plain (ADR 0018), from ARPA Piemonte's map service `webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/SOIUSA/MapServer` (layer 11). Its metadata record on the Piemonte geoportal (`arlpa_to:12.03.01-D_2016-09-20-15:00`, read 2026-11-29) gives the licence: "Licenza Creative Commons Attribuzione 4.0 Internazionale (attribuzione: Arpa Piemonte - Geoportale)". The service's own copyright text says use is free and the author must be cited: Massimo Accorsi, who digitised the outlines by hand. Credit both:
+- Outlines: Arpa Piemonte - Geoportale, digitised by Massimo Accorsi (CC BY 4.0).
+- The division and its names: Sergio Marazzi et al., *Atlante orografico delle Alpi. SOIUSA*, Priuli & Verlucca, 2005.
+
+Map attribution short form: "Alpine groups: SOIUSA (S. Marazzi et al.), outlines Arpa Piemonte (CC BY 4.0)".
 
 ### Copernicus DEM — conditions
 From Article 6 of the licence:

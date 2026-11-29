@@ -12,6 +12,11 @@ file is kept with a warning, and its manifest entry must be updated.
 Query sources (`access: query`) are Wikidata SPARQL snapshots, written by wikidata.py when
 the file is missing. Delete the file to take a new snapshot.
 
+ArcGIS sources (`access: arcgis`) are feature layers of an ArcGIS REST service, read page by page
+(`page` records each, in OBJECTID order) and saved as one GeoJSON file, features sorted by
+`sort_by` and keys sorted, so the same data always gives the same checksum. Like queries, they
+are fetched only when the file is missing; delete it to take a new snapshot.
+
 Usage:
     uv run python pipeline/sources/fetch.py              # all download and query sources
     uv run python pipeline/sources/fetch.py gmba_v2_standard
@@ -22,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import shutil
 import sys
 import zipfile
@@ -140,6 +146,60 @@ def fetch_query(src_id: str, src: dict) -> bool:
     return verify(src_id, src, path, fresh=True)
 
 
+def arcgis_get(url: str, params: dict) -> dict:
+    """One ArcGIS REST request; stops on an HTML error page or an error object."""
+    r = requests.get(url, params=params, timeout=120, headers={"User-Agent": "relief-atlas-pipeline"})
+    r.raise_for_status()
+    try:
+        body = r.json()
+    except ValueError:
+        raise RuntimeError(f"not JSON from {r.url}: {r.text[:200]!r}") from None
+    if "error" in body:
+        raise RuntimeError(f"ArcGIS error from {r.url}: {body['error']}")
+    return body
+
+
+def arcgis_features(url: str, page: int) -> list[dict]:
+    """Every feature of an ArcGIS layer as GeoJSON in EPSG:4326, checked against its count."""
+    query = f"{url}/query"
+    count = arcgis_get(query, {"where": "1=1", "returnCountOnly": "true", "f": "json"})["count"]
+    features: list[dict] = []
+    while len(features) < count:
+        body = arcgis_get(query, {
+            "where": "1=1", "outFields": "*", "f": "geojson", "outSR": 4326,
+            "orderByFields": "OBJECTID", "resultOffset": len(features), "resultRecordCount": page,
+        })
+        got = body.get("features", [])
+        if not got:
+            raise RuntimeError(f"empty page at offset {len(features)} of {count}")
+        features += got
+        print(f"  {len(features)} / {count} features", end="\r", flush=True)
+    print()
+    ids = [f["properties"]["OBJECTID"] for f in features]
+    if len(features) != count or len(set(ids)) != count:
+        raise RuntimeError(f"{len(features)} features, {len(set(ids))} distinct OBJECTIDs, expected {count}")
+    return features
+
+
+def fetch_arcgis(src_id: str, src: dict) -> bool:
+    path = RAW / src["path"]
+    print(f"{src_id}: {path.relative_to(ROOT)}")
+    if path.exists():
+        ok = verify(src_id, src, path)
+        if ok:
+            print("  present, skipping query")
+        return ok
+    features = arcgis_features(src["url"], src.get("page", 100))
+    keys = src.get("sort_by", ["OBJECTID"])
+    features.sort(key=lambda f: [str(f["properties"].get(k)) for k in keys])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_suffix(path.suffix + ".part")
+    part.write_text(json.dumps({"type": "FeatureCollection", "features": features},
+                               ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    part.replace(path)
+    return verify(src_id, src, path, fresh=True)
+
+
 def check_remote(src_id: str, src: dict) -> bool:
     r = requests.head(src["url"], allow_redirects=True, timeout=30)
     size = int(r.headers.get("Content-Length", -1))
@@ -161,7 +221,7 @@ def main() -> int:
         return 2
     selected = {k: v for k, v in sources.items() if not args.ids or k in args.ids}
 
-    run = {"remote": check_remote} if args.check_remote else {"download": fetch, "query": fetch_query}
+    run = {"remote": check_remote} if args.check_remote else {"download": fetch, "query": fetch_query, "arcgis": fetch_arcgis}
     ok = all([run[v["access"]](k, v) for k, v in selected.items() if v["access"] in run])
     return 0 if ok else 1
 

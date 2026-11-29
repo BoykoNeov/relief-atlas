@@ -25,6 +25,20 @@ sources:
     sha256: 3d67de8143beba5ce427cb2c3041194079fe070b371ac0a2bce91f3bc62d9d27
     fetched: 2026-09-26
 
+  soiusa_arpa:
+    name: SOIUSA mountain groups of the Alps, digitised by ARPA Piemonte (layer 11 "Gruppo", 873 outlines)
+    licence: CC BY 4.0
+    access: arcgis
+    snapshot: true
+    url: https://webgis.arpa.piemonte.it/ags/rest/services/topografia_dati_di_base/SOIUSA/MapServer/11
+    info: https://www.geoportale.piemonte.it/geonetwork/srv/api/records/arlpa_to:12.03.01-D_2016-09-20-15:00
+    page: 100
+    sort_by: [CODICE, GR]
+    path: soiusa/groups.geojson
+    bytes: 38233486
+    sha256: 4372c2ef2be0be18b7cf0cfc72448aff547d3f416655feb621a211a68eb08d38
+    fetched: 2026-11-29
+
   ne_10m_land:
     name: Natural Earth 1:10m land polygons (basemap land mask)
     licence: Public domain

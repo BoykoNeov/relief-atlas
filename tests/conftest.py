@@ -51,6 +51,7 @@ SLOW = {
     "tests/test_europe_americas_decisions.py::fixture=peaks": {"peaks"},
     "tests/test_africa_asia_decisions.py::test_shown_heights_where_two_records_agree": {"peaks"},
     "tests/test_peak_qualifiers.py::fixture=peaks": {"peaks"},
+    "tests/test_soiusa.py::fixture=measured": {"soiusa"},                          # reads GMBA
 }
 
 # What a changed fix file can affect. Only data files: the layers' code imports from one another
@@ -61,6 +62,7 @@ LAYER_FILES = {
     "rivers": ["pipeline/features/river_overrides.yaml", "pipeline/features/river_gapfill.yaml"],
     "terrain": ["pipeline/features/terrain_overrides.yaml", "pipeline/features/local_words.yaml"],
     "basemap": ["pipeline/raster/basemap.yaml"],
+    "soiusa": ["pipeline/features/soiusa_links.yaml"],
 }
 # Touch no layer's results: no slow test runs for them (the quick tests still run).
 NO_LAYER = ["docs/", "app/", "CLAUDE.md", ".gitignore", "Start Relief Atlas.bat"]

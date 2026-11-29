@@ -1,0 +1,540 @@
+# SOIUSA subsection -> GMBA range (ADR 0018, stage 1). One entry per SOIUSA subsection, keyed by its
+# code. `gmba` is the GMBA range (its finest level under the Alps, 10001) the subsection corresponds to;
+# its supergroups and groups hang below that range, by their codes, wherever their outlines lie.
+# `of_unit` is the share of the subsection's outline inside the range, `iou` the two outlines'
+# intersection over their union, both measured on the raw outlines in EPSG:6933 on 2026-11-29.
+# `pipeline/features/soiusa.py` (check_links) stops when a decided entry no longer measures so
+# (within 0.02), or when a subsection is missing here or an entry has no subsection: a change in
+# GMBA or in ARPA's outlines then shows, instead of moving units silently.
+# `gmba: null` with `held`: not decided yet; `proposal` maps its supergroups to ranges.
+#
+# Names in comments: SOIUSA's Italian name -> GMBA's name.
+links:
+  I/A-1.I:  # Prealpi Liguri -> Ligurian Prealps
+    gmba: 15392
+    of_unit: 0.95
+    iou: 0.91
+  I/A-1.II:  # Alpi del Marguareis -> Ligurian Alps (nn)
+    gmba: 19452
+    of_unit: 0.93
+    iou: 0.92
+  I/A-2.I:  # Alpi Marittime -> Cottian Alps (nn)
+    gmba: 19451
+    of_unit: 0.99
+    iou: 0.98
+  I/A-2.II:  # Prealpi di Nizza -> Préalpes de Nice
+    gmba: 15368
+    of_unit: 0.92
+    iou: 0.89
+  I/A-3.I:  # Alpi di Provenza -> Provence Alps
+    gmba: 15373
+    of_unit: 0.99
+    iou: 0.95
+  I/A-3.II:  # Prealpi di Digne -> Digne Prealps
+    gmba: 15374
+    of_unit: 0.90
+    iou: 0.88
+  I/A-3.III:  # Prealpi di Grasse -> Castellane Prealps
+    gmba: 15375
+    of_unit: 0.99
+    iou: 0.85
+  I/A-3.IV:  # Prealpi di Vaucluse -> Vaucluse Mountains
+    gmba: 15376
+    of_unit: 0.74
+    iou: 0.71
+  I/A-4.I:  # Alpi del Monviso -> Monte Viso Alps
+    gmba: 15377
+    of_unit: 0.99
+    iou: 0.97
+  I/A-4.II:  # Alpi del Monginevro -> Montgenèvre Alps
+    gmba: 15378
+    of_unit: 0.98
+    iou: 0.96
+  I/A-4.III:  # Alpi del Moncenisio -> Mont Cenis Massif
+    gmba: 15379
+    of_unit: 0.98
+    iou: 0.97
+  I/A-5.I:  # Alpi delle Grandes Rousses e Aiguilles d'Arves
+    gmba: null
+    held: "Over two GMBA ranges, not along its supergroups: Catena Aiguilles d'Arves-Mas de la Grave (I/A-5.I-A) 98% in the Arves Massif (10073); of Catena dei Grandes Rousses (I/A-5.I-B), Massiccio dei Grande Rousses (B.3) 97% in Grandes Rousses (10072), Gruppo dell'Ouillon (B.4) 98% in the Arves Massif."
+    proposal: {I/A-5.I-A: 10073, I/A-5.I-B: 10072}
+  I/A-5.II:  # Catena di Belledonne -> Belledonne
+    gmba: 10071
+    of_unit: 0.90
+    iou: 0.89
+  I/A-5.III:  # Massiccio degli Écrins -> Ecrins Massif
+    gmba: 10075
+    of_unit: 0.99
+    iou: 0.97
+  I/A-5.IV:  # Massiccio del Taillefer -> Taillefer Massif
+    gmba: 10074
+    of_unit: 0.97
+    iou: 0.95
+  I/A-5.V:  # Massiccio del Champsaur -> Champsaur Massif
+    gmba: 15380
+    of_unit: 0.98
+    iou: 0.96
+  I/A-5.VI:  # Massiccio dell'Embrunais -> Embrunais
+    gmba: 15381
+    of_unit: 0.98
+    iou: 0.96
+  I/A-5.VII:  # Monti orientali di Gap -> Eastern Gapençais Mountains
+    gmba: 15382
+    of_unit: 0.98
+    iou: 0.96
+  I/A-6.I:  # Prealpi del Devoluy -> Dévoluy Mountains
+    gmba: 10018
+    of_unit: 0.98
+    iou: 0.96
+  I/A-6.II:  # Prealpi occidentali di Gap -> Western Gapençais Mountains
+    gmba: 15383
+    of_unit: 0.79
+    iou: 0.78
+  I/A-6.III:  # Prealpi del Vercors -> Vercors Plateau
+    gmba: 10014
+    of_unit: 0.95
+    iou: 0.89
+  I/A-6.IV:  # Prealpi del Diois -> Diois Massif
+    gmba: 10016
+    of_unit: 0.98
+    iou: 0.88
+  I/A-6.V:  # Prealpi delle Baronnies -> Baronnies Massif
+    gmba: 10017
+    of_unit: 0.98
+    iou: 0.95
+  I/B-10.I:  # Alpi del Monte Leone e del San Gottardo -> Mont Leone and Saint Gothard Alps
+    gmba: 15393
+    of_unit: 0.99
+    iou: 0.97
+  I/B-10.II:  # Alpi Ticinesi e del Verbano -> Ticino Alps
+    gmba: 15394
+    of_unit: 0.95
+    iou: 0.95
+  I/B-10.III:  # Alpi dell'Adula -> Adula Massif
+    gmba: 15395
+    of_unit: 0.99
+    iou: 0.98
+  I/B-11.I:  # Prealpi Comasche -> Como Prealps
+    gmba: 15396
+    of_unit: 0.93
+    iou: 0.87
+  I/B-11.II:  # Prealpi Varesine -> Varese Prealps
+    gmba: 15397
+    of_unit: 0.93
+    iou: 0.85
+  I/B-12.I:  # Alpi Urane -> Urner Alps
+    gmba: 15398
+    of_unit: 0.98
+    iou: 0.96
+  I/B-12.II:  # Alpi Bernesi p.d. -> Bernese Alps In The Wide Meaning
+    gmba: 15399
+    of_unit: 0.98
+    iou: 0.97
+  I/B-12.III:  # Alpi di Vaud -> Vaud Alps
+    gmba: 15400
+    of_unit: 0.96
+    iou: 0.94
+  I/B-13.I:  # Alpi Urano-Glaronesi -> Uri-Glarus Alps
+    gmba: 15401
+    of_unit: 0.98
+    iou: 0.96
+  I/B-13.II:  # Alpi Glaronesi p,d, -> Glarus Alps (nn)
+    gmba: 19450
+    of_unit: 0.98
+    iou: 0.96
+  I/B-14.I:  # Prealpi di Vaud e Friburgo -> Vaud and Freiburger Prealps
+    gmba: 15402
+    of_unit: 0.92
+    iou: 0.88
+  I/B-14.II:  # Prealpi Bernesi -> Bernese Prealps
+    gmba: 15403
+    of_unit: 0.97
+    iou: 0.92
+  I/B-14.III:  # Prealpi Lucernesi e Untervaldesi -> Luzern Prealps
+    gmba: 15404
+    of_unit: 0.95
+    iou: 0.89
+  I/B-14.IV:  # Prealpi Svittesi e Urane -> Schwyz and Uri Prealps
+    gmba: 15405
+    of_unit: 0.89
+    iou: 0.86
+  I/B-14.V:  # Prealpi Appenzellesi e Sangallesi -> Appenzell Alps
+    gmba: 15406
+    of_unit: 0.89
+    iou: 0.85
+  I/B-7.I:  # Alpi di Lanzo e dell'Alta Moriana -> Maurienne
+    gmba: 15384
+    of_unit: 0.98
+    iou: 0.96
+  I/B-7.II:  # Alpi della Vanoise e del Grand Arc -> Vanoise Massif
+    gmba: 10011
+    of_unit: 0.98
+    iou: 0.98
+  I/B-7.III:  # Alpi della Grande Sassière e del Rutor -> Central Graian Alps
+    gmba: 15385
+    of_unit: 0.99
+    iou: 0.97
+  I/B-7.IV:  # Alpi del Gran Paradiso -> Gran Paradiso
+    gmba: 10064
+    of_unit: 0.99
+    iou: 0.98
+  I/B-7.V:  # Alpi del Monte Bianco -> Mont Blanc Massif
+    gmba: 10012
+    of_unit: 0.98
+    iou: 0.97
+  I/B-7.VI:  # Alpi del Beaufortain -> Beaufortain Mountains
+    gmba: 10061
+    of_unit: 0.99
+    iou: 0.98
+  I/B-8.I:  # Catena delle Aiguilles Rouges -> Aiguilles Rouges
+    gmba: 10067
+    of_unit: 0.98
+    iou: 0.89
+  I/B-8.II:  # Prealpi del Giffre -> Giffre Mountains
+    gmba: 10066
+    of_unit: 0.97
+    iou: 0.95
+  I/B-8.III:  # Prealpi dello Chablais -> Chablais Massif
+    gmba: 10065
+    of_unit: 0.97
+    iou: 0.91
+  I/B-8.IV:  # Prealpi dei Bornes
+    gmba: null
+    held: "Over two GMBA ranges along its two supergroups: Catena des Aravis (I/B-8.IV-A) 97% in the Aravis Range (10070), Catena Bargy-Lachat-Tournette (I/B-8.IV-B) 89% in the Bornes Massif (10068)."
+    proposal: {I/B-8.IV-A: 10070, I/B-8.IV-B: 10068}
+  I/B-8.V:  # Prealpi dei Bauges -> Bauges
+    gmba: 10069
+    of_unit: 0.90
+    iou: 0.86
+  I/B-8.VI:  # Prealpi della Chartreuse -> Chartreuse Mountains
+    gmba: 10013
+    of_unit: 0.90
+    iou: 0.73
+  I/B-9.I:  # Alpi del Grand Combin -> Grand Combin
+    gmba: 15386
+    of_unit: 0.99
+    iou: 0.97
+  I/B-9.II:  # Alpi del Weisshorn e del Cervino -> Weisshorn and Matterhorn Group
+    gmba: 15387
+    of_unit: 0.99
+    iou: 0.97
+  I/B-9.III:  # Alpi del Monte Rosa -> Monte Rosa Alps
+    gmba: 15388
+    of_unit: 0.98
+    iou: 0.97
+  I/B-9.IV:  # Alpi Biellesi e Cusiane -> Southern Valais Alps
+    gmba: 15389
+    of_unit: 0.84
+    iou: 0.83
+  I/B-9.V:  # Alpi del Mischabel e del Weissmies -> Mischabel and Weissmies Alps
+    gmba: 15390
+    of_unit: 0.98
+    iou: 0.97
+  II/A-15.I:  # Alpi del Platta -> Oberhalbstein Alps
+    gmba: 10053
+    of_unit: 0.99
+    iou: 0.98
+  II/A-15.II:  # Alpi dell'Albula -> Albula Alps
+    gmba: 10054
+    of_unit: 0.99
+    iou: 0.98
+  II/A-15.III:  # Alpi del Bernina -> Bernina Range
+    gmba: 10055
+    of_unit: 0.97
+    iou: 0.97
+  II/A-15.IV:  # Alpi di Livigno -> Livigno Alps
+    gmba: 10056
+    of_unit: 0.99
+    iou: 0.98
+  II/A-15.V:  # Alpi della Val Müstair -> Sesvenna Range
+    gmba: 10057
+    of_unit: 0.99
+    iou: 0.97
+  II/A-15.VI:  # Alpi del Silvretta, del Samnaun e del Verwall -> Silvretta Alps
+    gmba: 10058
+    of_unit: 0.99
+    iou: 0.98
+  II/A-15.VII:  # Alpi del Plessur -> Plessur Alps
+    gmba: 10059
+    of_unit: 0.98
+    iou: 0.97
+  II/A-15.VIII:  # Rätikon -> Rätikon
+    gmba: 10060
+    of_unit: 0.93
+    iou: 0.92
+  II/A-16.I:  # Alpi Venoste (Ötztaler Alpen) -> Ötztal Alps
+    gmba: 15407
+    of_unit: 0.99
+    iou: 0.98
+  II/A-16.II:  # Alpi dello Stubai -> Stubai Alps
+    gmba: 15408
+    of_unit: 0.99
+    iou: 0.98
+  II/A-16.III:  # Alpi Sarentine (Sarntaler Alpen) -> Sarntal Alps
+    gmba: 15409
+    of_unit: 0.99
+    iou: 0.98
+  II/A-17.I:  # Alpi della Zillertal -> Zillertal Alps
+    gmba: 15358
+    of_unit: 0.99
+    iou: 0.98
+  II/A-17.II:  # Alti Tauri (Hohe Tauern) -> High Tauern
+    gmba: 15359
+    of_unit: 0.99
+    iou: 0.98
+  II/A-17.III:  # Alpi Pusteresi (Defereggen Alpen) -> Puster Valley
+    gmba: 15360
+    of_unit: 0.99
+    iou: 0.97
+  II/A-17.IV:  # Kreuzeckgruppe -> Kreuzeck Group
+    gmba: 15361
+    of_unit: 0.97
+    iou: 0.95
+  II/A-18.I:  # Tauri di Radstadt -> Radstadt Tauern
+    gmba: 15362
+    of_unit: 0.98
+    iou: 0.96
+  II/A-18.II:  # Tauri di Schladming e di Murau -> Schladming Tauern
+    gmba: 15363
+    of_unit: 0.99
+    iou: 0.98
+  II/A-18.III:  # Tauri di Wölz e di Rottenmann -> Rottenmann and Wölz Tauern
+    gmba: 15364
+    of_unit: 0.98
+    iou: 0.97
+  II/A-18.IV:  # Tauri di Seckau -> Seckau Tauern
+    gmba: 15365
+    of_unit: 0.98
+    iou: 0.96
+  II/A-19.I:  # Alpi della Gurktal -> Gurktal Alps
+    gmba: 15366
+    of_unit: 0.82
+    iou: 0.82
+  II/A-19.II:  # Alpi della Lavanttal -> Lavanttal Alps
+    gmba: 15367
+    of_unit: 0.87
+    iou: 0.82
+  II/A-20.I:  # Prealpi nord-occidentali di Stiria -> North-Western Styrian Prealps
+    gmba: 15369
+    of_unit: 0.89
+    iou: 0.86
+  II/A-20.II:  # Prealpi sud-occidentali di Stiria -> South-Western Styrian Prealps
+    gmba: 15370
+    of_unit: 0.92
+    iou: 0.87
+  II/A-20.III:  # Prealpi centrali di Stiria -> Central Styrian Prealps
+    gmba: 15371
+    of_unit: 0.98
+    iou: 0.92
+  II/A-20.IV:  # Prealpi orientali di Stiria -> Eastern Styrian Prealps (nn)
+    gmba: 20878
+    of_unit: 0.64
+    iou: 0.63
+  II/B-21.I:  # Alpi della Lechtal -> Lechtal Alps
+    gmba: 15410
+    of_unit: 0.98
+    iou: 0.97
+  II/B-21.II:  # Monti delle Lechquellen -> Lechquellen Mountains
+    gmba: 15411
+    of_unit: 0.98
+    iou: 0.94
+  II/B-21.III:  # Monti di Mieming e del Wetterstein -> Wetterstein
+    gmba: 15412
+    of_unit: 0.98
+    iou: 0.96
+  II/B-21.IV:  # Monti del Karwendel -> Karwendel
+    gmba: 15413
+    of_unit: 0.98
+    iou: 0.97
+  II/B-21.V:  # Alpi di Brandenberg -> Brandenberg Alps
+    gmba: 15414
+    of_unit: 0.98
+    iou: 0.94
+  II/B-21.VI:  # Monti del Kaiser -> Kaiser Mountains
+    gmba: 15415
+    of_unit: 0.97
+    iou: 0.94
+  II/B-22.I:  # Prealpi di Bregenz -> Bregenz Forest Mountains
+    gmba: 15416
+    of_unit: 0.98
+    iou: 0.94
+  II/B-22.II:  # Alpi dell'Algovia -> Allgäu Alps
+    gmba: 15417
+    of_unit: 0.95
+    iou: 0.94
+  II/B-22.III:  # Alpi dell'Ammergau -> Ammergau Alps
+    gmba: 15418
+    of_unit: 0.99
+    iou: 0.93
+  II/B-22.IV:  # Alpi del Wallgau -> Kocheler Berge
+    gmba: 15419
+    of_unit: 0.93
+    iou: 0.89
+  II/B-22.V:  # Alpi del Mangfall -> Mangfall Mountains
+    gmba: 15420
+    of_unit: 0.96
+    iou: 0.93
+  II/B-22.VI:  # Alpi del Chiemgau -> Chiemgau Alps
+    gmba: 15421
+    of_unit: 0.97
+    iou: 0.93
+  II/B-23.I:  # Prealpi del Tux -> Tux Alps
+    gmba: 15422
+    of_unit: 0.98
+    iou: 0.97
+  II/B-23.II:  # Alpi di Kitzbühel -> Kitzbühel Alps
+    gmba: 15423
+    of_unit: 0.98
+    iou: 0.97
+  II/B-24.I:  # Monti dello Stein -> Loferer Und Leoganger Steinberge
+    gmba: 15424
+    of_unit: 0.97
+    iou: 0.94
+  II/B-24.II:  # Alpi Scistose Salisburghesi -> Salzburg Slate Alps
+    gmba: 15425
+    of_unit: 0.97
+    iou: 0.92
+  II/B-24.III:  # Alpi di Berchtesgaden -> Berchtesgaden Alps
+    gmba: 15426
+    of_unit: 0.98
+    iou: 0.96
+  II/B-24.IV:  # Monti di Tennen -> Tennengebirge
+    gmba: 15427
+    of_unit: 0.98
+    iou: 0.96
+  II/B-25.I:  # Monti del Dachstein -> Dachstein Mountains
+    gmba: 15428
+    of_unit: 0.98
+    iou: 0.95
+  II/B-25.II:  # Monti del Salzkammergut -> Salzkammergut Mountains
+    gmba: 15429
+    of_unit: 0.89
+    iou: 0.88
+  II/B-25.III:  # Monti Totes -> Totes Gebirge
+    gmba: 15430
+    of_unit: 0.98
+    iou: 0.97
+  II/B-25.IV:  # Prealpi dell'Alta Austria -> Upper Austrian Prealps
+    gmba: 15431
+    of_unit: 0.91
+    iou: 0.90
+  II/B-26.I:  # Alpi dell'Ennstal -> Ennstal Alps
+    gmba: 15432
+    of_unit: 0.98
+    iou: 0.97
+  II/B-26.II:  # Alpi Nord-orientali di Stiria -> North-Eastern Styrian Alps
+    gmba: 15433
+    of_unit: 0.99
+    iou: 0.97
+  II/B-27.I:  # Alpi dell'Ybbstal -> Türnitz Alps
+    gmba: 15434
+    of_unit: 0.92
+    iou: 0.91
+  II/B-27.II:  # Alpi dell'Ybbstal -> Ybbstal Alps
+    gmba: 15435
+    of_unit: 0.96
+    iou: 0.95
+  II/B-27.III:  # Prealpi Orientali della Bassa Austria -> Eastern Lower Austrian Prealps
+    gmba: 15436
+    of_unit: 0.57
+    iou: 0.57
+  II/C-28.I:  # Alpi dell'Ortles -> Ortler Alps
+    gmba: 15437
+    of_unit: 0.97
+    iou: 0.96
+  II/C-28.II:  # Alpi della Val di Non -> Nonsberg Group
+    gmba: 15438
+    of_unit: 0.98
+    iou: 0.93
+  II/C-28.III:  # Alpi dell'Adamello e della Presanella -> Adamello-Presanella Alps
+    gmba: 15439
+    of_unit: 0.99
+    iou: 0.98
+  II/C-28.IV:  # Dolomiti di Brenta -> Brenta Group
+    gmba: 15440
+    of_unit: 0.98
+    iou: 0.97
+  II/C-29.I:  # Alpi Orobie -> Bergamo Alps
+    gmba: 15441
+    of_unit: 0.96
+    iou: 0.95
+  II/C-29.II:  # Prealpi Bergamasche -> Bergamasque Prealps
+    gmba: 15442
+    of_unit: 0.97
+    iou: 0.91
+  II/C-30.I:  # Prealpi Bresciane -> Brescia Prealps
+    gmba: 15443
+    of_unit: 0.97
+    iou: 0.90
+  II/C-30.II:  # Prealpi Gardesane -> Garda Mountains
+    gmba: 15444
+    of_unit: 0.91
+    iou: 0.88
+  II/C-31.I:  # Dolomiti di Sesto, di Braies e d'Ampezzo -> Northeastern Dolomites
+    gmba: 15445
+    of_unit: 0.99
+    iou: 0.98
+  II/C-31.II:  # Dolomiti di Zoldo -> Zoldo Dolomites
+    gmba: 15448
+    of_unit: 0.92
+    iou: 0.91
+  II/C-31.III:  # Dolomiti di Gardena e di Fassa -> Northwest Dolomites
+    gmba: 15446
+    of_unit: 0.99
+    iou: 0.98
+  II/C-31.IV:  # Dolomiti Feltrine e delle Pale di San Martino -> Southcentral Dolomites
+    gmba: 15447
+    of_unit: 0.93
+    iou: 0.92
+  II/C-31.V:  # Dolomiti di Fiemme -> Fiemme Mountains
+    gmba: 15449
+    of_unit: 0.98
+    iou: 0.97
+  II/C-32.I:  # Prealpi vicentine -> Vicentine Alps
+    gmba: 15450
+    of_unit: 0.95
+    iou: 0.93
+  II/C-32.II:  # Prealpi Bellunesi -> Bellunes Alps
+    gmba: 15451
+    of_unit: 0.97
+    iou: 0.88
+  II/C-33.I:  # Alpi Carniche -> Carnic Alps
+    gmba: 15452
+    of_unit: 0.98
+    iou: 0.97
+  II/C-33.II:  # Gailtaler Alpen (Alpi della Gail) -> Gailtal Alps
+    gmba: 15453
+    of_unit: 0.97
+    iou: 0.94
+  II/C-33.III:  # Prealpi Carniche -> Carnic Prealps
+    gmba: 15454
+    of_unit: 0.98
+    iou: 0.95
+  II/C-34.I:  # Alpi Giulie -> Julian Alps
+    gmba: 15455
+    of_unit: 0.98
+    iou: 0.97
+  II/C-34.II:  # Prealpi Giulie -> Julian Prealps
+    gmba: 15456
+    of_unit: 0.96
+    iou: 0.87
+  II/C-35.I:  # Caravanche -> Karawanks
+    gmba: 15457
+    of_unit: 0.84
+    iou: 0.73
+  II/C-35.II:  # Alpi di Kamnik e della Savinja -> Kamnik–Savinja Alps
+    gmba: 15458
+    of_unit: 0.97
+    iou: 0.88
+  II/C-36.I:  # Prealpi Slovene occidentali -> Western Slovene Prealps
+    gmba: 15459
+    of_unit: 0.89
+    iou: 0.86
+  II/C-36.II:  # Prealpi Slovene orientali -> Sava Hills
+    gmba: 15460
+    of_unit: 0.81
+    iou: 0.76
+  II/C-36.III:  # Prealpi Slovene nord-orientali -> Northeastern Slovene Prealps
+    gmba: 15461
+    of_unit: 0.96
+    iou: 0.89
