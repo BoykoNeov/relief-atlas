@@ -6,7 +6,9 @@
 # `pipeline/features/soiusa.py` (check_links) stops when a decided entry no longer measures so
 # (within 0.02), or when a subsection is missing here or an entry has no subsection: a change in
 # GMBA or in ARPA's outlines then shows, instead of moving units silently.
-# `gmba: null` with `held`: not decided yet; `proposal` maps its supergroups to ranges.
+# `gmba: null` with `split`: a subsection GMBA divides between two ranges; each of its supergroups
+# hangs under the range given for it (no subsection level), its shares measured as above and
+# checked the same way. `decided` says who chose it and when.
 #
 # Names in comments: SOIUSA's Italian name -> GMBA's name.
 links:
@@ -54,10 +56,12 @@ links:
     gmba: 15379
     of_unit: 0.98
     iou: 0.97
-  I/A-5.I:  # Alpi delle Grandes Rousses e Aiguilles d'Arves
+  I/A-5.I:  # Alpi delle Grandes Rousses e Aiguilles d'Arves -> Arves Massif and Grandes Rousses
     gmba: null
-    held: "Over two GMBA ranges, not along its supergroups: Catena Aiguilles d'Arves-Mas de la Grave (I/A-5.I-A) 98% in the Arves Massif (10073); of Catena dei Grandes Rousses (I/A-5.I-B), Massiccio dei Grande Rousses (B.3) 97% in Grandes Rousses (10072), Gruppo dell'Ouillon (B.4) 98% in the Arves Massif."
-    proposal: {I/A-5.I-A: 10073, I/A-5.I-B: 10072}
+    split:
+      I/A-5.I-A: {gmba: 10073, of_unit: 0.98, iou: 0.72}  # Catena Aiguilles d'Arves-Mas de la Grave -> Arves Massif
+      I/A-5.I-B: {gmba: 10072, of_unit: 0.65, iou: 0.64}  # Catena dei Grandes Rousses -> Grandes Rousses
+    decided: "Owner, 2026-11-29: SOIUSA's supergroups kept whole, though GMBA's line does not follow them: Gruppo dell'Ouillon (I/A-5.I-B.4) lies 98% in the Arves Massif and hangs under Grandes Rousses with its supergroup, noted as an overhang."
   I/A-5.II:  # Catena di Belledonne -> Belledonne
     gmba: 10071
     of_unit: 0.90
@@ -198,10 +202,12 @@ links:
     gmba: 10065
     of_unit: 0.97
     iou: 0.91
-  I/B-8.IV:  # Prealpi dei Bornes
+  I/B-8.IV:  # Prealpi dei Bornes -> Aravis Range and Bornes Massif
     gmba: null
-    held: "Over two GMBA ranges along its two supergroups: Catena des Aravis (I/B-8.IV-A) 97% in the Aravis Range (10070), Catena Bargy-Lachat-Tournette (I/B-8.IV-B) 89% in the Bornes Massif (10068)."
-    proposal: {I/B-8.IV-A: 10070, I/B-8.IV-B: 10068}
+    split:
+      I/B-8.IV-A: {gmba: 10070, of_unit: 0.97, iou: 0.95}  # Catena des Aravis -> Aravis Range
+      I/B-8.IV-B: {gmba: 10068, of_unit: 0.89, iou: 0.87}  # Catena Bargy-Lachat-Tournette -> Bornes Massif
+    decided: "Owner, 2026-11-29: GMBA divides it along SOIUSA's two supergroups; each hangs under its range."
   I/B-8.V:  # Prealpi dei Bauges -> Bauges
     gmba: 10069
     of_unit: 0.90

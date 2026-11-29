@@ -60,31 +60,38 @@ def test_no_groups_overlap(groups):
 
 @pytest.fixture(scope="module")
 def measured(groups):
-    return soiusa.merged(groups, "subsection"), soiusa.gmba_alps()
+    return soiusa.merged(groups, "subsection"), soiusa.merged(groups, "supergroup"), soiusa.gmba_alps()
 
 
 @needs_snapshot
 @pytest.mark.skipif(not gmba.SHP.exists(), reason="GMBA not downloaded")
 def test_links_fit_the_measured_match(measured):
-    subs, ranges = measured
+    subs, sgs, ranges = measured
     links = soiusa.load_links()
-    assert soiusa.check_links(subs, ranges, links) == []
-    held = {k for k, e in links.items() if e["gmba"] is None}
-    assert held == {"I/B-8.IV", "I/A-5.I"}
+    assert soiusa.check_links(subs, sgs, ranges, links) == []
+    split = {k for k, e in links.items() if e["gmba"] is None}
+    assert split == {"I/B-8.IV", "I/A-5.I"}  # the owner's decisions of 2026-11-29
+    assert all("held" not in e for e in links.values())
     decided = [e["gmba"] for e in links.values() if e["gmba"] is not None]
     assert len(decided) == len(set(decided)) == 130
-    # every finest GMBA range of the Alps is some subsection's, or a held proposal's
-    proposed = {g for e in links.values() if e["gmba"] is None for g in e["proposal"].values()}
-    assert set(ranges.index[ranges["leaf"]]) == set(decided) | proposed
+    # every finest GMBA range of the Alps is one subsection's, or one split supergroup's
+    by_sg = [link["gmba"] for k in split for link in links[k]["split"].values()]
+    assert len(by_sg) == len(set(by_sg)) == 4 and not set(by_sg) & set(decided)
+    assert set(ranges.index[ranges["leaf"]]) == set(decided) | set(by_sg)
 
 
 @needs_snapshot
 @pytest.mark.skipif(not gmba.SHP.exists(), reason="GMBA not downloaded")
 def test_a_moved_link_stops(measured):
-    subs, ranges = measured
+    subs, sgs, ranges = measured
     links = soiusa.load_links()
     links["II/C-31.III"] = {**links["II/C-31.III"], "gmba": links["II/C-31.I"]["gmba"]}
     del links["II/C-31.V"]
-    problems = soiusa.check_links(subs, ranges, links)
+    split = links["I/A-5.I"]["split"]
+    links["I/A-5.I"] = {**links["I/A-5.I"], "split": {**split, "I/A-5.I-B": {**split["I/A-5.I-B"], "gmba": 10073}}}
+    links["I/B-8.IV"] = {**links["I/B-8.IV"], "split": {"I/B-8.IV-A": links["I/B-8.IV"]["split"]["I/B-8.IV-A"]}}
+    problems = soiusa.check_links(subs, sgs, ranges, links)
     assert any(p.startswith("II/C-31.III:") for p in problems)
     assert "II/C-31.V: no entry in soiusa_links.yaml" in problems
+    assert any(p.startswith("I/A-5.I-B:") for p in problems)        # a supergroup's link moved
+    assert any(p.startswith("I/B-8.IV: split names") for p in problems)  # a supergroup left out

@@ -148,7 +148,10 @@ def klagenfurt(groups: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
 
 def merged(groups: gpd.GeoDataFrame, level: str) -> gpd.GeoDataFrame:
     """One outline per unit of `level` ("supergroup", "subsection" or "section_no"), from its groups."""
-    out = groups.dissolve(by=level, aggfunc={LEVEL_NAMES[level]: "first", "key": "count"})
+    agg = {LEVEL_NAMES[level]: "first", "key": "count"}
+    if level == "supergroup":
+        agg["subsection"] = "first"  # the subsection it lies in
+    out = groups.dissolve(by=level, aggfunc=agg)
     out = out.rename(columns={LEVEL_NAMES[level]: "name", "key": "groups"})
     out["geometry"] = [gmba.polygons_only(shapely.make_valid(geom)) for geom in out.geometry]
     return out
@@ -219,28 +222,42 @@ def load_links(path: Path = LINKS) -> dict:
         return yaml.safe_load(f)["links"]
 
 
-def check_links(subsections: gpd.GeoDataFrame, ranges: gpd.GeoDataFrame, links: dict) -> list[str]:
+def check_links(subsections: gpd.GeoDataFrame, supergroups: gpd.GeoDataFrame, ranges: gpd.GeoDataFrame,
+                links: dict) -> list[str]:
     """Problems between the measured match and the reviewed links: empty when they agree.
 
-    Every subsection must have an entry and every entry a subsection. A decided entry (`gmba` set)
-    must still measure as recorded: its shares within LINK_TOLERANCE.
+    Every subsection must have an entry and every entry a subsection. An entry links the subsection to
+    one range (`gmba`) or, where GMBA divides it, each of its supergroups to one (`split`, every one of
+    its supergroups named). Each link must still measure as recorded: its shares within LINK_TOLERANCE.
     """
     problems = []
     for code in sorted(set(subsections.index) - set(links)):
         problems.append(f"{code}: no entry in soiusa_links.yaml")
     for code in sorted(set(links) - set(subsections.index)):
         problems.append(f"{code}: in soiusa_links.yaml but not in the snapshot")
-    s = shares(subsections, ranges).set_index(["unit", "gmba"])
+    measured = {}  # (unit, recorded link) for every link to measure
     for code, e in links.items():
-        if code not in subsections.index or e.get("gmba") is None:
+        if code not in subsections.index:
             continue
-        if (code, e["gmba"]) not in s.index:
-            problems.append(f"{code}: no longer overlaps GMBA {e['gmba']}")
+        if e.get("gmba") is not None:
+            measured[code] = e
             continue
-        m = s.loc[(code, e["gmba"])]
+        if not e.get("split"):
+            problems.append(f"{code}: neither gmba nor split")
+            continue
+        own = set(supergroups.index[supergroups["subsection"] == code])
+        if set(e["split"]) != own:
+            problems.append(f"{code}: split names {sorted(e['split'])}, its supergroups are {sorted(own)}")
+        measured.update({sg: link for sg, link in e["split"].items() if sg in own})
+    s = pd.concat([shares(subsections, ranges), shares(supergroups, ranges)]).set_index(["unit", "gmba"])
+    for unit, e in measured.items():
+        if (unit, e["gmba"]) not in s.index:
+            problems.append(f"{unit}: no longer overlaps GMBA {e['gmba']}")
+            continue
+        m = s.loc[(unit, e["gmba"])]
         for field in ("of_unit", "iou"):
             if abs(m[field] - e[field]) > LINK_TOLERANCE:
-                problems.append(f"{code}: {field} {m[field]:.2f}, recorded {e[field]:.2f} (GMBA {e['gmba']})")
+                problems.append(f"{unit}: {field} {m[field]:.2f}, recorded {e[field]:.2f} (GMBA {e['gmba']})")
     return problems
 
 
@@ -248,7 +265,7 @@ def main() -> int:
     groups = read()
     subs = merged(groups, "subsection")
     ranges = gmba_alps()
-    problems = check_links(subs, ranges, load_links())
+    problems = check_links(subs, merged(groups, "supergroup"), ranges, load_links())
     for p in problems:
         print(p)
     print(f"{len(groups)} groups, {len(subs)} subsections; links {'ok' if not problems else 'DIFFER'}")
