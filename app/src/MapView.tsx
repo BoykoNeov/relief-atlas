@@ -154,10 +154,17 @@ interface Props {
   selected: string; // feature shown in the panel
   colour: boolean; // colour and label the drawn sub-ranges
   zoom: boolean; // frame each newly picked feature; off leaves the view where the user put it
+  /** A feature to frame and centre now, whatever `zoom` says (a row of the list double-clicked); a
+   * new object for each request, so the same feature can be asked for again. */
+  focus?: FocusRequest | null;
   onPick: (id: string) => void;
   /** Quiz mode (ADR 0017): no names or tooltips, a click picks a drawn range only, and the answered
    * question's ranges are outlined. Null when exploring. */
   quiz: QuizMarks | null;
+}
+
+export interface FocusRequest {
+  id: string;
 }
 
 export interface QuizMarks {
@@ -782,7 +789,27 @@ function storeGlobeFits(map: MapLibre, region: Region, fits: Map<string, GlobeFi
   }
 }
 
-export function MapView({ region, current, selected, colour, zoom, onPick, quiz }: Props) {
+/** Frame a feature: a range or river by its extent (frame), a plain, plateau or desert by its outline or,
+ * with none, centred on its name at a zoom it is drawn at, and a peak centred at a zoom it is drawn at.
+ * Unless `centre` is set, a peak already in view at such a zoom is left where it is. */
+function frameFeature(map: MapLibre, region: Region, fits: Map<string, GlobeFit>, id: string,
+  shift: { current: number }, centre: boolean): void {
+  const p = region.peakPointById.get(id);
+  if (p) {
+    const at: [number, number] = [p[1], p[2]];
+    const zoom = Math.max(map.getZoom(), p[3]);
+    if (!centre && map.getBounds().contains(at) && zoom === map.getZoom()) return;
+    return void map.easeTo({ center: at, zoom, duration: 1200 });
+  }
+  const t = region.terrainById.get(id);
+  if (t) {
+    if (t.outline && region.bounds.has(t.id)) return frame(map, region, fits, t.id, shift);
+    return void map.easeTo({ center: t.label, zoom: Math.max(map.getZoom(), t.min_zoom ?? 0), duration: 1200 });
+  }
+  if (region.riverById.has(id) || region.byId.has(id)) frame(map, region, fits, id, shift);
+}
+
+export function MapView({ region, current, selected, colour, zoom, focus = null, onPick, quiz }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibre | null>(null);
   const pick = useRef(onPick);
@@ -1110,18 +1137,6 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     (map.getSource("peak-label") as GeoJSONSource).setData(collection(p ? [point([lon!, lat!], { id, name: text })] : []));
   }, [ready, region, selected]);
 
-  // Bring a selected peak into view, at a zoom it is drawn at, unless it is in view already (as when
-  // it is clicked on the map).
-  useEffect(() => {
-    const map = mapRef.current;
-    const p = region.peakPointById.get(selected);
-    if (!map || !ready || !p || !framing.current) return;
-    const at: [number, number] = [p[1], p[2]];
-    const zoom = Math.max(map.getZoom(), p[3]);
-    if (map.getBounds().contains(at) && zoom === map.getZoom()) return;
-    map.easeTo({ center: at, zoom, duration: 1200 });
-  }, [ready, region, selected]);
-
   // The selected river's name, along its line.
   useEffect(() => {
     const map = mapRef.current;
@@ -1134,30 +1149,21 @@ export function MapView({ region, current, selected, colour, zoom, onPick, quiz 
     });
   }, [ready, region, selected]);
 
-  // Frame a plain, plateau or desert when it is selected: its outline, or its point at a zoom
-  // where its name is shown.
+  // Frame each newly selected feature, while "Zoom to selected feature" is on: a peak is brought into
+  // view only if it is not in view already (as when it is clicked on the map).
   useEffect(() => {
     const map = mapRef.current;
-    const t = region.terrainById.get(selected);
-    if (!map || !ready || !t || !framing.current) return;
-    if (t.outline && region.bounds.has(t.id)) frame(map, region, globeFits.current, t.id, detailShift);
-    else map.easeTo({ center: t.label, zoom: Math.max(map.getZoom(), t.min_zoom ?? 0), duration: 1200 });
+    if (!map || !ready || !framing.current) return;
+    frameFeature(map, region, globeFits.current, selected, detailShift, false);
   }, [ready, region, selected]);
 
-  // Frame a river when it is selected.
+  // A row of the list double-clicked: frame and centre its feature, whatever the switch says. Only a
+  // new request moves the map, not a new region (App clears the request when the continent changes).
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || !region.riverById.has(selected) || !framing.current) return;
-    frame(map, region, globeFits.current, selected, detailShift);
-  }, [ready, region, selected]);
-
-  // Frame a range when it is selected: one with sub-ranges is also the one drilled into, and one
-  // without is framed on its own while its siblings stay drawn.
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !ready || !region.byId.has(selected) || !framing.current) return;
-    frame(map, region, globeFits.current, selected, detailShift);
-  }, [ready, region, selected]);
+    if (!map || !ready || !focus) return;
+    frameFeature(map, region, globeFits.current, focus.id, detailShift, true);
+  }, [ready, focus]);
 
   return <div ref={container} className="map" />;
 }

@@ -321,6 +321,7 @@ h2 {
   align-items: center;
   gap: 7px;
   padding: 3px 4px 3px 0;
+  user-select: none; /* a double-click frames the feature; it should not select the name's text */
 }
 
 .tree .name:focus-visible,

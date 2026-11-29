@@ -8,6 +8,8 @@ interface Props {
   colour: boolean;
   zoom: boolean;
   onPick: (id: string) => void;
+  /** A row double-clicked: its feature is framed and centred on the map. */
+  onFocus: (id: string) => void;
   onColour: (on: boolean) => void;
   onZoom: (on: boolean) => void;
   /** The continent switch, shown above everything else. */
@@ -17,7 +19,7 @@ interface Props {
 /** Every range in the region as an indented, foldable list; below it every river, with the drawn
  * rivers that flow into it nested underneath; then plains, plateaus and deserts, with the ones
  * inside the Sahara nested under it. */
-export function Tree({ region, current, selected, colour, zoom, onPick, onColour, onZoom, regionSwitch }: Props) {
+export function Tree({ region, current, selected, colour, zoom, onPick, onFocus, onColour, onZoom, regionSwitch }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const list = useRef<HTMLUListElement>(null);
 
@@ -68,7 +70,7 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onColour
           ) : (
             <span className="fold" />
           )}
-          <button className="name" onClick={() => onPick(id)}>
+          <button className="name" onClick={() => onPick(id)} onDoubleClick={() => onFocus(id)}>
             {onMap && <span className="swatch" style={{ background: f.display?.fill }} />}
             {displayName(f)}
           </button>
@@ -93,7 +95,7 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onColour
           ) : (
             <span className="fold" />
           )}
-          <button className="name" onClick={() => onPick(id)}>
+          <button className="name" onClick={() => onPick(id)} onDoubleClick={() => onFocus(id)}>
             <span className="river-swatch" />
             {r.name}
           </button>
@@ -117,7 +119,7 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onColour
           ) : (
             <span className="fold" />
           )}
-          <button className="name" onClick={() => onPick(id)}>
+          <button className="name" onClick={() => onPick(id)} onDoubleClick={() => onFocus(id)}>
             <span className={t.outline ? "terrain-swatch" : "terrain-swatch point"} />
             {t.name}
           </button>

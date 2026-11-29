@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { loadRegion, type Region } from "./data";
 import { REGIONS, storedRegion, storeRegion, type RegionId } from "./region";
-import { MapView } from "./MapView";
+import { MapView, type FocusRequest } from "./MapView";
 import { Panel } from "./Panel";
 import { QuizPanel, QuizSide } from "./QuizPanel";
 import { storedKind, storeKind, storedScope, storeScope, useQuiz, type QuizKind, type QuizScope } from "./quiz";
@@ -36,6 +36,7 @@ export function App() {
   const [selected, setSelected] = useState("");
   const [colour, setColour] = useState(true);
   const [zoom, setZoom] = useState(storedZoom); // move the map to each newly picked feature
+  const [focus, setFocus] = useState<FocusRequest | null>(null); // a list row double-clicked
   // Quiz mode (ADR 0017): the set is the sub-ranges of one range, at first the one being explored.
   const [mode, setMode] = useState<Mode>("explore");
   const [quizSet, setQuizSet] = useState("");
@@ -49,6 +50,7 @@ export function App() {
     let cancelled = false;
     setRegion(null);
     setError(null);
+    setFocus(null);
     loadRegion(regionId)
       .then((r) => {
         if (cancelled) return;
@@ -112,6 +114,16 @@ export function App() {
     [region],
   );
 
+  // A row of the list double-clicked: select it, as a click does, and frame and centre it on the map
+  // even with "Zoom to selected feature" off.
+  const focusOn = useCallback(
+    (id: string) => {
+      pick(id);
+      setFocus({ id });
+    },
+    [pick],
+  );
+
   const name = REGIONS.find((r) => r.id === regionId)?.name;
   if (error || !region) {
     return (
@@ -145,8 +157,9 @@ export function App() {
   return (
     <div className="app">
       <Tree key={regionId} region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
-        onColour={setColour} onZoom={switchZoom} regionSwitch={top} />
-      <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick} quiz={null} />
+        onFocus={focusOn} onColour={setColour} onZoom={switchZoom} regionSwitch={top} />
+      <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} focus={focus}
+        onPick={pick} quiz={null} />
       <Panel region={region} selected={selected} onPick={pick} />
     </div>
   );
