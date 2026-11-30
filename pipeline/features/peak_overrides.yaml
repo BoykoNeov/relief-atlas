@@ -22449,7 +22449,7 @@ not_same_peak:
       "settimo torrione" and "ottavo torrione": numbered towers of one ridge, each its own summit.
   # Europe, the Dolomites' SOIUSA groups (ADR 0018, stage 2): duplicates among each group's and supergroup's five
   # highest peaks, checked against Copernicus GLO-30 and Wikipedia (2026-11-30)
-  - keys: [geonames:6690372, wikidata:Q1806874]
+  - keys: [wikidata:Q1806874, geonames:6690372]
     why: >-
       Latemarspitze (Wikidata), the Eastern Latemarspitze or Schenón, 2,800 m (German Wikipedia; Copernicus
       GLO-30: 2,794 m within 400 m of the item's point), is linked to GeoNames' "Latemarspitze", 2,842 m,
