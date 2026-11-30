@@ -35,7 +35,13 @@ export interface Feature {
   claims?: string[];
   facts: { mapped_area_km2?: Fact<number>[] };
   /** `natural_earth`: the NE_IDs of a range outlined by Natural Earth, where GMBA has none (Antarctica, ADR 0016). */
-  source_ids: { gmba: number | null; wikidata: string | null; natural_earth?: number[] };
+  source_ids: { gmba: number | null; wikidata: string | null; natural_earth?: number[]; soiusa?: string };
+  /** SOIUSA's finer Alpine units (ADR 0018): a supergroup or a group, outlined by ARPA Piemonte, hung under a
+   * GMBA range; its outline can reach beyond that range. */
+  soiusa_kind?: "supergroup" | "group";
+  /** False for a SOIUSA unit still under SOIUSA's Italian name, not yet checked: shown in Explore, never
+   * asked in the quiz (ADR 0018). Absent elsewhere. */
+  name_checked?: boolean;
   /** What the region's top entry groups, and why (pipeline/regions.yaml `top_note`); on a single top range too (ADR 0014). */
   note?: string;
   /** The region's top entry only: the children its view is framed on, where not all of them (pipeline/regions.yaml
@@ -278,6 +284,14 @@ export async function loadRegion(region: string): Promise<Region> {
   for (const t of terrain.features) {
     if (t.range) terrainByRange.set(t.range, [...(terrainByRange.get(t.range) ?? []), t]);
   }
+  // A range whose SOIUSA groups reach beyond its own outline (ADR 0018) is framed on both.
+  for (const f of index.features) {
+    const own = bounds.get(f.id);
+    if (!own || f.source_ids.soiusa || !f.children.some((c) => byId.get(c)?.source_ids.soiusa)) continue;
+    const parts = f.children.map((c) => bounds.get(c)).filter((b): b is Bbox => !!b);
+    bounds.set(f.id, parts.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]),
+      Math.max(a[2], b[2]), Math.max(a[3], b[3])], own));
+  }
   // An entry without an outline (the region's top entry) spans its children, or those it is framed on.
   for (const f of index.features) {
     if (bounds.has(f.id)) continue;
@@ -514,6 +528,11 @@ export function ancestry(byId: Map<string, Feature>, id: string): Feature[] {
   const chain: Feature[] = [];
   for (let f = byId.get(id); f; f = f.parent ? byId.get(f.parent) : undefined) chain.unshift(f);
   return chain;
+}
+
+/** A range whose children are SOIUSA's units (ADR 0018), drawn over it and reaching beyond it. */
+export function hasSoiusaChildren(region: Region, f: Feature | undefined): boolean {
+  return !!f && !f.source_ids.soiusa && f.children.some((c) => region.byId.get(c)?.source_ids.soiusa);
 }
 
 export function displayName(f: Feature): string {

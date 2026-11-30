@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -243,6 +244,7 @@ def fetch_peaks(src: dict, dest: Path) -> None:
         for r in query(LABELS.format(items=" ".join(f"wd:{q}" for q in batch), langs=langs)):
             items[qid(r["item"])]["labels"][r["lang"]] = r["label"]
     print(f"  {len(items)} items, labels for {len(wanted)}")
+    fallback_labels(src, [items[q] for q in wanted])
 
     snapshot = {
         "fetched": dt.date.today().isoformat(),
@@ -250,7 +252,8 @@ def fetch_peaks(src: dict, dest: Path) -> None:
         "queries": {"items": ITEMS.strip(), "labels": LABELS.strip(),
                     **({"items_box": ITEMS_BOX.strip()} if src.get("boxes") else {}),
                     **({"items_area": ITEMS_AREA.strip()} if src.get("areas") else {})},
-        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages", "boxes", "areas") if k in src},
+        "parameters": {k: src[k] for k in ("countries", "classes", "label_languages", "fallback_label_languages",
+                                           "boxes", "areas") if k in src},
         "items": sorted(items.values(), key=lambda it: int(it["qid"][1:])),
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -259,6 +262,55 @@ def fetch_peaks(src: dict, dest: Path) -> None:
         json.dump(snapshot, f, ensure_ascii=False, indent=0)
         f.write("\n")
     part.replace(dest)
+
+
+def fallback_labels(src: dict, items: list[dict]) -> int:
+    """Labels in `fallback_label_languages` for the `items` that got none in `label_languages`, in place; returns
+    how many items were asked about. Europe's peaks: Italian, so a peak Wikidata names only in Italian is not
+    shown unnamed (owner's request, 2026-11-30; ADR 0018). Items with any other label are not asked, so their
+    names and other names stay as they were."""
+    langs = src.get("fallback_label_languages") or []
+    bare = [it for it in items if not it["labels"]]
+    if not langs or not bare:
+        return 0
+    by = {it["qid"]: it for it in bare}
+    values = " ".join(f'"{lang}"' for lang in langs)
+    qids = sorted(by, key=lambda q: int(q[1:]))
+    for i in range(0, len(qids), LABEL_BATCH):
+        batch = qids[i:i + LABEL_BATCH]
+        for r in query(LABELS.format(items=" ".join(f"wd:{q}" for q in batch), langs=values)):
+            by[qid(r["item"])]["labels"][r["lang"]] = r["label"]
+    print(f"  {len(bare)} items without a label asked in {', '.join(langs)}: "
+          f"{sum(bool(it['labels']) for it in bare)} found")
+    return len(bare)
+
+
+def top_up(src_id: str) -> None:
+    """Add `fallback_label_languages` labels to an existing peak snapshot (the items with no label in
+    `label_languages`), without fetching anything else again; the snapshot records it under `label_top_up`.
+    Its sha256 and size in the manifest must then be updated (pipeline/sources/fetch.py prints them)."""
+    from pipeline.sources.fetch import load_manifest, RAW  # here: fetch.py imports this module
+
+    src = {"id": src_id, **load_manifest()[src_id]}
+    path = RAW / src["path"]
+    with path.open(encoding="utf-8") as f:
+        snapshot = json.load(f)
+    if snapshot.get("label_top_up"):
+        raise SystemExit(f"{src_id}: already topped up ({snapshot['label_top_up']})")
+    langs = src.get("fallback_label_languages")
+    if not langs:
+        raise SystemExit(f"{src_id}: no fallback_label_languages in the manifest")
+    # As fetch_peaks: only items that were asked for labels (needs_label) and got none.
+    asked = [it for it in snapshot["items"] if needs_label(it)]
+    n = fallback_labels(src, asked)
+    snapshot["parameters"]["fallback_label_languages"] = langs
+    snapshot["label_top_up"] = {"fetched": dt.date.today().isoformat(), "languages": langs, "items_asked": n,
+                                "items_found": sum(bool(it["labels"]) and set(it["labels"]) <= set(langs) for it in asked)}
+    part = path.with_suffix(path.suffix + ".part")
+    with part.open("w", encoding="utf-8", newline="\n") as f:
+        json.dump(snapshot, f, ensure_ascii=False, indent=0)
+        f.write("\n")
+    part.replace(path)
 
 
 def items_rows(cls: str, country: str, boxes: list[list[float]] | None) -> list[dict]:
@@ -524,3 +576,10 @@ def fetch_rivers(src: dict, dest: Path) -> None:
         json.dump(snapshot, f, ensure_ascii=False, indent=0)
         f.write("\n")
     part.replace(dest)
+
+
+if __name__ == "__main__":
+    # uv run python -m pipeline.sources.wikidata top-up <manifest id>
+    if len(sys.argv) != 3 or sys.argv[1] != "top-up":
+        raise SystemExit("usage: python -m pipeline.sources.wikidata top-up <manifest id>")
+    top_up(sys.argv[2])

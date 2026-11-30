@@ -147,6 +147,7 @@ def text(v) -> str | None:
 
 def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict, gpd.GeoDataFrame]:
     """Return (index, outlines) for a region. Assigns internal IDs in `id_file`."""
+    from pipeline.features import soiusa  # here: soiusa.py imports this module
     from pipeline.features.focus import focus  # here: focus.py imports this module
 
     tops = roots(region)
@@ -179,20 +180,33 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
         linked = assign_linked([[("natural_earth", str(i)) for i in r.ne_ids] for r in ner], id_file)
         internal |= {r.key: i for r, i in zip(ner, linked)}
     in_region = set(inside["gmba_id"])
+    # SOIUSA's finer Alpine groups under GMBA's Alpine ranges (ADR 0018), keyed by their SOIUSA keys.
+    units = alpine_units(region) if region.get("soiusa") else []
+    if stray := {u.gmba for u in units} - in_region:
+        raise ValueError(f"SOIUSA units under GMBA ranges outside the region: {sorted(stray)}")
+    if units:
+        internal |= assign_ids("soiusa", [u.key for u in units], id_file)
+        ea = gpd.GeoSeries([u.geometry for u in units], crs="EPSG:4326").to_crs(equal_area).area / 1e6
+        area |= dict(zip((u.key for u in units), ea.values))
 
     children: dict[int, list[int]] = {g: [] for g in rows["gmba_id"]}
     for g, parent in zip(rows["gmba_id"], rows["parent_id"]):
         if pd.notna(parent) and int(parent) in children:
             children[int(parent)].append(g)
     children |= {r.key: [ner[c].key for c in r.children] for r in ner}
+    for u in units:
+        children[u.key] = []
+    for u in units:
+        children[u.parent_gmba if u.parent_gmba is not None else u.parent_key].append(u.key)
 
     def by_size(gs):
         return sorted(gs, key=lambda g: (-area.get(g, 0.0), g))
 
-    geoms = outlines.geometry.to_dict() | {k: r.geometry for k, r in ne_by.items()}
+    geoms = outlines.geometry.to_dict() | {k: r.geometry for k, r in ne_by.items()} | {u.key: u.geometry for u in units}
     unnamed = {g for g, kind in zip(inside["gmba_id"], inside["Feature"]) if SUPPORT.get(kind) == "unnamed"}
     groups = ([by_size(tops + ne_tops)] + [by_size(children[g]) for g in inside["gmba_id"] if children[g]]
-              + [by_size(children[r.key]) for r in ner if r.children])
+              + [by_size(children[r.key]) for r in ner if r.children]
+              + [by_size(children[u.key]) for u in units if children[u.key]])
     fill = display.sibling_colours(groups, geoms, unnamed)
 
     features = []
@@ -258,8 +272,40 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
             "display": {"fill": fill[r.key], "label": display.label_point(geom), "line": display.label_line(geom)},
         })
 
+    level = dict(zip(rows["gmba_id"], rows["Hier_Lvl"].astype(int)))
+    reviewed = soiusa.load_names() if units else {}
+    for u in units:
+        depth = level[u.gmba] + (1 if u.parent_gmba is not None else 2)
+        level[u.key] = depth
+        checked = reviewed.get(u.key)
+        features.append({
+            "id": internal[u.key],
+            "type": "mountain_range",
+            "name": checked["name"] if checked else u.italian,
+            "names": (checked or {}).get("names") or {"it": u.italian},
+            "local_names": None,
+            "gmba_kind": None,
+            "support": None,
+            "soiusa_kind": u.kind,
+            # Unchecked: SOIUSA's Italian name, shown in Explore and left out of the quiz (ADR 0018).
+            "name_checked": bool(checked),
+            "level": depth,
+            "parent": internal[u.parent_gmba if u.parent_gmba is not None else u.parent_key],
+            "children": [internal[c] for c in by_size(children[u.key])],
+            "in_region": True,
+            "children_complete": True,
+            "countries": soiusa.countries(u.geometry),
+            "facts": {"mapped_area_km2": [{"value": round(float(area[u.key]), 1), "source": "computed",
+                                           "note": f"{soiusa.OVERHANG_NOTE}, equal-area {equal_area}"}]},
+            "source_ids": {"gmba": None, "soiusa": u.key, "wikidata": (checked or {}).get("wikidata")},
+            **({"note": soiusa.KLAGENFURT_NOTE} if u.klagenfurt else {}),
+            "display": {"fill": fill[u.key], "label": display.label_point(u.geometry),
+                        "line": display.label_line(u.geometry)},
+        })
+
     # Wikipedias, importance and difficulty tier (range_tiers.py, ADR 0017 stage 2).
     linked = {internal[g]: linked_qids(u) for g, u in zip(rows["gmba_id"], rows["WikiDataUR"])}
+    linked |= {internal[u.key]: [q] for u in units if (q := (reviewed.get(u.key) or {}).get("wikidata"))}
     linked |= {internal[r.key]: [r.wikidata] if r.wikidata else [] for r in ner}
     range_tiers.apply(features, linked, range_tiers.read_counts(region, manifest()))
 
@@ -325,7 +371,32 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
         if tolerance:
             more["full_geometry"] = [r.geometry for r in ner]
         geo = gpd.GeoDataFrame(pd.concat([geo, more], ignore_index=True), crs="EPSG:4326")
+    if units:
+        # SOIUSA's outlines, simplified as their own coverage (soiusa.map_units), drawn over their GMBA range;
+        # no GMBA ID.
+        more = gpd.GeoDataFrame({"id": [internal[u.key] for u in units], "gmba_id": pd.array([None] * len(units), "Int64"),
+                                 "level": [level[u.key] for u in units], "name": [u.italian for u in units],
+                                 "fill": [fill[u.key] for u in units]},
+                                geometry=[u.drawn for u in units], crs="EPSG:4326")
+        if tolerance:
+            more["full_geometry"] = [u.geometry for u in units]
+        geo["gmba_id"] = geo["gmba_id"].astype("Int64")
+        geo = gpd.GeoDataFrame(pd.concat([geo, more], ignore_index=True), crs="EPSG:4326")
     return index, geo
+
+
+def alpine_units(region: dict) -> list:
+    """SOIUSA's units for a region with `soiusa` (its `simplify_deg`). Stops when the reviewed links
+    (soiusa_links.yaml) no longer fit the measured match, as `python -m pipeline.features.soiusa` does."""
+    from pipeline.features import soiusa  # here: soiusa.py imports this module
+
+    groups = soiusa.read()
+    links = soiusa.load_links()
+    problems = soiusa.check_links(soiusa.merged(groups, "subsection"), soiusa.merged(groups, "supergroup"),
+                                  soiusa.gmba_alps(), links)
+    if problems:
+        raise ValueError("soiusa_links.yaml no longer fits:" + "".join(f"\n  {p}" for p in problems))
+    return soiusa.map_units(groups, links, float(region["soiusa"]["simplify_deg"]))
 
 
 def region_rows(attrs: pd.DataFrame, region: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -347,6 +418,11 @@ def wanted_qids(snapshot: str) -> list[str]:
     qids = {q for u in pd.concat([above, inside])["WikiDataUR"] for q in linked_qids(u)}
     if region.get("ne_ranges"):
         qids |= ne_ranges.linked_qids(region)
+    if region.get("soiusa"):
+        from pipeline.features import soiusa  # here: soiusa.py imports this module
+
+        # The items the reviewed SOIUSA names link (ADR 0018).
+        qids |= {q for e in soiusa.load_names().values() if (q := e.get("wikidata"))}
     return sorted(qids, key=lambda q: int(q[1:]))
 
 

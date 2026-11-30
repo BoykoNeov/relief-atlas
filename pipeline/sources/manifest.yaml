@@ -2660,9 +2660,14 @@ sources:
                 Q217, Q235, Q236, Q55, Q221, Q20, Q36, Q45, Q218, Q159, Q238, Q403, Q214, Q215, Q29, Q34,
                 Q39, Q212, Q145, Q237, Q5689, Q785, Q25230, Q230, Q399, Q227, Q43]
     label_languages: [en, fr, de, es, pt, ru, zh, ar, mul]   # mul: wikidata.py, ADR 0012
-    bytes: 35781167
-    sha256: 3293b9919d53edb6732312ed8d0cec87b13be4fbb8b2233fe06e7e482347646d
-    fetched: 2026-10-06
+    # Asked only for items with no label above, so a peak Wikidata names only in Italian is not shown
+    # unnamed (owner's request, 2026-11-30; ADR 0018). Added to this snapshot by
+    # `python -m pipeline.sources.wikidata top-up wikidata_peaks_europe` (its `label_top_up`), nothing
+    # else fetched again.
+    fallback_label_languages: [it]
+    bytes: 35802368
+    sha256: 393112fd0b57fefb68b076423430588289508c7c658f07820fb6a95a35b1f314
+    fetched: 2026-10-06   # Italian labels topped up 2026-12-01 (908 items)
 
   wikidata_rivers_europe:
     name: Wikidata rivers drawn on the Europe map, and their tributaries

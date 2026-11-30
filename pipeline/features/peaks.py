@@ -665,9 +665,14 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
     full = INTERIM / region["id"] / "mountains_full.geojson"
     outlines = gpd.read_file(full if full.exists() else OUT / region["id"] / "mountains.geojson").set_index("id")
     with (OUT / region["id"] / "mountains.json").open(encoding="utf-8") as f:
-        parent = {m["id"]: m["parent"] for m in json.load(f)["features"]}
-    # The region's top ranges (one, or Africa and the island groups): their union is the area peaks are kept in.
-    root = shapely.union_all(outlines.loc[[i for i in outlines.index if parent[i] not in outlines.index]].geometry.values)
+        feats = json.load(f)["features"]
+    parent = {m["id"]: m["parent"] for m in feats}
+    # SOIUSA's Alpine units (ADR 0018) hang under GMBA ranges but can reach beyond them.
+    finer = {m["id"] for m in feats if m["source_ids"].get("soiusa")}
+    # The region's top ranges (one, or Africa and the island groups): their union is the area peaks are kept
+    # in, with the SOIUSA outlines, so a peak in an overhang outside every GMBA outline is kept.
+    root = shapely.union_all(outlines.loc[[i for i in outlines.index
+                                           if parent[i] not in outlines.index or i in finer]].geometry.values)
     if cfg.get("keep") == "focus":
         # Peaks anywhere on the focus land, not only in the ranges (Antarctica: Natural Earth's few range
         # outlines leave most of it out; ADR 0016).
@@ -719,7 +724,7 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
             "names": r["names"],
             "kind": r["kind"],
             "coord": r["coord"],
-            "range": ranges[-1] if ranges else None,
+            "range": own_range(ranges, finer, parent),
             "facts": {
                 **({"height_m": r["heights"]} if r["heights"] else {}),
                 **({"model_height_m": [r["model_height"]]} if r["model_height"] else {}),
@@ -765,6 +770,21 @@ def build(region: dict, id_file: Path = ID_FILE, overrides_file: Path = OVERRIDE
         "ranges": ranges,
         "peaks": peaks,
     }
+
+
+def own_range(ranges: list[str], finer: set[str], parent: dict[str, str | None]) -> str | None:
+    """A peak's range, the end of its breadcrumb, among the `ranges` containing it (shallowest first): the
+    deepest GMBA range, then the deepest SOIUSA unit (`finer`) under that range; with no GMBA range, the
+    deepest SOIUSA unit (owner's decision 2026-11-29, ADR 0018). Without SOIUSA units, the deepest range."""
+    def above(rid):  # the ranges above `rid`, nearest first
+        while (rid := parent.get(rid)) is not None:
+            yield rid
+
+    gmba = [r for r in ranges if r not in finer]
+    if not gmba:
+        return ranges[-1] if ranges else None
+    under = [r for r in ranges if r in finer and gmba[-1] in above(r)]
+    return under[-1] if under else gmba[-1]
 
 
 MAP_FIELDS = ["id", "lon", "lat", "min_zoom", "name", "height_m", "ref", "range"]

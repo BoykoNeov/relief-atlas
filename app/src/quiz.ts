@@ -32,7 +32,8 @@ const BOX_DAYS = [1, 2, 4, 8, 16];
 export function askable(region: Region, setId: string): Feature[] {
   return (region.byId.get(setId)?.children ?? [])
     .map((id) => region.byId.get(id))
-    .filter((f): f is Feature => !!f && f.in_region && !!f.name && f.support !== "unnamed");
+    // SOIUSA's units under unchecked Italian names are left out (ADR 0018).
+    .filter((f): f is Feature => !!f && f.in_region && !!f.name && f.support !== "unnamed" && f.name_checked !== false);
 }
 
 /** A set needs two ranges or more: with one, the question answers itself. */

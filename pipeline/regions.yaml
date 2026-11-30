@@ -232,6 +232,10 @@ regions:
     gmba_exclude: [12887]   # Cyprus, on the Asia map (ADR 0010)
     mountains:
       simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+    # SOIUSA's supergroups and groups under GMBA's Alpine ranges (ADR 0018, pipeline/features/soiusa.py).
+    # Groups are as small as 11 km², so their own coverage is simplified more finely than GMBA's ranges.
+    soiusa:
+      simplify_deg: 0.003
     focus:
       countries: ne_10m_admin_0_countries
       continent: Europe

@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import {
   ancestry,
   displayName,
+  hasSoiusaChildren,
   heightDisagreement,
   mappedArea,
   peakHeight,
@@ -24,7 +25,10 @@ interface Props {
 
 const LANGS: Record<string, string> = {
   fr: "French", de: "German", es: "Spanish", pt: "Portuguese", ru: "Russian", zh: "Chinese", ar: "Arabic",
+  it: "Italian", lld: "Ladin", sl: "Slovene",
 };
+// SOIUSA's levels (ADR 0018), as the panel names them.
+const SOIUSA_KINDS = { supergroup: "Mountain group (SOIUSA supergroup)", group: "Mountain group (SOIUSA group)" };
 
 const km2 = (v: number) => `${Math.round(v).toLocaleString("en-GB")} km²`;
 const metres = (v: number) => `${v.toLocaleString("en-GB")} m`;
@@ -75,9 +79,14 @@ export function Panel({ region, selected, onPick }: Props) {
       <h1>{displayName(f)}</h1>
       <p className="kind">
         {/* Natural Earth's ranges (Antarctica, ADR 0016) have no GMBA kind: the line was left empty. */}
-        {isRegion ? "All mountain ranges on this map" : f.gmba_kind ?? "Mountain range"}
+        {isRegion
+          ? "All mountain ranges on this map"
+          : f.soiusa_kind ? SOIUSA_KINDS[f.soiusa_kind] : f.gmba_kind ?? "Mountain range"}
         {f.support === "unnamed" && " · area not covered by a named sub-range"}
       </p>
+      {f.name_checked === false && (
+        <p className="kind muted">SOIUSA's Italian name, not yet checked: not asked in the quiz</p>
+      )}
 
       <dl className="facts">
         {area && (
@@ -134,7 +143,7 @@ export function Panel({ region, selected, onPick }: Props) {
       {children.length > 0 && (
         <section>
           <h2>
-            {isRegion ? "Mountain groups" : "Sub-ranges"} ({children.length})
+            {isRegion || children[0].soiusa_kind ? "Mountain groups" : "Sub-ranges"} ({children.length})
           </h2>
           <ul className="children">
             {children.map((c) => {
@@ -228,7 +237,14 @@ export function Panel({ region, selected, onPick }: Props) {
         ) : (
           <>
             {f.note && <p>{f.note}</p>}
-            {f.source_ids.natural_earth ? (
+            {f.source_ids.soiusa ? (
+              <>
+                Outline of SOIUSA {f.soiusa_kind} {f.source_ids.soiusa}, the standard division of the Alps (Sergio
+                Marazzi et al., 2005), digitised by Arpa Piemonte (CC BY 4.0). It can reach beyond the GMBA range
+                above it, and its sibling groups need not fill that range, so areas do not add up to the
+                range&apos;s. Mapped area is computed from the outline.
+              </>
+            ) : f.source_ids.natural_earth ? (
               <>
                 Rough outline from Natural Earth (ID {f.source_ids.natural_earth.join(", ")}): the GMBA mountain
                 inventory used on the other maps does not cover Antarctica. Natural Earth outlines only
@@ -239,6 +255,12 @@ export function Panel({ region, selected, onPick }: Props) {
               <>
                 Outline from GMBA Mountain Inventory v2 (ID {f.source_ids.gmba}). GMBA draws range borders along
                 rivers and valleys, which can differ from textbook maps. Mapped area is computed from the outline.
+                {hasSoiusaChildren(region, f) && (
+                  <>
+                    {" "}Its mountain groups are SOIUSA&apos;s (Sergio Marazzi et al., 2005), outlined by Arpa
+                    Piemonte: they do not follow this range&apos;s edge exactly, which the thin dashed line marks.
+                  </>
+                )}
               </>
             )}
           </>

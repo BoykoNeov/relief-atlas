@@ -109,5 +109,7 @@ def apply(features: list[dict], linked: dict[str, list[str]], counts: dict[str, 
 
 
 def asked(f: dict) -> bool:
-    """A range the quiz can ask (ADR 0017, point 3): in the region and not GMBA's unnamed filler."""
-    return f["type"] == "mountain_range" and f["in_region"] and f["support"] != "unnamed" and bool(f["name"])
+    """A range the quiz can ask (ADR 0017, point 3): in the region and not GMBA's unnamed filler, nor a SOIUSA
+    unit under an unchecked Italian name (ADR 0018)."""
+    return (f["type"] == "mountain_range" and f["in_region"] and f["support"] != "unnamed" and bool(f["name"])
+            and f.get("name_checked", True))

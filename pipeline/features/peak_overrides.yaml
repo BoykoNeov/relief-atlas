@@ -16,6 +16,82 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Europe, Italian-only labels (fallback_label_languages, 2026-12-01): pairs the name rule newly joins, where both
+  # records already had an internal ID. Merged where the rule holds (same name within 3 km, or a spelling variant
+  # within 1 km); kept apart where the names differ by a qualifier or another word (ADR 0011 stage 2)
+  - keys: [wikidata:Q3778006, geonames:2621183]
+    why: >-
+      Gríslatindur (Faroes; the item's only label is Italian Wikipedia's, 700 m) and GeoNames' Gríslatindur, 536 m apart.
+  - keys: [wikidata:Q3816029, geonames:2618584]
+    why: >-
+      Knúkur (Faroes, 699 m; Italian label only) and GeoNames' Knúkur, 611 m apart.
+  - keys: [wikidata:Q3861180, geonames:6930796]
+    why: >-
+      Monte Alto (1,904 m; Italian label only) and GeoNames' Monte Alto, whose records also give 1,904 m, 1.6 km apart.
+  - keys: [wikidata:Q3861241, geonames:6930604]
+    why: >-
+      Monte Bocco (1,790 m; Italian label only) and GeoNames' Monte Bocco, whose records also give 1,790 m, 1.9 km apart.
+  - keys: [wikidata:Q3880029, geonames:2616433]
+    why: >-
+      Nónfjall (Faroes; Italian label only, 427 m) and GeoNames' Nónfjall, 707 m apart.
+  - keys: [wikidata:Q3948112, geonames:2614240]
+    why: >-
+      Sandfelli (Faroes, 752 m; Italian label only) and GeoNames' Sandfelli, 959 m apart.
+  - keys: [wikidata:Q3963093, geonames:2613323]
+    why: >-
+      Sneis (Faroes, 747 m; Italian label only) and GeoNames' Sneis, 1.2 km apart.
+  - keys: [wikidata:Q3991577, geonames:2611699]
+    why: >-
+      Tindur (Faroes, 579 m; Italian label only) and GeoNames' Tindur, 384 m apart, each the other's nearest Tindur.
+  - keys: [wikidata:Q3991578, geonames:2611700]
+    why: >-
+      Tindur (Faroes, 514 m; Italian label only) and GeoNames' Tindur, 578 m apart, each the other's nearest Tindur.
+  - keys: [wikidata:Q3991580, geonames:2611701]
+    why: >-
+      Tindurin (Faroes, 379 m; Italian label only) and GeoNames' Tindur, 397 m apart.
+  - keys: [wikidata:Q4001288, geonames:7576725]
+    why: >-
+      Tête du Replat (3,442 m; Italian label only) and Tête Nord du Replat (3,442 m), 320 m apart: the same height; Tête Sud du Replat stays apart (below).
+  - keys: [wikidata:Q8545627, geonames:3173136]
+    why: >-
+      Monte Monna Casale (1,395 m; Italian label only) and GeoNames' Monna Casale, 1.7 km apart.
+  - keys: [wikidata:Q16487648, geonames:3183404]
+    why: >-
+      Monte Aguzzo (1,063 m; Italian label only) and GeoNames' Monte Aguzzo, 1.4 km apart.
+  - keys: [wikidata:Q16579655, geonames:3171465]
+    why: >-
+      Monte Perentile (1,022 m; Italian label only) and GeoNames' Monte Parentile, a spelling variant, 733 m apart.
+  - keys: [wikidata:Q17625360, geonames:12175914]
+    why: >-
+      Cima Canuti (Italian label only) and GeoNames' Cima Canuti (1,749 m), 2.1 km apart.
+  - keys: [wikidata:Q55831637, geonames:3178219]
+    why: >-
+      Serra Comune (1,870 m; Italian label only) and GeoNames' Serra Comune, 789 m apart.
+  - keys: [wikidata:Q65127942, geonames:12954053]
+    why: >-
+      Serralta di San Vito (Italian label only) and GeoNames' Serralta di San Vito (998 m), 685 m apart.
+  # Europe, the Dolomites' SOIUSA groups (ADR 0018, stage 2): duplicates among each group's and supergroup's five
+  # highest peaks, checked against Copernicus GLO-30 and Wikipedia (2026-11-30)
+  - keys: [geonames:6696304, wikidata:Q31644058]
+    why: >-
+      Sas dla Porta (Torkofel, Wikidata, no GeoNames link) and GeoNames' "Sass da l'Ega", both 2,967 m at the
+      same point (to 1 m) in the Odle: one top (Copernicus GLO-30: 2,865 m within 150 m).
+  - keys: [wikidata:Q1107317, geonames:3218647, wikidata:Q31660271, geonames:6935688]
+    why: >-
+      Col Bechei (Pareispitze, 2,794 m) and Col Bechei de Sora (Obere Pareispitze, 2,794 m), its top, 450 m
+      apart in the Fanes group. Col Bechei's point lies on the slope (Copernicus GLO-30: 2,476 m at the
+      point); Col Bechei de Sora's is on the top (2,754 m; 2,783 m within 150 m). Drawn there (draw_at).
+  - keys: [wikidata:Q3905950, geonames:6932727, wikidata:Q31631011, geonames:3219468]
+    why: >-
+      Piz di Mezzodì and Monte Pizzon, both 2,240 m, 220 m apart: one peak, the Feruc group's highest
+      ("Il Piz di Mezzodì (2.240 m s.l.m. - detto anche Monte Pizzon)", Italian Wikipedia). Piz di
+      Mezzodì's point is on the top (Copernicus GLO-30: 2,212 m within 150 m); Monte Pizzon's below it
+      (2,051 m). Drawn at Piz di Mezzodì (draw_at).
+  - keys: [wikidata:Q593456, geonames:6933823, geonames:6690372]
+    why: >-
+      Diamantiditurm (2,842 m), the Latemar's highest point, also called the Western Latemarspitze (German
+      Wikipedia), and GeoNames' "Latemarspitze" record (2,842 m), 40 m from it: the Western one. GeoNames'
+      record was linked to the Latemarspitze item, the Eastern one (cut below).
   # Oceania, duplicate peaks (ADR 0015, stage 2): joined by the build once drawn on its summit
   - keys: [geonames:2148328, wikidata:Q21899751, geonames:8167637, wikidata:Q21941736, wikidata:Q97334841]
     why: >-
@@ -19734,6 +19810,19 @@ same_peak:
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
+  # Europe, the Dolomites' SOIUSA groups (ADR 0018, stage 2): duplicates among each group's and supergroup's five
+  # highest peaks, checked against Copernicus GLO-30 and Wikipedia (2026-11-30)
+  - key: wikidata:Q927788
+    why: >-
+      Torri di Latemar (Latemartürme), "una cresta montuosa" (Italian Wikipedia): the Latemar's ridge of
+      towers, filed as a mountain at the Diamantiditurm's point, its highest (merged above).
+  # Europe, Italian-only labels (fallback_label_languages, 2026-12-01): records the name rule now joins
+  - key: wikidata:Q3907113
+    why: >-
+      "Pointes de la Glière" (Italian label only, fetched 2026-12-01), the plural: both Pointes de la Glière
+      as one record, at the Grande's point with its height (3,392 m). The name rule joined it to the Grande
+      and the Petite, which a reviewed entry keeps apart; a group record beside its summits is dropped
+      (ADR 0014).
   # Oceania, duplicate peaks (ADR 0015, stage 2)
   - key: wikidata:Q18399360
     why: >-
@@ -22289,6 +22378,82 @@ not_a_peak:
 # (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
 # feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
 not_same_peak:
+  # Europe, Italian-only labels (fallback_label_languages, 2026-12-01): pairs the name rule newly joins, where both
+  # records already had an internal ID. Merged where the rule holds (same name within 3 km, or a spelling variant
+  # within 1 km); kept apart where the names differ by a qualifier or another word (ADR 0011 stage 2)
+  - keys: [wikidata:Q3878599, wikidata:Q3878601]
+    why: >-
+      Norðanfyri Kvíggjaskarð (739 m) and Norðanfyri Lokkaskarð (772 m), 49 m apart: different names, different heights.
+  - keys: [wikidata:Q4001288, geonames:7576724]
+    why: >-
+      Tête du Replat (the Nord, merged above) and Tête Sud du Replat: two summits, 145 m apart.
+  - keys: [wikidata:Q22387922, geonames:6933039]
+    why: >-
+      Piz Mürasc (2,666 m) and Pizzo Murascio (2,761 m), 889 m apart: different heights.
+  - keys: [wikidata:Q22506879, wikidata:Q22506887]
+    why: >-
+      Pécian (2,662 m) and Pécianett (2,764 m), 378 m apart: two summits.
+  - keys: [wikidata:Q22516870, wikidata:Q22516879]
+    why: >-
+      Torói di Sopra (2,293 m) and Torói di Sotto (2,181 m), 372 m apart: upper and lower, two summits.
+  - keys: [wikidata:Q100707525, wikidata:Q110086790]
+    why: >-
+      Punta Trento (2,243 m) and Punta Trieste (2,230 m), 843 m apart: two names, two summits.
+  - keys: [wikidata:Q3720714, wikidata:Q4009012]
+    why: >-
+      Eindalsfjall (449 m) and Vatnsdalsfjall (514 m), Faroes, 697 m apart: two names ("fjall", mountain, is a common word).
+  - keys: [wikidata:Q3736304, wikidata:Q4006795]
+    why: >-
+      Eystarafjall (285 m) and Uttarafjall (320 m), Faroes, 686 m apart: eastern and outer, two summits.
+  - keys: [wikidata:Q3746305, wikidata:Q3746307]
+    why: >-
+      Fjallið (417 m) and Fjallið (222 m), Faroes, 3.0 km apart: "the mountain", two summits of different heights.
+  - keys: [wikidata:Q3816033, wikidata:Q3816034]
+    why: >-
+      Knúkur (460 m) and Knúkur (463 m), Faroes, 1.4 km apart: "the knob", a common name; two items with an article each.
+  - keys: [wikidata:Q3878600, wikidata:Q3977024]
+    why: >-
+      Norðarafjall (172 m) and Sunnarafjall (171 m), Faroes, 682 m apart: northern and southern.
+  - keys: [wikidata:Q97175402, wikidata:Q97175626]
+    why: >-
+      Monte dei Briganti and Punta dei Briganti, 358 m apart: two names, two tops.
+  - keys: [wikidata:Q137697775, wikidata:Q137697786]
+    why: >-
+      "terzo torrione" and "quarto torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697775, wikidata:Q137697797]
+    why: >-
+      "terzo torrione" and "quinto torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697775, wikidata:Q137697806]
+    why: >-
+      "terzo torrione" and "sesto torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697775, wikidata:Q137697842]
+    why: >-
+      "terzo torrione" and "ottavo torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697786, wikidata:Q137697797]
+    why: >-
+      "quarto torrione" and "quinto torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697786, wikidata:Q137697806]
+    why: >-
+      "quarto torrione" and "sesto torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697797, wikidata:Q137697806]
+    why: >-
+      "quinto torrione" and "sesto torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697806, wikidata:Q137697835]
+    why: >-
+      "sesto torrione" and "settimo torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697806, wikidata:Q137697842]
+    why: >-
+      "sesto torrione" and "ottavo torrione": numbered towers of one ridge, each its own summit.
+  - keys: [wikidata:Q137697835, wikidata:Q137697842]
+    why: >-
+      "settimo torrione" and "ottavo torrione": numbered towers of one ridge, each its own summit.
+  # Europe, the Dolomites' SOIUSA groups (ADR 0018, stage 2): duplicates among each group's and supergroup's five
+  # highest peaks, checked against Copernicus GLO-30 and Wikipedia (2026-11-30)
+  - keys: [geonames:6690372, wikidata:Q1806874]
+    why: >-
+      Latemarspitze (Wikidata), the Eastern Latemarspitze or Schenón, 2,800 m (German Wikipedia; Copernicus
+      GLO-30: 2,794 m within 400 m of the item's point), is linked to GeoNames' "Latemarspitze", 2,842 m,
+      which lies 600 m west on the Diamantiditurm (merged with it above). The item is drawn at its own point.
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
   - keys: [geonames:2191459, wikidata:Q19875408]
     why: >-
@@ -24838,6 +25003,19 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # Europe, the Dolomites' SOIUSA groups (ADR 0018, stage 2): duplicates among each group's and supergroup's five
+  # highest peaks, checked against Copernicus GLO-30 and Wikipedia (2026-11-30)
+  - key: wikidata:Q865576
+    why: >-
+      Birkenkofel (Croda dei Baranci, 2,922 m; German Wikipedia's point is Wikidata's). GeoNames' record,
+      with Haunold's height (2,966 m), lies on Haunold's top 110 m from Haunold's own records; Copernicus
+      GLO-30 reads 2,867 m within 400 m of Wikidata's point, 1.7 km west.
+  - key: geonames:6935688
+    why: >-
+      Col Bechei, drawn on its top, Col Bechei de Sora (same_peak above).
+  - key: geonames:6932727
+    why: >-
+      Piz di Mezzodì (Monte Pizzon), drawn on its top (same_peak above).
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
   - key: wikidata:Q1950830
     why: >-

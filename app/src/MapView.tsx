@@ -22,7 +22,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  arc, capPoints, crossesAntimeridian, displayName, frameBounds, mappedArea, mergeCaps, terrainLabelClass, type Bbox, type Cap,
+  arc, capPoints, crossesAntimeridian, displayName, frameBounds, hasSoiusaChildren, mappedArea, mergeCaps, terrainLabelClass, type Bbox, type Cap,
   type Feature, type PeakPoint, type Region, type Terrain,
 } from "./data";
 
@@ -51,7 +51,10 @@ const attribution = (region: Region) =>
   (region.caps ? ", Natural Earth" : "") + " · " +
   "Peaks: GeoNames (CC BY 4.0), Wikidata (CC0) · Rivers: Natural Earth, Wikidata" +
   (region.rivers.attribution.hydrosheds ? ", HydroSHEDS v1 (© World Wildlife Fund, Inc. 2006-2022)" : "") +
-  " · Plains, plateaus, deserts: Natural Earth, Wikidata";
+  " · Plains, plateaus, deserts: Natural Earth, Wikidata" +
+  (region.index.features.some((f) => f.source_ids.soiusa)
+    ? " · Alpine groups: SOIUSA (S. Marazzi et al.), outlines Arpa Piemonte (CC BY 4.0)"
+    : "");
 const PEAK_INK = "#4A3826";
 const PEAK_HALO = "rgba(252,248,238,0.9)";
 const RIVER = "#3F84B0";
@@ -258,6 +261,9 @@ function style(region: Region): StyleSpecification {
       // else a line is drawn where its two pieces meet.
       { id: "ranges-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "ranges-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
+      // A range whose SOIUSA groups are drawn (ADR 0018): its own edge, thin and dashed over them, as the
+      // groups can reach beyond it and need not fill it.
+      { id: "parent-edge", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.2, "line-dasharray": [3, 2] } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
       { id: "selected-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
       { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3, "fill-antialias": false } },
@@ -980,6 +986,7 @@ export function MapView({ region, current, selected, colour, zoom, focus = null,
     map.setFilter("ranges-hit", idIn(shown));
     map.setFilter("ranges-line", uncut(shown));
     map.setFilter("ranges-cut-line", idIn(shown));
+    map.setFilter("parent-edge", idIn(hasSoiusaChildren(region, region.byId.get(current)) ? [current] : []));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
     map.setFilter("selected-line", uncut(leaf));
     map.setFilter("selected-cut-line", idIn(leaf));

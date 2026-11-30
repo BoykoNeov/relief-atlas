@@ -27,6 +27,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import geopandas as gpd
@@ -259,6 +260,140 @@ def check_links(subsections: gpd.GeoDataFrame, supergroups: gpd.GeoDataFrame, ra
             if abs(m[field] - e[field]) > LINK_TOLERANCE:
                 problems.append(f"{unit}: {field} {m[field]:.2f}, recorded {e[field]:.2f} (GMBA {e['gmba']})")
     return problems
+
+
+# --- Stage 2: the units on the map ------------------------------------------------------------------------
+
+NAMES = Path(__file__).with_name("soiusa_names.yaml")
+GRID_DEG = 1e-6  # the groups' shared borders coincide on this grid (~0.1 m), as coverage_simplify needs
+DRAWN_GRID_DEG = 1e-5  # simplified outlines are rounded to this (~1 m); GMBA's 1e-4 breaks the coverage
+COUNTRY_MIN_KM2 = 1.0  # a unit lies in a country when more than this of it does (border digitising differs)
+SHRINK_WARN = 0.25  # a simplified group that loses more than this share of its area stops the build
+OVERHANG_NOTE = ("SOIUSA outline (ARPA Piemonte); it can reach beyond the GMBA range above it, and it need "
+                 "not fill that range")
+KLAGENFURT_NOTE = ("SOIUSA leaves the Klagenfurt plain outside the Alps; ARPA Piemonte added this group when "
+                   "it digitised the division.")
+
+
+@dataclass
+class Unit:
+    """One SOIUSA unit drawn on the map: a supergroup or a group, under a GMBA range or a supergroup."""
+    key: str
+    kind: str  # "supergroup" or "group"
+    italian: str  # SOIUSA's name, as ARPA writes it
+    parent_gmba: int | None  # the GMBA range it hangs under, or None
+    parent_key: str | None  # the supergroup it hangs under, or None
+    gmba: int  # the GMBA range above it (its parent, or its supergroup's)
+    section: int
+    geometry: object  # full outline, EPSG:4326
+    drawn: object  # simplified outline, EPSG:4326
+    klagenfurt: bool = False
+
+
+def load_names(path: Path = NAMES) -> dict:
+    """Reviewed names (`soiusa_names.yaml`), keyed by unit key; empty when the file has no entries."""
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as f:
+        return (yaml.safe_load(f) or {}).get("names") or {}
+
+
+def coverage(groups: gpd.GeoDataFrame) -> list:
+    """The groups' outlines as one coverage, so their shared borders can be simplified together.
+
+    ARPA's neighbours do not share their borders exactly: edges run a few metres apart, with slivers of
+    overlap (under OVERLAP_KM2 each) and of gap. All borders, on GRID_DEG, are noded and cut into faces;
+    each face goes to the group it lies in, to the first by key where two overlap. Gaps stay gaps.
+    Stops if the result is not a coverage."""
+    geoms = shapely.set_precision(groups.geometry.values, GRID_DEG)
+    lines = shapely.union_all(shapely.boundary(geoms))
+    faces = list(shapely.get_parts(shapely.polygonize(list(shapely.get_parts(lines)))))
+    face, group = shapely.STRtree(geoms).query(shapely.point_on_surface(faces), predicate="within")
+    keys = groups["key"].values
+    owner: dict[int, int] = {}
+    for f, j in zip(face, group):
+        if f not in owner or keys[j] < keys[owner[f]]:
+            owner[f] = j
+    parts: dict[int, list] = {}
+    for f, j in owner.items():
+        parts.setdefault(j, []).append(faces[f])
+    geoms = [shapely.union_all(parts.get(j, [])) for j in range(len(keys))]
+    if empty := [keys[j] for j, g in enumerate(geoms) if g.is_empty]:
+        raise ValueError(f"SOIUSA groups lost to their neighbours: {empty}")
+    if not shapely.coverage_is_valid(geoms):
+        raise ValueError("SOIUSA groups do not form a coverage after removing slivers")
+    return geoms
+
+
+def map_units(groups: gpd.GeoDataFrame, links: dict, tolerance: float) -> list[Unit]:
+    """The units drawn under GMBA's Alpine ranges, by ADR 0018's rules: a subsection is its GMBA range (the
+    links file), so its supergroups hang under that range (under the range given per supergroup where GMBA
+    splits the subsection); a supergroup of one group is not a level, its group hangs in its place.
+    Groups are simplified once as one coverage (`tolerance`, degrees); a supergroup is the union of its
+    groups, so their borders coincide on the map."""
+    targets: dict[int, list[str]] = {}
+    sg_range: dict[str, int] = {}
+    for code, e in links.items():
+        own = groups.loc[groups["subsection"] == code, "supergroup"].unique()
+        if e.get("gmba") is not None:
+            targets.setdefault(int(e["gmba"]), []).append(code)
+            sg_range |= {sg: int(e["gmba"]) for sg in own}
+        else:
+            for sg, link in e["split"].items():
+                targets.setdefault(int(link["gmba"]), []).append(f"{code} (part)")
+                sg_range[sg] = int(link["gmba"])
+    if several := {g: c for g, c in targets.items() if len(c) > 1}:
+        # The plan's rule would make the subsections a level; stage 1 found none (ADR 0018).
+        raise ValueError(f"GMBA ranges holding several SOIUSA subsections: {several}")
+    if missing := set(groups["supergroup"]) - set(sg_range):
+        raise ValueError(f"SOIUSA supergroups without a GMBA range: {sorted(missing)}")
+
+    full = list(groups.geometry.values)
+    simple = list(shapely.set_precision(shapely.coverage_simplify(coverage(groups), tolerance), DRAWN_GRID_DEG))
+    ea_full = gpd.GeoSeries(full, crs="EPSG:4326").to_crs(EQUAL_AREA).area.values
+    ea_simple = gpd.GeoSeries(simple, crs="EPSG:4326").to_crs(EQUAL_AREA).area.values
+    shrunk = [(k, round(a / 1e6, 1), round(b / 1e6, 1)) for k, a, b in zip(groups["key"], ea_full, ea_simple)
+              if b <= 0 or abs(b - a) / a > SHRINK_WARN]
+    if shrunk:
+        raise ValueError(f"SOIUSA groups changed too much when simplified (key, km², km² drawn): {shrunk}")
+
+    units: list[Unit] = []
+    pos = {k: i for i, k in enumerate(groups["key"])}
+    for sg, members in groups.groupby("supergroup", sort=True):
+        g_range = sg_range[sg]
+        lone = len(members) == 1
+        if not lone:
+            idx = [pos[k] for k in members["key"]]
+            units.append(Unit(sg, "supergroup", members["supergroup_name"].iloc[0], g_range, None, g_range,
+                              int(members["section_no"].iloc[0]), shapely.union_all([full[i] for i in idx]),
+                              shapely.union_all([simple[i] for i in idx]), members["sg_letter"].iloc[0] == ""))
+        for r in members.itertuples():
+            i = pos[r.key]
+            units.append(Unit(r.key, "group", r.group_name, g_range if lone else None, None if lone else sg,
+                              g_range, int(r.section_no), full[i], simple[i], r.sg_letter == ""))
+    return units
+
+
+@lru_cache(maxsize=1)
+def _countries():
+    """Natural Earth's countries (ADM0_A3, outline), as GMBA's country field writes them (ISO alpha-3)."""
+    from pipeline.features.peaks import manifest, raw_file
+
+    z = raw_file(manifest()["ne_10m_admin_0_countries"])
+    c = gpd.read_file(z.with_suffix("") / (z.stem + ".shp"), columns=["ADM0_A3"])
+    c["geometry"] = shapely.make_valid(c.geometry.values)
+    return c
+
+
+def countries(geom) -> list[str]:
+    """The countries a unit lies in, more than COUNTRY_MIN_KM2 of it, largest share first (ISO alpha-3)."""
+    c = _countries()
+    near = c[c.intersects(geom)]
+    if near.empty:
+        return []
+    parts = gpd.GeoSeries(shapely.intersection(near.geometry.values, geom), crs="EPSG:4326").to_crs(EQUAL_AREA)
+    km2 = parts.area.values / 1e6
+    return [a for k, a in sorted(zip(km2, near["ADM0_A3"]), key=lambda t: (-t[0], t[1])) if k > COUNTRY_MIN_KM2]
 
 
 def main() -> int:
