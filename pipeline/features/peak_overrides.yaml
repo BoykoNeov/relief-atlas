@@ -16,6 +16,17 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Europe, the Graian Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - keys: [wikidata:Q30453, geonames:3174839, wikidata:Q2403858]
+    why: >-
+      Grandes Jorasses (4,208 m) and Pointe Walker (4,208 m), its highest summit, 120 m apart: one peak.
+      Pointe Walker's point is on the top (Copernicus GLO-30: 4,156 m at the point); the Grandes Jorasses'
+      below it (3,989 m). Drawn at Pointe Walker (draw_at). Punta Whymper (4,184 m), 450 m off, stays apart.
+  - keys: [wikidata:Q404728, geonames:2993964, wikidata:Q110159318]
+    why: >-
+      Aiguille du Midi (3,842 m) and its Piton Central (3,842 m), the summit, 40 m apart: one peak (Copernicus
+      GLO-30: 3,677 and 3,680 m at the points). The Piton Nord and Piton Sud stay apart (ADR 0011, stage 7).
   # Europe, Italian-only labels (fallback_label_languages, 2026-12-01): pairs the name rule newly joins, where both
   # records already had an internal ID. Merged where the rule holds (same name within 3 km, or a spelling variant
   # within 1 km); kept apart where the names differ by a qualifier or another word (ADR 0011 stage 2)
@@ -19815,6 +19826,13 @@ same_peak:
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
+  # Europe, the Graian Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - key: wikidata:Q971868
+    why: >-
+      Aiguilles Dorées, a ridge of several aiguilles filed at its highest point, the Aiguille de la Varappe
+      (3,519 m, its own records 40 m away): a range filed as a peak, dropped as on the rest of the Europe map
+      (ADR 0011, stage 2).
   # Europe, the Dolomites' SOIUSA groups (ADR 0018, stage 2): duplicates among each group's and supergroup's five
   # highest peaks, checked against Copernicus GLO-30 and Wikipedia (2026-11-30)
   - key: wikidata:Q927788
@@ -25016,6 +25034,11 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # Europe, the Graian Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - key: wikidata:Q2403858
+    why: >-
+      Grandes Jorasses, drawn on its top, Pointe Walker (same_peak above).
   # Europe, the Dolomites' SOIUSA groups (ADR 0018, stage 2): duplicates among each group's and supergroup's five
   # highest peaks, checked against Copernicus GLO-30 and Wikipedia (2026-11-30)
   - key: wikidata:Q865576

@@ -4012,9 +4012,9 @@ sources:
     query: fetch_ranges
     path: wikidata/europe/ranges.json
     region: europe
-    bytes: 250881
-    sha256: b903e3939a1d9f6ac02d76fafaac62878d2cfa74c05301f264b6c6e517185a6d
-    fetched: 2026-10-17
+    bytes: 252741
+    sha256: b1c5256ee43880b60af4a589cf33bfcfb8a97dc91f9f989933124119e4d56e39
+    fetched: 2026-12-01
 
   wikidata_ranges_south_america:
     name: Wikidata sitelinks of the items linked to the mountain ranges of South America

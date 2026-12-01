@@ -7,6 +7,11 @@
 # of the outline; Ladin never first); a "Gruppo" is "<name> Group"; plural names and "Dolomiti di ..."
 # stay as they are; Catena, Alpi and Altopiano units keep SOIUSA's Italian name; a group named after a peak
 # whose German group name no source gives is Italian, "<peak> Group", in South Tyrol too.
+# Stage 3 (owner's decisions, 2026-12-01; France, Switzerland, the Aosta Valley): the place's language by local
+# usage (France French; Valais French or German by the language border; the Aosta Valley French, each peak
+# under its official French name where it has one, else Italian; Piedmont Italian); Catena, Massiccio,
+# Costiera take the local word outside Italy and in French-named Aosta units (Chaîne, Massif, Chaînon; Kette);
+# 'Group' stays English everywhere; a name that would repeat a parent's is told apart by its main peaks.
 names:
   "II/C-31.I-A":
     name: "Sexten Dolomites"
@@ -297,3 +302,306 @@ names:
     name: "Cima d'Asta Group"
     names: {en: "Cima d'Asta Group", it: "Gruppo di Cima d'Asta"}
     why: "its main peak's name (Q501840); Trentino. Outline: 74% Trento, 24% Belluno."
+  "I/B-7.I-A":
+    name: "Catena Rocciamelone-Charbonnel"
+    names: {en: "Catena Rocciamelone-Charbonnel", it: "Catena Rocciamelone-Charbonnel"}
+    wikidata: Q3663422
+    why: "SOIUSA's Italian name (Catena, in Italy); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 79% Turin, 21% Savoie."
+  "I/B-7.I-A.1":
+    name: "Ronce–Lamet Group"
+    names: {en: "Ronce–Lamet Group", it: "Gruppo Roncia-Lamet"}
+    wikidata: Q3777409
+    why: "France: the peaks' French names (Pointe de Ronce, Pointe du Lamet; Wikidata's French labels); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 90% Savoie, 10% Turin."
+  "I/B-7.I-A.2":
+    name: "Rocciamelone Group"
+    names: {en: "Rocciamelone Group", it: "Gruppo del Rocciamelone"}
+    wikidata: Q3777502
+    why: "Piedmont; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 99% Turin, 1% Savoie."
+  "I/B-7.I-A.3":
+    name: "Charbonnel Group"
+    names: {en: "Charbonnel Group", it: "Gruppo del Charbonnel"}
+    why: "France: Pointe de Charbonnel (French Wikipedia); no item of its own. Outline: 95% Savoie, 5% Turin."
+  "I/B-7.I-B":
+    name: "Catena Arnas-Ciamarella"
+    names: {en: "Catena Arnas-Ciamarella", it: "Catena Arnas-Ciamarella"}
+    wikidata: Q3663364
+    why: "SOIUSA's Italian name (Catena, in Italy); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 84% Turin, 16% Savoie."
+  "I/B-7.I-B.4":
+    name: "Autaret–Ovarda Group"
+    names: {en: "Autaret–Ovarda Group", it: "Gruppo Autaret-Ovarda"}
+    wikidata: Q3777326
+    why: "Piedmont; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 97% Turin, 3% Savoie."
+  "I/B-7.I-B.5":
+    name: "Bessanèse–Albaron Group"
+    names: {en: "Bessanèse–Albaron Group", it: "Gruppo Bessanese-Albaron"}
+    why: "France: Bessanèse, Albaron (French Wikipedia); no item of its own. Outline: 74% Savoie, 26% Turin."
+  "I/B-7.I-B.6":
+    name: "Ciamarella–Mondrone Group"
+    names: {en: "Ciamarella–Mondrone Group", it: "Gruppo Ciamarella-Mondrone"}
+    wikidata: Q3777338
+    why: "Piedmont; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Turin."
+  "I/B-7.I-B.7":
+    name: "Sea–Mulinet Group"
+    names: {en: "Sea–Mulinet Group", it: "Gruppo Sea-Mulinet"}
+    why: "Piedmont; SOIUSA's name; no item of its own. Outline: 68% Turin, 32% Savoie."
+  "I/B-7.I-C":
+    name: "Catena Levanne-Aiguille Rousse"
+    names: {en: "Catena Levanne-Aiguille Rousse", it: "Catena Levanne-Aiguille Rousse"}
+    wikidata: Q3663405
+    why: "SOIUSA's Italian name (Catena, in Italy); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 88% Turin, 12% Savoie."
+  "I/B-7.I-C.8":
+    name: "Levanne"
+    names: {en: "Levanne", it: "Gruppo delle Levanne"}
+    wikidata: Q3777875
+    why: "Piedmont; a plural name takes no 'Group'; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 98% Turin, 2% Savoie."
+  "I/B-7.I-C.9":
+    name: "Cime d'Oin–Aiguille Rousse Group"
+    names: {en: "Cime d'Oin–Aiguille Rousse Group", it: "Gruppo Cima d'Oin-Aiguille Rousse"}
+    why: "France: Cime d'Oin (Wikidata's French label), Grande Aiguille Rousse; no item of its own. Outline: 79% Savoie, 21% Turin."
+  "I/B-7.II-A":
+    name: "Massif de l'Iseran"
+    names: {en: "Massif de l'Iseran", fr: "Massif de l'Iseran", it: "Massiccio dell'Iseran"}
+    wikidata: Q3850971
+    why: "France, local word for Massiccio; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Savoie."
+  "I/B-7.II-A.1":
+    name: "Chaîne Grand Roc Noir–Méan Martin"
+    names: {en: "Chaîne Grand Roc Noir–Méan Martin", fr: "Chaîne Grand Roc Noir–Méan Martin", it: "Catena Grand Roc Noir-Méan Martin"}
+    why: "France, local word for Catena; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-A.2":
+    name: "Sana Group"
+    names: {en: "Sana Group", it: "Gruppo della Sana"}
+    why: "France: Pointe de la Sana; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-B":
+    name: "Massif de la Grande Casse"
+    names: {en: "Massif de la Grande Casse", fr: "Massif de la Grande Casse", it: "Massiccio della Grande Casse"}
+    wikidata: Q3850970
+    why: "France, local word for Massiccio; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Savoie."
+  "I/B-7.II-B.3":
+    name: "Grande Motte Group"
+    names: {en: "Grande Motte Group", it: "Gruppo della Grande Motte"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-B.4":
+    name: "Grande Casse–Grand Bec Group"
+    names: {en: "Grande Casse–Grand Bec Group", it: "Gruppo della Grande Casse"}
+    why: "'Grande Casse Group' would repeat its parent; named after its two main peaks (Grande Casse, Grand Bec; Italian Wikipedia lists both in it). No item of its own. Outline: 100% Savoie."
+  "I/B-7.II-B.5":
+    name: "Bellecôte Group"
+    names: {en: "Bellecôte Group", it: "Gruppo di Bellecôte"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-C":
+    name: "Massif du Mont Pourri"
+    names: {en: "Massif du Mont Pourri", fr: "Massif du Mont Pourri", it: "Massiccio del Monte Pourri"}
+    wikidata: Q3850967
+    why: "France, local word for Massiccio; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Savoie."
+  "I/B-7.II-C.6":
+    name: "Dôme de la Sache Group"
+    names: {en: "Dôme de la Sache Group", it: "Gruppo del Dôme de la Sache"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-C.7":
+    name: "Mont Pourri–Mont Turia Group"
+    names: {en: "Mont Pourri–Mont Turia Group", it: "Gruppo del Monte Pourri"}
+    why: "'Mont Pourri Group' would repeat its parent; named after its two main peaks (Italian Wikipedia lists both in it). No item of its own. Outline: 100% Savoie."
+  "I/B-7.II-D":
+    name: "Massif Chasseforêt–Dent Parrachée"
+    names: {en: "Massif Chasseforêt–Dent Parrachée", fr: "Massif Chasseforêt–Dent Parrachée", it: "Massiccio della Vanoise"}
+    why: "SOIUSA's 'Massiccio della Vanoise' would repeat the range above it (Vanoise Massif, whose item Q1703862 Italian Wikipedia gives this code); named after the peaks of its two groups. Not linked (the item is the range's). Outline: 100% Savoie."
+  "I/B-7.II-D.8":
+    name: "Dôme de Chasseforêt Group"
+    names: {en: "Dôme de Chasseforêt Group", it: "Gruppo del Dôme de Chasseforêt"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-D.9":
+    name: "Dôme de l'Arpont–Dent Parrachée Group"
+    names: {en: "Dôme de l'Arpont–Dent Parrachée Group", it: "Gruppo Dôme de l'Arpont-Dent Parrachée"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-E":
+    name: "Massif de Gébroulaz"
+    names: {en: "Massif de Gébroulaz", fr: "Massif de Gébroulaz", it: "Massiccio Gébroulaz"}
+    wikidata: Q3850961
+    why: "France, local word for Massiccio (Mont de Gébroulaz); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Savoie."
+  "I/B-7.II-E.10":
+    name: "Polset–Fruit Group"
+    names: {en: "Polset–Fruit Group", it: "Gruppo Polset-Fruit"}
+    why: "France: Aiguille de Polset, Aiguille du Fruit; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-E.11":
+    name: "Aiguille de Péclet Group"
+    names: {en: "Aiguille de Péclet Group", it: "Gruppo dell'Aiguille de Péclet"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-E.12":
+    name: "Pointe du Bouchet Group"
+    names: {en: "Pointe du Bouchet Group", it: "Gruppo della Pointe du Bouchet"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-E.13":
+    name: "Perron des Encombres Group"
+    names: {en: "Perron des Encombres Group", it: "Gruppo del Perron des Encombres"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-E.14":
+    name: "Cheval Noir Group"
+    names: {en: "Cheval Noir Group", it: "Gruppo del Cheval Noir"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-F":
+    name: "Massif Lauzière–Grand Arc"
+    names: {en: "Massif Lauzière–Grand Arc", fr: "Massif Lauzière–Grand Arc", it: "Massiccio Lauzière-Grand Arc"}
+    wikidata: Q2278086
+    why: "English Wikipedia's 'Lauzière Massif' (French 'Massif de la Lauzière') would repeat its child 'Lauzière Group'; SOIUSA's two-part name, local word. Linked: Italian Wikipedia's article with this code (English and French articles on it). Outline: 100% Savoie."
+  "I/B-7.II-F.15":
+    name: "Lauzière Group"
+    names: {en: "Lauzière Group", it: "Gruppo della Lauzière"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.II-F.16":
+    name: "Grand Arc Group"
+    names: {en: "Grand Arc Group", it: "Gruppo del Grand Arc"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.III-A":
+    name: "Chaîne Grande Sassière–Tsanteleina"
+    names: {en: "Chaîne Grande Sassière–Tsanteleina", fr: "Chaîne Grande Sassière–Tsanteleina", it: "Catena Grande Sassière-Tsanteleina"}
+    wikidata: Q3663399
+    why: "Aosta Valley, French; Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 71% Aoste, 25% Savoie, 4% Turin."
+  "I/B-7.III-A.1":
+    name: "Chaînon Galise–Entrelor–Bioula"
+    names: {en: "Chaînon Galise–Entrelor–Bioula", fr: "Chaînon Galise–Entrelor–Bioula", it: "Costiera Galisia-Entrelor-Bioula"}
+    why: "Aosta Valley, French: Costiera as 'chaînon'; Pointe de la Galise, Cime d'Entrelor (French Wikipedia), Bioula. No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 86% Aoste, 13% Turin, 2% Savoie."
+  "I/B-7.III-A.2":
+    name: "Grande Sassière Group"
+    names: {en: "Grande Sassière Group", it: "Gruppo Grande Sassière-Tsanteleina"}
+    why: "SOIUSA's 'Grande Sassière-Tsanteleina' would repeat its parent chain's name; named after its highest peak (Aiguille de la Grande Sassière). Aosta Valley and France, French. No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 64% Aoste, 36% Savoie."
+  "I/B-7.III-B":
+    name: "Chaîne Ruitor–Léchaud"
+    names: {en: "Chaîne Ruitor–Léchaud", fr: "Chaîne Ruitor–Léchaud", it: "Catena Rutor-Léchaud"}
+    wikidata: Q3663425
+    why: "Aosta Valley, French (Tête du Ruitor, Pointe Léchaud: French Wikipedia, Wikidata); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 72% Aoste, 28% Savoie."
+  "I/B-7.III-B.3":
+    name: "Ruitor Group"
+    names: {en: "Ruitor Group", it: "Gruppo del Rutor"}
+    why: "Aosta Valley, French: Tête du Ruitor (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 76% Aoste, 24% Savoie."
+  "I/B-7.III-B.4":
+    name: "Léchaud–Berrio Blanc Group"
+    names: {en: "Léchaud–Berrio Blanc Group", it: "Gruppo Punta Léchaud-Berio Blanc"}
+    why: "Aosta Valley, French: Pointe Léchaud, Mont Berrio Blanc (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 66% Aoste, 34% Savoie."
+  "I/B-7.IV-A":
+    name: "Catena del Gran Paradiso"
+    names: {en: "Catena del Gran Paradiso", it: "Catena del Gran Paradiso"}
+    wikidata: Q2280216
+    why: "English Wikipedia's 'Gran Paradiso Massif' would repeat the range above it (Grand Paradis Massif); SOIUSA's Italian name (56% Turin). Linked: Italian Wikipedia's article with this code (English, French articles on it). Outline: 56% Turin, 44% Aoste."
+  "I/B-7.IV-A.1":
+    name: "Ciarforon–Punta Fourà Group"
+    names: {en: "Ciarforon–Punta Fourà Group", it: "Gruppo Ciarforon-Punta Fourà"}
+    why: "Piedmont (74% Turin); no item of its own. Outline: 74% Turin, 26% Aoste."
+  "I/B-7.IV-A.2":
+    name: "Grand Paradis–Roccia Viva Group"
+    names: {en: "Grand Paradis–Roccia Viva Group", it: "Gruppo Gran Paradiso-Roccia Viva"}
+    why: "Aosta Valley (67%), French: Grand Paradis (French Wikipedia); Roccia Viva has no French form in any source. No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 67% Aoste, 33% Turin."
+  "I/B-7.IV-A.3":
+    name: "Grivola–Gran Serra Group"
+    names: {en: "Grivola–Gran Serra Group", it: "Gruppo Grivola-Gran Serra"}
+    why: "Aosta Valley, French where official: Grivola; Gran Serra has no French form in any source. No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-7.IV-A.4":
+    name: "Sengie–Chardonney Group"
+    names: {en: "Sengie–Chardonney Group", it: "Gruppo Sengie-Chardonney"}
+    why: "Piedmont (86% Turin); no item of its own. Outline: 86% Turin, 14% Aoste."
+  "I/B-7.IV-B":
+    name: "Rosa dei Banchi Group"
+    names: {en: "Rosa dei Banchi Group", it: "Gruppo della Rosa dei Banchi"}
+    wikidata: Q3777615
+    why: "Piedmont (80% Turin); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 80% Turin, 20% Aoste."
+  "I/B-7.IV-B.5":
+    name: "Rose des Bancs–Bec Costazza Group"
+    names: {en: "Rose des Bancs–Bec Costazza Group", it: "Nodo della Rosa dei Banchi"}
+    why: "SOIUSA's 'Nodo della Rosa dei Banchi' would repeat its parent (Rosa dei Banchi Group); 54% Aosta Valley, so French where official (Rose des Bancs: French Wikipedia), named after its two main peaks (Italian Wikipedia lists both in it). No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 54% Aoste, 46% Turin."
+  "I/B-7.IV-B.6":
+    name: "Costiera del Monte Marzo"
+    names: {en: "Costiera del Monte Marzo", it: "Costiera del Monte Marzo"}
+    why: "Piedmont (69% Turin); SOIUSA's Italian name (Costiera, in Italy). No item of its own. Outline: 69% Turin, 31% Aoste."
+  "I/B-7.IV-B.7":
+    name: "Costiera del Monte Giavino"
+    names: {en: "Costiera del Monte Giavino", it: "Costiera del Monte Giavino"}
+    why: "Piedmont; SOIUSA's Italian name (Costiera, in Italy). No item of its own. Outline: 100% Turin."
+  "I/B-7.IV-C":
+    name: "Chaîne Émilius–Tersive"
+    names: {en: "Chaîne Émilius–Tersive", fr: "Chaîne Émilius–Tersive", it: "Catena Emilius-Tersiva"}
+    wikidata: Q3663389
+    why: "Aosta Valley, French (Mont Émilius, Pointe Tersive: French Wikipedia); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-7.IV-C.8":
+    name: "Tersive Group"
+    names: {en: "Tersive Group", it: "Gruppo della Tersiva"}
+    why: "Aosta Valley, French: Pointe Tersive (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-7.IV-C.9":
+    name: "Émilius Group"
+    names: {en: "Émilius Group", it: "Gruppo dell'Emilius"}
+    why: "Aosta Valley, French: Mont Émilius (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-7.IV-C.10":
+    name: "Glacier–Avic Group"
+    names: {en: "Glacier–Avic Group", it: "Gruppo Glacier-Avic"}
+    why: "Aosta Valley, French: Mont Glacier, Mont Avic; no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-7.V-A.1":
+    name: "Chaîne Trélatête–Dômes de Miage"
+    names: {en: "Chaîne Trélatête–Dômes de Miage", fr: "Chaîne Trélatête–Dômes de Miage", it: "Catena Trélatête-Dômes de Miage"}
+    wikidata: Q3850975
+    why: "France (65%), local word for Catena. Linked to Italian Wikipedia's 'Massiccio di Trélatête', whose code is its one-group supergroup's (I/B-7.V-A), the same outline. Outline: 47% Haute-Savoie, 35% Aoste, 18% Savoie."
+  "I/B-7.V-B":
+    name: "Massif central du Mont-Blanc"
+    names: {en: "Massif central du Mont-Blanc", fr: "Massif central du Mont-Blanc", it: "Massiccio del Monte Bianco"}
+    why: "SOIUSA's 'Massiccio del Monte Bianco' would repeat the range above it (Mont Blanc Massif, whose item Q671343 Italian Wikipedia gives this code); the central massif, between Trélatête and Dolent–Argentière–Trient. Not linked (the item is the range's). Outline: 67% Haute-Savoie, 33% Aoste."
+  "I/B-7.V-B.2":
+    name: "Mont Blanc Group"
+    names: {en: "Mont Blanc Group", it: "Gruppo del Monte Bianco"}
+    why: "France and the Aosta Valley; the summit group (Mont Blanc, Mont Maudit, Mont Blanc du Tacul). No item of its own. Outline: 68% Haute-Savoie, 32% Aoste."
+  "I/B-7.V-B.3":
+    name: "Aiguilles de Chamonix"
+    names: {en: "Aiguilles de Chamonix", fr: "Aiguilles de Chamonix", it: "Catena delle Aiguilles de Chamonix"}
+    wikidata: Q2251618
+    why: "France; plural name, no 'Group'; French Wikipedia's article, Italian Wikipedia gives this code. Outline: 100% Haute-Savoie."
+  "I/B-7.V-B.4":
+    name: "Chaîne Rochefort–Grandes Jorasses–Leschaux"
+    names: {en: "Chaîne Rochefort–Grandes Jorasses–Leschaux", fr: "Chaîne Rochefort–Grandes Jorasses–Leschaux", it: "Catena Rochefort-Grandes Jorasses-Leschaux"}
+    wikidata: Q3663423
+    why: "Aosta Valley (71%), French; Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 71% Aoste, 29% Haute-Savoie."
+  "I/B-7.V-B.5":
+    name: "Chaîne de l'Aiguille Verte"
+    names: {en: "Chaîne de l'Aiguille Verte", fr: "Chaîne de l'Aiguille Verte", it: "Catena dell'Aiguille Verte"}
+    wikidata: Q3663445
+    why: "France (83%), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 83% Haute-Savoie, 16% Aoste, 1% Valais."
+  "I/B-7.V-C":
+    name: "Massif Dolent–Argentière–Trient"
+    names: {en: "Massif Dolent–Argentière–Trient", fr: "Massif Dolent–Argentière–Trient", it: "Massiccio Dolent-Argentière-Trient"}
+    wikidata: Q3850962
+    why: "Valais (French-speaking) and France; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 89% Valais, 11% Haute-Savoie."
+  "I/B-7.V-C.6":
+    name: "Chaîne Dolent–Tour Noir–Argentière"
+    names: {en: "Chaîne Dolent–Tour Noir–Argentière", fr: "Chaîne Dolent–Tour Noir–Argentière", it: "Catena Dolent-Tour Noir-Argentière"}
+    why: "Valais (French-speaking) and France; no item of its own. Outline: 75% Valais, 24% Haute-Savoie."
+  "I/B-7.V-C.7":
+    name: "Chaîne du Tour"
+    names: {en: "Chaîne du Tour", fr: "Chaîne du Tour", it: "Catena del Tour"}
+    why: "Valais (French-speaking) and France: Aiguille du Tour; no item of its own. Outline: 82% Valais, 18% Haute-Savoie."
+  "I/B-7.V-C.8":
+    name: "Massif du Trient"
+    names: {en: "Massif du Trient", fr: "Massif du Trient", it: "Massiccio del Trient"}
+    why: "Valais (French-speaking); no item of its own. Outline: 100% Valais."
+  "I/B-7.VI-A":
+    name: "Massif du Roignais"
+    names: {en: "Massif du Roignais", fr: "Massif du Roignais", it: "Massiccio del Roignais"}
+    why: "France; Italian Wikipedia's article has no item. Outline: 100% Savoie."
+  "I/B-7.VI-A.1":
+    name: "Aiguille du Grand Fond Group"
+    names: {en: "Aiguille du Grand Fond Group", it: "Gruppo dell'Aiguille du Grand Fond"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.VI-A.2":
+    name: "Roignais–Terrasse Group"
+    names: {en: "Roignais–Terrasse Group", it: "Gruppo Roignais-Terrasse"}
+    why: "France: Le Roignais, Pointe de la Terrasse; no item of its own. Outline: 100% Savoie."
+  "I/B-7.VI-A.3":
+    name: "Grand Mont Group"
+    names: {en: "Grand Mont Group", it: "Gruppo del Grand Mont"}
+    why: "France; no item of its own. Outline: 100% Savoie."
+  "I/B-7.VI-B":
+    name: "Chaîne Penaz–Joly"
+    names: {en: "Chaîne Penaz–Joly", fr: "Chaîne Penaz–Joly", it: "Catena Penaz-Joly"}
+    why: "France; Italian Wikipedia's article has no item. Outline: 58% Savoie, 42% Haute-Savoie."
+  "I/B-7.VI-B.4":
+    name: "Aiguille de la Penaz Group"
+    names: {en: "Aiguille de la Penaz Group", it: "Gruppo dell'Aiguille de la Penaz"}
+    why: "France; no item of its own. Outline: 79% Savoie, 21% Haute-Savoie."
+  "I/B-7.VI-B.5":
+    name: "Mont Joly Group"
+    names: {en: "Mont Joly Group", it: "Gruppo del Mont Joly"}
+    why: "France; no item of its own. Outline: 52% Savoie, 48% Haute-Savoie."
