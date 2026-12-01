@@ -16,6 +16,14 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - keys: [wikidata:Q15120, geonames:7626321, wikidata:Q633283]
+    why: >-
+      Lyskamm (4,527 m) and its East summit (Liskamm Oriental, 4,527 m), its highest top: one peak. Lyskamm's
+      GeoNames record lies 650 m south of the top, on the flank (Copernicus GLO-30: 4,213 m at the point; its stated
+      4,272 m fits that, not the summit); the East summit's point is on the top (4,461 m; Copernicus reads summits
+      above 4,000 m low). Drawn at the East summit (draw_at). Western Lyskamm (4,479 m), 1.4 km off, stays apart.
   # Europe, the Graian Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - keys: [wikidata:Q30453, geonames:3174839, wikidata:Q2403858]
@@ -25034,6 +25042,11 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - key: wikidata:Q633283
+    why: >-
+      Lyskamm, drawn on its top, the East summit (same_peak above).
   # Europe, the Graian Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - key: wikidata:Q2403858

@@ -605,3 +605,239 @@ names:
     name: "Mont Joly Group"
     names: {en: "Mont Joly Group", it: "Gruppo del Mont Joly"}
     why: "France; no item of its own. Outline: 52% Savoie, 48% Haute-Savoie."
+  "I/B-9.I-A":
+    name: "Chaîne Grande Rochère–Grand Golliat"
+    names: {en: "Chaîne Grande Rochère–Grand Golliat", fr: "Chaîne Grande Rochère–Grand Golliat", it: "Catena Grande Rochère-Grand Golliaz"}
+    wikidata: Q3663398
+    why: "Aosta Valley (76%), French (Grand Golliat: French Wikipedia; SOIUSA spells it Golliaz); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 76% Aoste, 24% Valais."
+  "I/B-9.I-A.1":
+    name: "Grand Golliat–Mont Ferret Group"
+    names: {en: "Grand Golliat–Mont Ferret Group", it: "Gruppo Grand Golliaz-Mont Ferret"}
+    why: "Valais (65%, draining to the Dranse, French-speaking) and the Aosta Valley, French; no item of its own. Outline: 65% Valais, 35% Aoste."
+  "I/B-9.I-A.2":
+    name: "Grande Rochère–Mont Fallère Group"
+    names: {en: "Grande Rochère–Mont Fallère Group", it: "Gruppo Grande Rochère-Monte Fallère"}
+    why: "Aosta Valley, French (Mont Fallère: French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-9.I-B":
+    name: "Chaîne Grand Combin–Mont Vélan"
+    names: {en: "Chaîne Grand Combin–Mont Vélan", fr: "Chaîne Grand Combin–Mont Vélan", it: "Catena Grand Combin-Monte Vélan"}
+    wikidata: Q3663396
+    why: "Valais (67%, draining to the Dranse, French-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 67% Valais, 33% Aoste."
+  "I/B-9.I-B.3":
+    name: "Mont Vélan–Tête de By Group"
+    names: {en: "Mont Vélan–Tête de By Group", it: "Gruppo Monte Velàn-Tête de By"}
+    why: "Aosta Valley (75%), French (Mont Vélan: French Wikipedia; Grande Tête de By: Wikidata); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 75% Aoste, 25% Valais."
+  "I/B-9.I-B.4":
+    name: "Grand Combin Group"
+    names: {en: "Grand Combin Group", it: "Gruppo del Grand Combin"}
+    wikidata: Q3777492
+    why: "Valais (draining to the Dranse, French-speaking); Italian Wikipedia's article on the unit (its SOIUSA code). Not the range above it (Grand Combin Alps, which GMBA links to the mountain's item). Outline: 100% Valais."
+  "I/B-9.I-C":
+    name: "Chaîne Gelé–Collon"
+    names: {en: "Chaîne Gelé–Collon", fr: "Chaîne Gelé–Collon", it: "Catena Gelé-Collon"}
+    wikidata: Q3663392
+    why: "Aosta Valley (82%), French (Mont Gelé, Mont Collon: French Wikipedia); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 82% Aoste, 18% Valais."
+  "I/B-9.I-C.5":
+    name: "Gelé–Morion Group"
+    names: {en: "Gelé–Morion Group", it: "Gruppo Gelé-Morion"}
+    why: "Aosta Valley (94%), French (Mont Gelé: French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 94% Aoste, 6% Valais."
+  "I/B-9.I-C.6":
+    name: "Becca Rayette Group"
+    names: {en: "Becca Rayette Group", it: "Gruppo della Becca Rayette"}
+    why: "Aosta Valley (89%); Becca Rayette has no French form in any source. No item of its own. Outline: 89% Aoste, 11% Valais."
+  "I/B-9.I-C.7":
+    name: "Chaîne Blanchen–Collon"
+    names: {en: "Chaîne Blanchen–Collon", fr: "Chaîne Blanchen–Collon", it: "Catena Blanchen-Collon"}
+    why: "Aosta Valley (65%), French (Mont Collon: French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 65% Aoste, 35% Valais."
+  "I/B-9.I-D":
+    name: "Chaîne Arolla–Cheilon–Pleureur"
+    names: {en: "Chaîne Arolla–Cheilon–Pleureur", fr: "Chaîne Arolla–Cheilon–Pleureur", it: "Catena Arolla-Cheilon-Pleureur"}
+    wikidata: Q3663365
+    why: "Valais (draining to the Dranse and the Borgne, French-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Valais."
+  "I/B-9.I-D.8":
+    name: "Arolla–Cheilon–Ruinette Group"
+    names: {en: "Arolla–Cheilon–Ruinette Group", it: "Gruppo Arolla-Cheilon-Ruinette"}
+    why: "Valais (draining to the Dranse and the Borgne, French-speaking): Pigne d'Arolla, Mont Blanc de Cheilon, La Ruinette; no item of its own. Outline: 100% Valais."
+  "I/B-9.I-D.9":
+    name: "Pleureur Group"
+    names: {en: "Pleureur Group", it: "Gruppo del Mont Pleureur"}
+    why: "Valais (French-speaking): Le Pleureur (French Wikipedia); no item of its own. Outline: 100% Valais."
+  "I/B-9.I-D.10":
+    name: "Chaîne des Aiguilles Rouges d'Arolla"
+    names: {en: "Chaîne des Aiguilles Rouges d'Arolla", fr: "Chaîne des Aiguilles Rouges d'Arolla", it: "Catena delle Aiguilles Rouges d'Arolla"}
+    why: "Valais (draining to the Borgne, French-speaking), local word for Catena; not linked: the item Q404739 is the peak. Outline: 100% Valais."
+  "I/B-9.II-A":
+    name: "Chaîne Bouquetins–Matterhorn"
+    names: {en: "Chaîne Bouquetins–Matterhorn", fr: "Chaîne Bouquetins–Cervin", it: "Catena Bouquetins-Cervino"}
+    wikidata: Q3663370
+    why: "Valais (57%; of its Swiss catchment 38 parts drain to the Borgne, French-speaking, 25 to the Vispa, German-speaking) and the French-named Valtournenche, French, but the Matterhorn under its English name (the owner's choice of 2026-12-01: an English name in common use wins inside a unit's name too; French Cervin); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 57% Valais, 43% Aoste."
+  "I/B-9.II-A.1":
+    name: "Bouquetins–Mont Brulé Group"
+    names: {en: "Bouquetins–Mont Brulé Group", it: "Gruppo Bouquetins-Mont Brulé"}
+    why: "Valais (72%, draining to the Borgne, French-speaking); no item of its own. Outline: 72% Valais, 28% Aoste."
+  "I/B-9.II-A.2":
+    name: "Dent d'Hérens–Matterhorn Group"
+    names: {en: "Dent d'Hérens–Matterhorn Group", fr: "Groupe Dent d'Hérens–Cervin", it: "Gruppo Dents d'Hérens-Cervino"}
+    why: "Aosta Valley (53%), French (Dent d'Hérens: French Wikipedia), but the Matterhorn under its English name (the owner's choice of 2026-12-01; French Cervin; SOIUSA writes 'Dents d'Hérens'). No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 53% Aoste, 47% Valais."
+  "I/B-9.II-B":
+    name: "Chaîne Luseney–Cian"
+    names: {en: "Chaîne Luseney–Cian", fr: "Chaîne Luseney–Cian", it: "Catena Luseney-Cian"}
+    wikidata: Q3663407
+    why: "Aosta Valley, French-named valleys (Valpelline, Saint-Barthélemy); Becca de Luseney and Punta Cian have no French Wikipedia article; Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-9.II-B.3":
+    name: "Cian–Redessau–Cima Bianca Group"
+    names: {en: "Cian–Redessau–Cima Bianca Group", it: "Gruppo Cian-Redessau-Cima Bianca"}
+    why: "Aosta Valley; no French form of these peaks in any source. No item of its own. Outline: 100% Aoste."
+  "I/B-9.II-B.4":
+    name: "Luseney–Faroma Group"
+    names: {en: "Luseney–Faroma Group", it: "Gruppo Luseney-Faroma"}
+    why: "Aosta Valley; no French form of these peaks in any source. No item of its own. Outline: 100% Aoste."
+  "I/B-9.II-C":
+    name: "Chaîne Dent Blanche–Grand Cornier"
+    names: {en: "Chaîne Dent Blanche–Grand Cornier", fr: "Chaîne Dent Blanche–Grand Cornier", it: "Catena Dent Blanche-Grand Cornier"}
+    wikidata: Q3663387
+    why: "Valais (draining 89% to the Borgne and the Navisence, French-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Valais."
+  "I/B-9.II-C.5":
+    name: "Dent Blanche Group"
+    names: {en: "Dent Blanche Group", it: "Gruppo della Dent Blanche"}
+    why: "Valais; Dent Blanche is its name in every language. No item of its own. Outline: 100% Valais."
+  "I/B-9.II-C.6":
+    name: "Grand Cornier Group"
+    names: {en: "Grand Cornier Group", it: "Gruppo del Grand Cornier"}
+    why: "Valais (draining to the Borgne and the Navisence, French-speaking); no item of its own. Outline: 100% Valais."
+  "I/B-9.II-D":
+    name: "Weisshorn-Zinalrothorn-Kette"
+    names: {en: "Weisshorn-Zinalrothorn-Kette", de: "Weisshorn-Zinalrothorn-Kette", it: "Catena Weisshorn-Zinalrothorn"}
+    wikidata: Q2817491
+    why: "Valais (draining 72% to the Vispa and the Turtmänna, German-speaking, 28% to the Navisence, French), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code) (German Wikipedia: Weisshorngruppe). Outline: 100% Valais."
+  "I/B-9.II-D.7":
+    name: "Gabelhörner–Zinalrothorn Group"
+    names: {en: "Gabelhörner–Zinalrothorn Group", it: "Gruppo Galbelhörner-Zinalrothorn"}
+    why: "Valais (draining 65% to the Vispa, German-speaking; SOIUSA spells it Galbelhörner); no item of its own. Outline: 100% Valais."
+  "I/B-9.II-D.8":
+    name: "Weisshorn Group"
+    names: {en: "Weisshorn Group", it: "Gruppo del Weisshorn"}
+    why: "Valais (draining 69% to the Vispa and the Turtmänna, German-speaking); no item of its own. Outline: 100% Valais."
+  "I/B-9.II-D.9":
+    name: "Diablons Group"
+    names: {en: "Diablons Group", it: "Gruppo dei Diablons"}
+    why: "Valais, on the language border (draining 53% to the Navisence, French-speaking, 47% to the Turtmänna, German): Les Diablons (French Wikipedia). No item of its own. Outline: 100% Valais."
+  "I/B-9.II-D.10":
+    name: "Barrhörner–Augstbordhorn Group"
+    names: {en: "Barrhörner–Augstbordhorn Group", it: "Gruppo Barrhörner-Augstbordhorn"}
+    why: "Valais (draining to the Vispa and the Turtmänna, German-speaking); no item of its own. Outline: 100% Valais."
+  "I/B-9.III-A":
+    name: "Monte Rosa Massif"
+    names: {en: "Monte Rosa Massif", it: "Gruppo del Monte Rosa i.s.a."}
+    wikidata: Q14668
+    why: "Monte Rosa in its wide sense (SOIUSA 'i.s.a.'), English Wikipedia's 'Monte Rosa' massif; Italian Wikipedia's 'Gruppo del Monte Rosa' redirects to it. Linked to that item; GMBA's range above (Monte Rosa Alps) has no item. Outline: 46% Valais, 30% Aoste, 12% Vercelli, 11% Verbano-Cusio-Ossola."
+  "I/B-9.III-A.1":
+    name: "Catena Breithorn–Lyskamm"
+    names: {en: "Catena Breithorn–Lyskamm", it: "Catena Breithorn-Lyskamm"}
+    wikidata: Q3663369
+    why: "Aosta Valley (62%, Walser German valleys: Italian, the owner's choice of 2026-12-01), SOIUSA's Italian name; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 62% Aoste, 38% Valais."
+  "I/B-9.III-A.2":
+    name: "Punta Dufour–Punta Gnifetti Group"
+    names: {en: "Punta Dufour–Punta Gnifetti Group", it: "Gruppo del Monte Rosa p.d."}
+    why: "SOIUSA's 'Monte Rosa p.d.' (proper) would repeat its parent (Monte Rosa Massif); named after its highest summit and the summit of the Capanna Margherita, in Italian (Vercelli 40%, the largest share; Walser German valleys: Italian). No item of its own. Outline: 40% Vercelli, 24% Valais, 19% Verbano-Cusio-Ossola, 18% Aoste."
+  "I/B-9.III-A.3":
+    name: "Cima di Jazzi Group"
+    names: {en: "Cima di Jazzi Group", it: "Gruppo della Cima di Jazzi"}
+    why: "Valais (81%, draining to the Vispa, German-speaking); Cima di Jazzi is its name in German too. No item of its own. Outline: 81% Valais, 19% Verbano-Cusio-Ossola."
+  "I/B-9.III-B":
+    name: "Contrafforti valdostani del Monte Rosa"
+    names: {en: "Contrafforti valdostani del Monte Rosa", it: "Contrafforti valdostani del Monte Rosa"}
+    wikidata: Q3689092
+    why: "Aosta Valley: the French-named Ayas valley and Walser Gressoney (Italian, the owner's choice), SOIUSA's Italian name; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Aoste."
+  "I/B-9.III-B.4":
+    name: "Chaînon Tournalin–Zerbion"
+    names: {en: "Chaînon Tournalin–Zerbion", fr: "Chaînon Tournalin–Zerbion", it: "Costiera Tournalin-Zerbion"}
+    why: "Aosta Valley, French-named Valtournenche and Ayas: Costiera as 'chaînon'; Grand Tournalin, Mont Zerbion (French Wikipedia: Mont Dzerbion). No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+  "I/B-9.III-B.5":
+    name: "Costiera Testa Grigia–Frudiera"
+    names: {en: "Costiera Testa Grigia–Frudiera", it: "Costiera Testa Grigia-Frudiera"}
+    why: "Aosta Valley, Walser Gressoney (Italian, the owner's choice of 2026-12-01); SOIUSA's Italian name. No item of its own. Outline: 100% Aoste."
+  "I/B-9.III-C":
+    name: "Contrafforti valsesiani del Monte Rosa"
+    names: {en: "Contrafforti valsesiani del Monte Rosa", it: "Contrafforti valsesiani del Monte Rosa"}
+    wikidata: Q3689093
+    why: "Piedmont (Vercelli 55%); SOIUSA's Italian name; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 55% Vercelli, 39% Verbano-Cusio-Ossola, 5% Aoste."
+  "I/B-9.III-C.6":
+    name: "Costiera del Corno Bianco"
+    names: {en: "Costiera del Corno Bianco", it: "Costiera del Corno Bianco"}
+    why: "Piedmont (Vercelli 78%); SOIUSA's Italian name. No item of its own. Outline: 78% Vercelli, 22% Aoste."
+  "I/B-9.III-C.7":
+    name: "Costiera Punta Grober–Tagliaferro–Montevecchio"
+    names: {en: "Costiera Punta Grober–Tagliaferro–Montevecchio", it: "Costiera Punta Grober-Tagliaferro-Montevecchio"}
+    why: "Piedmont; SOIUSA's Italian name. No item of its own. Outline: 52% Verbano-Cusio-Ossola, 48% Vercelli."
+  "I/B-9.IV-A":
+    name: "Biellese Alps"
+    names: {en: "Biellese Alps", it: "Alpi Biellesi"}
+    wikidata: Q56890
+    why: "English Wikipedia's name; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 61% Biella, 21% Vercelli, 9% Turin, 8% Aoste."
+  "I/B-9.IV-A.1":
+    name: "Catena Tre Vescovi–Mars"
+    names: {en: "Catena Tre Vescovi–Mars", it: "Catena Tre Vescovi - Mars"}
+    wikidata: Q3663430
+    why: "Piedmont (Biella 60%); SOIUSA's Italian name. Linked: Italian Wikipedia's article of this name, though it gives its parent's code (I/B-9.IV-A). Outline: 60% Biella, 22% Turin, 18% Aoste."
+  "I/B-9.IV-A.2":
+    name: "Catena Monte Bo–Barone"
+    names: {en: "Catena Monte Bo–Barone", it: "Catena Monte Bo - Barone"}
+    wikidata: Q3663413
+    why: "Piedmont (Biella 62%); SOIUSA's Italian name; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 62% Biella, 37% Vercelli."
+  "I/B-9.IV-B":
+    name: "Alpi Cusiane"
+    names: {en: "Alpi Cusiane", it: "Alpi Cusiane"}
+    wikidata: Q521731
+    why: "English Wikipedia's name (its article is 'Alpi Cusiane'); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 39% Novara, 33% Verbano-Cusio-Ossola, 28% Vercelli."
+  "I/B-9.IV-B.3":
+    name: "Costiera Capio–Massa del Turlo"
+    names: {en: "Costiera Capio–Massa del Turlo", it: "Costiera Capio-Massa del Turlo"}
+    why: "Piedmont; SOIUSA's Italian name. No item of its own. Outline: 45% Vercelli, 30% Novara, 26% Verbano-Cusio-Ossola."
+  "I/B-9.IV-B.4":
+    name: "Massiccio del Mottarone"
+    names: {en: "Massiccio del Mottarone", it: "Massiccio del Mottarone"}
+    why: "Piedmont; SOIUSA's Italian name (Massiccio, in Italy). Not linked: the item Q926621 is the peak. Outline: 55% Novara, 45% Verbano-Cusio-Ossola."
+  "I/B-9.V-A":
+    name: "Mischabel"
+    names: {en: "Mischabel", it: "Catena dei Mischabel i.s.a."}
+    wikidata: Q592088
+    why: "English Wikipedia's name (SOIUSA 'i.s.a.', the wide sense); Italian Wikipedia's article on the unit (its SOIUSA code). Not the item GMBA's range above it uses (Q1455038). Outline: 100% Valais."
+  "I/B-9.V-A.1":
+    name: "Strahlhorn-Massiv"
+    names: {en: "Strahlhorn-Massiv", de: "Strahlhorn-Massiv", it: "Massiccio dello Strahlhorn"}
+    why: "Valais (German-speaking), local word for Massiccio; no item of its own. Outline: 100% Valais."
+  "I/B-9.V-A.2":
+    name: "Dom-Täschhorn-Kette"
+    names: {en: "Dom-Täschhorn-Kette", de: "Dom-Täschhorn-Kette", it: "Catena dei Mischabel p.d."}
+    why: "SOIUSA's 'Mischabel p.d.' would repeat its parent (Mischabel); named after its two highest peaks, Valais (German-speaking), local word for Catena. No item of its own. Outline: 100% Valais."
+  "I/B-9.V-A.3":
+    name: "Balfrin–Gabelhorn Group"
+    names: {en: "Balfrin–Gabelhorn Group", it: "Gruppo del Balfrin-Gabelhorn"}
+    why: "Valais (German-speaking); no item of its own. Outline: 100% Valais."
+  "I/B-9.V-B":
+    name: "Catena dell'Andolla"
+    names: {en: "Catena dell'Andolla", it: "Catena dell'Andolla"}
+    wikidata: Q3663448
+    why: "Piedmont (Verbano-Cusio-Ossola 87%); SOIUSA's Italian name; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 87% Verbano-Cusio-Ossola, 13% Valais."
+  "I/B-9.V-B.4":
+    name: "Antigine–Bottarello–Andolla Group"
+    names: {en: "Antigine–Bottarello–Andolla Group", it: "Gruppo Antigine-Bottarello-Andolla"}
+    why: "Piedmont (79%); no item of its own. Outline: 79% Verbano-Cusio-Ossola, 21% Valais."
+  "I/B-9.V-B.5":
+    name: "Straciugo–Montalto Group"
+    names: {en: "Straciugo–Montalto Group", it: "Gruppo Straciugo-Montalto"}
+    why: "Piedmont (96%); no item of its own. Outline: 96% Verbano-Cusio-Ossola, 4% Valais."
+  "I/B-9.V-C":
+    name: "Weissmieskette"
+    names: {en: "Weissmieskette", de: "Weissmieskette", it: "Catena del Weissmies"}
+    wikidata: Q155393
+    why: "Valais (German-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code) (German Wikipedia: Weissmiesgruppe). Outline: 100% Valais."
+  "I/B-9.V-C.6":
+    name: "Weissmies–Lagginhorn Group"
+    names: {en: "Weissmies–Lagginhorn Group", it: "Gruppo del Weissmies"}
+    why: "'Weissmies Group' would repeat its parent (Weissmieskette); named after its two highest peaks. Valais (German-speaking). No item of its own. Outline: 99% Valais."
+  "I/B-9.V-C.7":
+    name: "Gamserberge"
+    names: {en: "Gamserberge", de: "Gamserberge", it: "Gamserberge"}
+    why: "Valais (German-speaking); SOIUSA's own German name. No item of its own. Outline: 100% Valais."
