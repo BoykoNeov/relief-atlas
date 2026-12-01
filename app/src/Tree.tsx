@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ancestry, displayName, riverAncestry, terrainAncestry, type Region } from "./data";
+import { drawable, maxDepth, rangesToDepth } from "./shown";
 
 interface Props {
   region: Region;
@@ -12,6 +13,9 @@ interface Props {
   onFocus: (id: string) => void;
   onColour: (on: boolean) => void;
   onZoom: (on: boolean) => void;
+  /** Ranges ticked to stay on the map, coloured and named, at any levels (app/src/shown.ts). */
+  shown: ReadonlySet<string>;
+  onShown: (ids: Set<string>) => void;
   /** The continent switch, shown above everything else. */
   regionSwitch: ReactNode;
 }
@@ -19,8 +23,30 @@ interface Props {
 /** Every range in the region as an indented, foldable list; below it every river, with the drawn
  * rivers that flow into it nested underneath; then plains, plateaus and deserts, with the ones
  * inside the Sahara nested under it. */
-export function Tree({ region, current, selected, colour, zoom, onPick, onFocus, onColour, onZoom, regionSwitch }: Props) {
+export function Tree({ region, current, selected, colour, zoom, onPick, onFocus, onColour, onZoom, shown, onShown, regionSwitch }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
+  // "Show every range down to level N": one button per level of the list below its top entry.
+  const levels = useMemo(() => {
+    const deepest = maxDepth(region);
+    return Array.from({ length: deepest }, (_, i) => rangesToDepth(region, i + 1));
+  }, [region]);
+  const sameAs = (ids: string[]) => ids.length === shown.size && ids.every((id) => shown.has(id));
+  const tick = (id: string, on: boolean) => {
+    const next = new Set(shown);
+    if (on) next.add(id);
+    else next.delete(id);
+    onShown(next);
+  };
+  // A range's sub-ranges on the map: all of them shown, else none of them after a click.
+  const subRanges = (id: string) => (region.byId.get(id)?.children ?? []).filter((c) => drawable(region, c));
+  const allShown = (ids: string[]) => ids.length > 0 && ids.every((c) => shown.has(c));
+  const toggleSubRanges = (id: string) => {
+    const ids = subRanges(id);
+    const next = new Set(shown);
+    if (allShown(ids)) ids.forEach((c) => next.delete(c));
+    else ids.forEach((c) => next.add(c));
+    onShown(next);
+  };
   const list = useRef<HTMLUListElement>(null);
 
   // Unfold the path to the selected range, and the range itself, whether it was picked here or on the map;
@@ -58,22 +84,39 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onFocus,
     const f = region.byId.get(id);
     if (!f?.in_region) return null;
     const isOpen = open.has(id);
-    const onMap = colour && f.parent === current;
+    const ticked = shown.has(id);
+    const onMap = ticked || (colour && f.parent === current);
+    const name = displayName(f);
+    const subs = f.children.length > 0 ? subRanges(id) : [];
+    const subsOn = allShown(subs);
     return (
       <li key={id}>
         <div className={id === selected ? "row selected" : "row"}>
           {f.children.length > 0 ? (
             <button className="fold" onClick={() => toggle(id)} aria-expanded={isOpen}
-              aria-label={`${isOpen ? "Collapse" : "Expand"} ${displayName(f)}`}>
+              aria-label={`${isOpen ? "Collapse" : "Expand"} ${name}`}>
               {isOpen ? "▾" : "▸"}
             </button>
           ) : (
             <span className="fold" />
           )}
+          {drawable(region, id) ? (
+            <input type="checkbox" className="show" checked={ticked} onChange={(e) => tick(id, e.target.checked)}
+              title="Keep on the map, coloured and named" aria-label={`Keep ${name} on the map`} />
+          ) : (
+            <span className="show" />
+          )}
           <button className="name" onClick={() => onPick(id)} onDoubleClick={() => onFocus(id)}>
             {onMap && <span className="swatch" style={{ background: f.display?.fill }} />}
-            {displayName(f)}
+            {name}
           </button>
+          {subs.length > 0 && (
+            <button className={subsOn ? "subs on" : "subs"} onClick={() => toggleSubRanges(id)}
+              title={subsOn ? "Take its sub-ranges off the map" : "Keep all its sub-ranges on the map"}
+              aria-pressed={subsOn} aria-label={`Keep the sub-ranges of ${name} on the map`}>
+              ▦
+            </button>
+          )}
         </div>
         {isOpen && f.children.length > 0 && <ul>{f.children.map(node)}</ul>}
       </li>
@@ -152,6 +195,22 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onFocus,
         <input type="checkbox" checked={colour} onChange={(e) => onColour(e.target.checked)} />
         Colour and label subdivisions
       </label>
+      {levels.length > 0 && (
+        <div className="levels" role="group" aria-label="Keep every range down to a level on the map">
+          <span className="levels-label">Show to level</span>
+          {levels.map((ids, i) => (
+            <button key={i} className={shown.size > 0 && sameAs(ids) ? "level on" : "level"} onClick={() => onShown(new Set(ids))}
+              title={`Every range down to level ${i + 1} of the list (${ids.length.toLocaleString("en-GB")} ranges), coloured and named`}>
+              {i + 1}
+            </button>
+          ))}
+          <button className="level clear" onClick={() => onShown(new Set())} disabled={shown.size === 0}
+            title="Take every ticked range off the map">
+            Clear
+          </button>
+          {shown.size > 0 && <span className="levels-count">{shown.size.toLocaleString("en-GB")} shown</span>}
+        </div>
+      )}
       <ul ref={list}>
         {node(region.index.root)}
         <li className="group">

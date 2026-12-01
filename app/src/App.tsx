@@ -6,8 +6,12 @@ import { Panel } from "./Panel";
 import { QuizPanel, QuizSide } from "./QuizPanel";
 import { storedKind, storeKind, storedScope, storeScope, useQuiz, type QuizKind, type QuizScope } from "./quiz";
 import { Tree } from "./Tree";
+import { storedShown, storeShown } from "./shown";
 
 type Mode = "explore" | "quiz";
+
+// Quiz mode shows none of the ranges ticked in Explore: their names and colours could give answers away.
+const NONE: ReadonlySet<string> = new Set();
 
 const ZOOM_KEY = "relief-atlas.zoom";
 
@@ -37,6 +41,8 @@ export function App() {
   const [colour, setColour] = useState(true);
   const [zoom, setZoom] = useState(storedZoom); // move the map to each newly picked feature
   const [focus, setFocus] = useState<FocusRequest | null>(null); // a list row double-clicked
+  // Ranges ticked to stay on the map, coloured and named, at any levels (app/src/shown.ts).
+  const [shown, setShown] = useState<Set<string>>(() => new Set());
   // Quiz mode (ADR 0017): the set is the sub-ranges of one range, at first the one being explored.
   const [mode, setMode] = useState<Mode>("explore");
   const [quizSet, setQuizSet] = useState("");
@@ -57,6 +63,7 @@ export function App() {
         setRegion(r);
         setCurrent(r.index.root);
         setSelected(r.index.root);
+        setShown(storedShown(r));
       })
       .catch((e: Error) => !cancelled && setError(e.message));
     return () => {
@@ -79,6 +86,11 @@ export function App() {
     storeScope(scope);
     setQuizScope(scope); // a new round starts (useQuiz)
   }, []);
+
+  const changeShown = useCallback((ids: Set<string>) => {
+    if (region) storeShown(region, ids);
+    setShown(ids);
+  }, [region]);
 
   const switchZoom = useCallback((on: boolean) => {
     storeZoom(on);
@@ -149,7 +161,7 @@ export function App() {
     return (
       <div className="app">
         <QuizSide region={region} setId={quizSet} kind={quizKind} scope={quizScope} onSet={setQuizSet} onScope={switchScope} top={top} />
-        <MapView region={region} current={quizSet} selected={quizSet} colour={false} zoom={zoom} onPick={quiz.click}
+        <MapView region={region} current={quizSet} selected={quizSet} colour={false} shown={NONE} zoom={zoom} onPick={quiz.click}
           quiz={{ right: a ? quiz.target : null, wrong, ask }} />
         <QuizPanel region={region} quiz={quiz} onKind={switchKind} onScope={switchScope} onExit={() => switchMode("explore")} />
       </div>
@@ -158,8 +170,8 @@ export function App() {
   return (
     <div className="app">
       <Tree key={regionId} region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
-        onFocus={focusOn} onColour={setColour} onZoom={switchZoom} regionSwitch={top} />
-      <MapView region={region} current={current} selected={selected} colour={colour} zoom={zoom} focus={focus}
+        onFocus={focusOn} onColour={setColour} onZoom={switchZoom} shown={shown} onShown={changeShown} regionSwitch={top} />
+      <MapView region={region} current={current} selected={selected} colour={colour} shown={shown} zoom={zoom} focus={focus}
         onPick={pick} quiz={null} />
       <Panel region={region} selected={selected} onPick={pick} />
     </div>

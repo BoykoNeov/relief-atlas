@@ -156,6 +156,8 @@ interface Props {
   current: string; // feature whose children are drawn and clickable
   selected: string; // feature shown in the panel
   colour: boolean; // colour and label the drawn sub-ranges
+  /** Ranges ticked to stay on the map, coloured and named, beside the current level (app/src/shown.ts). */
+  shown: ReadonlySet<string>;
   zoom: boolean; // frame each newly picked feature; off leaves the view where the user put it
   /** A feature to frame and centre now, whatever `zoom` says (a row of the list double-clicked); a
    * new object for each request, so the same feature can be asked for again. */
@@ -181,6 +183,10 @@ export interface QuizMarks {
 }
 
 const idIn = (ids: string[]): FilterSpecification => ["in", ["get", "id"], ["literal", ids]];
+/** Features among `ids`, for long lists (every range on a map can be ticked, 3,081 in Europe): MapLibre
+ * looks a `match` label up by key, where `in` scans the list for each feature. */
+const idMatch = (ids: string[]): ExpressionSpecification =>
+  ids.length ? ["match", ["get", "id"], ids, true, false] : ["in", ["get", "id"], ["literal", []]];
 /** Outlines among `ids` not cut at the 180th meridian (Region.rangeEdges strokes those). */
 const uncut = (ids: string[]): FilterSpecification =>
   ["all", ["in", ["get", "id"], ["literal", ids]], ["!=", ["get", "cut"], true]];
@@ -264,6 +270,26 @@ function style(region: Region): StyleSpecification {
       // A range whose SOIUSA groups are drawn (ADR 0018): its own edge, thin and dashed over them, as the
       // groups can reach beyond it and need not fill it.
       { id: "parent-edge", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.2, "line-dasharray": [3, 2] } },
+      // Ranges ticked to stay on the map (app/src/shown.ts), other than the current level's, which the
+      // layers above draw: deeper ranges over their parents where both are ticked.
+      {
+        id: "shown-fill",
+        type: "fill",
+        source: "ranges",
+        filter: idIn([]),
+        layout: { "fill-sort-key": ["get", "level"] },
+        paint: { "fill-color": ["get", "fill"], "fill-opacity": FILL_OPACITY, "fill-antialias": false },
+      },
+      { id: "shown-hit", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": OUTLINE, "fill-opacity": 0 } },
+      {
+        id: "shown-line",
+        type: "line",
+        source: "ranges",
+        filter: idIn([]),
+        layout: { "line-sort-key": ["get", "level"] },
+        paint: { "line-color": OUTLINE, "line-width": 1.1 },
+      },
+      { id: "shown-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 1.1 } },
       { id: "selected-line", type: "line", source: "ranges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
       { id: "selected-cut-line", type: "line", source: "range-edges", filter: idIn([]), paint: { "line-color": OUTLINE, "line-width": 2.2 } },
       { id: "quiz-wrong-fill", type: "fill", source: "ranges", filter: idIn([]), paint: { "fill-color": QUIZ_WRONG, "fill-opacity": 0.3, "fill-antialias": false } },
@@ -531,12 +557,19 @@ const loadMeasureFont = () =>
     .load().then((f) => document.fonts.add(f)));
 let measureCanvas: CanvasRenderingContext2D | null = null;
 
+const widths = new Map<string, number>(); // by size and name: thousands of ranges can be named at once
+
 /** Width in px of a range name as drawn: capitals, `size` px, letter spacing 0.3 em (RANGE_TEXT). */
 function nameWidth(name: string, size: number): number {
+  const key = `${size} ${name}`;
+  const known = widths.get(key);
+  if (known !== undefined) return known;
   const g = (measureCanvas ??= document.createElement("canvas").getContext("2d")!);
   g.font = `${size}px "${MEASURE_FONT}"`;
   const text = name.toUpperCase();
-  return g.measureText(text).width + 0.3 * size * text.length;
+  const width = g.measureText(text).width + 0.3 * size * text.length;
+  widths.set(key, width);
+  return width;
 }
 
 /** Web Mercator position of a point, the world being 1 wide; x goes on past 1 east of 180 (Asia). */
@@ -815,7 +848,7 @@ function frameFeature(map: MapLibre, region: Region, fits: Map<string, GlobeFit>
   if (region.riverById.has(id) || region.byId.has(id)) frame(map, region, fits, id, shift);
 }
 
-export function MapView({ region, current, selected, colour, zoom, focus = null, onPick, quiz }: Props) {
+export function MapView({ region, current, selected, colour, shown, zoom, focus = null, onPick, quiz }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibre | null>(null);
   const pick = useRef(onPick);
@@ -925,8 +958,16 @@ export function MapView({ region, current, selected, colour, zoom, focus = null,
       if (peak) return { kind: "peak" as const, f: peak };
       const name = map.queryRenderedFeatures(around(e, LABEL_HIT), { layers: PICKED_NAMES })[0];
       if (name) return { kind: "name" as const, f: name };
-      const under = map.queryRenderedFeatures(e.point, { layers: ["rivers-hit", "ranges-hit", "terrain-hit"] })[0];
-      return under && { kind: under.layer.id, f: under };
+      // A river first; else the deepest range drawn here (a ticked sub-range over its parent), else a plain.
+      const under = map.queryRenderedFeatures(e.point, { layers: ["rivers-hit", "ranges-hit", "shown-hit", "terrain-hit"] });
+      if (under[0]?.layer.id === "rivers-hit") return { kind: "rivers-hit", f: under[0] };
+      const level = (f: (typeof under)[number]) => Number(f.properties?.level ?? 0);
+      const range = under
+        .filter((f) => f.layer.id !== "terrain-hit")
+        .reduce<(typeof under)[number] | undefined>((best, f) => (!best || level(f) > level(best) ? f : best), undefined);
+      if (range) return { kind: "ranges-hit", f: range };
+      const plain = under.find((f) => f.layer.id === "terrain-hit");
+      return plain && { kind: plain.layer.id, f: plain };
     };
     // In quiz mode only a drawn range counts: no names are shown, and a river must not take the click.
     const quizAt = (e: MapLayerMouseEvent) => {
@@ -976,27 +1017,37 @@ export function MapView({ region, current, selected, colour, zoom, focus = null,
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const shown = region.byId.get(current)?.children ?? [];
+    const level = region.byId.get(current)?.children ?? [];
     const leaf = selected !== current && region.byId.has(selected) ? [selected] : [];
     map.setFilter("river-selected", idIn(region.riverById.has(selected) ? [selected] : []));
     const terrain = region.terrainById.get(selected);
     const outlined = terrain?.outline && !terrain.background ? [selected] : [];
     map.setFilter("terrain-selected-fill", idIn(outlined));
     map.setFilter("terrain-selected-edge", idIn(outlined));
-    map.setFilter("ranges-hit", idIn(shown));
-    map.setFilter("ranges-line", uncut(shown));
-    map.setFilter("ranges-cut-line", idIn(shown));
+    map.setFilter("ranges-hit", idIn(level));
+    map.setFilter("ranges-line", uncut(level));
+    map.setFilter("ranges-cut-line", idIn(level));
     map.setFilter("parent-edge", idIn(hasSoiusaChildren(region, region.byId.get(current)) ? [current] : []));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
     map.setFilter("selected-line", uncut(leaf));
     map.setFilter("selected-cut-line", idIn(leaf));
-    map.setFilter("ranges-fill", idIn(colour || quizOn ? shown : []));
+    map.setFilter("ranges-fill", idIn(colour || quizOn ? level : []));
     const opacity: ExpressionSpecification | number = quizOn ? QUIZ_FILL : leaf.length
       ? ["case", ["==", ["get", "id"], selected], FILL_SELECTED, FILL_FADED]
       : FILL_OPACITY;
     map.setPaintProperty("ranges-fill", "fill-opacity", opacity);
     map.setPaintProperty("ranges-fill", "fill-color", quizOn ? QUIZ_TINT : ["get", "fill"]);
-  }, [ready, region, current, selected, colour, quizOn]);
+    // Ticked ranges: all of them clickable, and those the current level does not colour drawn here.
+    const coloured = new Set(colour ? level : []);
+    const extra = [...shown].filter((id) => !coloured.has(id));
+    map.setFilter("shown-hit", idMatch([...shown]));
+    map.setFilter("shown-fill", idMatch(extra));
+    map.setFilter("shown-line", ["all", idMatch(extra), ["!=", ["get", "cut"], true]]);
+    map.setFilter("shown-cut-line", idMatch(extra));
+    map.setPaintProperty("shown-fill", "fill-opacity", leaf.length && shown.has(selected)
+      ? ["case", ["==", ["get", "id"], selected], FILL_SELECTED, FILL_FADED]
+      : FILL_OPACITY);
+  }, [ready, region, current, selected, colour, quizOn, shown]);
 
   // Quiz mode: names hidden, and the answered question's ranges outlined.
   useEffect(() => {
@@ -1068,7 +1119,9 @@ export function MapView({ region, current, selected, colour, zoom, focus = null,
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const ranges = (colour ? region.byId.get(current)?.children ?? [] : []).flatMap((id) => {
+    // The current level's sub-ranges while coloured, and every ticked range (app/src/shown.ts).
+    const named = new Set([...(colour ? region.byId.get(current)?.children ?? [] : []), ...shown]);
+    const ranges = [...named].flatMap((id) => {
       const f = region.byId.get(id);
       const at = f?.display?.label;
       if (!f || !at) return [];
@@ -1091,7 +1144,7 @@ export function MapView({ region, current, selected, colour, zoom, focus = null,
     (map.getSource("selected-label") as GeoJSONSource).setData(flat(chosen));
     (map.getSource("selected-line-label") as GeoJSONSource).setData(along(chosen));
     map.setFilter("terrain-labels", terrainLabelsAt(zoomStep, selected));
-  }, [ready, region, current, selected, colour, zoomStep, measured, crowded]);
+  }, [ready, region, current, selected, colour, shown, zoomStep, measured, crowded]);
 
   // A name along a line cannot move a line down or up: MapLibre hides it where another name is (and
   // even the selected name, which may overlap others, where its line bends too sharply for it). Once

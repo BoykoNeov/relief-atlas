@@ -614,3 +614,86 @@ h2 {
   margin: 2px 4px 8px;
   font-size: 12px;
 }
+
+/* Ranges ticked to stay on the map, coloured and named (app/src/shown.ts). */
+.tree .show {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin: 0 6px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.tree span.show {
+  cursor: default;
+}
+
+/* A range's "all its sub-ranges" button: seen on hover, or while all of them are shown. */
+.tree .subs {
+  flex: none;
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  visibility: hidden;
+}
+
+.tree .row:hover .subs,
+.tree .subs:focus-visible,
+.tree .subs.on {
+  visibility: visible;
+}
+
+.tree .subs.on {
+  color: var(--accent);
+}
+
+.tree .subs:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: -4px 4px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.levels-label {
+  margin-right: 2px;
+}
+
+.tree .level {
+  min-width: 18px;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: center;
+  background: #fff;
+}
+
+.tree .level:hover {
+  border-color: var(--accent);
+}
+
+.tree .level.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.tree .level:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tree .level:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.levels-count {
+  margin-left: 4px;
+}
