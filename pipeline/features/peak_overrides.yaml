@@ -18,12 +18,17 @@ is_a_peak:
 same_peak:
   # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
-  - keys: [wikidata:Q15120, geonames:7626321, wikidata:Q633283]
+  - keys: [wikidata:Q15120, wikidata:Q633283]
     why: >-
-      Lyskamm (4,527 m) and its East summit (Liskamm Oriental, 4,527 m), its highest top: one peak. Lyskamm's
-      GeoNames record lies 650 m south of the top, on the flank (Copernicus GLO-30: 4,213 m at the point; its stated
-      4,272 m fits that, not the summit); the East summit's point is on the top (4,461 m; Copernicus reads summits
-      above 4,000 m low). Drawn at the East summit (draw_at). Western Lyskamm (4,479 m), 1.4 km off, stays apart.
+      Lyskamm (4,527 m) and its East summit (Liskamm Oriental, 4,527 m), its highest top: one peak, drawn at the
+      East summit (draw_at; Copernicus GLO-30 4,461 m at the point, which reads summits above 4,000 m low).
+      Western Lyskamm (4,479 m), 1.4 km off, stays apart. Wikidata links Lyskamm to GeoNames' Naso del Liskamm,
+      cut apart below.
+  - keys: [geonames:7626321, wikidata:Q3870502]
+    why: >-
+      Naso del Liskamm (GeoNames) and Naso del Lyskamm (Wikidata, 4,272 m), the spur 650 m south of Lyskamm's
+      East summit: one point. Wikidata's point lies 1 km north, on the main ridge between Lyskamm's tops; GeoNames'
+      fits the height (Copernicus GLO-30: 4,213 m at the point, 4,256 m within 150 m). Drawn there (draw_at).
   # Europe, the Graian Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - keys: [wikidata:Q30453, geonames:3174839, wikidata:Q2403858]
@@ -22417,6 +22422,12 @@ not_a_peak:
 # (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
 # feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
 not_same_peak:
+  # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): wrong links among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - keys: [wikidata:Q15120, geonames:7626321]
+    why: >-
+      Wikidata links Lyskamm (4,527 m) to GeoNames' Naso del Liskamm (4,272 m), a spur 650 m south of its East
+      summit: another point (same_peak above joins it to the Naso's own item).
   # Europe, Italian-only labels (fallback_label_languages, 2026-12-01): pairs the name rule newly joins, where both
   # records already had an internal ID. Merged where the rule holds (same name within 3 km, or a spelling variant
   # within 1 km); kept apart where the names differ by a qualifier or another word (ADR 0011 stage 2)
@@ -25044,6 +25055,9 @@ not_same_peak:
 draw_at:
   # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - key: geonames:7626321
+    why: >-
+      Naso del Lyskamm, drawn at GeoNames' point on the spur (same_peak above).
   - key: wikidata:Q633283
     why: >-
       Lyskamm, drawn on its top, the East summit (same_peak above).

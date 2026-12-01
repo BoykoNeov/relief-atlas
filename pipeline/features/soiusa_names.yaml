@@ -465,14 +465,14 @@ names:
     names: {en: "Grande Sassière Group", it: "Gruppo Grande Sassière-Tsanteleina"}
     why: "SOIUSA's 'Grande Sassière-Tsanteleina' would repeat its parent chain's name; named after its highest peak (Aiguille de la Grande Sassière). Aosta Valley and France, French. No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 64% Aoste, 36% Savoie."
   "I/B-7.III-B":
-    name: "Chaîne Ruitor–Léchaud"
-    names: {en: "Chaîne Ruitor–Léchaud", fr: "Chaîne Ruitor–Léchaud", it: "Catena Rutor-Léchaud"}
+    name: "Chaîne Rutor–Léchaud"
+    names: {en: "Chaîne Rutor–Léchaud", fr: "Chaîne Ruitor–Léchaud", it: "Catena Rutor-Léchaud"}
     wikidata: Q3663425
-    why: "Aosta Valley, French (Tête du Ruitor, Pointe Léchaud: French Wikipedia, Wikidata); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 72% Aoste, 28% Savoie."
+    why: "Aosta Valley, French (Tête du Ruitor, Pointe Léchaud: French Wikipedia, Wikidata); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 72% Aoste, 28% Savoie. The peak under its English Wikipedia name (Testa del Rutor), not 'Chaîne Ruitor–Léchaud': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-7.III-B.3":
-    name: "Ruitor Group"
-    names: {en: "Ruitor Group", it: "Gruppo del Rutor"}
-    why: "Aosta Valley, French: Tête du Ruitor (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 76% Aoste, 24% Savoie."
+    name: "Rutor Group"
+    names: {en: "Rutor Group", it: "Gruppo del Rutor"}
+    why: "Aosta Valley, French: Tête du Ruitor (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 76% Aoste, 24% Savoie. The peak under its English Wikipedia name (Testa del Rutor), not 'Ruitor Group': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-7.III-B.4":
     name: "Léchaud–Berrio Blanc Group"
     names: {en: "Léchaud–Berrio Blanc Group", it: "Gruppo Punta Léchaud-Berio Blanc"}
@@ -487,9 +487,9 @@ names:
     names: {en: "Ciarforon–Punta Fourà Group", it: "Gruppo Ciarforon-Punta Fourà"}
     why: "Piedmont (74% Turin); no item of its own. Outline: 74% Turin, 26% Aoste."
   "I/B-7.IV-A.2":
-    name: "Grand Paradis–Roccia Viva Group"
-    names: {en: "Grand Paradis–Roccia Viva Group", it: "Gruppo Gran Paradiso-Roccia Viva"}
-    why: "Aosta Valley (67%), French: Grand Paradis (French Wikipedia); Roccia Viva has no French form in any source. No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 67% Aoste, 33% Turin."
+    name: "Gran Paradiso–Roccia Viva Group"
+    names: {en: "Gran Paradiso–Roccia Viva Group", it: "Gruppo Gran Paradiso-Roccia Viva"}
+    why: "Aosta Valley (67%), French: Grand Paradis (French Wikipedia); Roccia Viva has no French form in any source. No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 67% Aoste, 33% Turin. The peak under its English Wikipedia name (Gran Paradiso), not 'Grand Paradis–Roccia Viva Group': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-7.IV-A.3":
     name: "Grivola–Gran Serra Group"
     names: {en: "Grivola–Gran Serra Group", it: "Gruppo Grivola-Gran Serra"}
@@ -504,9 +504,9 @@ names:
     wikidata: Q3777615
     why: "Piedmont (80% Turin); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 80% Turin, 20% Aoste."
   "I/B-7.IV-B.5":
-    name: "Rose des Bancs–Bec Costazza Group"
-    names: {en: "Rose des Bancs–Bec Costazza Group", it: "Nodo della Rosa dei Banchi"}
-    why: "SOIUSA's 'Nodo della Rosa dei Banchi' would repeat its parent (Rosa dei Banchi Group); 54% Aosta Valley, so French where official (Rose des Bancs: French Wikipedia), named after its two main peaks (Italian Wikipedia lists both in it). No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 54% Aoste, 46% Turin."
+    name: "Rosa dei Banchi–Bec Costazza Group"
+    names: {en: "Rosa dei Banchi–Bec Costazza Group", it: "Nodo della Rosa dei Banchi"}
+    why: "SOIUSA's 'Nodo della Rosa dei Banchi' would repeat its parent (Rosa dei Banchi Group); 54% Aosta Valley, so French where official (Rose des Bancs: French Wikipedia), named after its two main peaks (Italian Wikipedia lists both in it). No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 54% Aoste, 46% Turin. The peak under its English Wikipedia name (Rosa dei Banchi), not 'Rose des Bancs–Bec Costazza Group': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-7.IV-B.6":
     name: "Costiera del Monte Marzo"
     names: {en: "Costiera del Monte Marzo", it: "Costiera del Monte Marzo"}
@@ -516,18 +516,18 @@ names:
     names: {en: "Costiera del Monte Giavino", it: "Costiera del Monte Giavino"}
     why: "Piedmont; SOIUSA's Italian name (Costiera, in Italy). No item of its own. Outline: 100% Turin."
   "I/B-7.IV-C":
-    name: "Chaîne Émilius–Tersive"
-    names: {en: "Chaîne Émilius–Tersive", fr: "Chaîne Émilius–Tersive", it: "Catena Emilius-Tersiva"}
+    name: "Chaîne Emilius–Tersiva"
+    names: {en: "Chaîne Emilius–Tersiva", fr: "Chaîne Émilius–Tersive", it: "Catena Emilius-Tersiva"}
     wikidata: Q3663389
-    why: "Aosta Valley, French (Mont Émilius, Pointe Tersive: French Wikipedia); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+    why: "Aosta Valley, French (Mont Émilius, Pointe Tersive: French Wikipedia); Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste. The peak under its English Wikipedia name (Mount Emilius, Punta Tersiva), not 'Chaîne Émilius–Tersive': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-7.IV-C.8":
-    name: "Tersive Group"
-    names: {en: "Tersive Group", it: "Gruppo della Tersiva"}
-    why: "Aosta Valley, French: Pointe Tersive (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+    name: "Tersiva Group"
+    names: {en: "Tersiva Group", it: "Gruppo della Tersiva"}
+    why: "Aosta Valley, French: Pointe Tersive (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste. The peak under its English Wikipedia name (Punta Tersiva), not 'Tersive Group': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-7.IV-C.9":
-    name: "Émilius Group"
-    names: {en: "Émilius Group", it: "Gruppo dell'Emilius"}
-    why: "Aosta Valley, French: Mont Émilius (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+    name: "Emilius Group"
+    names: {en: "Emilius Group", it: "Gruppo dell'Emilius"}
+    why: "Aosta Valley, French: Mont Émilius (French Wikipedia); no item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste. The peak under its English Wikipedia name (Mount Emilius), not 'Émilius Group': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-7.IV-C.10":
     name: "Glacier–Avic Group"
     names: {en: "Glacier–Avic Group", it: "Gruppo Glacier-Avic"}
@@ -680,14 +680,14 @@ names:
     names: {en: "Dent d'Hérens–Matterhorn Group", fr: "Groupe Dent d'Hérens–Cervin", it: "Gruppo Dents d'Hérens-Cervino"}
     why: "Aosta Valley (53%), French (Dent d'Hérens: French Wikipedia), but the Matterhorn under its English name (the owner's choice of 2026-12-01; French Cervin; SOIUSA writes 'Dents d'Hérens'). No item of its own. French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 53% Aoste, 47% Valais."
   "I/B-9.II-B":
-    name: "Chaîne Luseney–Cian"
-    names: {en: "Chaîne Luseney–Cian", fr: "Chaîne Luseney–Cian", it: "Catena Luseney-Cian"}
+    name: "Chaîne Luseney–Tsan"
+    names: {en: "Chaîne Luseney–Tsan", fr: "Chaîne Luseney–Cian", it: "Catena Luseney-Cian"}
     wikidata: Q3663407
-    why: "Aosta Valley, French-named valleys (Valpelline, Saint-Barthélemy); Becca de Luseney and Punta Cian have no French Wikipedia article; Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste."
+    why: "Aosta Valley, French-named valleys (Valpelline, Saint-Barthélemy); Becca de Luseney and Punta Cian have no French Wikipedia article; Italian Wikipedia's article on the unit (its SOIUSA code). French forms from French Wikipedia or Wikidata, not checked against the Aosta Valley's official place names. Outline: 100% Aoste. The peak under its English Wikipedia name (Punta Tsan), not 'Chaîne Luseney–Cian': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-9.II-B.3":
-    name: "Cian–Redessau–Cima Bianca Group"
-    names: {en: "Cian–Redessau–Cima Bianca Group", it: "Gruppo Cian-Redessau-Cima Bianca"}
-    why: "Aosta Valley; no French form of these peaks in any source. No item of its own. Outline: 100% Aoste."
+    name: "Tsan–Redessau–Cima Bianca Group"
+    names: {en: "Tsan–Redessau–Cima Bianca Group", it: "Gruppo Cian-Redessau-Cima Bianca"}
+    why: "Aosta Valley; no French form of these peaks in any source. No item of its own. Outline: 100% Aoste. The peak under its English Wikipedia name (Punta Tsan), not 'Cian–Redessau–Cima Bianca Group': an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-9.II-B.4":
     name: "Luseney–Faroma Group"
     names: {en: "Luseney–Faroma Group", it: "Gruppo Luseney-Faroma"}
@@ -737,9 +737,9 @@ names:
     wikidata: Q3663369
     why: "Aosta Valley (62%, Walser German valleys: Italian, the owner's choice of 2026-12-01), SOIUSA's Italian name; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 62% Aoste, 38% Valais."
   "I/B-9.III-A.2":
-    name: "Punta Dufour–Punta Gnifetti Group"
-    names: {en: "Punta Dufour–Punta Gnifetti Group", it: "Gruppo del Monte Rosa p.d."}
-    why: "SOIUSA's 'Monte Rosa p.d.' (proper) would repeat its parent (Monte Rosa Massif); named after its highest summit and the summit of the Capanna Margherita, in Italian (Vercelli 40%, the largest share; Walser German valleys: Italian). No item of its own. Outline: 40% Vercelli, 24% Valais, 19% Verbano-Cusio-Ossola, 18% Aoste."
+    name: "Dufourspitze–Signalkuppe Group"
+    names: {en: "Dufourspitze–Signalkuppe Group", it: "Gruppo del Monte Rosa p.d."}
+    why: "SOIUSA's 'Monte Rosa p.d.' (proper) would repeat its parent (Monte Rosa Massif); named after its highest summit and the summit of the Capanna Margherita (Italian Punta Dufour, Punta Gnifetti). No item of its own. Outline: 40% Vercelli, 24% Valais, 19% Verbano-Cusio-Ossola, 18% Aoste. The peak under its English Wikipedia name (Dufourspitze, Signalkuppe; the names the map shows on these peaks): an English name in common use wins inside a unit's name (the owner's choice of 2026-12-01)."
   "I/B-9.III-A.3":
     name: "Cima di Jazzi Group"
     names: {en: "Cima di Jazzi Group", it: "Gruppo della Cima di Jazzi"}
