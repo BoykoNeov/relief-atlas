@@ -105,6 +105,7 @@ then open http://localhost:5178/.
 
 - Project notes and conventions: [`CLAUDE.md`](CLAUDE.md). Design decisions: [`docs/decisions/`](docs/decisions/). Naming policy for disputed names: [`docs/naming.md`](docs/naming.md).
 - Pipeline: Python 3.12 in [`pipeline/`](pipeline/); `build_all.py` runs the steps in order, and each step can be run alone (see `CLAUDE.md`). App: React, Vite, TypeScript and MapLibre GL in [`app/`](app/).
+- Version: every commit raises it by 0.001 (1.000, 1.001, …, 1.999, 2.000). It is worked out from the number of commits in git by [`app/version.ts`](app/version.ts), not stored in a file, so there is nothing to bump by hand. The app shows it under the Explore / Quiz switch, with "+changes" when there are uncommitted edits; restart the app to see a new one.
 - Tests (after a build): `uv run pytest` runs everything and takes about 15 minutes; `uv run pytest --changed` runs only what your change can affect.
 
 ## Data sources and licences

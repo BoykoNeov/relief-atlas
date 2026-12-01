@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { REGIONS } from "./src/region.ts";
+import { appVersion } from "./version.ts";
 
 const OUT = fileURLToPath(new URL("../data/out", import.meta.url));
 
@@ -29,6 +30,8 @@ function copyRegion(): Plugin {
 
 export default defineConfig({
   plugins: [react(), copyRegion()],
+  // Read once at start: the dev server shows a new version only after a restart.
+  define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   // Pipeline outputs are served as-is: data/out/<region>/... -> /<region>/...
   // In dev there are no copies, so the app never shows stale data. `vite build` copies the shown
   // regions' into dist/, so rebuild after re-running the pipeline.

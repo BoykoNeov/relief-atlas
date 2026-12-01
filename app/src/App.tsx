@@ -137,6 +137,7 @@ export function App() {
     <>
       <RegionSwitch value={regionId} onChange={switchRegion} />
       <ModeSwitch value={mode} onChange={switchMode} />
+      <p className="version">Version {__APP_VERSION__}</p>
     </>
   );
   if (mode === "quiz") {

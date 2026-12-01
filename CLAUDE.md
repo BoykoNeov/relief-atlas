@@ -172,6 +172,7 @@ Default: Wikidata sitelink count (number of language Wikipedias), optionally ble
 
 ## Working conventions for Claude Code
 
+- **Version:** the app's version comes from git, never from a file: `app/version.ts` counts the commits (the commit that added it, the 315th, is 1.000; each commit adds 0.001, x.999 carries to (x+1).000; uncommitted edits add "+changes"), `app/vite.config.ts` passes it in as `__APP_VERSION__`, and the left panel shows it under the Explore / Quiz switch. Do not add a VERSION file or bump `pyproject.toml` (its 0.1.0 is package metadata; `uv.lock` records it); `app/package.json` has no version.
 - Before writing pipeline code, check `pipeline/sources/manifest.yaml` for what is already downloaded; don't re-download large files.
 - Prefer windowed/range reads over full downloads for big rasters.
 - Every new data source → add to the table above, the manifest, and `docs/licensing.md` in the same change.
