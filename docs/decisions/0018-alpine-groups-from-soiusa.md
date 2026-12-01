@@ -1,6 +1,6 @@
 # 0018 — Finer Alpine subdivisions from SOIUSA
 
-- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule, decided 2026-12-01)
+- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule, decided 2026-12-01); stage 2 done 2026-12-01 (the Dolomites' 62 units named, linked and in the quiz)
 - Date: 2026-11-29
 
 ## Context
@@ -102,6 +102,21 @@ Built and checked without the names, which wait for the owner's naming rule (bel
 4. **The held peak pairs:** the 2,919 m "Punta Emma" record (GeoNames 6690423, Wikidata Q31636202, on a 2,880 m top near the Rosengartenspitze) is cut off Punta Emma, which is drawn once, at GeoNames 13512627 (2,617 m); Cima Litegosa and GeoNames' "Cima di Lingora" are merged as one peak, Cima Litegosa, 2,548 m.
 
 `pipeline/features/soiusa_names.yaml` is written by these rules; then the tiers (`wikidata_ranges_europe` fetched again), the quiz check by screenshots, and the rest of this stage's write-up.
+
+### Stage 2, part 2 done (2026-12-01): the Dolomites' names, tiers and quiz
+
+**Further decisions by the owner (2026-12-01)**, asked once the 62-row draft was written:
+- "Dolomiti di X" supergroups keep their whole local name (Pragser Dolomiten and Grödner Dolomiten in South Tyrol; Dolomiti Ampezzane, Cadorine, di Fassa, Settentrionali and Meridionali di Zoldo in Italian; Dolomiti Orientali di Badia, 77% in South Tyrol, in Italian, as no source gives a German or English name). Sexten Dolomites keeps English Wikipedia's name.
+- Plural names take no "Group": Tre Cime di Lavaredo, Cadini di Misurina, Tofane, Marmarole, Vette Feltrine.
+- Units named with another generic word keep SOIUSA's Italian name: Catena del Lagorai, Catena di Cima Bocche, Catena Monte Croce-Sette Selle, Alpi Feltrine, Altopiano di Nova Ponente, Gruppo dell'Alpe di Siusi, Gruppo Colli Alti-Plan de Corones (ARPA writes "Plan del Corones"; Italian Wikipedia's spelling is used).
+- The two Fiemme supergroups take Italian Wikipedia's names, Dolomiti Settentrionali and Meridionali di Fiemme, not ARPA's (Monti della Val d'Ega; Catena Lagorai-Monte Croce-Cima d'Asta), whole and in Italian as the other "Dolomiti di X".
+- A group named after its main peak, where no source names the group in German, is Italian in South Tyrol too: Tre Scarperi, Paterno–Cima Una, Croda Rossa d'Ampezzo, Picco di Vallandro and Monte Piana Group (German names built from the peaks' German names, such as "Dürrenstein Group", were dropped). Groups whose German name a source gives stay German: Haunold, Fanes, Puez, Schlern Group.
+
+**Names** (`pipeline/features/soiusa_names.yaml`, written from the sources gathered on 2026-12-01: Italian Wikipedia's articles that give each unit's SOIUSA code, English and German Wikipedia, Wikidata's labels). Each entry gives the name, other names (German, Ladin and SOIUSA's Italian), the unit's own Wikidata item where there is one, and the source with the outline's share per province (Natural Earth's admin-1; the larger share decides the language). The build stops on a key that is not a drawn unit. 41 units are linked, only to their own item: one whose Italian article gives exactly that unit's code, or (Tofane, Catena del Lagorai, Gruppo del Cimonega) whose article is about the group though it gives no full code. None of the 41 items is linked to another feature. 21 units have no item of their own (Pelmo, Civetta, Antelao, Moiazza, Monte Piana, Col di Lana, Croda dei Toni, Tre Scarperi, Paterno–Cima Una, Croda Rossa d'Ampezzo, Picco di Vallandro, Cima d'Asta, Pizzocco, Croda da Lago–Cernera, Mezzodì–Pramper, the Pale–Feruc supergroup and others): left unlinked (decision 3), their tier from area and depth.
+
+**Tiers** (`wikidata_ranges_europe` fetched again, 2026-12-01; other items' counts moved with it): Marmolada Group tier 1 (41 Wikipedias); Tre Cime di Lavaredo, Sella Group, Tofane, Rosengarten Group, Cadini di Misurina, Sorapiss Group, Latemar and Cristallo Group tier 2; the other 53 tier 3.
+
+**Peaks:** the 2,919 m "Punta Emma" (GeoNames 6690423 and its bot item Q31636202) dropped; Punta Emma is drawn once, at GeoNames 13512627, 2,617 m. Cima Litegosa merged with GeoNames' "Cima di Lingora" and its bot item: one peak, named Cima Litegosa and shown at 2,548 m by the existing rules (no `name` entry needed).
 
 ### Stage 3 and on: the rest of the Alps' names, section by section
 

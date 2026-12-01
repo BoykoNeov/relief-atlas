@@ -274,6 +274,9 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
 
     level = dict(zip(rows["gmba_id"], rows["Hier_Lvl"].astype(int)))
     reviewed = soiusa.load_names() if units else {}
+    if unknown := sorted(set(reviewed) - {u.key for u in units}):
+        # A mistyped key would leave its unit unchecked without a word (ADR 0018).
+        raise ValueError(f"soiusa_names.yaml names units the map does not draw: {unknown}")
     for u in units:
         depth = level[u.gmba] + (1 if u.parent_gmba is not None else 2)
         level[u.key] = depth

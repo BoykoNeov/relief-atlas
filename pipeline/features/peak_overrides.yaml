@@ -92,6 +92,11 @@ same_peak:
       Diamantiditurm (2,842 m), the Latemar's highest point, also called the Western Latemarspitze (German
       Wikipedia), and GeoNames' "Latemarspitze" record (2,842 m), 40 m from it: the Western one. GeoNames'
       record was linked to the Latemarspitze item, the Eastern one (cut below).
+  - keys: [wikidata:Q3676741, geonames:6695864, wikidata:Q31643162]
+    why: >-
+      Cima Litegosa (2,548 m, Wikidata, 3 sitelinks) and GeoNames' "Cima di Lingora" (2,548 m) with its bot
+      item (2,423 m, GeoNames' model height), 40 m apart on one top in the Lagorai. One peak, Cima Litegosa,
+      2,548 m (owner's decision, 2026-12-01; ADR 0018).
   # Oceania, duplicate peaks (ADR 0015, stage 2): joined by the build once drawn on its summit
   - keys: [geonames:2148328, wikidata:Q21899751, geonames:8167637, wikidata:Q21941736, wikidata:Q97334841]
     why: >-
@@ -19816,6 +19821,14 @@ not_a_peak:
     why: >-
       Torri di Latemar (Latemartürme), "una cresta montuosa" (Italian Wikipedia): the Latemar's ridge of
       towers, filed as a mountain at the Diamantiditurm's point, its highest (merged above).
+  - key: geonames:6690423
+    why: >-
+      A second "Punta Emma" (2,910 m; its bot item says 2,919 m, dropped with it), on a 2,880 m top beside
+      the Rosengartenspitze (Copernicus GLO-30). Punta Emma is 2,617 m, at GeoNames 13512627, whose point
+      fits; this record is drawn nowhere (owner's decision, 2026-12-01; ADR 0018).
+  - key: wikidata:Q31636202
+    why: >-
+      Punta Emma's bot item made from GeoNames 6690423 (2,919 m, the same wrong top): dropped with it.
   # Europe, Italian-only labels (fallback_label_languages, 2026-12-01): records the name rule now joins
   - key: wikidata:Q3907113
     why: >-

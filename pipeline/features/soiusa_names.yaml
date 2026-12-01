@@ -1,0 +1,299 @@
+# Reviewed English names of SOIUSA's Alpine units (ADR 0018), keyed by unit key (pipeline/features/soiusa.py).
+# A unit listed here is shown under `name`, marked checked, and asked in the quiz; one not listed keeps
+# SOIUSA's Italian name, unchecked. `wikidata` links the unit's own item only (never its main peak's;
+# owner's decision of 2026-12-01). `names` are other names; `it` is SOIUSA's, as ARPA Piemonte writes it.
+# Rules (owner's decisions, 2026-12-01): English Wikipedia's name where it has an article on the group;
+# else the place's language (German in South Tyrol, Italian in Trentino and Belluno, by the larger share
+# of the outline; Ladin never first); a "Gruppo" is "<name> Group"; plural names and "Dolomiti di ..."
+# stay as they are; Catena, Alpi and Altopiano units keep SOIUSA's Italian name; a group named after a peak
+# whose German group name no source gives is Italian, "<peak> Group", in South Tyrol too.
+names:
+  "II/C-31.I-A":
+    name: "Sexten Dolomites"
+    names: {en: "Sexten Dolomites", de: "Sextner Dolomiten", lld: "Dolomites de Sest", it: "Dolomiti di Sesto"}
+    wikidata: Q380246
+    why: "English Wikipedia's article. Outline: 56% Belluno, 44% Bozen."
+  "II/C-31.I-A.1":
+    name: "Haunold Group"
+    names: {en: "Haunold Group", de: "Haunoldgruppe", it: "Gruppo Rondoi-Baranci"}
+    wikidata: Q611507
+    why: "German Wikipedia (Haunoldgruppe); South Tyrol. Outline: 100% Bozen."
+  "II/C-31.I-A.2":
+    name: "Tre Scarperi Group"
+    names: {en: "Tre Scarperi Group", de: "Dreischusterspitze", it: "Gruppo dei Tre Scarperi"}
+    why: "SOIUSA's name, after its main peak (Q380419); no source names the group in German, so Italian (owner's decision, 2026-12-01); South Tyrol. Outline: 100% Bozen."
+  "II/C-31.I-A.3":
+    name: "Paterno–Cima Una Group"
+    names: {en: "Paterno–Cima Una Group", it: "Gruppo Paterno-Cima Una"}
+    why: "SOIUSA's name, after its two peaks (Q681749 Paternkofel, Q3676774 Einserkofel); no source names the group in German, so Italian (owner's decision, 2026-12-01); 63% in South Tyrol. Outline: 63% Bozen, 37% Belluno."
+  "II/C-31.I-A.4":
+    name: "Tre Cime di Lavaredo"
+    names: {en: "Tre Cime di Lavaredo", de: "Drei Zinnen", lld: "Trëi Pizes", it: "Gruppo delle Tre Cime di Lavaredo"}
+    wikidata: Q1257207
+    why: "English Wikipedia's article. Outline: 73% Bozen, 27% Belluno."
+  "II/C-31.I-A.5":
+    name: "Cadini di Misurina"
+    names: {en: "Cadini di Misurina", de: "Cadini-Gruppe", it: "Gruppo dei Cadini di Misurina"}
+    wikidata: Q476378
+    why: "English Wikipedia's article. Outline: 100% Belluno."
+  "II/C-31.I-A.6":
+    name: "Monte Piana Group"
+    names: {en: "Monte Piana Group", it: "Gruppo del Monte Piana"}
+    why: "SOIUSA's name, after its main peak (Q872637), the same in German; 67% in South Tyrol. Outline: 67% Bozen, 33% Belluno."
+  "II/C-31.I-A.7":
+    name: "Croda dei Toni Group"
+    names: {en: "Croda dei Toni Group", de: "Zwölferkofel", it: "Gruppo della Croda dei Toni"}
+    why: "its main peak's Italian name (Q245219); Belluno. Outline: 98% Belluno."
+  "II/C-31.I-A.8":
+    name: "Popera Group"
+    names: {en: "Popera Group", it: "Gruppo del Popera"}
+    wikidata: Q3777501
+    why: "Italian Wikipedia (Gruppo del Popera); Belluno. Outline: 80% Belluno, 20% Bozen."
+  "II/C-31.I-B":
+    name: "Pragser Dolomiten"
+    names: {en: "Pragser Dolomiten", lld: "Dolomites de Prags", it: "Dolomiti di Braies"}
+    wikidata: Q1747948
+    why: "German Wikipedia; South Tyrol. Outline: 88% Bozen, 12% Belluno."
+  "II/C-31.I-B.9":
+    name: "Croda Rossa d'Ampezzo Group"
+    names: {en: "Croda Rossa d'Ampezzo Group", de: "Hohe Gaisl", lld: "Crep Checio", it: "Gruppo della Croda Rossa d'Ampezzo"}
+    why: "SOIUSA's name, after its main peak (Q3506451); no source names the group in German, so Italian (owner's decision, 2026-12-01); 71% in South Tyrol. Outline: 71% Bozen, 29% Belluno."
+  "II/C-31.I-B.10":
+    name: "Picco di Vallandro Group"
+    names: {en: "Picco di Vallandro Group", de: "Dürrenstein", it: "Gruppo del Picco di Vallandro"}
+    why: "SOIUSA's name, after its main peak (Q446034); no source names the group in German, so Italian (owner's decision, 2026-12-01); South Tyrol. Outline: 100% Bozen."
+  "II/C-31.I-B.11":
+    name: "Gruppo Colli Alti-Plan de Corones"
+    names: {en: "Gruppo Colli Alti-Plan de Corones", de: "Kronplatz", it: "Gruppo Colli Alti-Plan del Corones"}
+    why: "SOIUSA's Italian name (owner's decision: no German name for Colli Alti); ARPA writes 'Plan del Corones', Italian Wikipedia 'Plan de Corones'. Outline: 100% Bozen."
+  "II/C-31.I-C":
+    name: "Dolomiti Orientali di Badia"
+    names: {en: "Dolomiti Orientali di Badia", it: "Dolomiti Orientali di Badia"}
+    wikidata: Q3712707
+    why: "SOIUSA's Italian name (no German or English name in any source); 77% in South Tyrol. Outline: 77% Bozen, 23% Belluno."
+  "II/C-31.I-C.12":
+    name: "Cunturines Group"
+    names: {en: "Cunturines Group", it: "Gruppo delle Cunturines"}
+    wikidata: Q16562149
+    why: "Italian Wikipedia (Gruppo delle Cunturines); the Ladin name, used in German too (Piz Cunturines, Q1144124). Outline: 100% Bozen."
+  "II/C-31.I-C.13":
+    name: "Fanes Group"
+    names: {en: "Fanes Group", de: "Fanesgruppe", lld: "Grupa de Fanes", it: "Gruppo di Fanis"}
+    wikidata: Q595212
+    why: "German Wikipedia (Fanesgruppe); 60% in South Tyrol. Outline: 60% Bozen, 40% Belluno."
+  "II/C-31.I-C.14":
+    name: "Col di Lana Group"
+    names: {en: "Col di Lana Group", it: "Gruppo del Col di Lana"}
+    why: "its main peak's name (Q428308); 51% in Belluno. Outline: 51% Belluno, 49% Bozen."
+  "II/C-31.I-D":
+    name: "Dolomiti Ampezzane"
+    names: {en: "Dolomiti Ampezzane", de: "Ampezzaner Dolomiten", lld: "Dolomites Anpezanes", it: "Dolomiti Ampezzane"}
+    wikidata: Q3712700
+    why: "Italian Wikipedia; Belluno. Outline: 98% Belluno."
+  "II/C-31.I-D.15":
+    name: "Tofane"
+    names: {en: "Tofane", lld: "Les Tofanes", it: "Gruppo delle Tofane"}
+    wikidata: Q944214
+    why: "English Wikipedia's article. Outline: 100% Belluno."
+  "II/C-31.I-D.16":
+    name: "Nuvolau Group"
+    names: {en: "Nuvolau Group", de: "Nuvolaugruppe", lld: "Grupa dl Nuvolau", it: "Gruppo del Nuvolau"}
+    wikidata: Q3777497
+    why: "Italian Wikipedia (Gruppo del Nuvolau); Belluno. Outline: 100% Belluno."
+  "II/C-31.I-D.17":
+    name: "Croda da Lago–Cernera Group"
+    names: {en: "Croda da Lago–Cernera Group", it: "Gruppo Croda da Lago-Cernera"}
+    why: "SOIUSA's name (Croda da Lago, Q735187; Monte Cernera); Belluno. Outline: 100% Belluno."
+  "II/C-31.I-D.18":
+    name: "Cristallo Group"
+    names: {en: "Cristallo Group", de: "Cristallogruppe", it: "Gruppo del Cristallo"}
+    wikidata: Q625080
+    why: "English Wikipedia's article (Cristallo). Outline: 88% Belluno, 12% Bozen."
+  "II/C-31.I-D.19":
+    name: "Pomagagnon Group"
+    names: {en: "Pomagagnon Group", it: "Gruppo del Pomagagnon"}
+    wikidata: Q3493796
+    why: "English Wikipedia's article (Pomagagnon). Outline: 100% Belluno."
+  "II/C-31.I-D.20":
+    name: "Sorapiss Group"
+    names: {en: "Sorapiss Group", lld: "Sorapis", it: "Gruppo del Sorapiss"}
+    wikidata: Q2303137
+    why: "English Wikipedia's article (Sorapiss). Outline: 100% Belluno."
+  "II/C-31.I-E":
+    name: "Dolomiti Cadorine"
+    names: {en: "Dolomiti Cadorine", lld: "Dolomites de la Ciadura", it: "Dolomiti Cadorine"}
+    wikidata: Q3712701
+    why: "Italian Wikipedia; Belluno. Outline: 100% Belluno."
+  "II/C-31.I-E.21":
+    name: "Marmarole"
+    names: {en: "Marmarole", lld: "Marmaroles", it: "Gruppo delle Marmarole"}
+    wikidata: Q968905
+    why: "English Wikipedia's article. Outline: 100% Belluno."
+  "II/C-31.I-E.22":
+    name: "Antelao Group"
+    names: {en: "Antelao Group", it: "Gruppo dell'Antelao"}
+    why: "its main peak's name (Q571759); Belluno. Outline: 100% Belluno."
+  "II/C-31.II-A":
+    name: "Dolomiti Settentrionali di Zoldo"
+    names: {en: "Dolomiti Settentrionali di Zoldo", lld: "Dolomites de Zoldo dl Nord", it: "Dolomiti Settentrionali di Zoldo"}
+    wikidata: Q3712710
+    why: "Italian Wikipedia; Belluno. Outline: 100% Belluno."
+  "II/C-31.II-A.1":
+    name: "Pelmo Group"
+    names: {en: "Pelmo Group", lld: "Pelf", it: "Gruppo del Pelmo i.s.a."}
+    why: "its main peak's name (Q1752828); Belluno; SOIUSA's 'i.s.a.' dropped. Outline: 100% Belluno."
+  "II/C-31.II-A.2":
+    name: "Bosconero Group"
+    names: {en: "Bosconero Group", it: "Gruppo del Bosconero"}
+    wikidata: Q179165
+    why: "Italian Wikipedia (Gruppo del Bosconero); Belluno. Outline: 100% Belluno."
+  "II/C-31.II-A.3":
+    name: "Civetta Group"
+    names: {en: "Civetta Group", lld: "El Zuìta", it: "Gruppo del Civetta"}
+    why: "its main peak's name (Q1094438); Belluno. Outline: 100% Belluno."
+  "II/C-31.II-A.4":
+    name: "Moiazza Group"
+    names: {en: "Moiazza Group", it: "Gruppo della Moiazza"}
+    why: "its main peak's name (Q3860159); Belluno. Outline: 100% Belluno."
+  "II/C-31.II-B":
+    name: "Dolomiti Meridionali di Zoldo"
+    names: {en: "Dolomiti Meridionali di Zoldo", de: "Südliche Zoldiner Dolomiten", it: "Dolomiti Meridionali di Zoldo"}
+    wikidata: Q3712705
+    why: "Italian Wikipedia; Belluno. Outline: 100% Belluno."
+  "II/C-31.II-B.5":
+    name: "San Sebastiano–Tamer Group"
+    names: {en: "San Sebastiano–Tamer Group", de: "San-Sebastiano-Gruppe", it: "Gruppo San Sebastiano-Tamer"}
+    wikidata: Q3663442
+    why: "SOIUSA's name; Italian Wikipedia's Catena del San Sebastiano gives the code; Belluno. Outline: 100% Belluno."
+  "II/C-31.II-B.6":
+    name: "Mezzodì–Pramper Group"
+    names: {en: "Mezzodì–Pramper Group", it: "Gruppo Mezzodì-Pramper"}
+    why: "SOIUSA's name (Spiz di Mezzodì, Monte Pramper); Belluno. Outline: 100% Belluno."
+  "II/C-31.II-B.7":
+    name: "Schiara Group"
+    names: {en: "Schiara Group", de: "Schiara", lld: "Crëps de Schiara", it: "Gruppo della Schiara"}
+    wikidata: Q1781970
+    why: "Italian Wikipedia (Gruppo della Schiara); Belluno. Outline: 100% Belluno."
+  "II/C-31.III-A":
+    name: "Grödner Dolomiten"
+    names: {en: "Grödner Dolomiten", it: "Dolomiti di Gardena"}
+    wikidata: Q1551627
+    why: "German Wikipedia; South Tyrol. Outline: 94% Bozen, 5% Trento."
+  "II/C-31.III-A.1":
+    name: "Sella Group"
+    names: {en: "Sella Group", de: "Sellagruppe", lld: "Grupa dl Sela", it: "Gruppo di Sella"}
+    wikidata: Q1552144
+    why: "English Wikipedia's article (Sella group). Outline: 52% Bozen, 33% Trento, 14% Belluno."
+  "II/C-31.III-A.2":
+    name: "Langkofel Group"
+    names: {en: "Langkofel Group", de: "Langkofelgruppe", lld: "Grupa dl Saslonch", it: "Gruppo del Sassolungo"}
+    wikidata: Q363387
+    why: "English Wikipedia's article. Outline: 67% Bozen, 33% Trento."
+  "II/C-31.III-A.3":
+    name: "Gruppo dell'Alpe di Siusi"
+    names: {en: "Gruppo dell'Alpe di Siusi", de: "Seiser Alm", it: "Gruppo dell'Alpe di Siusi"}
+    why: "SOIUSA's Italian name (owner's decision). Outline: 95% Bozen, 5% Trento."
+  "II/C-31.III-A.4":
+    name: "Puez Group"
+    names: {en: "Puez Group", de: "Puezgruppe", lld: "Grupa de Puez", it: "Gruppo del Puez"}
+    wikidata: Q2117507
+    why: "German Wikipedia (Puezgruppe); South Tyrol. Outline: 100% Bozen."
+  "II/C-31.III-A.5":
+    name: "Odles Group"
+    names: {en: "Odles Group", de: "Geislergruppe", lld: "Odles", it: "Gruppo delle Odle"}
+    wikidata: Q163554
+    why: "English Wikipedia's article. Outline: 100% Bozen."
+  "II/C-31.III-A.6":
+    name: "Plose–Peitlerkofel Group"
+    names: {en: "Plose–Peitlerkofel Group", de: "Plose-Peitlerkofel-Gruppe", lld: "grupa de Plose-Pütia", it: "Gruppo Plose-Putia"}
+    wikidata: Q3777401
+    why: "Wikidata's German label; South Tyrol. Outline: 100% Bozen."
+  "II/C-31.III-B":
+    name: "Dolomiti di Fassa"
+    names: {en: "Dolomiti di Fassa", it: "Dolomiti di Fassa"}
+    wikidata: Q3712712
+    why: "Italian Wikipedia; 49% in Trentino. Outline: 49% Trento, 27% Bozen, 24% Belluno."
+  "II/C-31.III-B.7":
+    name: "Schlern Group"
+    names: {en: "Schlern Group", de: "Schlerngruppe", lld: "Grupa dl Scilier", it: "Massiccio dello Sciliar"}
+    wikidata: Q1728342
+    why: "German Wikipedia (Schlerngruppe); South Tyrol. Outline: 100% Bozen."
+  "II/C-31.III-B.8":
+    name: "Rosengarten Group"
+    names: {en: "Rosengarten Group", de: "Rosengartengruppe", lld: "Ciadenac", it: "Gruppo del Catinaccio"}
+    wikidata: Q2167183
+    why: "English Wikipedia's article (Rosengarten group). Outline: 62% Bozen, 38% Trento."
+  "II/C-31.III-B.9":
+    name: "Marmolada Group"
+    names: {en: "Marmolada Group", de: "Marmolata", lld: "Marmoleda", it: "Gruppo della Marmolada"}
+    wikidata: Q203241
+    why: "English Wikipedia's article (Marmolada). Outline: 53% Trento, 47% Belluno."
+  "II/C-31.III-B.10":
+    name: "Catena di Cima Bocche"
+    names: {en: "Catena di Cima Bocche", it: "Catena di Cima Bocche"}
+    why: "SOIUSA's Italian name (owner's decision). Outline: 89% Trento, 11% Belluno."
+  "II/C-31.IV-A":
+    name: "Pale di San Martino–Feruc Group"
+    names: {en: "Pale di San Martino–Feruc Group", it: "Gruppo Pale di San Martino-Feruc"}
+    why: "SOIUSA's name; 68% in Belluno. Outline: 68% Belluno, 32% Trento."
+  "II/C-31.IV-A.1":
+    name: "Pala Group"
+    names: {en: "Pala Group", de: "Palagruppe", it: "Gruppo delle Pale di San Martino"}
+    wikidata: Q381662
+    why: "English Wikipedia's article (Pala group). Outline: 60% Belluno, 40% Trento."
+  "II/C-31.IV-A.2":
+    name: "Feruc Group"
+    names: {en: "Feruc Group", it: "Gruppo dei Feruc"}
+    wikidata: Q3777483
+    why: "Italian Wikipedia (Gruppo dei Feruc); Belluno. Outline: 100% Belluno."
+  "II/C-31.IV-B":
+    name: "Alpi Feltrine"
+    names: {en: "Alpi Feltrine", de: "Feltriner Alpen", it: "Alpi Feltrine"}
+    wikidata: Q3612991
+    why: "SOIUSA's Italian name (owner's decision). Outline: 82% Belluno, 18% Trento."
+  "II/C-31.IV-B.3":
+    name: "Cimonega Group"
+    names: {en: "Cimonega Group", de: "Cimonega-Gruppe", it: "Gruppo del Cimonega"}
+    wikidata: Q3777489
+    why: "Italian Wikipedia (Gruppo del Cimonega); 84% in Trentino. Outline: 84% Trento, 16% Belluno."
+  "II/C-31.IV-B.4":
+    name: "Pizzocco Group"
+    names: {en: "Pizzocco Group", it: "Gruppo del Pizzocco"}
+    why: "its main peak's name (Q3906047); Belluno. Outline: 99% Belluno."
+  "II/C-31.IV-B.5":
+    name: "Vette Feltrine"
+    names: {en: "Vette Feltrine", it: "Gruppo delle Vette Feltrine"}
+    wikidata: Q4010506
+    why: "Italian Wikipedia; Belluno. Outline: 89% Belluno, 11% Trento."
+  "II/C-31.V-A":
+    name: "Dolomiti Settentrionali di Fiemme"
+    names: {en: "Dolomiti Settentrionali di Fiemme", it: "Monti della Val d'Ega"}
+    wikidata: Q3712711
+    why: "Italian Wikipedia (owner's decision: its name, not ARPA's 'Monti della Val d'Ega'). Outline: 58% Bozen, 42% Trento."
+  "II/C-31.V-A.1":
+    name: "Latemar"
+    names: {en: "Latemar", it: "Gruppo del Latemar"}
+    wikidata: Q174610
+    why: "English Wikipedia's article; the group is named after it as a whole, not a peak. Outline: 61% Trento, 39% Bozen."
+  "II/C-31.V-A.2":
+    name: "Altopiano di Nova Ponente"
+    names: {en: "Altopiano di Nova Ponente", de: "Regglberg", it: "Altopiano di Nova Ponente"}
+    why: "SOIUSA's Italian name (owner's decision). Outline: 64% Bozen, 36% Trento."
+  "II/C-31.V-B":
+    name: "Dolomiti Meridionali di Fiemme"
+    names: {en: "Dolomiti Meridionali di Fiemme", it: "Catena Lagorai-Monte Croce-Cima d'Asta"}
+    wikidata: Q3712704
+    why: "Italian Wikipedia (owner's decision: its name, not ARPA's 'Catena Lagorai-Monte Croce-Cima d'Asta'). Outline: 92% Trento, 7% Belluno."
+  "II/C-31.V-B.3":
+    name: "Catena del Lagorai"
+    names: {en: "Catena del Lagorai", de: "Lagorai", it: "Catena del Lagorai"}
+    wikidata: Q1781077
+    why: "SOIUSA's Italian name (owner's decision). Outline: 100% Trento."
+  "II/C-31.V-B.4":
+    name: "Catena Monte Croce-Sette Selle"
+    names: {en: "Catena Monte Croce-Sette Selle", it: "Catena Monte Croce-Sette Selle"}
+    why: "SOIUSA's Italian name (owner's decision). Outline: 100% Trento."
+  "II/C-31.V-B.5":
+    name: "Cima d'Asta Group"
+    names: {en: "Cima d'Asta Group", it: "Gruppo di Cima d'Asta"}
+    why: "its main peak's name (Q501840); Trentino. Outline: 74% Trento, 24% Belluno."
