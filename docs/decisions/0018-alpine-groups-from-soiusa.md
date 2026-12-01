@@ -1,6 +1,6 @@
 # 0018 — Finer Alpine subdivisions from SOIUSA
 
-- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule, decided 2026-12-01); stage 2 done 2026-12-01 (the Dolomites' 62 units named, linked and in the quiz)
+- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule, decided 2026-12-01); stage 2 done 2026-12-01 (the Dolomites' 62 units named, linked and in the quiz); stage 3 done 2026-12-01 (the Graian and Pennine Alps' 124 units); stage 4 done 2026-12-01 (the Julian Alps and Prealps' 23 units)
 - Date: 2026-11-29
 
 ## Context
@@ -155,6 +155,22 @@ The owner chose these two sections first (2026-12-01): 124 units, 70 in the Grai
 **Tiers:** Monte Rosa Massif tier 1 (52 Wikipedias), Mischabel tier 2 (16), the other 52 tier 3.
 
 **Peaks** (each unit's five highest, 187 peaks, screened as the Graian Alps'): Lyskamm merged with its East summit (Liskamm Oriental), its highest top, and drawn there. Wikidata links Lyskamm to GeoNames' Naso del Liskamm, a spur 650 m south (4,272 m; Copernicus GLO-30 4,213 m at the point): cut apart and joined to the Naso's own item, drawn at GeoNames' point (Wikidata's lies on the main ridge). Close distinct summits stay apart (Dufourspitze, Dunantspitze and the Grenzgipfel; Bishorn and Pointe Burnaby; the Breithorn's tops; the Dents des Bouquetins). La Gengla (3,052 m, a bot item from GeoNames) shares La Singla's point (3,714 m; Copernicus 3,559 m there), so it is drawn off its summit, and no source has a record on it.
+
+### Stage 4 done (2026-12-01): the Julian Alps and Julian Prealps (II/C-34), 23 units
+
+The owner chose the Julian Alps next (2026-12-01). The section's 23 units lie in Slovenia and in Friuli (province of Udine). Two rules decided first (owner's decisions, the same day):
+1. **Slovenia: the chain level in English.** No source gives SOIUSA's four Slovenian chains (Catena) a Slovene name, and Slovene declines a peak's name after "chain" (veriga Mangarta), so building one is not checkable. "Chain" is English, like "Group": Mangart–Jalovec Chain, Škrlatica Chain, Triglav Chain, Krn–Tolminski Kuk–Rodica Chain; "Monti inferiori di Bohinj" is Lower Bohinj Mountains (Slovene Wikipedia's list of the Julian groups: Spodnje bohinjske gore). This sets aside stage 3's rule 2 (local word outside Italy) for Slovenia.
+2. **Friuli: Italian, as elsewhere in Italy.** Catena Jôf Fuart–Montasio, Prealpi Giulie Settentrionali and Meridionali kept in Italian; peaks under the names they are known by (Jôf, Friulian forms already).
+
+**Names** (`pipeline/features/soiusa_names.yaml`; sources gathered 2026-12-01: Italian Wikipedia's articles giving each unit's code, Slovene Wikipedia's "Gorske skupine v Julijcih" and "Julijske Alpe", English Wikipedia's titles matched to the peaks by Wikidata ID). Peaks take English Wikipedia's names inside unit names: Triglav, not Tricorno; Krn, not Monte Nero (the same item); Prisojnik, not SOIUSA's Prisank; Jôf Fuart, not ARPA's Fuârt. Peaks with no English article keep their local names (Bavški Grintavec, Tolminski Kuk; Plauris, Chiampon, Mia, Joanaz). The Canin group is English Wikipedia's Kanin Mountains. Each entry gives the outline's share by country and by Natural Earth's admin-1 unit (Slovenia's are municipalities).
+
+**Names repeated on purpose (owner's decision, 2026-12-01).** The Triglav and Škrlatica groups would repeat the chains above them; rule 3 (stage 3) would tell them apart by their peaks, but the owner chose the names in common use where Slovenes use them: Triglav Group (Slovene Wikipedia's "Triglavska skupina") under the Triglav Chain, Škrlatica Group ("Skupina Škrlatice") under the Škrlatica Chain. The Škrlatica Group also holds the Martuljek group (SOIUSA's subgroup 7.b), which Slovene sources list apart.
+
+**Links:** 9 units, each to an Italian Wikipedia article that states the unit's own code: the six Julian chains and the two Prealps units (supergroups), the Mia–Joanaz group, and the Kanin Mountains to "Catena del Canin", whose code is its one-group supergroup's (the same outline). The Krn Group is not linked to Slovene Wikipedia's "Krnsko pogorje" (Q89268098), which gives no SOIUSA code; held for the owner.
+
+**Tiers** (`wikidata_ranges_europe` fetched again, 2026-12-01, no other item's count changed): the Kanin Mountains have 7 Wikipedias, the rest 1 or none, so all 23 are tier 3.
+
+**Peaks** (each group's five highest, 75 peaks, and other peaks within 1.5 km, Copernicus GLO-30 at the points): no border peak is listed twice under its Italian and Slovene names. Bavški Grintavec (Wikidata, a point rounded to whole minutes on a slope) merged with GeoNames' Grintavec on the top and drawn there, under its Slovene name, not the item's English label "Bavšica Mount Grintavec". Rž shows GeoNames' 2,538 m, which fits the ground, not Wikidata's 2,455 m (`show_height`). Left as they are: Šmarjetna glava (2,358 m), whose Wikidata point is Veliki Draški vrh's; Mala Ponca, on Velika Ponca's point; Kotova špica, at a point rounded to whole minutes, beside Monte Termine and Veunza, which may be names of the same tops (no source settles it); a GeoNames "Špik" (2,205 m, no item) at Ablanca's point, where the ground reads about 2,000 m. Each is drawn off its summit, and no source has a record on it.
 
 ## Owner's answers to the plan's questions (2026-11-29)
 

@@ -841,3 +841,104 @@ names:
     name: "Gamserberge"
     names: {en: "Gamserberge", de: "Gamserberge", it: "Gamserberge"}
     why: "Valais (German-speaking); SOIUSA's own German name. No item of its own. Outline: 100% Valais."
+  "II/C-34.I-A":
+    name: "Catena Jôf Fuart–Montasio"
+    names: {en: "Catena Jôf Fuart–Montasio", it: "Catena Jôf Fuârt-Montasio"}
+    wikidata: Q3663402
+    why: "Friuli, Italian (owner's decision, 2026-12-01); SOIUSA's Italian name, Jôf Fuart as English Wikipedia spells it (ARPA 'Fuârt'); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Italy (100% Udine)."
+  "II/C-34.I-A.1":
+    name: "Jôf Fuart Group"
+    names: {en: "Jôf Fuart Group", it: "Gruppo dello Jôf Fuârt"}
+    why: "Friuli; after its main peak (Q2254319, English Wikipedia 'Jôf Fuart'). No item of its own. Outline: 100% Italy (100% Udine)."
+  "II/C-34.I-A.2":
+    name: "Montasio Group"
+    names: {en: "Montasio Group", it: "Gruppo del Montasio"}
+    why: "Friuli; after its main peak, Jôf di Montasio (Q1759191; 'Montasio' only shortens it). No item of its own. Outline: 100% Italy (100% Udine)."
+  "II/C-34.I-B.3":
+    name: "Kanin Mountains"
+    names: {en: "Kanin Mountains", sl: "Kaninsko pogorje", de: "Kanin", it: "Gruppo del Canin"}
+    wikidata: Q3663438
+    why: "English Wikipedia's article. Linked to Italian Wikipedia's 'Catena del Canin', whose code is its one-group supergroup's (II/C-34.I-B), the same outline. Outline: 55% Italy, 45% Slovenia (55% Udine, 45% Bovec)."
+  "II/C-34.I-C":
+    name: "Mangart–Jalovec Chain"
+    names: {en: "Mangart–Jalovec Chain", it: "Catena Mangart-Jalovec"}
+    wikidata: Q3663409
+    why: "Slovenia: the chain level in English, 'Chain' (owner's decision, 2026-12-01); Italian Wikipedia's article on the unit (its SOIUSA code). No Slovene name for it in any source. Outline: 76% Slovenia, 24% Italy (56% Bovec, 24% Udine, 20% Kranjska Gora)."
+  "II/C-34.I-C.4":
+    name: "Mangart Group"
+    names: {en: "Mangart Group", sl: "Skupina Mangarta", it: "Gruppo del Mangart"}
+    why: "After its main peak (Q1890215), the same name in Italian and Slovene; Slovene Wikipedia's list of the Julian groups has 'Skupina Mangarta'. No item of its own. Outline: 57% Italy, 43% Slovenia (57% Udine, 26% Bovec, 17% Kranjska Gora)."
+  "II/C-34.I-C.5":
+    name: "Jalovec–Bavški Grintavec Group"
+    names: {en: "Jalovec–Bavški Grintavec Group", it: "Gruppo Jalovec-Bavški Grintavec"}
+    why: "Slovenia; Jalovec (Q763420), Bavški Grintavec (Q812023, no English article, its Slovene name). No item of its own. Outline: 100% Slovenia (78% Bovec, 22% Kranjska Gora)."
+  "II/C-34.I-D":
+    name: "Škrlatica Chain"
+    names: {en: "Škrlatica Chain", it: "Catena della Škrlatica"}
+    wikidata: Q3663449
+    why: "Slovenia: the chain level in English, 'Chain' (owner's decision, 2026-12-01); Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Slovenia (71% Kranjska Gora, 29% Bovec)."
+  "II/C-34.I-D.6":
+    name: "Prisojnik–Razor Group"
+    names: {en: "Prisojnik–Razor Group", sl: "Skupina Razorja in Prisanka", it: "Gruppo Prisank-Razor"}
+    why: "Slovenia; peaks under their English Wikipedia names, Prisojnik (Q238644; SOIUSA's 'Prisank', its other Slovene name) and Razor (Q1040008). Slovene Wikipedia's list of the Julian groups has 'Skupina Razorja in Prisanka'. No item of its own. Outline: 100% Slovenia (82% Bovec, 18% Kranjska Gora)."
+  "II/C-34.I-D.7":
+    name: "Škrlatica Group"
+    names: {en: "Škrlatica Group", sl: "Skupina Škrlatice", it: "Gruppo dello Škrlatica"}
+    why: "Slovenia; after Škrlatica (Q392142). Repeats its parent (Škrlatica Chain) on purpose: Slovene Wikipedia's list of the Julian groups has 'Skupina Škrlatice' (owner's decision, 2026-12-01, as for the Triglav Group). It also holds the Martuljek group (Italian Wikipedia's 'Monti di Martuljek', subgroup 7.b), which Slovene sources list apart. No item of its own. Outline: 100% Slovenia (100% Kranjska Gora)."
+  "II/C-34.I-E":
+    name: "Triglav Chain"
+    names: {en: "Triglav Chain", it: "Catena del Tricorno"}
+    wikidata: Q3663444
+    why: "Slovenia: the chain level in English, 'Chain' (owner's decision, 2026-12-01); Triglav, not SOIUSA's Italian 'Tricorno'; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Slovenia (42% Bohinj, 32% Bled, 14% Bovec, 9% Kranjska Gora, 3% Jesenice, 1% Kobarid)."
+  "II/C-34.I-E.9 Gruppo Pokljuka-Mežakla":
+    name: "Pokljuka–Mežakla Group"
+    names: {en: "Pokljuka–Mežakla Group", it: "Gruppo Pokljuka-Mežakla"}
+    why: "Slovenia; after its two plateaus, Pokljuka (Q843444) and Mežakla (Q1431659), under their English Wikipedia names. No item of its own. Outline: 100% Slovenia (51% Bled, 39% Bohinj, 5% Kranjska Gora, 5% Jesenice)."
+  "II/C-34.I-E.9 Gruppo del Tricorno":
+    name: "Triglav Group"
+    names: {en: "Triglav Group", sl: "Triglavska skupina", it: "Gruppo del Tricorno"}
+    why: "Slovenia; after Triglav (Q1024), not SOIUSA's Italian 'Tricorno'. Repeats its parent (Triglav Chain) on purpose: the name Slovenes use, Slovene Wikipedia's 'Triglavska skupina' (its list of the Julian groups: 'Triglavsko pogorje') (owner's decision, 2026-12-01: a group's name in common use is kept even where it repeats the chain's). ARPA codes it 9, as the Pokljuka–Mežakla group; Italian Wikipedia gives 8. No item of its own. Outline: 100% Slovenia (46% Bohinj, 32% Bovec, 14% Kranjska Gora, 6% Bled, 2% Kobarid)."
+  "II/C-34.I-F":
+    name: "Krn–Tolminski Kuk–Rodica Chain"
+    names: {en: "Krn–Tolminski Kuk–Rodica Chain", it: "Catena Nero-Tolminskikuk-Rodica"}
+    wikidata: Q3663417
+    why: "Slovenia: the chain level in English, 'Chain' (owner's decision, 2026-12-01); Krn, not SOIUSA's Italian 'Monte Nero' (the same item, Q1430355); Tolminski Kuk (no English article, its Slovene name; ARPA 'Tolminskikuk'); Rodica (Q7356770). Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 100% Slovenia (34% Tolmin, 24% Bohinj, 14% Železniki, 13% Kobarid, 7% Bovec, 3% Bled, 3% Radovljica, 1% Kranj)."
+  "II/C-34.I-F.10":
+    name: "Lower Bohinj Mountains"
+    names: {en: "Lower Bohinj Mountains", sl: "Spodnje bohinjske gore", it: "Monti inferiori di Bohinj"}
+    why: "Slovenia; SOIUSA's 'Monti inferiori di Bohinj' in English (owner's decision, 2026-12-01); Slovene Wikipedia's list of the Julian groups has 'Spodnje bohinjske gore'. Plural, no 'Group'. No item of its own. Outline: 100% Slovenia (63% Tolmin, 33% Bohinj, 4% Železniki, 1% Kobarid)."
+  "II/C-34.I-F.11":
+    name: "Krn Group"
+    names: {en: "Krn Group", sl: "Krnsko pogorje", it: "Gruppo del Monte Nero"}
+    why: "Slovenia; Krn (Q1430355), not SOIUSA's Italian 'Monte Nero'. Not linked: Slovene Wikipedia's 'Krnsko pogorje' (Q89268098) gives no SOIUSA code (held for the owner). Outline: 100% Slovenia (47% Kobarid, 28% Bovec, 25% Tolmin)."
+  "II/C-34.I-F.12":
+    name: "Ratitovec–Jelovica Group"
+    names: {en: "Ratitovec–Jelovica Group", it: "Gruppo Ratitovec-Jelovica"}
+    why: "Slovenia; Ratitovec (Q12799916) and the Jelovica plateau (Q1666468), English Wikipedia's names. No item of its own. Outline: 100% Slovenia (41% Železniki, 33% Bohinj, 11% Bled, 11% Radovljica, 3% Kranj)."
+  "II/C-34.II-A":
+    name: "Prealpi Giulie Settentrionali"
+    names: {en: "Prealpi Giulie Settentrionali", it: "Prealpi Giulie Settentrionali"}
+    wikidata: Q3910008
+    why: "Friuli, Italian (owner's decision, 2026-12-01); SOIUSA's Italian name, kept as Alpi and Prealpi are in Italy; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 76% Italy, 24% Slovenia (76% Udine, 20% Kobarid, 5% Bovec)."
+  "II/C-34.II-A.1":
+    name: "Plauris–Musi Group"
+    names: {en: "Plauris–Musi Group", it: "Gruppo Plauris-Musi"}
+    why: "Friuli; Monte Plauris (Q3861849) and the Musi range (Q3862454), no English articles. No item of its own. Outline: 100% Italy (100% Udine)."
+  "II/C-34.II-A.2":
+    name: "Chiampon–Stol Group"
+    names: {en: "Chiampon–Stol Group", it: "Gruppo Chiampon-Stol"}
+    why: "Friuli (66%); Monte Chiampon (Q3861442) and Stol (Q3862046), no English articles. No item of its own. Outline: 66% Italy, 34% Slovenia (66% Udine, 28% Kobarid, 6% Bovec)."
+  "II/C-34.II-B":
+    name: "Prealpi Giulie Meridionali"
+    names: {en: "Prealpi Giulie Meridionali", it: "Prealpi Giulie Meridionali"}
+    wikidata: Q3910007
+    why: "Friuli, Italian (owner's decision, 2026-12-01); SOIUSA's Italian name, kept as Alpi and Prealpi are in Italy; Italian Wikipedia's article on the unit (its SOIUSA code). Outline: 63% Italy, 37% Slovenia (63% Udine, 15% Kobarid, 14% Kanal, 8% Tolmin)."
+  "II/C-34.II-B.3":
+    name: "Mia–Joanaz Group"
+    names: {en: "Mia–Joanaz Group", it: "Gruppo Mia-Ioanaz"}
+    wikidata: Q30899313
+    why: "Friuli (90%); Italian Wikipedia's article on the unit (its SOIUSA code), which spells it Joanaz (ARPA 'Ioanaz'). Outline: 90% Italy, 10% Slovenia (90% Udine, 10% Kobarid)."
+  "II/C-34.II-B.4":
+    name: "Matajur Group"
+    names: {en: "Matajur Group", it: "Gruppo del Matajur"}
+    why: "After its main peak (Q1481385), the same name in Italian and Slovene. No item of its own. Outline: 59% Slovenia, 41% Italy (41% Udine, 26% Kanal, 18% Kobarid, 15% Tolmin)."

@@ -16,6 +16,13 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Europe, the Julian Alps' SOIUSA units (ADR 0018, stage 4): duplicates among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - keys: [wikidata:Q812023, geonames:3218169]
+    why: >-
+      Bavški Grintavec (Wikidata, 2,347 m) and GeoNames' Grintavec (2,344 m), 1.7 km apart: one peak. Wikidata's
+      point is rounded to whole minutes and lies on a slope (Copernicus GLO-30: 2,062 m at the point); GeoNames'
+      is on the top (2,334 m within 150 m). Drawn there (draw_at), named Bavški Grintavec (name below).
   # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - keys: [wikidata:Q15120, wikidata:Q633283]
@@ -25053,6 +25060,11 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # Europe, the Julian Alps' SOIUSA units (ADR 0018, stage 4): duplicates among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
+  - key: geonames:3218169
+    why: >-
+      Bavški Grintavec, drawn at GeoNames' point on the top (same_peak above).
   # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - key: geonames:7626321
@@ -45420,6 +45432,12 @@ draw_at:
 # The first, Mount Hermon for "Mount Hermon Summit", went when Hermon's own
 # Wikidata item entered the Asia snapshot (ADR 0010, stage 6).
 name:
+  # Europe, the Julian Alps' SOIUSA units (ADR 0018, stage 4)
+  - key: wikidata:Q812023
+    name: "Bavški Grintavec"
+    why: >-
+      The item's German label and its Slovene name (Slovene and Italian Wikipedia); its English label "Bavšica Mount
+      Grintavec" is a translation no English source uses, and English Wikipedia has no article.
   # Oceania, names of merged peaks (ADR 0015, stage 2)
   - key: geonames:8168577
     name: "Pyramid Mountain"
@@ -50516,6 +50534,11 @@ name:
       Asia: the Russian label "Центральный (вулкан)" without its qualifier, in the Latin script; not the English "Central (volcano)".
 
 show_height:
+  # Europe, the Julian Alps' SOIUSA units (ADR 0018, stage 4)
+  - key: geonames:6931164
+    why: >-
+      Rž, by Triglav: GeoNames gives 2,538 m, Wikidata 2,455 m (a bot item, Q31330189); Copernicus GLO-30 reads
+      2,526 m within 150 m of the point, which fits GeoNames' value.
   # Oceania, peaks drawn away from their summit (ADR 0015, stage 2)
   - key: geonames:4019908
     why: >-
