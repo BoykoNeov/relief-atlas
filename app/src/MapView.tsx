@@ -22,7 +22,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import {
-  arc, capPoints, crossesAntimeridian, displayName, frameBounds, hasSoiusaChildren, mappedArea, mergeCaps, terrainLabelClass, type Bbox, type Cap,
+  ancestry, arc, capPoints, crossesAntimeridian, displayName, frameBounds, hasSoiusaChildren, mappedArea, mergeCaps, terrainLabelClass, type Bbox, type Cap,
   type Feature, type PeakPoint, type Region, type Terrain,
 } from "./data";
 
@@ -1038,10 +1038,14 @@ export function MapView({ region, current, selected, colour, shown, zoom, focus 
     map.setPaintProperty("ranges-fill", "fill-opacity", opacity);
     map.setPaintProperty("ranges-fill", "fill-color", quizOn ? QUIZ_TINT : ["get", "fill"]);
     // Ticked ranges: all of them clickable, and those the current level does not colour drawn here.
+    // The range being explored and those above it are not filled while ticked: their fill would lie over
+    // the sub-ranges drawn below it (another layer, so no sort key orders them). Their outlines stay.
     const coloured = new Set(colour ? level : []);
+    const above = new Set(ancestry(region.byId, current).map((f) => f.id));
     const extra = [...shown].filter((id) => !coloured.has(id));
+    const filled = extra.filter((id) => !above.has(id));
     map.setFilter("shown-hit", idMatch([...shown]));
-    map.setFilter("shown-fill", idMatch(extra));
+    map.setFilter("shown-fill", idMatch(filled));
     map.setFilter("shown-line", ["all", idMatch(extra), ["!=", ["get", "cut"], true]]);
     map.setFilter("shown-cut-line", idMatch(extra));
     map.setPaintProperty("shown-fill", "fill-opacity", leaf.length && shown.has(selected)

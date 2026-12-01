@@ -24,10 +24,14 @@ export function storeShown(region: Region, ids: Set<string>): void {
   }
 }
 
-/** A range on this map with an outline (the top entry grouping several ranges has none). */
+const outlined = new WeakMap<Region, Set<string>>();
+
+/** A range on this map with an outline of its own (the top entry grouping several ranges has none, though
+ * it has an extent, its sub-ranges', to frame the opening view on). */
 export function drawable(region: Region, id: string): boolean {
-  const f = region.byId.get(id);
-  return !!f && f.in_region && region.bounds.has(id);
+  let ids = outlined.get(region);
+  if (!ids) outlined.set(region, (ids = new Set(region.outlines.features.map((f) => String(f.properties?.id)))));
+  return !!region.byId.get(id)?.in_region && ids.has(id);
 }
 
 /** Ranges on this map under `f`, in the list's order. */
