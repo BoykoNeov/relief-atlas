@@ -1,6 +1,6 @@
 # 0018 — Finer Alpine subdivisions from SOIUSA
 
-- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule)
+- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule, decided 2026-12-01)
 - Date: 2026-11-29
 
 ## Context
@@ -95,7 +95,13 @@ Built and checked without the names, which wait for the owner's naming rule (bel
 3. A group with no item of its own: linked to its main peak's item (its tier then from the peak's fame) or left unlinked (tier from area and depth).
 4. The two held peak pairs above.
 
-`pipeline/features/soiusa_names.yaml` is written once these are answered; then the tiers (`wikidata_ranges_europe` fetched again), the quiz check by screenshots, and the rest of this stage's write-up.
+**Decided by the owner (2026-12-01), all as proposed:**
+1. **Which name leads:** English Wikipedia's form where it has an article; otherwise the language of the place (German in South Tyrol, Italian in Trentino and Belluno). Ladin is never first; it, German and Italian are kept as other names. The same rule as the later sections' (stage 3).
+2. **The form:** "Sella Group", with "Group" kept, so a range is not confused with the peak or pass of its name; SOIUSA's "i.s.a." is dropped.
+3. **A group with no item of its own** (Pelmo, Civetta, Antelao, Monte Piana, Col di Lana) is left unlinked: its tier comes from its area and depth, not from its main peak's fame.
+4. **The held peak pairs:** the 2,919 m "Punta Emma" record (GeoNames 6690423, Wikidata Q31636202, on a 2,880 m top near the Rosengartenspitze) is cut off Punta Emma, which is drawn once, at GeoNames 13512627 (2,617 m); Cima Litegosa and GeoNames' "Cima di Lingora" are merged as one peak, Cima Litegosa, 2,548 m.
+
+`pipeline/features/soiusa_names.yaml` is written by these rules; then the tiers (`wikidata_ranges_europe` fetched again), the quiz check by screenshots, and the rest of this stage's write-up.
 
 ### Stage 3 and on: the rest of the Alps' names, section by section
 
