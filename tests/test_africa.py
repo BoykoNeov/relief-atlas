@@ -51,6 +51,8 @@ def test_simplified_siblings_keep_one_shared_border():
     assert b.intersection(c).area == pytest.approx(0, abs=1e-12)  # no overlap
     assert shapely.union_all([b, c]).area == pytest.approx(1.0, abs=1e-9)  # no gap
     assert out[1].area == pytest.approx(1.0, abs=1e-9)
+    # The parent is its sub-ranges' union, so its edge runs along theirs (no straight lines across them).
+    assert out[1].symmetric_difference(shapely.union_all([b, c])).area == pytest.approx(0, abs=1e-12)
 
 
 def test_simplified_rejects_overlapping_siblings():

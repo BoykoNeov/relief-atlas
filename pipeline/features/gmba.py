@@ -17,11 +17,11 @@ files under South-East Asia, for an Oceania map; ADR 0010). Their outlines are c
 region's ranges above them, which in GMBA equal the union of their children (ADR 0003), so a parent
 never covers what the map leaves out; its mapped area is measured without it.
 
-With `mountains: simplify_deg` set in the region (a tolerance per hierarchy level), the outlines
-are simplified level by level. The ranges of one level never overlap, so each level is simplified
-as one coverage (shapely.coverage_simplify): neighbours keep one shared border, with no gaps or
-overlaps between siblings. Upper levels are only drawn zoomed out, so they take a coarser
-tolerance. Areas and label points always come from the full GMBA outlines, and the check runs on
+With `mountains: simplify_deg` set in the region (one tolerance, degrees), the outlines are
+simplified: the ranges without sub-ranges, which cover the map once, as one coverage
+(shapely.coverage_simplify), so neighbours keep one shared border, with no gaps or overlaps; each
+parent is then the union of its simplified sub-ranges, so its edge runs exactly along theirs when
+both are drawn (ranges of several levels can be shown at once, app/src/shown.ts). Areas and label points always come from the full GMBA outlines, and the check runs on
 those too; the full outlines are also written to data/interim for peaks.py.
 
 Usage:
@@ -109,25 +109,46 @@ SLIVER_SNAP_DEG = 1e-5
 
 
 def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: list[float]) -> dict[int, object]:
-    """Outlines simplified one hierarchy level at a time, each level as one coverage.
+    """Outlines simplified as one coverage of the ranges without sub-ranges, each parent the union of its
+    simplified sub-ranges.
 
-    `tolerances[i]` (degrees) applies to level i + 1; the last one to every deeper level.
+    A parent in GMBA equals the union of its children (ADR 0003), so the ranges without sub-ranges, at
+    whatever level, cover the map once. They are simplified together at the finest tolerance
+    (`tolerances[-1]`, degrees); each parent is then built from its children, so its outline runs exactly
+    along theirs. Ranges of several levels are drawn at once (ticked ones, app/src/shown.ts) and upper
+    levels are seen zoomed in: a parent simplified on its own, more coarsely, drew straight lines across
+    its sub-ranges' finer edges.
     """
-    out = {}
-    for level, ids in inside.groupby("Hier_Lvl")["gmba_id"]:
-        # Neighbours' shared borders match to within a fraction of a millimetre, not exactly; on
-        # a 1e-6 degree grid (~0.1 m) they coincide, as coverage_simplify needs.
-        geoms = shapely.set_precision(outlines.loc[list(ids)].geometry.values, 1e-6)
-        pos = {g: i for i, g in enumerate(ids)}
-        for g, others in SLIVERS.items():
-            if g in pos and all(o in pos for o in others):
-                cut = shapely.union_all([geoms[pos[o]] for o in others])
-                snapped = shapely.snap(geoms[pos[g]], cut, SLIVER_SNAP_DEG)
-                geoms[pos[g]] = shapely.set_precision(shapely.difference(snapped, cut), 1e-6)
-        if not shapely.coverage_is_valid(geoms):
-            raise ValueError(f"GMBA level {level} outlines overlap; cannot simplify them as one coverage")
-        tol = tolerances[min(int(level), len(tolerances)) - 1]
-        out |= dict(zip(ids, shapely.set_precision(shapely.coverage_simplify(geoms, tol), SIMPLE_GRID_DEG)))
+    ids = list(inside["gmba_id"])
+    paths = inside["path"] if "path" in inside else [[g] for g in ids]
+    known = set(ids)
+    children: dict[int, list[int]] = {}
+    for g, path in zip(ids, paths):
+        if len(path) > 1 and path[-2] in known:
+            children.setdefault(path[-2], []).append(g)
+    leaves = [g for g in ids if g not in children]
+    # Neighbours' shared borders match to within a fraction of a millimetre, not exactly; on a 1e-6
+    # degree grid (~0.1 m) they coincide, as coverage_simplify needs.
+    geoms = shapely.set_precision(outlines.loc[leaves].geometry.values, 1e-6)
+    pos = {g: i for i, g in enumerate(leaves)}
+    for g, others in SLIVERS.items():
+        if g in pos and all(o in pos for o in others):
+            cut = shapely.union_all([geoms[pos[o]] for o in others])
+            snapped = shapely.snap(geoms[pos[g]], cut, SLIVER_SNAP_DEG)
+            geoms[pos[g]] = shapely.set_precision(shapely.difference(snapped, cut), 1e-6)
+    if not shapely.coverage_is_valid(geoms):
+        raise ValueError("GMBA ranges without sub-ranges overlap; cannot simplify them as one coverage")
+    simple = shapely.set_precision(shapely.coverage_simplify(geoms, tolerances[-1]), SIMPLE_GRID_DEG)
+    out = dict(zip(leaves, simple))
+
+    def build(g: int):
+        if g not in out:
+            out[g] = polygons_only(shapely.set_precision(
+                shapely.union_all([build(c) for c in children[g]]), SIMPLE_GRID_DEG))
+        return out[g]
+
+    for g in ids:
+        build(g)
     return out
 
 
@@ -210,7 +231,13 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     parent = {c: p for p, cs in children.items() for c in cs}
     # Parents the app draws under their children, whose outlines need not fill them (app/src/shown.ts).
     stacked = {r.key for r in ner if r.children} | {u.parent_gmba for u in units if u.parent_gmba is not None}
-    fill = display.range_colours(groups, geoms, unnamed, parent, stacked)
+    tolerance = region.get("mountains", {}).get("simplify_deg")
+    if isinstance(tolerance, (int, float)):
+        tolerance = [tolerance]
+    drawn = simplified(inside, outlines, tolerance) if tolerance else geoms
+    # Touching is judged on the drawn outlines too: simplified, two ranges can touch on the map that do not
+    # quite in GMBA (the Pennine Alps and two Lepontine groups, 2026-12-02).
+    fill = display.range_colours(groups, geoms, unnamed, parent, stacked, drawn=drawn | {u.key: u.drawn for u in units})
 
     features = []
     for r in rows.sort_values(["Hier_Lvl", "gmba_id"]).itertuples():
@@ -349,10 +376,6 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
         "features": features,
     }
     names = rows.set_index("gmba_id")
-    tolerance = region.get("mountains", {}).get("simplify_deg")
-    if isinstance(tolerance, (int, float)):
-        tolerance = [tolerance]
-    drawn = simplified(inside, outlines, tolerance) if tolerance else geoms
     geo = gpd.GeoDataFrame(
         {
             "id": [internal[g] for g in outlines.index],

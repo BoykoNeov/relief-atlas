@@ -38,7 +38,6 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [current, setCurrent] = useState("");
   const [selected, setSelected] = useState("");
-  const [colour, setColour] = useState(true);
   const [zoom, setZoom] = useState(storedZoom); // move the map to each newly picked feature
   const [focus, setFocus] = useState<FocusRequest | null>(null); // a list row double-clicked
   // Ranges ticked to stay on the map, coloured and named, at any levels (app/src/shown.ts).
@@ -169,9 +168,10 @@ export function App() {
   }
   return (
     <div className="app">
-      <Tree key={regionId} region={region} current={current} selected={selected} colour={colour} zoom={zoom} onPick={pick}
-        onFocus={focusOn} onColour={setColour} onZoom={switchZoom} shown={shown} onShown={changeShown} regionSwitch={top} />
-      <MapView region={region} current={current} selected={selected} colour={colour} shown={shown} zoom={zoom} focus={focus}
+      <Tree key={regionId} region={region} selected={selected} zoom={zoom} onPick={pick}
+        onFocus={focusOn} onZoom={switchZoom} shown={shown} onShown={changeShown} regionSwitch={top} />
+      {/* Only the ticked ranges are coloured and named (the level buttons and tick boxes in the list). */}
+      <MapView region={region} current={current} selected={selected} colour={false} shown={shown} zoom={zoom} focus={focus}
         onPick={pick} quiz={null} />
       <Panel region={region} selected={selected} onPick={pick} />
     </div>

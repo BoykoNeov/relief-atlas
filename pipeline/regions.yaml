@@ -9,10 +9,10 @@
 #              not all of them (Oceania opens on its main land, ADR 0015).
 #   gmba_exclude: optional GMBA IDs left out with everything below them, and cut out of the
 #              region's ranges above them (gmba.py).
-#   mountains: optional `simplify_deg`: simplification tolerance per hierarchy level (level 1
-#              first, the last value for all deeper levels), so a continent's worth of GMBA
-#              outlines stays small enough for the app (gmba.py). Size each to about a pixel at
-#              the zoom that level is first drawn at (1 px = 360 / (512 x 2^zoom) degrees).
+#   mountains: optional `simplify_deg`: simplification tolerance (degrees) for the ranges without
+#              sub-ranges, simplified as one coverage; each parent is the union of its simplified
+#              sub-ranges, so outlines of different levels drawn together run along each other
+#              (gmba.py). Keeps a continent's worth of GMBA outlines small enough for the app.
 #   focus:     optional. The land the region is about (pipeline/features/focus.py): Natural Earth
 #              countries on `continent`, plus the land under the `islands` GMBA ranges. Rivers and
 #              terrain outlines are then chosen by this land instead of the bbox, and the land
@@ -82,7 +82,7 @@ regions:
     mountains:
       # Levels 1-2 are drawn with all of Africa in view (zoom ~2, 1 px = 0.18 deg), level 3 at
       # zoom ~3-4, level 4 at ~4-5, deeper ones at ~5-6 (1 px = 0.011 deg at zoom 6).
-      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]
+      simplify_deg: 0.01
     focus:
       countries: ne_10m_admin_0_countries
       continent: Africa
@@ -159,7 +159,7 @@ regions:
                 18941]
     gmba_exclude: [12755]   # New Guinea, with Raja Ampat and the Schouten Islands
     mountains:
-      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+      simplify_deg: 0.01   # as Africa
     focus:
       countries: ne_10m_admin_0_countries
       continent: Asia
@@ -231,7 +231,7 @@ regions:
     gmba_root: [12157, 12031, 12686, 14269, 11966, 19108, 19103, 19109, 11679, 14266]
     gmba_exclude: [12887]   # Cyprus, on the Asia map (ADR 0010)
     mountains:
-      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+      simplify_deg: 0.01   # as Africa
     # SOIUSA's supergroups and groups under GMBA's Alpine ranges (ADR 0018, pipeline/features/soiusa.py).
     # Groups are as small as 11 km², so their own coverage is simplified more finely than GMBA's ranges.
     soiusa:
@@ -330,7 +330,7 @@ regions:
     # Juan Fernández, Desventuradas), Easter Island, Falkland Islands, South Georgia.
     gmba_root: [12161, 17783, 14610, 14609, 19028, 18782, 18899, 14273]
     mountains:
-      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+      simplify_deg: 0.01   # as Africa
     focus:
       countries: ne_10m_admin_0_countries
       continent: South America
@@ -400,7 +400,7 @@ regions:
     # (with the Darién highlands) and the Caribbean islands (with Trinidad and Tobago).
     gmba_root: 12159
     mountains:
-      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+      simplify_deg: 0.01   # as Africa
     focus:
       countries: ne_10m_admin_0_countries
       continent: North America
@@ -494,7 +494,7 @@ regions:
     # (owner's choice, ADR 0015). Polynesia and Micronesia still frame themselves when picked.
     top_frame: [12156, 12755, 18831, 12532]
     mountains:
-      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa
+      simplify_deg: 0.01   # as Africa
     focus:
       countries: ne_10m_admin_0_countries
       continent: Oceania
@@ -577,7 +577,7 @@ regions:
     # the Polar Plateau 0.6% large (6,273,116 km², the geodesic area being 6,237,874; 6932 gives 6,235,941).
     equal_area: EPSG:6932
     mountains:
-      simplify_deg: [0.1, 0.1, 0.03, 0.02, 0.01]   # as Africa; for the islands only (ne_ranges are not simplified)
+      simplify_deg: 0.01   # as Africa; for the islands only (ne_ranges are not simplified)
     focus:
       countries: ne_10m_admin_0_countries
       continent: Antarctica

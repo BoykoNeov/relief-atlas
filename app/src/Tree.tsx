@@ -4,14 +4,11 @@ import { drawable, maxDepth, rangesToDepth } from "./shown";
 
 interface Props {
   region: Region;
-  current: string; // its sub-ranges are the ones drawn on the map
   selected: string;
-  colour: boolean;
   zoom: boolean;
   onPick: (id: string) => void;
   /** A row double-clicked: its feature is framed and centred on the map. */
   onFocus: (id: string) => void;
-  onColour: (on: boolean) => void;
   onZoom: (on: boolean) => void;
   /** Ranges ticked to stay on the map, coloured and named, at any levels (app/src/shown.ts). */
   shown: ReadonlySet<string>;
@@ -23,12 +20,13 @@ interface Props {
 /** Every range in the region as an indented, foldable list; below it every river, with the drawn
  * rivers that flow into it nested underneath; then plains, plateaus and deserts, with the ones
  * inside the Sahara nested under it. */
-export function Tree({ region, current, selected, colour, zoom, onPick, onFocus, onColour, onZoom, shown, onShown, regionSwitch }: Props) {
+export function Tree({ region, selected, zoom, onPick, onFocus, onZoom, shown, onShown, regionSwitch }: Props) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
-  // "Show every range down to level N": one button per level of the list below its top entry.
+  // "Show every range down to level N": one button per level of the list below its top entry, and level 0,
+  // nothing shown.
   const levels = useMemo(() => {
     const deepest = maxDepth(region);
-    return Array.from({ length: deepest }, (_, i) => rangesToDepth(region, i + 1));
+    return Array.from({ length: deepest + 1 }, (_, i) => rangesToDepth(region, i));
   }, [region]);
   const sameAs = (ids: string[]) => ids.length === shown.size && ids.every((id) => shown.has(id));
   const tick = (id: string, on: boolean) => {
@@ -85,7 +83,6 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onFocus,
     if (!f?.in_region) return null;
     const isOpen = open.has(id);
     const ticked = shown.has(id);
-    const onMap = ticked || (colour && f.parent === current);
     const name = displayName(f);
     const subs = f.children.length > 0 ? subRanges(id) : [];
     const subsOn = allShown(subs);
@@ -107,7 +104,7 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onFocus,
             <span className="show" />
           )}
           <button className="name" onClick={() => onPick(id)} onDoubleClick={() => onFocus(id)}>
-            {onMap && <span className="swatch" style={{ background: f.display?.fill }} />}
+            {ticked && <span className="swatch" style={{ background: f.display?.fill }} />}
             {name}
           </button>
           {subs.length > 0 && (
@@ -191,23 +188,16 @@ export function Tree({ region, current, selected, colour, zoom, onPick, onFocus,
         Zoom to selected feature
       </label>
       <h2>Mountain ranges</h2>
-      <label className="switch">
-        <input type="checkbox" checked={colour} onChange={(e) => onColour(e.target.checked)} />
-        Colour and label subdivisions
-      </label>
-      {levels.length > 0 && (
+      {levels.length > 1 && (
         <div className="levels" role="group" aria-label="Keep every range down to a level on the map">
           <span className="levels-label">Show to level</span>
           {levels.map((ids, i) => (
-            <button key={i} className={shown.size > 0 && sameAs(ids) ? "level on" : "level"} onClick={() => onShown(new Set(ids))}
-              title={`Every range down to level ${i + 1} of the list (${ids.length.toLocaleString("en-GB")} ranges), coloured and named`}>
-              {i + 1}
+            <button key={i} className={sameAs(ids) ? "level on" : "level"} onClick={() => onShown(new Set(ids))}
+              title={i === 0 ? "No range coloured or named"
+                : `Every range down to level ${i} of the list (${ids.length.toLocaleString("en-GB")} ranges), coloured and named`}>
+              {i}
             </button>
           ))}
-          <button className="level clear" onClick={() => onShown(new Set())} disabled={shown.size === 0}
-            title="Take every ticked range off the map">
-            Clear
-          </button>
           {shown.size > 0 && <span className="levels-count">{shown.size.toLocaleString("en-GB")} shown</span>}
         </div>
       )}

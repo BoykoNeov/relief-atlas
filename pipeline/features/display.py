@@ -60,13 +60,14 @@ LINE_SMOOTH = 2  # smoothing reach, in half widths of the outline
 
 
 def range_colours(groups: list[list], geoms: dict, unnamed: set, parent: dict, stacked: set,
-                  seed: int = 1, steps: int = 200_000) -> dict:
+                  seed: int = 1, steps: int = 200_000, drawn: dict | None = None) -> dict:
     """Colour every range so that no two that touch share a colour, at any levels.
 
     `groups` are the sibling groups, each largest first; `parent` maps a range to its parent;
     `stacked` holds the parents drawn under their children (a parent's outline is otherwise the union
     of its children's, ADR 0003). Two ranges touch when their outlines come within TOUCH_DEG and
-    neither lies inside the other, or when one is a stacked parent's child. Rules:
+    neither lies inside the other, or when one is a stacked parent's child; with `drawn` (the map's
+    simplified outlines, where they differ), also when those come within TOUCH_DEG. Rules:
 
     - touching ranges never share a colour (any two ranges can be shown together in the app);
     - touching siblings are never a hard-to-tell-apart pair (CONFUSABLE), as when one level is drawn;
@@ -87,13 +88,14 @@ def range_colours(groups: list[list], geoms: dict, unnamed: set, parent: dict, s
         return out
 
     up = {g: ancestors(g) for g in keys}
-    tree = shapely.STRtree([geoms[g] for g in keys])
     near: dict = {g: set() for g in keys}
-    for i, g in enumerate(keys):
-        for j in tree.query(geoms[g], predicate="dwithin", distance=TOUCH_DEG):
-            o = keys[j]
-            if o != g and o not in up[g] and g not in up[o]:
-                near[g].add(o)
+    for shapes in [geoms] + ([{g: drawn.get(g, geoms[g]) for g in keys}] if drawn else []):
+        tree = shapely.STRtree([shapes[g] for g in keys])
+        for g in keys:
+            for j in tree.query(shapes[g], predicate="dwithin", distance=TOUCH_DEG):
+                o = keys[j]
+                if o != g and o not in up[g] and g not in up[o]:
+                    near[g].add(o)
     for g in keys:
         if parent.get(g) in stacked and parent[g] in near:
             near[g].add(parent[g])

@@ -3,12 +3,17 @@
 import type { Feature, Region } from "./data";
 import { hasSoiusaChildren } from "./data";
 
-const KEY = (region: string) => `relief-atlas.shown.${region}`;
+// "shown2": ticks saved before level 0 and the level-1 start (2026-12-02) are left behind, so every
+// continent starts once at level 1.
+const KEY = (region: string) => `relief-atlas.shown2.${region}`;
 
-/** The ranges ticked on this continent in this browser, those still on its map. */
+/** The ranges ticked on this continent in this browser, those still on its map; at first every range of
+ * level 1 (the top entry's sub-ranges). */
 export function storedShown(region: Region): Set<string> {
   try {
-    const ids = JSON.parse(localStorage.getItem(KEY(region.index.region)) ?? "[]") as unknown;
+    const stored = localStorage.getItem(KEY(region.index.region));
+    if (stored === null) return new Set(rangesToDepth(region, 1));
+    const ids = JSON.parse(stored) as unknown;
     if (Array.isArray(ids)) return new Set(ids.filter((id): id is string => typeof id === "string" && drawable(region, id)));
   } catch {
     // storage blocked or garbled: start empty
