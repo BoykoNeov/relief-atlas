@@ -106,6 +106,8 @@ def ancestors(attrs: pd.DataFrame, root: int | list[int]) -> pd.DataFrame:
 # other overlap still stops the build.
 SLIVERS = {11638: [11241]}
 SLIVER_SNAP_DEG = 1e-5
+# A parent's part outside its sub-ranges counts when larger than this share of it (less is rounding).
+REST_SHARE = 1e-3
 
 
 def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: list[float]) -> dict[int, object]:
@@ -117,7 +119,9 @@ def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: lis
     (`tolerances[-1]`, degrees); each parent is then built from its children, so its outline runs exactly
     along theirs. Ranges of several levels are drawn at once (ticked ones, app/src/shown.ts) and upper
     levels are seen zoomed in: a parent simplified on its own, more coarsely, drew straight lines across
-    its sub-ranges' finer edges.
+    its sub-ranges' finer edges. Where a parent's sub-ranges do not fill it (GMBA's unnamed "De Long
+    Mountains (nn)" filler in Alaska holds only the Lisburne Hills, 5% of it), the part left over joins
+    the coverage as a piece of its own, so the parent keeps its extent.
     """
     ids = list(inside["gmba_id"])
     paths = inside["path"] if "path" in inside else [[g] for g in ids]
@@ -126,10 +130,18 @@ def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: lis
     for g, path in zip(ids, paths):
         if len(path) > 1 and path[-2] in known:
             children.setdefault(path[-2], []).append(g)
-    leaves = [g for g in ids if g not in children]
+    leaves: list = [g for g in ids if g not in children]
     # Neighbours' shared borders match to within a fraction of a millimetre, not exactly; on a 1e-6
     # degree grid (~0.1 m) they coincide, as coverage_simplify needs.
-    geoms = shapely.set_precision(outlines.loc[leaves].geometry.values, 1e-6)
+    geoms = list(shapely.set_precision(outlines.loc[leaves].geometry.values, 1e-6))
+    for g, kids in children.items():
+        whole = shapely.set_precision(outlines.at[g, "geometry"], 1e-6)
+        rest = shapely.difference(whole, shapely.set_precision(
+            shapely.union_all(outlines.loc[kids].geometry.values), 1e-6))
+        rest = shapely.set_precision(rest, 1e-6)
+        if not rest.is_empty and rest.area > REST_SHARE * whole.area:
+            leaves.append(("rest", g))
+            geoms.append(polygons_only(rest))
     pos = {g: i for i, g in enumerate(leaves)}
     for g, others in SLIVERS.items():
         if g in pos and all(o in pos for o in others):
@@ -143,13 +155,13 @@ def simplified(inside: pd.DataFrame, outlines: gpd.GeoDataFrame, tolerances: lis
 
     def build(g: int):
         if g not in out:
-            out[g] = polygons_only(shapely.set_precision(
-                shapely.union_all([build(c) for c in children[g]]), SIMPLE_GRID_DEG))
+            parts = [build(c) for c in children[g]] + ([out[("rest", g)]] if ("rest", g) in out else [])
+            out[g] = polygons_only(shapely.set_precision(shapely.union_all(parts), SIMPLE_GRID_DEG))
         return out[g]
 
     for g in ids:
         build(g)
-    return out
+    return {g: out[g] for g in ids}
 
 
 def qid(url) -> str | None:

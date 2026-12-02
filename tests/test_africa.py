@@ -55,6 +55,15 @@ def test_simplified_siblings_keep_one_shared_border():
     assert out[1].symmetric_difference(shapely.union_all([b, c])).area == pytest.approx(0, abs=1e-12)
 
 
+def test_simplified_parent_keeps_what_its_sub_ranges_leave_out():
+    attrs, outlines = toy_hierarchy()
+    outlines.loc[1, "geometry"] = shapely.box(0, 0, 2, 1)  # A reaches beyond B and C
+    out = gmba.simplified(attrs, outlines, [0.05])
+    assert out[1].area == pytest.approx(2.0, abs=1e-9)
+    assert out[1].contains(shapely.union_all([out[2], out[3]]))
+    assert set(out) == {1, 2, 3}
+
+
 def test_simplified_rejects_overlapping_siblings():
     attrs, outlines = toy_hierarchy()
     outlines.loc[2, "geometry"] = shapely.box(0, 0, 0.7, 1)  # now overlaps C
