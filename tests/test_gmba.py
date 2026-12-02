@@ -106,12 +106,26 @@ def test_atlas_outputs(atlas, tmp_path):
 def test_sibling_colours_keep_touching_ranges_apart():
     # A row of five unit squares; each touches only its neighbours. Square 9 is unnamed filler.
     geoms = {i: shapely.box(i, 0, i + 1, 1) for i in range(5)} | {9: shapely.box(0, 5, 1, 6)}
-    fill = display.sibling_colours([[0, 1, 2, 3, 4, 9]], geoms, unnamed={9})
+    fill = display.range_colours([[0, 1, 2, 3, 4, 9]], geoms, unnamed={9}, parent={}, stacked=set())
     assert fill[9] == display.UNNAMED
     for a, b in zip(range(4), range(1, 5)):
         assert fill[a] != fill[b]
         assert frozenset((fill[a], fill[b])) not in display.CONFUSABLE
     assert len({fill[i] for i in range(5)}) == 5  # spread over the palette, not two alternating colours
+
+
+def test_range_colours_keep_neighbours_of_different_parents_apart():
+    # Two parents side by side (A over 0..2, B over 2..4), each with two children; parent A is drawn
+    # under its children. A child of A touches B and B's children: none may share a colour with them.
+    geoms = {"A": shapely.box(0, 0, 2, 1), "B": shapely.box(2, 0, 4, 1),
+             "a1": shapely.box(0, 0, 1, 1), "a2": shapely.box(1, 0, 2, 1),
+             "b1": shapely.box(2, 0, 3, 1), "b2": shapely.box(3, 0, 4, 1)}
+    parent = {"a1": "A", "a2": "A", "b1": "B", "b2": "B"}
+    groups = [["A", "B"], ["a1", "a2"], ["b1", "b2"]]
+    fill = display.range_colours(groups, geoms, set(), parent, stacked={"A"})
+    for x, y in [("A", "B"), ("a2", "B"), ("A", "b1"), ("a2", "b1"), ("a1", "A"), ("a2", "A")]:
+        assert fill[x] != fill[y], (x, y)
+    assert fill == display.range_colours(groups, geoms, set(), parent, stacked={"A"})  # repeatable
 
 
 def test_label_line_follows_elongated_outlines():

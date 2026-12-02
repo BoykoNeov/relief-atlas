@@ -207,7 +207,10 @@ def build(region: dict, shp: Path = SHP, id_file: Path = ID_FILE) -> tuple[dict,
     groups = ([by_size(tops + ne_tops)] + [by_size(children[g]) for g in inside["gmba_id"] if children[g]]
               + [by_size(children[r.key]) for r in ner if r.children]
               + [by_size(children[u.key]) for u in units if children[u.key]])
-    fill = display.sibling_colours(groups, geoms, unnamed)
+    parent = {c: p for p, cs in children.items() for c in cs}
+    # Parents the app draws under their children, whose outlines need not fill them (app/src/shown.ts).
+    stacked = {r.key for r in ner if r.children} | {u.parent_gmba for u in units if u.parent_gmba is not None}
+    fill = display.range_colours(groups, geoms, unnamed, parent, stacked)
 
     features = []
     for r in rows.sort_values(["Hier_Lvl", "gmba_id"]).itertuples():

@@ -1,13 +1,15 @@
 """Map display hints for mountain outlines: a fill colour, a label point and, for elongated
 ranges, a label line per range.
 
-The app colours one level at a time (the sub-ranges of the range being explored), so only
-siblings are ever on the map together. Colours are chosen per sibling group so that touching
-siblings never share a colour or get a hard-to-tell-apart pair. A range keeps its colour
-wherever it is shown.
+The app draws the sub-ranges of the range being explored, and beside them any ranges ticked, at
+any levels, so any two ranges can be on the map together. Touching ranges therefore never share a
+colour, touching siblings never get a hard-to-tell-apart pair either, and touching ranges of
+different parents avoid one where they can (range_colours). A range keeps its colour wherever it
+is shown. Europe needs eight colours: around Mont Blanc eight ranges, GMBA's massif and SOIUSA
+groups reaching over its edges, all touch one another.
 
 Palette: the categorical hues of the dataviz reference palette, minus its green (it vanishes
-against forest on the basemap). Unnamed GMBA filler polygons get a neutral grey and no label.
+against forest on the basemap), plus a teal and a pink for the eighth and ninth. Unnamed GMBA filler polygons get a neutral grey and no label.
 
 Label lines (ADR 0013, stage 2): an elongated range's name runs along the middle of its outline,
 curved as the range is. The middle line is the longest path through the outline's medial axis
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import heapq
 import math
+import random
 
 import geopandas as gpd
 import numpy as np
@@ -33,9 +36,14 @@ PALETTE = [
     "#e87ba4",  # magenta
     "#4a3aa7",  # violet
     "#e34948",  # red
+    "#0f8b9e",  # teal
+    "#d14fbf",  # pink
 ]
-# Pairs too alike to put side by side (orange/yellow, orange/red, magenta/red).
-CONFUSABLE = {frozenset(p) for p in [("#eb6834", "#eda100"), ("#eb6834", "#e34948"), ("#e87ba4", "#e34948")]}
+# Pairs too alike to put side by side: orange/yellow, orange/red and magenta/red, and blue/violet, the
+# pairs closest together (colour difference under 15 in CIE Lab) when blended at the app's fill opacity,
+# 0.4, over the basemap's land colours; teal's closest is aqua, at 16.
+CONFUSABLE = {frozenset(p) for p in [("#eb6834", "#eda100"), ("#eb6834", "#e34948"), ("#e87ba4", "#e34948"),
+                                     ("#2a78d6", "#4a3aa7")]}
 UNNAMED = "#9a9a94"
 TOUCH_DEG = 0.01  # outlines closer than this (about 1 km) count as touching
 MERCATOR = "EPSG:3857"  # the map's projection, so label points sit inside what is drawn
@@ -51,27 +59,118 @@ LINE_POINTS = 40  # about the most points a stored line keeps
 LINE_SMOOTH = 2  # smoothing reach, in half widths of the outline
 
 
-def sibling_colours(groups: list[list[int]], geoms: dict[int, object], unnamed: set[int]) -> dict[int, str]:
-    """Colour each group of siblings (given largest first) so touching siblings differ.
+def range_colours(groups: list[list], geoms: dict, unnamed: set, parent: dict, stacked: set,
+                  seed: int = 1, steps: int = 200_000) -> dict:
+    """Colour every range so that no two that touch share a colour, at any levels.
 
-    Among the allowed colours, the one used least so far in the group wins (ties go to palette
-    order), which spreads a group across the palette instead of reusing the first few colours.
+    `groups` are the sibling groups, each largest first; `parent` maps a range to its parent;
+    `stacked` holds the parents drawn under their children (a parent's outline is otherwise the union
+    of its children's, ADR 0003). Two ranges touch when their outlines come within TOUCH_DEG and
+    neither lies inside the other, or when one is a stacked parent's child. Rules:
+
+    - touching ranges never share a colour (any two ranges can be shown together in the app);
+    - touching siblings are never a hard-to-tell-apart pair (CONFUSABLE), as when one level is drawn;
+    - touching ranges of different parents avoid such pairs where they can;
+    - siblings spread over the palette: the colour least used in the group so far wins.
+
+    A greedy pass group by group, then a seeded search that recolours ranges breaking a rule until
+    none does, then one that cuts cross-branch hard-to-tell-apart pairs without breaking a rule. The
+    same input always gives the same colours. Unnamed filler gets UNNAMED grey and no rule.
     """
-    colours: dict[int, str] = {}
+    keys = [g for group in groups for g in group if g not in unnamed]
+    colours: dict = {g: UNNAMED for group in groups for g in group if g in unnamed}
+
+    def ancestors(g):
+        out = set()
+        while (g := parent.get(g)) is not None:
+            out.add(g)
+        return out
+
+    up = {g: ancestors(g) for g in keys}
+    tree = shapely.STRtree([geoms[g] for g in keys])
+    near: dict = {g: set() for g in keys}
+    for i, g in enumerate(keys):
+        for j in tree.query(geoms[g], predicate="dwithin", distance=TOUCH_DEG):
+            o = keys[j]
+            if o != g and o not in up[g] and g not in up[o]:
+                near[g].add(o)
+    for g in keys:
+        if parent.get(g) in stacked and parent[g] in near:
+            near[g].add(parent[g])
+            near[parent[g]].add(g)
+    pos = {g: i for i, g in enumerate(keys)}
+    nb = {g: sorted(near[g], key=pos.get) for g in keys}
+    sib = {g: {o for o in nb[g] if parent.get(o) == parent.get(g)} for g in keys}
+    n = len(PALETTE)
+    alike = [[frozenset((PALETTE[a], PALETTE[b])) in CONFUSABLE for b in range(n)] for a in range(n)]
+
+    def hard_pair(g, o, c, d):
+        return c == d or (o in sib[g] and alike[c][d])
+
+    def soft_pair(g, o, c, d):
+        return o not in sib[g] and alike[c][d]
+
+    col: dict = {}
     for group in groups:
-        used: dict[str, int] = {c: 0 for c in PALETTE}
+        used = [0] * n
         for g in group:
             if g in unnamed:
-                colours[g] = UNNAMED
                 continue
-            near = {colours[o] for o in group
-                    if o in colours and o != g and shapely.dwithin(geoms[g], geoms[o], TOUCH_DEG)}
-            strict = [c for c in PALETTE if c not in near and not any(frozenset((c, n)) in CONFUSABLE for n in near)]
-            loose = [c for c in PALETTE if c not in near]
-            options = strict or loose or PALETTE
-            colours[g] = min(options, key=lambda c: (used[c], PALETTE.index(c)))
-            used[colours[g]] += 1
-    return colours
+            col[g] = min(range(n), key=lambda c: (sum(hard_pair(g, o, c, col[o]) for o in nb[g] if o in col),
+                                                  sum(soft_pair(g, o, c, col[o]) for o in nb[g] if o in col),
+                                                  used[c], c))
+            used[col[g]] += 1
+
+    rnd = random.Random(seed)
+    for rule in (hard_pair, soft_pair):
+        # Recolour ranges that break the rule; a move that undoes a recent one waits (tabu) unless it
+        # leads to the fewest breaks yet. The soft pass may never break the hard rule. cost[g][c]: the
+        # breaks g would take part in with colour c, kept up to date as ranges change colour.
+        cost = {g: [sum(rule(g, o, c, col[o]) for o in nb[g]) for c in range(n)] for g in keys}
+        guard = {g: [sum(hard_pair(g, o, c, col[o]) for o in nb[g]) for c in range(n)] for g in keys}
+        bad = {g for g in keys if cost[g][col[g]]}
+        total = sum(cost[g][col[g]] for g in keys)
+        best, best_col, banned = total, dict(col), {}
+        for step in range(steps):
+            if not bad:
+                break
+            pick = None
+            for g in sorted(bad, key=pos.get):
+                now = cost[g][col[g]]
+                for c in range(n):
+                    if c == col[g] or (rule is soft_pair and guard[g][c]):
+                        continue
+                    d = cost[g][c] - now
+                    if banned.get((g, c), -1) > step and total + 2 * d >= best:
+                        continue
+                    if pick is None or d < pick[0] or (d == pick[0] and rnd.random() < 0.5):
+                        pick = (d, g, c)
+            if pick is None or (rule is soft_pair and pick[0] >= 0):
+                break  # the soft pass only takes moves that help
+            d, g, c = pick
+            old = col[g]
+            banned[(g, old)] = step + len(bad) // 2 + rnd.randrange(10)
+            col[g] = c
+            total += 2 * d
+            for o in nb[g]:
+                for k in range(n):
+                    cost[o][k] += rule(o, g, k, c) - rule(o, g, k, old)
+                    guard[o][k] += hard_pair(o, g, k, c) - hard_pair(o, g, k, old)
+                if cost[o][col[o]]:
+                    bad.add(o)
+                else:
+                    bad.discard(o)
+            if cost[g][c]:
+                bad.add(g)
+            else:
+                bad.discard(g)
+            if total < best:
+                best, best_col = total, dict(col)
+        col = best_col
+        if rule is hard_pair and best:
+            raise ValueError(f"range colours: {best // 2} touching pairs still break the rules; "
+                             f"PALETTE needs another colour")
+    return colours | {g: PALETTE[c] for g, c in col.items()}
 
 
 def label_point(geom) -> list[float]:

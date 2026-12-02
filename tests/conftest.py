@@ -53,6 +53,7 @@ SLOW = {
     "tests/test_peak_qualifiers.py::fixture=peaks": {"peaks"},
     "tests/test_soiusa.py::fixture=measured": {"soiusa"},                          # reads GMBA
     "tests/test_soiusa_map.py::test_europe_build_is_reproducible": {"mountains", "soiusa"},  # Europe's mountains
+    "tests/test_range_colours.py::test_touching_ranges_never_share_a_colour": {"mountains"},  # 21 s, all maps
 }
 
 # What a changed fix file can affect. Only data files: the layers' code imports from one another
