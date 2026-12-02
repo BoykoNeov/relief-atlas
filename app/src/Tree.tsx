@@ -104,7 +104,8 @@ export function Tree({ region, selected, zoom, onPick, onFocus, onZoom, shown, o
             <span className="show" />
           )}
           <button className="name" onClick={() => onPick(id)} onDoubleClick={() => onFocus(id)}>
-            {ticked && <span className="swatch" style={{ background: f.display?.fill }} />}
+            {/* Always there, so a tick does not move the name. */}
+            <span className="swatch" style={{ background: ticked ? f.display?.fill : "transparent" }} />
             {name}
           </button>
           {subs.length > 0 && (

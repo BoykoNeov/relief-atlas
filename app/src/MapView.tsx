@@ -25,6 +25,7 @@ import {
   ancestry, arc, capPoints, crossesAntimeridian, displayName, frameBounds, hasSoiusaChildren, mappedArea, mergeCaps, terrainLabelClass, type Bbox, type Cap,
   type Feature, type PeakPoint, type Region, type Terrain,
 } from "./data";
+import { partlyCovered } from "./shown";
 
 // Set once per page, not per map.
 if (import.meta.env.PROD) setWorkerUrl(workerUrl);
@@ -1038,12 +1039,15 @@ export function MapView({ region, current, selected, colour, shown, zoom, focus 
     map.setPaintProperty("ranges-fill", "fill-opacity", opacity);
     map.setPaintProperty("ranges-fill", "fill-color", quizOn ? QUIZ_TINT : ["get", "fill"]);
     // Ticked ranges: all of them clickable, and those the current level does not colour drawn here.
-    // The range being explored and those above it are not filled while ticked: their fill would lie over
-    // the sub-ranges drawn below it (another layer, so no sort key orders them). Their outlines stay.
+    // A ticked range with ticked ranges inside it is not filled, only outlined: its sub-ranges cover it
+    // (ADR 0003) and their colours would be muddied by its own under them. A parent its sub-ranges need
+    // not fill (SOIUSA's, Antarctica's) is filled under them. Whether it is the range being explored
+    // does not matter: a ticked range opened in the list keeps its colour.
     const coloured = new Set(colour ? level : []);
-    const above = new Set(ancestry(region.byId, current).map((f) => f.id));
     const extra = [...shown].filter((id) => !coloured.has(id));
-    const filled = extra.filter((id) => !above.has(id));
+    const covered = new Set<string>();
+    for (const id of shown) for (const a of ancestry(region.byId, id).slice(0, -1)) covered.add(a.id);
+    const filled = extra.filter((id) => !covered.has(id) || partlyCovered(region, region.byId.get(id)!));
     map.setFilter("shown-hit", idMatch([...shown]));
     map.setFilter("shown-fill", idMatch(filled));
     map.setFilter("shown-line", ["all", idMatch(extra), ["!=", ["get", "cut"], true]]);

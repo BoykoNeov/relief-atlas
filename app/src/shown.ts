@@ -3,16 +3,22 @@
 import type { Feature, Region } from "./data";
 import { hasSoiusaChildren } from "./data";
 
-// "shown2": ticks saved before level 0 and the level-1 start (2026-12-02) are left behind, so every
-// continent starts once at level 1.
-const KEY = (region: string) => `relief-atlas.shown2.${region}`;
+// "shown3": ticks saved before the level-2 start (Europe level 3; 2026-12-02) are left behind, so every
+// continent starts once at its first level.
+const KEY = (region: string) => `relief-atlas.shown3.${region}`;
 
-/** The ranges ticked on this continent in this browser, those still on its map; at first every range of
- * level 1 (the top entry's sub-ranges). */
+/** The level a continent starts at: 2, and 3 on Europe's map (owner's choice, 2026-12-02), or the list's
+ * last level where it has fewer. */
+export function firstLevel(region: Region): number {
+  return Math.min(region.index.region === "europe" ? 3 : 2, maxDepth(region));
+}
+
+/** The ranges ticked on this continent in this browser, those still on its map; at first every range
+ * down to its first level (firstLevel). */
 export function storedShown(region: Region): Set<string> {
   try {
     const stored = localStorage.getItem(KEY(region.index.region));
-    if (stored === null) return new Set(rangesToDepth(region, 1));
+    if (stored === null) return new Set(rangesToDepth(region, firstLevel(region)));
     const ids = JSON.parse(stored) as unknown;
     if (Array.isArray(ids)) return new Set(ids.filter((id): id is string => typeof id === "string" && drawable(region, id)));
   } catch {
@@ -70,6 +76,6 @@ export function rangesToDepth(region: Region, depth: number): string[] {
 }
 
 /** A range whose sub-ranges need not fill it (see rangesToDepth). */
-function partlyCovered(region: Region, f: Feature): boolean {
+export function partlyCovered(region: Region, f: Feature): boolean {
   return hasSoiusaChildren(region, f) || !!f.source_ids.natural_earth?.length;
 }
