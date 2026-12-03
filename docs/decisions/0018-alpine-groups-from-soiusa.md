@@ -1,6 +1,6 @@
 # 0018 — Finer Alpine subdivisions from SOIUSA
 
-- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule, decided 2026-12-01); stage 2 done 2026-12-01 (the Dolomites' 62 units named, linked and in the quiz); stage 3 done 2026-12-01 (the Graian and Pennine Alps' 124 units); stage 4 done 2026-12-01 (the Julian Alps and Prealps' 23 units)
+- Status: accepted (the open questions decided 2026-11-29); stage 1 done 2026-11-29, its two held links decided by the owner the same day; stage 2 part 1 done 2026-11-30 (every Alpine unit in Explore under SOIUSA's Italian names; the Dolomites' names held for the owner's naming rule, decided 2026-12-01); stage 2 done 2026-12-01 (the Dolomites' 62 units named, linked and in the quiz); stage 3 done 2026-12-01 (the Graian and Pennine Alps' 124 units); stage 4 done 2026-12-01 (the Julian Alps and Prealps' 23 units); stage 5 done 2026-12-03 (the Southern Rhaetian Alps' 20 units)
 - Date: 2026-11-29
 
 ## Context
@@ -175,6 +175,20 @@ The owner chose the Julian Alps next (2026-12-01). The section's 23 units lie in
 ### Stage 4, a held link decided (2026-12-03)
 
 The Krn Group is linked to Slovene Wikipedia's "Krnsko pogorje" (Q89268098), though the article gives no SOIUSA code (owner's decision). It has one Wikipedia, so the group stays tier 3.
+
+### Stage 5 done (2026-12-03): the Southern Rhaetian Alps (II/C-28), 20 units
+
+Claude chose the section (the owner left the choice to it, 2026-12-03): the Ortler, Adamello, Presanella and Brenta groups and the Nonsberg ridges, wholly in Italy (Bozen, Trento, Sondrio, Brescia), so the rules already decided cover every unit and no new language rule was needed.
+
+**Names** (`pipeline/features/soiusa_names.yaml`, sources gathered 2026-12-03: Italian Wikipedia's articles giving each unit's code, English and German Wikipedia, Wikidata). English Wikipedia names one unit, the Sobretta-Gavia Group. South Tyrol has the larger share of three units (the Ortler–Cevedale supergroup, the Ortler Group, the Veneziaspitze–Eggenspitze chain), but no source names any of them in German apart from German Wikipedia's "Ortler-Alpen", which would repeat GMBA's Ortler Alps; so they follow the Italian unit names with the peaks' English Wikipedia names inside, as rule 3 of stage 3 has it. Two units take Italian Wikipedia's names over ARPA's, as the Fiemme supergroups did: Catena delle Maddalene (SOIUSA's Gruppo Olmi-Luco, the article says so) and Costiera della Mendola (Gruppo Roen-Macaion). Repeated names told apart by their main peaks (rule 3): Adamello–Corno Baitone Group (SOIUSA's "Gruppo dell'Adamello p.d.", under the Adamello Group), Massiccio Presanella–Gabbiolo (under the Presanella Group), Cima Tosa–Cima Brenta Group ("Gruppo di Brenta p.d.", under the Brenta–Paganella Group and GMBA's Brenta Group). The peaks' English names make two chain names mix languages: Catena Veneziaspitze–Hintere Eggenspitze (SOIUSA's Catena Venezia-Sternai; Cima Sternai is English Wikipedia's Hintere Eggenspitze) and Catena Ilmenspitze–Laugenspitze–Roen (Catena Olmi-Luco-Roen). Both follow the written rules; they are the names the owner may want to look at first.
+
+**Links:** 7 units, each to its own item: the Ortler–Cevedale, Sobretta-Gavia, Adamello and Presanella supergroups, the Catena delle Maddalene and the Costiera della Mendola. The Paganella Group is not linked: Italian Wikipedia's "Paganella" article gives its code, but the item is the mountain's in English Wikipedia and a peak on this map.
+
+**Tiers** (`wikidata_ranges_europe` fetched again, 2026-12-03; two other items gained a Wikipedia): Adamello Group tier 2 (10 Wikipedias); the other 19 tier 3 (Ortler–Cevedale Group 9, Sobretta-Gavia Group 8).
+
+**Peaks** (each unit's five highest, and other peaks within 400 m; Copernicus GLO-30 at the points): Vordere Eggenspitze merged with GeoNames' "Cima Sternai Meridionale" (one top, 43 m apart, 3,385 m). Eight peaks among the five highest showed a bot item's height that Copernicus contradicts while GeoNames' fits within 60 m (I Dossoni 1,881 m shown, 2,910 m stated by GeoNames, 2,890 m read; Cima di Laste, Monte Gabbiolo, Monte Folletto, Crozzon di Folgorida, Cima del Tirlo, Corno Tremoncelli, Monte Ranzo): `show_height` entries. Left as they are: Cima di Vermiglio (3,321 m shown, GeoNames 3,459 m, Copernicus 3,387 m within 400 m: neither fits) and Monte Nero of the Presanella (Wikidata's 3,252 m fits at the point; GeoNames' 3,344 m fits a top 300 m west). Close distinct summits stay apart (the Zufallspitzen and the Nördliche Zufallspitze, the Dosson's three tops, Paganella and La Roda: Copernicus 2,126 m at the Paganella's point and 2,104 m at La Roda's, two tops).
+
+**Left for later (owner, 2026-12-03):** the same bot heights show on many lesser peaks here (176 of the section's peaks have stated heights more than 60 m apart, most of them a bot item's beside GeoNames') and probably across the Alps and the map. A map-wide check of bot items' heights against GeoNames and Copernicus is not done.
 
 ## Owner's answers to the plan's questions (2026-11-29)
 

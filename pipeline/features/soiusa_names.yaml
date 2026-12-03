@@ -943,3 +943,92 @@ names:
     name: "Matajur Group"
     names: {en: "Matajur Group", it: "Gruppo del Matajur"}
     why: "After its main peak (Q1481385), the same name in Italian and Slovene. No item of its own. Outline: 59% Slovenia, 41% Italy (41% Udine, 26% Kanal, 18% Kobarid, 15% Tolmin)."
+  # Stage 5 (2026-12-03): the Southern Rhaetian Alps (II/C-28), wholly in Italy, by the rules above (Lombardy and
+  # Trentino Italian, South Tyrol German where a source names the unit so; peaks under English Wikipedia's names
+  # inside unit names; a name repeating a parent's told apart by its main peaks).
+  "II/C-28.I-A":
+    name: "Ortler–Cevedale Group"
+    names: {en: "Ortler–Cevedale Group", de: "Ortler-Alpen", it: "Catena Ortles-Cevedale"}
+    wikidata: Q63521967
+    why: "Italian Wikipedia's article on the unit, 'Gruppo Ortles-Cevedale' (its SOIUSA code), with the Ortler under English Wikipedia's name (Q650695; Monte Cevedale shortened, as SOIUSA does). German Wikipedia's article on the same item is 'Ortler-Alpen', which would repeat GMBA's Ortler Alps above it (rule 3), so not shown first. Outline: 52% Bozen, 28% Trento, 16% Sondrio, 4% Brescia."
+  "II/C-28.I-A.1":
+    name: "Ortler Group"
+    names: {en: "Ortler Group", it: "Gruppo dell'Ortles"}
+    why: "After the Ortler (Q650695), English Wikipedia's name, the same in German; South Tyrol (69%). No source names the group in German (German Wikipedia's 'Ortlergruppe' is the whole Ortler Alps). No item of its own (Italian Wikipedia's 'Gruppo dell'Ortles' redirects to the supergroup's article). Outline: 69% Bozen, 31% Sondrio."
+  "II/C-28.I-A.2":
+    name: "Cevedale Group"
+    names: {en: "Cevedale Group", it: "Gruppo del Cevedale"}
+    why: "After Monte Cevedale (Q1287528); Trentino (52%), Italian. No item of its own. Outline: 52% Trento, 28% Sondrio, 18% Brescia, 2% Bozen."
+  "II/C-28.I-A.3":
+    name: "Catena Veneziaspitze–Hintere Eggenspitze"
+    names: {en: "Catena Veneziaspitze–Hintere Eggenspitze", it: "Catena Venezia-Sternai"}
+    why: "SOIUSA's Catena kept in Italy; its peaks under English Wikipedia's names: Cima Venezia is 'Veneziaspitze' (Q2512894), Cima Sternai 'Hintere Eggenspitze' (Q1350325). No source names the unit in German (German Wikipedia's Zufrittkamm is one of its ridges, running on to Merano). No item of its own. Outline: 64% Bozen, 36% Trento."
+  "II/C-28.I-B":
+    name: "Sobretta-Gavia Group"
+    names: {en: "Sobretta-Gavia Group", de: "Sobretta-Gavia-Gruppe", it: "Gruppo Sobretta-Gavia"}
+    wikidata: Q830258
+    why: "English Wikipedia's article (Italian Wikipedia's gives its SOIUSA code). Outline: 58% Sondrio, 42% Brescia."
+  "II/C-28.I-B.4":
+    name: "Costiera del Monte Gavia"
+    names: {en: "Costiera del Monte Gavia", it: "Costiera del monte Gavia"}
+    why: "Lombardy, Italian; SOIUSA's Costiera kept in Italy, 'Monte' capitalised as in Monte Gavia's name (Q1945843). No item of its own. Outline: 55% Brescia, 45% Sondrio."
+  "II/C-28.I-B.5":
+    name: "Sobretta Group"
+    names: {en: "Sobretta Group", it: "Gruppo del Sobretta"}
+    why: "After Monte Sobretta (Q937491); Lombardy. No item of its own. Outline: 100% Sondrio."
+  "II/C-28.II-A":
+    name: "Catena Ilmenspitze–Laugenspitze–Roen"
+    names: {en: "Catena Ilmenspitze–Laugenspitze–Roen", it: "Catena Olmi-Luco-Roen"}
+    why: "Trentino (52%); SOIUSA's Catena kept in Italy; its peaks under English Wikipedia's names: Cima Olmi is 'Ilmenspitze' (Q3676752), Monte Luco 'Laugenspitze' (Q1682914), Monte Roen 'Roen' (Q913922). No item of its own (Italian Wikipedia's title redirects to the Nonsberg Group's article, GMBA's range above it). Outline: 52% Trento, 48% Bozen."
+  "II/C-28.II-A.1":
+    name: "Catena delle Maddalene"
+    names: {en: "Catena delle Maddalene", de: "Ilmenkamm", it: "Gruppo Olmi-Luco (Maddalene)"}
+    wikidata: Q3663450
+    why: "Italian Wikipedia's article, which says the chain is SOIUSA's Gruppo Olmi-Luco; its name, not ARPA's, as for the Fiemme supergroups; Trentino (52%), Italian. German Wikipedia has no article ('Ilmenkamm', from the Italian article). Outline: 52% Trento, 48% Bozen."
+  "II/C-28.II-A.2":
+    name: "Costiera della Mendola"
+    names: {en: "Costiera della Mendola", de: "Mendelkamm", it: "Gruppo Roen-Macaion"}
+    wikidata: Q254378
+    why: "Italian Wikipedia's article on the unit (its SOIUSA code; 'detta anche Gruppo Roen-Macaion'), its name, not ARPA's; Trentino (52%), Italian. German Wikipedia: Mendelkamm. Outline: 52% Trento, 48% Bozen."
+  "II/C-28.III-A":
+    name: "Adamello Group"
+    names: {en: "Adamello Group", de: "Adamellogruppe", it: "Gruppo dell'Adamello"}
+    wikidata: Q351592
+    why: "Italian Wikipedia's article on the unit (a SOIUSA supergroup, it says), after Mount Adamello (Q351582; 'Adamello', as SOIUSA shortens it). Outline: 55% Brescia, 45% Trento."
+  "II/C-28.III-A.1":
+    name: "Adamello–Corno Baitone Group"
+    names: {en: "Adamello–Corno Baitone Group", it: "Gruppo dell'Adamello p.d."}
+    why: "SOIUSA's 'Gruppo dell'Adamello p.d.' (proper) would repeat the supergroup's name: told apart by its main peaks (rule 3), Mount Adamello (3,539 m, Q351582) and Corno Baitone (Q1102011), the other of its peaks with an English article (subgroup c, Italian Wikipedia). No item of its own. Outline: 91% Brescia, 9% Trento."
+  "II/C-28.III-A.2":
+    name: "Catena Re di Castello–Blumone"
+    names: {en: "Catena Re di Castello–Blumone", it: "Catena Re di Castello-Blumone"}
+    why: "Lombardy, Italian; SOIUSA's name, after Monte Re di Castello (Q3861895) and Cornone di Blumone (Q3693787). No item of its own. Outline: 68% Brescia, 32% Trento."
+  "II/C-28.III-A.3":
+    name: "Catena Carè Alto–Breguzzo"
+    names: {en: "Catena Carè Alto–Breguzzo", it: "Catena Carè Alto-Breguzzo"}
+    why: "Trentino, Italian; SOIUSA's name, after Carè Alto (Q669567) and the Val di Breguzzo. No item of its own. Outline: 100% Trento."
+  "II/C-28.III-B":
+    name: "Presanella Group"
+    names: {en: "Presanella Group", it: "Gruppo della Presanella"}
+    wikidata: Q3777614
+    why: "Italian Wikipedia's article on the unit (a SOIUSA supergroup, it says), after the Presanella (Q2094363), English Wikipedia's name. Outline: 100% Trento."
+  "II/C-28.III-B.4":
+    name: "Massiccio Presanella–Gabbiolo"
+    names: {en: "Massiccio Presanella–Gabbiolo", it: "Massiccio della Presanella"}
+    why: "SOIUSA's 'Massiccio della Presanella' would repeat the supergroup's name: told apart by its two highest peaks (rule 3), the Presanella (3,558 m) and Monte Gabbiolo (3,458 m, GeoNames; Italian Wikipedia's Presanella article); SOIUSA's Massiccio kept in Italy. No item of its own. Outline: 100% Trento."
+  "II/C-28.III-B.5":
+    name: "Massiccio di Nambron"
+    names: {en: "Massiccio di Nambron", it: "Massiccio di Nambron"}
+    why: "Trentino, Italian; SOIUSA's name, after the Val Nambrone. No item of its own. Outline: 100% Trento."
+  "II/C-28.IV-A":
+    name: "Brenta–Paganella Group"
+    names: {en: "Brenta–Paganella Group", it: "Gruppo di Brenta e della Paganella"}
+    why: "Trentino; SOIUSA's 'Gruppo di Brenta e della Paganella', 'Group' in English. Not 'Brenta Group', English Wikipedia's name of GMBA's range above it (rule 3). No item of its own. Outline: 100% Trento."
+  "II/C-28.IV-A.1":
+    name: "Cima Tosa–Cima Brenta Group"
+    names: {en: "Cima Tosa–Cima Brenta Group", it: "Gruppo di Brenta p.d."}
+    why: "SOIUSA's 'Gruppo di Brenta p.d.' (proper) would repeat GMBA's Brenta Group above it: told apart by its two highest peaks (rule 3), Cima Tosa (3,173 m, Q594670) and Cima Brenta (3,151 m, Q221844), English Wikipedia's names. No item of its own. Outline: 100% Trento."
+  "II/C-28.IV-A.2":
+    name: "Paganella Group"
+    names: {en: "Paganella Group", it: "Gruppo della Paganella"}
+    why: "Trentino; after the Paganella (Q2046117). Not linked: Italian Wikipedia's article calls the Paganella a mountain group and gives this unit's code, but the item is the mountain's in English Wikipedia and on this map (a peak), and a unit is never linked to its main peak's item (owner's decision, 2026-12-01). Outline: 100% Trento."

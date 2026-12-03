@@ -16,6 +16,13 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Europe, the Southern Rhaetian Alps' SOIUSA units (ADR 0018, stage 5): duplicates among each unit's five highest
+  # peaks, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
+  - keys: [wikidata:Q21000140, wikidata:Q31639478]
+    why: >-
+      Vordere Eggenspitze (Wikidata, 3,385 m) and GeoNames' "Cima Sternai Meridionale" (3,385 m; its bot item
+      Q31639478 gives 3,256 m), 43 m apart on one top beside the Hintere Eggenspitze (Cima Sternai): one peak.
+      Copernicus GLO-30 reads 3,366 m at the points and 3,375 m within 250 m, which fits 3,385 m, not 3,256 m.
   # Europe, the Julian Alps' SOIUSA units (ADR 0018, stage 4): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - keys: [wikidata:Q812023, geonames:3218169]
@@ -50534,6 +50541,40 @@ name:
       Asia: the Russian label "Центральный (вулкан)" without its qualifier, in the Latin script; not the English "Central (volcano)".
 
 show_height:
+  # Europe, the Southern Rhaetian Alps' SOIUSA units (ADR 0018, stage 5): among each unit's five highest, a bot
+  # item's height (GeoNames' ground-model value, not the summit's) that Copernicus GLO-30 contradicts (2026-12-03)
+  - key: geonames:6618657
+    why: >-
+      Monte Ranzo, Paganella Group: GeoNames gives 1,835 m, Wikidata 1,684 m (a bot item, Q31634576); Copernicus GLO-30 reads 1,833 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:6691972
+    why: >-
+      Crozzon di Folgorida, Catena Carè Alto–Breguzzo: GeoNames gives 3,075 m, Wikidata 2,895 m (a bot item, Q31636599); Copernicus GLO-30 reads 3,035 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:6691978
+    why: >-
+      Monte Gabbiolo, Presanella: GeoNames gives 3,458 m, Wikidata 3,341 m (a bot item, Q31636680); Copernicus GLO-30 reads 3,442 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:6692065
+    why: >-
+      Monte Folletto, Catena Carè Alto–Breguzzo: GeoNames gives 3,338 m, Wikidata 3,233 m (a bot item, Q31636922); Copernicus GLO-30 reads 3,306 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:6697963
+    why: >-
+      Cima di Laste, Massiccio di Nambron: GeoNames gives 2,770 m, Wikidata 2,510 m (a bot item, Q31645642); Copernicus GLO-30 reads 2,721 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:6933127
+    why: >-
+      I Dossoni, Costiera del Monte Gavia: GeoNames gives 2,910 m, Wikidata 1,881 m (a bot item, Q31654800); Copernicus GLO-30 reads 2,890 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:6933174
+    why: >-
+      Cima del Tirlo, Costiera del Monte Gavia: GeoNames gives 2,929 m, Wikidata 2,656 m (a bot item, Q31655054); Copernicus GLO-30 reads 2,881 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:6933214
+    why: >-
+      Corno Tremoncelli, Costiera del Monte Gavia: GeoNames gives 2,834 m, Wikidata 2,704 m (a bot item, Q31655350); Copernicus GLO-30 reads 2,820 m within 150 m of the point,
+      which fits GeoNames' value.
   # Europe, the Julian Alps' SOIUSA units (ADR 0018, stage 4)
   - key: geonames:6931164
     why: >-
