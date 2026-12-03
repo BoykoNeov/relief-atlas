@@ -23,7 +23,7 @@ same_peak:
       Louwihorn (Wikidata and GeoNames 6934962, 3,776 m) and "Lauihorn" (its bot item Q22372795 and GeoNames 6934876,
       3,779 m), the older spelling of one name, 1.2 km apart. Lauihorn's point lies on the Gletscherhorn's slope
       (Copernicus GLO-30 2,904 m at the point, 3,591 m at most within 400 m); Louwihorn's is on the top (3,761 m, 3,771 m
-      within 100 m), and no other summit near either reaches 3,700 m but the Rottalhorn's ridge. Lauihorn showed as the
+      within 100 m), which fits its 3,776 m. Lauihorn showed as the
       Gletscherhorn–Hockenhorn Group's fifth peak. One peak, drawn at Louwihorn's point (draw_at).
   - keys: [geonames:6698190, wikidata:Q920863, wikidata:Q22528792]
     why: >-
@@ -22547,7 +22547,9 @@ not_same_peak:
       longer in GeoNames' dump) had been joined to the Blüemlisalp (Blüemlisalphorn, 3,660 m), 930 m south-east of it:
       the Blüemlisalp's item lists "Blüemlisalp-Rothorn" among its aliases, with the massif's other summits, so the
       name rule joined the Rothorn to both of the Blüemlisalphorn's records. A summit of its own; kept apart from both
-      records (this entry and the next) and drawn at its own point. The two records are one peak (same_peak).
+      records (this entry and the next) and drawn at its own point, which lies off the top (Copernicus GLO-30 3,141 m
+      at the point, 3,196 m within 100 m, 3,271 m within 400 m); no source has a record on it. The two records are one
+      peak (same_peak).
   - keys: [geonames:6934627, wikidata:Q22578975]
     why: >-
       Blüemlisalp Rothorn kept apart from the Blüemlisalp's other record (the entry above).
