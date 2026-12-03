@@ -25,7 +25,7 @@ import {
   ancestry, arc, capPoints, crossesAntimeridian, displayName, frameBounds, hasSoiusaChildren, mappedArea, mergeCaps, terrainLabelClass, type Bbox, type Cap,
   type Feature, type PeakPoint, type Region, type Terrain,
 } from "./data";
-import { partlyCovered } from "./shown";
+import { gapsOf, partlyCovered } from "./shown";
 
 // Set once per page, not per map.
 if (import.meta.env.PROD) setWorkerUrl(workerUrl);
@@ -1026,8 +1026,11 @@ export function MapView({ region, current, selected, colour, shown, zoom, focus 
     map.setFilter("terrain-selected-fill", idIn(outlined));
     map.setFilter("terrain-selected-edge", idIn(outlined));
     map.setFilter("ranges-hit", idIn(level));
-    map.setFilter("ranges-line", uncut(level));
-    map.setFilter("ranges-cut-line", idIn(level));
+    // The current level's sub-ranges are outlined in quiz mode only: in Explore only ticked ranges are
+    // drawn (owner's choice, 2026-12-03), and the level is only clickable.
+    const levelLines = quizOn ? level : [];
+    map.setFilter("ranges-line", uncut(levelLines));
+    map.setFilter("ranges-cut-line", idIn(levelLines));
     map.setFilter("parent-edge", idIn(hasSoiusaChildren(region, region.byId.get(current)) ? [current] : []));
     map.setFilter("selected-fill", idIn(colour ? [] : leaf));
     map.setFilter("selected-line", uncut(leaf));
@@ -1039,21 +1042,31 @@ export function MapView({ region, current, selected, colour, shown, zoom, focus 
     map.setPaintProperty("ranges-fill", "fill-opacity", opacity);
     map.setPaintProperty("ranges-fill", "fill-color", quizOn ? QUIZ_TINT : ["get", "fill"]);
     // Ticked ranges: all of them clickable, and those the current level does not colour drawn here.
-    // A ticked range with ticked ranges inside it is not filled, only outlined: its sub-ranges cover it
-    // (ADR 0003) and their colours would be muddied by its own under them. A parent its sub-ranges need
-    // not fill (SOIUSA's, Antarctica's) is filled under them. Whether it is the range being explored
-    // does not matter: a ticked range opened in the list keeps its colour.
+    // A ticked range with ticked ranges inside it is not drawn as a whole: its sub-ranges cover it (ADR
+    // 0003) and their colours would be muddied by its own under them, and its outline would run round
+    // sub-ranges not ticked. It is drawn as the sub-ranges no tick lies in or under (gapsOf), in its own
+    // colour and with their outlines. A parent its sub-ranges need not fill (SOIUSA's, Antarctica's) is
+    // filled under them. Whether it is the range being explored does not matter: a ticked range opened
+    // in the list keeps its colour.
     const coloured = new Set(colour ? level : []);
     const extra = [...shown].filter((id) => !coloured.has(id));
     const covered = new Set<string>();
     for (const id of shown) for (const a of ancestry(region.byId, id).slice(0, -1)) covered.add(a.id);
     const filled = extra.filter((id) => !covered.has(id) || partlyCovered(region, region.byId.get(id)!));
+    const gaps = gapsOf(region, shown);
+    const byOwner = new Map<string, string[]>();
+    for (const [gap, owner] of gaps) byOwner.set(owner, [...(byOwner.get(owner) ?? []), gap]);
+    const drawn = [...filled, ...gaps.keys()];
     map.setFilter("shown-hit", idMatch([...shown]));
-    map.setFilter("shown-fill", idMatch(filled));
-    map.setFilter("shown-line", ["all", idMatch(extra), ["!=", ["get", "cut"], true]]);
-    map.setFilter("shown-cut-line", idMatch(extra));
+    map.setFilter("shown-fill", idMatch(drawn));
+    map.setFilter("shown-line", ["all", idMatch(drawn), ["!=", ["get", "cut"], true]]);
+    map.setFilter("shown-cut-line", idMatch(drawn));
+    const owners = [...byOwner].filter(([owner]) => region.byId.get(owner)?.display?.fill);
+    map.setPaintProperty("shown-fill", "fill-color", owners.length
+      ? ["match", ["get", "id"], ...owners.flatMap(([owner, ids]) => [ids, region.byId.get(owner)!.display!.fill]), ["get", "fill"]] as unknown as ExpressionSpecification
+      : ["get", "fill"]);
     map.setPaintProperty("shown-fill", "fill-opacity", leaf.length && shown.has(selected)
-      ? ["case", ["==", ["get", "id"], selected], FILL_SELECTED, FILL_FADED]
+      ? ["match", ["get", "id"], [selected, ...(byOwner.get(selected) ?? [])], FILL_SELECTED, FILL_FADED]
       : FILL_OPACITY);
   }, [ready, region, current, selected, colour, quizOn, shown]);
 

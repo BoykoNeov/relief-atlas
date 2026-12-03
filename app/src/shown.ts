@@ -79,3 +79,29 @@ export function rangesToDepth(region: Region, depth: number): string[] {
 export function partlyCovered(region: Region, f: Feature): boolean {
   return hasSoiusaChildren(region, f) || !!f.source_ids.natural_earth?.length;
 }
+
+/** The parts of ticked ranges that their ticked sub-ranges leave out, so a ticked range is still coloured
+ * where none of the ranges inside it is ticked: each sub-range under a ticked range (not one whose
+ * sub-ranges need not fill it) with no ticked range in or above it below that range, mapped to the ticked
+ * range it stands for, whose colour it takes. A ticked range with nothing ticked inside it has none. */
+export function gapsOf(region: Region, shown: ReadonlySet<string>): Map<string, string> {
+  const gaps = new Map<string, string>();
+  const holds = new Map<string, boolean>();
+  const holdsTick = (f: Feature): boolean => {
+    let v = holds.get(f.id);
+    if (v === undefined) holds.set(f.id, (v = children(region, f).some((c) => shown.has(c.id) || holdsTick(c))));
+    return v;
+  };
+  const fill = (f: Feature, owner: string) => {
+    for (const c of children(region, f)) {
+      if (shown.has(c.id)) continue; // drawn as itself, and fills its own gaps
+      if (holdsTick(c) || !drawable(region, c.id)) fill(c, owner);
+      else gaps.set(c.id, owner);
+    }
+  };
+  for (const id of shown) {
+    const f = region.byId.get(id);
+    if (f && holdsTick(f) && !partlyCovered(region, f)) fill(f, id);
+  }
+  return gaps;
+}
