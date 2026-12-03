@@ -1346,3 +1346,143 @@ names:
     name: "Camino–Concarena Group"
     names: {en: "Camino–Concarena Group", it: "Gruppo Camino-Concarena"}
     why: "After Pizzo Camino (Q3786473) and the Concarena (Q3685972), English Wikipedia's 'Pizzo Camino' and 'Concarena'. No item of its own. Outline: 81% Brescia, 19% Bergamo."
+  # Stage 8 (2026-12-03): the Bernese Alps (I/B-12: the Uri Alps, the Bernese Alps proper, the Vaud Alps), wholly in
+  # Switzerland, by the rules above: German in Bern, Uri and Obwalden and in Valais east of the Raspille, French in Vaud and
+  # in Valais west of it (a Valais part by the Rhône side valley it drains into, measured on HydroRIVERS as in stage 3);
+  # Catena -Kette or Chaîne, Massiccio Massif; peaks under English Wikipedia's names inside unit names. Italian
+  # Wikipedia's articles on the chains give German forms in brackets; they are its own glosses, not a German source.
+  "I/B-12.I-A":
+    name: "Dammastock-Sustenhorn-Kette"
+    names: {en: "Dammastock-Sustenhorn-Kette", de: "Dammastock-Sustenhorn-Kette", it: "Catena del Dammastock-Sustenhorn"}
+    why: "Uri, Bern and Valais east of the Raspille (German-speaking), local word for Catena; the German form is Italian Wikipedia's gloss in its article on the unit (its SOIUSA code), an article with no Wikidata item. After the Dammastock (Q15133) and the Sustenhorn (Q16527). No item of its own. Outline: 51% Uri, 39% Bern, 10% Valais."
+  "I/B-12.I-A.1":
+    name: "Dammastock Group"
+    names: {en: "Dammastock Group", it: "Gruppo del Dammastock"}
+    why: "After the Dammastock (Q15133, English Wikipedia's 'Dammastock'). No item of its own. Outline: 52% Bern, 34% Uri, 14% Valais (draining to the Rhône above Gletsch, German-speaking)."
+  "I/B-12.I-A.2":
+    name: "Sustenhorn Group"
+    names: {en: "Sustenhorn Group", it: "Gruppo del Sustenhorn"}
+    why: "After the Sustenhorn (Q16527, English Wikipedia's 'Sustenhorn'). No item of its own. Outline: 90% Uri, 10% Bern."
+  "I/B-12.I-B":
+    name: "Titlis-Uri-Rotstock-Kette"
+    names: {en: "Titlis-Uri-Rotstock-Kette", de: "Titlis-Uri-Rotstock-Kette", it: "Catena del Titlis-Urirostock"}
+    why: "Uri, Bern and Obwalden (German-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code; no Wikidata item) glosses it 'Titlis-Uri Rotstock-Kette', written here with German's hyphens through. ARPA misspells the Uri Rotstock 'Urirostock' (English Wikipedia's 'Uri Rotstock', Q674811). No item of its own. Outline: 71% Uri, 15% Bern, 12% Obwalden, 2% Nidwalden."
+  "I/B-12.I-B.3":
+    name: "Titlis–Spannort Group"
+    names: {en: "Titlis–Spannort Group", it: "Gruppo del Titlis-Spannort"}
+    why: "After the Titlis (Q15138) and the Gross Spannort (Q674478), English Wikipedia's 'Titlis' and 'Gross Spannort' (SOIUSA's shortening kept). No item of its own. Outline: 66% Uri, 21% Bern, 9% Obwalden, 3% Nidwalden."
+  "I/B-12.I-B.4":
+    name: "Uri Rotstock Group"
+    names: {en: "Uri Rotstock Group", it: "Gruppo dell'Urirostock"}
+    why: "After the Uri Rotstock (Q674811, English Wikipedia's 'Uri Rotstock'; ARPA misspells it 'Urirostock'). No item of its own. Outline: 81% Uri, 19% Obwalden."
+  "I/B-12.II-A":
+    name: "Finsteraarhorn-Oberaarhorn-Galmihorn-Kette"
+    names: {en: "Finsteraarhorn-Oberaarhorn-Galmihorn-Kette", de: "Finsteraarhorn-Oberaarhorn-Galmihorn-Kette", it: "Catena Finsteraarhorn-Oberaarhorn-Galmihorn"}
+    wikidata: Q3663390
+    why: "Bern and Valais (draining to the Rhône above Fiesch and to the Fiescher valley, German-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code), whose German gloss this is. Outline: 75% Valais, 25% Bern."
+  "I/B-12.II-A.1":
+    name: "Galmihorn–Sidelhorn Group"
+    names: {en: "Galmihorn–Sidelhorn Group", it: "Gruppo Galmihorn-Sidelhorn"}
+    why: "After the Galmihorn (Q2360595) and the Sidelhorn (Q670269), English Wikipedia's 'Galmihorn' and 'Sidelhorn'. No item of its own. Outline: 89% Valais (German-speaking), 11% Bern."
+  "I/B-12.II-A.2":
+    name: "Finsteraarhorn–Oberaarhorn Group"
+    names: {en: "Finsteraarhorn–Oberaarhorn Group", it: "Gruppo Finsteraarhorn-Oberaarhorn"}
+    why: "After the Finsteraarhorn (Q15127) and the Oberaarhorn (Q2575012), English Wikipedia's 'Finsteraarhorn' and 'Oberaarhorn'. No item of its own. Outline: 66% Bern, 34% Valais."
+  "I/B-12.II-B":
+    name: "Jungfrau-Fiescherhorn-Kette"
+    names: {en: "Jungfrau-Fiescherhorn-Kette", de: "Jungfrau-Fiescherhörner-Kette", it: "Catena Jungfrau-Fiescherhorn"}
+    wikidata: Q3663401
+    why: "Bern and Valais (draining to the Massa and the Fiescher valley, German-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code), whose German gloss is 'Jungfrau-Fiescherhörner-Kette' (kept as another name); SOIUSA's 'Fiescherhorn' is English Wikipedia's 'Grosses Fiescherhorn' (Q30495) shortened, so kept. Outline: 67% Valais, 33% Bern."
+  "I/B-12.II-B.3":
+    name: "Fiescherhorn–Grünhorn Group"
+    names: {en: "Fiescherhorn–Grünhorn Group", it: "Gruppo Fiescherhorn-Grünhorn"}
+    why: "After the Grosses Fiescherhorn (Q30495) and the Grünhorn (Q30496), English Wikipedia's 'Grosses Fiescherhorn' and 'Grünhorn' (SOIUSA's shortening kept). No item of its own. Outline: 57% Valais, 43% Bern."
+  "I/B-12.II-B.4":
+    name: "Jungfrau Group"
+    names: {en: "Jungfrau Group", it: "Gruppo della Jungfrau"}
+    why: "After the Jungfrau (Q15312, English Wikipedia's 'Jungfrau'); with the Eiger and the Mönch. No item of its own (not linked to the Jungfrau, a peak on this map). Outline: 75% Bern, 25% Valais."
+  "I/B-12.II-B.5":
+    name: "Wannenhorn–Eggishorn Group"
+    names: {en: "Wannenhorn–Eggishorn Group", it: "Gruppo Wannenhorn-Eggishorn"}
+    why: "After the Grosses Wannenhorn (Q378519) and the Eggishorn (Q670237), English Wikipedia's 'Grosses Wannenhorn' and 'Eggishorn' (SOIUSA's shortening kept). No item of its own. Outline: 100% Valais (draining to the Massa and the Rhône above Mörel, German-speaking)."
+  "I/B-12.II-C":
+    name: "Schreckhorn-Wetterhorn-Kette"
+    names: {en: "Schreckhorn-Wetterhorn-Kette", de: "Schreckhorn-Wetterhorn-Kette", it: "Catena Schreckhorn-Wetterhorn"}
+    wikidata: Q3663424
+    why: "Bern (German-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code), whose German gloss this is. Outline: 100% Bern."
+  "I/B-12.II-C.6":
+    name: "Schreckhorn Group"
+    names: {en: "Schreckhorn Group", it: "Gruppo del Schreckhorn"}
+    why: "After the Schreckhorn (Q16539, English Wikipedia's 'Schreckhorn'); with the Lauteraarhorn. No item of its own. Outline: 100% Bern."
+  "I/B-12.II-C.7":
+    name: "Wetterhorn Group"
+    names: {en: "Wetterhorn Group", it: "Gruppo del Wetterhorn"}
+    why: "After the Wetterhorn (Q665089, English Wikipedia's 'Wetterhorn'); with the Mittelhorn and the Rosenhorn. No item of its own (not linked to the Wetterhorn, a peak on this map). Outline: 100% Bern."
+  "I/B-12.II-C.8":
+    name: "Ewigschneehorn–Ritzlihorn Group"
+    names: {en: "Ewigschneehorn–Ritzlihorn Group", it: "Gruppo Ewigshneehorn-Ritzlihorn"}
+    why: "After the Ewigschneehorn (Q3498367) and the Ritzlihorn (Q664598), English Wikipedia's 'Ewigschneehorn' and 'Ritzlihorn' (ARPA misspells the first 'Ewigshneehorn'). No item of its own. Outline: 100% Bern."
+  "I/B-12.II-D":
+    name: "Gletscherhorn-Blüemlisalp-Balmhorn-Kette"
+    names: {en: "Gletscherhorn-Blüemlisalp-Balmhorn-Kette", it: "Catena Gletscherhorn-Blümlisalp-Balmhorn"}
+    wikidata: Q3663395
+    why: "Bern and Valais (draining to the Lonza, the Dala and the Massa, German-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code), which gives no German form. SOIUSA's 'Blümlisalp' is English Wikipedia's 'Blüemlisalp' (Q15305), a different spelling, so changed. Outline: 60% Valais, 40% Bern."
+  "I/B-12.II-D.9":
+    name: "Gletscherhorn–Hockenhorn Group"
+    names: {en: "Gletscherhorn–Hockenhorn Group", it: "Gruppo Gletscherhorn-Hockenhorn"}
+    why: "After the Gletscherhorn (Q674403) and the Hockenhorn (Q163131), English Wikipedia's 'Gletscherhorn' and 'Hockenhorn'; with the Lauterbrunnen Breithorn and the Lötschental's north side. No item of its own. Outline: 67% Valais (Lötschental, German-speaking), 33% Bern."
+  "I/B-12.II-D.10":
+    name: "Blüemlisalp–Doldenhorn Group"
+    names: {en: "Blüemlisalp–Doldenhorn Group", it: "Gruppo Blümlisalp-Doldenhorn"}
+    why: "After the Blüemlisalp (Q15305) and the Doldenhorn (Q16647), English Wikipedia's 'Blüemlisalp' and 'Doldenhorn' (SOIUSA's 'Blümlisalp' respelt). No item of its own (not linked to the Blüemlisalp, a peak on this map). Outline: 100% Bern."
+  "I/B-12.II-D.11":
+    name: "Balmhorn–Torrenthorn Group"
+    names: {en: "Balmhorn–Torrenthorn Group", it: "Gruppo Balmhorn-Torrenthorn"}
+    why: "After the Balmhorn (Q15294) and the Torrenthorn (Q2396021), English Wikipedia's 'Balmhorn' and 'Torrenthorn'. No item of its own. Outline: 89% Valais (draining to the Dala and the Lonza, German-speaking), 11% Bern."
+  "I/B-12.II-E":
+    name: "Aletschhorn-Bietschhorn-Kette"
+    names: {en: "Aletschhorn-Bietschhorn-Kette", de: "Aletschhorn-Bietschhorn-Kette", it: "Catena Aletschhorn-Bietschhorn"}
+    wikidata: Q3663360
+    why: "Valais (draining to the Massa, the Lonza and the Bietschbach, German-speaking), local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code), whose German gloss this is. Outline: 100% Valais."
+  "I/B-12.II-E.12":
+    name: "Aletschhorn Group"
+    names: {en: "Aletschhorn Group", it: "Gruppo dell'Aletschhorn"}
+    why: "After the Aletschhorn (Q15293, English Wikipedia's 'Aletschhorn'). No item of its own. Outline: 100% Valais (German-speaking)."
+  "I/B-12.II-E.13":
+    name: "Lötschentaler Breithorn–Nesthorn Group"
+    names: {en: "Lötschentaler Breithorn–Nesthorn Group", it: "Gruppo Breithorn della Lötschental-Nesthorn"}
+    why: "After the Breithorn above Blatten (Q673863) and the Nesthorn (Q16541). English Wikipedia's title for the Breithorn, 'Breithorn (Blatten)', carries a qualifier; its redirect 'Lötschentaler Breithorn', the German name, tells it from the Lauterbrunnen Breithorn next door without one, as SOIUSA's 'Breithorn della Lötschental' does. No item of its own. Outline: 100% Valais (German-speaking)."
+  "I/B-12.II-E.14":
+    name: "Bietschhorn Group"
+    names: {en: "Bietschhorn Group", it: "Gruppo del Bietschhorn"}
+    why: "After the Bietschhorn (Q15289, English Wikipedia's 'Bietschhorn'). No item of its own. Outline: 100% Valais (German-speaking)."
+  "I/B-12.II-F":
+    name: "Wildhorn-Wildstrubel-Kette"
+    names: {en: "Wildhorn-Wildstrubel-Kette", de: "Westberner Alpen", it: "Catena Wildhorn-Wildstrubel"}
+    wikidata: Q3612983
+    why: "A near tie between the languages: of the outline, Bern (German) 32%; of its Valais part, 62% drains to French-speaking valleys (the Lienne, the Sionne, the Morge), 17% to German-speaking ones (the Raspille, the language border, counted German, and the Dala), 9% straight to the Rhône, 12% nearer the Bern side's rivers: about 45% each. German, the owner's choice (2026-12-03): both peaks' names are German and the Bern side is wholly German. Linked to Italian Wikipedia's 'Alpi Bernesi Occidentali' (German gloss 'Westberner Alpen'), which gives the unit's code and says SOIUSA's sector is this one supergroup (the same outline); the sector's name is not used, as it would nearly repeat the Bernese Alps range above. Outline: 68% Valais, 32% Bern."
+  "I/B-12.II-F.15":
+    name: "Wildstrubel–Lohner Group"
+    names: {en: "Wildstrubel–Lohner Group", it: "Gruppo Wildstrubel-Lohner"}
+    why: "After the Wildstrubel (Q15286) and the Gross Lohner (Q870315), English Wikipedia's 'Wildstrubel' and 'Gross Lohner' (SOIUSA's shortening kept). Mostly German-speaking: Bern 38%, and of its Valais part 46% drains to the French-speaking Lienne, 31% to the Raspille and the Dala. No item of its own. Outline: 62% Valais, 38% Bern."
+  "I/B-12.II-F.16":
+    name: "Wildhorn Group"
+    names: {en: "Wildhorn Group", it: "Gruppo del Wildhorn"}
+    why: "After the Wildhorn (Q15249, English Wikipedia's 'Wildhorn'); mostly French-speaking (84% of its Valais part drains to the Lienne, the Sionne and the Morge; Bern 23%), but the name reads the same in either language. No item of its own (not linked to the Wildhorn, a peak on this map). Outline: 77% Valais, 23% Bern."
+  "I/B-12.III-A":
+    name: "Chaîne Diablerets–Muveran"
+    names: {en: "Chaîne Diablerets–Muveran", fr: "Chaîne Diablerets–Muveran", it: "Catena Diablerets-Muveran"}
+    why: "Vaud and Valais west of the Raspille (draining to the Lizerne, the Losentse and the Avançon, French-speaking), local word for Catena. Italian Wikipedia has no article on it. No item of its own (the Vaud Alps item is the GMBA range's above it). Outline: 62% Valais, 35% Vaud, 3% Bern."
+  "I/B-12.III-A.1":
+    name: "Diablerets"
+    names: {en: "Diablerets", fr: "Les Diablerets", de: "Les Diablerets", it: "Massiccio dei Diablerets"}
+    wikidata: Q15139
+    why: "English Wikipedia's article on the massif ('Diablerets', the item of Italian Wikipedia's 'Les Diablerets', which gives the group's SOIUSA code; not a peak on this map, whose summit is the Sommet des Diablerets). French-speaking. Outline: 55% Valais, 38% Vaud, 8% Bern."
+  "I/B-12.III-A.2":
+    name: "Massif du Muveran"
+    names: {en: "Massif du Muveran", fr: "Massif du Muveran", it: "Massiccio del Muveran"}
+    why: "After the Grand Muveran (Q674584, English Wikipedia's 'Grand Muveran'; SOIUSA's shortening kept), French-speaking, local word for Massiccio. No item of its own. Outline: 68% Valais, 32% Vaud."
+  "I/B-12.III-A.3":
+    name: "Massif des Dents de Morcles"
+    names: {en: "Massif des Dents de Morcles", fr: "Massif des Dents de Morcles", it: "Massiccio dei Dents de Morcles"}
+    why: "After the Dents de Morcles (Q691708), the plural of French Wikipedia's article and SOIUSA, for the mountain's two summits; English Wikipedia's title is the singular 'Dent de Morcles'. French-speaking, local word for Massiccio. No item of its own. Outline: 67% Valais, 33% Vaud."

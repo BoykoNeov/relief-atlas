@@ -4012,8 +4012,8 @@ sources:
     query: fetch_ranges
     path: wikidata/europe/ranges.json
     region: europe
-    bytes: 257239
-    sha256: 5cbab2143358860fd0073a0ca1244162a9ff9f931324b15b7082bccee25bb54b
+    bytes: 257883
+    sha256: 2c49288cb76992bf65f69c60feb11ade74899a88e511d99a5339791d546230c9
     fetched: 2026-12-03
 
   wikidata_ranges_south_america:

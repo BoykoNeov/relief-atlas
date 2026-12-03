@@ -16,6 +16,32 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Europe, the Bernese Alps' SOIUSA units (ADR 0018, stage 8): duplicates among each unit's five highest peaks and other
+  # peaks within 400 m, checked against Copernicus GLO-30, GeoNames and Wikipedia (2026-12-03)
+  - keys: [wikidata:Q22585358, wikidata:Q22372795]
+    why: >-
+      Louwihorn (Wikidata and GeoNames 6934962, 3,776 m) and "Lauihorn" (its bot item Q22372795 and GeoNames 6934876,
+      3,779 m), the older spelling of one name, 1.2 km apart. Lauihorn's point lies on the Gletscherhorn's slope
+      (Copernicus GLO-30 2,904 m at the point, 3,591 m at most within 400 m); Louwihorn's is on the top (3,761 m, 3,771 m
+      within 100 m), and no other summit near either reaches 3,700 m but the Rottalhorn's ridge. Lauihorn showed as the
+      Gletscherhorn–Hockenhorn Group's fifth peak. One peak, drawn at Louwihorn's point (draw_at).
+  - keys: [geonames:6698190, wikidata:Q920863, wikidata:Q22528792]
+    why: >-
+      Gärstenhörner (Wikidata, a group of summits, and GeoNames 6698190, 3,189 m) filed at the point of its highest
+      summit, the Mittler Gärstenhorn (Wikidata Q22528792 and GeoNames 10627918, 3,184 m), 26 m away: one top
+      (Copernicus GLO-30 3,088 m within 100 m of both). Merged, as the Grandes Jorasses with Pointe Walker (stage 3);
+      the Hinter and Vorder Gärstenhorn stay apart.
+  - keys: [wikidata:Q22703284, wikidata:Q22630705]
+    why: >-
+      Hohfluh (bot item and GeoNames 6933875) and Hoflüe (bot item Q22630705 and GeoNames 6933880), 2,227 m each, 212 m
+      apart on one ridge top (Copernicus GLO-30 2,224 and 2,226 m within 100 m; nothing higher within 400 m): the old
+      and new spelling of one place, as Sénépy and Le Génépi (stage 6). One peak.
+  - keys: [geonames:2661466, wikidata:Q15305]
+    why: >-
+      The Blüemlisalp's main summit, the Blüemlisalphorn: GeoNames' "Blümlisalphorn" (2661466, 3,664 m, with the bot
+      item Q22578978, 3,660 m) and the Blüemlisalp's item with its GeoNames record "Blüemlisalphorn" (6934627,
+      3,660 m), 33 m apart on one top (Copernicus GLO-30 3,647 m within 100 m). They had been one peak only through
+      Blüemlisalp Rothorn, now kept apart (not_same_peak).
   # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): duplicates among each unit's five highest peaks and
   # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
   - keys: [wikidata:Q7666046, geonames:6931377]
@@ -22513,6 +22539,18 @@ not_a_peak:
 # (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
 # feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
 not_same_peak:
+  # Europe, the Bernese Alps' SOIUSA units (ADR 0018, stage 8): wrong links among each unit's five highest peaks,
+  # checked against Copernicus GLO-30 and Wikidata (2026-12-03)
+  - keys: [geonames:2661466, wikidata:Q22578975]
+    why: >-
+      Blüemlisalp Rothorn (bot item Q22578975, 3,297 m, at 7.76302, 46.49487; its GeoNames record 10627820 is no
+      longer in GeoNames' dump) had been joined to the Blüemlisalp (Blüemlisalphorn, 3,660 m), 930 m south-east of it:
+      the Blüemlisalp's item lists "Blüemlisalp-Rothorn" among its aliases, with the massif's other summits, so the
+      name rule joined the Rothorn to both of the Blüemlisalphorn's records. A summit of its own; kept apart from both
+      records (this entry and the next) and drawn at its own point. The two records are one peak (same_peak).
+  - keys: [geonames:6934627, wikidata:Q22578975]
+    why: >-
+      Blüemlisalp Rothorn kept apart from the Blüemlisalp's other record (the entry above).
   # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): wrong links among each unit's five highest peaks and
   # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
   - keys: [geonames:3033723, wikidata:Q3003298, geonames:7287806]
@@ -25143,6 +25181,11 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # Europe, the Bernese Alps' SOIUSA units (ADR 0018, stage 8): points among each unit's five highest peaks, checked
+  # against Copernicus GLO-30 (2026-12-03)
+  - key: geonames:6934962
+    why: >-
+      Louwihorn, drawn at its own GeoNames point on the top (same_peak above), not at Lauihorn's on the slope.
   # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): points among each unit's five highest peaks and
   # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
   - key: wikidata:Q3113702
@@ -50623,6 +50666,11 @@ name:
       Asia: the Russian label "Центральный (вулкан)" without its qualifier, in the Latin script; not the English "Central (volcano)".
 
 show_height:
+  # Europe, the Bernese Alps' SOIUSA units (ADR 0018, stage 8): among each unit's five highest, a bot item's height
+  # that Copernicus GLO-30 contradicts while GeoNames' fits (2026-12-03)
+  - key: geonames:10627927
+    why: >-
+      Vorder Sustenlimihorn, Sustenhorn Group: GeoNames gives 3,314 m, Wikidata 3,260 m (a bot item, Q22430422); Copernicus GLO-30 reads 3,304 m within 100 m.
   # Europe, the Bergamo Alps' and Prealps' SOIUSA units (ADR 0018, stage 7): among each unit's five highest (counted with
   # the right heights), a bot item's height that Copernicus GLO-30 contradicts while GeoNames' fits (2026-12-03)
   - key: geonames:6932191
