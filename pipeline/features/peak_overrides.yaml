@@ -16,6 +16,12 @@ is_a_peak:
 
 # Records that are one peak. Merged in addition to the automatic rules.
 same_peak:
+  # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): duplicates among each unit's five highest peaks and
+  # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
+  - keys: [wikidata:Q7666046, geonames:6931377]
+    why: >-
+      Sénépy (Wikidata and GeoNames 6931376, 1,769 m) and GeoNames' "Le Génépi" (1,769 m, SOIUSA's Génépi), 126 m
+      apart: Copernicus GLO-30 reads one top, 1,768 m, 21 m from Sénépy's point and 107 m from Le Génépi's. One peak.
   # Europe, the Southern Rhaetian Alps' SOIUSA units (ADR 0018, stage 5): duplicates among each unit's five highest
   # peaks, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
   - keys: [wikidata:Q21000140, wikidata:Q31639478]
@@ -19853,6 +19859,20 @@ same_peak:
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
+  # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): records that are no peak among each unit's five highest peaks and
+  # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
+  - key: wikidata:Q136047480
+    why: >-
+      "col des Prés-les-Fonts" (3,221 m), a pass filed as a summit, which the name rule joined to the Pic des
+      Prés-les-Fonts (Q48748273, 3,358 m; Copernicus GLO-30 3,337 m 53 m from its point) and whose name the peak
+      showed. Dropped, as the map's other passes filed as summits (ADR 0011, stage 2).
+  - key: wikidata:Q3382550
+    why: >-
+      Pics de Combeynot ("Massif du Combeynot"), a group of summits (French Wikipedia; classed as a massif), linked
+      to GeoNames' Pic Ouest de Combeynot (6559554, 3,155 m), which showed under the massif's name. The item is
+      dropped as a range filed as a peak (ADR 0011, stage 2); the summit stays, under its own name. The two
+      not_same_peak entries that kept this item apart from Pic Est de Combeynot are removed; Pic Ouest and Pic
+      Est stay apart by their own entries.
   # Europe, the Graian Alps' SOIUSA units (ADR 0018, stage 3): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - key: wikidata:Q971868
@@ -22436,6 +22456,17 @@ not_a_peak:
 # (filed in feature_ids.csv under `geonames_apart`, since their old rows name the first key's
 # feature). Heights at each point read from Copernicus GLO-30 (highest cell within 400 m).
 not_same_peak:
+  # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): wrong links among each unit's five highest peaks and
+  # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
+  - keys: [geonames:3033723, wikidata:Q3003298, geonames:7287806]
+    why: >-
+      The name rule joined the Croix de Belledonne (Wikidata, and GeoNames' "La Croix de Belledonne", 2,926 m) to
+      the Grand Pic de Belledonne (2,977 m) through GeoNames' "Sommet de Belledonne" (3033723, the Grand Pic's
+      record): two summits with their own English Wikipedia articles, and the Grand Pic showed the Croix's
+      2,926 m. Kept apart.
+  - keys: [wikidata:Q3113702, wikidata:Q3003298, geonames:7287806]
+    why: >-
+      The same pair, kept apart from the Grand Pic de Belledonne's own item too.
   # Europe, the Pennine Alps' SOIUSA units (ADR 0018, stage 3): wrong links among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - keys: [wikidata:Q15120, geonames:7626321]
@@ -23956,18 +23987,6 @@ not_same_peak:
       (higher and lower, front and rear, east and west...): two summits, each with its own record (ADR
       0011 stage 2). The same pair by their Wikidata items, for maps whose GeoNames files lack the
       records.
-  - keys: [wikidata:Q3382550, geonames:3024154]
-    why: >-
-      Held-peaks (ADR 0011 stage 7, held class: qualifier joins): Massif du Combeynot (3,155 m) and Pic
-      Est de Combeynot (3,145 m) were joined by the name rule; their names differ by a qualifier (higher
-      and lower, front and rear, east and west...): two summits, each with its own record (ADR 0011
-      stage 2).
-  - keys: [wikidata:Q3382550, wikidata:Q31646990]
-    why: >-
-      Held-peaks (ADR 0011 stage 7, held class: qualifier joins): Massif du Combeynot (3,155 m) and Pic
-      Est de Combeynot (3,145 m) were joined by the name rule; their names differ by a qualifier (higher
-      and lower, front and rear, east and west...): two summits, each with its own record (ADR 0011
-      stage 2). The same pair by their Wikidata items, for maps whose GeoNames files lack the records.
   - keys: [geonames:3036626, wikidata:Q133138917]
     why: >-
       Held-peaks (ADR 0011 stage 7, held class: qualifier joins): Aiguilles d'Arves (3,513/3,514 m) and
@@ -25067,6 +25086,12 @@ not_same_peak:
 # off the summit, often rounded to whole minutes, and Wikidata's is on it. Heights at each point read
 # from Copernicus GLO-30 (highest cell within 400 m).
 draw_at:
+  # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): points among each unit's five highest peaks and
+  # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
+  - key: wikidata:Q3113702
+    why: >-
+      Grand Pic de Belledonne, drawn at Wikidata's point (Copernicus GLO-30 2,866 m within 100 m), not at GeoNames'
+      "Sommet de Belledonne" (3033723), 480 m east on the slope (2,489 m at the point).
   # Europe, the Julian Alps' SOIUSA units (ADR 0018, stage 4): duplicates among each unit's five highest peaks,
   # checked against Copernicus GLO-30 and Wikipedia (2026-12-01)
   - key: geonames:3218169
@@ -50541,6 +50566,24 @@ name:
       Asia: the Russian label "Центральный (вулкан)" without its qualifier, in the Latin script; not the English "Central (volcano)".
 
 show_height:
+  # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): among each unit's five highest, a bot item's height
+  # that Copernicus GLO-30 contradicts while GeoNames' fits (2026-12-03)
+  - key: geonames:7576642
+    why: >-
+      Pointe Durand, Chaîne Ailefroide–Pelvoux (Mont Pelvoux's second summit): GeoNames gives 3,932 m, Wikidata 3,190 m (a bot item, Q31394349);
+      Copernicus GLO-30 reads 3,889 m within 150 m and 3,923 m within 400 m, which fits GeoNames' value.
+  - key: geonames:7576643
+    why: >-
+      Pic de Clouzis, Clouzis Group: GeoNames gives 3,465 m, Wikidata 3,257 m (a bot item, Q31394350); Copernicus GLO-30 reads 3,431 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:7576699
+    why: >-
+      Rocher de l'Yret, Clouzis Group: GeoNames gives 2,830 m, Wikidata 2,656 m (a bot item, Q31663330); Copernicus GLO-30 reads 2,786 m within 150 m of the point,
+      which fits GeoNames' value.
+  - key: geonames:2974848
+    why: >-
+      Pointe de Serre, Mourre-Froid Group: GeoNames gives 2,909 m, Wikidata 2,617 m (a bot item, Q31630005); Copernicus GLO-30 reads 2,877 m within 150 m of the point,
+      which fits GeoNames' value.
   # Europe, the Southern Rhaetian Alps' SOIUSA units (ADR 0018, stage 5): among each unit's five highest, a bot
   # item's height (GeoNames' ground-model value, not the summit's) that Copernicus GLO-30 contradicts (2026-12-03)
   - key: geonames:6618657

@@ -1032,3 +1032,216 @@ names:
     name: "Paganella Group"
     names: {en: "Paganella Group", it: "Gruppo della Paganella"}
     why: "Trentino; after the Paganella (Q2046117). Not linked: Italian Wikipedia's article calls the Paganella a mountain group and gives this unit's code, but the item is the mountain's in English Wikipedia and on this map (a peak), and a unit is never linked to its main peak's item (owner's decision, 2026-12-01). Outline: 100% Trento."
+  # The Dauphiné Alps (I/A-5; ADR 0018, stage 6, 2026-12-03): all in France, so French by the stage-3 rules
+  # (Chaîne, Massif for Catena, Massiccio; 'Group' English; repeated names told apart by their main peaks).
+  "I/A-5.I-A":
+    name: "Chaîne Aiguilles d'Arves–Mas de la Grave"
+    names: {en: "Chaîne Aiguilles d'Arves–Mas de la Grave", fr: "Chaîne Aiguilles d'Arves–Mas de la Grave", it: "Catena Aiguilles d'Arves-Mas de la Grave"}
+    why: "France, local word for Catena; after its two groups. Not linked: Italian Wikipedia's article on the unit (Q3297665, its SOIUSA code) is the item of GMBA's Arves Massif above it, as with Vanoise and Mont Blanc (stage 3). Outline: 57% Savoie, 27% Hautes-Alpes, 17% Isère."
+  "I/A-5.I-A.1":
+    name: "Massif des Aiguilles d'Arves"
+    names: {en: "Massif des Aiguilles d'Arves", fr: "Massif des Aiguilles d'Arves", it: "Massiccio delle Aiguilles d'Arves"}
+    why: "France, local word for Massiccio; after the Aiguilles d'Arves (Q1607125, English Wikipedia's name). Close to, but not the same as, GMBA's Arves Massif above it (Massif des Arves). No item of its own. Outline: 69% Savoie, 31% Hautes-Alpes."
+  "I/A-5.I-A.2":
+    name: "Massif Mas de la Grave–Torches"
+    names: {en: "Massif Mas de la Grave–Torches", fr: "Massif Mas de la Grave–Torches", it: "Massiccio Mas de la Grave-Torches"}
+    why: "France, local word for Massiccio; after the Pic du Mas de la Grave (Q3902510) and the Cime des Torches (Q31628440). No item of its own. Outline: 52% Isère, 30% Savoie, 18% Hautes-Alpes."
+  "I/A-5.I-B":
+    name: "Chaîne Pic Bayle–Ouillon"
+    names: {en: "Chaîne Pic Bayle–Ouillon", fr: "Chaîne Pic Bayle–Ouillon", it: "Catena dei Grandes Rousses"}
+    why: "SOIUSA's 'Catena dei Grandes Rousses' would repeat GMBA's Grandes Rousses above it: told apart (rule 3) by its highest peak, the Pic Bayle (3,465 m, Q3382285, English Wikipedia's name), and its other group's, L'Ouillon (Q31635262); France, local word for Catena. Not linked: the Grandes Rousses item (Q542605) is GMBA's range's (linked there through the redirect Q31642616). Outline: 53% Isère, 47% Savoie."
+  "I/A-5.I-B.3":
+    name: "Massif Pic Bayle–Étendard"
+    names: {en: "Massif Pic Bayle–Étendard", fr: "Massif Pic Bayle–Étendard", it: "Massiccio dei Grande Rousses"}
+    why: "SOIUSA's 'Massiccio dei Grande Rousses' (ARPA's spelling; Grandes Rousses) would repeat GMBA's range and the chain above it: told apart (rule 3) by its two highest peaks, the Pic Bayle (3,465 m, Q3382285) and the Pic de l'Étendard (3,464 m, Q24932778); France, local word for Massiccio. No item of its own. Outline: 80% Isère, 20% Savoie."
+  "I/A-5.I-B.4":
+    name: "Ouillon Group"
+    names: {en: "Ouillon Group", it: "Gruppo dell'Ouillon"}
+    why: "France: L'Ouillon (Q31635262); no item of its own. Outline: 100% Savoie."
+  "I/A-5.II-A":
+    name: "Massif des Sept Laux"
+    names: {en: "Massif des Sept Laux", fr: "Massif des Sept Laux", it: "Massiccio dei Sept Laux"}
+    wikidata: Q3850964
+    why: "France, local word for Massiccio; Italian Wikipedia's article on the unit (its SOIUSA code). Spelt as French Wikipedia's 'Sept Laux (lacs)'. The item's French label is 'massif d'Allevard', the name of this unit's group I/A-5.II-A.2, so the label is not used. Outline: 51% Savoie, 49% Isère."
+  "I/A-5.II-A.1":
+    name: "Aiguille Michel–Puy Gris Group"
+    names: {en: "Aiguille Michel–Puy Gris Group", it: "Gruppo Aiguille Michel-Puy Gris"}
+    why: "France: the Aiguille Michel (Q135527115) and Puy Gris (Q31393985); no item of its own. Outline: 54% Isère, 46% Savoie."
+  "I/A-5.II-A.2":
+    name: "Massif d'Allevard"
+    names: {en: "Massif d'Allevard", fr: "Massif d'Allevard", it: "Massiccio d'Allevard"}
+    why: "France, local word for Massiccio; the name French Wikipedia uses (Vallée du Haut Bréda, Pierre Allain). No item of its own. Outline: 100% Isère."
+  "I/A-5.II-A.3":
+    name: "Chaîne de la Dent du Pra"
+    names: {en: "Chaîne de la Dent du Pra", fr: "Chaîne de la Dent du Pra", it: "Catena del Dent du Pra"}
+    why: "France, local word for Catena; 'la dent du Pra' is feminine (French Wikipedia's Chaîne de Belledonne), not SOIUSA's 'del'. No item of its own. Outline: 100% Isère."
+  "I/A-5.II-A.4":
+    name: "Massif du Pic du Frêne"
+    names: {en: "Massif du Pic du Frêne", fr: "Massif du Pic du Frêne", it: "Massiccio del Pic du Frêne"}
+    why: "France, local word for Massiccio; after the Pic du Frêne (Q770346, English Wikipedia's name). No item of its own. Outline: 85% Savoie, 15% Isère."
+  "I/A-5.II-B":
+    name: "Chaîne Grand Pic de Belledonne–Grand Doménon"
+    names: {en: "Chaîne Grand Pic de Belledonne–Grand Doménon", fr: "Chaîne Grand Pic de Belledonne–Grand Doménon", it: "Catena Grand Pic de Belledonne-Grand Doménon"}
+    why: "France, local word for Catena; after the Grand Pic de Belledonne (Q3113702, English Wikipedia's name) and the Pic du Grand Doménon (Q3382427). No item of its own. Outline: 100% Isère."
+  "I/A-5.II-B.4":
+    name: "Grand Doménon–Domène Group"
+    names: {en: "Grand Doménon–Domène Group", it: "Gruppo Grand Doménon-Domène"}
+    why: "France: the Pic du Grand Doménon (Q3382427) and the Grande Lance de Domène (Q3114955). ARPA codes it II-B.4, a number its sibling Massif du Pic du Frêne (II-A.4) already has; Italian Wikipedia's peak articles give II-B.6, SOIUSA's numbering straight through the subsection. Matched by its name and peaks, the key kept as ARPA writes it. No item of its own. Outline: 100% Isère."
+  "I/A-5.II-B.5":
+    name: "Belledonne–Allemont Group"
+    names: {en: "Belledonne–Allemont Group", it: "Gruppo Belledonne-Allemont"}
+    why: "France: the Grand Pic de Belledonne (Q3113702; Italian Wikipedia gives this group's code) and the Grande Lance d'Allemont (Q127380072); no item of its own. Outline: 100% Isère."
+  "I/A-5.III-A":
+    name: "Chaîne Écrins–Grande Ruine–Agneaux"
+    names: {en: "Chaîne Écrins–Grande Ruine–Agneaux", fr: "Chaîne Écrins–Grande Ruine–Agneaux", it: "Catena Écrins-Grande Ruine-Agneaux"}
+    wikidata: Q3663461
+    why: "France, local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Peaks: the Barre des Écrins, the Grande Ruine, Les Agneaux (English Wikipedia's names, shortened as SOIUSA does). Outline: 89% Hautes-Alpes, 11% Isère."
+  "I/A-5.III-A.1":
+    name: "Agneaux Group"
+    names: {en: "Agneaux Group", it: "Gruppo degli Agneaux"}
+    why: "France: Les Agneaux (Q1607148, Montagne des Agneaux); no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.III-A.2":
+    name: "Clouzis Group"
+    names: {en: "Clouzis Group", it: "Gruppo di Clouzis"}
+    why: "France: the Pic de Clouzis (Q31394350); no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.III-A.3":
+    name: "Condamine Group"
+    names: {en: "Condamine Group", it: "Gruppo della Condamine"}
+    why: "France: the Cime de la Condamine; no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.III-A.4":
+    name: "Roche Faurio Group"
+    names: {en: "Roche Faurio Group", it: "Gruppo della Roche Faurio"}
+    why: "France: the Roche Faurio (Q3437511, English Wikipedia's name); no item of its own. Outline: 71% Hautes-Alpes, 29% Isère."
+  "I/A-5.III-A.5":
+    name: "Écrins Group"
+    names: {en: "Écrins Group", it: "Gruppo degli Écrins"}
+    why: "France: the Barre des Écrins (Q30480) and the Dôme de Neige des Écrins. It keeps the name under GMBA's Ecrins Massif, as Mont Blanc Group does under the Mont Blanc Massif (stage 3). No item of its own. Outline: 66% Isère, 34% Hautes-Alpes."
+  "I/A-5.III-A.6":
+    name: "Grande Ruine Group"
+    names: {en: "Grande Ruine Group", it: "Gruppo della Grande Ruine"}
+    why: "France: the Grande Ruine (Q2330728, English Wikipedia's name); no item of its own. Outline: 53% Hautes-Alpes, 47% Isère."
+  "I/A-5.III-B":
+    name: "Chaîne Meije–Râteau–Soreiller"
+    names: {en: "Chaîne Meije–Râteau–Soreiller", fr: "Chaîne Meije–Râteau–Soreiller", it: "Catena Meije-Râteau-Soreiller"}
+    wikidata: Q3663412
+    why: "France, local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Peaks: the Meije, Le Râteau (English Wikipedia's names, shortened as SOIUSA does). Outline: 73% Isère, 27% Hautes-Alpes."
+  "I/A-5.III-B.7":
+    name: "Meije Group"
+    names: {en: "Meije Group", it: "Gruppo della Meije"}
+    why: "France: the Meije (Q1605356, English Wikipedia's name); no item of its own. Outline: 82% Hautes-Alpes, 18% Isère."
+  "I/A-5.III-B.8":
+    name: "Râteau Group"
+    names: {en: "Râteau Group", it: "Gruppo del Râteau"}
+    why: "France: Le Râteau (Q1424535); no item of its own. Outline: 79% Isère, 21% Hautes-Alpes."
+  "I/A-5.III-B.9":
+    name: "Massif du Soreiller"
+    names: {en: "Massif du Soreiller", fr: "Massif du Soreiller", it: "Massiccio del Soreiller"}
+    wikidata: Q16576899
+    why: "France, local word for Massiccio; French Wikipedia's article 'Massif du Soreiller', whose Italian article gives the unit's code. Outline: 100% Isère."
+  "I/A-5.III-C":
+    name: "Chaîne Pelvoux–Bans–Sirac"
+    names: {en: "Chaîne Pelvoux–Bans–Sirac", fr: "Chaîne Pelvoux–Bans–Sirac", it: "Catena Pelvoux-Bans-Sirac"}
+    wikidata: Q3663419
+    why: "France, local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Peaks: Mont Pelvoux, Les Bans (English Wikipedia's names, shortened as SOIUSA does), Le Sirac. Outline: 94% Hautes-Alpes, 6% Isère."
+  "I/A-5.III-C.10":
+    name: "Chaîne Ailefroide–Pelvoux"
+    names: {en: "Chaîne Ailefroide–Pelvoux", fr: "Chaîne Ailefroide–Pelvoux", it: "Catena Ailefroide-Pelvoux"}
+    why: "France, local word for Catena; the Ailefroide (Q1813437) and Mont Pelvoux (Q1440833), English Wikipedia's names. No item of its own. Outline: 70% Hautes-Alpes, 30% Isère."
+  "I/A-5.III-C.11":
+    name: "Bans Group"
+    names: {en: "Bans Group", it: "Gruppo dei Bans"}
+    why: "France: Les Bans (Q637359); no item of its own. Outline: 96% Hautes-Alpes, 4% Isère."
+  "I/A-5.III-C.12":
+    name: "Bonvoisin–Sirac Group"
+    names: {en: "Bonvoisin–Sirac Group", it: "Gruppo Bonvoisin-Sirac"}
+    why: "France: the Pic de Bonvoisin (Q8545732) and Le Sirac (Q3227209); no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.III-D":
+    name: "Chaîne Olan–Rouies"
+    names: {en: "Chaîne Olan–Rouies", fr: "Chaîne Olan–Rouies", it: "Catena Olan-Rouies"}
+    wikidata: Q3663415
+    why: "France, local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Peaks: the Olan (English Wikipedia's 'Olan (mountain)'), Les Rouies. Outline: 69% Isère, 31% Hautes-Alpes."
+  "I/A-5.III-D.13":
+    name: "Rouies Group"
+    names: {en: "Rouies Group", it: "Gruppo dei Rouies"}
+    why: "France: Les Rouies (Q778923); no item of its own. Outline: 50% Isère, 50% Hautes-Alpes."
+  "I/A-5.III-D.14":
+    name: "Vallon des Étages Group"
+    names: {en: "Vallon des Étages Group", it: "Gruppo del Vallon des Étages"}
+    why: "France: the Pointe du Vallon des Étages (Q3393733); no item of its own. Outline: 100% Isère."
+  "I/A-5.III-D.15":
+    name: "Olan Group"
+    names: {en: "Olan Group", it: "Gruppo dell'Olan"}
+    why: "France: the Olan (Q2206161, English Wikipedia's 'Olan (mountain)'); no item of its own. Outline: 51% Isère, 49% Hautes-Alpes."
+  "I/A-5.III-D.16":
+    name: "Chaîne Tête du Clotonnet–Grun de Saint-Maurice"
+    names: {en: "Chaîne Tête du Clotonnet–Grun de Saint-Maurice", fr: "Chaîne Tête du Clotonnet–Grun de Saint-Maurice", it: "Catena Tête du Clotonnet-Grun de Saint Maurice"}
+    why: "France, local word for Catena; the Tête du Clotonnet (Q49754443) and the Grun de Saint-Maurice (Q16640349, its hyphen as Wikidata and GeoNames write it). No item of its own. Outline: 71% Isère, 29% Hautes-Alpes."
+  "I/A-5.III-E":
+    name: "Chaîne Arias–Muzelle"
+    names: {en: "Chaîne Arias–Muzelle", fr: "Chaîne Arias–Muzelle", it: "Catena Arias-Muzelle"}
+    wikidata: Q3663362
+    why: "France, local word for Catena; Italian Wikipedia's article on the unit (its SOIUSA code). Peaks: the Aiguille des Arias, the Roche de la Muzelle. Outline: 100% Isère."
+  "I/A-5.III-E.17":
+    name: "Arias Group"
+    names: {en: "Arias Group", it: "Gruppo degli Arias"}
+    why: "France: the Aiguille des Arias (Q2827887); no item of its own. Outline: 100% Isère."
+  "I/A-5.III-E.18":
+    name: "Muzelle Group"
+    names: {en: "Muzelle Group", it: "Gruppo della Muzelle"}
+    why: "France: the Roche de la Muzelle (Q2430602); no item of its own. Outline: 100% Isère."
+  "I/A-5.IV-A":
+    name: "Taillefer–Grand Armet–Tabor–Sénépy Group"
+    names: {en: "Taillefer–Grand Armet–Tabor–Sénépy Group", it: "Gruppo Taillefer-Grand Armet-Tabor-Génépi"}
+    why: "France: Le Taillefer (Q3514011), the Grand Armet (Q3113506), Le Tabor (Q3513523) and the Sénépy (Q7666046), SOIUSA's 'Génépi' under English Wikipedia's name (GeoNames' 'Le Génépi' is the same top, merged in peak_overrides.yaml). No item of its own. Outline: 100% Isère."
+  "I/A-5.IV-A.1":
+    name: "Chaîne Taillefer–Grand Armet"
+    names: {en: "Chaîne Taillefer–Grand Armet", fr: "Chaîne Taillefer–Grand Armet", it: "Catena Taillefer-Grand Armet"}
+    why: "France, local word for Catena; Le Taillefer (Q3514011) and the Grand Armet (Q3113506). No item of its own. Outline: 100% Isère."
+  "I/A-5.IV-A.2":
+    name: "Tabor–Grand Serre Group"
+    names: {en: "Tabor–Grand Serre Group", it: "Gruppo Tabor-Grand Serre"}
+    why: "France: Le Tabor (Q3513523) and Le Grand Serre (Q3114571); no item of its own. Outline: 100% Isère."
+  "I/A-5.IV-A.3":
+    name: "Sénépy–Conest Group"
+    names: {en: "Sénépy–Conest Group", it: "Gruppo Génépi-Conest"}
+    why: "France: the Sénépy (Q7666046, English Wikipedia's name for SOIUSA's 'Génépi') and the Montagne de Conest (Q3377869); no item of its own. Outline: 100% Isère."
+  "I/A-5.V-A":
+    name: "Chaîne Vieux Chaillol–Colle Blanche"
+    names: {en: "Chaîne Vieux Chaillol–Colle Blanche", fr: "Chaîne Vieux Chaillol–Colle Blanche", it: "Catena Vieux Chaillol-Colle Blanche"}
+    why: "France, local word for Catena; the Vieux Chaillol (Q650955, English Wikipedia's name) and the Pic de Colle Blanche. No item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.V-A.1":
+    name: "Vieux Chaillol Group"
+    names: {en: "Vieux Chaillol Group", it: "Gruppo del Vieux Chaillol"}
+    why: "France: the Vieux Chaillol (Q650955); no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.V-A.2":
+    name: "Pic de Colle Blanche Group"
+    names: {en: "Pic de Colle Blanche Group", it: "Gruppo del Pic de Colle Blanche"}
+    why: "France: the Pic de Colle Blanche; no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.VI-A":
+    name: "Chaîne Rougnoux–Rochelaire–Mourre-Froid"
+    names: {en: "Chaîne Rougnoux–Rochelaire–Mourre-Froid", fr: "Chaîne Rougnoux–Rochelaire–Mourre-Froid", it: "Catena Rougnoux-Rochelaire-Mourre Froid"}
+    why: "France, local word for Catena; the Pointe de Rougnoux (Q3393639), the Pic de Rochelaire (Q31631926) and the Mourre-Froid (Q31636544, hyphened as Wikidata and GeoNames write it). No item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.VI-A.1":
+    name: "Pointes de Rougnoux"
+    names: {en: "Pointes de Rougnoux", it: "Gruppo delle Pointes de Rougnoux"}
+    why: "France: a plural name, so no 'Group' (as Levanne, stage 3); the Pointe de Rougnoux (Q3393639). No item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.VI-A.2":
+    name: "Pic de Rochelaire–Tête de Vautisse Group"
+    names: {en: "Pic de Rochelaire–Tête de Vautisse Group", it: "Gruppo Pic de Rochelaire-Tête de Vautisse"}
+    why: "France: the Pic de Rochelaire (Q31631926) and the Tête de Vautisse (Q3546939); no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.VI-A.3":
+    name: "Mourre-Froid Group"
+    names: {en: "Mourre-Froid Group", it: "Gruppo del Mourre Froid"}
+    why: "France: the Mourre-Froid (Q31636544); no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.VII-A":
+    name: "Chaîne Diablée–Dôme de Gap"
+    names: {en: "Chaîne Diablée–Dôme de Gap", fr: "Chaîne Diablée–Dôme de Gap", it: "Catena Diablée-Dôme de Gap"}
+    why: "France, local word for Catena; the Pointe de la Diablée (Q16591163) and the Dôme de Gap. No item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.VII-A.1":
+    name: "Diablée–Parias Group"
+    names: {en: "Diablée–Parias Group", it: "Gruppo Diablée-Parias"}
+    why: "France: the Pointe de la Diablée (Q16591163) and the Parias; no item of its own. Outline: 100% Hautes-Alpes."
+  "I/A-5.VII-A.2":
+    name: "Massif du Dôme de Gap"
+    names: {en: "Massif du Dôme de Gap", fr: "Massif du Dôme de Gap", it: "Massiccio del Dôme de Gap"}
+    why: "France, local word for Massiccio; no item of its own. Outline: 100% Hautes-Alpes."
