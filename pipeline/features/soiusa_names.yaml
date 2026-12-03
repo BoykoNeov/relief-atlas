@@ -910,7 +910,8 @@ names:
   "II/C-34.I-F.11":
     name: "Krn Group"
     names: {en: "Krn Group", sl: "Krnsko pogorje", it: "Gruppo del Monte Nero"}
-    why: "Slovenia; Krn (Q1430355), not SOIUSA's Italian 'Monte Nero'. Not linked: Slovene Wikipedia's 'Krnsko pogorje' (Q89268098) gives no SOIUSA code (held for the owner). Outline: 100% Slovenia (47% Kobarid, 28% Bovec, 25% Tolmin)."
+    wikidata: Q89268098
+    why: "Slovenia; Krn (Q1430355), not SOIUSA's Italian 'Monte Nero'. Linked to Slovene Wikipedia's 'Krnsko pogorje' (Q89268098), which gives no SOIUSA code (owner's decision, 2026-12-03). Outline: 100% Slovenia (47% Kobarid, 28% Bovec, 25% Tolmin)."
   "II/C-34.I-F.12":
     name: "Ratitovec–Jelovica Group"
     names: {en: "Ratitovec–Jelovica Group", it: "Gruppo Ratitovec-Jelovica"}

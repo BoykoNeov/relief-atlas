@@ -172,6 +172,10 @@ The owner chose the Julian Alps next (2026-12-01). The section's 23 units lie in
 
 **Peaks** (each group's five highest, 75 peaks, and other peaks within 1.5 km, Copernicus GLO-30 at the points): no border peak is listed twice under its Italian and Slovene names. Bavški Grintavec (Wikidata, a point rounded to whole minutes on a slope) merged with GeoNames' Grintavec on the top and drawn there, under its Slovene name, not the item's English label "Bavšica Mount Grintavec". Rž shows GeoNames' 2,538 m, which fits the ground, not Wikidata's 2,455 m (`show_height`). Left as they are: Šmarjetna glava (2,358 m), whose Wikidata point is Veliki Draški vrh's; Mala Ponca, on Velika Ponca's point; Kotova špica, at a point rounded to whole minutes, beside Monte Termine and Veunza, which may be names of the same tops (no source settles it); a GeoNames "Špik" (2,205 m, no item) at Ablanca's point, where the ground reads about 2,000 m. Each is drawn off its summit, and no source has a record on it.
 
+### Stage 4, a held link decided (2026-12-03)
+
+The Krn Group is linked to Slovene Wikipedia's "Krnsko pogorje" (Q89268098), though the article gives no SOIUSA code (owner's decision). It has one Wikipedia, so the group stays tier 3.
+
 ## Owner's answers to the plan's questions (2026-11-29)
 
 1. **A peak's breadcrumb in an overhang:** the GMBA range it stands in decides, then the SOIUSA unit under that range (as proposed). A group's highest point standing in a neighbouring GMBA range shows a breadcrumb through the neighbour; the group's panel still names it as its highest point.
