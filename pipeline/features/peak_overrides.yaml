@@ -19859,6 +19859,63 @@ same_peak:
 
 # Records that are not peaks (e.g. a massif typed as "mountain" next to its own summit).
 not_a_peak:
+  # Europe, the Bergamo Alps' and Prealps' SOIUSA units (ADR 0018, stage 7): records that are no peak among the section's
+  # 249 peaks, checked against Copernicus GLO-30, Wikidata and Italian Wikipedia (2026-12-03). Most are one batch of
+  # items for the Grigne's place names (Q115xxxxxx, 2022-23), all classed as mountains.
+  - key: wikidata:Q3906010
+    why: >-
+      Pizzo Redorta (3,038 m, a real summit of the Coca Group: Italian Wikipedia gives II/C-29.I-A.2.b) has one
+      point, Wikidata's (46.0333, 9.5833), 30 km west of the summit beside Punta Scais, in the Ponteranica Group,
+      where Copernicus GLO-30 reads nothing above 2,363 m within 1.5 km. No GeoNames record, so draw_at has no other
+      point. It showed as the Ponteranica Group's and the Alpi Orobie Occidentali's highest point. Dropped until a
+      right point is found; held for the owner (a hand-placed point would need a new kind of fix).
+  - key: wikidata:Q115517879
+    why: >-
+      Cresta Segantini (2,184 m), a climbing ridge of the Grignetta filed as a summit; its point lies in the
+      Valsassina, 2 km off the ridge (Copernicus GLO-30: 736 m). It showed as the Grigna's second peak.
+  - key: wikidata:Q133272847
+    why: >-
+      Cresta Sinigaglia (2,177 m), a ridge of the Grignetta filed at the Grignetta's height, 243 m from its summit
+      (Copernicus GLO-30: 1,941 m at the point). A ridge filed as a peak, as the Aiguilles Dorées (stage 3).
+  - key: wikidata:Q115682344
+    why: >-
+      Cresta Cermenati, a ridge of the Grignetta (its classic route), filed as a mountain without a height.
+  - key: wikidata:Q107641805
+    why: >-
+      Bocchetta di Calivazzo (Italian label "Bocca di Calivazzo", 1,420 m), a pass in the Grigna filed as a mountain.
+  - key: wikidata:Q115682208
+    why: >-
+      Bocchetta del Guzzi, a pass in the Grigna filed as a mountain.
+  - key: wikidata:Q131841805
+    why: >-
+      Colle Valsecchi (1,898 m), a col on the Grignetta filed as a mountain.
+  - key: wikidata:Q115682940
+    why: >-
+      Forcella di Olino, a pass in the Resegone Group filed as a mountain.
+  - key: wikidata:Q50750654
+    why: >-
+      Forcella dell'Alpe (1,125 m), a pass above Lierna filed as a mountain.
+  - key: wikidata:Q115682977
+    why: >-
+      Passo Palio, a pass in the Valbona–Sornadello Group filed as a mountain.
+  - key: wikidata:Q115683394
+    why: >-
+      Passo degli spagnoli, a pass in the Resegone Group filed as a mountain.
+  - key: wikidata:Q115683001
+    why: >-
+      Bocca del Grassello, a pass in the Valbona–Sornadello Group filed as a mountain.
+  - key: wikidata:Q115682215
+    why: >-
+      Alpe Cetra (1,093 m), an alpine pasture (also classed as a mountain dairy farm) filed as a mountain.
+  - key: wikidata:Q115682802
+    why: >-
+      Alpe Campione (1,682 m), an alpine pasture in the Grigna filed as a mountain.
+  - key: wikidata:Q127223209
+    why: >-
+      Alpe di Esino (1,332 m and 1,250 m), an alpine pasture above Esino Lario filed as a mountain.
+  - key: wikidata:Q50747455
+    why: >-
+      Alpe di Mezzedo (871 m), an alpine pasture filed as a mountain (Copernicus GLO-30: 976 m at the point, on a slope).
   # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): records that are no peak among each unit's five highest peaks and
   # other peaks within 400 m, checked against Copernicus GLO-30 and Wikipedia (2026-12-03)
   - key: wikidata:Q136047480
@@ -50566,6 +50623,33 @@ name:
       Asia: the Russian label "Центральный (вулкан)" without its qualifier, in the Latin script; not the English "Central (volcano)".
 
 show_height:
+  # Europe, the Bergamo Alps' and Prealps' SOIUSA units (ADR 0018, stage 7): among each unit's five highest (counted with
+  # the right heights), a bot item's height that Copernicus GLO-30 contradicts while GeoNames' fits (2026-12-03)
+  - key: geonames:6932191
+    why: >-
+      Monte Zinglo Bernù, Telenek Group: GeoNames gives 2,594 m, Wikidata 2,496 m (a bot item, Q31651009); Copernicus GLO-30 reads 2,567 m within 150 m.
+  - key: geonames:6932217
+    why: >-
+      Monte Palone di Sopressa, Telenek Group: GeoNames gives 2,583 m, Wikidata 2,454 m (a bot item, Q31651140); Copernicus GLO-30 reads 2,561 m within 150 m.
+  - key: geonames:7534444
+    why: >-
+      Cima Tonale, Masoni Group: GeoNames gives 2,544 m, Wikidata 2,332 m (a bot item, Q31666813); Copernicus GLO-30 reads 2,519 m within 150 m.
+  - key: geonames:6694709
+    why: >-
+      Monte Rotondo, Legnone Group: GeoNames gives 2,496 m (and 2,495 m, 6932048), Wikidata 2,184 m (Q23832663 and the bot item Q31650481);
+      Copernicus GLO-30 reads 2,488 m within 150 m.
+  - key: geonames:6931698
+    why: >-
+      Monte Foppabona, Tre Signori Group: GeoNames gives 2,082 m, Wikidata 1,993 m (a bot item, Q31649357); Copernicus GLO-30 reads 2,075 m within 150 m.
+  - key: geonames:6694708
+    why: >-
+      Zucco di Desio, Resegone Group: GeoNames gives 1,655 m, Wikidata 1,169 m (a bot item, Q31640091); Copernicus GLO-30 reads 1,648 m at the point.
+  - key: geonames:8521559
+    why: >-
+      Monte Foldone, Valbona–Sornadello Group: GeoNames gives 1,497 m, Wikidata 1,407 m (a bot item, Q31677936); Copernicus GLO-30 reads 1,500 m within 150 m.
+  - key: geonames:8521560
+    why: >-
+      Castello Regina, Valbona–Sornadello Group: GeoNames gives 1,424 m, Wikidata 1,298 m (a bot item, Q31677949); Copernicus GLO-30 reads 1,417 m within 150 m.
   # Europe, the Dauphiné Alps' SOIUSA units (ADR 0018, stage 6): among each unit's five highest, a bot item's height
   # that Copernicus GLO-30 contradicts while GeoNames' fits (2026-12-03)
   - key: geonames:7576642

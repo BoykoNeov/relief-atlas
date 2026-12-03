@@ -1245,3 +1245,104 @@ names:
     name: "Massif du Dôme de Gap"
     names: {en: "Massif du Dôme de Gap", fr: "Massif du Dôme de Gap", it: "Massiccio del Dôme de Gap"}
     why: "France, local word for Massiccio; no item of its own. Outline: 100% Hautes-Alpes."
+  # Stage 7 (2026-12-03): the Bergamo Alps and Prealps (II/C-29), wholly in Lombardy, by the rules above (Italian; peaks
+  # under English Wikipedia's names inside unit names; the supergroups under SOIUSA's own names, which Italian
+  # Wikipedia gives, as the Fiemme supergroups and the Prealpi Giulie, ARPA's chain names kept as other names).
+  "II/C-29.I-A":
+    name: "Alpi Orobie Orientali"
+    names: {en: "Alpi Orobie Orientali", it: "Catena Telènek-Coca-Poris"}
+    wikidata: Q3612999
+    why: "Italian Wikipedia's article on the unit (its SOIUSA code), which gives SOIUSA's supergroup name 'Alpi Orobie Orientali' and ARPA's as 'also called Catena Telének-Coca-Poris'; Alpi kept in Italian. Outline: 43% Bergamo, 34% Sondrio, 23% Brescia."
+  "II/C-29.I-A.1":
+    name: "Telenek Group"
+    names: {en: "Telenek Group", it: "Gruppo del Telènek"}
+    why: "After Monte Telenek (Q47523019; Italian Wikipedia's spelling, also Wikidata's and the Alpi Orobie Orientali article's list; ARPA writes Telènek, the same article's lead Telének). No item of its own. Outline: 63% Brescia, 22% Bergamo, 14% Sondrio."
+  "II/C-29.I-A.2":
+    name: "Coca Group"
+    names: {en: "Coca Group", it: "Gruppo di Coca"}
+    why: "After Pizzo Coca (Q2009944, English Wikipedia's 'Pizzo Coca'; SOIUSA's shortening kept). No item of its own. Outline: 66% Sondrio, 34% Bergamo."
+  "II/C-29.I-A.3":
+    name: "Poris Group"
+    names: {en: "Poris Group", it: "Gruppo del Poris"}
+    why: "After Pizzo Poris (Q47459284). No item of its own. Outline: 100% Bergamo."
+  "II/C-29.I-B":
+    name: "Alpi Orobie Occidentali"
+    names: {en: "Alpi Orobie Occidentali", it: "Catena Corno Stella-Tre Signori-Legnone"}
+    wikidata: Q3612998
+    why: "Italian Wikipedia's article on the unit (its SOIUSA code), which gives SOIUSA's supergroup name and ARPA's as 'also called'; Alpi kept in Italian. Outline: 50% Sondrio, 27% Lecco, 23% Bergamo."
+  "II/C-29.I-B.4":
+    name: "Masoni Group"
+    names: {en: "Masoni Group", it: "Gruppo del Masoni"}
+    why: "After Monte Masoni (Q2109613, English Wikipedia's 'Monte Masoni'). No item of its own. Outline: 66% Sondrio, 34% Bergamo."
+  "II/C-29.I-B.5":
+    name: "Ponteranica Group"
+    names: {en: "Ponteranica Group", it: "Gruppo del Ponteranica"}
+    why: "After Monte Ponteranica (Q3861859, English Wikipedia's 'Monte Ponteranica'). No item of its own. Outline: 51% Sondrio, 49% Bergamo."
+  "II/C-29.I-B.6":
+    name: "Tre Signori Group"
+    names: {en: "Tre Signori Group", it: "Gruppo del Tre Signori"}
+    why: "After Pizzo dei Tre Signori (Q2739302, English Wikipedia's 'Pizzo Tre Signori'; SOIUSA's shortening kept). No item of its own. Outline: 75% Lecco, 17% Bergamo, 8% Sondrio."
+  "II/C-29.I-B.7":
+    name: "Legnone Group"
+    names: {en: "Legnone Group", it: "Gruppo del Legnone"}
+    why: "After Monte Legnone (Q573856, English Wikipedia's 'Monte Legnone'). No item of its own. Outline: 51% Lecco, 49% Sondrio."
+  "II/C-29.II-A":
+    name: "Prealpi Bergamasche Occidentali"
+    names: {en: "Prealpi Bergamasche Occidentali", it: "Catena Campelli-Resegone-Grigne"}
+    wikidata: Q3909999
+    why: "Italian Wikipedia's article on the unit (its SOIUSA code), which gives SOIUSA's supergroup name and ARPA's as 'also called'; Prealpi kept in Italian. Outline: 51% Bergamo, 48% Lecco."
+  "II/C-29.II-A.1":
+    name: "Campelli–Aralalta Group"
+    names: {en: "Campelli–Aralalta Group", it: "Gruppo Campelli-Aralalta"}
+    why: "After Zuccone Campelli (Q56849179) and Monte Aralalta (Q97180972), English Wikipedia's 'Zuccone Campelli' and 'Monte Aralalta' (SOIUSA's shortenings kept). No item of its own. Outline: 75% Bergamo, 25% Lecco."
+  "II/C-29.II-A.2":
+    name: "Resegone Group"
+    names: {en: "Resegone Group", it: "Gruppo del Resegone"}
+    why: "After the Resegone (Q1231343, English Wikipedia's 'Monte Resegone'). No item of its own (Italian Wikipedia's 'Resegone' article, which gives the group's code, is the mountain's). Outline: 50% Bergamo, 50% Lecco."
+  "II/C-29.II-A.3":
+    name: "Grigna"
+    names: {en: "Grigna", de: "Grigna", lmo: "Grigne", it: "Gruppo delle Grigne"}
+    wikidata: Q1060445
+    why: "English Wikipedia's article on the massif ('Grigna', its two peaks the Grignone and the Grignetta), the item of Italian Wikipedia's 'Gruppo delle Grigne', which gives the group's SOIUSA code. Outline: 98% Lecco, 2% Como."
+  "II/C-29.II-A.4":
+    name: "Valbona–Sornadello Group"
+    names: {en: "Valbona–Sornadello Group", it: "Gruppo Valbona-Sornadello"}
+    why: "SOIUSA's name, after its two subgroups, Valbona's and Monte Sornadello's (Q31648283); Valbona has no item or GeoNames record of its own, so it stays as SOIUSA writes it. No item of its own. Outline: 98% Bergamo, 2% Lecco."
+  "II/C-29.II-B":
+    name: "Prealpi Bergamasche Centrali"
+    names: {en: "Prealpi Bergamasche Centrali", it: "Catena Arera-Alben"}
+    wikidata: Q3909998
+    why: "Italian Wikipedia's article on the unit (its SOIUSA code), which gives SOIUSA's supergroup name and ARPA's as 'also called'; Prealpi kept in Italian. Outline: 100% Bergamo."
+  "II/C-29.II-B.5":
+    name: "Arera–Menna Group"
+    names: {en: "Arera–Menna Group", it: "Gruppo Arera-Menna"}
+    why: "After Pizzo Arera (Q3905978) and Cima di Menna (Q3676824), English Wikipedia's 'Pizzo Arera' and 'Cima di Menna' (SOIUSA's shortenings kept). No item of its own. Outline: 100% Bergamo."
+  "II/C-29.II-B.6":
+    name: "Alben Group"
+    names: {en: "Alben Group", it: "Gruppo dell'Alben"}
+    why: "After Monte Alben (Q3861171, English Wikipedia's 'Monte Alben'). No item of its own. Outline: 100% Bergamo."
+  "II/C-29.II-C":
+    name: "Prealpi Bergamasche Orientali"
+    names: {en: "Prealpi Bergamasche Orientali", it: "Catena Presolana-Pora-Concarena"}
+    wikidata: Q3910000
+    why: "Italian Wikipedia's article on the unit (its SOIUSA code), which gives SOIUSA's supergroup name and ARPA's as 'also called'; Prealpi kept in Italian. Outline: 73% Bergamo, 27% Brescia."
+  "II/C-29.II-C.7":
+    name: "Presolana Group"
+    names: {en: "Presolana Group", it: "Gruppo della Presolana"}
+    why: "After the Presolana (Q781900, English Wikipedia's 'Presolana'). No item of its own. Outline: 100% Bergamo."
+  "II/C-29.II-C.8":
+    name: "Pora Group"
+    names: {en: "Pora Group", it: "Gruppo del Pora"}
+    why: "After Monte Pora (Q3861864, English Wikipedia's 'Monte Pora'). No item of its own. Outline: 74% Bergamo, 26% Brescia."
+  "II/C-29.II-C.9":
+    name: "Formico–Misma Group"
+    names: {en: "Formico–Misma Group", it: "Gruppo Formico-Misma"}
+    why: "After Pizzo Formico (Q3905995) and Monte Misma (Q3861752), English Wikipedia's 'Pizzo Formico' and 'Monte Misma'. No item of its own. Outline: 100% Bergamo."
+  "II/C-29.II-C.10":
+    name: "Torrezzo Group"
+    names: {en: "Torrezzo Group", it: "Gruppo del Torrezzo"}
+    why: "After Monte Torrezzo (Q16579700; no English article). No item of its own. Outline: 94% Bergamo, 6% Brescia."
+  "II/C-29.II-C.11":
+    name: "Camino–Concarena Group"
+    names: {en: "Camino–Concarena Group", it: "Gruppo Camino-Concarena"}
+    why: "After Pizzo Camino (Q3786473) and the Concarena (Q3685972), English Wikipedia's 'Pizzo Camino' and 'Concarena'. No item of its own. Outline: 81% Brescia, 19% Bergamo."
